@@ -62,6 +62,22 @@ def run_host_gate() -> None:
         REPOSITORY / "tests" / "hil" / "nu54dk",
         "test_ac03_storage.py",
     )
+    run_unittest(
+        REPOSITORY / "tests" / "hil" / "nu54dk",
+        "test_m24_uarte_onboard.py",
+    )
+    run_unittest(
+        REPOSITORY / "tests" / "hil" / "nu54dk",
+        "test_m24_twim_onboard.py",
+    )
+    run_unittest(
+        REPOSITORY / "tests" / "hil" / "nu54dk",
+        "test_m25_onboard.py",
+    )
+    run_unittest(
+        REPOSITORY / "tests" / "hil" / "nu54dk",
+        "test_m26_onboard.py",
+    )
 
 
 ## @brief 재현 package 생성·검증 suite만 별도로 실행합니다.
@@ -153,14 +169,57 @@ def run_contract_gate() -> None:
     run_unittest(REPOSITORY / "tests" / "ci", "test_*.py")
 
 
+## @brief M23 inventory와 M24 serial-fabric route/API 계약을 검사합니다.
+def run_inventory_gate() -> None:
+    run_checked((sys.executable, REPOSITORY / "tools" / "peripheral" / "verify_generated.py"))
+    run_checked((sys.executable, REPOSITORY / "tools" / "ci" / "verify_product_identity.py"))
+    run_checked((sys.executable, REPOSITORY / "tools" / "peripheral" / "verify_v04_test_plan.py"))
+    run_checked(
+        (
+            sys.executable,
+            REPOSITORY / "tools" / "peripheral" / "verify_m23_inventory.py",
+        )
+    )
+    run_checked(
+        (
+            sys.executable,
+            REPOSITORY / "tools" / "peripheral" / "verify_m24_serial_contract.py",
+        )
+    )
+    run_checked(
+        (
+            sys.executable,
+            REPOSITORY / "tools" / "peripheral" / "verify_m26_system_contract.py",
+        )
+    )
+    run_checked(
+        (
+            sys.executable,
+            REPOSITORY / "tools" / "release" / "m27_release.py",
+            "contract",
+        )
+    )
+    run_checked(
+        (
+            sys.executable,
+            REPOSITORY / "tools" / "release" / "m27_stable_release.py",
+            "contract",
+        )
+    )
+
+
 ## @brief 선택한 software gate만 실행합니다.
 def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
-    parser.add_argument("gate", choices=("contract", "host", "docs", "package", "examples"))
+    parser.add_argument(
+        "gate", choices=("contract", "inventory", "host", "docs", "package", "examples")
+    )
     parser.add_argument("--arduino-cli", type=Path)
     args = parser.parse_args(arguments)
     if args.gate == "contract":
         run_contract_gate()
+    elif args.gate == "inventory":
+        run_inventory_gate()
     elif args.gate == "host":
         run_host_gate()
     elif args.gate == "docs":

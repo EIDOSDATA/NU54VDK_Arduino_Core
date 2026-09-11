@@ -1,108 +1,106 @@
-# NU54DK Boards Manager 패키징 — v0.3.0 stable 공개 전 준비
+# NU54DK Boards Manager 패키징
+
+v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../../00_Docs/TODO_v0.4.0.md>)에서 관리합니다.
 
 | 항목 | 내용 |
 | --- | --- |
-| 현재 정식 버전 | **v0.2.0 정식 공개 완료** |
-| 다음 개발 버전 | **v0.3.0 stable 공개 전 인계** |
-| stable index | `package_nucode_nu54dk_index.json` |
+| 현재 stable | `v0.4.0` |
+| Stable index | `package_nucode_nu54dk_index.json` |
+| Stable source | `ad829439e570c7510fce2f8cc7252e5b9ef32b04` |
+| Stable ZIP | 2,630,374 byte / SHA-256 `6629963fc618419135b4fc0c1240fa84fa1db95fad03b92add798bbacf0c9189` |
 
-이 디렉터리의 도구는 작업 트리가 아니라 지정한 Git commit만 입력으로 사용한다. 상위
-저장소의 `board_package/NU54DK_Zephyr_DTS` gitlink가 가리키는 commit도 함께 펼쳐서
-하나의 Arduino platform ZIP으로 만든다.
+이 디렉터리의 도구는 지정한 Git commit과 board submodule을 입력으로 사용해 Arduino
+Boards Manager ZIP, index, checksum, release manifest, SPDX SBOM, license inventory와
+third-party notices를 재현 가능하게 생성합니다.
 
-## 1. 공개된 stable 버전은 불변이다
+## 내부 책임과 호환 진입점
 
-공개된 `v0.1.0`과 `v0.2.0` ZIP, 부속 자산, Release와 stable index 항목은 **덮어쓰거나
-다시 만들지 않는다**. 공개 뒤 같은 버전 이름으로 다른 source를 포장하는 조합은 금지한다.
+`nu54_package.py`는 기존 CLI와 Python 함수·상수 이름을 유지하는 진입점입니다.
+동일 디렉터리의 `nu54_package_impl`만 명시적으로 로드하므로 외부 CWD나 PYTHONPATH의
+동명 모듈에 의존하지 않습니다. `python -I`에서도 같은 방식으로 동작합니다.
+CLI의 표준 출력과 진단은 Windows 언어 설정과 무관하게 UTF-8을 사용합니다.
 
-`0.3.0`은 stable 패키지 생성 허용목록과 법률 승인 상태만 준비했다. 공개 commit·archive
-identity는 아직 고정하지 않았고 root stable index도 변경하지 않았다. 다른 Windows PC에서
-검증을 마친 뒤 exact public identity를 후속 commit에 기록한다.
+| 내부 모듈 | 책임 |
+| --- | --- |
+| model / channels | SourceFile·오류·고정 계약, version/channel·공개 identity |
+| inputs / serialization | exact Git·gitlink 입력·allowlist·byte 변환, JSON·hash·checksum |
+| licenses / sbom / manifest | license·외부 prerequisite, SPDX 관계, runtime provenance |
+| archive / validation | 결정적 ZIP·sidecar 생성, 실제 파일·metadata·공개 identity 검증 |
+| index / build / cli | Boards Manager index, 생성·검증 orchestration, 인자·진단·종료 코드 |
 
-```text
---version <이미 공개한 stable> --commit <다른 commit>
-```
+생성 출력과 실제 archive 검증은 별도 책임입니다. public entrypoint, 인자, marker,
+schema와 stable 재현 조건은 그대로 유지하며, 과거 tag의 재현은 그 tag의 원래 도구를 사용합니다.
+R13의 본문·CLI·산출물 byte 비교는
+[64번 기록](<../../00_Docs/04_검증 기록/64_R13_도구_정책_build_구조.md>)에서 추적합니다.
 
-stable index에서 기존 항목의 URL, size와 checksum도 변경하지 않는다. 이후 버전은 새 Release와
-새 버전 항목으로 추가하며, 장기 endpoint에는 최신 버전을 앞에 두고 이전 stable을 함께 보존한다.
+## 공개 stable은 불변
 
-## 2. 공개 stable 재현은 감사용으로만 수행한다
+역사 버전의 build allowlist와 archive identity는 재현·감사를 위해 유지합니다. 이는 공개 공급
+목록이 아닙니다. 역사 도구는 해당 original SHA/원본 자산을 입력으로 사용하며, 종료한 Release를
+재공개하지 않습니다. 자세한 내용은 [106번 기록](<../../00_Docs/04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
-공개 stable을 로컬에서 재현·감사할 필요가 있으면 **source와 패키징 도구를 모두** 해당 tag의
-exact commit으로 맞춘 별도 worktree에서 실행한다. `v0.1.0`은
-`5dbc5e37270e477d21f578dd877f4b5226b44a0d`, `v0.2.0`은
-`41fc44e452d2b6eef4b46307af6c277499f8d2d5`다. 현재 `main`의 도구로 과거 source를 다시
-포장하는 것도 허용하지 않는다. 아래는 `v0.1.0` 감사 예시이며 `v0.2.0`은 tag·버전·경로를
-함께 바꿔 별도 worktree에서 실행한다.
+## 고정 stable identity
+
+| 버전 | Source commit | ZIP 크기 | ZIP SHA-256 |
+| --- | --- | ---: | --- |
+| `0.1.0` | `5dbc5e37270e477d21f578dd877f4b5226b44a0d` | 760,412 | `722a46685b97aff42a75fb84db8ea74de75f3c32f59ea58225cd86d5acd141a6` |
+| `0.2.0` | `41fc44e452d2b6eef4b46307af6c277499f8d2d5` | 932,376 | `1c2b4dddd6da0c1530f9d32630ec7d5b5285cff28c826a9a95c864226aeaea6e` |
+| `0.3.0` | `94ee3fec29ba9f86835b6cb3d96ab13ce2cf8c11` | 1,660,169 | `138740bcf6c458992fdb5c8eb81d6110d28b0baee18c68f5d8cb050e2e0e1ecc` |
+| `0.4.0` | `ad829439e570c7510fce2f8cc7252e5b9ef32b04` | 2,630,374 | `6629963fc618419135b4fc0c1240fa84fa1db95fad03b92add798bbacf0c9189` |
+
+`STABLE_RELEASE_COMMITS`는 source와 packaging tool이 모두 해당 exact commit에 있을 때만 같은
+stable 이름의 build를 허용합니다. `PUBLISHED_STABLE_ARCHIVE_IDENTITIES`는 통합 index에 넣는
+과거 ZIP을 최신 allowlist로 재해석하지 않고 공개 byte로 검증합니다.
+
+## 버전별 생성 경로
+
+| 대상 | 사용할 절차 |
+| --- | --- |
+| 비공개 `v0.4.0-rc.1` 후보 | [M27 prepare](../../tools/release/M27_README.md) |
+| 정식 `v0.4.0` | [완료 TODO](../../00_Docs/TODO_v0.4.0.md)와 [125번 기록](<../../00_Docs/04_검증 기록/125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>); 공개 완료 |
+| 이미 공개한 stable | 아래 exact tag 감사 절차 |
+
+현재 `main`에서 `-Version 0.3.0 -Commit HEAD` 또는 `-Version 0.4.0 -Commit HEAD`로 새 package를
+만들지 않습니다. 두 version은 위 고정 source에서만 생성 가능한 공개 버전입니다. 생성기는 산출물을 자동 게시하지 않으며, 새 version의
+공개는 이중 재현·Host·문서·package·lifecycle·HIL gate와 소유자의 최종 승인 뒤 별도 수행합니다.
+
+## 공개 v0.3.0 감사 예시
+
+이미 공개한 stable 재현은 해당 tag의 별도 worktree에서만 수행합니다. 현재 `main`의 packaging
+tool로 과거 source를 다시 포장하지 않습니다.
 
 ```powershell
-git worktree add ..\NU54DK_Arduino_Core-v0.1.0-audit v0.1.0
-Set-Location ..\NU54DK_Arduino_Core-v0.1.0-audit
+git worktree add C:\NU54DEV\audit-v0.3.0 v0.3.0
+Set-Location C:\NU54DEV\audit-v0.3.0
 git submodule update --init --recursive
-
 .\packaging\boards-manager\build-stable.ps1 `
-  -Version 0.1.0 `
+  -Version 0.3.0 `
   -Commit HEAD `
-  -OutputDirectory .\build\boards-manager\v0.1.0-audit
+  -OutputDirectory C:\NU54DEV\audit-output `
+  -VenvPath C:\NU54DEV\venv\host-3.12.10
 ```
 
-이 결과는 로컬 감사 산출물이다. 공개 Release asset이나 저장소의 stable index를 교체하는
-용도로 사용하지 않는다. 생성 결과는 공개 기록의 크기와 SHA-256에 대조한다.
+감사 결과는 위 고정 크기와 SHA-256에 대조하며 Release asset이나 root index를 교체하는 데
+사용하지 않습니다.
 
-```powershell
-python .\packaging\boards-manager\nu54_package.py validate `
-  --archive .\build\boards-manager\v0.1.0-audit\nucode-nu54dk-zephyr-0.1.0.zip `
-  --expected-version 0.1.0
+## 검증 범위
 
-python .\packaging\boards-manager\nu54_package.py validate-index `
-  --index .\build\boards-manager\v0.1.0-audit\package_nucode_nu54dk_index.json `
-  --artifact-dir .\build\boards-manager\v0.1.0-audit
-```
+생성기와 validator는 다음 항목을 fail-closed로 검사합니다.
 
-검증은 ZIP 경로 안전성, 단일 top-level 디렉터리, timestamp·mode·정렬, manifest 계약,
-전체 checksum, SPDX JSON SBOM, 라이선스 원문 inventory, package index URL·크기·checksum을
-모두 확인하며 하나라도 다르면 실패한다.
+- archive root, 경로 안전성, allowlist와 executable metadata
+- `platform.txt` version과 exact Core/board revision
+- profile/feature manifest와 Arduino 예제 집합
+- checksum, release manifest, SPDX, license inventory와 notices
+- channel별 index 파일명, URL, version 순서, archive 크기와 SHA-256
+- 공개 stable의 exact commit 및 immutable ZIP identity
 
-## 3. v0.2.0 패키징 원칙
+정식 공개 절차와 결과는
+[v0.3.0 공개 기록](<../../00_Docs/04_검증 기록/32_M22_v0.3.0_정식_릴리스_공개_기록.md>)을
+기준으로 합니다.
 
-`v0.2.0`은 공개 RC2의 검증된 runtime과 같은 version-independent payload를 사용하고, 정식
-Release commit에서 별도 archive·checksum·SBOM·license inventory를 생성한다. stable index에는
-`0.2.0`과 불변 `0.1.0` 항목을 최신순으로 함께 기록한다. 준비 중인 HEAD 산출물을 이전 버전으로
-표시하거나 기존 Release에 업로드하지 않는다.
+## 역사적 preview/RC
 
-과거 `0.1.0` ZIP은 당시 source 허용목록으로 생성된 공개 자산이므로 최신 source 허용목록으로
-재해석하지 않는다. 공개 크기 `760,412`와 SHA-256
-`722a46685b97aff42a75fb84db8ea74de75f3c32f59ea58225cd86d5acd141a6`이 모두 일치할 때만
-통합 stable index에 포함한다.
-
-정식 공개 source commit `41fc44e452d2b6eef4b46307af6c277499f8d2d5`와 ZIP의 크기
-`932,376`, SHA-256
-`1c2b4dddd6da0c1530f9d32630ec7d5b5285cff28c826a9a95c864226aeaea6e`를
-`STABLE_RELEASE_COMMITS`와 공개 archive identity에 고정했다. 이후 현재 `main`의 도구로 해당
-stable을 재포장하지 않고, 감사가 필요하면 `v0.2.0` tag의 별도 worktree를 사용한다.
-
-## 4. M10 preview 이력
-
-다음 내용은 `v0.1.0` 정식 공개 전 M10 검증의 역사적 증거이며 현재 권장 빌드 대상이 아니다.
-
-- clean Windows 검증 쌍은 Windows-safe preview `0.0.96`, `0.0.97`이었다.
-- `0.0.90`~`0.0.93`은 Windows PowerShell 5.1, BAT/CMD 인코딩 또는 긴 build 경로 결함이
-  확인된 실패 이력이며 공식 index에서 제외했다.
-- `0.0.94`와 `0.0.95`는 PowerShell 5.1 runner의 비동기 Task 반환값이 success stream에
-  섞여 Arduino CLI identity preflight에서 실패한 immutable 이력이다.
-- 공개된 preview asset도 덮어쓰지 않으며 현재 stable index나 `v0.2.0` 기준선으로 사용하지
-  않는다.
-
-당시 생성된 ZIP은 `m10-preview-<version>` GitHub prerelease asset URL을 사용했다. 당시
-license inventory의 법률 검토 상태 `required`는 preview 단계의 기록이다. `v0.1.0` 정식
-공개본은 프로젝트 소유자의 최종 공개 승인을 완료했다.
-
-## 5. 재배포와 라이선스 경계
-
-NCS와 Nordic toolchain은 ZIP이나 index의 `tools` 항목으로 재배포하지 않는다. 보드
-서브모듈은 저장소 최상위 `LICENSE`의 MIT 범위와 `boards/nucode/nu54dk/**` 파생 파일의
-Apache-2.0 범위를 분리해 기록한다.
-
-nRF Util, sdk-manager, NCS, Zephyr, Nordic toolchain, bundled pyOCD 및 선택형 J-Link는 ZIP에
-포함하지 않는 외부 전제조건이다. 확인하지 않은 종합 라이선스를 추정하지 않고
-`NOASSERTION`으로 유지한다.
+`0.0.91`~`0.0.97`, `v0.1.0-rc.1`/`rc.2`, `v0.2.0-rc.1`/`rc.2`와
+`v0.3.0-rc.1`~`rc.3`은 신규 설치 channel이 아닙니다. 당시 tag, 자산과 문서는 실패·교정·승격
+근거를 보존하는 immutable 이력입니다. Preview/RC index를 stable index로 합치거나 기존 자산을
+새 byte로 교체하지 않습니다.

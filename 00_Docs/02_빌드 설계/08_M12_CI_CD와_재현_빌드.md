@@ -1,9 +1,9 @@
-# CI/CD와 재현 빌드 — M12~M17 현재 계약
+# CI/CD와 재현 빌드 — v0.4.0 stable 현재 계약
 
 | 계층 | 실행 환경 | 목적 |
 | --- | --- | --- |
-| Software gates | GitHub-hosted Ubuntu/Windows | 계약, unit, 문서, package, 예제 discovery |
-| Reproducible builds | 고정 Nordic container + Windows | Zephyr/Arduino/M14/M17 build gate |
+| Software gates | GitHub-hosted Ubuntu/Windows | 계약, M23 inventory, unit, 문서, package, 예제 discovery |
+| Reproducible builds | 고정 Nordic container + Windows | 릴리스 도입 기능군별 병렬 Zephyr/Arduino/M14/M17/M23 build gate |
 | NU54DK HIL | 승인된 self-hosted Windows runner | pyOCD upload와 UART 실기 |
 
 CI는 지원 범위를 증명하는 gate이지 Release를 자동 승인하는 시스템이 아니다. 정확한 run ID,
@@ -20,19 +20,27 @@ artifact hash와 당시 판정은 [M12 기준선](<../04_검증 기록/14_M12_CI
 | Job | 현재 검사 |
 | --- | --- |
 | `contract` | lock file, workflow trigger/권한, pin과 board submodule 경계 |
+| `peripheral-inventory` | M23 schema·75개 identity 누락·가짜 alias·source·generated table/matrix 일치 |
 | `host` | Python host unit와 Windows PowerShell 계약 |
 | `core-semantic` | M14 Core C++ native semantic runtime |
 | `documents` | tracked Markdown UTF-8과 local link |
 | `package` | Boards Manager package 2회 재현성과 strict validation |
-| `example-discovery` | Arduino CLI `1.5.1`에서 현재 소스 트리를 임시 platform으로 설치해 8개 library·예제 29개 열거 |
+| `example-discovery` | Arduino CLI `1.5.1`에서 현재 소스 트리를 임시 platform으로 설치해 v0.4 library 9개·예제 30개 열거 |
 
 Checkout은 submodule을 recursive로 받고 full history를 사용한다. Workflow permission은
 `contents: read`이며 같은 ref의 중복 실행은 취소한다.
 
-M12와 정식 `v0.2.0`의 역사적 기준은 public library 4개·예제 14개다. 현재 `v0.3.0-rc.3`
-후보는 EEPROM/LittleFS까지 포함한 library 8개·예제 29개다. `Standard peripherals` 22개와
-BLE 7개를 M22 package lock과 installed-package gate로 모두 compile한다. 현재 29개 기대값을
+M23 inventory gate는 외부 JSON Schema package 없이 strict JSON과 고정 schema 계약을 검사한다.
+Linux reproducible-build job은 exact NCS workspace를 준비한 직후 manifest에 고정한 두 SoC DTS의
+SHA-256과 node label을 확인한다. 따라서 generated 산출물 drift, instance 누락, 공개 객체 alias,
+NCS DTS 변경은 target build 전에 fail-closed한다.
+
+M12와 정식 `v0.2.0`의 역사적 기준은 public library 4개·예제 14개다. 정식 `v0.3.0`은
+EEPROM/LittleFS까지 포함한 library 8개·예제 29개다. `Standard peripherals` 22개와
+BLE 7개를 M22 package lock과 installed-package gate로 모두 compile했다. 현재 29개 기대값을
 과거 `v0.2.0` artifact 기록에 소급 적용하지 않는다.
+v0.4.0 stable은 `NUCODE Peripheral Fabric` library·예제 1개를 더해 9개·30개다. Stable index는
+0.4.0과 전환용 0.3.0을 함께 제공하며 각각의 고정 package lock과 identity를 검사한다.
 
 로컬 진입점은 다음과 같다.
 
@@ -49,17 +57,32 @@ python tools/ci/run_m12_gate.py examples --arduino-cli <exact-path>
 ## 2. 재현 Build workflow
 
 [`m12-reproducible-build.yml`](../../.github/workflows/m12-reproducible-build.yml)은 `main` push와
-수동 실행에서 Linux와 Windows build를 분리한다.
+수동 실행에서 Linux와 Windows build를 분리하고, 다시 릴리스 도입 기능군별 matrix job으로
+병렬화한다. 여기서 `v0.1.0`·`v0.2.0`·`v0.3.0`은 **과거 tag checkout을 다시 만드는 뜻이
+아니다.** 현재 `main` source가 각 버전에서 도입한 계약을 계속 만족하는지 검사하는 회귀 그룹명이다.
+과거 tag 자체의 ZIP·index 재현은 각 버전의 append-only 릴리스 기록과 고정 자산으로 별도 판정한다.
 
 ### 2.1 Linux / pinned Nordic container
 
 1. `ncs-3.4.0.lock.json`과 workflow pin을 검증한다.
 2. exact west workspace를 준비하고 cache key를 lock에서 계산한다.
-3. `run_zephyr_build.py`로 대표 Zephyr/Twister build-only suite를 실행한다. AC-02A ownership,
-   AC-02B B2/Analog contract·HIL image, AC-03 storage contract·HIL image도 이 목록에 포함한다.
-4. `run_m17_feasibility.py`로 NCS 기능의 official control과 NU54DK 적용 가능성을 기록한다.
-5. `run_m14_qemu.py`로 Core C++ policy를 QEMU에서 실행한다.
-6. 결과를 14일 보존 artifact로 게시한다.
+3. `run_zephyr_build.py --group <버전>`으로 아래 build-only suite를 네 job에서 동시에 실행한다.
+4. `v0.2.0` job에서만 `run_m17_feasibility.py`와 `run_m14_qemu.py`를 실행한다.
+5. `v0.4.0` job에서만 exact NCS DTS에 대한 M23 inventory, M24 serial-fabric, M26 system과 M27 readiness HOLD 계약을 검사한다.
+6. 그룹별 결과를 서로 다른 14일 보존 artifact로 게시한다.
+
+| Group | 시나리오 수 | 현재 source에서 확인하는 도입 범위 |
+| --- | ---: | --- |
+| `v0.1.0` | 4 | M3 runtime, M4 API contract, M6·M7 Core API |
+| `v0.2.0` | 10 | M14 Core/variant, M15 Board/System, M16 BLE NUS, M17 direct sensor |
+| `v0.3.0` | 19 | M19 GAP, M20 GATT, M21 Security, AC-01 GPIO, AC-02 peripheral/analog, AC-03 storage |
+| `v0.4.0` | 35 | R01 구성, pair/T13 HIL build, M23 inventory, M24 Serial, M25 Analog/Event/Stream, M26 System, T16 Fabric profile |
+
+2026-09-10의 `tools/ci/run_zephyr_build.py` 기준 68개 시나리오가 위 네 그룹에 속한다.
+증감 시에는 이 표가 아니라 runner의 `SUITE_GROUPS`를 실행 목록의 원본으로 사용한다. Matrix의
+`fail-fast: false` 때문에 한 그룹이 실패해도 나머지 그룹은 끝까지 실행되어 영향 범위를 한 번에
+알 수 있다. 각 `twister.json`과 `m12-build-evidence.json`은 group 이름, 실제 시나리오와 내부
+병렬도(`--jobs`)를 기록한다. Twister 실패 메시지는 실패한 scenario·status·reason을 요약한다.
 
 M17의 Thread/Matter/IEEE 802.15.4 feasibility PASS는 build 적용 가능성 기록이며 v0.2.0의
 Arduino runtime 정식 지원을 뜻하지 않는다.
@@ -68,9 +91,26 @@ Arduino runtime 정식 지원을 뜻하지 않는다.
 
 1. Python `3.12.10`, Arduino CLI `1.5.1`과 고정 Nordic prerequisite를 준비한다.
 2. 설치된 NCS/Zephyr/board revision을 lock과 대조한다.
-3. `tests/arduino-cli/run_smoke.py`의 `blink`, `m6`, `m7`, `ac02b`, `ac03`, `examples` suite를 실행한다.
-4. `run_m17_external_arduino.py`로 고정한 외부 Arduino library를 격리 설치·compile한다.
-5. Wire/SPI feature provenance를 확인하고 결과를 14일 보존 artifact로 게시한다.
+3. `tests/arduino-cli/run_smoke.py --group <버전>`을 아래 네 Windows job에서 동시에 실행한다.
+4. `v0.2.0` job에서만 `run_m17_external_arduino.py`로 고정 외부 library를 격리 compile한다.
+5. 그룹별 전체 log와 결과를 서로 다른 14일 보존 artifact로 게시한다.
+
+| Group | Arduino smoke | 목적 |
+| --- | --- | --- |
+| `v0.1.0` | `blink`, `m6`, `m7` | 기본 Core·Serial·interrupt 회귀 |
+| `v0.2.0` | `m15`, `m16` | Board/System과 BLE NUS 예제 회귀 |
+| `v0.3.0-ble` | `m19m20`, `m21` | GAP/GATT와 BLE security/profile 회귀 |
+| `v0.3.0-compat` | `ac02b`, `ac03`, `examples` | Peripheral/analog, storage와 catalog 회귀 |
+
+`v0.3.0-ble`와 `v0.3.0-compat`는 하나의 `v0.3.0` 릴리스 도입 범위를 wall time 때문에 둘로
+나눈 하위 job이다. `run_smoke.py --group v0.3.0`은 두 하위 범위를 합쳐 로컬에서 한 번에 실행한다.
+
+각 예제 시작 직전에 `SMOKE_TEST_START=<group>/<test>`를 출력한다. 따라서 실패 log의 마지막 start
+표식과 error를 보면 어느 그룹의 어느 예제에서 실패했는지 바로 알 수 있다.
+
+격리된 Arduino data 디렉터리의 첫 compile은 Arduino index와 `ctags`·discovery builtin을
+bootstrap할 수 있다. `Download failed`, builtin/ctags 부재처럼 이 단계로 특정할 수 있는 일시적
+오류만 최대 3회 시도한다. 일반 compiler·linker·계약 실패는 즉시 실패하며 재시도로 숨기지 않는다.
 
 Windows의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core` cache는 prerequisite 상태와 도구 경로를
 재사용하는 CI 속도 최적화일 뿐 gate의 source가 아니다. Build Adapter의
@@ -81,6 +121,35 @@ Windows Twister는 nRF Security/Cracen의 깊은 object 경로가 legacy `MAX_PA
 `C:\t\m12`처럼 **절대경로 전체가 8자 이하**인 outdir를 사용한다. 실행 script가 이 조건을 build
 전에 검사한다. 이는 toolchain archive 입력 경로의 제약이며 source 오류나 병렬 build 경합을
 의미하지 않는다.
+
+### 2.3 로컬 병렬 실행과 실패 요약
+
+[`run_build_matrix.py`](../../tools/ci/run_build_matrix.py)는 같은 분할을 로컬에서도 자동 실행한다.
+각 group은 완전히 다른 Twister outdir 또는 Arduino 임시 hardware/cache를 사용한다. 기본 동시
+실행 수는 2다. 메모리가 충분한 PC만 `--max-workers 3` 또는 `4`로 올린다. 한 build 내부의
+`--jobs`와 외부 `--max-workers`를 동시에 과도하게 높이면 RAM·disk I/O 경합으로 오히려 느려질
+수 있다.
+
+먼저 실제 실행 없이 명령과 출력 경로를 확인한다.
+
+```powershell
+& $NcsPython .\tools\ci\run_build_matrix.py `
+  --runner zephyr --workspace $NcsRoot --out-root C:\t `
+  --evidence-dir .\artifacts\zephyr-matrix --plan
+
+& $Python .\tools\ci\run_build_matrix.py `
+  --runner arduino --arduino-cli $ArduinoCli `
+  --evidence-dir .\artifacts\arduino-matrix --plan
+```
+
+`--plan`을 제거하면 실행한다. Evidence 디렉터리는 시작 전에 없어야 하며 기존 결과를 덮어쓰지
+않는다. 성공·실패와 wall time은 `matrix-summary.json`에 group별로 기록되고, 실패한 작업은 마지막
+40개 log line도 함께 기록한다. 개별 전체 출력은 `<runner>-<group>.log`에 남는다. 특정 그룹만
+다시 볼 때는 `--groups v0.3.0`처럼 제한한다.
+
+GitHub matrix는 전용 runner를 그룹별로 확보할 수 있어 wall time을 가장 긴 그룹 하나의 시간에
+가깝게 줄인다. 로컬 PC에서는 CPU·RAM·SSD를 공유하므로 같은 비율로 단축된다고 보장하지 않는다.
+빠른 원인 격리는 `--groups` 재실행을 사용하고, 최종 판정은 CI의 모든 matrix job PASS로 한다.
 
 ---
 
@@ -137,21 +206,25 @@ upload와 UART READY를 실행한다. Hardware evidence는 30일 보존한다. P
 배선과 runner 보안은 운영자가 관리한다.
 
 HIL workflow가 존재하거나 queue에 들어갔다는 사실은 PASS가 아니다. 완료 artifact와 검증
-기록이 있어야 실기 판정에 사용할 수 있다. `v0.3.0` 개발 검증은 AC-01 exact commit
-`ac10ba3b253bd6bf76bcf73aa2c79278304908a4`, M19/M20 exact commit
-`0103a8434ac205a953c981385ae26a2a64aeeccc`, M21 exact commit
-`065d4f573618aca5da1e715915622e987208b775`의 HIL PASS를 각각 검증 기록에 고정한다. M21의
-후속 `d1902b16804a27b77b153eeb9d11a10e088a59ae`는 Windows 11 실제 HID pairing·문자 입력과
-재부팅 bond 복원을 통과했고 host 39/39도 PASS했다. 자동 RF evidence와 Windows 수동 evidence는
-서로 소급 변경하지 않고 별도 판정 계층으로 보존한다. M21과 AC-02·AC-03은 완료됐으며 M22는
-이 증거를 package·public prerelease·clean-room gate에 연결한다.
+기록이 있어야 실기 판정에 사용할 수 있다. Source별 결과와 세부 횟수는 아래 원본에서 확인한다.
+자동 RF evidence와 Windows 수동 HID evidence는 별도로 보존하며, 과거 PASS를 현재 build의
+실기 결과로 합산하지 않는다.
+
+| 기능 | 실기 원본 |
+| --- | --- |
+| GPIO 호환성 | [AC-01](<../04_검증 기록/22_AC-01_GPIO_호환성_검증.md>) |
+| BLE GAP·GATT | [M19](<../04_검증 기록/23_M19_BLE_Core_GAP_검증.md>), [M20](<../04_검증 기록/24_M20_범용_GATT_검증.md>) |
+| BLE 보안·Windows HID | [M21](<../04_검증 기록/25_M21_BLE_보안과_표준_Profile_검증.md>) |
+| Peripheral·Analog | [AC-02B](<../04_검증 기록/27_AC-02B_Peripheral_Analog_runtime_기준선.md>) |
+| Storage·library | [AC-03](<../04_검증 기록/28_AC-03_Storage와_Library_호환성_기준선.md>) |
+| v0.3.0 package·공개 수명주기 | [M22 정식 공개](<../04_검증 기록/32_M22_v0.3.0_정식_릴리스_공개_기록.md>) |
+| v0.4.0 현재 실기·제외 범위 | [실행 TODO](../TODO_v0.4.0.md) |
 
 AC-02B의 `ac02b_hil_dut`와 `ac02b_hil_peer`는 Linux/Windows 재현 build에서 **build-only**다.
 `tests/hil/nu54dk/ac02b_peripheral.py`의 물리 실행은 두 probe UID, 두 COM port, exact image hash,
 nonce와 3-wire fixture 승인을 요구한다. 승인 전에는 `WIRING_REQUIRED`로 중지하며 build artifact나
-READY token만으로 physical PASS를 만들지 않는다. Cross-board I2C continuity 불연속을 분리한
-최종 fixture는 공통 GND, peer P2.5↔DUT P1.12 공유 ADC-drive→PWM polling 선과 DUT local
-P2.2↔P2.4 SPI loopback이다. Exact `0b7f892`에서 모든 물리 항목이 PASS했다.
+READY token만으로 physical PASS를 만들지 않는다. 실제 결선과 당시 결과는 위 AC-02B 원본을
+따른다. 이 과거 fixture를 현재 T13 S/U 결선으로 사용하지 않는다.
 
 AC-03 HIL은 같은 exact image를 서로 다른 두 보드에서 순차 실행하며 EEPROM mirror와 전용 LittleFS
 시험 파일을 변경한다. `--allow-destructive-storage`, exact commit/build record와 새 evidence 경로가
@@ -180,6 +253,8 @@ latest 지정은 자동으로 수행하지 않는다. 공개에는 별도 사람
 - [`verify_ci_lock.py`](../../tools/ci/verify_ci_lock.py)
 - [`prepare_ncs_workspace.py`](../../tools/ci/prepare_ncs_workspace.py)
 - [`run_zephyr_build.py`](../../tools/ci/run_zephyr_build.py)
+- [`run_build_matrix.py`](../../tools/ci/run_build_matrix.py)
+- [`verify_m23_inventory.py`](../../tools/peripheral/verify_m23_inventory.py)
 - [`run_m14_qemu.py`](../../tools/ci/run_m14_qemu.py)
 - [`run_m17_feasibility.py`](../../tools/ci/run_m17_feasibility.py)
 - [`run_m17_external_arduino.py`](../../tools/ci/run_m17_external_arduino.py)
@@ -192,3 +267,4 @@ latest 지정은 자동으로 수행하지 않는다. 공개에는 별도 사람
 - [M20 범용 GATT 검증](<../04_검증 기록/24_M20_범용_GATT_검증.md>)
 - [M21 BLE 보안과 표준 Profile 검증](<../04_검증 기록/25_M21_BLE_보안과_표준_Profile_검증.md>)
 - [AC-02B Peripheral/Analog runtime 기준선](<../04_검증 기록/27_AC-02B_Peripheral_Analog_runtime_기준선.md>)
+- [M23 Peripheral inventory와 공통 소유권 기준선](<../04_검증 기록/33_M23_Peripheral_Inventory와_공통_소유권_기준선.md>)

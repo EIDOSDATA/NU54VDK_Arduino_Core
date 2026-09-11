@@ -135,8 +135,8 @@ class M10PrerequisiteContractTests(unittest.TestCase):
             return real_file_sha256(path)
 
         with (
-            mock.patch.object(MODULE, "exact_git_revision", side_effect=revision),
-            mock.patch.object(MODULE, "file_sha256", side_effect=hash_file),
+            mock.patch.object(MODULE.implementation.environment, "exact_git_revision", side_effect=revision),
+            mock.patch.object(MODULE.implementation.environment, "file_sha256", side_effect=hash_file),
         ):
             MODULE.validate_packaged_prerequisites(
                 self.platform, self.ncs_root, self.toolchain
@@ -149,7 +149,7 @@ class M10PrerequisiteContractTests(unittest.TestCase):
         self.assertEqual(pins["nrfutil"]["version"], "8.2.1")
         self.assertEqual(
             pins["nrfutil"]["sha256"],
-            "1d291d8a9d6bb5bec18454f8d95064aed7f62e8997ec1c4511f13bdf1124c037",
+            "22cb1bd03fc29016670c1fc8408a78bd213286ecc1156c70712485d77b097c75",
         )
         self.assertTrue(pins["nrfutil"]["url"].startswith("https://files.nordicsemi.com/"))
         self.assertEqual(pins["sdk_manager"]["version"], "1.16.1")
@@ -377,9 +377,11 @@ class M10PrerequisiteContractTests(unittest.TestCase):
         )()
         with (
             mock.patch.dict(os.environ, {"PATH": ""}),
-            mock.patch.object(MODULE, "exact_git_revision", side_effect=revision),
-            mock.patch.object(MODULE, "file_sha256", side_effect=hash_file),
-            mock.patch.object(MODULE, "compiler_version", return_value="fixture-gcc"),
+            mock.patch.object(MODULE.implementation.environment, "exact_git_revision", side_effect=revision),
+            mock.patch.object(MODULE.implementation.environment, "file_sha256", side_effect=hash_file),
+            mock.patch.object(MODULE.implementation.environment, "compiler_version", return_value="fixture-gcc"),
+            mock.patch.object(MODULE.implementation.cache, "exact_git_revision", side_effect=revision),
+            mock.patch.object(MODULE.implementation.cache, "compiler_version", return_value="fixture-gcc"),
         ):
             MODULE.validate_packaged_prerequisites(
                 self.platform, self.ncs_root, self.toolchain

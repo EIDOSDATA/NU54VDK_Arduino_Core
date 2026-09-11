@@ -2,11 +2,12 @@
 
 from __future__ import annotations
 
-import shutil
 import subprocess
 import tempfile
 import unittest
 from pathlib import Path
+
+from host_compiler import compiler_command
 
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -16,14 +17,14 @@ class Ac02bAnalogContractTests(unittest.TestCase):
     """B3 구현이 합의한 API와 고정 자원 경계를 유지하는지 검사합니다."""
 
     def test_math_contract_compiles(self) -> None:
-        compiler = shutil.which("c++") or shutil.which("g++")
+        compiler = compiler_command(optional=True)
         if compiler is None:
             self.skipTest("host C++ compiler가 없습니다.")
         with tempfile.TemporaryDirectory(prefix="nu54-ac02b-") as temporary:
             object_file = Path(temporary) / "ac02b_analog_math.o"
             subprocess.run(
                 [
-                    compiler,
+                    *compiler,
                     "-std=c++17",
                     "-Wall",
                     "-Wextra",
@@ -102,6 +103,14 @@ class Ac02bAnalogContractTests(unittest.TestCase):
         adapter = (
             ROOT / "variants" / "nu54dk" / "pwm_runtime_routes.cpp"
         ).read_text(encoding="utf-8")
+        sequence_fabric = (
+            ROOT
+            / "cores"
+            / "arduino"
+            / "internal"
+            / "analog"
+            / "PwmSequenceFabric.cpp"
+        ).read_text(encoding="utf-8")
         header = (
             ROOT / "variants" / "nu54dk" / "pwm_runtime_routes.h"
         ).read_text(encoding="utf-8")
@@ -110,6 +119,11 @@ class Ac02bAnalogContractTests(unittest.TestCase):
             self.assertIn(f"IoOwnerKind::pwm, {instance}U", adapter)
             self.assertIn(f"IoResourceKind::pwm_block, {instance}U", adapter)
             self.assertIn(f"DT_NODELABEL(pwm{instance})", adapter)
+        self.assertIn(
+            "peripheralIoResource(IoResourceKind::pwm_block, instance_)",
+            sequence_fabric,
+        )
+        self.assertNotIn("instance_, driver->p_reg", sequence_fabric)
         for token in (
             "buildPeripheralRoute",
             "state->runtime_route->deactivate()",
@@ -133,7 +147,7 @@ class Ac02bAnalogContractTests(unittest.TestCase):
         """복구 실패가 조용히 상태를 버리거나 route를 재사용하지 않습니다."""
         runtime = (
             ROOT / "cores" / "arduino" / "internal" / "RuntimePeripheralRoute.cpp"
-        ).read_text(encoding="utf-8")
+        ).read_text(encoding="utf-8") + (ROOT / "cores/arduino/internal/RuntimePeripheralRouteRecovery.cpp").read_text(encoding="utf-8")
         adapter = (
             ROOT / "variants" / "nu54dk" / "pwm_runtime_routes.cpp"
         ).read_text(encoding="utf-8")
@@ -149,7 +163,8 @@ class Ac02bAnalogContractTests(unittest.TestCase):
         interrupt = (
             ROOT / "cores" / "arduino" / "wiring_interrupt.cpp"
         ).read_text(encoding="utf-8")
-        spi = (ROOT / "cores" / "arduino" / "SPI.cpp").read_text(encoding="utf-8")
+        spi = (ROOT / "cores" / "arduino" / "SPI.cpp").read_text(encoding="utf-8") + (ROOT / "cores/arduino/internal/spi/SpiZephyrBackend.cpp").read_text(encoding="utf-8")
+        digital_compact = " ".join(digital.split())
 
         for token in (
             "unwindActivation",
@@ -158,7 +173,7 @@ class Ac02bAnalogContractTests(unittest.TestCase):
             "pinctrl_route_installed_",
             "pm_reference_held_",
             "refreshCommittedPinCount",
-            "faulted_ = true",
+            "phase_ = Phase::faulted",
         ):
             self.assertIn(token, runtime)
         for token in ("bool fatal", "latchFatal", "state->fatal"):
@@ -174,10 +189,13 @@ class Ac02bAnalogContractTests(unittest.TestCase):
             "interrupt_recovery_pending",
             "isGpioPinHandoverFaulted",
             "atomic_get(&state->handover_faulted)",
-            "handover.phase = cleanup_failed ? PinHandoverPhase::faulted",
             "rollbackIoResources(ownership_lease)",
         ):
             self.assertIn(token, digital)
+        self.assertIn(
+            "handover.phase = cleanup_failed ? PinHandoverPhase::faulted",
+            digital_compact,
+        )
 
         self.assertIn("unwindActivation(prepared_count + 1U)", runtime)
         self.assertIn("PwmRuntimeSuspendedOutput", pwm_header)

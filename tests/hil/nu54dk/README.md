@@ -1,10 +1,24 @@
 # NU54DK HIL 시험
 
+현재 개발 상태·검증 범위·다음 작업은 [v0.4.0 TODO](<../../../00_Docs/TODO_v0.4.0.md>)에서 관리합니다.
+
+빠르게 찾기: [현재 S/U 결선](T13_PLAN.md) · [오류 복구](T13_RECOVERY.md) ·
+[기존 공개 System OFF 검증](<../../../00_Docs/04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>) ·
+[제외된 T13 System OFF 설계](T13_POWER.md) · [과거 T12 C 결선](COMMON_WIRING.md)
+
+S 합의 범위는 56 PASS와 System OFF 2건 제외로 정리 완료했습니다. 정상 S 36조건에는 C05 1시간 soak도 포함됩니다.
+UARTE00 4신호+GND 결선에서 정상 180초, RTS/CTS 200회와 TX/RX 취소 400회를 완료했습니다.
+S 종료 근거는 [113번](<../../../00_Docs/04_검증 기록/113_T13_S_범위_종료와_U_준비.md>),
+U 완료와 T13 종료는 [115번](<../../../00_Docs/04_검증 기록/115_T13_U_UART00_완료와_T13_종료.md>)을 확인합니다.
+
 이 디렉터리는 NU54DK 실물 보드가 필요한 host-side 시험만 관리합니다. 일반 host unit test나
 Arduino compile test와 분리하며, 장치가 없는 CI에서 PASS로 추정하지 않습니다.
 
 | 파일 | 역할 | 주요 fixture |
 | --- | --- | --- |
+| `v04_wiring_run.py` / `v04_wiring.py` | 고정 17신호의 양방향 LOW/해제 102회와 pulse/lease 자동 해제 | Fixture 501, 새 확인서·SWD 10 MHz, GPIO API PASS와 구별 |
+| `v04_t13_run.py` | exact S/U image의 지속 통신·고정 오류·STOP 판정 | S는 17신호, U는 UARTE00 net 11·13·15·16만 검사; U 기능은 normal/HWFC/cancel만 |
+| `v04_nojumper.py` | PWM·내부 ADC·TIMER·EGU/DPPI/PPIB·시간 함수의 exact SWD 명령/판정 | 두 지정 보드 USB/SWD, 보드 간 결선 해제, 94·95번 |
 | `m6_serial_echo.py` | pyOCD flash 후 UART READY·echo 검증 | NU54DK, CMSIS-DAP V2 UART |
 | `m7_i2c_pmic.py` | BQ25186 고정 ID register의 읽기 전용 I2C 검증 | 보드 내장 PMIC |
 | `m7_peripheral_hil.py` | SPI loopback·ADC·PWM token 검증 | 명시된 점퍼와 핀 fixture |
@@ -14,7 +28,7 @@ Arduino compile test와 분리하며, 장치가 없는 CI에서 PASS로 추정�
 | `m15_auto.py` | identity·uptime·GRTC callback·Settings·WDT 비-System-OFF 자동 검증 | 공식 Ubuntu CI artifact, NU54DK, CMSIS-DAP V2 UART |
 | `m15_system_off.py` | SWD 격리 뒤 timed GRTC→사용자 SW0 System OFF 결합 검증 | 공식 Ubuntu CI artifact, NU54DK, CMSIS-DAP V2 UART, debug-control SW1, 사용자 SW0 |
 | `ac01_gpio_hil.py` | P2 loopback GPIO·pulse·shift와 SW0 자기구동 level IRQ·callback mask 자동 검증 | NU54DK 한 대, 같은 보드 P2.5↔P2.6 점퍼 한 가닥, CMSIS-DAP V2 UART |
-| `ac02b_peripheral.py` | 동적 Serial1·Wire·SPI·PWM·ADC pair HIL과 exact 증적 생성 | NU54DK 두 대, 아래 4개 점퍼, 각 보드 USB/DAPLink UART |
+| `ac02b_peripheral.py` | 동적 Serial1·Wire·SPI·PWM·ADC pair HIL과 exact 증적 생성 | NU54DK 두 대, 아래 3개 점퍼, 각 보드 USB/DAPLink UART |
 | `m19_ble_gap.py` | GAP UUID/manufacturer filter·연결·재연결 자동 검증 | NU54DK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
 | `m20_ble_gatt.py` | 범용 GATT read/write/notify/indicate·재발견 자동 검증 | NU54DK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
 | `m21_ble_security.py` | pairing·bond 복원/삭제/repair와 BAS/DIS/HID protocol 자동 검증 | NU54DK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
@@ -30,6 +44,19 @@ Arduino compile test와 분리하며, 장치가 없는 CI에서 PASS로 추정�
 | `../../host/test_m21_ble_security_hil.py` | M21 persistence·old-key·RF nonce binding·profile parser 경계를 검증 | 없음 |
 
 ## 실행 원칙
+
+현재 T13은 [S/U 계획](T13_PLAN.md)의 전용 실행기를 사용합니다. 아래 M14~T12 절차는
+해당 기능을 검증한 고정 fixture 계약이며 현재 S 결선을 옛 fixture로 변경하라는 안내가 아닙니다.
+QDEC·시리얼 핸드오버 제외와 시간 기반 유지 확인 만료 폐기는 TODO의 최신 사용자 지시를 따릅니다.
+T13 S/U 실행기는 결선 유지 확인에 임의 만료 시간을 적용하지 않습니다. firmware 명령 lease,
+watchdog, exact UID/image 확인과 단절 뒤 fault latch는 별개의 실행 안전 경계로 계속 유지합니다.
+과거 T10~T12 fixture의 확인서 시한은 해당 역사 실행 계약이며 소급 변경하지 않습니다.
+
+T12 PWM capture의 초기 240조건은 [97번](<../../../00_Docs/04_검증 기록/97_T12_PWM_peer_capture_첫_240조건_검증.md>),
+공통 675조건과 추가 mode는 [100번](<../../../00_Docs/04_검증 기록/100_T12_공통_기능_묶음과_T13_조합_확정.md>)에
+기록했습니다. Load·DMA 길이·opcode별 상세 준비 과정은
+[정리 전 실행 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/0dda7f9dac30845e4fdb8f9bd28da22a906dcb9d/tests/hil/nu54dk/README.md)에
+보존합니다. 완료된 준비 계획을 현재 미실행 작업으로 다시 등록하지 않습니다.
 
 - 보드 target과 build manifest가 기대값과 일치해야 합니다.
 - 일반 upload 경로에서는 mass erase나 recover를 사용하지 않습니다.
@@ -372,3 +399,240 @@ SHA-256은 [M15 기준선](<../../../00_Docs/04_검증 기록/17_M15_NU54DK_Boar
 [M8 기준선](<../../../00_Docs/04_검증 기록/08_M8_업로드와_디버그_기준선.md>),
 [M14 기준선](<../../../00_Docs/04_검증 기록/16_M14_Core_API와_Variant_기준선.md>) 및
 [M15 기준선](<../../../00_Docs/04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)을 따릅니다.
+
+## v0.4.0 M24~M26 무배선 온보드 gate
+
+이 묶음은 외부 점퍼 없이 연결된 NU54DK 한 대와 DAP VCOM 두 포트를 사용합니다. 보드의
+debug-control `DISABLE_SWD`가 격리 위치이면 USB와 COM이 보이더라도 flash가 `No ACK`로 실패할 수
+있습니다. 사용자 버튼 SW1/P1.09와 혼동하지 말고 SWD 연결 상태를 먼저 확인합니다.
+
+| 순서 | Runner | 실기 판정 범위 |
+| --- | --- | --- |
+| 1 | `m24_uarte_onboard.py` | UARTE20/21/22/30의 DAP VCOM 32-byte DMA 왕복 |
+| 2 | `m24_twim_onboard.py` | TWIM20/21/22의 BQ25186 MASK_ID read-only |
+| 3 | `m25_onboard.py` | 내부 VDD SAADC, EGU→DPPI→TIMER event 경로 |
+| 4 | `m26_onboard.py` | TEMP, WDT30 configure/start/feed·의도한 reset과 reset cause |
+
+먼저 [Windows 개발환경](<../../../00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md>)의 NCS 환경을
+적용하고 **현재 clean commit**에서 전체 `v0.4.0` group을 새 짧은 경로에 build합니다. 다른 commit의
+기존 image는 runner가 거부하므로 예전 build root를 재사용하지 않습니다.
+
+```powershell
+$CoreRoot = (Get-Location).Path
+$Python = 'C:\ncs\toolchains\dcbdc366a1\opt\bin\python.exe'
+$PyOcd = 'C:\ncs\toolchains\dcbdc366a1\opt\bin\Scripts\pyocd.exe'
+$BuildRoot = 'C:\nb\01' # 전체 8자 이하, 아직 없는 하위 경로
+$EvidenceRoot = Join-Path $env:USERPROFILE 'Documents\NU54DK-evidence\v04-run01'
+$ProbeId = '<시험할 CMSIS-DAP UID>'
+
+if ((Get-Command python.exe).Source -ne $Python) {
+  throw 'NCS environment is required: pyocd.exe must select the bundled Python'
+}
+& $Python -I -c 'import sys, pyocd; print(sys.executable); print(pyocd.__version__, pyocd.__file__)'
+
+& $Python tools\ci\run_zephyr_build.py `
+  --workspace C:\ncs\v3.4.0 --outdir $BuildRoot --group v0.4.0 --jobs 4
+if ($LASTEXITCODE -ne 0) { throw 'v0.4.0 build failed' }
+
+$Runners = @('m24_uarte_onboard', 'm24_twim_onboard', 'm25_onboard', 'm26_onboard')
+foreach ($Runner in $Runners) {
+  & $Python "tests\hil\nu54dk\$Runner.py" `
+    --repository $CoreRoot --build-root $BuildRoot --probe-id $ProbeId --pyocd $PyOcd `
+    --evidence "$EvidenceRoot\$Runner.json"
+  if ($LASTEXITCODE -ne 0) { throw "$Runner failed; later gates were not run" }
+}
+```
+
+각 runner는 시작 시 clean source·board revision과 HEX hash를 기록하고 exact UID를 선택하며 mass erase/recover를
+사용하지 않습니다. 실패하면 해당 시점에서 멈추며, 응답 없는 보드에서 PASS를 생성하지 않습니다.
+Flash 종료 시에는 자동 reset/resume을 금지하고, 같은 probe를 다시 연결해 CPU reset·halt를 확인한
+뒤 DAP target TX P0.00·P1.04가 reset 입력인지 확인하고 내부 pull-up으로 유휴 HIGH를 준비합니다.
+고정 nRF54L15의 PIN_CNF에서 PULL 필드만 변경하며 출력 방향·다른 pin 설정은 바꾸지 않습니다.
+입력 조건이나 readback이 다르면 CPU를 resume하지 않습니다. 활성 UART는 driver가 TX 출력을
+설정하고, 비선택 UART 입력은 bias를 유지하여 host가 두 VCOM에 보내는 동안 floating RX에
+예상 밖 byte가 들어오는 것을 막습니다. 변경 전·후 PIN_CNF는 controlled-start evidence에 남습니다.
+이후 VCOM 두 포트의 초기 buffer를 비우고 명시적으로 resume합니다. 따라서 초기 reset transient는
+앱이 READY를 보내기 전에만 제거됩니다. 시작 이후의 READY·측정 결과는 잡음을 허용하지 않습니다.
+이 묶음의 PASS를 외부 SPI/TWIS·analog 정확도·audio·encoder·동시성·전력 검증으로 확대하지 않습니다.
+
+TWIM과 M25 firmware는 유효 command 하나당 측정 결과 하나만 보내고 대기합니다. 결과에 다음
+READY가 붙어 USB read 단위에 따라 성공·실패가 달라지지 않도록 한 flash당 단발 시험으로 합니다.
+호스트는 완전한 frame 뒤에도 50 ms를 관찰하여 추가 byte를 거부합니다.
+
+M26 protocol v2는 `READY → command → AR26 → WDT reset → RESET_READY → result request → NU26`
+순서를 사용합니다. UART가 재초기화되기 전 reset 경계에서 transient byte가 관측됐으므로,
+**AR26 검증 이후의 예상 reset 구간에서만** 최대 64바이트 prefix와 정확한 RESET_READY를
+구분합니다. Prefix 원문·길이, 선택 VCOM, reset READY 대기 시간을 evidence schema v2에 남깁니다.
+RESET_READY는 다른 VCOM·다른 marker·중복·후행 byte를 허용하지 않으며, 준비 신호 뒤 별도 request에
+대한 NU26 결과는 여전히 정확한 32바이트·checksum·watchdog reset bit·retained TEMP를 요구합니다.
+초기 READY, AR26, NU26에 잡음을 붙이거나 과거 protocol v1 진단을 새 PASS로 바꿀 수 없습니다.
+이 검증은 reset 중 UART 신호가 깨끗하다는 전기적 보증을 포함하지 않습니다.
+
+M25의 수동 SAADC 모드에서는 `start()`가 DMA를 준비하고, `ready` event 이후 `sample()`이 실제
+변환을 요청합니다. `stop_timeout`이면 lease는 유지되며 `stop()`을 재시도해야 합니다. 내부 VDD
+raw code를 교정된 전압이나 외부 채널 정확도 결과로 해석하지 않습니다.
+
+현재 온보드 PASS와 exact JSON은 [교정·실기 재검증](<../../../00_Docs/04_검증 기록/41_M24_M26_온보드_protocol_교정과_실기_재검증.md>)을,
+최종 release 절차의 이력은 [M27 자동 준비·HOLD 기록](<../../../00_Docs/04_검증 기록/39_M27_v0.4.0_rc1_자동_준비와_HOLD.md>)을 따릅니다.
+
+## v0.4.0 두 보드 기능 fixture의 완료 기준
+
+2026-09-04 [코어 기능 검증 범위 합의](<../../../00_Docs/04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에
+따라 로직 분석기·오실로스코프·교정 전압원·실제 마이크/코덱/엔코더는 필수 준비물이 아닙니다.
+두 NU54DK의 승인 배선과 peer/loopback·합성 신호·capture를 사용하되 실제 data path와 기대
+sample/frame/count, DMA·복구·허용 동시성·soak는 반드시 검증합니다. 필요한 pull-up 등 수동 부품과
+전압·공통 GND·DAP UART switch·출력 충돌 확인은 생략하지 않습니다.
+
+PDM/I2S와 Analog 기능 실기는 T12 기록에 source별로 완료됐고 QDEC는 알려진 문제를 보존한 채
+사용자가 검증 종료를 결정했습니다. 새 source의 준비·build를 새 실기 PASS로 간주하지 않습니다.
+신호 생성 또는 수신 실패는 실제 실패로 기록합니다. 정밀 정확도·jitter·전력·음질·부품별 호환성은 `범위 밖·미측정`으로
+구분하며 코어 기능 PASS로부터 추정하지 않습니다.
+
+### 외부 UART/SPI/TWI 고정 fixture 계약
+
+[v04_fixtures.json](v04_fixtures.json)은 보드 소유자가 수기로 확정한
+[P2/P4 커넥터 핀맵](<../../../00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>)과
+[기계 판독 JSON](nu54dk_connector_pinmap.json)의 **커넥터 이름/핀 번호/GPIO net**을
+사용하는 준비용 목록입니다. 화면상 net label 위치를 다시 추정해 핀 번호를 이동하지 않습니다.
+`P2` 커넥터의 9/10/11/12번은 각각 GPIO P1.7/6/5/4입니다.
+GPIO P2.4/5는 같은 커넥터의 17/19번입니다. GPIO 포트 이름을 커넥터 번호로 읽지 않습니다.
+GPIO P2.6~10, PMIC I2C·INT, VBAT divider, LFXO에는 이 UART/SPI/TWI 시험을 연결하지 않습니다.
+`P2-27`은 SWDCLK, `P2-28`은 SWDIO이며 일반 fixture 신호로 사용하지 않습니다.
+
+새 `fixture_hil.cpp`는 고정된 UART 101/102/103, SPI 201/202/203과 TWI 301 경로만 선택합니다. 외부 명령은
+명시적인 fixture 개정·확인값·controller role 없이는 거부되며, 실행 허가는 10초 뒤 만료됩니다.
+STOP 미증명은 fault latch와 자원 보존으로 남습니다. 활성 외부 시험 동안 온보드 UART/PMIC
+명령은 거부하고, 한 번에 한 controller만 생성합니다. 물리 스위치 감지는 하지 않습니다.
+
+[v04_fixture.py](v04_fixture.py)는 역할·UID/image hash·기존 30분 확인서 계약을 검사하고,
+UART 135-vector, SPI 1,513-vector, TWI 328-vector를 준비합니다. UART는 단일·이중 RX buffer,
+parity와 RTS/CTS를 포함하며 SPI/TWI controller는 동기·비동기 전송, peripheral/target은 단일·이중
+buffer를 구분합니다. RX는 SWD mailbox로
+전 바이트를 읽어 반대편의 독립 패턴 또는 ORC와 대조합니다. cleanup 기록은 기능 PASS와 분리합니다.
+`v04_pair.py`는 계속 **온보드 전용**이며, 외부 시험은 별도 `v04_fixture_run.py`로 분리했습니다.
+외부 실행기는 기본 preflight만 수행하고, `--execute-fixture`·별도 사용자 confirmation·새 evidence
+경로가 모두 있어야 두 보드를 제어합니다. 같은 exact-boot helper로 두 role image를 시작하고
+활성 session을 함께 유지합니다. RTS/CTS vector 하나는 receiver RX를 100ms 늦게 열어 sender TX가
+완료되지 않는지 먼저 확인한 뒤 재개합니다. 8N1 sender/8E1 receiver와 1ms LOW generator로
+parity/framing·break 오류 및 bounded STOP을 검사합니다. SPI는 모든 대상 instance에서 표현 가능한
+2/4/8MHz를 사용하며 2MHz 1,024-byte 전송 취소,
+TWI는 미등록 `0x44` NACK와 100kHz 256-byte 전송 취소 뒤 bounded STOP을 준비합니다.
+각 오류·취소 직후 같은 lease에서 32-byte 정상 전송을 다시 수행해 재시작도 별도로 판정합니다.
+
+pyOCD flash와 이후 mailbox session의 SWD clock은 `--swd-frequency-hz`로 함께 지정합니다.
+기본값은 1,000,000 Hz입니다. CMSIS-DAP sector erase timeout이 재현되면 먼저 같은 UID를
+read-only로 확인하고, 자동 recover나 mass erase 없이 `--swd-frequency-hz 100000`처럼 낮출 수
+있습니다. 이 값은 UART/SPI/TWI bus clock이나 시험 vector 속도를 변경하지 않으며 evidence의
+top-level과 role별 flash 기록에 남습니다.
+TWI 추가 두 vector는 peer가 SDA를 LOW로 고정한 동안 복구 실패, 해제 뒤 `recoverBus()` 성공과
+32-byte 정상 전송, TWIS buffer를 5ms 늦게 제공하는 실제 clock stretch 뒤 정상 완료를 판정합니다.
+`buffer_needed`가 먼저 발생한 경우 `queueBuffers()`는 대기 중인 READ/WRITE 요청을 식별해
+`nrfx_twis_tx_prepare()` 또는 `nrfx_twis_rx_prepare()`를 호출하고, 성공한 buffer를 DMA 소유로
+전환한 뒤 clock stretch를 해제합니다. Buffer 방향이 맞지 않으면 전송을 방치하지 않고 거부합니다.
+SPI fixture 201의 role 1에는 1,024-byte SPIM00 비동기 전송 중 온보드 TWIM22 PMIC read를
+수행하는 허용 동시성 case가 있습니다. 현재 T13의 허용 조합과 합의된 180/900/3600초 기준은
+[T13 계획](T13_PLAN.md)을 따릅니다. 아래 일반 campaign의 7,200초 상한은 현재 필수 시험 시간이 아닙니다.
+TWI 301은 target 역할의 TWIS가 SDA/SCL 내부 pull-up을 명시적으로 활성화합니다. 외부 pull-up 저항과
+두 보드 전원 rail 연결은 사용하지 않습니다. 확인 JSON의 `pullups_match_catalog`는 외부 pull-up과
+전원 rail 연결이 없다는 사용자 확인을 포함하며, 참이 아니면 실행을 거부합니다. 내부 pull-up은 외부
+2.2 kΩ 저항보다 약하므로 1MHz 통과는 짧은 fixture 배선의 기능 결과일 뿐 rise-time·신호 품질 또는
+Fast-mode Plus 전기 규격 보증이 아닙니다. 이 절은 T10 전 실행 권한이 아닙니다.
+preflight JSON에는 현재 source·UID·image hash에 묶인 `confirmation_template`이 함께 출력됩니다.
+모든 안전 조건은 `false`, 시각은 `0`, 확인자는 빈 문자열로 생성되므로 실제 연결을 확인해 채우기
+전에는 실행 승인이 되지 않습니다.
+
+Fixture 101은 exact `2542a01`에서 양방향 UARTE data 1,620건과 예상 오류 24건을 통과했습니다.
+세부 결선·결함 교정·100 kHz SWD 제어·증거 hash는
+[Fixture 101 실기 기록](<../../../00_Docs/04_검증 기록/44_M24_Fixture_101_UART_실기_검증.md>)에
+보존합니다. Fixture 102는 exact `ff3423e`에서 UARTE30 P0↔UARTE20/21/22 P1 양방향 data
+810건과 예상 오류 12건을 통과했으며 [Fixture 102 실기 기록](<../../../00_Docs/04_검증 기록/45_M24_Fixture_102_UART_실기_검증.md>)에
+보존합니다. Fixture 103은 exact `b3c689b`에서 UARTE20/21/22 P1↔P1 전 조합 양방향 data
+2,430건과 예상 오류 36건을 통과했습니다. 중간 `FRAMING` 오류와 축소 재현·최종 전체 PASS의
+구분은 [Fixture 103 실기 기록](<../../../00_Docs/04_검증 기록/46_M24_Fixture_103_UART_실기_검증.md>)에
+보존합니다. 각 결과는 해당 source의 단독 기능 증거입니다. 이후 UART/SPI/TWI 일곱 묶음의 current-source
+회귀 완료는 [67~73번 기록](<../../../00_Docs/04_검증 기록/README.md>)에서 확인합니다.
+
+두 번째 보드 COM8/P0 DAP CTS 고정에 대해 2026-09-05 사용자가 HW 엔지니어의 납땜 이슈
+진단을 전달했습니다. 정상 DUT의 RTS/CTS 결과는 유지하며, 해당 peer 경로는 FAIL 기록을 보존하고
+반복 실행을 중단합니다. 이를 전체 코어 RTS/CTS 미지원 또는 다른 USB 문제의 원인으로 일반화하지 않습니다.
+
+QDEC의 계획된 2/10ms 상태 간격에는 nrfx 기본 16384us sampling이 너무 느립니다. 후보 API에
+`sample_period_us`·`led_pre_us`·`report_events`를 추가하고 기존 기본값은 보존했습니다.
+준비용 `v04_qdec.py`는 256us sampling에서 A/B `00→01→11→10→00`을 +4, 역순을 -4로
+판정하고 대각 전이를 별도로 셉니다. 자동 report는 누산기를 비우므로 수동 `read()`와 같은 구간을
+중복 합산하지 않습니다. PWM20/21/22가 P1.14/P1.10에 quadrature sequence를 만들고 QDEC20/21이
+격리된 P1.4/P1.6에서 받는 firmware와 runner를 준비했습니다. 이 oracle과 build PASS는 QDEC 실기
+PASS가 아닙니다.
+
+### Analog·stream 합성 신호 고정 fixture 계약
+
+`v04_signal_run.py`는 기본적으로 preflight만 출력합니다. `--execute-fixture`, 현재 source·두 UID·
+두 image hash에 묶인 기존 30분 confirmation, 새 evidence 경로가 모두 있어야 flash와 외부 출력을
+시도합니다. fixture 401~408과 420은 회로 안전상 peer인 role 2만 generator가 될 수 있습니다. 430/440은
+두 role을 번갈아 clock/generator로 검사합니다.
+
+| ID | 기능 | 전원 분리 상태에서 연결할 신호 | 판정 범위 |
+| --- | --- | --- | --- |
+| 401~404 | PWM→SAADC | peer P4.12(P1.14) → DUT P2.12/11/10/9의 P1.4/AIN0~P1.7/AIN3 중 해당 한 선, GND↔GND | PWM20/21/22 channel 0~3, AIN0~3, 32/256 sample과 DMA 길이 |
+| 405 | 오픈드레인→SAADC | B P1.14 → A P1.11/AIN4, GND↔GND | PMIC_INT 공유 입력의 LOW/해제/LOW·32/256 sample·단일/이중 DMA·GPIO readback |
+| 406 | 입력 바이어스→SAADC | B P1.14 → A P1.12/AIN5, GND↔GND | VBAT_MON/SB4·100nF 공유 입력; INPUT pull-down/up/down·25ms 정착·12 vector |
+| 407 | 입력 바이어스→SAADC | B P1.14 → A P1.13/AIN6, GND↔GND | 버튼 미누름; INPUT pull-down/up/down·25ms 정착·12 vector |
+| 408 | PWM→SAADC | peer P4.12(P1.14) → DUT P4.12(P1.14/AIN7), GND↔GND | 안전한 LED buffer 입력의 AIN7과 PWM channel 0~3 |
+| 420 | PWM→QDEC | peer P4.12(P1.14) → DUT P2.12(P1.4/A), peer P4.8(P1.10) → DUT P2.10(P1.6/B), GND↔GND | PWM20/21/22×QDEC20/21, 방향·debounce·count |
+| 430 | I2S | P1.4 SCK↔SCK, P1.5 LRCK↔LRCK, P1.6↔상대 P1.7 두 선 교차, GND↔GND | master/slave, 16/48kHz, 8/16/24/32-bit, channel·DMA packing |
+| 440 | PDM | receiver P1.4 CLK→generator P1.5 SCK, receiver P1.6 DATA←generator P1.7 MISO, receiver P1.5 gate→generator P1.4 CSN, GND↔GND | PDM20/21, mono/stereo edge, 25/50/75% density 순서·channel 분리 |
+
+401~404/408/420의 peer P1.14/P1.10은 온보드 LED buffer 입력에도 연결되어 있으나 MCU 출력끼리 맞물리지
+않는 단방향 경로입니다. DUT의 P1.4~7과 403/404 양쪽 P1.4~7을 쓰려면 두 보드 debug-control의
+`DISABLE_UART`를 DAP UART 분리 상태로 유지해야 합니다. `DISABLE_SWD`는 SWD 연결 상태로 둡니다.
+fixture를 바꿀 때 두 USB 전원을 먼저 분리하고, 표에 없는 전원·신호선은 연결하지 않습니다.
+AIN4 P1.11은 **SB1→PMIC_INT→BQ25186 /INT**와 공유합니다(원본 회로도 1·3쪽). 405는 B P1.14를
+S0D1·내부 pull-up으로 구성해 LOW 또는 해제만 출력합니다. SB1·PMIC 설정 변경과 강한 HIGH 출력은 없습니다.
+SB1 연결 시 R3 10kΩ도 pull-up에 참여하나 실제 SB1 상태를 추정하지 않습니다. LOW raw는 -256~256,
+해제 raw는 -256~4095 안에서 95% 이상 >256 및 median >256이어야 합니다. 해제 단계에는 PMIC의 짧은
+interrupt LOW를 허용하며 정확한 전압·PMIC 동작 검증으로 확대하지 않습니다. 시작 전 10ms 정착,
+명령 38의 실제 GPIO 설정과 전체 ADC sample·hash를 보존하고 양쪽 cleanup 시 B를 먼저 입력으로 해제합니다.
+AIN5 P1.12는 SB4→VBAT_MON→R8 470kΩ/VBAT·R11 1MΩ/GND·C12 100nF와 공유합니다.
+406은 B P1.14의 **INPUT 내부 pull-down/up/down**으로 필터를 충방전하며 출력 드라이버는 활성화하지 않습니다.
+25ms 정착 후 모든 LOW sample이 -256~512, 모든 HIGH sample이 1024 초과~4095여야 PASS입니다.
+GPIO raw PIN_CNF mask 0xF0F는 LOW 0x4/HIGH 0xC, 종료 no-pull 입력은 0이어야 합니다.
+SB4·PMIC 설정을 변경하지 않으며 실제 배터리 전압이나 SB4 연결 상태를 측정한 것으로 취급하지 않습니다.
+AIN6 P1.13은 SW1 신호(버튼 부품 SW2)와 공유하며 누르면 GND로 연결됩니다(회로도 1·8쪽).
+407은 버튼을 누르지 않고 406과 같은 B P1.14 INPUT 내부 pull-down/up/down·25ms 정착 및
+LOW/HIGH 전 sample·GPIO raw INPUT·DMA·cleanup 판정을 사용합니다. 버튼 자체·debounce·wake 시험은 아닙니다.
+**405→406→407→408 모두 필수**이며 준비와 각 ID의 실제 PASS는 구분합니다.
+
+PDM source는 receiver가 만든 MHz clock을 SPIS21 EasyDMA로 추종하므로 software bit-bang을 기능
+근거로 사용하지 않습니다. mono density 평균은 25<50<75 순서를, stereo는 교대 sample channel의
+평균 차이를 검사합니다. I2S는 양쪽 독립 pattern을 sample width/channel mask로 대조합니다. 실제
+마이크·코덱·엔코더 호환성과 음질은 이 fixture의 범위가 아닙니다.
+
+405·406·407은 각각 sample 길이 2 × 단일/이중 buffer 2 × LOW/HIGH/LOW 3의 **12 vector·2,592 samples**입니다. 405는 오픈드레인, 406·407은 입력 바이어스 방식입니다.
+401~404/408 Analog fixture는 각 ID마다 PWM 3 instance × channel slot 4 × sample 길이 2 × 단일/이중 buffer로
+48개 vector를 실행합니다. PDM은 instance 2 × sample 길이 2 × density 3 × mono/stereo 2 × edge 2 ×
+단일/이중 buffer 2의 96개 vector이며, I2S도 두 rate·네 width·세 channel mode·두 길이·단일/이중
+buffer의 96개 vector입니다. 수치는 준비된 실행 경우의 수이고 실기 PASS 수가 아닙니다.
+
+`v04_campaign.py`는 반복 횟수를 1~100회, 한 연속 soak를 최대 7,200초로 제한하고 1~60초 간격의
+progress를 journal에 남깁니다. 중단된 실행은 `interrupted`이며 다음 실행에 경과 시간을 합산하지
+않습니다. UART/SPI/TWI와 signal CLI의 `--repetitions`, `--duration-seconds`,
+`--progress-interval-seconds`가 이 공통 계약을 사용합니다. 단독 기능 실기 PASS 전에는 soak를
+시작하지 않으며, 동시성은 해당 fixture 조합을 별도로 승인한 뒤 수행합니다.
+
+R00~R13 이후 exact 154324c의 current-source Fixture 101은 SWD 10 MHz에서 데이터 1,620개·예상 오류 24개를 통과했습니다. [67번 기록](<../../../00_Docs/04_검증 기록/67_T11_Fixture_101_current_source_UART_회귀.md>)에 exact 증거를 보존합니다. 이 단일 결과를 전체 T11/T12/T13 PASS로 확대하지 않습니다. 후속 T11·T12 완료와 T13 잔여는 TODO가 기준입니다.
+
+Fixture 440의 `--pdm-continuous`는 4개 안정화 + 100개 측정 버퍼를 전송 중단 없이 수신한다. 수신기 gate HIGH를 신호원보다 먼저 준비하며,
+opcode 39의 8-word 기록은 순서·slot·sample 수·좌우 합계·최솟값/최댓값·FNV다. 네 DMA slot의 전후 canary와 256-sample buffer
+뒤 미사용 영역을 검사한다. 첫 4개는 평균에서 제외한다. 기본 모드는 기존 1/2 buffer와 전체 PCM 원본 판정을 유지한다. 연속 모드는 장치 통계이며 전체 PCM
+export가 아니다. Stereo 25/50 selector는 같은 0/100% edge pattern, 75 selector는 반전이며 실제 stereo 25/50/75% 발생
+보증은 아니다.
+
+
+### T13 UART 첫 오류 진단
+
+`CONFIG_NUCODE_T13_UART_TRACE=y`는 S/U HIL의 별도 진단 빌드에서만 선택합니다. 기본은 비활성이고
+power image에는 적용하지 않습니다. 실제 nrfx callback·RX buffer 등록 전후의64건 이력을 RAM에
+남기며 SDK·공개 API를 수정하지 않습니다. exact ELF에서 `v04_uart_trace`와 count 주소를 확인하고,
+CPU 정지 뒤 `v04_t13_uart_trace.decode()`로 미게시·잘린·오래된 이력을 거부합니다.
+하드웨어 감시점의 halt와 이력 기록의 IRQ 지연은 정상 실행 시간에 영향을 줄 수 있으므로
+진단을 안정성 PASS에 합산하지 않습니다. 실기에는 기존 UID·10MHz·결선 확인·배타 lock·양쪽 STOP 절차가 그대로 필요합니다.

@@ -3,10 +3,10 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | FW-M15-BOARD-SYSTEM-001 |
-| 문서 개정 | 1.7 |
-| 문서 상태 | `v0.2.0` 정식 계약 |
-| 적용 제품 버전 | `v0.2.0` |
-| 최종 갱신일 | 2026-09-01 |
+| 문서 개정 | 2.1 |
+| 문서 상태 | `v0.3.0` 정식 계약 |
+| 적용 제품 버전 | `v0.3.0` |
+| 최종 갱신일 | 2026-09-10 |
 | 작성자 | Quantum / NUCODE |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 기준 보드 | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
@@ -15,7 +15,7 @@
 
 ## 1. 목적과 범위
 
-`v0.2.0`은 NU54DK에 종속된 board identity, reset, watchdog, GRTC, 내부 settings 저장소,
+`v0.2.0`부터 NU54DK에 종속된 board identity, reset, watchdog, GRTC, 내부 settings 저장소,
 System OFF와 BQ25186 전원 관리 기능을 `NUCODE_NU54DK` Arduino library 안에 캡슐화한다.
 일반 사용자는 `prj.conf`나 Devicetree overlay를 직접 편집하지 않고 `<NUCODE_NU54DK.h>`와
 전역 객체 `NU54DK`를 사용한다.
@@ -71,7 +71,7 @@ NU54DK.boardModel();
 | `boardTarget()` | build에 사용한 Zephyr board target |
 | `socName()` | build의 SoC 이름 |
 | `ncsVersion()` / `zephyrVersion()` | 고정 compatibility identity |
-| `coreVersion()` | Core source의 identity. 현재 stable package metadata는 `0.2.0`이지만 구현 반환값은 `0.2.0-dev`로 남아 있어 배포 버전의 단일 기준으로 사용하지 않음 |
+| `coreVersion()` | 구현은 역사적 문자열 `0.2.0-dev`를 반환하므로 배포 identity로 사용하지 않음; 설치 version과 release manifest를 기준으로 확인 |
 | `deviceId()` | `hwinfo_get_device_id()`의 raw 값을 16진 문자열로 복사 |
 | `resetReport()` | reset cause와 하드웨어 지원 mask를 함께 반환 |
 | `clearResetCause()` | 누적 reset cause latch 제거 |
@@ -117,7 +117,7 @@ Arduino API가 같더라도 adapter를 다시 검토하고 target 검증을 수�
 | 손상 처리 | 자동 erase를 강제하는 `SETTINGS_ZMS_FORCE_MOUNT` 사용 안 함 |
 
 이 API는 EEPROM byte 주소 호환층이나 일반 filesystem이 아니다. Flash wear, 전원 차단 시점과
-제품별 데이터 migration은 Sketch가 별도로 설계해야 한다. `v0.3.0-rc.3` 후보의 AC-03은 같은
+제품별 데이터 migration은 Sketch가 별도로 설계해야 한다. `v0.3.0`의 AC-03은 같은
 Settings/ZMS에 독립 `arduino/eeprom` record를 두는 1024-byte EEPROM facade와 별도
 `0x16c000..0x174000` 32 KiB LittleFS를 구현했다. 두 facade의 API·파괴적 복구·검증 경계는
 [Arduino Storage API](./10_Arduino_Storage_API.md)가 소유하며, RC 검증 결과를 stable `v0.2.0`
@@ -144,6 +144,11 @@ Arduino 사용자 버튼과 다른 부품이다. GRTC timed wake와 사용자 �
 Exact image, reset cause, 시간, transcript와 commit은
 [M15 NU54DK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)만
 소유한다. GRTC alarm callback 성공을 System OFF wake 성공으로 확대하지 않는다.
+
+v0.4.0 T13에 추가한 UART DMA 정지 후 peer 제어 timer/GPIO System OFF 2건은 사용자 결정으로
+필수 범위에서 제외했다. 이 결정은 위 M15 공개 BUTTON/TIMER API의 기존 실기 PASS를 취소하거나,
+추가 T13 시험을 통과한 것으로 바꾸지 않는다. 범위 결정은
+[113번 S 종료 기록](<../04_검증 기록/113_T13_S_범위_종료와_U_준비.md>)을 따른다.
 
 ## 9. BQ25186 PMIC 안전 경계
 
@@ -261,6 +266,6 @@ PMIC write API의 존재나 software semantic test를 전기적 안전성 PASS�
 PMIC 전기 HIL은 승인된 범위 제외이며 해당 API를 전기적으로 검증된 완전 지원으로 표시하지
 않는다. `v0.3.0`의 AC-01 자동 검증과 M19·M20·M21 구현·검증은 완료됐으며 Board/System 계약은
 이 BLE 단계들의 변경 대상이 아니다. 완료된 AC-03 storage facade는 `nucode/` namespace,
-BLE bond와 고정 partition 소유권을 깨지 않는 회귀 증거를 제공한다. 현재 개발 상태와
-검증 링크는 [v0.3.0 마일스톤](<../01_아두이노 코어 설계/07_v0.3.0_구현_마일스톤.md>)에서
-관리한다.
+BLE bond와 고정 partition 소유권을 깨지 않는 회귀 증거를 제공한다.
+Stable 완료 근거는 [v0.3.0 마일스톤](<../01_아두이노 코어 설계/07_v0.3.0_구현_마일스톤.md>),
+현재 개발 상태는 [v0.4.0 TODO](../TODO_v0.4.0.md)에서 관리한다.

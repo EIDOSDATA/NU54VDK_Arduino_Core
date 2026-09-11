@@ -57,6 +57,19 @@ PUBLISHED_STABLE_ROOT_INDEX_IDENTITIES = {
         1877,
         "5ae7fbe13f71c52950879064685694cf4b062557572f187e81476639724e5344",
     ),
+    "0.3.0": (
+        2630,
+        "14fe2eb10b4dd77a219d48060c32c21bdd97370f6d6f8be699d9118f8973e007",
+    ),
+    ## @brief 소유자가 승인한 구버전 공급 종료 후 catalog의 exact byte입니다.
+    "retirement-2026-09-08": (
+        1126,
+        "97e842248772d1e19b4649574008b24b405bde092c2f9df98d115dc65b2f5b57",
+    ),
+    "0.4.0": (
+        1879,
+        "522f6715389d34887f4087b4e37dd2d0659d680fa119a9558200d7040514de25",
+    ),
 }
 STABLE_SOURCE_PATHS = (
     EXPECTED_STABLE_INDEX_FILENAME,
@@ -341,7 +354,13 @@ def assert_safe_output(repo_root: Path, output_dir: Path) -> None:
 ## @brief stable index와 package stable map source의 byte identity를 고정합니다.
 def stable_source_snapshot(repo_root: Path) -> dict[str, str]:
     result: dict[str, str] = {}
-    for relative in STABLE_SOURCE_PATHS:
+    source_paths = list(STABLE_SOURCE_PATHS)
+    implementation = repo_root / "packaging/boards-manager/nu54_package_impl"
+    source_paths.extend(
+        path.relative_to(repo_root).as_posix()
+        for path in sorted(implementation.glob("*.py"))
+    )
+    for relative in source_paths:
         path = repo_root / relative
         if not path.is_file():
             raise M18Error(f"stable 보호 대상 파일이 없습니다: {relative}")

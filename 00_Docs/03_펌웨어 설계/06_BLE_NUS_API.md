@@ -3,10 +3,10 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | FW-M16-BLE-NUS-001 |
-| 문서 개정 | 1.3 |
-| 문서 상태 | `v0.2.0` 정식 NUS 계약 / `v0.3.0` 회귀 경계 |
-| 적용 제품 버전 | `v0.2.0` 정식 / `v0.3.0` 개발 |
-| 최종 갱신일 | 2026-09-01 |
+| 문서 개정 | 2.0 |
+| 문서 상태 | `v0.3.0` 정식 NUS 계약 |
+| 적용 제품 버전 | `v0.3.0` stable |
+| 최종 갱신일 | 2026-09-03 |
 | 작성자 | Quantum / NUCODE |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 기준 보드 | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
@@ -34,7 +34,7 @@
 정식 `v0.2.0` 구현은 임의 GATT service/characteristic 생성, GATT read, indication, bonding,
 SMP와 HID를 Arduino wrapper로 제공하지 않는다. 고급 사용자는 같은 Full Zephyr image에서
 Zephyr/NCS 공개 `bt_*` API를 직접 사용할 수 있으며, 이를 M16 wrapper가 가로막지 않는다.
-`v0.3.0` 개발 트리의 후속 BLE API는 아래 10절에서 별도로 구분한다.
+`v0.3.0`에서 추가된 후속 BLE API는 아래 10절에서 별도로 구분한다.
 
 ## 2. 구성과 소유권
 
@@ -94,14 +94,15 @@ Build Adapter는 Arduino source discovery에서 `<NUCODE_BLE.h>`를 찾고 featu
 | `beginCentral()` | Bluetooth/NUS client를 준비하고 Central 역할 선택 |
 | `scanForNus(exact_name)` | exact local name을 active scan하고 NUS peer에 자동 연결 |
 | `disconnect()` | 현재 연결을 비동기로 종료; 자동 재광고/재검색은 유지 |
-| `end()` | 광고·검색·자동 재시작을 중단하고 active connection의 종료를 요청 |
+| `end()` | 광고·검색·자동 재시작을 중단하고 pending/active connection의 종료를 요청 |
 
 한 image의 전역 `BLESerial`은 한 시점에 Peripheral 또는 Central 역할 하나만 가진다. 역할을
 중복 시작하거나 잘못된 역할의 API를 호출하면 명시적 오류로 실패한다. Bluetooth stack과 NUS
 module은 image 수명 동안 한 번만 초기화하며 `end()`는 radio 동작과 role lifecycle을 끝내지만
-Zephyr Bluetooth stack 자체를 unload하지 않는다. Scan callback에서 만든 `pending_connection`은
-현재 `end()`가 취소하지 않으므로 연결 시도 중 호출하면 종료 뒤 연결이 성립할 수 있다. 완전한
-비동기 연결 취소까지 보장하는 API로 해석하지 않는다.
+Zephyr Bluetooth stack 자체를 unload하지 않는다. `v0.3.0`의 `end()`는 scan callback이 만든
+`pending_connection`도 분리하여 disconnect를 요청하고 참조를 반환한다. Pending/active 연결이 있으면
+recycle/종료 처리가 끝날 때까지 facade 소유권을 유지한다. 호출 반환 자체가 모든 비동기 종료의 완료를 뜻하지는 않는다.
+이 동작은 고정 [v0.3.0 구현](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/v0.3.0/libraries/NUCODE_BLE/src/NUCODE_BLE.cpp)의 `NusSerial::end()` 기준이다.
 
 ### 4.2 상태와 event
 
@@ -197,18 +198,18 @@ Exact payload, 반복 횟수, image, build record, UART transcript와 evidence d
 resolver, host/target 계약과 두 보드 HIL을 완료했다. 동적 GATT, read, indication, bonding과
 SMP는 이 완료 범위에 포함되지 않는다.
 
-`v0.3.0` 개발 트리에서는 M19 BLE Core/GAP과 M20 범용 GATT가 exact commit
+`v0.3.0`에서는 M19 BLE Core/GAP과 M20 범용 GATT가 exact commit
 `0103a8434ac205a953c981385ae26a2a64aeeccc`의 두 보드 HIL을 통과했다. 두 단계의 host/target 계약은
 기존 NUS API, feature ID와 build bundle parity를 유지한다. M19/M20 exact HIL은 GAP/GATT 검증이며
 M16 NUS 두 보드 RF HIL을 재실행한 증거로 확대하지 않는다. Pairing·bonding·BAS/DIS·HID는 공통 lifecycle을
 재사용하는 별도 `NUCODE_BLE_Security` library의 M21 범위다. Core `065d4f5` exact 두 보드 HIL과
 후속 `d1902b1` Windows 11 실제 HID·bond 복원, M21 host 39/39은 PASS했다. M21 개발 작업은
-완료했지만 M22 전에는 전체 `v0.3.0` 정식 지원으로 표시하지 않는다.
+완료했고 M22 stable gate 뒤 전체 `v0.3.0` 정식 지원 범위로 승격했다.
 
 - [M19 BLE Core/GAP 검증](<../04_검증 기록/23_M19_BLE_Core_GAP_검증.md>)
 - [M20 범용 GATT 검증](<../04_검증 기록/24_M20_범용_GATT_검증.md>)
 - [M21 BLE 보안과 표준 Profile 검증](<../04_검증 기록/25_M21_BLE_보안과_표준_Profile_검증.md>)
 - [BLE 보안과 표준 Profile API](09_BLE_보안과_표준_Profile_API.md)
 
-후속 구현 결과를 정식 `v0.2.0` NUS 지원 범위에 소급 적용하지 않으며, M22 이전에는 전체
-`v0.3.0` 정식 지원으로 표시하지 않는다.
+후속 구현 결과를 정식 `v0.2.0` NUS 지원 범위에 소급 적용하지 않는다. `v0.3.0`은 M22 stable
+gate를 통과한 범위만 정식 지원한다.
