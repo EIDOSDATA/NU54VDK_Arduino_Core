@@ -3,7 +3,7 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 상태 | **현재 구현 계약** |
-| 현재 정식 버전 | `v0.4.0` |
+| 현재 정식 버전 | `v0.4.1` (v0.4.0 기능·빌드 계약 유지) |
 | 다음 목표 버전 | `v0.5.0` |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 공식 호스트 | Windows 10/11 x64 |
@@ -177,7 +177,11 @@ NU54_RAM_USED=<bytes>
 `boards.txt`의 `build.nu54_profile`이 기본 profile을 선택한다.
 
 - `standard`: 표준 GPIO/Serial/Wire/SPI/ADC/PWM 구성
-- `ble`: 표준 주변장치에 BLE NUS 사용 경계를 추가
+- `ble`: 표준 주변장치에 검증된 NUS·GAP/GATT·보안 library 사용 경계를 추가
+- `fabric`: 표준 singleton을 비활성화하고 직접 Peripheral Fabric API를 선택
+
+`fabric`의 DAP UART 분리 조건과 library 호환 범위는
+[구성 프로필과 예제 배포](./07_구성_프로필과_Arduino_예제_배포.md)를 따른다.
 
 설정 병합 순서는 다음과 같다.
 
@@ -192,12 +196,26 @@ Feature는 Arduino source/include record에서 실제로 선택된 bundled libra
 외부 library가 임의 `feature.yml`을 설치했다고 신뢰하지 않는다. profile, manifest와 fragment
 내용은 최종 cache identity와 artifact provenance에 포함한다.
 
-RC3의 기본 메모리 계약은 loaderless 단일 application 1,490,944 byte와 끝단 영구 저장소
+v0.3.0 RC3에서 도입해 v0.4.0에서도 유지하는 메모리 계약은 loaderless 단일 application
+1,490,944 byte와 끝단 영구 저장소
 68 KiB다. Adapter와 release gate는 Devicetree code partition, linker FLASH 범위와
 `boards.txt` maximum size가 모두 `0x000000..0x16c000`을 가리키는지 확인해야 한다. 전문가
 `app.overlay`가 마지막에 병합되더라도 이 경계를 조용히 우회하거나 Arduino size 표시만 바꾸는
-구성은 지원하지 않는다. MCUboot/DFU dual-slot과 검증된 memory-layout 선택은 `v0.6.0` M36에서
-cache·package identity에 포함할 별도 입력으로 추가한다.
+구성은 지원하지 않는다.
+
+### 4.1 향후 update profile의 인계 경계
+
+`v0.5.0` M30은 BLE DFU용 최소 secure-update 기반을 설계·검증하는 계획이다. 착수 시 제한된
+고정 layout, MCUboot 최초 설치와 서명 update 산출물의 생성·검증·업로드 경로를 정하고,
+Build Adapter 통합과 별도 application template 중 제공 방식을 선택한다. 현재 Adapter의
+`--no-sysbuild` 단일 image 및 native Zephyr 산출물 계약을 옵션 하나로 우회하지 않는다.
+새 경로는 image·layout·서명 정책을 식별하는 manifest와 cache 계약을 함께 정의해야 한다.
+
+`v0.6.0` M36은 M30에서 확정한 최소 계약을 여러 layout·update transport로 확장하고
+hardening하는 후속 계획이다. 검증된 memory-layout 선택과 sysbuild/multi-image 경로를
+제공하려면 cache·package identity, 산출물 검증과 upload 계약도 함께 확장해야 한다.
+두 단계 모두 미착수이며, 현재 `v0.4.0`의 지원 범위와 기본 loaderless layout은 바뀌지 않는다.
+M30의 결정 항목과 완료 조건은 [v0.5.0 착수 계획](../TODO_v0.5.0.md)을 따른다.
 
 ## 5. 경로와 상태
 
@@ -268,3 +286,4 @@ Arduino build path의 생성 source만 cache mirror로 옮긴다.
 - [M9 증분 빌드·캐시·재현성 기준선](<../04_검증 기록/09_M9_증분_빌드_캐시와_재현성_기준선.md>)
 - [M13 구성 profile 및 예제 배포 검증](<../04_검증 기록/15_M13_구성_프로필_검증.md>)
 - [v0.2.0 정식 릴리스 공개 기록](<../04_검증 기록/21_v0.2.0_정식_릴리스_공개_기록.md>)
+- [v0.4.0 공개 설치·빌드·Upload 검증](<../04_검증 기록/125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>)
