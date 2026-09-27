@@ -5,15 +5,27 @@ v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | CORE-API-001 |
-| 문서 개정 | 6.3 |
-| 대상 | 지원 stable `v0.4.1` (v0.4.0 기능 기준선 유지) |
-| 최종 갱신일 | 2026-09-12 |
-| 상태 | **v0.4 정식 공개** |
+| 문서 개정 | 7.0 |
+| 대상 | 지원 stable `v0.5.0` |
+| 최종 갱신일 | 2026-09-27 |
+| 상태 | **v0.5.0 stable 지원 계약** |
 
 ## 판정 기준
 
-이 문서는 `nucode:zephyr@0.4.0`이 약속하는 Arduino/NUCODE API 범위를 정리합니다. Header에
+이 문서는 `nucode:zephyr@0.5.0`이 약속하는 Arduino/NUCODE API 범위를 정리합니다. Header에
 이름이 존재하는 것, target에서 compile되는 것과 실제 hardware 지원은 서로 다른 판정입니다.
+
+소스와 배포 package version은 `0.5.0`으로 일치합니다. M28·M29·M30 완료 범위와
+M31 ISO·LE Audio·Direction Finding·Channel Sounding은 정식 설치본에 포함됩니다. 개발 결과는
+[M28 계약](15_M28_BLE_GAP_Link_Privacy_착수_계약.md)과
+[M29 계약](16_M29_ATT_GATT_L2CAP_착수_계약.md),
+[M30 계약](17_M30_BLE_Security_Profile_DFU_착수_계약.md)에서 별도로 확인합니다.
+M31 완료 범위와 정식 공개는 [M31 TODO](../TODO_M31.md)와
+[v0.5.0 문서](../05_릴리스/v0.5.0/README.md)를 따릅니다. M32·M33 및 Ubuntu/macOS 확대는 후속 계획입니다.
+
+역사 [v0.5.0-rc.2](../05_릴리스/v0.5.0-rc.2/README.md)는 같은 M28~M31 API 범위를 검증하며
+예제별 설정 안내·업로드 선택·한국어 진단·빌드 진행 표시를 교정했습니다. 전체 113개 설치 예제와
+대표 실물 Upload 자동 검증을 통과했습니다. 정식 릴리스는 후속 GUI 연속 Upload 교정도 포함합니다.
 
 | 상태 | 의미 |
 | --- | --- |
@@ -48,7 +60,7 @@ QDEC20/21은 기본·event 시험을 근거로 지원하며 manifest의 단독 H
 따라서 특정 identity가 공개 API에 있다는 사실만으로 모든 가능한 동시 조합을 보증하지 않습니다.
 DAP UART와 같은 핀을 쓰는 route는 switch 분리와 profile의 전기 선행조건을 만족해야 합니다.
 v0.4.0 기능 기준선은 T22 소유자 승인 뒤 공개 URL 설치 검증까지 완료됐고, 같은 API 범위를
-유지하는 v0.4.1만 현재 설치·지원합니다.
+유지·확장한 v0.5.0이 현재 stable 설치·지원 버전입니다.
 
 ## Runtime과 공통 API
 
@@ -194,16 +206,21 @@ RAM-only 승인, register policy와 사용자 전원·배터리 조건의 별도
 | API/영역 | 상태 | 계약 |
 | --- | --- | --- |
 | BLE NUS | 지원 | Peripheral/Central byte `Stream`, reconnect lifecycle |
-| GAP | 지원된 범위 | Advertising, scanning, 단일 connection lifecycle |
-| 범용 GATT | 지원된 범위 | Server/client read, write, notify, indicate |
-| Pairing/bonding/SMP | 지원된 범위 | `NUCODE_BLE_Security`의 고정 lifecycle |
-| BAS/DIS | 지원된 범위 | 표준 profile API와 예제 |
+| GAP·Link·Privacy | 지원된 범위 | 기존 단일 연결과 총 2-link, 확장·주기 광고/PAST/PAwR, per-link control과 privacy |
+| 범용 GATT·L2CAP | 지원된 범위 | Server/client read/write/notify/indicate, long/reliable·descriptor·cache·LE CoC; Signed Write는 legacy opt-in, EATT는 experimental opt-in |
+| Pairing/bonding/SMP | 지원된 범위 | `NUCODE_BLE_Security`의 per-link 보안·IO/OOB·bond lifecycle; NFC RF는 NOT RUN |
+| 표준 profile | 지원된 범위 | BAS/DIS·HID와 M30 채택 profile API·예제; 외부 장치별 호환성은 별도 판정 |
 | BLE HID keyboard | 지원된 범위 | Windows 11 pairing, 입력과 bond 복원 HIL |
-| Mesh/ISO/Channel Sounding | 미지원 | API, 예제와 runtime 검증 없음 |
+| ISO·LE Audio | 지원된 범위 | CIS/BIS·time sync·combined 및 LC3·채택 Audio 역할/profile; 보드 합성 데이터·제어 검증, 외장 audio/상용 peer 실물은 사용자 후속 NOT RUN |
+| Direction Finding | 지원된 범위 | 제품 SDC의 connectionless AoA CTE TX와 별도 opt-in Zephyr LL connected response; 제품 SDC IQ RX·AoD는 미지원 |
+| Channel Sounding | 지원된 범위 | Connected ACL CS initiator/reflector·RAS·유효 raw/거리 산출·보안·복구; 정밀 거리 정확도 보증 제외 |
+| Secure BLE DFU | 선택 profile 지원 | `secure_ble_dfu`의 고정 MCUboot layout·서명·인증 update·rollback·전원 복구; 기본 loaderless와 분리 |
+| Mesh·최신 LE 추가 기능·multiprotocol | 후속 계획 | M32·M33 범위는 v0.5.0 지원에 포함하지 않음 |
 | 802.15.4/OpenThread/Matter | 미지원 | 과거 build feasibility는 runtime 지원 아님 |
 
-BLE 검증은 NU54DK 두 대와 Windows 11 범위이며 Bluetooth qualification, 보안 인증 또는 모든
-OS interoperability를 뜻하지 않습니다.
+BLE 검증은 기능별 두·세 NU54DK와 기록된 Windows 상호운용 범위이며 Bluetooth qualification,
+보안 인증 또는 모든 OS/상용 peer interoperability를 뜻하지 않습니다. 세부 계약은
+[전체 Bluetooth 기능·예제 계약](19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md)을 따릅니다.
 
 ## 공개 진단 API
 
@@ -224,15 +241,18 @@ GPIO, Serial, Wire, SPI와 Analog backend의 `invalid_context`, `invalid_argumen
 Full Zephyr 구조이므로 expert Sketch가 공개 Zephyr/NCS API를 직접 사용할 수 있지만 portable
 Arduino 계약은 아닙니다. 외부 sensor library compile, crypto sample build와
 802.15.4/OpenThread/Matter feasibility 결과도 runtime 지원으로 확대하지 않습니다.
+공개 배포 `.ino`는 사용자가 읽고 수정할 수 있는 C++/NUCODE API 흐름을 제공하며, Zephyr 직접
+호출과 개발 마일스톤 표시는 내부 구현·시험에 둡니다. 전문가 override의 존재와 공개 예제의
+작성 규칙은 별개입니다.
 
 ## 명시적 미지원 범위
 
-- Loader/LLEXT, native USB device, UF2와 OTA/DFU
+- Loader/LLEXT, native USB device, UF2와 선택 `secure_ble_dfu` 외의 일반 OTA/DFU
 - 일반 Arduino Wire API의 `Wire1`, target/slave와 no-STOP read. Fabric의 TWIS는 별도 지원
 - 일반 Arduino SPI API의 `SPI1`, peripheral mode. Fabric의 SPIS는 별도 지원
 - DAC, Wi-Fi와 Ethernet
 - External filesystem과 일반 secure storage
-- BLE Mesh, ISO, Channel Sounding과 multiprotocol
+- BLE Mesh와 multiprotocol, 제품 SDC의 DF IQ RX·AoD
 - IEEE 802.15.4, ESB, OpenThread와 Matter runtime
 - AVR/SAMD direct register/port와 Harvard memory API
 
