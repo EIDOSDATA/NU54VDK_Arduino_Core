@@ -5,11 +5,11 @@ v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | BUILD-WINDOWS-DEV-001 |
-| 문서 개정 | 1.14 |
+| 문서 개정 | 1.17 |
 | 문서 상태 | 현재 source 개발 기준 |
 | 적용 제품 버전 | `v0.5.0` stable 및 이후 개발 소스 |
 | 지원 host | Windows 10/11 x64 |
-| 최종 갱신일 | 2026-09-27 |
+| 최종 갱신일 | 2026-10-01 |
 | 작성자 | Quantum / NUCODE |
 
 이 문서는 새 Windows PC에서 NU54DK Arduino Core의 source를 수정하고 로컬 gate와 실물 보드
@@ -17,14 +17,10 @@ v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)
 작성하려는 사용자는 저장소 개발 도구를 모두 설치할 필요가 없으며, 최상위
 [빠른 시작](../../README.md#빠른-시작)을 따르면 된다.
 
-이 절차는 현재 `v0.5.0`과 후속 개발 소스의 Windows 환경 기준이다. M30은 W01~W08 8/8·test ID
+이 절차는 v0.5.0 당시의 Windows 개발 환경을 설명한다. 현재 보드 설치는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md)를 따른다. M30은 W01~W08 8/8·test ID
 10/10·실제 전원 차단 12/12를 완료했고 HOST-W01~HOST-W03도 완료했다. `v0.5.0`은 M31 완료 뒤
 Windows 10/11 x64 지원 릴리스다. 공개 RC와 stable v0.5.0 승격을 완료했다.
-Ubuntu AMD64·Apple Silicon macOS는 버전 미정인 후속 제품선이며
-[다중 Host 지원 착수 계약](10_v0.5.0_다중_Host_지원_착수_계약.md)의 HOST-W04~HOST-W08 구현·
-자동 검사·사용자 절차가 남아 있다. **현재 HOST-W04 이후는 사용자 지시로 보류 중**이다.
-Ubuntu/macOS의 실제 설치·USB upload·serial·debug·수명주기는 사용자가 해당 OS를 추가할 후속
-릴리스의 최종 단계에서 검증한다. 정식 지원의 최종 실물 gate는 유지한다.
+v0.6.0 후보에서 Windows 11 및 각 OS에 배정한 검증을 완료했다. Ubuntu 사용자 실기는 WSL2에서 수행했다. [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
 M31-W08의 Windows package·설치 예제·수명주기는 사용자 승인에 따라 GitHub Actions 병렬
 workflow로 검증했으며 [CI/CD 계약](08_M12_CI_CD와_재현_빌드.md)을 따른다.
 
@@ -71,6 +67,12 @@ nRF Connect for VS Code도 이 저장소의 build·upload 필수 조건은 아�
 Git과 GitHub CLI는 제품 산출물의 고정 입력이 아니다. 보안 수정이 반영된 최신 안정판을 쓰되,
 release 증거에는 실제 사용 버전을 기록한다. WinLibs POSIX/UCRT GCC 16.1.0 r4는 Windows host
 gate에서 검증한 권장 조합이며 target build identity에는 들어가지 않는다.
+
+NCS 3.4.1 출시로 위 고정값이 자동 변경되지는 않는다. `v0.5.0`과 `v0.6.0`은 NCS 3.4.0을
+유지하며 [제품 v0.7.0](../TODO_v0.7.0.md)은 **NCS 3.4.1 전체 SDK 전환 전용**으로 배정했다.
+SDK-W01~W06에서 기존 기능 호환·회귀·설치/package·정합화를 검증하고 신규 기능은 추가하지 않는다.
+SDK 전환 계획은 현재 SDK 설치·pin을 바꾸지 않는다. 별도 승인된 Host 작업은 NCS 3.4.0을 유지해 진행한다.
+[NCS 3.4.1 변경·개발 영향](<../00_사전 리서치/03_NCS_3.4.1_변경과_개발_영향.md>)을 참고한다.
 
 ## 3. Windows 기본 도구 설치
 
@@ -242,6 +244,9 @@ NU54DK의 debug USB connector를 **data 통신이 가능한 cable**로 연결한
 
 일반 upload에서 mass erase나 recover를 자동으로 실행하지 않는다. 보호 상태 복구나 전체
 삭제는 데이터를 잃을 수 있으므로 원인이 확인된 별도 복구 절차에서만 수행한다.
+온보드 CMSIS-DAP V2의 `under-reset` 연결도 일반 해결책으로 실행하지 않는다. DAPLink USB
+timeout·인터페이스 소실 이력이 있으므로 [업로드·디버그 안전 경계](05_업로드와_디버그.md)를
+따라 probe/USB와 target/SWD 원인을 분리하고, 명시적 저속 SWD 등 비파괴 진단부터 수행한다.
 
 `-I`는 Python의 사용자 package와 `PYTHONPATH` 유입을 막는 격리 옵션이다. 이 고정 bundle에서
 확인한 target Python은 **3.12.4**, pyOCD는 **0.42.0**이다. Host gate용 Python 3.12.10과 목적이
@@ -444,7 +449,7 @@ Evidence 경로는 실행 전에 없어야 한다.
 M28 예제 11개는 `--tests m28`로 따로 실행한다. `m30secure` 단독 또는 이를 포함하는 v0.5.0 group은
 `NUCODE_DFU_SIGNING_KEY`로 저장소 밖 signing key 파일을 지정해야 한다. 위 개별 `--tests` 명령에는
 키를 요구하는 `m30secure`를 포함하지 않았으므로 secure profile 검증 완료로 해석하지 않는다.
-현재 `v0.5.0` group에는 `m31`도 추가되어 ISO 11예제와 LC3 loopback·CTE beacon을 검사한다.
+`v0.5.0` group에는 `m31`도 추가되어 ISO 11예제와 LC3 loopback·CTE beacon을 검사한다.
 위 2026-09-15 snapshot의 build 조건 수를 현재 runner의 전체 수로 사용하지 않는다.
 
 Windows의 Zephyr build는 Nordic Toolchain Python으로 직접 runner를 시작한다. 현재 Twister

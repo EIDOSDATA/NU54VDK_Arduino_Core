@@ -1,8 +1,9 @@
 # NUCODE BLE ISO 예제
 
 이 11개 역할 예제는 정식 `v0.5.0`에 포함된다. 채택한 검증 증거에서 격리 설치본 build와 실제 보드
-실행을 완료했다. Windows 10/11 x64 설치 방법은 [v0.5.0 안내](<../../../00_Docs/05_릴리스/v0.5.0/README.md>)를
-따른다. 각 실행의 source·설치본 범위와 exact 증거는
+실행을 완료했다.
+
+v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>) 각 실행의 source·설치본 범위와 exact 증거는
 [검증 기록 목차](<../../../00_Docs/04_검증 기록/README.md>)에서 확인한다.
 
 `CISCentral`과 `CISPeripheral`은 `RawCis` 공개 API로 `.ino`에서 8-byte payload를

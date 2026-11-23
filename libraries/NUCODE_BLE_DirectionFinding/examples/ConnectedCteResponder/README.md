@@ -3,7 +3,7 @@
 이 예제는 정식 `v0.5.0`에 포함된 별도 Zephyr LL 연결 CTE 응답 경로입니다.
 고정 NCS v3.4.0·nRF54L15 제품 SDC의 IQ RX는 미지원이며 P2 범위에서 제외합니다.
 이 송신 예제와 내부 LL 수신 진단은 제품 SDC RX 지원을 의미하지 않습니다.
-Windows 10/11 x64 설치 방법은 [v0.5.0 안내](<../../../../00_Docs/05_릴리스/v0.5.0/README.md>)를 따릅니다.
+v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../../EXAMPLES.md>)
 채택한 기능 검증 증거에서는 이 예제의 연결 CTE report 20건·IQ sample 1,640개와 cleanup을
 PASS했고, 첫 bounded 시도의 report 0건 실패도 덮어쓰지 않고 보존했습니다. 상세 판정은
 [263번 완료 기록](<../../../../00_Docs/04_검증 기록/263_M31_W04_Direction_Finding_완료.md>)을 따릅니다.
@@ -17,6 +17,10 @@ PASS했고, 첫 bounded 시도의 report 0건 실패도 덮어쓰지 않고 보�
 따라서 예제의 `app.overlay`와 `prj.conf`가 Zephyr LL controller 및 연결 CTE 응답
 기능을 선택합니다. 다른 BLE 예제의 controller 설정을 그대로 복사하면 시작이 실패할 수
 있습니다.
+
+보드는 **NU54DK (nRF54L15, Zephyr)**, Feature set은 **BLE NUS**를 권장합니다.
+**Adaptive capabilities (experimental)**는 실험적 대안입니다. `app.overlay`, `prj.conf`,
+`nucode-build.json`을 `.ino`와 함께 유지하고, CTE 요청·수신이 가능한 중앙 장치를 상대 역할로 준비합니다.
 
 Serial Monitor는 115200 baud를 사용합니다. 연결 중 `s`를 입력하면 응답을 멈추고,
 `r`을 입력하면 같은 연결에서 재시작합니다. Arduino sketch에는 연결 event와

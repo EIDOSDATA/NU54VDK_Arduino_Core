@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import nullcontext
 import hashlib
 import importlib.util
 import json
@@ -12,6 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import tempfile
 from typing import Any, Sequence
 
 
@@ -183,6 +185,73 @@ SUITE_GROUPS = {
         ("m30_ble_multi_hil", "nucode.m30.multi.peripheral"),
         ("m30_ble_multi_hil", "nucode.m30.multi.mixed"),
         ("m30_ble_multi_hil", "nucode.m30.multi.central"),
+    ),
+    "v0.6.0": (
+        ("m30_ble_dfu_hil", "nucode.m30.dfu.unconfirmed"),
+        ("m32_ble_capability", "nucode.m32.ble_capability.baseline_sdc"),
+        ("m32_ble_capability", "nucode.m32.ble_capability.extended_sdc"),
+        ("m32_ble_power_contract", "nucode.m32.ble_power_contract"),
+        ("m32_ble_power_hil", "nucode.m32.ble_power_hil.central"),
+        ("m32_ble_power_hil", "nucode.m32.ble_power_hil.peripheral"),
+        ("m32_ble_timing_contract", "nucode.m32.ble_timing_contract"),
+        ("m32_ble_timing_hil", "nucode.m32.ble_timing_hil.central"),
+        ("m32_ble_timing_hil", "nucode.m32.ble_timing_hil.peripheral"),
+        ("m32_ble_advertising_contract", "nucode.m32.ble.advertising.contract"),
+        ("m32_ble_ead_hil", "nucode.m32.ble_ead_hil.advertiser"),
+        ("m32_ble_ead_hil", "nucode.m32.ble_ead_hil.scanner"),
+        ("m32_ble_advertising_hil", "nucode.m32.ble_advertising_hil.advertiser_a"),
+        ("m32_ble_advertising_hil", "nucode.m32.ble_advertising_hil.advertiser_b"),
+        ("m32_ble_advertising_hil", "nucode.m32.ble_advertising_hil.scanner"),
+        ("m32_ble_privacy_hil", "nucode.m32.ble_privacy_hil.identity_a"),
+        ("m32_ble_privacy_hil", "nucode.m32.ble_privacy_hil.identity_b"),
+        ("m32_ble_privacy_hil", "nucode.m32.ble_privacy_hil.peer"),
+        ("m32_ble_nordic_hil", "nucode.m32.ble_nordic_hil.central"),
+        ("m32_ble_nordic_hil", "nucode.m32.ble_nordic_hil.peripheral"),
+        ("m32_ble_scan_initiate_contract", "nucode.m32.ble.scan_initiate.contract"),
+        ("m32_ble_resource_contract", "nucode.m32.ble.resource.c1p1"),
+        ("m32_ble_resource_contract", "nucode.m32.ble.resource.c2p0"),
+        ("m32_ble_resource_contract", "nucode.m32.ble.resource.c0p2"),
+        ("m32_ble_nordic_contract", "nucode.m32.ble.nordic.contract"),
+        ("m32_mesh_contract", "nucode.m32.mesh.contract"),
+        ("m32_mesh_hil", "nucode.m32.mesh_hil.provisioner"),
+        ("m32_mesh_hil", "nucode.m32.mesh_hil.node_a"),
+        ("m32_mesh_hil", "nucode.m32.mesh_hil.node_b"),
+        ("m32_mesh_management_contract", "nucode.m32.mesh_management_contract"),
+        ("m32_mesh_management_hil", "nucode.m32.mesh_management_hil.client"),
+        ("m32_mesh_management_hil", "nucode.m32.mesh_management_hil.server"),
+        ("m32_mesh_management_hil", "nucode.m32.mesh_management_hil.target"),
+        ("m32_mesh_update_contract", "nucode.m32.mesh_update_contract"),
+        ("m32_mesh_update_hil", "nucode.m32.mesh_update_hil.blob_client"),
+        ("m32_mesh_update_hil", "nucode.m32.mesh_update_hil.target_a"),
+        ("m32_mesh_update_hil", "nucode.m32.mesh_update_hil.target_b"),
+        ("m32_mesh_dfu_hil", "nucode.m32.mesh_dfu_hil.distributor"),
+        ("m32_mesh_dfu_hil", "nucode.m32.mesh_dfu_hil.target_a"),
+        ("m32_mesh_dfu_hil", "nucode.m32.mesh_dfu_hil.target_b"),
+        ("m32_mesh_dfu_hil", "nucode.m32.mesh_dfu_hil.candidate"),
+        ("m32_radio154_contract", "nucode.m32.radio154_contract"),
+        ("m32_radio154_hil", "nucode.m32.radio154_hil.transmitter"),
+        ("m32_radio154_hil", "nucode.m32.radio154_hil.receiver"),
+        ("m32_esb_contract", "nucode.m32.esb_contract"),
+        ("m32_esb_hil", "nucode.m32.esb_hil.ptx"),
+        ("m32_esb_hil", "nucode.m32.esb_hil.prx"),
+        ("m32_coexistence_contract", "nucode.m32.coexistence.ble_mesh"),
+        ("m32_coexistence_contract", "nucode.m32.coexistence.ble_154"),
+        ("m32_coexistence_contract", "nucode.m32.coexistence.ble_esb"),
+        ("m32_coexistence_contract", "nucode.m32.coexistence.external_one_wire"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_154.dut"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_154.radio_peer"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_154.ble_peer"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_esb.dut"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_esb.radio_peer"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_esb.ble_peer"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_mesh.dut"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_mesh.mesh_peer"),
+        ("m32_coexistence_hil", "nucode.m32.coexistence_hil.ble_mesh.ble_peer"),
+        ("m32_regression_soak_hil", "nucode.m32.regression_soak_hil.peripheral"),
+        ("m32_regression_soak_hil", "nucode.m32.regression_soak_hil.mixed"),
+        ("m32_regression_soak_hil", "nucode.m32.regression_soak_hil.central"),
+        ("m33_ecosystem_hil", "nucode.m33.ecosystem.client"),
+        ("m33_ecosystem_hil", "nucode.m33.ecosystem.peer"),
     ),
 }
 SUITES = tuple(suite for group in SUITE_GROUPS.values() for suite in group)
@@ -427,7 +496,7 @@ def run_build(
     lock: dict[str, Any],
     suites_to_build: Sequence[tuple[str, str]] = SUITES,
     jobs: int = 2,
-) -> list[dict[str, Any]]:
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     LOCK_MODULE.validate_workspace(workspace, lock)
     validate_outdir_path(outdir)
     if outdir.exists():
@@ -437,6 +506,7 @@ def run_build(
         raise BuildFailure("checkout된 board submodule이 M12 lock과 다릅니다.")
     command: list[str | Path] = [
         sys.executable,
+        "-B",
         "-I",
         workspace / "zephyr" / "scripts" / "twister",
     ]
@@ -450,7 +520,9 @@ def run_build(
             board_root / "boards",
             "--build-only",
             "--ninja",
+            "--short-build-path",
             "--detailed-test-id",
+            "--inline-logs",
             "--jobs",
             str(jobs),
             "--outdir",
@@ -461,6 +533,8 @@ def run_build(
             f"EXTRA_ZEPHYR_MODULES={REPOSITORY.as_posix()}",
             "--extra-args",
             "USE_CCACHE=0",
+            "--extra-args",
+            f"ZephyrAppConfiguration_ROOT={(REPOSITORY / 'tools/ci/cmake').as_posix()}",
         )
     )
     for _directory, scenario in suites_to_build:
@@ -468,16 +542,46 @@ def run_build(
     environment = dict(os.environ)
     environment["ZEPHYR_BASE"] = str(workspace / "zephyr")
     environment["CCACHE_DISABLE"] = "1"
+    ## @note 고정 Zephyr가 제공하는 PARSETAB_DIR로 PLY 생성물을 실행별로 분리합니다.
+    ##       병렬 Twister의 생성물을 SDK의 같은 parsetab.py에 쓰지 않게 합니다.
+    parser_cache = Path(tempfile.mkdtemp(prefix=f".{outdir.name}-parsetab-", dir=outdir.parent))
+    environment["PARSETAB_DIR"] = str(parser_cache)
+    ## @note sysbuild의 하위 CMake에도 basic_settings보다 먼저 같은 공식 package hook을 적용합니다.
+    environment["ZephyrAppConfiguration_ROOT"] = (REPOSITORY / "tools/ci/cmake").as_posix()
+    approved_patches = LOCK_MODULE.SDK_PATCH_MODULE.approved_zephyr_patches(lock)
+    environment["NUCODE_ZEPHYR_PATCHSET_SHA256"] = (
+        LOCK_MODULE.SDK_PATCH_MODULE.patchset_sha256(approved_patches)
+    )
     print(f"[M12-ZEPHYR] exec: {subprocess.list2cmdline([str(item) for item in command])}")
-    result = subprocess.run(command, cwd=workspace, env=environment, check=False)
-    if result.returncode != 0:
-        summary = failure_summary(outdir / "twister.json")
-        raise BuildFailure(
-            f"Twister가 종료 코드 {result.returncode}로 실패했습니다. 실패 위치: {summary}"
+    print(f"[M12-ZEPHYR] isolated parser cache: {parser_cache}")
+    if os.environ.get("NUCODE_ZEPHYR_PATCHES_APPLIED") == "1":
+        actual = set(
+            LOCK_MODULE.SDK_PATCH_MODULE._content_changes(workspace / "zephyr")
         )
-    validate_report(outdir / "twister.json", suites_to_build)
-    validate_m15_lfxo(outdir, suites_to_build)
-    return validate_m16_role_builds(outdir, suites_to_build)
+        expected = {
+            path for record in approved_patches for path in record["files"]
+        }
+        if actual != expected:
+            raise BuildFailure(
+                "상위 builder가 적용한 Zephyr patch 파일 집합이 lock과 다릅니다"
+            )
+        patch_context = nullcontext(approved_patches)
+    else:
+        patch_context = LOCK_MODULE.SDK_PATCH_MODULE.applied_zephyr_patches(
+            workspace, lock
+        )
+    with patch_context as patches:
+        result = subprocess.run(command, cwd=workspace, env=environment, check=False)
+        if result.returncode != 0:
+            summary = failure_summary(outdir / "twister.json")
+            raise BuildFailure(
+                f"Twister가 종료 코드 {result.returncode}로 실패했습니다. "
+                f"실패 위치: {summary}"
+            )
+        validate_report(outdir / "twister.json", suites_to_build)
+        validate_m15_lfxo(outdir, suites_to_build)
+        role_builds = validate_m16_role_builds(outdir, suites_to_build)
+    return role_builds, list(patches)
 
 
 def select_suites(group: str, requested: Sequence[str] = ()) -> tuple[tuple[str, str], ...]:
@@ -575,7 +679,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     outdir = args.outdir.resolve()
     outdir.parent.mkdir(parents=True, exist_ok=True)
     selected_suites = select_suites(args.group, args.suite)
-    m16_role_builds = run_build(
+    m16_role_builds, zephyr_patches = run_build(
         workspace, outdir, lock, selected_suites, args.jobs
     )
     serial_source_builds = validate_serial_source_builds(outdir, selected_suites)
@@ -591,6 +695,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
         "serial_source_builds": serial_source_builds,
         "ncs_revision": lock["ncs"]["revision"],
         "zephyr_revision": lock["zephyr"]["revision"],
+        "zephyr_patches": zephyr_patches,
         "container_digest": lock["linux_toolchain_container"]["digest"],
     }
     (outdir / "m12-build-evidence.json").write_text(
@@ -609,6 +714,10 @@ def main(arguments: Sequence[str] | None = None) -> int:
 if __name__ == "__main__":
     try:
         raise SystemExit(main())
-    except (BuildFailure, LOCK_MODULE.LockFailure) as error:
+    except (
+        BuildFailure,
+        LOCK_MODULE.LockFailure,
+        LOCK_MODULE.SDK_PATCH_MODULE.PatchFailure,
+    ) as error:
         print(f"M12_ZEPHYR_BUILD_FAIL: {error}", file=sys.stderr)
         raise SystemExit(1) from error

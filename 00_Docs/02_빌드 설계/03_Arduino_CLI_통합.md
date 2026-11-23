@@ -1,8 +1,8 @@
-# Arduino CLI 및 IDE 통합 설계 — stable v0.5.0
+# Arduino CLI 및 IDE 통합 설계 (v0.5.0 기준)
 
 | 항목 | 내용 |
 | --- | --- |
-| 문서 상태 | **현재 구현 계약** |
+| 문서 상태 | v0.5.0 구현 당시의 계약 |
 | 대상 | Arduino CLI 1.5.1 / Arduino IDE 2.x |
 | FQBN | `nucode:zephyr:nu54dk` |
 | Zephyr target | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
@@ -15,7 +15,7 @@
 
 아래 메뉴와 사용자 출력은 stable `v0.5.0` 구현 기준이다. 이전 stable `v0.4.1`의 profile 세 개와
 v0.5.0의 adaptive·DFU·Audio I/O 선택은 [프로필 계약](07_구성_프로필과_Arduino_예제_배포.md)에서
-구분한다. 설치 경로와 GUI 절차는 [v0.5.0 설치 안내](../05_릴리스/v0.5.0/README.md)를 따른다.
+구분한다. 현재 IDE의 메뉴와 실행 절차는 [v0.6.0 Feature set](../05_릴리스/v0.6.0/FEATURE_SETS.md)과 [예제 따라 하기](../05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)에서 확인한다.
 
 ## 1. 사용자에게 보이는 흐름
 
@@ -303,10 +303,7 @@ Adapter는 넘겨받은 source/include record를 검증하고 package allowlist 
   별도 서명·고정 layout 계약으로만 제공하며 [DFU 안내](../../libraries/NUCODE_BLE_DFU/examples/README.md)를 따른다.
 - LLEXT 미지원
 - Linux/macOS Boards Manager production 지원은 `v0.4.1`과 M31 `v0.5.0` Windows 릴리스에 미제공.
-  [다중 Host 지원 계약](10_v0.5.0_다중_Host_지원_착수_계약.md)의 Ubuntu AMD64·Apple Silicon
-  macOS 구현·실증 중 남은 HOST-W04~HOST-W08을 완료한 뒤 후속 제품선에서 제공할 계획이다.
-  버전은 미정이며 현재는 사용자 지시로
-  HOST-W01~W03 3/8 완료 상태에서 보류했으며, 이 계획만으로 후속 구현을 시작하지 않는다.
+  v0.6.0 후보에서 지원을 검증한 환경과 최종 심사 범위는 [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)를 따른다.
 
 ## 9. 오류와 검증 기록
 

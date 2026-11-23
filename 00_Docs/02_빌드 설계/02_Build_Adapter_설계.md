@@ -2,9 +2,9 @@
 
 | 항목 | 내용 |
 | --- | --- |
-| 문서 상태 | **현재 구현 계약** |
-| 현재 정식 버전 | `v0.5.0` |
-| 다음 목표 버전 | 미정 |
+| 문서 상태 | v0.5.0 구현 계약 |
+| 설계 당시 정식 버전 | `v0.5.0` |
+| 당시 후속 버전 | `v0.6.0` — M32·M33 계획, 현재 구현·지원과 구분 |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 공식 호스트 | Windows 10/11 x64 |
 | v0.5.0 Host 목표 | M31 완료 뒤 Windows 10/11 x64 우선; Ubuntu/macOS는 후속 제품선 |
@@ -14,7 +14,11 @@ Build Adapter는 Arduino의 전처리·library discovery lifecycle을 보존하�
 링크를 Zephyr CMake/Ninja에 맡기는 중계 도구다. 현재 구현의 단일 원본은 다음 파일이다.
 
 본문의 기본 계약은 stable v0.5.0이며 §4.1·§4.2의 확장을 포함한다.
-패키지별 현재 상태와 설치 경로는 [v0.5.0 stable 안내](../05_릴리스/v0.5.0/README.md)를 따른다.
+패키지별 현재 상태와 설치 경로는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md)를 따른다.
+
+후속 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.1 전체 SDK 전환 전용이다. 기존 recipe·profile·예제의
+호환성과 build/cache/package 정합화를 검증하며 신규 기능이나 M36의 layout·transport 확장은 포함하지 않는다.
+현재 NCS v3.4.0 pin과 제품 기능 경계는 실제 전환 작업 전까지 유지한다.
 
 - `platform.txt`
 - `tools/nu54-builder/nu54-builder.cmd`
@@ -255,11 +259,11 @@ v0.3.0 RC3에서 도입해 v0.5.0에서도 유지하는 기본 메모리 계약�
 maximum size `729088` byte를 선택한다. 기본 loaderless 단일 image profile과 구분하며,
 image·layout·서명 정책을 식별하는 별도 manifest·cache·upload 검증을 적용한다.
 
-`v0.6.0` M36은 M30에서 확정한 최소 계약을 여러 layout·update transport로 확장하고
+`v0.8.0` M36은 M30에서 확정한 최소 계약을 여러 layout·update transport로 확장하고
 hardening하는 후속 계획이다. 검증된 memory-layout 선택과 sysbuild/multi-image 경로를
 제공하려면 cache·package identity, 산출물 검증과 upload 계약도 함께 확장해야 한다.
 M30은 W01~W08 8/8·test ID 10/10과 실제 전원 차단 12/12를 완료했고 M36은 미착수다.
-현재 `v0.5.0`의 기본 loaderless layout은 유지한다. 완료 근거와 후속 경계는
+`v0.5.0`의 기본 loaderless layout은 유지한다. 완료 근거와 후속 경계는
 [161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
 [v0.5.0 착수 계획](../TODO_v0.5.0.md)과
 [문서 전면검토·개선 마일스톤](<../01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md>)을 따른다.
@@ -338,8 +342,9 @@ console에는 5단계 상태·실제 Ninja target 분모·최대 10초 heartbeat
 - remote/distributed cache와 network cache
 - Linux/macOS Boards Manager production 지원은 `v0.4.1`과 M31 `v0.5.0` Windows 릴리스에
   포함하지 않는다. [다중 Host 지원 계약](10_v0.5.0_다중_Host_지원_착수_계약.md)에 따라 해당 OS를
-  추가할 후속 릴리스에서 판정한다. 버전은 미정이며 HOST-W04~HOST-W08은 보류 상태다.
-  현재 HOST-W01~W03 3/8을 완료했으며 이후 구현은 사용자 지시로 보류했다.
+  추가할 릴리스에서 판정한다. v0.6.0의 M32·M33 계획과 연계하되 OS 지원 확정이 아니며,
+  v0.6.0 후보의 OS별 설치 및 실기 근거는 [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)에 기록한다.
+  HOST-W06 package·전체 예제와 W07~W08의 기존 세 Host 계획·OS별 최종 gate는 유지한다.
 - Arduino IDE Debug 버튼 자동 구성
 - 자동 recover 또는 mass erase
 

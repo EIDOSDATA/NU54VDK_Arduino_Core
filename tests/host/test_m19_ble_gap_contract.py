@@ -87,6 +87,7 @@ class M19BleGapContractTests(unittest.TestCase):
         ):
             self.assertIn(token, internal, token)
         self.assertIn("settings_load()", stack)
+        self.assertIn("nucode_ble_note_settings_loaded", stack)
         self.assertIn("__weak void securityConnected", stack)
 
     def test_role_specific_end_omits_unselected_advertising(self) -> None:
@@ -136,6 +137,30 @@ class M19BleGapContractTests(unittest.TestCase):
             )
         ]
         self.assertNotIn("event_callback(", connection_callback)
+
+    def test_error_events_preserve_their_diagnostics(self) -> None:
+        """! @brief 지연 전달되는 error event가 enqueue 시점 진단을 보존하는지 검사합니다. """
+
+        header = HEADER.read_text(encoding="utf-8")
+        source = SOURCE.read_text(encoding="utf-8")
+        internal = (
+            LIBRARY / "src" / "internal" / "gap" / "GapInternal.h"
+        ).read_text(encoding="utf-8")
+        for token in ("BLEError error = BLEError::none;", "int driver_error = 0;"):
+            self.assertIn(token, header, token)
+        self.assertIn("BLEError error = BLEError::none,", internal)
+        self.assertIn("int driver_error = 0) noexcept;", internal)
+        self.assertIn(".error = error", source)
+        self.assertIn(".driver_error = driver_error", source)
+        self.assertIn(
+            "queueEvent(BLEEvent::error, {}, BLELinkRole::none, 0U, {}, {}, 0U, {}, {}, error,",
+            source,
+        )
+        poll = source[source.index("void Device::poll() noexcept") : source.index(
+            "void Device::end() noexcept"
+        )]
+        self.assertEqual(poll.count("record.information.event == BLEEvent::error"), 2)
+        self.assertEqual(poll.count("record.information.driver_error"), 2)
 
     def test_nus_callbacks_ignore_generic_gap_links_and_targets_link_bundle(self) -> None:
         """! @brief GAP/GATT link가 미사용 NUS 상태를 오염하지 않도록 bundle parity를 고정합니다. """
@@ -254,7 +279,8 @@ class M19BleGapContractTests(unittest.TestCase):
         """! @brief TPC 비활성 target과 end-during-connect 경계를 정적으로 고정합니다. """
 
         source = gap_source()
-        self.assertIn(".phy = 0U", source)
+        self.assertIn("BLETransmitPowerPhy::none", source)
+        self.assertIn(".phy = static_cast<std::uint8_t>(native_phy)", source)
         self.assertIn("connection_slots[maximum_connection_slots]", source)
         self.assertIn("next_connection_generation", source)
         self.assertIn("atomic_inc(&gapState().device_session_generation)", source)

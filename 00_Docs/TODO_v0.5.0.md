@@ -1,17 +1,24 @@
 # v0.5.0 완료와 후속 계획 — Windows 정식 릴리스
 
-현재 stable·지원 배포는 **v0.5.0 하나**다. v0.4.0 M27과 v0.4.1 설치기 유지보수,
+> **완료·동결 기록 — 2026-10-05:** 완료 결과와 증거를 보존하며 후속 진행 상태를 동기화하거나
+> 매 작업마다 전체를 다시 읽지 않는다. 관련 과거 근거가 필요할 때만 참조한다.
+> 현행 진행은 [M33 TODO](TODO_M33.md)·[제품 계획](TODO_v0.6.0.md), 재개는
+> [M33 인계](M33_HANDOFF.md), Host 요구·진행은 [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>)이 소유한다.
+
+동결 당시 stable·지원 배포는 **v0.5.0 하나**다. v0.4.0 M27과 v0.4.1 설치기 유지보수,
 v0.5.0 M31·RC1/RC2·정식 공개를 완료했다. 이 문서는 제품선의 완료 상태, 후속 경계와
 판정 산출물을 관리한다.
 **M28은 W01~W08·9개 test ID, M29와 M30은 각각 W01~W08·10개 test ID를 완료했다.
 M30-W08 `M30-POWER-01`은 네 지점 × 3회 실제 전원 차단 12/12를 통과했고 HOST-W01~HOST-W03도
 완료했다. M31도 W01~W08 8/8을 완료했다. W03 LE Audio 11/11, W04 Direction Finding,
 W05 Channel Sounding, W06 자원·수명주기·M19~M30 회귀, W07 설치 예제 49/49·3보드 역할 HIL,
-W08 Windows RC 준비와 공개 `v0.5.0-rc.1` 설치 smoke를 닫았다. M32·M33은 미착수**다.
+W08 Windows RC 준비와 공개 `v0.5.0-rc.1` 설치 smoke를 닫았다. M32·M33은 후속 v0.6.0 범위**다.
 mobile/desktop 전체 상호운용과 Bluetooth qualification은 별도 상태다.
 
 **2026-09-21 사용자 결정: v0.5.0은 M31 완료 후 Windows 10/11 x64로 릴리스한다.**
-M32/M33의 추가 기능·전체 catalog와 Ubuntu/macOS 지원은 후속 버전(미정)으로 분리한다.
+당시 분리한 M32/M33의 추가 기능·전체 catalog는 2026-09-28 [v0.6.0 계획](TODO_v0.6.0.md)으로
+배정했다. Host 실행 순서는 [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>)이
+소유하며 Ubuntu/macOS의 최종 실물 지원 gate는 유지한다.
 M31 기능 완료와 별도로 §6의 패키지·설치·RC·공개 승인 gate도 모두 충족했다.
 
 공개 RC의 완료 구현·문서는 `main`에 통합했다. 2026-09-27 공개 RC1 사용 과정에서 Arduino
@@ -36,13 +43,16 @@ FLASH/RAM 비교의 세 축을 모두 닫았다. 기존 크기는 축소 근거�
 
 공개 RC1 이후 RC2의 교정·변경 영향 검증과 사용자 Arduino GUI 연속 Upload 확인을 완료했다.
 성능 목표 FAIL 원본을 보존한 채 별도 승인으로 정식 v0.5.0 stable에 승격했다.
-**HOST-W04~HOST-W08은 사용자 지시로 계속 보류**하며 M32·M33도 자동 착수하지 않는다.
+후속 M32의 완료 근거는 [M32 TODO](TODO_M32.md)에 보존한다. M33의 진행·잔여 작업은
+[M33 TODO](TODO_M33.md), 실행 재개 지점은 [M33 인계](M33_HANDOFF.md)가 소유하며,
+완료한 v0.5.0 문서에 후속 작업의 숫자·중단 상태를 복사하지 않는다.
 
 | 정보 | 단일 원본 |
 | --- | --- |
 | M28~M45 순서·전체 상태 | [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md>) |
 | BLE 기능군별 목표·완료 조건 | [경쟁 마일스톤](<01_아두이노 코어 설계/08_전_인스턴스_DMA_BLE_경쟁_마일스톤.md>) |
 | v0.5.0 완료 범위·stable 공개 결과 | 이 문서와 [274번 공개 기록](<04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>) |
+| v0.6.0 M32·M33과 후속 버전 배정 | [v0.6.0 계획](TODO_v0.6.0.md) · [293번 현재 결정](<04_검증 기록/293_v0.7.0_SDK_전환_전용과_후속_마일스톤_재배정.md>) · [276번 이전 결정](<04_검증 기록/276_v0.6.0_후속_버전_배정과_문서_동기화.md>) |
 | 재개 복구·Adafruit 개선 과제의 배치 | [개정 실행 순서](<01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md>) |
 | M28 API·자원·시험 계약 | [M28 착수 계약](<01_아두이노 코어 설계/15_M28_BLE_GAP_Link_Privacy_착수_계약.md>) |
 | M28 기계 판정 원본 | [`m28-ble-readiness.json`](../variants/nu54dk/m28-ble-readiness.json) |
@@ -52,7 +62,7 @@ FLASH/RAM 비교의 세 축을 모두 닫았다. 기존 크기는 축소 근거�
 | M30 기계 판정 원본 | [`m30-ble-readiness.json`](../variants/nu54dk/m30-ble-readiness.json) |
 | M31 실행 TODO | [M31 TODO](TODO_M31.md) |
 | M32 최신 LE·Mesh·공존 TODO | [M32 TODO](TODO_M32.md) |
-| 후속 버전 M33 전체 예제·상호운용·공개 TODO | [M33 TODO](TODO_M33.md) |
+| v0.6.0 M33 전체 예제·상호운용·공개 TODO | [M33 TODO](TODO_M33.md) |
 | 기능별 upstream·제공 경로·예제·검증 | [전체 Bluetooth 기능 실행 계약](<01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md>) |
 | 후속 다중 Host 계약·v0.5.0 Windows 경계 | [다중 Host 지원 착수 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>) — 기존 파일명 유지 |
 | v0.4.0 완료·보존할 지원 계약 | [v0.4.0 완료 TODO](TODO_v0.4.0.md) |
@@ -63,20 +73,20 @@ FLASH/RAM 비교의 세 축을 모두 닫았다. 기존 크기는 축소 근거�
 
 ## 1. 다음 착수 순서
 
-### 현행 순서 — 2026-09-21 릴리스 분리
+### 후속 순서의 소유 문서
 
 사용자 목표는 **고정 NCS v3.4.0에서 nRF54L15가 할 수 있는 Bluetooth 기능과 예제를 NU54DK의
 Arduino 환경에서 사용할 수 있게 하는 것**이다. 구현 방식은 wrapper/direct/profile/template 중
 기능에 맞게 정하고 upstream sample·역할·test ID를 전수 추적한다. 이 장기 목표를 한 릴리스에
-모두 넣지는 않는다. v0.5.0에는 M28~M31의 검증된 범위만 포함하고, M32/M33은 후속 제품선으로
+모두 넣지는 않는다. v0.5.0에는 M28~M31의 검증된 범위만 포함하고, M32/M33은 v0.6.0 제품선으로
 유지한다. 계획 문서 작성은 구현 완료에 포함하지 않는다.
 
-| 트랙 | 작업 분모·현재 완료 | 다음 구현과 역할 |
+| 트랙 | 완료 근거·진행 소유자 | 이 문서의 경계 |
 | --- | --- | --- |
 | M31 / v0.5.0 | **8/8 완료, stable 공개** | 메모리 최적화 P0~P2, 기능·회귀·예제/HIL, Windows RC1/RC2와 정식 `v0.5.0` 공개 smoke 완료 |
-| M32 / 후속 버전 미정 | **0/12** | W01~W05 최신 LE/Nordic, W06~W08 Mesh/1.1/DFU, W09~W10 단독 radio/공존, W11~W12 회귀·마감 |
-| M33 / 후속 버전 미정 | **0/8** | W01~W04 catalog·GATT/beacon·ecosystem·HCI/DTM, W05~W06 예제/통합, W07~W08 후속 Host·RC·공개 |
-| Host | **3/8, 보류** | HOST-W01~HOST-W03 완료. 재개 후 HOST-W04 prerequisite·HOST-W05 path/cache부터 진행 |
+| M32 / v0.6.0 | [M32 완료 기록](TODO_M32.md) | 완료 증거·지원 제한을 원본에서 참조 |
+| M33 / v0.6.0 | [M33 TODO](TODO_M33.md) · [제품 계획](TODO_v0.6.0.md) | 최신 진행·잔여 작업·공개 상태를 여기서 집계하지 않음 |
+| Host | [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>) | HOST-W01~HOST-W03 완료 기준선만 아래 보존하며 후속 진행은 정본에서 관리 |
 
 메모리 최적화의 측정·상위 gate는 [219번 계약](<04_검증 기록/219_M31_W06_메모리_점유_감사와_최적화_계약.md>),
 기능 선택·Kconfig/source/link·정적 pool·계측의 수정 방법과 이전 설명 정정은
@@ -84,7 +94,7 @@ Arduino 환경에서 사용할 수 있게 하는 것**이다. 구현 방식은 w
 목표 기본 경로는 사용자 선언과 필수 의존성만 포함하는 nRF native 수준의 구성에 우리 API의 최소
 필수 비용을 더하는 구조다. full은 명시적 호환 선택지로 보존했고 실제 절감량은 P2의 동등 조건에서 검증했다.
 P2 완료 수치와 W04~W08 완료 evidence를 유지한다. 추가 외장 장치 확보는 자동 가능한 구현·검사의
-선행조건이 아니다. M31 8/8과 Host 3/8은 독립 집계하며, v0.5.0 Windows 릴리스 준비는
+선행조건이 아니다. M31 8/8과 Host 진행은 독립 집계하며, v0.5.0 Windows 릴리스 준비는
 M31-W08에서 완료했고 공개 RC와 stable 승인·게시·공개 후 smoke도 닫았다.
 사용자가 보드 3개 연결을 확인했다. 실제 mapping은 재검증하며, 정밀 RF·음질·거리/각도 보정은
 필수 gate 밖으로 변경한다. 보드 기반 실제 데이터·보안·복구 검증은 계속 필수다.
@@ -96,7 +106,7 @@ M31-W08에서 완료했고 공개 RC와 stable 승인·게시·공개 후 smoke�
 | Apple/Google 등 외부 ecosystem/peer | 신규 기능·예제는 후속 M33-W03 소유. 채택 기능의 설정·credential·가능한 자동 검사는 담당 단계에서 필수 | 실물은 사용자 후속 NOT RUN. M33 기능을 v0.5.0 지원으로 안내하지 않으며 검증된 상호운용 주장 금지 |
 | 마이크·스피커·외장 장치 | 실제 연결해 사용할 API·설정·예제·연결 안내와 가능한 자동 검사; 합성 보드 경로 검증 | 외부 장치의 실제 운용·호환성은 사용자 후속. 개발·공개 차단 아님 |
 | DF 원시 IQ | 고정 NCS v3.4.0의 nRF54L15 제품 SDC IQ RX는 지원 밖. 지원표·예제·원장에 근거를 기록 | P2에서 제외하며 SDK/controller를 변경하지 않음. 과거 LL 연결형 성공·connectionless 실패는 내부 진단 이력; 제품 지원·각도 PASS 아님 |
-| Ubuntu/macOS 사용자 Host | 후속 Host 트랙에서 prerequisite·launcher/resolver·설치 도구·자동 검사와 검증 절차 구현; 현재 보류 | 해당 OS를 포함하는 후속 릴리스에서 사용자 실물 gate 유지. Windows-only v0.5.0을 차단하지 않음 |
+| Ubuntu/macOS 사용자 Host | 후속 Host 트랙에서 prerequisite·launcher/resolver·설치 도구·자동 검사와 검증 절차 구현; 진행은 다중 Host 계약 소유 | 해당 OS를 포함하는 후속 릴리스에서 사용자 실물 gate 유지. Windows-only v0.5.0을 차단하지 않음 |
 
 세 보드의 USB 접근·명확한 mapping을 전제로 추가 부품 연결을 중간 선행조건으로 요구하지 않는다.
 이는 지원되는 기능의 실제 자동 HIL이나 결함 수정을 면제하는 결정이 아니다. 사용자 후속 실기,
@@ -131,11 +141,16 @@ SDK나 controller/profile을 바꾸면 해당 판정과 관련 회귀 범위를 
 | M29 EATT | Zephyr host `BT_EATT`는 `EXPERIMENTAL` | 기본 OFF의 `NUCODE_BLE_EATT`, experimental opt-in으로 구현. 암호화·2 bearer 부하와 통합 회귀 PASS; 안정 API로 승격하지 않음 |
 | M31 방향탐지 | nRF54L15는 고정 NCS v3.4.0에서 Experimental·AoA 송신 전용. 제품 SDC IQ RX·AoD 미지원 | IQ RX는 P2 범위 밖. TX·미지원 경계를 문서/예제/원장에 일치시키고 W04 변경 영향을 검증. LL 진단을 제품 대안으로 승격하지 않음 |
 | M31 Audio 확장 | W03의 11개 profile/data 하위 작업을 공개 Arduino 예제와 보드 HIL로 완료 | [214번](<04_검증 기록/214_M31_W03_LE_Audio_Profile_완료.md>)의 역할별 적용성·한계 유지. 외장 audio·상용 peer 실물은 사용자 후속 NOT RUN |
-| M32-A 최신 LE | 고정 SDC의 power/path loss·subrating·SCA·frame space·shorter interval·extended feature set 및 Nordic 확장 | M28의 기존 6개 capability PASS와 구분해 W01~W05에 신규 구현·예제·negative 배정 |
-| M32-A EAD/coding·자원 | EAD Host source·광고 coding 설정, nRF54L15용 multi-set/identity 예제 존재 | EAD/coding은 적용 build·runtime 확인 전 candidate; 1 advertising set 기본값과 확장 preset 분리 |
-| M32-B Mesh 1.1 | Remote Provisioning·SAR·Opcode Aggregator·Large Composition·Private Beacon/Proxy·Solicitation·Subnet Bridge source 존재 | node/model 역할·RRAM/RAM·BLOB/DFU/Distribution과 함께 W06~W08에서 검증 |
-| M32 공존 | 802.15.4/ESB와 BLE 병행시험에는 동작하는 단독 radio 경로가 먼저 필요 | M32 안에서 최소 검증용 기반·단독 TX/RX를 확보하고, M38/M39는 공개 API·예제·일반 제품화 확장으로 연결 |
+| M32-A 최신 LE | 고정 SDC의 power/path loss·subrating·SCA·frame space·shorter interval·extended feature set 및 Nordic 확장 | W01~W05의 적용 구현·예제·negative·HIL 완료. SCA Host 요청 API 부재와 Flushable ACL의 unsupported/HOLD는 별도 제한으로 유지 |
+| M32-A EAD/coding·자원 | EAD Host source·광고 coding 설정, nRF54L15용 multi-set/identity 예제 존재 | W04 ADV·PRIV·EAD build·runtime·HIL 완료. 1 advertising set 기본값과 확장 preset의 실제 상한을 구분하며 미공개 개발 범위로 유지 |
+| M32-B Mesh 1.1 | Remote Provisioning·SAR·Opcode Aggregator·Large Composition·Private Beacon/Proxy·Solicitation·Subnet Bridge source 존재 | W06~W08 완료. BLOB 10/10회와 signed MDFU 두 target 10/10 배포 PASS; 확장 topology·외부 flash·외부 peer 실물은 별도 NOT RUN |
+| M32 공존 | 최소 802.15.4·ESB 단독 경로와 BLE+Mesh/802.15.4/ESB 세 내부 조합 | W09 단독·W10 조합별 HIL 완료. 외부 1-wire 실물은 NOT RUN; M38/M39에서 일반 제품화·API·예제를 확장 |
 | M33 외부 ecosystem·진단 | Fast Pair·ANCS/AMS·HCI/DTM 예제별 peer/credential/transport 전제 존재 | template/direct 제공, 외부 행 NOT RUN 명시; BR/EDR·nRF54L15 비대상 nrf_dm는 비적용 근거 기록 |
+
+M32 행은 미공개 v0.6.0 개발 결과다. 공개 stable v0.5.0의 지원 기능으로 소급하지 않으며,
+기능별 source·시험·제한은 [M32 readiness](../variants/nu54dk/m32-ble-readiness.json)를 따른다.
+M33 행의 실제 진행·완료 근거는 [M33 TODO](TODO_M33.md), 최신 중단점과 새 채팅 재개 절차는
+[M33 인계](M33_HANDOFF.md)를 따른다. 후속 진행을 이 완료 기록에 동기화하지 않는다.
 
 정적 근거는 NCS checkout의 `zephyr/subsys/bluetooth/host/Kconfig` (`BT_SIGNING`),
 `zephyr/subsys/bluetooth/host/Kconfig.gatt` (`BT_EATT`),
@@ -170,7 +185,7 @@ SDK나 controller/profile을 바꾸면 해당 판정과 관련 회귀 범위를 
 | M32-B | Mesh 기본 → Mesh 1.1 → BLOB/Mesh DFU/Distribution | node/model·key/settings·transfer·복구, 내부 RRAM/배포자 한계와 M36 인계 |
 | M32-C | 최소 radio/profile·802.15.4/ESB 단독 TX/RX → 선택 공존·복구 | MPSL ownership·loss/서비스 지연·M38/M39 공개 예제 인계 |
 | M31 릴리스 | 메모리 최적화·W04~W08·Windows 패키지/설치·공개 RC와 정식 v0.5.0 stable 승격 완료 | M28~M31 채택 범위·image/자원·예제·지원/제약·설치 수명주기 근거 |
-| M33 / 후속 버전 | GATT/beacon·ecosystem·HCI/DTM 예제 → 전체 parity·interop → HOST-W08/RC → 후속 공개 | 누락 0 원장·예제 제공 범위·실행 증거·세 Host 지원/제약·qualification 적용성 |
+| M33 / v0.6.0 | GATT/beacon·ecosystem·HCI/DTM 예제 → 전체 parity·interop → HOST-W08/RC → v0.6.0 공개 | 누락 0 원장·예제 제공 범위·실행 증거·세 Host 지원/제약·qualification 적용성 |
 
 M31-A/B/C는 **M31 내부 작업 ID**다. 하나를 완료해 M31 전체 완료로 계산하지 않는다.
 M30 최소 DFU에서는 고정 layout·신뢰키·초기 설치·BLE 갱신·전원 차단 복구와 Arduino 제공 형태를
@@ -185,7 +200,9 @@ M33의 사용자 경로 정리에 기존 API만 사용하는 ARF-04A 목적별 �
 Buffered NUS·PWM pool·별도 편의 API는 M30/M33 필수 구현에 합치지 않고
 [별도 개선 작업](<01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md>)으로 검증한다.
 BLE role-budget ARF-01은 M32-W04로 통합해 기본 2-link 및 확장 역할 preset과 한 번 검증한다.
-후속 배포 버전은 착수 gate에서 확정하며 기존 M34~M45 제품선을 임의 재배치하지 않는다.
+독립 ARF의 배포 버전은 별도 착수 gate에서 확정한다. M 번호·주제는 유지하며,
+2026-10-01 사용자 결정에 따라 [v0.7.0](TODO_v0.7.0.md)은 NCS 3.4.1 전체 전환만 수행한다.
+기존 M 번호·기능은 보존하고 M34~M37은 v0.8.0, M38~M41은 v0.9.0, M42~M45는 v0.10.0으로 옮긴다.
 
 ## 5. 장비와 정량 판정 기준
 
@@ -243,7 +260,7 @@ v0.4.0의 범위 제외는 그대로 보존한다.
 ## 6. 결과·공개 규칙
 
 - M28~M31의 채택 기능·Host·target·필수 HIL·문서 인계와 공개 RC1/RC2 검증을 완료했다.
-  M32·M33은 미착수이며 정식 v0.5.0 stable 공개는 완료했다.
+  정식 v0.5.0 stable 공개는 완료했다. 후속 M32/M33 진행은 v0.6.0 TODO에서 별도로 관리한다.
 - 구현·Host·build·실기·상호운용·공개 결과를 분리하고 exact source/profile·조건·raw log를 연결한다.
 - 적용 가능한 필수 기능은 증거가 있어야 완료한다. 기능 제외·보증 범위 축소·SDK 교체가 필요하면
   별도 범위 결정으로 기록하고, 조용히 삭제하거나 성공으로 바꾸지 않는다.

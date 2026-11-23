@@ -34,8 +34,11 @@ class M28BlePawrTests(unittest.TestCase):
                 "-pthread",
                 "-DNUCODE_HOST_STRONG_DEFAULT_HOOKS=1",
                 "-DCONFIG_BT_EXT_ADV=1",
+                "-DCONFIG_BT_EXT_ADV_MAX_ADV_SET=1",
+                "-DCONFIG_BT_ID_MAX=1",
                 "-DCONFIG_BT_PER_ADV=1",
                 "-DCONFIG_BT_PER_ADV_SYNC=1",
+                "-DCONFIG_BT_PER_ADV_SYNC_MAX=1",
                 "-DCONFIG_BT_OBSERVER=1",
                 "-DCONFIG_BT_PER_ADV_RSP=1",
                 "-DCONFIG_BT_PER_ADV_SYNC_RSP=1",
@@ -124,7 +127,8 @@ class M28BlePawrTests(unittest.TestCase):
         scanner = (
             REPOSITORY / "libraries/NUCODE_BLE/examples/PawrScanner/PawrScanner.ino"
         ).read_text(encoding="utf-8")
-        self.assertIn("report.subevent, report.subevent, 0U", scanner)
+        self.assertIn("(report.subevent + 1U) % 4U", scanner)
+        self.assertIn("report.subevent, responseSubevent, 0U", scanner)
 
 
 if __name__ == "__main__":

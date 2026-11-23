@@ -8,7 +8,7 @@
 | 기준 Zephyr | `bf801e4e3d19e1ffa76164346480cb7734dd2800` |
 | 기준 board | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | 기준 toolchain | Windows bundle `dcbdc366a1` |
-| 착수 당시 stable 지원 릴리즈 | `v0.4.1`; 현재 v0.5.0 완료 상태는 [v0.5.0 TODO](../TODO_v0.5.0.md) 참조 |
+| 착수 당시 stable 지원 릴리즈 | `v0.4.1`; v0.5.0 완료 상태는 [v0.5.0 TODO](../TODO_v0.5.0.md) 참조 |
 | M30 상태 | **W01~W08 8/8 완료, test ID 10/10 PASS** |
 | 기계 원장 | [`m30-ble-readiness.json`](../../variants/nu54dk/m30-ble-readiness.json) |
 
@@ -115,8 +115,7 @@ build/upload는 후속 HOST-W04~HOST-W07의 필수 `NOT RUN` 상태를 유지한
 해당 OS를 지원할 후속 릴리스 때 사용자가 검증한다. M31 Windows 공개는 이 장비를 기다리지
 않으며 M30의 완료 수치·시험 정책은 변경하지 않는다.
 
-이후 사용자 지시로 **Host 작업은 W01~W03 완료(3/8)에서 보류**했다. 위 구현 순서는 재개 시의
-계약이며 HOST-W04~W08 착수 허가가 아니다. 최신 작업 범위는 [HANDOFF](../HANDOFF.md)를 따른다.
+이 계약을 작성할 당시 Host 작업은 W01부터 W03까지 완료한 상태였다. 이후의 OS별 검증 결과는 [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)에 있다.
 
 ## 7. 고정 test ID
 
