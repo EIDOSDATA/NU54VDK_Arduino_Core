@@ -497,6 +497,11 @@ def run_build(
     suites_to_build: Sequence[tuple[str, str]] = SUITES,
     jobs: int = 2,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    if os.name == "nt" and workspace.drive.casefold() != REPOSITORY.drive.casefold():
+        raise BuildFailure(
+            "Windows Twister는 SDK와 테스트 소스가 같은 드라이브에 있어야 합니다. "
+            f"SDK: {workspace.drive}, 소스: {REPOSITORY.drive}"
+        )
     LOCK_MODULE.validate_workspace(workspace, lock)
     validate_outdir_path(outdir)
     if outdir.exists():

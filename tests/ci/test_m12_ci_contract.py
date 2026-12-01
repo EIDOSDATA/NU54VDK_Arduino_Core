@@ -30,6 +30,19 @@ class M12CiContractTests(unittest.TestCase):
     def test_lock_matches_repository_contract(self) -> None:
         LOCK_MODULE.validate_lock(self.lock)
 
+    ## @brief 전환 lock에서 활성 모듈의 commit 고정을 강제합니다.
+    def test_transition_lock_requires_exact_active_modules(self) -> None:
+        lock = LOCK_MODULE.strict_json_object(LOCK_SCRIPT.with_name("ncs-3.4.2.lock.json"))
+        LOCK_MODULE.validate_lock(lock)
+        self.assertFalse(lock["west_projects"]["find-my"]["active"])
+        original_keys = LOCK_MODULE.cache_keys(lock)
+        lock["west_projects"]["nrfxlib"]["revision"] = "0" * 40
+        for name, key in LOCK_MODULE.cache_keys(lock).items():
+            self.assertNotEqual(original_keys[name], key)
+        del lock["west_projects"]["nrfxlib"]["revision"]
+        with self.assertRaisesRegex(LOCK_MODULE.LockFailure, "nrfxlib"):
+            LOCK_MODULE.validate_lock(lock)
+
     ## @brief cache key가 exact revision·toolchain·digest를 모두 포함하는지 검증합니다.
     def test_cache_keys_include_exact_identity(self) -> None:
         keys = LOCK_MODULE.cache_keys(self.lock)

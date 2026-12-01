@@ -6,7 +6,7 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **0/6 완료**, SDK-W01 진행 중 |
+| 진행 | **1/6 완료**, SDK-W02 진행 중 |
 | 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
@@ -44,8 +44,8 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 
 | ID | 작업 | 상태 | 완료 산출물 |
 | --- | --- | --- | --- |
-| SDK-W01 | 환경·manifest·toolchain·board 기준선 | 진행 중 | 이전/새 exact 구성과 영향·회귀 목록 |
-| SDK-W02 | 기존 코드·Kconfig 호환 수정 | 미착수 | 기존 API/profile 계약을 유지하는 호환 변경·자동 검사 |
+| SDK-W01 | 환경·manifest·toolchain·board 기준선 | 완료 | [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)과 [영향·회귀 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>) |
+| SDK-W02 | 기존 코드·Kconfig 호환 수정 | 진행 중 | 기존 API/profile 계약을 유지하는 호환 변경·자동 검사 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 미착수 | clean build matrix·자원 비교·실패 판정 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
 | SDK-W05 | 설치기·빌더·CI·package 전환 | 미착수 | exact pin·cache 분리·격리 설치·재현성 검증 |
@@ -79,7 +79,12 @@ West 출력, 보드 목록과 `active-project-diff-3.4.0-to-3.4.2.json`은 `D:/n
 
 SHA가 바뀐 모듈은 `hal_nordic`, `mbedtls`, `mcuboot`, `memfault-firmware-sdk`,
 `nrfxlib`, `oberon-psa-crypto`, `psa-arch-tests`, `tf-psa-crypto`, `trusted-firmware-m`, `zephyr`다.
-[재개 순서](HANDOFF.md#sdk-w01-재개-순서)에서 lock 작성, 영향 대조, 첫 타깃 빌드를 이어간다.
+[NCS 3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)은 두 manifest 원본과 활성 모듈 53개의 checkout SHA를 검증한다.
+비활성 19개도 공식 manifest에서 기록했다. 이 중 `nrf-802154`와 `find-my`는 권한이 필요한 원격이라 선언 태그를 유지한다.
+다른 비활성 모듈은 선언 SHA 또는 공개 태그의 SHA를 기록했다.
+[CI 검증 도구](../tools/ci/verify_ci_lock.py)의 `--lock`으로 이 후보를 선택할 수 있다.
+후보의 CI cache key에는 West 모듈 목록의 SHA-256을 포함한다. 검증 도구에서 3.4.0 workspace의
+기존 lock, 3.4.2 workspace의 새 lock, `nrfxlib` SHA 불일치 거부를 각각 확인했다.
 
 두 Zephyr 고정 커밋에서 NU54VDK 보드가 직접 참조하는 nRF54L15 DK 보드 정의와
 CPUAPP 및 partition DTS 3개가 동일했다. 프로젝트의 3.4.0용 Mesh Friend Clear 패치는
@@ -98,17 +103,40 @@ Secure BLE DFU의 이미지 관리 설정과 M32 signed MDFU의 swap 설정을 �
 - [x] v0.6.0에서 수용·마감한 exact source와 기능/예제/role/profile 목록을 전환 기준선으로 고정한다.
   M32의 완료 근거, 공개 Host 지원 범위와 M33-W06의 명시 수락 및 당시 FAIL을 함께 기록한다.
   현행 source의 CI 결과와 공개 v0.6.0의 검증 근거는 각각 해당 SHA에 연결한다.
-- [ ] 3.4.0의 manifest·module SHA·toolchain·board gitlink·지원 계약과 공개 자산을 보존한다.
+- [x] 3.4.0의 manifest·module SHA·toolchain·board gitlink·지원 계약과 공개 자산을 보존한다.
   3.4.2는 별도 환경에서 공식 태그, Zephyr import를 포함한 전체 manifest와 OS별 대응
   toolchain을 확인하고 새 exact lock을 만든다.
-- [ ] 3.4.0에서 3.4.2까지의 누적 변경을 검토한다. 3.4.1과 3.4.2의 공식 릴리스 노트,
+- [x] 3.4.0에서 3.4.2까지의 누적 변경을 검토한다. 3.4.1과 3.4.2의 공식 릴리스 노트,
   보안 권고, module 이력으로 Kconfig/API/binding과 board 호환성을 대조한다.
   기존 board 변경이 필요하면 전환에 필요한 최소 범위와 변경 사유를 기록한다.
-- [ ] 현재 사용 조건과 공식 결함 조건을 대조해 적용/비적용/미확정 및 회귀 test ID를 연결한다.
-  [SDK 변경·개발 영향](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)은 조사 출발점이며
-  모든 module diff나 새 SDK 동작 검증을 대신하지 않는다.
+- [x] 현재 사용 조건과 공식 결함 조건을 대조해 적용/비적용/미확정 및 회귀 test ID를 연결한다.
+  [변경 모듈별 확인 경로](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>)를
+  실제 build와 실기 단계의 입력으로 사용한다.
 
 ### SDK-W02 — 기존 코드·구성 호환
+
+3.4.0과 3.4.2의 활성 West 프로젝트에 선언된 Kconfig 심볼을 대조했다. 3.4.2에서 선언이
+사라진 심볼 5개는 저장소의 프로필·라이브러리·Zephyr 테스트·빌더 설정 fragment에서 참조하지 않는다.
+최종 `.config`와 Devicetree, SDK API의 호환 검증은 개별 타깃 build 결과로 판정한다.
+
+- `nrf54l15dk/nrf54l15/cpuapp/nu54dk`의 Zephyr `hello_world`를 Windows NCS 3.4.2와 bundle
+  `5f5ef0cea0`으로 빌드했다. FLASH 30,400 B, RAM 5,808 B. 링크된 ELF SHA-256은
+  `c50e74b48c8fb8397e1f2ef77655ca20fd107402eced26857d3ab88781c26907`이다.
+  `D:/n54v070/w02/hello.log`에 Devicetree·Kconfig·링크 결과와 두 Zephyr 버전에 정의된
+  `NRF_PLATFORM_LUMOS` deprecation 경고를 보관했다.
+- Core 소스 `60a1084345cc82805e669c9298468e293c625572`로 Twister 대표 타깃 9/9의 컴파일과
+  링크를 마쳤다. Core, 저장소, CS, ISO CIS/BIS, PAwR, BLE timing, Mesh와 MCUboot Mesh update를 포함한다.
+  `D:/v/twister.json`의 SHA-256은 `13eacc8157f9b32a23eda3d3b828827f70234b4ff199ec2b44caec0b2afda0ed`이며
+  실행 상태는 모두 `not run`이다. 같은 드라이브의 `D:/n54v070/src` 작업 트리에서 빌드했고,
+  첫 C:/D: 혼용 오류와 재시도 로그는 `D:/n54v070/w02/twister-initial.log`, `twister-d.log`에 보관했다.
+- PAwR 응답 광고와 동기 측 응답, BLE Subrating, Mesh LPN/Friend의 Kconfig 활성화를 확인했다.
+  Mesh 업데이트 타깃은 ECDSA P-256, swap-move와 watchdog feed를 설정했다. 생성된 DTS의
+  bootloader `0x00000/0x0f800`, 슬롯 `0x10000/0xb2000` 및 `0xc2000/0xb2000`, storage
+  `0x174000/0x09000`의 상대 주소/크기가 보드 DTS와 일치한다.
+- MCUboot 기본 시험 키의 공개 키로 `imgtool verify`를 실행했다. 서명 이미지
+  `de8ef1b63fa776985af4de1affa2f795daef1c0687bb3aa00da906d334595393`이 통과했고
+  내용이 바뀐 복제본은 해시 검증에서 거부됐다. `D:/n54v070/w02/m32-image-verification.log`에 기록했다.
+- CI 계약 47개, PAwR 및 Mesh DFU/업데이트 호스트 테스트 17개, inventory 및 문서 검사를 통과했다.
 
 - [ ] 변경·삭제된 SDK API, Kconfig symbol/default, Devicetree binding과 link 구성을 확인하고
   기존 Core/library/Sketch 동작을 유지하는 호환 수정만 적용한다.
