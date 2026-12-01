@@ -6,9 +6,10 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 계획 | SDK-W01~SDK-W06 **0/6, 모두 미착수** |
-| 실제 개발 환경 | NCS **3.4.0 유지**. 설치·checkout·lock·toolchain·board·firmware 미전환 |
+| 진행 | **0/6 완료**, SDK-W01 진행 중 |
+| 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
+| 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
 | 현재 설치·지원 배포 | [v0.6.0 stable](05_릴리스/v0.6.0/README.md), NCS 3.4.0 |
 | 전환 전 기준선 | [v0.6.0 검증 근거](05_릴리스/v0.6.0/TESTING.md) |
 | Host | [현행 인계](HANDOFF.md)의 승인된 순차 작업. SDK 전환과 실적 분리 |
@@ -43,7 +44,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 
 | ID | 작업 | 상태 | 완료 산출물 |
 | --- | --- | --- | --- |
-| SDK-W01 | 환경·manifest·toolchain·board 기준선 | 미착수 | 이전/새 exact 구성과 영향·회귀 목록 |
+| SDK-W01 | 환경·manifest·toolchain·board 기준선 | 진행 중 | 이전/새 exact 구성과 영향·회귀 목록 |
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 미착수 | 기존 API/profile 계약을 유지하는 호환 변경·자동 검사 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 미착수 | clean build matrix·자원 비교·실패 판정 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
@@ -52,7 +53,49 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 
 ### SDK-W01 — 비교 가능한 전환 기준선
 
-- [ ] v0.6.0에서 수용·마감한 exact source와 기능/예제/role/profile 목록을 전환 기준선으로 고정한다.
+2026-12-01 `Dev-0.7.0`에서 착수했다. 공개 배포의 검증 소스와 개발 브랜치의 출발 SHA를 각각 기록한다.
+
+| 항목 | SDK-W01 기준선 |
+| --- | --- |
+| 공개 v0.6.0 | 태그와 ZIP의 Core SHA `0a63c501ccd0d2e26298f1ad98a81a99cddc565f`. ZIP SHA-256 `574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a` 대조 완료. [공개 검증](05_릴리스/v0.6.0/RELEASE_CHECKLIST.md) |
+| 개발 출발점 | `Dev-0.7.0`의 `aaa907130af4b14106ba0e0d91f063ce26ae3a3b`. 당시 작업 트리는 깨끗했고 [CI 9개 작업](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46595030908)이 통과했다. |
+| 예제와 구성 | 공개 ZIP의 예제 경로 204개와 개발 출발점의 예제 원장이 일치한다. Core·주변장치 29개, Bluetooth·Radio 175개. 공개 `boards.txt`의 Feature set 12개, 기존 역할과 실제 검증 근거는 [M33 원장](../variants/nu54dk/m33-release-readiness.json)과 [v0.6.0 검증 기록](05_릴리스/v0.6.0/TESTING.md)을 따른다. |
+| 현행 Windows SDK | `C:/ncs/v3.4.0`의 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`, Windows bundle `dcbdc366a1`, board `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`을 [3.4.0 lock](../tools/ci/ncs-3.4.0.lock.json)과 대조했다. |
+| 3.4.0 manifest | `D:/n54v070/w01`에 전체 resolve 72개와 활성 freeze 53개를 기록했다. 활성 저장소 53개의 실제 HEAD가 freeze와 일치한다. [3.4.0 manifest](https://github.com/nrfconnect/sdk-nrf/blob/v3.4.0/west.yml) |
+| 3.4.2 Windows 후보 | `D:/n54v070/sdk/v3.4.2`에 SDK와 Windows bundle `5f5ef0cea0`을 설치했다. NCS `f0b8ad4c737745efc407b294d99fbc2279ea09a1`, Zephyr `9133dab6b066f9d43a04aa6f645473f499d97522` 및 공식 manifest 원본과 일치한다. Zephyr SDK 1.0.1과 ARM GCC 14.3.0 실행을 확인했다. [SDK 3.4.2 변경과 회귀](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>) |
+| 3.4.2 manifest와 보드 | 전체 resolve 72개, 활성 freeze 53개. 실제 HEAD 53개가 freeze와 일치한다. 3.4.0과 비교해 활성 목록은 같고 10개 모듈의 SHA가 바뀌었다. 기존 board gitlink에서 `west boards`가 양쪽 SDK의 `nrf54l15dk/nrf54l15/cpuapp/nu54dk`를 확인했다. |
+| 3.4.2 Linux CI 후보 | `ghcr.io/nrfconnect/sdk-nrf-toolchain`의 `v3.4.2`, toolchain ID `197d1ad490`. 레지스트리에서 `linux/amd64` 및 `sha256:54d1b800cc92602b5206b21a447696982177ac89cdef8c8ca8ef5cab419e0046` 대조 완료. 컨테이너 빌드 미실행. [Nordic 패키지](https://github.com/nrfconnect/sdk-nrf/pkgs/container/sdk-nrf-toolchain/1487528867?tag=v3.4.2) |
+| 3.4.2 Host 설치 후보 | Windows x64 `5f5ef0cea0`, Linux x64 `197d1ad490`, macOS ARM64 `fa36dcc52a`. 각 Nordic 인덱스에서 archive와 SHA-512를 확인했고 원본과 `ncs-3.4.2-official-archives.json`을 `D:/n54v070/w01`에 보관했다. Linux와 macOS 설치는 미실행. [Windows](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-windows-x86_64.json), [Linux](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-linux-x86_64.json), [macOS](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-macos-aarch64.json) |
+
+Windows 설치 검증은 번들 Python의 격리 모드(`python -I -m west`)에서 실행했다.
+West 출력, 보드 목록과 `active-project-diff-3.4.0-to-3.4.2.json`은 `D:/n54v070/w01`에 보관했다.
+
+| West 출력 파일 | SHA-256 |
+| --- | --- |
+| `ncs-3.4.0-west-freeze.yml` | `02b1c399a011788efd2ab90bc39214b4e140896c2b6a2c96a32ad4e6c0eefc3d` |
+| `ncs-3.4.0-west-resolved.yml` | `db36e9eebcce96f60abb4799121d1c4a2e27b7c208c8e45407ca7673152d127b` |
+| `ncs-3.4.2-west-freeze.yml` | `ebf2fc3aee8f668f6d6a5212045a7165749ec18d5c687ed7a64514e1c24115e3` |
+| `ncs-3.4.2-west-resolved.yml` | `89fa6d453e8e06fcdd7a842ed11ae063e8a4d7bf863bcf3b5e5aff9d44a2a256` |
+
+SHA가 바뀐 모듈은 `hal_nordic`, `mbedtls`, `mcuboot`, `memfault-firmware-sdk`,
+`nrfxlib`, `oberon-psa-crypto`, `psa-arch-tests`, `tf-psa-crypto`, `trusted-firmware-m`, `zephyr`다.
+[재개 순서](HANDOFF.md#sdk-w01-재개-순서)에서 lock 작성, 영향 대조, 첫 타깃 빌드를 이어간다.
+
+두 Zephyr 고정 커밋에서 NU54VDK 보드가 직접 참조하는 nRF54L15 DK 보드 정의와
+CPUAPP 및 partition DTS 3개가 동일했다. 프로젝트의 3.4.0용 Mesh Friend Clear 패치는
+3.4.2 Zephyr 원본에 대해 `git apply --reverse --check`를 통과했다. 새 lock에 같은 패치를
+중복 적용하지 않도록 구성하고, 기존 Mesh LPN 해제·재연결 회귀로 동작을 확인한다.
+[기존 패치](../tools/nu54-builder/sdk-patches/zephyr/3564414a3b27-friend-clear-confirm.patch),
+[Mesh 회귀 기준](TODO_M32.md)
+
+PAwR은 `M28-PAWR-01`과 `PawrAdvertiser`/`PawrScanner`에서 시작한다. MCUboot는
+Secure BLE DFU의 이미지 관리 설정과 M32 signed MDFU의 swap 설정을 확인했다.
+3.4.2의 최종 `.config`에서 사용 중인 경로를 다시 대조한 뒤 적용 test를 결정한다.
+[M28 PAwR 원장](../variants/nu54dk/m28-ble-readiness.json),
+[Secure BLE DFU 구성](../variants/nu54dk/profiles/secure_ble_dfu/prj.conf),
+[M32 MCUboot 구성](../tests/zephyr/m32_mesh_update_hil/sysbuild/mcuboot.conf)
+
+- [x] v0.6.0에서 수용·마감한 exact source와 기능/예제/role/profile 목록을 전환 기준선으로 고정한다.
   M32의 완료 근거, 공개 Host 지원 범위와 M33-W06의 명시 수락 및 당시 FAIL을 함께 기록한다.
   현행 source의 CI 결과와 공개 v0.6.0의 검증 근거는 각각 해당 SHA에 연결한다.
 - [ ] 3.4.0의 manifest·module SHA·toolchain·board gitlink·지원 계약과 공개 자산을 보존한다.
@@ -133,8 +176,8 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 
 ## 3. 착수·인계 규칙
 
-현재는 계획 정정만 완료하며 SDK 설치·checkout·firmware·실기 상태를 바꾸지 않는다.
-실제 전환 착수 시 v0.6.0 완료 기준선과 사용자 지시를 확인하고 SDK-W01부터 진행한다.
+SDK-W01의 비교 기준선과 각 SDK 환경의 확인 상태는 위 착수 기록을 따른다.
+SDK 전환 구현은 W01의 새 환경·lock·호환성 근거를 확보한 뒤 SDK-W02에서 진행한다.
 중대한 보안 노출·assert·데이터 손상이 발견되면 범위/버전 계획과 별도로 보고하고 대응을 결정한다.
 SDK pin 변경이나 backport를 문서 계획만 근거로 자동 수행하지 않는다.
 
