@@ -1,6 +1,6 @@
 # 릴리스 문서 안내
 
-**현재 stable은 v0.6.0입니다.** NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [설치 안내](v0.6.0/README.md), [GitHub Release](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.6.0)
+**현재 stable은 v0.6.0입니다.** NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [설치 안내](v0.6.0/README.md), [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.6.0)
 
 | 필요한 정보 | 문서 |
 | --- | --- |

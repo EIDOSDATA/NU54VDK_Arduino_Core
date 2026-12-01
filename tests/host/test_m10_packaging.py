@@ -238,7 +238,7 @@ class M10PackagingTests(unittest.TestCase):
             [platform["version"] for platform in package["platforms"]], ["0.0.93", "0.0.92"]
         )
         for platform in package["platforms"]:
-            self.assertTrue(platform["url"].startswith(PACKAGE.REPOSITORY_URL + "/releases/download/"))
+            self.assertTrue(platform["url"].startswith(PACKAGE.implementation.model.CATALOG_REPOSITORY_URL + "/releases/download/"))
             self.assertEqual(platform["toolsDependencies"], [])
 
     def test_10_index_validator_rejects_wrong_public_identity(self) -> None:
@@ -255,20 +255,22 @@ class M10PackagingTests(unittest.TestCase):
 
         index = REPO_ROOT / PACKAGE.STABLE_INDEX_FILENAME
         data = index.read_bytes()
-        self.assertEqual(len(data), 2901)
+        self.assertEqual(len(data), 2908)
         self.assertEqual(
             hashlib.sha256(data).hexdigest(),
-            "6c45d5526ce37b5a696a8a207eda6b399643b965c93e2e01223f926d380f3b22",
+            "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
         )
         package, = json.loads(data)["packages"]
         platform, = package["platforms"]
-        self.assertEqual(package["websiteURL"], PACKAGE.REPOSITORY_URL)
+        self.assertEqual(package["websiteURL"], PACKAGE.implementation.model.CATALOG_REPOSITORY_URL)
         self.assertEqual(package["name"], PACKAGE.VENDOR)
         self.assertEqual(platform["architecture"], PACKAGE.ARCHITECTURE)
         self.assertEqual(platform["version"], "0.6.0")
+        self.assertEqual(platform["name"], "NUCODE NU54DK Zephyr Boards")
+        self.assertEqual(platform["boards"], [{"name": "NU54DK (nRF54L15, Zephyr)"}])
         filename = PACKAGE.archive_filename("0.6.0")
         self.assertEqual(platform["archiveFileName"], filename)
-        self.assertEqual(platform["url"], f"{PACKAGE.REPOSITORY_URL}/releases/download/v0.6.0/{filename}")
+        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.6.0/{filename}")
         self.assertEqual(platform["size"], "12999042")
         self.assertEqual(
             platform["checksum"],
@@ -302,7 +304,7 @@ class M10PackagingTests(unittest.TestCase):
         crlf_bytes = stable_bytes.replace(b"\n", b"\r\n")
         self.assertNotEqual(
             hashlib.sha256(crlf_bytes).hexdigest(),
-            "6c45d5526ce37b5a696a8a207eda6b399643b965c93e2e01223f926d380f3b22",
+            "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
         )
 
     def test_10ab_retired_preview_feed_advertises_no_downloads(self) -> None:
@@ -312,7 +314,7 @@ class M10PackagingTests(unittest.TestCase):
         self.assertEqual(len(document["packages"]), 1)
         package = document["packages"][0]
         self.assertEqual(package["name"], PACKAGE.VENDOR)
-        self.assertEqual(package["websiteURL"], PACKAGE.REPOSITORY_URL)
+        self.assertEqual(package["websiteURL"], PACKAGE.implementation.model.CATALOG_REPOSITORY_URL)
         self.assertEqual(package["platforms"], [])
         self.assertEqual(package["tools"], [])
 

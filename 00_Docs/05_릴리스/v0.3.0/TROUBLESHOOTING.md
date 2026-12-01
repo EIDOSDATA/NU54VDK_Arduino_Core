@@ -17,7 +17,7 @@
 다음 stable URL이 한 줄로 등록됐는지 확인하고 index를 갱신합니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 ```powershell

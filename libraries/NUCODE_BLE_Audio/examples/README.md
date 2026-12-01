@@ -10,7 +10,7 @@ profile·역할 예제는 build와 합성 PCM/payload의 보드 간 데이터·�
 연결 예제이지만, 외장 PDM/I2S 장치의 실물 입출력·음질·전기적 호환성은
 사용자 후속 `NOT RUN`이다.
 
-v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>)
+v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>)
 
 세부 판정은
 [검증 기록 목차](<../../../00_Docs/04_검증 기록/README.md>)에서 확인한다.
@@ -61,7 +61,7 @@ pairing·bond·ZMS settings backend만 포함하며, 사용하지 않는 BAS·DI
 - 잘못된 frame duration과 sample rate가 `Error::invalid_argument`로 거부되는지도 확인한다.
 
 예제의 `prj.conf`는 `CONFIG_LIBLC3`, FPU, Arduino runtime과 Serial을 고정한다. Arduino IDE나
-CLI에서 보드 **NU54DK (nRF54L15, Zephyr)**와 **BLE NUS** feature set으로 빌드한다.
+CLI에서 보드 **NU54VDK (nRF54L15, Zephyr)**와 **BLE NUS** feature set으로 빌드한다.
 
 ## `BapUnicastSink`
 
@@ -250,7 +250,7 @@ facade가 사용하지 않는 96 kbps·multiplex 선택 feature는 주장하지 
 `tmap_bms`, `tmap_bmr`와 `subsys/bluetooth/audio/tmap.c`를 기준으로 구성했다. GMAP은 같은
 revision의 `include/zephyr/bluetooth/audio/gmap.h`, `gmap_server.c`, `gmap_client.c`가
 원본이다. upstream 파일은 Apache-2.0, 이 Arduino library와 예제는 MIT를 따른다. upstream
-sample은 nRF54L15를 allowlist에 직접 열거하지 않으므로 NU54DK target build와 board runtime은
+sample은 nRF54L15를 allowlist에 직접 열거하지 않으므로 NU54VDK target build와 board runtime은
 별도로 판정한다. 실제 phone, headset, console 상호운용은 사용자 후속 `NOT RUN`이며 개발
 기능의 build/board 검증과 합산하지 않는다.
 
@@ -272,7 +272,7 @@ EasyDMA와 IRQ를 `StreamFabric`이 직접 소유하도록 표준 Serial·Wire·
   예제는 PDM20, 16 kHz mono, 160 sample(10 ms) double buffer를 사용한다. 1.8 V 전용 microphone은
   직접 연결하지 말고 올바른 level shifter와 전원을 사용한다.
 - I2S speaker 보드는 P1.4를 `BCLK/SCK`, P1.5를 `LRCLK/WS`, P1.7을 `SDOUT/DIN`에 연결하고
-  GND를 공유한다. 예제는 NU54DK master, 16 kHz, 16-bit stereo를 사용하며 MCLK는 출력하지 않는다.
+  GND를 공유한다. 예제는 NU54VDK master, 16 kHz, 16-bit stereo를 사용하며 MCLK는 출력하지 않는다.
   따라서 16 kHz BCLK 기반 동작을 지원하는 외부 codec/DAC·amplifier만 연결한다. passive speaker를
   GPIO에 직접 연결하지 않는다.
 - microphone source의 LED는 source ASE가 streaming일 때, speaker sink의 LED는 client stream이
@@ -318,7 +318,7 @@ MCP/MCS 구현 근거는 고정 Zephyr의 `subsys/bluetooth/audio/mpl.c`, `mcs.c
 `samples/bluetooth/tmap_central`, `tmap_peripheral`이다. CCP/TBS 근거는
 `samples/bluetooth/ccp_call_control_server`, `ccp_call_control_client`이다. 두 CCP sample의
 upstream `sample.yaml`은 nRF5340/QEMU를 명시하고 nRF54L15를 allowlist에 넣지 않으므로,
-NU54DK Arduino build와 실제 보드 실행은 별도 판정한다. 라이브러리 코드는 MIT이고 고정 SDK
+NU54VDK Arduino build와 실제 보드 실행은 별도 판정한다. 라이브러리 코드는 MIT이고 고정 SDK
 원본은 Apache-2.0을 따른다.
 
 ## 출처와 라이선스

@@ -1,4 +1,4 @@
-# NU54DK Arduino Storage API 설계
+# NU54VDK Arduino Storage API 설계
 
 | 항목 | 내용 |
 | --- | --- |
@@ -12,7 +12,7 @@
 
 ## 1. 목적과 지원 경계
 
-AC-03은 NU54DK의 내부 RRAM을 Arduino 사용자가 익숙한 `EEPROM`과 `LittleFS` API로 사용하게
+AC-03은 NU54VDK의 내부 RRAM을 Arduino 사용자가 익숙한 `EEPROM`과 `LittleFS` API로 사용하게
 한다. Loader나 별도 저장 daemon은 없으며 Sketch와 facade가 하나의 Zephyr image에 정적으로
 링크된다.
 
@@ -181,7 +181,7 @@ Sketch에서 `<EEPROM.h>` 또는 `<LittleFS.h>`를 include하면 Build Adapter�
 AC-03은 다음 결과를 서로 구분한다.
 
 1. Host contract: 고정 partition, feature resolver, API·오류·예제 metadata 검사
-2. Target contract: 실제 NU54DK target용 EEPROM/LittleFS build와 negative semantic
+2. Target contract: 실제 NU54VDK target용 EEPROM/LittleFS build와 negative semantic
 3. Arduino package: `standard`와 `ble` profile에서 두 예제 compile
 4. 두 보드 HIL: 각 보드에서 seed → reset 영속성 → EEPROM 손상 거부 → 명시적 복구 → 최종 정리
 5. M22 clean-room: stable index로 설치한 package의 29개 예제 compile과 실제 upload

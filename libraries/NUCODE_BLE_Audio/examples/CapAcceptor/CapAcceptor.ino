@@ -3,7 +3,7 @@
  * @par 목적
  * CAP Acceptor와 Scan Delegator로 암호화 LC3 broadcast를 수신합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: Adaptive capabilities (experimental) (adaptive, 실험적 대안)

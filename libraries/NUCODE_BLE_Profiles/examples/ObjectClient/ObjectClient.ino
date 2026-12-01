@@ -3,7 +3,7 @@
  * @par 목적
  * OTS 목록·metadata·CoC read/write와 object 생성·삭제를 수행합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

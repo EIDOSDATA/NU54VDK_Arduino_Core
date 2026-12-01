@@ -39,7 +39,7 @@ RC1을 `public-rc1-validated`로 선언하지 않습니다.
 | Annotated tag | `v0.3.0-rc.1` |
 | Tag object | `4657f2a267e3ef045571ff2a8b5f6fed60d61e69` |
 | Release 공개 시각 | `2026-09-01T14:44:23Z` |
-| Release URL | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.3.0-rc.1> |
+| Release URL | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.3.0-rc.1> |
 | Plan SHA-256 | `a99c0998c61ad0fe2ffb43b7093626e5ad57760650a422b4bf3949ec219b1217` |
 
 RC1 실패와 원본 자산은 보존합니다. 이후 승인된 공개 공급 종료·archive 이관은 106번 기록의 별도 결정입니다.

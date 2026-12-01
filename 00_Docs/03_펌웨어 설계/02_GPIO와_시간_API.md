@@ -1,4 +1,4 @@
-# NU54DK Arduino GPIO와 시간 API 설계
+# NU54VDK Arduino GPIO와 시간 API 설계
 
 | 항목 | 내용 |
 | --- | --- |

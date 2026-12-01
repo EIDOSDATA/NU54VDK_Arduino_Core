@@ -16,7 +16,7 @@ W06의 현행 상태·개발 수정순회·최종 마감 순서는 [아래 W06 �
 실제 작업본·source·진행 항목·native 종료 증거는 `D:/w06/control/continuation.json`의 `active_workflow`에서 확인한다.
 
 M33은 기능을 Arduino 사용자 예제·설치 package·검증 가능한 지원표로 완성한다. 핵심 목표는
-고정 NCS에서 nRF54L15에 적용 가능한 Bluetooth 예제를 NU54DK Arduino 환경에서 사용할 수 있게 하는 것이다.
+고정 NCS에서 nRF54L15에 적용 가능한 Bluetooth 예제를 NU54VDK Arduino 환경에서 사용할 수 있게 하는 것이다.
 전체 기능·upstream 대응·제공 방식은
 [NCS Bluetooth 전체 기능과 예제 실행 계약](<01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md>),
 기능 구현은 [M31 TODO](TODO_M31.md)·[M32 TODO](TODO_M32.md), 제품선 진행은
@@ -46,12 +46,12 @@ M33도 NCS v3.4.0 기준을 유지한다. [제품 v0.7.0](TODO_v0.7.0.md)은 NCS
 ## 1. Catalog와 지원 원칙
 
 1. 고정 NCS의 nRF54L15 공식 지원 Bluetooth sample은 전부 원장에 넣고 Arduino 대응 경로를 배정한다.
-   일반 Zephyr Host sample·서비스·profile도 전수 조사해 NU54DK candidate와 미적용 사유를 남긴다.
+   일반 Zephyr Host sample·서비스·profile도 전수 조사해 NU54VDK candidate와 미적용 사유를 남긴다.
 2. `wrapper`, `direct`, `profile`, `template`, `excluded`의 전달 방식을 사용한다. 모든 기능을 새로운
    고수준 class로 만들 필요는 없지만 사용 가능한 경로·설정·예제·실행 절차가 있어야 한다.
-3. 고정 SDK에 없는 기능, 다른 SoC 전용 sample, NU54DK에서 연결할 수 없는 hardware, 외부 credential/peer가
+3. 고정 SDK에 없는 기능, 다른 SoC 전용 sample, NU54VDK에서 연결할 수 없는 hardware, 외부 credential/peer가
    필요한 sample을 정확히 분류한다. 기능/예제 누락을 `excluded`로 자동 처리하지 않는다.
-4. 세 NU54DK만으로 가능한 기능은 보드 간 payload·state·counter·hash로 자동 검증한다. 정밀 RF/audio
+4. 세 NU54VDK만으로 가능한 기능은 보드 간 payload·state·counter·hash로 자동 검증한다. 정밀 RF/audio
    품질·calibration은 제품 완료 조건에 추가하지 않는다.
 5. Apple/Google·외부 제품 기능과 microphone/speaker/codec/외장 장치는 사용 가능한 구현·예제·설정/연결
    안내·자동 가능한 검사까지 필수다. 실제 운용·제품 상호운용·외장 실물 검증은 사용자 후속이며
@@ -173,7 +173,7 @@ W01~W06의 Host regression·설치 예제 검사는 기존 Windows 개발환경�
 ### M33-W04 — DTM/HCI와 특수 application
 
 - [x] Direct Test Mode의 고정 nRF54L15 sample을 Arduino에서 선택·build할 수 있는 독립 test profile 또는
-  application template로 제공한다. HCI 방식 등 upstream transport별 실제 NU54DK route를 판정한다.
+  application template로 제공한다. HCI 방식 등 upstream transport별 실제 NU54VDK route를 판정한다.
 - [x] 고정 NCS/Zephyr의 HCI controller/Host transport sample을 inventory하고 UART/외부 Host 등 적용
   가능한 경로를 예제로 제공한다. nRF54L15 native USB가 필요한 경로는 비적용 사유를 명시한다.
 - [x] 정상 BLE stack과 DTM/raw controller의 RADIO·clock·UART·buffer 동시 소유를 차단한다.
@@ -364,7 +364,7 @@ timeout·packet/object 분모·허용 loss/latency·복구 한계·즉시 중단
   Apple/Google·외장 장치의 구현·예제·자동 검사 완료와 사용자 후속 실물 `NOT_RUN`을 함께 공개하며,
   이 후속 실기만을 이유로 M33 개발·릴리스 gate를 차단하지 않는다. 기본 GATT 또는 보드 peer PASS로
   전체 ecosystem 상호운용·실물 I/O를 대신하지 않는다. Ubuntu/macOS 실물은 사용자 최종 지원 gate다.
-- NU54DK 미지원·SDK 미지원·experimental·external-add-on·build-only를 이유와 함께 분류하면 누락
+- NU54VDK 미지원·SDK 미지원·experimental·external-add-on·build-only를 이유와 함께 분류하면 누락
   판정은 닫을 수 있다. 그 행의 runtime 결과가 자동 PASS로 바뀌지는 않는다.
 - M28/M29/M30 완료와 M30-POWER-01의 4지점 × 3회·12/12 PASS, 실제 source
   `ae5186f7790a748641fb04128c16156519ee1017`, recovery failure 0, invalid image boot 0을 보존한다.

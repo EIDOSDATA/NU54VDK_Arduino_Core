@@ -16,7 +16,7 @@ param(
     [int]$Port = 22,
     [string]$IdentityFile = "$env:USERPROFILE\.ssh\nu54dk_m10_ed25519",
     [string]$KnownHostsFile = "$env:USERPROFILE\.ssh\known_hosts",
-    [string]$IndexUrl = 'https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json',
+    [string]$IndexUrl = 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json',
     [ValidatePattern('^\d+\.\d+\.\d+$')]
     [string]$InitialVersion = '0.0.96',
     [ValidatePattern('^\d+\.\d+\.\d+$')]
@@ -330,9 +330,10 @@ function Get-PublicIndexIdentity {
         }
         $record = $matches[0]
         $expectedFileName = "nucode-nu54dk-zephyr-$version.zip"
-        $expectedReleaseUrl = "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/m10-preview-$version/$expectedFileName"
+        $expectedReleaseUrl = "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/m10-preview-$version/$expectedFileName"
+        $legacyReleaseUrl = $expectedReleaseUrl.Replace('/NU54VDK_Arduino_Core/', '/NU54DK_Arduino_Core/')
         if ([string]$record.archiveFileName -ne $expectedFileName -or
-            [string]$record.url -ne $expectedReleaseUrl) {
+            [string]$record.url -notin @($expectedReleaseUrl, $legacyReleaseUrl)) {
             throw "package index의 $version archive filename 또는 EIDOSDATA release URL이 올바르지 않습니다."
         }
         if ([string]$record.checksum -notmatch '^SHA-256:([0-9a-f]{64})$') {
@@ -474,7 +475,7 @@ if (-not [Uri]::TryCreate($IndexUrl, [UriKind]::Absolute, [ref]$indexUri) -or
     throw 'IndexUrl은 공개 HTTPS URL이어야 합니다.'
 }
 if ($indexUri.Host -ne 'raw.githubusercontent.com' -or
-    $indexUri.AbsolutePath -notmatch '^/EIDOSDATA/NU54DK_Arduino_Core/' -or
+    $indexUri.AbsolutePath -notmatch '^/EIDOSDATA/NU54V?DK_Arduino_Core/' -or
     $indexUri.UserInfo -or $indexUri.Query -or $indexUri.Fragment) {
     throw 'IndexUrl은 EIDOSDATA 공개 raw GitHub 경로여야 하며 자격 증명이나 query를 포함할 수 없습니다.'
 }

@@ -10,7 +10,7 @@
 Additional Boards Manager URLs에 다음 주소가 정확히 들어 있는지 확인하고 index를 갱신한다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 RC·preview URL만 등록돼 있으면 `0.1.0`이 보이지 않는다.

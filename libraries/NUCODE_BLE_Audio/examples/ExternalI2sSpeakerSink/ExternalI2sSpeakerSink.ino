@@ -3,7 +3,7 @@
  * @par 목적
  * 수신한 LC3 audio를 외부 I2S codec 또는 speaker로 재생합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE Audio external I/O (DAP UART disconnected) (`ble_audio_io`)
  * 호환 대안: 없음

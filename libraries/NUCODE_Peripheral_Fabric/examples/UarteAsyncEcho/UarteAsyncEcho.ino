@@ -3,7 +3,7 @@
  * @par 목적
  * 외부 UART의 32-byte 입력을 비동기로 수신하고 그대로 반환합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Peripheral Fabric (DAP UART disconnected) (`fabric`)
  * 호환 대안: 없음

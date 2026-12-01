@@ -3,7 +3,7 @@
  * @par 목적
  * NU54DK A0/P1.12의 고정 12-bit raw ADC 값을 출력합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

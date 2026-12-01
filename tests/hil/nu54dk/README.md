@@ -1,4 +1,4 @@
-# NU54DK HIL 시험
+# NU54VDK HIL 시험
 
 현재 설치·지원 버전은 [v0.6.0 stable](<../../../00_Docs/05_릴리스/v0.6.0/README.md>)입니다.
 v0.4.0의 T01~T25와 합의한 HIL 범위도 완료했으며, 이 문서는 재현에 필요한 실행기·fixture
@@ -46,7 +46,7 @@ UARTE00 4신호+GND 결선에서 정상 180초, RTS/CTS 200회와 TX/RX 취소 4
 S 종료 근거는 [113번](<../../../00_Docs/04_검증 기록/113_T13_S_범위_종료와_U_준비.md>),
 U 완료와 T13 종료는 [115번](<../../../00_Docs/04_검증 기록/115_T13_U_UART00_완료와_T13_종료.md>)을 확인합니다.
 
-이 디렉터리는 NU54DK 실물 보드가 필요한 host-side 시험만 관리합니다. 일반 host unit test나
+이 디렉터리는 NU54VDK 실물 보드가 필요한 host-side 시험만 관리합니다. 일반 host unit test나
 Arduino compile test와 분리하며, 장치가 없는 CI에서 PASS로 추정하지 않습니다.
 
 ## 시험별 바로가기
@@ -73,58 +73,58 @@ Arduino compile test와 분리하며, 장치가 없는 CI에서 PASS로 추정�
 | `v04_wiring_run.py` / `v04_wiring.py` | 고정 17신호의 양방향 LOW/해제 102회와 pulse/lease 자동 해제 | Fixture 501, 새 확인서·SWD 10 MHz, GPIO API PASS와 구별 |
 | `v04_t13_run.py` | exact S/U image의 지속 통신·고정 오류·STOP 판정 | S는 17신호, U는 UARTE00 net 11·13·15·16만 검사; U 기능은 normal/HWFC/cancel만 |
 | `v04_nojumper.py` | PWM·내부 ADC·TIMER·EGU/DPPI/PPIB·시간 함수의 exact SWD 명령/판정 | 두 지정 보드 USB/SWD, 보드 간 결선 해제, 94·95번 |
-| `m6_serial_echo.py` | pyOCD flash 후 UART READY·echo 검증 | NU54DK, CMSIS-DAP V2 UART |
+| `m6_serial_echo.py` | pyOCD flash 후 UART READY·echo 검증 | NU54VDK, CMSIS-DAP V2 UART |
 | `m7_i2c_pmic.py` | BQ25186 고정 ID register의 읽기 전용 I2C 검증 | 보드 내장 PMIC |
 | `m7_peripheral_hil.py` | SPI loopback·ADC·PWM token 검증 | 명시된 점퍼와 핀 fixture |
-| `m8_upload.py` | manifest를 검증한 pyOCD/J-Link upload 반복 시험 | NU54DK debug probe |
+| `m8_upload.py` | manifest를 검증한 pyOCD/J-Link upload 반복 시험 | NU54VDK debug probe |
 | `m8_debug.py` | debug server와 Sketch source breakpoint 검증 | pyOCD 또는 J-Link |
-| `m14_pin_hil.py` | 신규 LED output/readback과 버튼 pull·edge 검증 | NU54DK, CMSIS-DAP V2 UART, 사용자 버튼 동작 |
-| `m15_auto.py` | identity·uptime·GRTC callback·Settings·WDT 비-System-OFF 자동 검증 | 공식 Ubuntu CI artifact, NU54DK, CMSIS-DAP V2 UART |
-| `m15_system_off.py` | SWD 격리 뒤 timed GRTC→사용자 SW0 System OFF 결합 검증 | 공식 Ubuntu CI artifact, NU54DK, CMSIS-DAP V2 UART, debug-control SW1, 사용자 SW0 |
-| `ac01_gpio_hil.py` | P2 loopback GPIO·pulse·shift와 SW0 자기구동 level IRQ·callback mask 자동 검증 | NU54DK 한 대, 같은 보드 P2.5↔P2.6 점퍼 한 가닥, CMSIS-DAP V2 UART |
-| `ac02b_peripheral.py` | 동적 Serial1·Wire·SPI·PWM·ADC pair HIL과 exact 증적 생성 | NU54DK 두 대, 아래 3개 점퍼, 각 보드 USB/DAPLink UART |
-| `m19_ble_gap.py` | GAP UUID/manufacturer filter·연결·재연결 자동 검증 | NU54DK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
-| `m20_ble_gatt.py` | 범용 GATT read/write/notify/indicate·재발견 자동 검증 | NU54DK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
-| `m21_ble_security.py` | pairing·bond 복원/삭제/repair와 BAS/DIS/HID protocol 자동 검증 | NU54DK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
+| `m14_pin_hil.py` | 신규 LED output/readback과 버튼 pull·edge 검증 | NU54VDK, CMSIS-DAP V2 UART, 사용자 버튼 동작 |
+| `m15_auto.py` | identity·uptime·GRTC callback·Settings·WDT 비-System-OFF 자동 검증 | 공식 Ubuntu CI artifact, NU54VDK, CMSIS-DAP V2 UART |
+| `m15_system_off.py` | SWD 격리 뒤 timed GRTC→사용자 SW0 System OFF 결합 검증 | 공식 Ubuntu CI artifact, NU54VDK, CMSIS-DAP V2 UART, debug-control SW1, 사용자 SW0 |
+| `ac01_gpio_hil.py` | P2 loopback GPIO·pulse·shift와 SW0 자기구동 level IRQ·callback mask 자동 검증 | NU54VDK 한 대, 같은 보드 P2.5↔P2.6 점퍼 한 가닥, CMSIS-DAP V2 UART |
+| `ac02b_peripheral.py` | 동적 Serial1·Wire·SPI·PWM·ADC pair HIL과 exact 증적 생성 | NU54VDK 두 대, 아래 3개 점퍼, 각 보드 USB/DAPLink UART |
+| `m19_ble_gap.py` | GAP UUID/manufacturer filter·연결·재연결 자동 검증 | NU54VDK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
+| `m20_ble_gatt.py` | 범용 GATT read/write/notify/indicate·재발견 자동 검증 | NU54VDK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
+| `m21_ble_security.py` | pairing·bond 복원/삭제/repair와 BAS/DIS/HID protocol 자동 검증 | NU54VDK 두 대, 각 보드 USB/DAPLink UART, 추가 배선 없음 |
 | `ble_pair_hil_common.py` | M19~M21 exact image·두 UID·UART·evidence 공통 경계 | 직접 실행하지 않음 |
-| `m28_ble_capability.py` | M28CAP/1 HCI/Host 원장·revision·nonce·timeout strict 검증 | NU54DK 한 대, USB/DAPLink UART, 추가 배선 없음 |
-| `m28_ble_2board.py` | M28B2 확장 광고·PAwR·RPA/bond/reconnect strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m28_ble_3board.py` | M28B3 mixed-role LINK·PER/PAST·CTRL·SOAK strict 검증 | NU54DK 세 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m29_ble_capability.py` | M29CAP/1 ATT/GATT·L2CAP Host capability strict 검증 | NU54DK 한 대, USB/DAPLink UART, 추가 배선 없음 |
-| `m29_ble_long.py` | M29W02/1 MTU 247·512-byte long read 100회 strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m29_ble_long_write.py` | M29W03/1 MTU 247·512-byte reliable write/read-back 100회 strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m29_ble_descriptor.py` | M29W04/1 descriptor 4개·authorization·4-handle read multiple 100회 strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m29_ble_cache.py` | M29W05/1 bonded reconnect·Service Changed·database migration·corrupt cache strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m29_ble_coc.py` | M29W06/1 동시 CoC 2채널·512-byte SDU·5종 negative·disconnect 복구 strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m29_ble_signed_eatt.py` | M29W07/1 Signed Write·CSRK/counter persistence·replay 거부·EATT 2-bearer strict 검증 | NU54DK 두 대, 독립 DAP/UART, 추가 배선 없음; W07-C 범위 |
-| `m29_ble_multi.py` | M29W07D/1 mixed DUT의 두 link GATT·CoC traffic strict 검증 | NU54DK 세 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m28_ble_capability.py` | M28CAP/1 HCI/Host 원장·revision·nonce·timeout strict 검증 | NU54VDK 한 대, USB/DAPLink UART, 추가 배선 없음 |
+| `m28_ble_2board.py` | M28B2 확장 광고·PAwR·RPA/bond/reconnect strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m28_ble_3board.py` | M28B3 mixed-role LINK·PER/PAST·CTRL·SOAK strict 검증 | NU54VDK 세 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m29_ble_capability.py` | M29CAP/1 ATT/GATT·L2CAP Host capability strict 검증 | NU54VDK 한 대, USB/DAPLink UART, 추가 배선 없음 |
+| `m29_ble_long.py` | M29W02/1 MTU 247·512-byte long read 100회 strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m29_ble_long_write.py` | M29W03/1 MTU 247·512-byte reliable write/read-back 100회 strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m29_ble_descriptor.py` | M29W04/1 descriptor 4개·authorization·4-handle read multiple 100회 strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m29_ble_cache.py` | M29W05/1 bonded reconnect·Service Changed·database migration·corrupt cache strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m29_ble_coc.py` | M29W06/1 동시 CoC 2채널·512-byte SDU·5종 negative·disconnect 복구 strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m29_ble_signed_eatt.py` | M29W07/1 Signed Write·CSRK/counter persistence·replay 거부·EATT 2-bearer strict 검증 | NU54VDK 두 대, 독립 DAP/UART, 추가 배선 없음; W07-C 범위 |
+| `m29_ble_multi.py` | M29W07D/1 mixed DUT의 두 link GATT·CoC traffic strict 검증 | NU54VDK 세 대, 독립 DAP/UART, 추가 배선 없음 |
 | `m29_ble_regression.py` | M19/M20/M21/M28 네 raw evidence와 정확히 세 UID를 묶는 회귀 aggregate | 장치 재조작 없이 같은 실행 묶음의 네 증거를 검사 |
-| `m29_ble_windows_gatt.py` | WinRT central의 read/write/notify/indicate·재연결 상호운용 검증 | NU54DK 한 대와 Windows Intel Bluetooth, 추가 배선 없음 |
-| `m30_ble_capability.py` | 보안·OOB·profile·DFU capability와 exact identity 검증 | NU54DK 한 대, USB/DAPLink UART |
-| `m30_ble_pair.py` | IO capability 5종 각각 10회 pairing 검증 | NU54DK 두 대, 독립 DAP/UART |
-| `m30_ble_bond.py` | bond migration·privacy·stale key 거부 검증 | NU54DK 두 대, 독립 DAP/UART |
-| `m30_ble_oob.py` | Host가 VCOM으로 교환한 SC OOB record의 20회 pairing·mismatch 거부 검증 | NU54DK 두 대, 독립 DAP/UART; 유선 OOB이며 NFC RF 시험 아님 |
-| `m30_ble_profile.py` | 일곱 BLE profile의 두 보드 검증 | NU54DK 두 대, 독립 DAP/UART |
-| `m30_mcuboot.py` | MCUboot 서명 image·부정 image 부팅 검증 | NU54DK 한 대, exact bootloader·서명 image·DAP/UART |
-| `m30_ble_dfu.py` | 인증 BLE DFU·부정 image·rollback 검증 | NU54DK 두 대, exact bootloader·서명 image·독립 DAP/UART |
-| `m30_ble_multi.py` | generation handle별 security operation과 cross-link 격리 strict 검증 | NU54DK 세 대, 독립 DAP/UART, 추가 배선 없음 |
-| `m30_power_loss.py` | 별도 준비 mode와 실제 전원 차단 4지점×3회 주입·복구 판정 | NU54DK 두 대, DUT 물리 전원 차단 필요; exact `ae5186f7…` 12/12 PASS |
-| `p2_cs_native_comparison_run.py` | 고정 Nordic RAS 계측 복사본의 유효 counter·abort/busy·양측 STOP 비교 | 두 exact NU54DK, [계측 fixture](fixtures/NordicRasComparison/README.md), [250번 기록](<../../../00_Docs/04_검증 기록/250_M31_P2_native_CS_비교와_DF_재진단.md>) |
-| `p2_cs_memory_run.py` | Arduino raw RAS 유효 step·개수·양측 STOP 판정, 중복/역행 거부; gap은 `observe_only` | 두 exact NU54DK, 후속 256-step 유효 raw 1,000건·양측 STOP 확인. [260번 기록](<../../../00_Docs/04_검증 기록/260_M31_P2_CS_누락_분류와_256_step_장시간.md>) |
+| `m29_ble_windows_gatt.py` | WinRT central의 read/write/notify/indicate·재연결 상호운용 검증 | NU54VDK 한 대와 Windows Intel Bluetooth, 추가 배선 없음 |
+| `m30_ble_capability.py` | 보안·OOB·profile·DFU capability와 exact identity 검증 | NU54VDK 한 대, USB/DAPLink UART |
+| `m30_ble_pair.py` | IO capability 5종 각각 10회 pairing 검증 | NU54VDK 두 대, 독립 DAP/UART |
+| `m30_ble_bond.py` | bond migration·privacy·stale key 거부 검증 | NU54VDK 두 대, 독립 DAP/UART |
+| `m30_ble_oob.py` | Host가 VCOM으로 교환한 SC OOB record의 20회 pairing·mismatch 거부 검증 | NU54VDK 두 대, 독립 DAP/UART; 유선 OOB이며 NFC RF 시험 아님 |
+| `m30_ble_profile.py` | 일곱 BLE profile의 두 보드 검증 | NU54VDK 두 대, 독립 DAP/UART |
+| `m30_mcuboot.py` | MCUboot 서명 image·부정 image 부팅 검증 | NU54VDK 한 대, exact bootloader·서명 image·DAP/UART |
+| `m30_ble_dfu.py` | 인증 BLE DFU·부정 image·rollback 검증 | NU54VDK 두 대, exact bootloader·서명 image·독립 DAP/UART |
+| `m30_ble_multi.py` | generation handle별 security operation과 cross-link 격리 strict 검증 | NU54VDK 세 대, 독립 DAP/UART, 추가 배선 없음 |
+| `m30_power_loss.py` | 별도 준비 mode와 실제 전원 차단 4지점×3회 주입·복구 판정 | NU54VDK 두 대, DUT 물리 전원 차단 필요; exact `ae5186f7…` 12/12 PASS |
+| `p2_cs_native_comparison_run.py` | 고정 Nordic RAS 계측 복사본의 유효 counter·abort/busy·양측 STOP 비교 | 두 exact NU54VDK, [계측 fixture](fixtures/NordicRasComparison/README.md), [250번 기록](<../../../00_Docs/04_검증 기록/250_M31_P2_native_CS_비교와_DF_재진단.md>) |
+| `p2_cs_memory_run.py` | Arduino raw RAS 유효 step·개수·양측 STOP 판정, 중복/역행 거부; gap은 `observe_only` | 두 exact NU54VDK, 후속 256-step 유효 raw 1,000건·양측 STOP 확인. [260번 기록](<../../../00_Docs/04_검증 기록/260_M31_P2_CS_누락_분류와_256_step_장시간.md>) |
 | `p2_coc_recovery_memory_run.py` | 두 채널 512 B echo·ACL 재연결/서버 SWD reset 각 20회·양측 STOP·stack/heap, `--burst`로 로컬 TX pool 포화 후 복구 | `peer-reset`은 전원 차단이 아니며 로컬 pool 포화는 상대 credit 고갈과 다름. [257번 기록](<../../../00_Docs/04_검증 기록/257_M31_P2_CoC_송신_버퍼_부하와_복구.md>) |
 | `p2_coc_peer_credit_memory_run.py` | native peer가 실제 초기 credit 1을 보유해 Arduino client의 3개 SDU 대기·credit 반환·새 SDU 복구·메모리·STOP 판정 | [CoC peer fixture](fixtures/P2CocCreditPeer/README.md), [262번 기록](<../../../00_Docs/04_검증 기록/262_M31_메모리_최적화_P2_세_축_완료.md>) |
-| `p2_audio_broadcast_rejoin_memory_run.py` | 암호화 LC3/BIS source SWD reset 뒤 sink 공개 API 재가입·100-frame milestone·양측 STOP·메모리 high-water 검증 | 두 exact NU54DK, `--cycles 20` 기본; initial sync 실패는 최대 3회만 명시적 재가입, [253번 기록](<../../../00_Docs/04_검증 기록/253_M31_P2_Audio_broadcast_재가입_메모리_계측.md>) |
-| `p2_audio_unicast_peer_reset_memory_run.py` | LC3/CIS source SWD reset 뒤 sink 지속 실행·공개 API 재연결·누적 100-frame milestone·양측 STOP·메모리 high-water 검증 | 두 exact NU54DK, `--cycles 20` 기본; [254번 기록](<../../../00_Docs/04_검증 기록/254_M31_P2_Audio_unicast_재연결_메모리_계측.md>) |
-| `p2_audio_duplex_memory_run.py` | 양방향 LC3/CIS frame·drop·즉시 종료와 stack/heap 계측 | 두 exact NU54DK, 양방향 각 10,000 frame·drop 0와 즉시 종료 20/20. [258번 기록](<../../../00_Docs/04_검증 기록/258_M31_P2_Audio_양방향_장시간과_종료_복구.md>) |
-| `p2_audio_encryption_recovery_memory_run.py` | encrypted BIS wrong Code의 native `-61`·decode 0과 올바른 Code 100-frame 복구·메모리·STOP 판정 | 두 exact NU54DK, [262번 기록](<../../../00_Docs/04_검증 기록/262_M31_메모리_최적화_P2_세_축_완료.md>) |
+| `p2_audio_broadcast_rejoin_memory_run.py` | 암호화 LC3/BIS source SWD reset 뒤 sink 공개 API 재가입·100-frame milestone·양측 STOP·메모리 high-water 검증 | 두 exact NU54VDK, `--cycles 20` 기본; initial sync 실패는 최대 3회만 명시적 재가입, [253번 기록](<../../../00_Docs/04_검증 기록/253_M31_P2_Audio_broadcast_재가입_메모리_계측.md>) |
+| `p2_audio_unicast_peer_reset_memory_run.py` | LC3/CIS source SWD reset 뒤 sink 지속 실행·공개 API 재연결·누적 100-frame milestone·양측 STOP·메모리 high-water 검증 | 두 exact NU54VDK, `--cycles 20` 기본; [254번 기록](<../../../00_Docs/04_검증 기록/254_M31_P2_Audio_unicast_재연결_메모리_계측.md>) |
+| `p2_audio_duplex_memory_run.py` | 양방향 LC3/CIS frame·drop·즉시 종료와 stack/heap 계측 | 두 exact NU54VDK, 양방향 각 10,000 frame·drop 0와 즉시 종료 20/20. [258번 기록](<../../../00_Docs/04_검증 기록/258_M31_P2_Audio_양방향_장시간과_종료_복구.md>) |
+| `p2_audio_encryption_recovery_memory_run.py` | encrypted BIS wrong Code의 native `-61`·decode 0과 올바른 Code 100-frame 복구·메모리·STOP 판정 | 두 exact NU54VDK, [262번 기록](<../../../00_Docs/04_검증 기록/262_M31_메모리_최적화_P2_세_축_완료.md>) |
 | `p2_cs_peer_loss_memory_run.py` | 256-step 첫 raw 전 reflector reset, initiator disconnect·자동 재연결·유효 raw 20개·메모리·STOP 판정 | SWD CPU reset이며 물리 전원 차단 아님. [262번 기록](<../../../00_Docs/04_검증 기록/262_M31_메모리_최적화_P2_세_축_완료.md>) |
 | `p2_df_connectionless_rx_run.py` | 과거 LL connectionless IQ와 beacon의 timeout/fault·STOP 분리 진단 | IQ 0·수신 fault를 보존. **P2 범위 제외·반복 실행 금지**. [259번 지원 경계](<../../../00_Docs/04_검증 기록/259_M31_P2_DF_고정_SDK_지원_경계.md>) |
-| `m31_w07_hil_campaign.py` | W07 clean 설치 image의 preflight·ISO·Audio·DF·CS 역할 재배치, case별 lease·배타 lock·익명 evidence | NU54DK 3대, exact sector flash·`auto_unlock=false`; ISO를 마지막에 실행해 세 역할 STOP. [266번 기록](<../../../00_Docs/04_검증 기록/266_M31_W07_설치_예제와_3보드_역할_HIL_완료.md>) |
-| `m32_ble_capability.py` / `m32_ble_capability_run.py` | M32 baseline·extended capability와 exact revision strict 검증 | NU54DK 1대씩, CMSIS-DAP V2 UART |
-| `m32_power_path_run.py` / `m32_timing_feature_run.py` / `m32_advertising_run.py` / `m32_privacy_run.py` / `m32_ead_run.py` / `m32_nordic_extension_run.py` | Power/path·timing·ADV·identity/privacy·EAD·Nordic 확장 기능 HIL | 역할별 NU54DK 2~3대, exact image·nonce·negative·STOP |
-| `m32_mesh_run.py` / `m32_mesh_management_run.py` / `m32_mesh_update_run.py` / `m32_mesh_dfu_run.py` | Mesh 기반·1.1 관리·BLOB·signed MDFU strict 검증 | NU54DK 3대, MDFU는 MCUboot+signed image·RRAM settings clear 검증 |
-| `m32_standalone_radio_run.py` / `m32_coexistence_run.py` | IEEE 802.15.4·ESB 단독과 세 내부 공존 조합 검증 | NU54DK 3대, packet·negative·cleanup |
-| `m32_regression_soak_run.py` / `m32_regression_closure.py` | 1,800초 유한 soak와 12-family exact evidence closure | NU54DK 3대; closure는 14개 raw JSON의 clean SHA·test ID를 장치 재조작 없이 검사 |
+| `m31_w07_hil_campaign.py` | W07 clean 설치 image의 preflight·ISO·Audio·DF·CS 역할 재배치, case별 lease·배타 lock·익명 evidence | NU54VDK 3대, exact sector flash·`auto_unlock=false`; ISO를 마지막에 실행해 세 역할 STOP. [266번 기록](<../../../00_Docs/04_검증 기록/266_M31_W07_설치_예제와_3보드_역할_HIL_완료.md>) |
+| `m32_ble_capability.py` / `m32_ble_capability_run.py` | M32 baseline·extended capability와 exact revision strict 검증 | NU54VDK 1대씩, CMSIS-DAP V2 UART |
+| `m32_power_path_run.py` / `m32_timing_feature_run.py` / `m32_advertising_run.py` / `m32_privacy_run.py` / `m32_ead_run.py` / `m32_nordic_extension_run.py` | Power/path·timing·ADV·identity/privacy·EAD·Nordic 확장 기능 HIL | 역할별 NU54VDK 2~3대, exact image·nonce·negative·STOP |
+| `m32_mesh_run.py` / `m32_mesh_management_run.py` / `m32_mesh_update_run.py` / `m32_mesh_dfu_run.py` | Mesh 기반·1.1 관리·BLOB·signed MDFU strict 검증 | NU54VDK 3대, MDFU는 MCUboot+signed image·RRAM settings clear 검증 |
+| `m32_standalone_radio_run.py` / `m32_coexistence_run.py` | IEEE 802.15.4·ESB 단독과 세 내부 공존 조합 검증 | NU54VDK 3대, packet·negative·cleanup |
+| `m32_regression_soak_run.py` / `m32_regression_closure.py` | 1,800초 유한 soak와 12-family exact evidence closure | NU54VDK 3대; closure는 14개 raw JSON의 clean SHA·test ID를 장치 재조작 없이 검사 |
 | `test_m7_*.py` | 실제 장치 없이 HIL protocol/parser를 검증 | 없음 |
 | `test_m14_pin_hil.py` | M14 수동 동작 protocol·증적의 fail-closed 경계를 검증 | 없음 |
 | `test_m15_auto.py` | M15 자동 protocol과 Linux producer/Windows consumer provenance를 검증 | 없음 |
@@ -148,7 +148,7 @@ watchdog, exact UID/image 확인과 단절 뒤 fault latch는 별개의 실행 �
 T12 PWM capture의 초기 240조건은 [97번](<../../../00_Docs/04_검증 기록/97_T12_PWM_peer_capture_첫_240조건_검증.md>),
 공통 675조건과 추가 mode는 [100번](<../../../00_Docs/04_검증 기록/100_T12_공통_기능_묶음과_T13_조합_확정.md>)에
 기록했습니다. Load·DMA 길이·opcode별 상세 준비 과정은
-[정리 전 실행 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/0dda7f9dac30845e4fdb8f9bd28da22a906dcb9d/tests/hil/nu54dk/README.md)에
+[정리 전 실행 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/0dda7f9dac30845e4fdb8f9bd28da22a906dcb9d/tests/hil/nu54dk/README.md)에
 보존합니다. 완료된 준비 계획을 현재 미실행 작업으로 다시 등록하지 않습니다.
 
 - 보드 target과 build manifest가 기대값과 일치해야 합니다.
@@ -199,7 +199,7 @@ Native RAS 진단은 [NordicRasComparison](fixtures/NordicRasComparison/README.m
 
 ## M30-W07 세 보드 secure multi-link HIL
 
-W07은 Peripheral, Mixed, Central NU54DK 세 대와 독립 DAPLink target UART 세 경로를 사용한다.
+W07은 Peripheral, Mixed, Central NU54VDK 세 대와 독립 DAPLink target UART 세 경로를 사용한다.
 Runner는 UID와 DAPLink volume을 exact role에 결합하고 `auto`에서 interface 3 UART만 선택한다.
 여러 포트 중 낮은 COM 번호나 이전 실행의 번호를 임의로 재사용하지 않는다. 보드 사이 추가 GPIO·
 전원 배선은 필요하지 않다.
@@ -250,7 +250,7 @@ Peripheral DUT target USB만 분리했고 Central USB는 유지했다. Reset, US
 
 ## M29-W02 두 보드 long read HIL
 
-W02는 peripheral과 central NU54DK 각 한 대, 독립 DAPLink target UART 두 경로를 사용하며 보드
+W02는 peripheral과 central NU54VDK 각 한 대, 독립 DAPLink target UART 두 경로를 사용하며 보드
 간 GPIO나 전원선을 연결하지 않는다. Runner는 현재 UID·MSD·UART를 함께 확인하고 exact clean
 Core·board·application source digest와 HEX 옆 build record를 검사한 뒤에만 flash한다. Peripheral
 광고 확인 전에는 central scan을 시작하지 않으며 두 role은 같은 128-bit nonce와 full Core SHA를
@@ -280,7 +280,7 @@ long/reliable write와 partial commit을 포함하지 않으므로 `M29-LONG-01`
 
 ## M29-W03 두 보드 long/reliable write HIL
 
-W03은 W02와 같은 두 NU54DK·독립 DAP/UART·무배선 RF 구성을 사용한다. Runner는 exact clean
+W03은 W02와 같은 두 NU54VDK·독립 DAP/UART·무배선 RF 구성을 사용한다. Runner는 exact clean
 Core와 W03 application뿐 아니라 재사용하는 W02 공통 runner source도 digest 검사에 묶는다.
 Flash 뒤 UART input을 비우고 각 role에 `M29W03|1|READY?`를 보낸 뒤 고정 READY 한 줄만
 받으므로 DAPLink reset 시작 byte가 protocol record로 오인되지 않는다. 그 뒤 두 role은 같은
@@ -313,7 +313,7 @@ DAPLink UART 시작 noise로 분류했다. 실패와 수정 뒤 PASS transcript�
 
 ## M29-W04 두 보드 descriptor·authorization HIL
 
-W04는 W02/W03과 같은 두 NU54DK·독립 DAP/UART·무배선 RF 구성을 사용한다. Peripheral은
+W04는 W02/W03과 같은 두 NU54VDK·독립 DAP/UART·무배선 RF 구성을 사용한다. Peripheral은
 characteristic 하나에 4개 descriptor를 등록하고 characteristic write와 descriptor read를 동기
 authorization한다. Central은 exact UUID 4개를 현재 characteristic handle 범위에서 발견하고,
 잘못된 write가 ATT `0x08`로 거부되는지 확인한 뒤 nonce로 unlock하여 4-handle Read Multiple을
@@ -358,7 +358,7 @@ ATT `0x08`을 기다리도록 수정했고, 다른 phase의 전역 오류는 계
 
 ## M29-W05 두 보드 robust GATT cache HIL
 
-W05는 두 NU54DK·독립 DAP/UART·무배선 RF 구성을 사용한다. Runner는 exact clean Core·board·
+W05는 두 NU54VDK·독립 DAP/UART·무배선 RF 구성을 사용한다. Runner는 exact clean Core·board·
 application과 build record를 검사하고 두 role의 persistent bond/cache/session을 RESET한 뒤 같은
 128-bit nonce로 시작한다. Peripheral의 실제 Service Changed, database hash 변경과 warm reboot,
 central의 bonded reconnect 20회, handle migration과 손상 cache 주입 뒤 재부팅을 한 bounded
@@ -391,7 +391,7 @@ py -3.14 -B "$CoreRoot\tests\hil\nu54dk\m29_ble_cache.py" `
 
 ## M29-W06 두 보드 LE CoC·negative HIL
 
-W06은 두 NU54DK·독립 DAP/UART·무배선 RF 구성을 사용한다. Peripheral은 동적 PSM `0x0080`의
+W06은 두 NU54VDK·독립 DAP/UART·무배선 RF 구성을 사용한다. Peripheral은 동적 PSM `0x0080`의
 server를 열고 central은 generation handle 2개로 동시에 연결한다. Runner는 clean exact Core·
 board·application·공통 runner와 각 HEX 옆 build record를 검증하고, `M29W06|1` READY 뒤
 peripheral 광고를 먼저 확인한 다음 central을 시작한다.
@@ -424,7 +424,7 @@ revision·128-bit nonce로 검사한다. Exact `767bb4af…`에서 target 2/2 wa
 
 ## M29-W07 두 보드 Signed Write·EATT HIL
 
-W07의 `M29-SIGN-01`과 `M29-EATT-01`은 두 NU54DK·독립 DAP/UART·무배선 RF 구성이다.
+W07의 `M29-SIGN-01`과 `M29-EATT-01`은 두 NU54VDK·독립 DAP/UART·무배선 RF 구성이다.
 Peripheral·central은 먼저 bond/CSRK를 만들고 20회 재부팅 사이에서 sign counter가 각각 정확히
 증가하는지 검사한다. Runner는 실제 송신한 Signed Write ATT PDU를 한 번 더 전송해 receiver가
 두 번째 PDU를 적용하지 않는지 판정한다. EATT 단계는 암호화 전 연결·3개 bearer 요청을 거부하고,
@@ -566,7 +566,7 @@ Pop-Location
 되었다는 명시적 승인입니다. 각 ACTION은 30초, 전체 transcript는 기본 520초 제한을 가지며,
 기존 증적은 `--overwrite-evidence` 없이는 덮어쓰지 않습니다. Core HIL 관련 source와 보드
 submodule이 clean하지 않거나, 현재 보드 checkout이 부모 commit의 gitlink와 다르거나, HEX 옆
-build record가 기대 Core·보드 commit, NCS/Zephyr revision, NU54DK target과 다르면 flash 전에
+build record가 기대 Core·보드 commit, NCS/Zephyr revision, NU54VDK target과 다르면 flash 전에
 실패합니다. build record의 Core 범위·M14 application·board tree SHA-256도 현재 source에서
 CMake와 같은 방식으로 다시 계산하여 세 값이 모두 정확히 같아야 합니다.
 
@@ -585,7 +585,7 @@ timeout, target FAIL, 핀 ID·순서 불일치 또는 중복 token은 PASS 증�
 
 ## AC-01 P2.5↔P2.6 GPIO loopback HIL
 
-같은 NU54DK의 `PIN_GPIO0/P2.5`와 `PIN_GPIO1/P2.6`을 점퍼 한 가닥으로 연결합니다. 두 번째
+같은 NU54VDK의 `PIN_GPIO0/P2.5`와 `PIN_GPIO1/P2.6`을 점퍼 한 가닥으로 연결합니다. 두 번째
 보드와 외부 pull-up은 사용하지 않습니다. `OUTPUT_OPENDRAIN` release는 P2.6의
 `INPUT_PULLUP`으로 확인합니다. P2에는 CPUAPP GPIOTE가 없으므로 두 connector pin은 interrupt를
 지원하지 않습니다. Level IRQ와 callback mask는 SW0 P1.13을 input-connected open-drain으로
@@ -747,7 +747,7 @@ M21은 128-bit nonce 전체를 Peripheral manufacturer data로 광고하고 Cent
 
 ## M28-W01 capability HIL
 
-W01은 NU54DK 한 대에서 SDC가 실제 반환하는 HCI version·Supported Commands·LE Local Supported
+W01은 NU54VDK 한 대에서 SDC가 실제 반환하는 HCI version·Supported Commands·LE Local Supported
 Features·최대 advertising data·resolving list 자원을 읽는다. 결합 Host/controller adapter에서
 application에 재노출하지 않는 advertising set 수와 periodic advertiser list 크기는 command bit와
 public Host API의 생성/삭제·add/remove 왕복으로 최소 한 slot을 확인한다. Host Kconfig는 target
@@ -886,7 +886,7 @@ System OFF는 자동 HIL과 분리한 단일 수동 session에서 두 단계로 
 
 ### Debug-control SW1 설정
 
-NU54DK에는 `DISABLE_SWD`와 `DISABLE_UART`를 함께 가진 온보드 debug-control 2연 `SW1`이
+NU54VDK에는 `DISABLE_SWD`와 `DISABLE_UART`를 함께 가진 온보드 debug-control 2연 `SW1`이
 있습니다. 이 부품은 Arduino 사용자 버튼 `SW1`/P1.09와 **다른 물리 부품**입니다.
 
 1. Image 기록과 UART 준비까지 debug-control `SW1`을 기존 상태로 둡니다.
@@ -944,7 +944,7 @@ SHA-256은 [M15 기준선](<../../../00_Docs/04_검증 기록/17_M15_NU54DK_Boar
 
 ## v0.4.0 M24~M26 무배선 온보드 gate
 
-이 묶음은 외부 점퍼 없이 연결된 NU54DK 한 대와 DAP VCOM 두 포트를 사용합니다. 보드의
+이 묶음은 외부 점퍼 없이 연결된 NU54VDK 한 대와 DAP VCOM 두 포트를 사용합니다. 보드의
 debug-control `DISABLE_SWD`가 격리 위치이면 USB와 COM이 보이더라도 flash가 `No ACK`로 실패할 수
 있습니다. 사용자 버튼 SW1/P1.09와 혼동하지 말고 SWD 연결 상태를 먼저 확인합니다.
 
@@ -1033,7 +1033,7 @@ raw code를 교정된 전압이나 외부 채널 정확도 결과로 해석하�
 
 2026-09-04 [코어 기능 검증 범위 합의](<../../../00_Docs/04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에
 따라 로직 분석기·오실로스코프·교정 전압원·실제 마이크/코덱/엔코더는 필수 준비물이 아닙니다.
-두 NU54DK의 승인 배선과 peer/loopback·합성 신호·capture를 사용하되 실제 data path와 기대
+두 NU54VDK의 승인 배선과 peer/loopback·합성 신호·capture를 사용하되 실제 data path와 기대
 sample/frame/count, DMA·복구·허용 동시성·soak는 반드시 검증합니다. 필요한 pull-up 등 수동 부품과
 전압·공통 GND·DAP UART switch·출력 충돌 확인은 생략하지 않습니다.
 

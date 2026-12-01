@@ -3,7 +3,7 @@
  * @par 목적
  * 연결된 peer의 AoA CTE 요청에 기본 안테나로 응답합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: Adaptive capabilities (experimental) (adaptive, 실험적 대안)

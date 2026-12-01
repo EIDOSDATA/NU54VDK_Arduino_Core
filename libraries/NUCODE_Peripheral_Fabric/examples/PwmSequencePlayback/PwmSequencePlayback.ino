@@ -3,7 +3,7 @@
  * @par 목적
  * RAM의 duty sequence를 유한 재생하고 완료 뒤 핀과 DMA를 반환합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Peripheral Fabric (DAP UART disconnected) (`fabric`)
  * 호환 대안: 없음

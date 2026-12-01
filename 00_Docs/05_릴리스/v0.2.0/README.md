@@ -37,9 +37,9 @@ license inventory와 index를 별도로 가진다.
 | Nordic Toolchain bundle | `dcbdc366a1` |
 | NU54DK board package | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | Board repository | `https://github.com/Nucode01/NU54DK_Zephyr_DTS` |
-| Core repository | `https://github.com/EIDOSDATA/NU54DK_Arduino_Core` |
+| Core repository | `https://github.com/EIDOSDATA/NU54VDK_Arduino_Core` |
 | Stable source/tag | `41fc44e452d2b6eef4b46307af6c277499f8d2d5` / `v0.2.0` |
-| Stable Release | `https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0` |
+| Stable Release | `https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0` |
 | Release ID / 공개 시각 | `379370208` / `2026-08-30T18:45:46Z` (`2026-08-31 03:45:46 KST`) |
 | RC2 tag/commit | `v0.2.0-rc.2` / `1c5dcecfc0dba2ef25e06963dcba61c63f454db9` — 역사적 검증 원본 |
 | RC index SHA-256 | `fa73f3ba34ecfc84984aa836f423cb0d31a2ce56518fac6c56b99ec8dd70f89b` |
@@ -82,9 +82,9 @@ Draft와 staged ZIP 절차는 공개 전 검증 경계의 역사로 보존한다
 ## 4. 공개 경계
 
 - `v0.1.0` tag, Release와 index 항목은 이전 stable의 불변 기록으로 유지한다.
-- [`v0.2.0`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0)은 정식
+- [`v0.2.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0)은 정식
   tag와 별도 asset을 가진 당시 stable이다.
-- [`v0.2.0-rc.2`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0-rc.2)는
+- [`v0.2.0-rc.2`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0-rc.2)는
   실제 Git tag와 12개 asset을 가진 Public Prerelease다.
 - `v0.2.0-rc.2`는 candidate 역사이며 latest로 승격하거나 자산을 교체하지 않는다.
 - RC는 별도 `package_nucode_nu54dk_rc_index.json`을 사용한다.

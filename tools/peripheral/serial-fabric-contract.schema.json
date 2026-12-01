@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/tools/peripheral/serial-fabric-contract.schema.json",
+  "$id": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tools/peripheral/serial-fabric-contract.schema.json",
   "title": "NU54DK M24 serial fabric route and API contract",
   "type": "object",
   "additionalProperties": false,

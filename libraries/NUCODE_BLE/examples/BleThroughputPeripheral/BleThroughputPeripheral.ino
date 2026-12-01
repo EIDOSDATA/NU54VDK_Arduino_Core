@@ -3,7 +3,7 @@
  * @par 목적
  * NUS 수신 byte를 1초 window로 집계해 throughput을 출력합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

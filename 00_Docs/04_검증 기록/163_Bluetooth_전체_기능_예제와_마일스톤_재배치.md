@@ -82,10 +82,10 @@
 전제로 실행하는 `test_clean_submodule_status_survives_trimmed_first_prefix` 1건이다. 후자는 변경 전
 clean 기준선에서 실행됐으며, 변경 중의 SKIP을 신규 실패나 물리 검증 성공으로 집계하지 않는다.
 
-시작 시 `ebe74f47`의 [Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34979944172)는
-success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34979944114)는
-cancelled였다. 기반 `eff575da`의 [Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34986568631)는
-success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34986568705)는
+시작 시 `ebe74f47`의 [Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34979944172)는
+success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34979944114)는
+cancelled였다. 기반 `eff575da`의 [Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34986568631)는
+success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34986568705)는
 확인 당시 실행 중이었다. 이를 새 문서 commit의 CI 결과로 재사용하지 않는다.
 
 최종 사용자 지시로 **이번 문서 commit의 CI/CD 실행 요청·확인은 생략**한다. 위 기존 CI 조회는

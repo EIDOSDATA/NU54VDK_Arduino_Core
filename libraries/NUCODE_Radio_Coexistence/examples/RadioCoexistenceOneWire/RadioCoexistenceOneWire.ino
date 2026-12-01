@@ -3,7 +3,7 @@
  * @par 목적
  * P1.10 output과 P1.14 grant input을 연결해 1-wire arbitration을 관측합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE external 1-wire coexistence (`external_coexistence`)
  * 호환 대안: 없음

@@ -48,5 +48,5 @@ Stable 복귀는 [Migration](MIGRATION.md)의 제거 후 명시적 `0.4.1` 설�
 SDK 전체나 사용자 프로젝트를 일괄 삭제하지 않습니다.
 
 해결되지 않으면 설치 버전, Windows·IDE/CLI 버전, profile, 최소 스케치와 **첫 오류**·로그 경로를
-[GitHub Issues](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/issues)에 남깁니다.
+[GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)에 남깁니다.
 원시 probe UID·인증 정보·signing key는 제거하며 원인 없는 무한 재시도로 PASS를 만들지 않습니다.

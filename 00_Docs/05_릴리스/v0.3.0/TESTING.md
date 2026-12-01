@@ -31,7 +31,7 @@ Standard profile 예제는 22개, BLE profile 예제는 7개입니다. 정식 �
 ## Arduino CLI smoke test
 
 ```powershell
-$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json'
+$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json'
 $BuildPath = Join-Path $PWD 'build\blink'
 $Sketch = "$env:LOCALAPPDATA\Arduino15\packages\nucode\hardware\zephyr\0.3.0\libraries\NUCODE_NU54DK\examples\Blink"
 

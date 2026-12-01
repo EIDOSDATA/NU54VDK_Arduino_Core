@@ -7,8 +7,8 @@ v0.6.0을 게시했고 macOS 27에서 공개 설치를 확인했습니다. [개�
 ## 소스와 환경 준비
 
 ```powershell
-git clone --branch Release-0.6.0 --recurse-submodules https://github.com/EIDOSDATA/NU54DK_Arduino_Core.git
-cd NU54DK_Arduino_Core
+git clone --branch Release-0.6.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+cd NU54VDK_Arduino_Core
 git status --short --branch
 git submodule status --recursive
 ```

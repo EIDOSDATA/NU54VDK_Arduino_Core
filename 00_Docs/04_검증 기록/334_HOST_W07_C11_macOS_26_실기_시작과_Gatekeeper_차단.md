@@ -5,7 +5,7 @@
 | 입력 | 검증 결과 |
 | --- | --- |
 | 인계 당시 checkout·원격 | `Dev-0.6.0-M33`의 `dfdfb1834ecabcf703eef71eaf3d24db2e490a3d`, clean checkout, Windows 해제 receipt와 일치 |
-| Windows 종료와 exact 문서 CI | `RELEASED_FOR_MAC_HANDOFF`, writer 해제 확인, native·heavy·WSL 실행 없음. [CI43817305059/attempt1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/43817305059) 8 PASS·범위 SKIP 1 |
+| Windows 종료와 exact 문서 CI | `RELEASED_FOR_MAC_HANDOFF`, writer 해제 확인, native·heavy·WSL 실행 없음. [CI43817305059/attempt1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/43817305059) 8 PASS·범위 SKIP 1 |
 | 전달 ZIP | SHA-256 `190de259c5cedd0f01e9244d3d2eed332863fb34cf78451cc5a62b38f5f07cfb`. 외부 checksum·내부 SHA256SUMS·manifest의 58개 항목 확인 |
 | C11 제품과 kit | `d304f369c0d3ebbac35c3bf0ef3b7b2887f40dfa`, 201857017 bytes 및 SHA-256 `c1792818979453ce3150d7b19abf960f3d14a31f970c4578f5f41afcf5cf8208` 일치 |
 | 보드와 SDK pin | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`, NCS 3.4.0, macOS bundle `ccc010f809`. 사용자 관리자 인증 뒤 `/opt/nordic/ncs` 생성 및 쓰기 권한 확인 |

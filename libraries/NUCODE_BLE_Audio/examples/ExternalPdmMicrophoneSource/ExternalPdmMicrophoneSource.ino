@@ -3,7 +3,7 @@
  * @par 목적
  * 외부 PDM microphone의 PCM을 LC3 unicast source로 전송합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE Audio external I/O (DAP UART disconnected) (`ble_audio_io`)
  * 호환 대안: 없음

@@ -9,7 +9,7 @@
 | 최종 이미지 | Loader/LLEXT 없는 단일 Full Zephyr 이미지 |
 | v0.5.0 Host 지원 | Windows 10/11 x64; Ubuntu/macOS는 후속 제품선 |
 
-이 문서는 Arduino platform lifecycle과 NU54DK Build Adapter의 현재 연결을 설명한다. recipe의
+이 문서는 Arduino platform lifecycle과 NU54VDK Build Adapter의 현재 연결을 설명한다. recipe의
 단일 원본은 `boards.txt`와 `platform.txt`이며, 실행 구현은
 `tools/nu54-builder/src/nu54_builder.py`다.
 
@@ -64,7 +64,7 @@ Stable package index의 `toolsDependencies`는 비어 있다. NCS와 Toolchain�
 현재 보드는 다음 build identity를 제공한다.
 
 ```ini
-nu54dk.name=NU54DK (nRF54L15, Zephyr)
+nu54dk.name=NU54VDK (nRF54L15, Zephyr)
 nu54dk.build.board=NUCODE_NU54DK
 nu54dk.build.core=arduino
 nu54dk.build.variant=nu54dk

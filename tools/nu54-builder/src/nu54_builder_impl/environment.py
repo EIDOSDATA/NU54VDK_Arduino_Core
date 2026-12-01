@@ -30,7 +30,7 @@ from .common import (
 )
 from .paths import build_cache_root, ensure_writable_cache_root
 from .host import (
-    application_data_root,
+    core_application_root,
     absolute_host_path,
     canonical_host_os,
     describe_host,
@@ -209,7 +209,7 @@ def prerequisite_state_root() -> Path:
     if configured is not None:
         return absolute_host_path(configured)
     return canonical_path(
-        application_data_root() / "NUCODE" / "NU54DK_Arduino_Core" / "prerequisites"
+        core_application_root() / "prerequisites"
     )
 
 
@@ -220,7 +220,8 @@ def validate_packaged_prerequisites(
     package_manifest = release_manifest(platform_root)
     pins_path = platform_root / "tools" / "nu54-prerequisites" / "pins.json"
     pins = load_json_object(pins_path, "E_PREREQUISITE_PINS")
-    ready_path = prerequisite_state_root() / "ready.json"
+    state_root = prerequisite_state_root()
+    ready_path = state_root / "ready.json"
     ready = load_json_object(ready_path, "E_PREREQUISITE_READY")
     host_os = canonical_host_os("windows" if os.name == "nt" else os.uname().sysname)
     if ready.get("schema_version") == 2 or host_os != "windows":
@@ -229,7 +230,7 @@ def validate_packaged_prerequisites(
         key, pin = prerequisites.select_platform(document)
         if package_manifest.get("platform_prerequisites_sha256") != file_sha256(platform_pins_path):
             raise AdapterError("[NU54:E_PACKAGE_MANIFEST] OS별 prerequisite pin hash가 다릅니다.")
-        verified = prerequisites.verify_ready(document, key, prerequisite_state_root(), ncs_root.parent, platform_pins_path)
+        verified = prerequisites.verify_ready(document, key, state_root, ncs_root.parent, platform_pins_path)
         if path_key(verified["toolchain_root"]) != path_key(toolchain_root):
             raise AdapterError("[NU54:E_PREREQUISITE_TOOLCHAIN] 발견한 OS별 toolchain 경로가 marker와 다릅니다.")
         return
@@ -297,7 +298,7 @@ def validate_packaged_prerequisites(
     host_os = canonical_host_os("windows" if os.name == "nt" else os.uname().sysname)
     nrfutil_name = "nrfutil.exe" if host_os == "windows" else "nrfutil"
     expected_nrfutil = canonical_path(
-        application_data_root() / "NUCODE" / "NU54DK_Arduino_Core" / "tools" / nrfutil_name
+        core_application_root() / "tools" / nrfutil_name
     )
     if (
         not isinstance(marker_ncs_root, str)

@@ -3,7 +3,7 @@
  * @par 목적
  * SAR Configuration Server model을 고정 composition으로 제공합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

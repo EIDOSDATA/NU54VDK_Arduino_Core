@@ -3,7 +3,7 @@
  * @par 목적
  * 연결 후 표준 Connection Subrating을 요청하고 협상 결과를 출력합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

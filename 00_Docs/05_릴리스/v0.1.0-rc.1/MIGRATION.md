@@ -21,5 +21,5 @@
 ## 근거와 현재 이동 경로
 
 [배포 중단 기록](WITHDRAWAL.md)에 당시 source·검증 결과가 있다. 상세한 예전 설치 순서는
-[정리 전 문서 원본](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/0dda7f9dac30845e4fdb8f9bd28da22a906dcb9d/00_Docs/05_%EB%A6%B4%EB%A6%AC%EC%8A%A4/v0.1.0-rc.1/MIGRATION.md)으로 보존한다.
+[정리 전 문서 원본](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/0dda7f9dac30845e4fdb8f9bd28da22a906dcb9d/00_Docs/05_%EB%A6%B4%EB%A6%AC%EC%8A%A4/v0.1.0-rc.1/MIGRATION.md)으로 보존한다.
 현재 사용자는 [v0.5.0 마이그레이션](../v0.5.0/MIGRATION.md)을 따른다.

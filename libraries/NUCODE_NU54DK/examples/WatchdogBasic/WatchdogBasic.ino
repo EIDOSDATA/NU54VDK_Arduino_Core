@@ -3,7 +3,7 @@
  * @par 목적
  * NU54DK WDT31을 시작하고 주기적으로 feed합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

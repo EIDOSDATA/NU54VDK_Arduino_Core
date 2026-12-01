@@ -3,13 +3,13 @@
     {
       "email": "EIDOSDATA@users.noreply.github.com",
       "help": {
-        "online": "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/issues"
+        "online": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues"
       },
       "maintainer": "NUCODE / Quantum",
       "name": "nucode",
       "platforms": [],
       "tools": [],
-      "websiteURL": "https://github.com/EIDOSDATA/NU54DK_Arduino_Core"
+      "websiteURL": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core"
     }
   ]
 }

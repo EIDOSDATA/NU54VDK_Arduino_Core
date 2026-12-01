@@ -3,7 +3,7 @@
  * @par 목적
  * Time, Scene Recall과 Scheduler Get 표준 client model을 순환 검증합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

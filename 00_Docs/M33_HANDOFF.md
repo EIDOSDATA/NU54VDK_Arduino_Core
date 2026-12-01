@@ -64,7 +64,7 @@ DAP/J-Link firmware 작업, Defender 보호 해제·예외·우회, mass erase·
 공개 tag/Release/main 변경과 외부 제품 interop PASS 승격은 이 작업 범위가 아니다.
 
 현행 인계에서 삭제한 날짜별 중복 지시와 긴 source 일지는
-[정리 전 고정 Git 버전](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/93fc19f14ea54d8002b61fba81366d964a4071d7/00_Docs/M33_HANDOFF.md)에 남아 있다.
+[정리 전 고정 Git 버전](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/93fc19f14ea54d8002b61fba81366d964a4071d7/00_Docs/M33_HANDOFF.md)에 남아 있다.
 원본 실행·FAIL/PASS/HOLD/NOT_RUN·완료 TODO는 삭제하지 않는다. 과거 source와 경로는 현재 상태로 간주하지 않는다.
 
 ## M33 원본 이력 보관 — 2026-10-07 squash

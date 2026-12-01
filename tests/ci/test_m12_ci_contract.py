@@ -327,6 +327,7 @@ class M12CiContractTests(unittest.TestCase):
         cache_step = windows_job.split(
             "- name: Restore Windows Builder cache", 1
         )[1].split("\n      - name:", 1)[0]
+        self.assertIn("~\\AppData\\Local\\NUCODE\\NU54VDK_Arduino_Core", cache_step)
         self.assertIn("~\\AppData\\Local\\NUCODE\\NU54DK_Arduino_Core", cache_step)
         self.assertIn("steps.lock.outputs.windows_cache_key }}-builder-v1", cache_step)
         self.assertNotIn("NUCODE_NCS_INSTALL_ROOT", cache_step)

@@ -3,7 +3,7 @@
  * @par 목적
  * peer의 Connection Subrating 변경을 수신하는 Peripheral 예제입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

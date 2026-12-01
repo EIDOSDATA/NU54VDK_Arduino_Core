@@ -16,7 +16,7 @@
 - 대상 Arduino CLI: `C:\Program Files\Arduino CLI\arduino-cli.exe`
 - 대상 Arduino CLI exact identity: `1.5.2-rc.1`, commit `fef6e48df`, 고정 executable SHA-256
 - `package_nucode_nu54dk_preview_index.json`과 `0.0.96`, `0.0.97` archive가 공개 URL에서 다운로드 가능
-- 기본 승인 실행에는 NU54DK CMSIS-DAP probe 연결 필수
+- 기본 승인 실행에는 NU54VDK CMSIS-DAP probe 연결 필수
 - 최초 실행 전 `%USERPROFILE%\ncs`와
   `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites`가 없는 clean 상태
 
@@ -53,7 +53,7 @@ PASS 근거로 사용할 수 없다. probe가 발견된 경우에는 이 option�
 기본 package index URL은 다음 공개 raw URL이다.
 
 ~~~text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json
 ~~~
 
 다른 공개 preview index를 시험할 때만 `-IndexUrl`을 명시한다.

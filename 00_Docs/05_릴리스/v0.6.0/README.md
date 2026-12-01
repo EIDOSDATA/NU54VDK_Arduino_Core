@@ -1,11 +1,13 @@
 # v0.6.0 설치 안내
 
-**v0.6.0**은 공개 stable 버전입니다. 소스는 `0a63c501ccd0d2e26298f1ad98a81a99cddc565f`이고, NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.6.0), [OS별 지원 및 검증](SUPPORT_MATRIX.md)
+**v0.6.0**은 공개 stable 버전입니다. 소스는 `0a63c501ccd0d2e26298f1ad98a81a99cddc565f`이고, NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.6.0), [OS별 지원 및 검증](SUPPORT_MATRIX.md)
+
+공개 v0.6.0의 Arduino IDE 메뉴에는 `NU54DK`가 표시됩니다. 이전 저장소 주소를 등록했다면 아래 주소로 교체하세요.
 
 1. macOS는 `Arduino IDE > Settings`, Windows와 Linux는 `File > Preferences`를 열고 **Additional Boards Manager URLs**에 아래 주소를 등록합니다.
 
    ```text
-   https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+   https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
    ```
 
 2. Boards Manager에서 **NUCODE NU54DK Zephyr Boards 0.6.0**을 설치합니다. 초기 Python과 Nordic SDK가 설치되므로 첫 설치에는 다운로드 시간이 필요합니다.

@@ -11,18 +11,18 @@ v0.6.0의 SDK는 NCS 3.4.0입니다. OS별 도구와 체크섬은 [고정 설치
 
 ## Windows 공개 v0.6.0 설치본
 
-Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 `nordic.py install`을 실행합니다. 기본 SDK 경로는 `%USERPROFILE%\ncs`입니다. 설치기가 SDK와 도구 검증을 끝내면 현재 계정의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`에 결과를 기록합니다. 파일이 없을 때 실행할 PowerShell 명령은 [Windows SDK 설치 복구](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md#windows-sdk-설치-복구)에 있습니다.
+Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 `nordic.py install`을 실행합니다. 기본 SDK 경로는 `%USERPROFILE%\ncs`입니다. 설치기가 SDK와 도구 검증을 끝내면 현재 계정의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`에 결과를 기록합니다. 파일이 없을 때 실행할 PowerShell 명령은 [Windows SDK 설치 복구](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md#windows-sdk-설치-복구)에 있습니다.
 
 ## 소스 checkout의 Windows PowerShell 설치기
 
-저장소 루트의 `post_install.bat`은 `install-nordic.ps1`을 호출합니다. 아래 경로와 로그, 수동 검증 명령은 이 PowerShell 설치기를 사용하는 경우에 해당합니다.
+저장소 루트의 `post_install.bat`은 `install-nordic.ps1`을 호출합니다. 다음 경로는 새 소스 설치 기준입니다. 기존 `NU54DK_Arduino_Core` 폴더만 있으면 설치기와 빌더가 해당 폴더를 재사용합니다.
 
 - `%USERPROFILE%\ncs\v3.4.0`
 - `%USERPROFILE%\ncs\toolchains\dcbdc366a1`
-- `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\tools\nrfutil.exe`
-- `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\nrfutil` command 상태
-- `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`
-- `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\logs`
+- `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\tools\nrfutil.exe`
+- `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\nrfutil` command 상태
+- `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\prerequisites\ready.json`
+- `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\logs`
 
 설치 도중 종료되면 `incomplete.json`과 단계별 log를 남긴다. 같은 설치기를 다시
 실행하면 Nordic `sdk-manager`의 멱등 명령으로 설치를 재개한다. `pins.json`과 완료

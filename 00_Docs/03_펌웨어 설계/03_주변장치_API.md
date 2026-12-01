@@ -1,4 +1,4 @@
-# NU54DK Arduino 주변장치 API 설계
+# NU54VDK Arduino 주변장치 API 설계
 
 | 항목 | 내용 |
 | --- | --- |
@@ -177,7 +177,7 @@ continuity 불연속을 확인해 peer TWIS를 사용하지 않았다. 이는 �
 기본 `WirePmicId`와 Board/System adapter는 온보드 BQ25186의 제한된 read 경로를 사용한다.
 일반 `Wire` backend 자체는 정상 7-bit address를 전달하지만 example/HIL protocol에 arbitrary
 scan, register write와 fallback을 추가하지 않는다. PMIC write 안전 계약은
-[NU54DK Board/System API](./05_NU54DK_Board_System_API.md)가 소유한다.
+[NU54VDK Board/System API](./05_NU54DK_Board_System_API.md)가 소유한다.
 
 ## 7. `SPI`
 
@@ -225,7 +225,7 @@ controller 의미를 합성하지 않고 unsupported, `SPI1`과 automatic chip-s
 | AIN7/A7 | P1.14 | 읽기 지원; 논리 `PIN_LED3`(보드 LED4) 회로의 부하를 사용자가 고려 |
 
 Nominal reference/gain을 pin의 절대최대 정격이나 측정 정확도로 해석하지 않는다. 전기적 입력
-범위는 nRF54L15와 NU54DK hardware 사양을 따른다.
+범위는 nRF54L15와 NU54VDK hardware 사양을 따른다.
 
 ## 9. PWM과 `analogWrite()`
 
@@ -238,7 +238,7 @@ Nominal reference/gain을 pin의 절대최대 정격이나 측정 정확도로 �
 - GPIO↔PWM 전환은 route 전체를 재구성하고 실패 시 이전 active channel 집합을 복원한다.
 - PWM을 true DAC 출력으로 표현하지 않는다.
 
-Servo signal과 공통 GND만 NU54DK에 연결한다. Servo motor 전원을 GPIO 또는 보드 3.3 V에서
+Servo signal과 공통 GND만 NU54VDK에 연결한다. Servo motor 전원을 GPIO 또는 보드 3.3 V에서
 공급하지 말고 부하에 적합한 외부 전원을 사용한다.
 
 ## 10. 공개 진단
@@ -282,7 +282,7 @@ M23 생성 매트릭스, [T16 기록](<../04_검증 기록/118_T16_Peripheral_Fa
 
 | 설정 | 기본 profile 의미 |
 | --- | --- |
-| `CONFIG_NUCODE_ARDUINO_IO_OWNERSHIP` | 고정 슬롯 소유권 manager와 NU54DK 부팅 registry |
+| `CONFIG_NUCODE_ARDUINO_IO_OWNERSHIP` | 고정 슬롯 소유권 manager와 NU54VDK 부팅 registry |
 | `CONFIG_NUCODE_ARDUINO_SERIAL` | chosen console `Serial` |
 | `CONFIG_NUCODE_ARDUINO_SERIAL1` | UART30 runtime `Serial1` |
 | `CONFIG_NUCODE_ARDUINO_SERIAL_RX_BUFFER_SIZE` | Serial RX 고정 queue |
@@ -312,7 +312,7 @@ Arduino IDE feature set을 선택하고 raw conf/overlay는 expert escape hatch�
 - [M6 기본 Arduino API·Serial·interrupt 기준선](<../04_검증 기록/06_M6_기본_Arduino_API_Serial과_인터럽트_기준선.md>)
 - [M7 Wire·SPI·ADC·PWM 기준선](<../04_검증 기록/07_M7_Wire_SPI_ADC_PWM_기준선.md>)
 - [M14 Core API와 Variant 기준선](<../04_검증 기록/16_M14_Core_API와_Variant_기준선.md>)
-- [M15 NU54DK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)
+- [M15 NU54VDK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)
 - [M16 BLE NUS 기준선](<../04_검증 기록/18_M16_BLE_NUS_기준선.md>)
 - [AC-02A 핀과 주변장치 소유권 기준선](<../04_검증 기록/26_AC-02A_핀과_주변장치_소유권_기준선.md>)
 - [AC-02B Peripheral/Analog runtime 기준선](<../04_검증 기록/27_AC-02B_Peripheral_Analog_runtime_기준선.md>)

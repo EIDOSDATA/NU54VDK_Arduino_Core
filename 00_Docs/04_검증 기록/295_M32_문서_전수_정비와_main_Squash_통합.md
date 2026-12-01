@@ -15,7 +15,7 @@
 | 다음 작업 | M33-W01, M33은 0/8 미착수; HOST-W04~W08 사용자 보류 |
 | 제품·SDK | stable/source version 0.5.0, NCS 3.4.0; v0.6.0 미공개 |
 
-최종 구현 `49099e74…`의 [Software Gates 37099299097](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37099299097)는
+최종 구현 `49099e74…`의 [Software Gates 37099299097](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37099299097)는
 exact SHA에서 9/9 성공했고 이번 정비에서도 조회해 확인했다. W11 `94f02544…`의 HIL·signed MDFU·
 1,800초 soak는 [286번](286_M32_W11_software_회귀와_HIL_soak_blocker.md), W12 감사와 adaptive BLE clock 교정은
 [287번](287_M32_W12_정합성_감사와_후속_인계.md)이 소유한다. 새 문서/squash SHA의 CI와 구분한다.

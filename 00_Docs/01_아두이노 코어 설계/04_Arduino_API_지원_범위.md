@@ -1,4 +1,4 @@
-# NU54DK Arduino API 지원 범위
+# NU54VDK Arduino API 지원 범위
 
 이 문서는 GPIO, 직렬 통신, 저장소와 BLE 등 **기본 API의 동작과 핀 제약**을 설명합니다. v0.6.0에서 추가한 Bluetooth Mesh, 단독 무선과 공존 구성은 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)에서 메뉴별로 찾을 수 있습니다. 지원 Host와 실행한 시험은 [v0.6.0 지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md)를 확인하세요.
 
@@ -11,7 +11,7 @@
 | 지원 | 아래에 선언한 계약 전체를 구현하고 필요한 자동 시험 또는 HIL을 통과 |
 | 지원된 범위 | API는 정식 지원하지만 공개 pin/channel/profile 범위가 hardware 전체보다 좁음 |
 | 부분 지원 | Arduino의 해당 API군 중 명시한 하위 기능·instance만 지원 |
-| 의미 차이 | 이름은 호환되지만 Zephyr/NU54DK에서 동작 의미가 다름 |
+| 의미 차이 | 이름은 호환되지만 Zephyr/NU54VDK에서 동작 의미가 다름 |
 | 미지원 | 공개 backend 또는 mode를 제품 지원으로 제공하지 않음 |
 | 전문가 opt-in | 기본 profile 밖의 직접 Zephyr/NCS 경로; portable Arduino 계약 아님 |
 | build-only | 고정 환경에서 build만 확인했으며 runtime 지원이 아님 |
@@ -166,7 +166,7 @@ pin, period와 hardware ownership 충돌을 fail-closed로 거부합니다. Serv
 EEPROM과 LittleFS는 암호화, secure storage, 전원 차단 원자성 또는 flash 수명 보증을 제공하지
 않습니다. Storage API는 ISR에서 사용하지 않습니다.
 
-## NU54DK Board/System
+## NU54VDK Board/System
 
 `<NUCODE_NU54DK.h>`와 전역 `NU54DK`는 다음 범위를 지원합니다.
 
@@ -197,7 +197,7 @@ RAM-only 승인, register policy와 사용자 전원·배터리 조건의 별도
 | Mesh·최신 LE 추가 기능·multiprotocol | v0.6.0에서 제공 | 역할별 예제와 실기 범위는 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)와 [M32 TODO](../TODO_M32.md) 참조 |
 | 802.15.4/OpenThread/Matter | 미지원 | 과거 build feasibility는 runtime 지원 아님 |
 
-BLE 검증은 기능별 두·세 NU54DK와 기록된 Windows 상호운용 범위이며 Bluetooth qualification,
+BLE 검증은 기능별 두·세 NU54VDK와 기록된 Windows 상호운용 범위이며 Bluetooth qualification,
 보안 인증 또는 모든 OS/상용 peer interoperability를 뜻하지 않습니다. 세부 계약은
 [전체 Bluetooth 기능·예제 계약](19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md)을 따릅니다.
 

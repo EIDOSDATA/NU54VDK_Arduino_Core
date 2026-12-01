@@ -7,7 +7,7 @@
 Arduino IDE와 Arduino CLI의 일반 update channel은 다음 URL입니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 v0.5.0 공개 당시 stable 인덱스는 `0.5.0` 하나를 제공했습니다. 이전 stable·RC·preview의 tag·Release·자산과
@@ -16,7 +16,7 @@ v0.5.0 공개 당시 stable 인덱스는 `0.5.0` 하나를 제공했습니다. �
 Arduino CLI 설치 예시:
 
 ```powershell
-$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json'
+$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json'
 arduino-cli core update-index --additional-urls $StableIndex
 arduino-cli core install nucode:zephyr@0.5.0 --run-post-install --additional-urls $StableIndex
 arduino-cli core list
@@ -37,7 +37,7 @@ Boards Manager에서 `NUCODE NU54DK Zephyr Boards`의 `0.5.0-rc.2`를 선택했�
 opt-in 채널이었다. 이후 GUI 연속 Blink 업로드 성공과 적용 범위는 [273번 기록](<../04_검증 기록/273_RC2_GUI_연속_Upload_Runtime_PM_교정.md>)에 보존한다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 게시 완료와 exact 자산 identity는 [RC2 안내](../05_릴리스/v0.5.0-rc.2/README.md)에서 확인한다.

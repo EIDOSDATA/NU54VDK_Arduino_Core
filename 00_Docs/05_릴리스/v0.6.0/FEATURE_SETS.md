@@ -45,4 +45,4 @@
 
 ## 외부 신호선으로 무선 사용을 조정할 때
 
-**BLE external 1-wire coexistence** / `external_coexistence`는 외부 신호 한 선으로 무선 사용을 허용하거나 거부하는 구성입니다. [RadioCoexistenceOneWire](../../../libraries/NUCODE_Radio_Coexistence/examples/RadioCoexistenceOneWire/RadioCoexistenceOneWire.ino)는 NU54DK 한 대에서 이 신호를 만듭니다. 전원을 끈 상태에서 **P4-8(P1.10, 출력)**과 **P4-12(P1.14, 입력)**를 점퍼로 연결하세요. 예제를 올리고 115200 baud에서 `g`(허용)와 `d`(거부)를 차례로 보냅니다. 각 상태에서 1초 간격으로 표시되는 `radio_ready_events=`와 `delta=`를 비교하세요.
+**BLE external 1-wire coexistence** / `external_coexistence`는 외부 신호 한 선으로 무선 사용을 허용하거나 거부하는 구성입니다. [RadioCoexistenceOneWire](../../../libraries/NUCODE_Radio_Coexistence/examples/RadioCoexistenceOneWire/RadioCoexistenceOneWire.ino)는 NU54VDK 한 대에서 이 신호를 만듭니다. 전원을 끈 상태에서 **P4-8(P1.10, 출력)**과 **P4-12(P1.14, 입력)**를 점퍼로 연결하세요. 예제를 올리고 115200 baud에서 `g`(허용)와 `d`(거부)를 차례로 보냅니다. 각 상태에서 1초 간격으로 표시되는 `radio_ready_events=`와 `delta=`를 비교하세요.

@@ -16,13 +16,13 @@
 Stable URL:
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 Arduino CLI 예시:
 
 ```powershell
-$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json'
+$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json'
 arduino-cli core update-index --additional-urls $StableIndex
 arduino-cli core install nucode:zephyr@0.3.0 --run-post-install --additional-urls $StableIndex
 arduino-cli core list

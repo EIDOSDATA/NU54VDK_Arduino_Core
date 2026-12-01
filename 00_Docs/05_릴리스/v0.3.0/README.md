@@ -30,7 +30,7 @@ CMSIS-DAP V2와 pyOCD를 기본 업로드 경로로 사용합니다.
 Arduino IDE의 `File → Preferences → Additional Boards Manager URLs`에 다음 URL을 추가합니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 Boards Manager에서 `NUCODE NU54DK Zephyr Boards`를 검색해 `0.3.0`을 설치한 뒤
@@ -48,7 +48,7 @@ Boards Manager에서 `NUCODE NU54DK Zephyr Boards`를 검색해 `0.3.0`을 설�
 - 핀·주변장치 소유권 충돌을 동적 할당 없이 거부하는 runtime manager
 
 함수 이름이 존재한다는 사실만으로 모든 pin, instance, mode 또는 외부 장치가 지원되는 것은
-아닙니다. 정확한 범위는 [v0.3.0 source의 API 지원 범위](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/94ee3fec29ba9f86835b6cb3d96ab13ce2cf8c11/00_Docs/01_%EC%95%84%EB%91%90%EC%9D%B4%EB%85%B8%20%EC%BD%94%EC%96%B4%20%EC%84%A4%EA%B3%84/04_Arduino_API_%EC%A7%80%EC%9B%90_%EB%B2%94%EC%9C%84.md)와
+아닙니다. 정확한 범위는 [v0.3.0 source의 API 지원 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/94ee3fec29ba9f86835b6cb3d96ab13ce2cf8c11/00_Docs/01_%EC%95%84%EB%91%90%EC%9D%B4%EB%85%B8%20%EC%BD%94%EC%96%B4%20%EC%84%A4%EA%B3%84/04_Arduino_API_%EC%A7%80%EC%9B%90_%EB%B2%94%EC%9C%84.md)와
 [알려진 제약](./KNOWN_ISSUES.md)을 함께 확인하십시오.
 
 ## 기본 RRAM 계약

@@ -33,7 +33,7 @@ v0.4.1의 지원·catalog 공급을 종료했으며, 과거 tag·Release·자산
 Arduino IDE의 Additional Boards Manager URLs에 다음 주소를 추가합니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 Boards Manager에서 `NUCODE NU54DK Zephyr Boards`의 `0.4.1`을 설치합니다. 설치가 끝나면

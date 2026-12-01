@@ -3,7 +3,7 @@
  * @par 목적
  * `NUCODE_Peripheral_Fabric/FabricCapabilities` 공개 API의 기본 사용 흐름을 실행합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Peripheral Fabric (DAP UART disconnected) (`fabric`)
  * 호환 대안: 없음

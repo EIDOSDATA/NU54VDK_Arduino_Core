@@ -79,7 +79,7 @@ Windows PowerShell 5.1에서 실행한다. nRF Util·검증기는 임시 대역�
 임시 패키지 생성·검사이며 공개 자산 게시나 사용자 설치본 변경은 없다.
 
 `81985bdeca984a9210b2af19fea676bb5f3168f0`의
-[Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34624045771)는
+[Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34624045771)는
 6개 job 성공·Windows Host 1개 실패였다. 새 테스트가 CI의 짧은 사용자 경로 `RUNNER~1`과
 PowerShell이 정규화한 긴 경로 `runneradmin`을 문자열로 비교해 동일 폴더를 다르게 판정했다.
 6조건 중 5개가 이 비교에서 중단됐고 검증기 실행 불가 조건은 통과했다.

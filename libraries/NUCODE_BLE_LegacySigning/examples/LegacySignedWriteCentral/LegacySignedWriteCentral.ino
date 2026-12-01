@@ -3,7 +3,7 @@
  * @par 목적
  * CSRK 저장 뒤 암호화하지 않은 재연결에서 signed write를 보내는 예제입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

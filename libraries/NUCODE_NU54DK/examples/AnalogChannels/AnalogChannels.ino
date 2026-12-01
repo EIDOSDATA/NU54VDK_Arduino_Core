@@ -3,7 +3,7 @@
  * @par 목적
  * 기본 profile에서 강제 탈취 없이 읽을 수 있는 SAADC 별칭을 순회합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

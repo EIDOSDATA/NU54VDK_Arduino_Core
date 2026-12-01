@@ -15,7 +15,7 @@ W06 전용 build/artifact/개발 smoke/최종 검증의 다음 구조는
 | --- | --- | --- |
 | Software gates | GitHub-hosted Ubuntu/Windows | 계약, M23 inventory, unit, 문서, package, 예제 discovery |
 | Reproducible builds | 고정 Nordic container + Windows | 릴리스 도입 기능군별 병렬 Zephyr/Arduino/M14/M17/M23 build gate |
-| NU54DK HIL | 승인된 self-hosted Windows runner | pyOCD upload와 UART 실기 |
+| NU54VDK HIL | 승인된 self-hosted Windows runner | pyOCD upload와 UART 실기 |
 | M31 W08 Windows RC | GitHub-hosted Windows 2025, 8 shard + lifecycle | exact private RC 이중 재현, 설치 예제 113/113, upgrade/uninstall/reinstall/cache |
 
 CI는 지원 범위를 증명하는 gate이지 Release를 자동 승인하는 시스템이 아니다. 정확한 run ID,
@@ -148,7 +148,7 @@ W03 전체 설치본·실기 증거는 [214번 기록](<../04_검증 기록/214_
 bootstrap할 수 있다. `Download failed`, builtin/ctags 부재처럼 이 단계로 특정할 수 있는 일시적
 오류만 최대 3회 시도한다. 일반 compiler·linker·계약 실패는 즉시 실패하며 재시도로 숨기지 않는다.
 
-Windows의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core` cache는 prerequisite 상태와 도구 경로를
+Windows의 `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core` 및 이전 이름의 cache는 prerequisite 상태와 도구 경로를
 재사용하는 CI 속도 최적화일 뿐 gate의 source가 아니다. Build Adapter의
 `%LOCALAPPDATA%\NU54\c` cache를 보존하는 계약도 아니다. 이 cache가 없어도 exact prerequisite와
 source에서 같은 검사를 다시 수행할 수 있어야 한다.
@@ -201,7 +201,7 @@ Zephyr matrix는 POSIX 경로의 Nordic 환경에서 사용한다. 현재 matrix
 
 | Gate | 확인하는 것 | 확인하지 않는 것 |
 | --- | --- | --- |
-| NCS feasibility | 고정 NCS sample의 official control과 NU54DK build 적용 가능성 | v0.2.0 runtime 지원 선언 |
+| NCS feasibility | 고정 NCS sample의 official control과 NU54VDK build 적용 가능성 | v0.2.0 runtime 지원 선언 |
 | External Arduino | 고정 revision 외부 library compile과 Wire/SPI feature 선택 | 임의 최신 library 전체 호환성 |
 
 [`m17_coverage.py`](../../tools/coverage/m17_coverage.py)는
@@ -220,7 +220,7 @@ NCS `v3.4.0`에 고정한다. upstream 최신 branch를 CI에서 암묵적으로
 | --- | --- |
 | NCS | tag `v3.4.0`, revision `99553055607b2e9885fbc80ccd11fa9da81c2df0` |
 | Zephyr | `4.4.0`, revision `bf801e4e3d19e1ffa76164346480cb7734dd2800` |
-| NU54DK board package | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
+| NU54VDK board package | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | Linux container | `ghcr.io/nrfconnect/sdk-nrf-toolchain` digest `sha256:f1dca44678dae83e37404e33f369786f5b2ffe2ed497eec1815f66c3a868bace` |
 | Windows toolchain bundle | `dcbdc366a1` |
 | Arduino CLI | `1.5.1` |
@@ -234,7 +234,7 @@ Nordic container, NCS와 Toolchain은 프로젝트 artifact에 재배포하지 �
 
 ---
 
-## 5. Physical NU54DK HIL
+## 5. Physical NU54VDK HIL
 
 [`m12-nu54dk-hil.yml`](../../.github/workflows/m12-nu54dk-hil.yml)은 자동 PR gate가 아니라
 `workflow_dispatch` 전용이다. 다음 label을 가진 승인된 runner에서만 실행한다.

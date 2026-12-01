@@ -49,17 +49,17 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 
 - [저장소 구조와 소유권](<01_아두이노 코어 설계/01_저장소_폴더_구조.md>)
 - [제품 로드맵과 구현 마일스톤](<01_아두이노 코어 설계/02_구현_로드맵.md>)
-- [NU54DK Arduino 핀과 Variant 설계](<01_아두이노 코어 설계/03_핀과_Variant_설계.md>)
-- [NU54DK Arduino API 지원 범위](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>)
-- [NU54DK Arduino Core v0.2.0 — 구현 마일스톤](<01_아두이노 코어 설계/05_v0.2.0_구현_마일스톤.md>)
+- [NU54VDK Arduino 핀과 Variant 설계](<01_아두이노 코어 설계/03_핀과_Variant_설계.md>)
+- [NU54VDK Arduino API 지원 범위](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>)
+- [NU54VDK Arduino Core v0.2.0 — 구현 마일스톤](<01_아두이노 코어 설계/05_v0.2.0_구현_마일스톤.md>)
 - [NCS v3.4.0 기능·예제 지원 매트릭스](<01_아두이노 코어 설계/06_NCS_3.4.0_기능과_예제_지원_매트릭스.md>)
-- [NU54DK Arduino Core v0.3.0 — 구현 마일스톤](<01_아두이노 코어 설계/07_v0.3.0_구현_마일스톤.md>)
+- [NU54VDK Arduino Core v0.3.0 — 구현 마일스톤](<01_아두이노 코어 설계/07_v0.3.0_구현_마일스톤.md>)
 - [전 인스턴스·DMA·BLE 경쟁 기준과 마일스톤](<01_아두이노 코어 설계/08_전_인스턴스_DMA_BLE_경쟁_마일스톤.md>)
-- [M23 — nRF54L15/NU54DK Peripheral 인스턴스 매트릭스](<01_아두이노 코어 설계/09_M23_Peripheral_인스턴스_매트릭스.md>)
+- [M23 — nRF54L15/NU54VDK Peripheral 인스턴스 매트릭스](<01_아두이노 코어 설계/09_M23_Peripheral_인스턴스_매트릭스.md>)
 - [M24 작업 1~5 — Serial Fabric 전 instance와 EasyDMA](<01_아두이노 코어 설계/10_M24_Serial_Fabric_경로와_API_계약.md>)
 - [M26 System Peripheral 지원 경계](<01_아두이노 코어 설계/11_M26_System_Peripheral_지원_경계.md>)
 - [v0.4.0 기능 시험 목록](<01_아두이노 코어 설계/12_v0.4.0_기능_시험_목록.md>)
-- [NU54DK P2/P4 커넥터 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>)
+- [NU54VDK P2/P4 커넥터 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>)
 - [M28 BLE GAP·Link·Privacy 착수 계약](<01_아두이노 코어 설계/15_M28_BLE_GAP_Link_Privacy_착수_계약.md>)
 - [M29 ATT/GATT·L2CAP 착수 계약](<01_아두이노 코어 설계/16_M29_ATT_GATT_L2CAP_착수_계약.md>)
 - [M30 BLE Security·Profile·DFU 착수 계약](<01_아두이노 코어 설계/17_M30_BLE_Security_Profile_DFU_착수_계약.md>)
@@ -73,7 +73,7 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 ### 설치·빌드·업로드
 
 - [West Native Blink PoC — M3 역사적 기준선](<02_빌드 설계/01_West_Native_Blink_PoC.md>)
-- [NU54DK Build Adapter 설계](<02_빌드 설계/02_Build_Adapter_설계.md>)
+- [NU54VDK Build Adapter 설계](<02_빌드 설계/02_Build_Adapter_설계.md>)
 - [Arduino CLI 및 IDE 통합 설계](<02_빌드 설계/03_Arduino_CLI_통합.md>)
 - [빌드 캐시와 산출물](<02_빌드 설계/04_빌드_캐시와_산출물.md>)
 - [Host 경로·권한·cache·lock](<02_빌드 설계/13_Host_경로_권한_cache_lock.md>) — HOST-W05 개발 계약
@@ -86,16 +86,16 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 
 ### Runtime·주변장치·BLE·Storage
 
-- [NU54DK Arduino Runtime 설계](<03_펌웨어 설계/01_Arduino_Runtime_설계.md>)
-- [NU54DK Arduino GPIO와 시간 API 설계](<03_펌웨어 설계/02_GPIO와_시간_API.md>)
-- [NU54DK Arduino 주변장치 API 설계](<03_펌웨어 설계/03_주변장치_API.md>)
-- [NU54DK Arduino Core 테스트와 검증](<03_펌웨어 설계/04_테스트와_검증.md>)
-- [NU54DK Board/System API 설계](<03_펌웨어 설계/05_NU54DK_Board_System_API.md>)
+- [NU54VDK Arduino Runtime 설계](<03_펌웨어 설계/01_Arduino_Runtime_설계.md>)
+- [NU54VDK Arduino GPIO와 시간 API 설계](<03_펌웨어 설계/02_GPIO와_시간_API.md>)
+- [NU54VDK Arduino 주변장치 API 설계](<03_펌웨어 설계/03_주변장치_API.md>)
+- [NU54VDK Arduino Core 테스트와 검증](<03_펌웨어 설계/04_테스트와_검증.md>)
+- [NU54VDK Board/System API 설계](<03_펌웨어 설계/05_NU54DK_Board_System_API.md>)
 - [NUCODE BLE NUS API 설계](<03_펌웨어 설계/06_BLE_NUS_API.md>)
 - [BLE Core/GAP API 설계](<03_펌웨어 설계/07_BLE_Core_GAP_API.md>)
 - [BLE 범용 GATT server/client API 설계](<03_펌웨어 설계/08_BLE_범용_GATT_API.md>)
 - [BLE 보안과 표준 Profile API](<03_펌웨어 설계/09_BLE_보안과_표준_Profile_API.md>)
-- [NU54DK Arduino Storage API 설계](<03_펌웨어 설계/10_Arduino_Storage_API.md>)
+- [NU54VDK Arduino Storage API 설계](<03_펌웨어 설계/10_Arduino_Storage_API.md>)
 
 ## 리팩토링과 배경 자료
 

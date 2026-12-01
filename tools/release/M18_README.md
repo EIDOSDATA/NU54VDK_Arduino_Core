@@ -85,7 +85,7 @@ asset 이름·크기를 재조회하고 모든 asset을 임시 directory에 다�
 이 단계는 실제 Git tag를 만들지 않으며 Draft를 public Prerelease로 전환하지 않는다.
 
 이 단계 이후 clean Windows 사전 검증은 exact ZIP을 격리된 Arduino Sketchbook의
-`hardware/nucode/zephyr` staging에 추출해 IDE 예제 열거, compile과 NU54DK upload를 확인한다.
+`hardware/nucode/zephyr` staging에 추출해 IDE 예제 열거, compile과 NU54VDK upload를 확인한다.
 이는 Boards Manager 설치나 `post_install` end-to-end PASS가 아니다. 프로젝트 소유자가 staged
 결과를 승인해 Draft를 public RC로 전환한 뒤, 공개 RC index로 clean Windows Boards Manager
 설치·`post_install` end-to-end를 별도로 검증한다. 그 결과를 다시 승인하기 전에는 stable을

@@ -19,7 +19,7 @@
 RC3가 Public Prerelease로 공개된 뒤 다음 per-tag URL을 사용합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.3/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.3/package_nucode_nu54dk_rc_index.json
 ```
 
 - 과거 RC URL만 있다면 제거하고 RC3 URL로 교체합니다.

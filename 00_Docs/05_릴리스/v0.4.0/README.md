@@ -14,7 +14,7 @@
 | SDK | nRF Connect SDK v3.4.0 |
 | 당시 설치 channel | Stable Boards Manager index |
 | 배포 상태 | 2026-09-11 정식 공개 완료 |
-| GitHub Release | [`v0.4.0`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.4.0) |
+| GitHub Release | [`v0.4.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.4.0) |
 
 `v0.4.0`은 GitHub Release와 stable Boards Manager index에 공개됐습니다. 공개 archive의 크기·
 SHA-256과 설치 검증 결과는 [125번 기록](<../../04_검증 기록/125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>)에서
@@ -36,7 +36,7 @@ SHA-256과 설치 검증 결과는 [125번 기록](<../../04_검증 기록/125_v
 Arduino IDE의 Additional Boards Manager URLs에 stable index를 추가합니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 Boards Manager에서 `NUCODE NU54DK Zephyr Boards`의 `0.4.0`을 선택합니다. 설치 후

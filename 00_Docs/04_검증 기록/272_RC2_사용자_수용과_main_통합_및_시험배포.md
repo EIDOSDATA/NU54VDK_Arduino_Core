@@ -28,7 +28,7 @@ stable v0.5.0 공개·M32/M33 착수·보류 Host 재개·추가 실물 flash·s
 | Index SHA-256 | `6324f0a2218fa38725e064d004c9eb062cdb743011af5a640743e8d675be8e0a` |
 | Runtime payload SHA-256 | `61e3e30ee797bc019dd3d3c49479b706ed35a49bcc4e6f8114d85f1f3c24d5c8` |
 
-배포 자산은 [Full RC run 36287748550](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36287748550)의
+배포 자산은 [Full RC run 36287748550](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36287748550)의
 재현 package이며 문서 변경으로 재생성하지 않는다. 후속 문서/main HEAD와 tag의 source를 구분한다.
 Archive 내부 문서는 b2e7 생성 당시 snapshot이며 RC2 당시 사용자 안내는 main의 RC2 문서 묶음이었다.
 현재 설치는 [v0.5.0 stable 안내](<../05_릴리스/v0.5.0/README.md>)를 따르며 RC2 문서는 역사 기록이다.
@@ -87,14 +87,14 @@ M31 contract, CI contract, release/readiness/example 경계 집중 Host 47개와
   명시적 UTF-8 로드로 재시작했다. 설치 후에는 정상 stderr 진행 메시지를 `Stop` 오류로 취급해 compile 시작이 중단되었다.
   같은 설치본을 PowerShell 7에서 직접 compile해 성공했으며 adapter의 `state-recovery=1`을 보존한다.
   이를 package compile 실패로 분류하거나 무중단 첫 시도 성공으로 기록하지 않는다.
-- [RC2 Release CI 36299678313](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36299678313)는 성공했다.
+- [RC2 Release CI 36299678313](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36299678313)는 성공했다.
   지정한 Full RC run의 exact b2e7 package/aggregate를 재사용·검증했고 재빌드하지 않았다.
 
-tag push로 시작한 별도 M12 재현 matrix는 [36299830764](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36299830764)다.
+tag push로 시작한 별도 M12 재현 matrix는 [36299830764](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36299830764)다.
 문서 commit 자체의 exact main SHA CI는 commit 시점 `PENDING_AT_COMMIT`으로 구분하고 push 후 최종 인계에서 확인한다.
 앞선 b2e7 9/9·11/11 성공을 새 문서 commit의 검사 결과로 대체하지 않는다.
 
-- 공개 페이지: [v0.5.0-rc.2](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0-rc.2)
-- 당시 설치 URL: [보존 RC2 Boards Manager index](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json) — 현재 지원·catalog 공급 대상 아님
+- 공개 페이지: [v0.5.0-rc.2](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0-rc.2)
+- 당시 설치 URL: [보존 RC2 Boards Manager index](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json) — 현재 지원·catalog 공급 대상 아님
 - 당시 인계 기록: [설치](<../05_릴리스/v0.5.0-rc.2/README.md>) · [시험](<../05_릴리스/v0.5.0-rc.2/TESTING.md>) · [제한](<../05_릴리스/v0.5.0-rc.2/KNOWN_ISSUES.md>)
 - 현재 설치: [v0.5.0 stable](<../05_릴리스/v0.5.0/README.md>) — 273번 runtime PM 교정 포함

@@ -6,7 +6,7 @@ static RAM의 PWM duty sequence를 유한하게 재생하고 완료 후 핀과 D
 
 ## 준비물과 결선
 
-NU54DK 1대. PWM20 출력은 P1.10(`PIN_PWM0`, canonical 3; `PIN_LED1`은 같은 pad의 alias)이다. 보드 회로/부하를 확인하고 필요시 고입력 임피던스 scope로 관측한다. motor·speaker·고전류 부하나 다른 출력에 직접 연결하지 않는다.
+NU54VDK 1대. PWM20 출력은 P1.10(`PIN_PWM0`, canonical 3; `PIN_LED1`은 같은 pad의 alias)이다. 보드 회로/부하를 확인하고 필요시 고입력 임피던스 scope로 관측한다. motor·speaker·고전류 부하나 다른 출력에 직접 연결하지 않는다.
 
 공통으로 Tools → Feature set에서 **Peripheral Fabric (DAP UART disconnected)** (`fabric`)를 선택한다.
 `Serial`/`Wire`/`SPI` singleton, analogRead/analogWrite와 동시에 쓰지 않는다. DAP UART 분리 여부와

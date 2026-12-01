@@ -3,7 +3,7 @@
  * @par 목적
  * exact local-name scan 결과에 한 번 연결하는 GAP central 예제입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

@@ -3,7 +3,7 @@
  * @par 목적
  * 고정 SDK의 controller와 Host SCA Update 지원 경계를 표시합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

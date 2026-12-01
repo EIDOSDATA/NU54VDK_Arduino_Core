@@ -1,4 +1,4 @@
-# NU54DK Arduino Core — 전 인스턴스·DMA·BLE 경쟁 기준과 마일스톤
+# NU54VDK Arduino Core — 전 인스턴스·DMA·BLE 경쟁 기준과 마일스톤
 
 v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)에서 관리합니다.
 
@@ -13,7 +13,7 @@ S 정상·동시성·복구 결과와 U 실기를 포함한 합의 범위를 종
 | 문서 ID | COMPETITIVE-PARITY-001 |
 | 문서 개정 | 5.6 |
 | 문서 상태 | M23부터 M32까지 및 M33-W01부터 W05까지 기술 완료. M33-W06은 명시 수락으로 마감했다. 후속 범위는 [M33 인계](../M33_HANDOFF.md)에 있다. |
-| 계약 작성 당시 공개 기준 | NU54DK Arduino Core `v0.5.0` stable / exact source는 정식 release tag·기록이 소유 |
+| 계약 작성 당시 공개 기준 | NU54VDK Arduino Core `v0.5.0` stable / exact source는 정식 release tag·기록이 소유 |
 | 비교 기준 | `lolren/nrf54-arduino-core` `v1.0.17` / commit `a6bb99879aa14cbff362a5478d5f1189848b4200` |
 | SoC·SDK 기준 | nRF54L15 / NCS v3.4.0 / Zephyr 4.4.0 |
 | 최종 갱신일 | 2026-10-04 |
@@ -65,9 +65,9 @@ R14 RC 고정을 모두 완료했다. 상세 범위와 증거는
    double buffer 등 **직접 EasyDMA 경로가 더 넓다**.
 3. 그러나 `Serial2`는 `Serial1`의 참조 별칭이고, `SPI`와 `SPI_HS`는 모두 SPIM00을 사용한다.
    저수준 wrapper나 예제의 존재도 모든 인스턴스의 동시 HIL PASS를 뜻하지 않는다.
-4. NU54DK Core는 v0.3.0에서 Serial1/UART30, Wire/I2C22, SPI/SPI00, SAADC와 PWM20~22의
+4. NU54VDK Core는 v0.3.0에서 Serial1/UART30, Wire/I2C22, SPI/SPI00, SAADC와 PWM20~22의
    제한된 제품 경로만 제공하므로 **인스턴스 노출 폭과 명시적 DMA API에서 뒤처진다**.
-5. NU54DK Core의 강점은 Zephyr/NCS driver, DTS·pinctrl·runtime PM과 하나의
+5. NU54VDK Core의 강점은 Zephyr/NCS driver, DTS·pinctrl·runtime PM과 하나의
    `IoResourceManager`에서 UART/I2C/SPI personality 충돌까지 fail-closed로 관리하는 구조다.
    이 구조를 버리지 않고 전체 인스턴스로 확장한다.
 
@@ -83,10 +83,10 @@ block의 허용 조합을 동시에 실행하며, DMA 수명주기와 오류 복
 
 | 대상 | 고정 기준 | 용도 |
 | --- | --- | --- |
-| NU54DK Core | `bae0957d2425e4418199a2a3a018bf8e9a0dc356` | v0.3.0 당시 공개 API·driver·resource manager 비교 |
+| NU54VDK Core | `bae0957d2425e4418199a2a3a018bf8e9a0dc356` | v0.3.0 당시 공개 API·driver·resource manager 비교 |
 | 비교 Core | [`a6bb998`](https://github.com/lolren/nrf54-arduino-core/tree/a6bb99879aa14cbff362a5478d5f1189848b4200) | 구현·예제·README 판정 |
 | nRF54L15 | [Nordic Product Specification](https://docs.nordicsemi.com/bundle/ps_nrf54l15/page/keyfeatures_html5.html) | 실제 peripheral·EasyDMA·radio 능력 |
-| NCS/Zephyr | NCS v3.4.0에 고정된 DTS·Kconfig·driver source | NU54DK에서 사용할 upstream 경로 |
+| NCS/Zephyr | NCS v3.4.0에 고정된 DTS·Kconfig·driver source | NU54VDK에서 사용할 upstream 경로 |
 
 경쟁 저장소는 MIT license지만 이 문서는 API와 동작을 비교하는 독립 설계 자료다. 상대 source를
 복사하지 않으며 도입이 필요하면 license, attribution과 clean-room 검토를 별도 기록한다.
@@ -96,12 +96,12 @@ block의 허용 조합을 동시에 실행하며, DMA 수명주기와 오류 복
 | 축 | PASS 조건 |
 | --- | --- |
 | Silicon | nRF54L15에 해당 instance와 mode가 실제 존재함 |
-| Board route | NU54DK connector·온보드 회로에서 안전한 pin route가 있음 |
+| Board route | NU54VDK connector·온보드 회로에서 안전한 pin route가 있음 |
 | Source | driver와 선택 경로가 구현돼 있고 placeholder/no-op가 아님 |
 | Arduino exposure | 공개 header, 객체·factory와 예제가 있고 잘못된 alias가 아님 |
 | Build | exact NCS/board/profile에서 compile·link됨 |
 | Semantic | 정상·경계·충돌·timeout·취소·재시작 시험을 통과함 |
-| HIL | 실제 NU54DK와 명시한 fixture에서 신호·데이터를 검증함 |
+| HIL | 실제 NU54VDK와 명시한 fixture에서 신호·데이터를 검증함 |
 | Concurrent HIL | 허용되는 다른 instance·기능과 동시에 실행해 독립성을 증명함 |
 | Interoperability | 외부 장치·OS·다른 vendor와 상호 운용됨 |
 | Qualification | 해당 Bluetooth qualification·제품 인증 근거가 별도로 있음 |
@@ -117,7 +117,7 @@ nRF54L15의 serial interface는 instance 번호별 공유 block이다. 같은 �
 TWIM/TWIS는 같은 register base와 IRQ 자원을 personality별로 공유하므로 **동시에 사용할 수 없다**.
 서로 다른 행은 pin·DPPI·memory·power 제약을 만족하면 동시에 사용할 수 있다.
 
-| 물리 block | 가능한 personality | NU54DK `v0.3.0` | 비교 Core `v1.0.17` | 경쟁 완료 기준 |
+| 물리 block | 가능한 personality | NU54VDK `v0.3.0` | 비교 Core `v1.0.17` | 경쟁 완료 기준 |
 | --- | --- | --- | --- | --- |
 | 00 | UARTE00, SPIM00, SPIS00 | SPI00만 공개·HIL | UARTE·SPIM/SPIS base 경로. `SPI`와 `SPI_HS`는 둘 다 SPIM00 | 고속 특성, 세 personality 선택과 상호배타, 실제 route HIL |
 | 20 | UARTE20, SPIM20, SPIS20, TWIM20, TWIS20 | UARTE20은 system console 전용 | generic/base 경로 | console ownership을 보존한 선택 profile과 충돌 진단 |
@@ -127,7 +127,7 @@ TWIM/TWIS는 같은 register base와 IRQ 자원을 personality별로 공유하�
 
 ### 3.1 API별 차이
 
-| 영역 | NU54DK `v0.3.0` | 비교 Core `v1.0.17` | NU54DK 목표 |
+| 영역 | NU54VDK `v0.3.0` | 비교 Core `v1.0.17` | NU54VDK 목표 |
 | --- | --- | --- | --- |
 | UART | `Serial` UARTE20, `Serial1` UARTE30. RX IRQ queue, TX `uart_poll_out()` | base 선택 `HardwareSerial`; 00/20/21/22/30 IRQ owner; RX/TX DMA ring | 5개 UARTE 선택·독립 객체, async RX/TX, flow control, break/error, 실제 동시 HIL |
 | UART 별칭 | 독립하지 않은 `Serial2`를 제공하지 않음 | `Serial2`는 `Serial1` 참조 별칭 | 이름 하나당 실제 독립 resource. alias면 문서와 capability에 alias로 명시 |
@@ -138,7 +138,7 @@ TWIM/TWIS는 같은 register base와 IRQ 자원을 personality별로 공유하�
 | Cross-personality | 공통 `IoResourceManager`가 block+instance를 정규화해 충돌 차단 | class별 owner가 있으나 모든 personality를 묶는 중앙 lease 근거는 없음 | 현 manager를 전체 block으로 확대, reserve/commit/rollback/release 원자성 유지 |
 
 비교 Core의 generic constructor와 저수준 wrapper는 경쟁상 중요한 장점이다. 다만 base를 받을 수
-있다는 사실과 모든 route·동시 조합이 검증됐다는 사실은 구분한다. NU54DK는 source parity 뒤에도
+있다는 사실과 모든 route·동시 조합이 검증됐다는 사실은 구분한다. NU54VDK는 source parity 뒤에도
 최소한 `begin → transfer → end → 다른 personality begin` 반복, 충돌 negative와 서로 다른 block의
 최대 동시 조합을 HIL로 통과해야 완료한다.
 
@@ -146,7 +146,7 @@ TWIM/TWIS는 같은 register base와 IRQ 자원을 personality별로 공유하�
 
 ## 4. 나머지 peripheral 전 인스턴스 비교
 
-| 기능군 | nRF54L15 instance | NU54DK `v0.3.0` | 비교 Core `v1.0.17` | 격차와 목표 |
+| 기능군 | nRF54L15 instance | NU54VDK `v0.3.0` | 비교 Core `v1.0.17` | 격차와 목표 |
 | --- | --- | --- | --- | --- |
 | GPIO | GPIO0/1/2 | variant capability에 등록된 connector/LED/button | broad GPIO register API | 안전한 전 board route, drive/sense/retain과 ownership HIL |
 | GPIOTE | GPIOTE20/30 | Zephyr GPIO callback 경유 | base wrapper, task/event·DPPI 경로 | 두 instance channel 할당, task/event/latency·overflow 검증 |
@@ -162,7 +162,7 @@ TWIM/TWIS는 같은 register base와 IRQ 자원을 personality별로 공유하�
 | COMP/LPCOMP | 각 1 기능군 | 미지원 | register wrapper와 예제 경로 | 입력 route·reference·hysteresis·wake/DPPI, analog conflict HIL |
 | TEMP | 1 | NCS direct 가능, 공개 wrapper 없음 | wrapper | accuracy 경계와 blocking/async API, radio calibration 간섭 확인 |
 | WDT | WDT30/31 | Board/System WDT 한 경로 HIL | base wrapper | 두 instance, channel·pause·reset reason·System OFF 정책 |
-| NFCT | 1 | board pin conflict로 비적용 처리 | partial wrapper/예제 | 실제 NU54DK route 재감사 후 board-unroutable 또는 profile+HIL 확정 |
+| NFCT | 1 | board pin conflict로 비적용 처리 | partial wrapper/예제 | 실제 NU54VDK route 재감사 후 board-unroutable 또는 profile+HIL 확정 |
 | RADIO | 1 | BLE controller 경유 | raw RADIO와 BLE/802.15.4/CS 실험 경로 | raw profile·MPSL 소유권·protocol coexistence를 별도 제품선에서 검증 |
 | Crypto/security | CRACEN, KMU, RNG, TAMPC 등 | 일부 NCS build inventory | register wrapper가 더 넓음 | PSA 우선 public 경계, key lifetime·secure ownership·오용 방지 |
 | Power/clock/cache | SoC system block | Zephyr PM/clock/cache 사용 | register wrapper가 더 넓음 | Zephyr ownership 유지, 필요한 진단만 노출하고 coherency를 자동 보장 |
@@ -177,10 +177,10 @@ Native USB device, DAC, Wi-Fi radio처럼 nRF54L15에 같은 hardware가 없는 
 ## 5. EasyDMA 비교와 필수 계약
 
 Zephyr/nrfx driver가 내부에서 EasyDMA를 쓴다는 사실과 Arduino 사용자가 비동기·연속 전송을
-제어할 수 있다는 사실은 다르다. NU54DK `v0.3.0`의 SPIM/TWIM/SAADC/PWM/UARTE driver는
+제어할 수 있다는 사실은 다르다. NU54VDK `v0.3.0`의 SPIM/TWIM/SAADC/PWM/UARTE driver는
 내부적으로 DMA를 사용할 수 있지만, 공개 API는 대체로 동기 호출이나 단일 sample에 한정된다.
 
-| 경로 | NU54DK `v0.3.0` | 비교 Core `v1.0.17` | 경쟁 완료 기준 |
+| 경로 | NU54VDK `v0.3.0` | 비교 Core `v1.0.17` | 경쟁 완료 기준 |
 | --- | --- | --- | --- |
 | UARTE | RX IRQ queue, TX byte별 poll API; driver 내부 EasyDMA | 1024 B RX ring, 512 B RX double buffer, 512 B TX ring, 256 B TX DMA chunk | async ring/double buffer, backpressure, zero-length·abort·restart·error HIL |
 | SPIM | 동기 Zephyr transceive; nrfx DMA·bounce/DMM·chunk 경로 | 512 B aligned staging chunk로 직접 DMA | sync/async, RAM 접근성, MAXCNT 분할, cache coherency, CS lifetime |
@@ -219,7 +219,7 @@ Zephyr/nrfx driver가 내부에서 EasyDMA를 쓴다는 사실과 Arduino 사용
 아래 표는 v0.3.0 시점의 비교·목표를 보존한다. 이후 확인한 SDC 방향탐지 경계, signed write의
 deprecated 상태와 EATT의 experimental 상태를 포함한 현행 착수 조건은 8절 M28~M33을 따른다.
 
-| 기능군 | NU54DK `v0.3.0` | 비교 Core `v1.0.17` | 목표 |
+| 기능군 | NU54VDK `v0.3.0` | 비교 Core `v1.0.17` | 목표 |
 | --- | --- | --- | --- |
 | 역할·topology | Peripheral 또는 Central, single active link | 실용 single active link 중심 | Central+Peripheral 동시, multi-link와 자원 한계 공개 |
 | Controller/Host capability | 고정 profile·API 범위 | custom host/controller + CS용 SDC/MPSL | SDC/HCI feature bit·Kconfig·host API 자동 ledger와 unsupported fail-closed |
@@ -247,12 +247,12 @@ deprecated 상태와 EATT의 experimental 상태를 포함한 현행 착수 조�
 | Mesh | 미지원 | 미지원 | provisioning, relay/friend/LPN/proxy, model·settings와 multi-board HIL |
 | BLE DFU | 미지원 | secure DFU 미지원 | signed image, BLE transport, rollback·power-loss recovery |
 | Multiprotocol | 미지원 | 별도 실험 경로 | BLE+802.15.4/ESB coexistence, MPSL ownership과 starvation HIL |
-| Interoperability | NU54DK 두 보드와 Windows 11 일부 | 기능별 partial | Android/iOS/Windows/Linux, Nordic·타 vendor matrix와 장시간 soak |
+| Interoperability | NU54VDK 두 보드와 Windows 11 일부 | 기능별 partial | Android/iOS/Windows/Linux, Nordic·타 vendor matrix와 장시간 soak |
 | Qualification | 제품 qualification 선언 없음 | qualification 미완 | QDID·DN/host/controller/Mesh 적용성 검토와 제품별 증거 분리 |
 
 Nordic [nRF54L15 qualification matrix](https://docs.nordicsemi.com/bundle/comp_matrix_nrf54l15/page/comp/nrf54l15/nrf54l15_ble_qdid_qual_matrix.html)의
 항목은 component 적용성 자료다. NCS Kconfig에 기능이 있거나 Nordic component가 qualified됐다는
-사실만으로 NU54DK Arduino Core 제품이 qualified됐다고 표시하지 않는다.
+사실만으로 NU54VDK Arduino Core 제품이 qualified됐다고 표시하지 않는다.
 
 비교 Core의 Channel Sounding은 경쟁상 선행 구현이지만 현재 문서 기준으로 Nordic SDC/MPSL을
 쓴 standalone 두 보드 실험 경로다. connected ACL, 보정된 거리, cross-vendor와 qualification이
@@ -370,7 +370,7 @@ SPI 201의 2/4/8 MHz·Mode 0~3·MSB/LSB·sync/async·이중 buffer·cancel/recov
   PPIB00/01/10/11/20/21/22/30과 GRTC 고급 경로를 제공한다.
 - PDM20/21·I2S20은 DMA streaming/double-buffer API, QDEC20/21은 하드웨어 누산·read/clear·IRQ event API와 fixture를 사용한다. QDEC에는 DMA가 없다.
 - LED·button·VBAT monitor와 내부 event 경로는 보드 자체 자동 runner에 우선 배치한다. 외부 기능
-  시험은 두 NU54DK의 안전한 ADC 입력·PWM capture·PDM/I2S/QDEC 합성 신호/loopback을 사용한다.
+  시험은 두 NU54VDK의 안전한 ADC 입력·PWM capture·PDM/I2S/QDEC 합성 신호/loopback을 사용한다.
   실제 핀을 통과하는 신호와 기대 sample/frame/count는 필수이며 handle 생성으로 대체하지 않는다.
 - 완료 gate: 현행 범위에 포함된 instance의 단독·허용 동시 기능 HIL, 기본 timing·DMA overflow/underrun·복구·long-run soak.
   T13의 QDEC20/21 manual read 단독·C07은 실행 대상에서 제외했으며, 지원 근거인 기본 QDEC와
@@ -462,7 +462,7 @@ SPI 201의 2/4/8 MHz·Mode 0~3·MSB/LSB·sync/async·이중 buffer·cancel/recov
 - M36에는 해당 layout·image/key 정책·업데이트 상태 전이·복구 시험 결과를 인계한다. M36은 이를
   여러 layout/transport로 확장·hardening하며, M30의 필수 서명·복구 검증을 뒤로 미루는 단계가 아니다.
 - 완료 gate: M30 계약의 10개 test ID와 update recovery HIL. OS별 pairing UX·추가 peer 상호운용은
-  M33 matrix에서 적용 범위를 추적하며 NU54DK scripted pairing PASS로 모든 OS UX를 대체하지 않는다.
+  M33 matrix에서 적용 범위를 추적하며 NU54VDK scripted pairing PASS로 모든 OS UX를 대체하지 않는다.
 - W08은 재개 도구·산출물·preflight 복구 → 사람 준비 확인 → 실제 차단 → 영향 회귀·마감 순서로
   완료했다. Exact 결과와 제외한 Host timeout 시도는
   [161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)을 따른다.
@@ -542,14 +542,14 @@ v0.6.0 계획으로 배정한다. 현재 M33은 수락 6/8, 기술 완료 5/8이
 - HCI transport/controller·DTM은 radio 전용 validated profile/template로 제공하며 일반 BLE application과
   자원 충돌을 차단한다. BR/EDR·nRF54L15 비대상 예제는 근거 있는 비적용 행으로 보존한다.
 - M31/M32의 역할별 예제와 신규 profile을 설치 목록·CI에 연결한다. Source-only, SDK native,
-  NU54DK native, Arduino build, 기능 HIL, 외부 interop의 각 분모를 공개한다.
+  NU54VDK native, Arduino build, 기능 HIL, 외부 interop의 각 분모를 공개한다.
 - ARF-04A 목적별 Fabric 예제는 기존 API만 사용하는 사용자 경로 보강으로 연결한다. 새 public API,
   buffered NUS·PWM pool은 [별도 후속 ARF](18_문서_전면검토와_개선_마일스톤.md)로 검증한다.
   BLE role-budget ARF-01은 M32-W04로 통합한다.
 - M30에서 인계한 OS별 pairing·bond/HID UX와 security/profile 상호운용을 기능별 matrix 행으로
   추적한다. Apple/Google·외부 vendor 기능의 작동 가능한 구현·예제·설정/연결 안내·자동 검사를
   완료하고 실제 외부 peer 운용은 사용자 추후 검증 `NOT RUN`으로 인계한다. 해당 실기는 후속 제품선
-  개발·공개의 차단 gate가 아니다. 기본 GATT 또는 NU54DK scripted pairing PASS로 실제 OS UX나
+  개발·공개의 차단 gate가 아니다. 기본 GATT 또는 NU54VDK scripted pairing PASS로 실제 OS UX나
   vendor 호환성을 선언하지 않는다.
 - Bluetooth qualification 적용성, 필요한 QDID/DN과 미완료 인증을 분리해 공개한다.
 - HOST-W08에서 Windows 11 x64, Ubuntu 24.04 LTS·26.04 LTS AMD64, macOS 26·27 Apple Silicon의
@@ -583,15 +583,15 @@ v0.9.0, M42~M45 Matter는 v0.10.0으로 이동하고 기존 M번호·기능은 �
 
 | 시험군 | 최소 fixture·증거 |
 | --- | --- |
-| Serial fabric (`v0.4.0`) | 두 NU54DK의 controller/target peer·loopback, 안전한 배선·필요 pull-up, 기대 데이터·오류·DMA·동시성·soak 증거 |
-| Analog/PWM (`v0.4.0`) | 두 NU54DK의 안전한 LOW/HIGH 입력·capture, 채널·sequence·기본 주기/듀티·동시성 표본; 정밀 교정 측정 제외 |
+| Serial fabric (`v0.4.0`) | 두 NU54VDK의 controller/target peer·loopback, 안전한 배선·필요 pull-up, 기대 데이터·오류·DMA·동시성·soak 증거 |
+| Analog/PWM (`v0.4.0`) | 두 NU54VDK의 안전한 LOW/HIGH 입력·capture, 채널·sequence·기본 주기/듀티·동시성 표본; 정밀 교정 측정 제외 |
 | Audio/QDEC (`v0.4.0`) | 검증된 PDM/I2S/quadrature 합성 peer·loopback, 실제 sample/frame/count·DMA·복구·장시간 hash; 부품별 호환성 제외 |
 | Event/timer (`v0.4.0`) | loopback pins, peer/internal timestamp·count, 기본 timing·latency 기록과 DPPI ownership negative; 정밀 jitter 보증 제외 |
-| BLE base | 최소 3개 NU54DK와 Android·iOS·Windows·Linux peer 환경의 확보 여부, 모델·OS version 확인; 승인 topology의 packet trace·reset/reconnect soak |
+| BLE base | 최소 3개 NU54VDK와 Android·iOS·Windows·Linux peer 환경의 확보 여부, 모델·OS version 확인; 승인 topology의 packet trace·reset/reconnect soak |
 | BLE advanced 기능 | 1보드 capability·CTE TX 제어, 2보드 ISO/합성 Audio/CS 및 controller 적용 시 raw IQ, 3보드 broadcast/assistant·통합; 실제 RF 데이터/절차와 복구. 외부 audio·안테나 전환/각도·타사 peer 운용은 사용자 추후 비차단 행 |
 | Mesh/coexistence | 승인 2/3노드/model 구성, 최소 802.15.4/ESB 단독 TX/RX 뒤 지원 BLE/Mesh 조합의 traffic·starvation·재시작; 수동 전원 차단은 별도 실행 계약 |
 
-위 BLE 장비 중 M28에 필요한 NU54DK·독립 DAP/UART 3경로는 W07에서 확인했다. Packet trace는
+위 BLE 장비 중 M28에 필요한 NU54VDK·독립 DAP/UART 3경로는 W07에서 확인했다. Packet trace는
 외부 sniffer 대신 세 UART와 receiver-validated GATT/periodic sequence·payload hash를 사용했다.
 M29에서 Windows/Intel 기본 GATT peer를 확인했으며 다른 OS peer·고급 RF 장비 확보 여부와 수치 합격 기준은
 [v0.5.0 착수 계획](../TODO_v0.5.0.md)에서 관리한다. 연결/stream/channel 수, OS·peer 조합, 시험 시간,

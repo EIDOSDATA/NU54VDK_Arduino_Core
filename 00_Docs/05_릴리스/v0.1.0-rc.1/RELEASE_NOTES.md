@@ -19,7 +19,7 @@
 `ready-for-human-approval`이다. 검증 source는
 `4a4b1ece622b155ff7300a46bca304df9adfc797`이며, 세부 identity와 evidence checksum은
 [M11 릴리스 후보 기준선](<../../04_검증 기록/11_M11_v0.1.0_rc1_릴리스_후보_기준선.md>)에 고정했다.
-승인 후 [`v0.1.0-rc.1` GitHub Prerelease](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.1.0-rc.1)를
+승인 후 [`v0.1.0-rc.1` GitHub Prerelease](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.1.0-rc.1)를
 게시하고 9개 asset의 GitHub digest와 재다운로드 SHA-256을 검증했다.
 
 ## 주요 기능

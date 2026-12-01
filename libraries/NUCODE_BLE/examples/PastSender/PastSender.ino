@@ -3,7 +3,7 @@
  * @par 목적
  * Periodic source를 동기화한 뒤 연결된 receiver에 PAST로 전달합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

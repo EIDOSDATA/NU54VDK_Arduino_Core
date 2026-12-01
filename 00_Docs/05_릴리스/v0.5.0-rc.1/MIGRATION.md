@@ -27,7 +27,7 @@ Arduino IDE에서는 RC core를 제거한 뒤 stable URL을 사용해 `0.4.1`을
 CLI에서는 다음과 같이 전환합니다.
 
 ```powershell
-$StableIndex = "https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json"
+$StableIndex = "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json"
 arduino-cli core uninstall nucode:zephyr
 arduino-cli core update-index --additional-urls $StableIndex
 arduino-cli core install nucode:zephyr@0.4.1 --additional-urls $StableIndex --run-post-install

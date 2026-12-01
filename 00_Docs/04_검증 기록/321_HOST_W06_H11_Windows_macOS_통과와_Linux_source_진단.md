@@ -6,7 +6,7 @@ Exact H11은 `c413fb238b93074c3c0465f527635ab2856d3f77`이다.
 
 ## H11 실제 종료 결과
 
-[Package CI42792855864](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42792855864)는
+[Package CI42792855864](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42792855864)는
 producer·Windows smoke·macOS smoke 성공, Linux smoke 실패로 종료했다.
 
 | 실제 Host | 설치·204예제 발견 | Blink·실제 artifact 검증 |

@@ -1,4 +1,4 @@
-# NU54DK Bluetooth 진단 application template
+# NU54VDK Bluetooth 진단 application template
 
 이 디렉터리는 Arduino Sketch와 별개로 빌드하는 고급 native application이다. 고정 NCS 3.4.0,
 Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`, board
@@ -9,8 +9,8 @@ Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`, board
 
 | 경로 | 사용 목적 | 보드 쪽 transport | 실행 범위 |
 | --- | --- | --- | --- |
-| `dtm_twowire` | 표준 DTM TX/RX·PHY·packet counter | DAPLink VCOM, 19200 8N1 | 두 NU54DK로 자동 시험 가능 |
-| `dtm_hci` | HCI DTM 명령·오류·counter | DAPLink VCOM, H4 115200 8N1 | 두 NU54DK로 자동 시험 가능 |
+| `dtm_twowire` | 표준 DTM TX/RX·PHY·packet counter | DAPLink VCOM, 19200 8N1 | 두 NU54VDK로 자동 시험 가능 |
+| `dtm_hci` | HCI DTM 명령·오류·counter | DAPLink VCOM, H4 115200 8N1 | 두 NU54VDK로 자동 시험 가능 |
 | `uart` | full controller H4 | UART30 1 Mbit/s TX/RX/RTS/CTS | 외부 Host와 실제 결선 필요 |
 | `async` | DMA 기반 H4 controller | UART30 1 Mbit/s TX/RX/RTS/CTS | 외부 Host와 실제 결선 필요 |
 | `threewire` | reliable H5 controller | UART30 1 Mbit/s TX/RX/GND | H5 handshake를 구현한 peer 필요 |
@@ -27,7 +27,7 @@ Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`, board
 
 ## 준비물과 소유권
 
-- DTM: NU54DK 두 대와 각각의 USB/DAPLink VCOM. 세 번째 보드도 아래 known-safe image/lifecycle 준비가
+- DTM: NU54VDK 두 대와 각각의 USB/DAPLink VCOM. 세 번째 보드도 아래 known-safe image/lifecycle 준비가
   필요하다. 임의 image의 snapshot이나 순간 RADIO Disabled만으로 격리 완료라고 판단하지 않는다.
   COM 이름, 익명 probe SHA-256, 실제 image와 역할을 매 실행 전에 대조한다.
   Probe hash는 기존 HIL lock과 동일하게 소문자로 정규화한 UID의 ASCII byte를 SHA-256한 값이다.
@@ -57,7 +57,7 @@ python tools/bluetooth/m33_diagnostics.py build --sdk <SDK_ROOT> --toolchain <TO
 
 도구는 고정 revision을 확인하고 source·실제 image·config·log hash를 `manifest.json`에 기록한다.
 `PASS`는 target build 결과이며 runtime은 `NOT_RUN`으로 남는다. `build`는 flash를 호출하지 않는다.
-`power_profiling`은 NU54DK에 제공하지 않는 NFC 실기 경로를 끄고 광고·notification 시간을 각각 3초로 제한한다.
+`power_profiling`은 NU54VDK에 제공하지 않는 NFC 실기 경로를 끄고 광고·notification 시간을 각각 3초로 제한한다.
 외부 계측기 없이 전류·소비 에너지·정밀 RF 측정 PASS를 만들지 않는다.
 
 ## 특수 native workload 실행
@@ -254,10 +254,10 @@ NCS 3.4.0을 유지하며 watchdog/STOP과 실패 원본을 수집한다. 높은
 ## 비적용 경로와 다음 예제
 
 - `hci_usb`: nRF54L15에는 native USB device controller가 없다. DAPLink의 USB/VCOM을 SoC HCI USB로 세지 않는다.
-- `hci_ipc`: 고정 sample은 nRF5340 network core와 IPC topology를 요구한다. NU54DK의 단일 application/SDC
+- `hci_ipc`: 고정 sample은 nRF5340 network core와 IPC topology를 요구한다. NU54VDK의 단일 application/SDC
   경로에 그대로 적용할 수 없다. Flpr가 있다는 사실만으로 network-core controller 경로를 지원한다고 쓰지 않는다.
 - `rpc_host`: 고정 metadata는 nRF5340 cpunet이며 full Bluetooth API RPC 서버다. UART HCI bridge와 기능이 다르다.
-  단일 NU54DK에 복사해 지원 선언하거나 SDK 전환으로 우회하지 않는다.
+  단일 NU54VDK에 복사해 지원 선언하거나 SDK 전환으로 우회하지 않는다.
 - `legacy_scan_vendor`: 원본 Zephyr `hci_vs_scan_req`의 `BT_HCI_OP_VS_SET_SCAN_REQ_REPORTS`는
   Zephyr LL `hci.c`가 처리하는 legacy advertising vendor command다. 고정 SDC vendor header에는 해당
   경로가 없어, `scan_request` template는 표준 extended advertising의 `scanned` callback을 사용한다.

@@ -3,7 +3,7 @@
  * @par 목적
  * IEEE 802.15.4 수신 sequence/hash/중복을 확인하는 예제입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standalone IEEE 802.15.4 radio (`radio_ieee802154`)
  * 호환 대안: 없음

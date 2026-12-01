@@ -17,7 +17,7 @@
 
 ## 1. 결정
 
-NU54DK Arduino Core는 Full Zephyr build의 자유도를 유지하되 일반 사용자가 `prj.conf`나
+NU54VDK Arduino Core는 Full Zephyr build의 자유도를 유지하되 일반 사용자가 `prj.conf`나
 Devicetree overlay를 직접 작성하지 않아도 되게 한다.
 
 표준 사용자 경로는 다음 두 입력으로 구성한다.

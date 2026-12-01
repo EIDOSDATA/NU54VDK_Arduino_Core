@@ -51,7 +51,7 @@ OS별 배정 실기 결과는 [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT
 | Ubuntu 24.04 및 26.04 LTS AMD64 | C10, [WSL2 실기](<../04_검증 기록/330_HOST_W07_C6_WSL2_지원과_Ubuntu24.04_검증.md>) |
 | macOS 26 및 27 Apple Silicon | C11 실기 및 IDE Verify. macOS 27의 일반 IDE Upload는 C12에서 확인. [소스별 검증 근거](<../05_릴리스/v0.6.0/TESTING.md>) |
 
-macOS 실기는 NU54DK와 CMSIS-DAP이 실제로 연결된 Apple Silicon Mac에서 진행한다. 대여 장비나
+macOS 실기는 NU54VDK와 CMSIS-DAP이 실제로 연결된 Apple Silicon Mac에서 진행한다. 대여 장비나
 테스터가 같은 kit를 실행한 결과도 OS·kit hash·단계별 로그가 일치하면 검토할 수 있다.
 
 ## 기본 실행 순서
@@ -79,7 +79,7 @@ Host는 `native=false`, `execution_environment=wsl2`로 기록한다. WSL2 PASS�
    [pyOCD CMSIS-DAP 규칙](https://github.com/pyocd/pyOCD/blob/main/udev/50-cmsis-dap.rules)을 참고해
    해당 VID/PID USB device를 plugdev0660, ttyACM 자식을 dialout0660으로 제한한다.
    사용자 그룹과 새 세션의 실제 접근 권한을 확인하고 최초 attach 전에 규칙을 reload한다.
-5. Windows의 `usbipd state`와 현재 NU54DK 두 VCOM의 공통 물리 USB 부모·serial identity를 정확히 대조한다.
+5. Windows의 `usbipd state`와 현재 NU54VDK 두 VCOM의 공통 물리 USB 부모·serial identity를 정확히 대조한다.
    재부팅 전 COM 번호나 BUSID만으로 같은 장치라고 판단하지 않는다.
    해당 BUSID만 관리자 `usbipd bind --busid <BUSID>`로 공유한 뒤, Ubuntu를 실행한 상태에서
    일반 권한 `usbipd attach --wsl --busid <BUSID>`로 전달한다. 첫 장치나 같은 VID/PID 전체를
@@ -138,7 +138,7 @@ START.cmd --work-root D:/w06/host-w07 upload --example nus-central --probe-sha25
 START.cmd --work-root D:/w06/host-w07 ble-pair --probe-sha256 A --peer-probe-sha256 B --serial-sha256 SA --peer-serial-sha256 SB --path-sha256 PA --peer-path-sha256 PB
 ~~~
 
-NU54DK CMSIS-DAP의 BLE 검증에서는 C9부터 위 `ble-pair` 명령 끝에 `--assert-dtr`를 추가한다.
+NU54VDK CMSIS-DAP의 BLE 검증에서는 C9부터 위 `ble-pair` 명령 끝에 `--assert-dtr`를 추가한다.
 이 옵션은 양쪽 VCOM을 열기 전에 DTR 수신 준비 신호를 켜며 RTS는 끈다. C8의 DTR=false 실패와
 DTR=true 단독 진단 결과는 [330번](<../04_검증 기록/330_HOST_W07_C6_WSL2_지원과_Ubuntu24.04_검증.md>)에 보존한다.
 기본 false를 사용하는 기존 조건부 J-Link 절차와 구분하고, 임의 timeout 연장·사전 payload·자동 재시도는 하지 않는다.
@@ -178,7 +178,7 @@ C5 Windows 검증 당시 RC1은 고정 C5 ZIP을 로컬 HTTP index URL로 공급
 
 ### C10 SerialEcho 첫 입력 줄 동기화
 
-NU54DK CMSIS-DAP/WSL2의 재연결 UART는 `serial` 명령에 `--synchronize-line`을 추가한다.
+NU54VDK CMSIS-DAP/WSL2의 재연결 UART는 `serial` 명령에 `--synchronize-line`을 추가한다.
 각 open의 LF1회·완성된 setup echo를 별도 기록하고, 그 뒤 기존2open×3fresh nonce·정확 비교·
 각5초 제한을 적용한다. setup는 PASS nonce에 포함하지 않으며 DTR/RTS=false와 재시도 금지를
 유지한다. 옵션 기본값은 false다. setup 오류·timeout도 FAIL로 보존한다. USB attach 후에는

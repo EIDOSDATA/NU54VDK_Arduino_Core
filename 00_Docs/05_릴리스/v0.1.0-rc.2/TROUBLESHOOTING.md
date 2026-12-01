@@ -17,7 +17,7 @@
 Additional Boards Manager URLs에 다음 공개 주소를 한 줄로 등록한다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.1.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.1.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 ```powershell

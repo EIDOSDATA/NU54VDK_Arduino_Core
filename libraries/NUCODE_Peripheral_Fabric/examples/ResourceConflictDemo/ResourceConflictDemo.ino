@@ -3,7 +3,7 @@
  * @par 목적
  * 같은 serial block의 충돌 거부와 해제 후 재획득을 확인합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Peripheral Fabric (DAP UART disconnected) (`fabric`)
  * 호환 대안: 없음

@@ -6,7 +6,7 @@ macOS 26.7.3과 27.2.1의 C11 실기와 C12의 macOS 27 IDE Upload를 완료했�
 
 ## 1. 보존된 C11 자료 확인
 
-1. 저장소 `EIDOSDATA/NU54DK_Arduino_Core`의 **`Release-0.6.0`**에서 최신 배포 기록을 확인한다.
+1. 저장소 `EIDOSDATA/NU54VDK_Arduino_Core`의 **`Release-0.6.0`**에서 최신 배포 기록을 확인한다.
 2. 아래 읽기 순서에서 필요한 문서와 [후속 작업 안내](MAC_START_PROMPT.txt)를 확인한다.
 3. Windows에서 준비한 **`NU54DK-Mac-handoff-20261116.zip`**을 Mac으로 옮긴다.
 4. 전달 묶음의 hash·writer 해제 기록과 실제 Mac 상태를 확인한 뒤 새 작업 폴더에서 시작한다.
@@ -16,7 +16,7 @@ macOS 26.7.3과 27.2.1의 C11 실기와 C12의 macOS 27 IDE Upload를 완료했�
 
 ```sh
 set -eu
-git clone --branch Release-0.6.0 --recurse-submodules https://github.com/EIDOSDATA/NU54DK_Arduino_Core.git "$HOME/nu54-src"
+git clone --branch Release-0.6.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git "$HOME/nu54-src"
 cd "$HOME/nu54-src"
 git status --short
 git rev-parse HEAD
@@ -56,7 +56,7 @@ Windows/WSL 원인이 필요하면329·330번의 해당 부분만 확인한다. 
 | 비공개 package | 현재 `0.6.0-rc.1`, 이전 `0.6.0-host.1`, **둘 다 같은 C11 source** |
 | 원본 kit | `NU54DK-C11-d304f369-macOS-kit.tar.gz`, 201,857,017바이트 |
 | kit SHA-256 | `c1792818979453ce3150d7b19abf960f3d14a31f970c4578f5f41afcf5cf8208` |
-| C11 software CI | [43760678488/attempt1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/43760678488),5/5SUCCESS |
+| C11 software CI | [43760678488/attempt1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/43760678488),5/5SUCCESS |
 | Mac software 실적 | 실제26.7.2·27.0.1 ARM64, SDK 설치·lifecycle·대표4cold/4warm·관련 unit 통과 |
 
 C11 kit의 source tree는 불변 입력이다. 최신 문서 checkout의 파일을 kit 안에 덮어쓰지 않는다.

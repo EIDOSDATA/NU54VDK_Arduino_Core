@@ -3,7 +3,7 @@
  * @par 목적
  * Mesh Firmware Distributor의 upload·distribution 단계를 관찰합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Secure BLE DFU (MCUboot) (`secure_ble_dfu`)
  * 호환 대안: 없음

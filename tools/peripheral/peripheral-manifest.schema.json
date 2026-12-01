@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/tools/peripheral/peripheral-manifest.schema.json",
+  "$id": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tools/peripheral/peripheral-manifest.schema.json",
   "title": "NU54DK peripheral inventory manifest",
   "type": "object",
   "additionalProperties": false,

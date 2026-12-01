@@ -214,7 +214,7 @@ SHA-256을 기존 값과 다시 대조했다.
 ### 6.3 e76 실제 준비 통과와 최종 결합부의 사전 교정
 
 `e76bbcff439553a37c0a5ecfd1cc8cfacc5650cb`의 Actions
-[37518444542 attempt 1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37518444542)은
+[37518444542 attempt 1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37518444542)은
 plan·4 shard·aggregate 6 job 모두 SUCCESS다. 6개 ZIP을 같은 source/run/attempt의 권한·가용성·
 서버 SHA-256과 대조해 `D:\w06\artifacts\e2`에 별도로 풀었다. 다운로드 receipt도 각각 보존했다.
 이전 37516735316 실행은 최종 cancelled로 확인했으며 새 source 결과에 섞지 않았다.

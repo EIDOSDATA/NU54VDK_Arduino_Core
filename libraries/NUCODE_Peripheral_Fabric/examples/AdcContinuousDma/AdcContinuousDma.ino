@@ -3,7 +3,7 @@
  * @par 목적
  * 내부 VDD 입력을 연속 double-buffer로 받아 반환된 RAM을 재사용합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Peripheral Fabric (DAP UART disconnected) (`fabric`)
  * 호환 대안: 없음

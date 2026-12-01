@@ -56,6 +56,24 @@ class HostPrerequisiteTests(unittest.TestCase):
                 with self.assertRaises(P.AdapterError):
                     P.roots(pin)
 
+    def test_default_state_root_reuses_legacy_install(self):
+        """! @brief 신규 기본 경로와 기존 설치 재사용 규칙을 설치기와 빌더에서 대조합니다. """
+        _, pin = P.select_platform(self.manifest)
+        host = BUILDER.implementation.host
+        builder = BUILDER.implementation.environment
+        current = self.root / 'NUCODE' / 'NU54VDK_Arduino_Core' / 'prerequisites'
+        legacy = self.root / 'NUCODE' / 'NU54DK_Arduino_Core' / 'prerequisites'
+        with mock.patch.object(host, 'application_data_root', return_value=self.root), mock.patch.dict(os.environ):
+            os.environ.pop('NUCODE_PREREQUISITE_STATE_ROOT', None)
+            self.assertEqual(P.roots(pin)[0], current)
+            self.assertEqual(builder.prerequisite_state_root(), current)
+            legacy.mkdir(parents=True)
+            self.assertEqual(P.roots(pin)[0], legacy)
+            self.assertEqual(builder.prerequisite_state_root(), legacy)
+            current.mkdir(parents=True)
+            self.assertEqual(P.roots(pin)[0], current)
+            self.assertEqual(builder.prerequisite_state_root(), current)
+
     def test_duplicate_json_and_wrong_sdk_revision_are_rejected(self):
         """! @brief 중복 pin과 다른 SDK가 설치 전에 거부됩니다. """
         path = self.root / 'pins.json'

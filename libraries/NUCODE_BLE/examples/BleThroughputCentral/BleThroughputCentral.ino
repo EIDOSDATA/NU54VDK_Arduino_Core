@@ -3,7 +3,7 @@
  * @par 목적
  * NUS와 2M PHY·DLE·MTU를 결합해 application throughput을 측정합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

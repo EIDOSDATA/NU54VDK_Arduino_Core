@@ -6,7 +6,7 @@
 
 ## 준비물과 결선
 
-NU54DK 1대와 3.3 V USB-UART peer. P2.02(`PIN_P2_02`, 27) TX→peer RX, P2.00(`PIN_P2_00`, 25) RX←peer TX, 공통 GND. 5 V 신호는 금지한다. 보드 TX와 RX를 직접 묶는 예제가 아니다.
+NU54VDK 1대와 3.3 V USB-UART peer. P2.02(`PIN_P2_02`, 27) TX→peer RX, P2.00(`PIN_P2_00`, 25) RX←peer TX, 공통 GND. 5 V 신호는 금지한다. 보드 TX와 RX를 직접 묶는 예제가 아니다.
 
 공통으로 Tools → Feature set에서 **Peripheral Fabric (DAP UART disconnected)** (`fabric`)를 선택한다.
 `Serial`/`Wire`/`SPI` singleton, analogRead/analogWrite와 동시에 쓰지 않는다. DAP UART 분리 여부와

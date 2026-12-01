@@ -3,7 +3,7 @@
  * @par 목적
  * 이름·payload·쓰기 권한이 보이는 OTS RAM object server입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

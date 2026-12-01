@@ -198,7 +198,7 @@ class M10RemoteRunnerContractTests(unittest.TestCase):
 
         expected = (
             "https://raw.githubusercontent.com/EIDOSDATA/"
-            "NU54DK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json"
+            "NU54VDK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json"
         )
         self.assertIn(expected, self.local_text)
         self.assertNotIn("Nucode01/NU54DK_Arduino_Core", self.local_text)
@@ -494,7 +494,7 @@ class M10RemoteRunnerContractTests(unittest.TestCase):
 
         for marker in (
             '"nucode-nu54dk-zephyr-$version.zip"',
-            '"https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/m10-preview-$version/$expectedFileName"',
+            '"https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/m10-preview-$version/$expectedFileName"',
             "Get-PublicArchiveIdentity",
             "archive SHA-256이 package index와 다릅니다",
             "release-manifest\\.json",

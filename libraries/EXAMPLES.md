@@ -1,7 +1,7 @@
-# NU54DK 예제 안내
+# NU54VDK 예제 안내
 
 Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러리와 스케치를 여세요.
-처음에는 [Blink와 SerialEcho 따라 하기](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)를 읽고, 다른 기능을 사용할 때는 [Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.
+처음에는 [Blink와 SerialEcho 따라 하기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)를 읽고, 다른 기능을 사용할 때는 [Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.
 
 아래에서 해 보고 싶은 작업을 고르세요. 기능별로 비교할 때는 Functional Recipe를, 이름으로 찾을 때는 Reference를 사용하세요.
 
@@ -9,8 +9,8 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 ### 1. 보드 연결과 첫 실행
 
-- [NUCODE_NU54DK/Blink](<NUCODE_NU54DK/examples/Blink/Blink.ino>): NU54DK 내장 LED를 250 ms 간격으로 점멸합니다.
-- [NUCODE_NU54DK/BoardInfo](<NUCODE_NU54DK/examples/BoardInfo/BoardInfo.ino>): NU54DK 모델, target, device ID와 reset 원인을 출력합니다.
+- [NUCODE_NU54DK/Blink](<NUCODE_NU54DK/examples/Blink/Blink.ino>): NU54VDK 내장 LED를 250 ms 간격으로 점멸합니다.
+- [NUCODE_NU54DK/BoardInfo](<NUCODE_NU54DK/examples/BoardInfo/BoardInfo.ino>): NU54VDK 모델, target, device ID와 reset 원인을 출력합니다.
 
 ### 2. 통신과 runtime pin 변경
 
@@ -20,7 +20,7 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 ### 3. 설정과 파일 저장
 
-- [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>): NU54DK 내부 storage_partition에 boot count를 저장합니다.
+- [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>): NU54VDK 내부 storage_partition에 boot count를 저장합니다.
 - [LittleFS/LittleFSPersistence](<LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino>): 비파괴 mount와 명시적 LittleFS 복구 사용법을 보여 줍니다.
 
 ### 4. 주변장치 직접 제어
@@ -34,8 +34,8 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 ### 6. BLE UART로 데이터 교환
 
-- [NUCODE_BLE/NUSPeripheral](<NUCODE_BLE/examples/NUSPeripheral/NUSPeripheral.ino>): NU54DK를 Nordic UART Service Peripheral로 실행합니다.
-- [NUCODE_BLE/NUSCentral](<NUCODE_BLE/examples/NUSCentral/NUSCentral.ino>): 이름과 NUS service로 Peripheral을 찾는 NU54DK Central 예제입니다.
+- [NUCODE_BLE/NUSPeripheral](<NUCODE_BLE/examples/NUSPeripheral/NUSPeripheral.ino>): NU54VDK를 Nordic UART Service Peripheral로 실행합니다.
+- [NUCODE_BLE/NUSCentral](<NUCODE_BLE/examples/NUSCentral/NUSCentral.ino>): 이름과 NUS service로 Peripheral을 찾는 NU54VDK Central 예제입니다.
 
 ### 7. 보안 센서와 입력 장치
 
@@ -44,7 +44,7 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 ### 8. 두 link와 L2CAP CoC
 
-- [NUCODE_BLE/MixedRoleLinks](<NUCODE_BLE/examples/MixedRoleLinks/MixedRoleLinks.ino>): 한 NU54DK가 central 1-link와 peripheral 1-link를 동시에 유지하는 예제입니다.
+- [NUCODE_BLE/MixedRoleLinks](<NUCODE_BLE/examples/MixedRoleLinks/MixedRoleLinks.ino>): 한 NU54VDK가 central 1-link와 peripheral 1-link를 동시에 유지하는 예제입니다.
 - [NUCODE_BLE/L2capCocClient](<NUCODE_BLE/examples/L2capCocClient/L2capCocClient.ino>): 한 BLE link에 두 LE CoC channel을 열고 512-byte echo를 확인하는 client 예제입니다.
 - [NUCODE_BLE/L2capCocServer](<NUCODE_BLE/examples/L2capCocServer/L2capCocServer.ino>): 두 LE CoC channel에서 최대 512-byte SDU를 그대로 돌려주는 echo server 예제입니다.
 

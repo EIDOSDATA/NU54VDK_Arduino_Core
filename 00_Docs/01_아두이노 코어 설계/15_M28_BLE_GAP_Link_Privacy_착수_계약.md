@@ -22,7 +22,7 @@ M28은 v0.4.1의 단일 링크·legacy advertising 계약을 보존하면서 다
 - privacy/RPA와 link별 제어·오류·자원 회수
 
 이 문서와 JSON은 구현 순서·자원 상한·유한 시험 기준과 완료 evidence를 고정한다. 정적 NCS
-source에 API와 controller 후보가 있다는 사실은 NU54DK image의 HCI 지원, Core 구현 또는 RF
+source에 API와 controller 후보가 있다는 사실은 NU54VDK image의 HCI 지원, Core 구현 또는 RF
 PASS가 아니다. M28 완료 판정은 아래 9개 test ID의 실제 PASS를 각각 연결한 결과다.
 
 ## 2. 고정 기준선
@@ -220,23 +220,23 @@ Host 검사를 실패시켜 함께 수정하게 한다.
 
 | Test ID | 장비 | 핵심 합격 기준 | 상한 |
 | --- | --- | --- | --- |
-| `M28-CAP-01` | NU54DK 1 | 6개 기능군 HCI 근거, 필수 누락·stale nonce 0 | 180초 |
-| `M28-REG-01` | NU54DK 2 | 기존 M19 GAP·M20 GATT·M21 security 3 suite 실패 0 | 900초 |
-| `M28-LINK-01` | NU54DK 3 | mixed-role 2-link, link당 재연결 20회·sequence 1,000개, loss/corrupt/duplicate/stale 0 | 1,200초 |
-| `M28-ADV-01` | NU54DK 2 | 255-byte extended payload report 100개, corrupt/stale set event 0 | 600초 |
-| `M28-PER-01` | NU54DK 3 | periodic report 1,000개 중 99% 이상, corrupt 0, PAST 20/20 | 900초 |
-| `M28-PAWR-01` | NU54DK 2 | 4 subevent × 4 slot, 100 event, valid response 99% 이상, corrupt/out-of-window 0 | 900초 |
-| `M28-PRIV-01` | NU54DK 2 | RPA 회전 3회, bonded reconnect 20/20, identity 오판 0 | 900초 |
-| `M28-CTRL-01` | NU54DK 3 | 2-link 각 제어 20회, 교차 상태·stale event·누락 driver error 0 | 900초 |
-| `M28-SOAK-01` | NU54DK 3 | 1,800초, link당 sequence 10,000개, loss/corrupt/unexpected disconnect/회수 실패 0 | 2,100초 |
+| `M28-CAP-01` | NU54VDK 1 | 6개 기능군 HCI 근거, 필수 누락·stale nonce 0 | 180초 |
+| `M28-REG-01` | NU54VDK 2 | 기존 M19 GAP·M20 GATT·M21 security 3 suite 실패 0 | 900초 |
+| `M28-LINK-01` | NU54VDK 3 | mixed-role 2-link, link당 재연결 20회·sequence 1,000개, loss/corrupt/duplicate/stale 0 | 1,200초 |
+| `M28-ADV-01` | NU54VDK 2 | 255-byte extended payload report 100개, corrupt/stale set event 0 | 600초 |
+| `M28-PER-01` | NU54VDK 3 | periodic report 1,000개 중 99% 이상, corrupt 0, PAST 20/20 | 900초 |
+| `M28-PAWR-01` | NU54VDK 2 | 4 subevent × 4 slot, 100 event, valid response 99% 이상, corrupt/out-of-window 0 | 900초 |
+| `M28-PRIV-01` | NU54VDK 2 | RPA 회전 3회, bonded reconnect 20/20, identity 오판 0 | 900초 |
+| `M28-CTRL-01` | NU54VDK 3 | 2-link 각 제어 20회, 교차 상태·stale event·누락 driver error 0 | 900초 |
+| `M28-SOAK-01` | NU54VDK 3 | 1,800초, link당 sequence 10,000개, loss/corrupt/unexpected disconnect/회수 실패 0 | 2,100초 |
 
 Periodic/PAwR 수신률은 통제된 bench 조건과 packet trace로 분모를 기록한다. 허용 손실을 payload
 손상이나 구현 queue overflow 허용으로 바꾸지 않는다. Peer가 기능을 지원하지 않으면 해당 peer
-칸은 비적용으로 남기고 NU54DK끼리의 필수 시험을 대체하지 않는다.
+칸은 비적용으로 남기고 NU54VDK끼리의 필수 시험을 대체하지 않는다.
 
 ## 7. 장비와 실행 전 확인
 
-필수 구성인 NU54DK 3개와 독립 USB/DAP/UART 3경로를 W07에서 확인했다. Packet 분모는 세 UART와
+필수 구성인 NU54VDK 3개와 독립 USB/DAP/UART 3경로를 W07에서 확인했다. Packet 분모는 세 UART와
 수신측 GATT/periodic sequence·payload hash를 동일 nonce로 결합했다. Android, iOS, Windows와
 Linux peer 상호운용 및 외부 sniffer air capture는 M28 완료 증거에 포함하지 않는다.
 

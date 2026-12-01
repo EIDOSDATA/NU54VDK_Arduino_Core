@@ -6,7 +6,7 @@ import re
 import zipfile
 from typing import Any, Iterable
 
-from .model import NCS_REVISION, NCS_VERSION, PackageError, TOOLCHAIN_BUNDLE_ID, ZEPHYR_REVISION
+from .model import CATALOG_REPOSITORY_URL, NCS_REVISION, NCS_VERSION, PackageError, REPOSITORY_URL, TOOLCHAIN_BUNDLE_ID, ZEPHYR_REVISION
 from . import bootstrap_archive
 
 
@@ -58,9 +58,9 @@ def load_bootstrap(data: bytes, payload: dict[str, bytes] | None = None) -> dict
             raise PackageError('초기 Python 공식 archive URL·size·SHA-256이 유효하지 않습니다: ' + key)
         compatible = item.get('arduino_archive')
         filename = f"nu54-python-{runtime['tool_version']}-{key}.tar.bz2"
-        url = ('https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/tools-nu54-python-'
-            + runtime['tool_version'] + '/' + filename)
-        if (not isinstance(compatible, dict) or compatible.get('filename') != filename or compatible.get('url') != url
+        suffix = f"/releases/download/tools-nu54-python-{runtime['tool_version']}/{filename}"
+        if (not isinstance(compatible, dict) or compatible.get('filename') != filename
+                or compatible.get('url') not in (CATALOG_REPOSITORY_URL + suffix, REPOSITORY_URL + suffix)
                 or type(compatible.get('size')) is not int or compatible['size'] <= 0
                 or not isinstance(compatible.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', compatible['sha256'])):
             raise PackageError('실제 생성한 Arduino용 runtime archive의 pin이 유효하지 않습니다: ' + key)
@@ -123,12 +123,21 @@ def tool_dependency(pins: dict[str, Any]) -> list[dict[str, str]]:
     return [{'packager': 'nucode', 'name': pins['runtime']['name'], 'version': pins['runtime']['tool_version']}]
 
 
-def tool_definition(pins: dict[str, Any]) -> dict[str, Any]:
-    """! @brief upstream byte를 보존한 실제 파생 archive 세 개의 private download record를 생성합니다. """
-    return {'name': pins['runtime']['name'], 'version': pins['runtime']['tool_version'], 'systems': [
-        {'host': item['arduino_host'], 'url': item['arduino_archive']['url'], 'archiveFileName': item['arduino_archive']['filename'],
-         'size': str(item['arduino_archive']['size']), 'checksum': 'SHA-256:' + item['arduino_archive']['sha256']}
-        for _, item in sorted(pins['platforms'].items())]}
+def tool_definition(pins: dict[str, Any], *, repository_url: str = CATALOG_REPOSITORY_URL) -> dict[str, Any]:
+    """! @brief 검증한 초기 Python 자산의 다운로드 경로를 카탈로그 주소로 제공합니다. """
+    version = pins['runtime']['tool_version']
+    systems = []
+    for _, item in sorted(pins['platforms'].items()):
+        archive = item['arduino_archive']
+        filename = archive['filename']
+        systems.append({
+            'host': item['arduino_host'],
+            'url': f'{repository_url}/releases/download/tools-nu54-python-{version}/{filename}',
+            'archiveFileName': filename,
+            'size': str(archive['size']),
+            'checksum': 'SHA-256:' + archive['sha256'],
+        })
+    return {'name': pins['runtime']['name'], 'version': version, 'systems': systems}
 
 
 def bootstrap_from_archive(archive: Any, version: str) -> dict[str, Any]:

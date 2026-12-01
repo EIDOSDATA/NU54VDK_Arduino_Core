@@ -9,6 +9,8 @@ W06은 실제 PASS 46개와 사용자 승인 3개(#29·40·44)를 구분하여 �
 [M33 TODO의 W06 절](TODO_M33.md#m33-w06--자원회귀상호운용)이 소유한다.
 실제 작업본·source·진행 항목·종료 증거와 과거 자료의 위치는 [M33 인계](M33_HANDOFF.md)에서 찾는다.
 
+2026-12-01 공개 후 유지보수에서 저장소 이름을 NU54VDK Arduino Core로 반영했습니다. Boards Manager 주소와 다운로드 링크는 새 저장소를 가리킵니다. 공개 v0.6.0의 카탈로그와 IDE 메뉴는 NU54DK로 표시합니다. 소스의 NU54VDK 표시명은 차기 공개 패키지에 적용합니다. [설치 안내](05_릴리스/v0.6.0/README.md), [문서 감사 원장](document-review.json)
+
 공개 후 사용자 문서에는 [Arduino IDE의 Feature set 선택](05_릴리스/v0.6.0/FEATURE_SETS.md)과 [첫 예제 실행 안내](05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)가 있습니다.
 
 v0.6.0 공개 후 Linux의 CMSIS-DAP USB 접근 권한과 업로드 잠금 디렉터리 복구 절차를 정리했습니다. Ubuntu 26.04.1에서 udev 적용 후 프로브 인식과 권한 조정 후 잠금 획득을 확인했습니다. 후속 IDE 업로드 완료와 보드 동작은 미확인입니다. [Linux 문제 해결](05_릴리스/v0.6.0/TROUBLESHOOTING.md#linux에서-업로드-오류가-날-때), [343번 진단 기록](<04_검증 기록/343_v0.6.0_Ubuntu_USB와_업로드_잠금_권한.md>)

@@ -15,7 +15,7 @@
 - `supported`: 공개 surface와 자동·물리 PASS가 모두 있다.
 - `partial`: Core/upstream 통합 경로가 있지만 API 또는 물리 검증 범위가 완전하지 않다.
 - `silicon-only`: silicon에는 있으나 v0.4.0 Arduino 제품 surface로 노출하지 않는다.
-- `board-unroutable`: silicon 기능을 현재 NU54DK 회로에서 사용할 수 없다.
+- `board-unroutable`: silicon 기능을 현재 NU54VDK 회로에서 사용할 수 없다.
 - `not-applicable`: 사용자 기능이 아니라 Core/driver 내부 책임으로 유지한다.
 
 ## 판정표

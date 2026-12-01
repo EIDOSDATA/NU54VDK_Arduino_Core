@@ -2,7 +2,7 @@
 
 기록일: 2026-11-10. Host 완료5/8, HOST-W06 진행 중이다.
 Exact H9 `e132327daebc9553cbac270b3ec0c0ffeeeb7f19`의
-[package CI42781574396](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42781574396)는
+[package CI42781574396](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42781574396)는
 producer 성공·세 OS Blink 실패로 종료했다. [318번](318_HOST_W06_H8_설치_통과와_SDK_Git_전달_교정.md)의
 SDK Git 전달 누락은 교정됐으며 이번 실행은 그 다음 검사·구성 단계에 도달했다. 전체 예제·비교는 `NOT_RUN`이다.
 

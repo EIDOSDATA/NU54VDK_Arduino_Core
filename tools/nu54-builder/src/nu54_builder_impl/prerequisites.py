@@ -21,7 +21,7 @@ from .common import (
     AdapterError, NCS_REVISION, NCS_VERSION, ZEPHYR_REVISION,
     atomic_write_json, canonical_path, exact_git_revision, file_sha256, strict_json_object,
 )
-from .host import HostDescriptor, application_data_root, describe_host, require_supported_host, resolve_toolchain_executable
+from .host import HostDescriptor, core_application_root, describe_host, require_supported_host, resolve_toolchain_executable
 from .locking import build_lock
 
 ROOT = Path(__file__).resolve().parents[4]
@@ -101,7 +101,7 @@ def roots(pin: dict[str, Any], state_root: Path | None = None, install_root: Pat
     """! @brief OS별 사용자 상태와 SDK 설치 경로를 계산하고 macOS 고정 경로를 지킵니다. """
     configured_state = state_root if state_root is not None else os.environ.get('NUCODE_PREREQUISITE_STATE_ROOT')
     state = absolute_root(configured_state if configured_state is not None
-        else application_data_root() / 'NUCODE/NU54DK_Arduino_Core/prerequisites')
+        else core_application_root() / 'prerequisites')
     default = Path('/opt/nordic/ncs') if pin['os'] == 'macos' else Path.home() / 'ncs'
     install = absolute_root(install_root or default)
     if pin['os'] == 'macos':

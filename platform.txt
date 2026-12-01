@@ -1,4 +1,4 @@
-name=NUCODE NU54DK Zephyr Boards
+name=NUCODE NU54VDK Zephyr Boards
 version=0.6.0
 
 # M5에서는 Arduino compiler recipe를 source graph 수집기로 사용한다.

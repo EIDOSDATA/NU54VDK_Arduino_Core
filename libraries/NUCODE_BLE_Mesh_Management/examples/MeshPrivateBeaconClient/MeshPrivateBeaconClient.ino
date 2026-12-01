@@ -3,7 +3,7 @@
  * @par 목적
  * 원격 Private Beacon·Private Proxy·Private Node Identity를 설정합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

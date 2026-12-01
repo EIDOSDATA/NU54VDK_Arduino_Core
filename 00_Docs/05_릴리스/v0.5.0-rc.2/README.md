@@ -21,10 +21,10 @@ RC2는 RC1의 예제 설정·probe 선택·한국어 출력·빌드 진행/캐�
    Feature set은 `Standard peripherals`, Upload probe는
    `CMSIS-DAP - one probe auto (multiple: CLI UID)`를 선택하고 Verify → Upload한다.
 
-[Boards Manager 설치 index](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json):
+[Boards Manager 설치 index](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json):
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 다운로드 파일을 IDE에 직접 여는 것이 아니라 **위 URL을 환경설정에 붙여 넣는다**.
@@ -53,7 +53,7 @@ J-Link 메뉴는 외부 SEGGER 장비·SWD/VTref/GND 결선이 있을 때만 사
 
 | 항목 | 값 |
 | --- | --- |
-| Release | [v0.5.0-rc.2 Pre-release](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0-rc.2) |
+| Release | [v0.5.0-rc.2 Pre-release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0-rc.2) |
 | Core source/tag | `b2e7a587ba6fde31e033dc21008d7084bd6e631b` |
 | Board source | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | SDK | NCS v3.4.0, 고정 Zephyr/toolchain [lock](../../../tools/ci/ncs-3.4.0.lock.json) |

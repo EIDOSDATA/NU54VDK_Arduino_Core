@@ -3,7 +3,7 @@
  * @par 목적
  * 허용한 peer만 연결할 수 있는 advertising set을 실행합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

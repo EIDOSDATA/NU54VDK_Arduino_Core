@@ -6,9 +6,9 @@
 ## S16에서 실제 완료한 범위
 
 S16 `398dcc1752d62094b1ed9fddab8fd40a90368c3d`의 exact CI
-[41498594841/attempt1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/41498594841),
+[41498594841/attempt1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/41498594841),
 Host652/64 suite·skip0, Actions141, ecosystem2, runtime9, stage/validate150은 PASS다.
-Actions 원본은 [41498436685/attempt1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/41498436685)다.
+Actions 원본은 [41498436685/attempt1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/41498436685)다.
 
 `D:/w06/final398d/attempt-001`의 독립 #1~#17은 원형 `GROUP_COMPLETED` PASS다.
 #1에는 실제 선두 동일 READY 반복이 포함됐으며, [308번 교정](308_M33_W06_READY_판정_불일치_교정과_독립_마감_재개.md)이

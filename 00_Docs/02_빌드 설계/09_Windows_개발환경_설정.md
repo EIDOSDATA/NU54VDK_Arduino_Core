@@ -1,4 +1,4 @@
-# NU54DK Arduino Core — Windows 개발환경 설정
+# NU54VDK Arduino Core — Windows 개발환경 설정
 
 v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)에서 관리합니다.
 
@@ -12,7 +12,7 @@ v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)
 | 최종 갱신일 | 2026-10-01 |
 | 작성자 | Quantum / NUCODE |
 
-이 문서는 새 Windows PC에서 NU54DK Arduino Core의 source를 수정하고 로컬 gate와 실물 보드
+이 문서는 새 Windows PC에서 NU54VDK Arduino Core의 source를 수정하고 로컬 gate와 실물 보드
 시험을 실행할 수 있는 환경을 준비하는 절차다. Arduino IDE에서 정식 Core를 설치해 Sketch만
 작성하려는 사용자는 저장소 개발 도구를 모두 설치할 필요가 없으며, 최상위
 [빠른 시작](../../README.md#빠른-시작)을 따르면 된다.
@@ -35,11 +35,11 @@ Fast/Full CI의 시간 목표 미달을 자동 PASS로 바꾸지 않는다.
 
 | 용도 | 필요한 항목 |
 | --- | --- |
-| 정식 Core로 Sketch 작성 | Arduino IDE 2.x, NU54DK, USB data cable |
+| 정식 Core로 Sketch 작성 | Arduino IDE 2.x, NU54VDK, USB data cable |
 | 문서·Python 계약 시험 | Git, Python 3.12.10 |
 | 전체 host gate | 위 항목 + C++17 host compiler(권장: WinLibs MinGW-w64) |
 | source Arduino 시험 | 위 항목 + Arduino CLI 1.5.1 + 고정 Nordic 환경 |
-| 실물 build/upload/HIL | 위 항목 + NU54DK, CMSIS-DAP V2, 고정 Toolchain의 pyOCD |
+| 실물 build/upload/HIL | 위 항목 + NU54VDK, CMSIS-DAP V2, 고정 Toolchain의 pyOCD |
 | Release·Actions 관리 | GitHub CLI(선택), GitHub 인증과 해당 저장소 권한 |
 | 외장 J-Link 사용 | SEGGER J-Link Software(선택), 외장 probe와 올바른 SWD/VTref 배선 |
 
@@ -128,8 +128,8 @@ gh auth status
 
 ```powershell
 Set-Location C:\Users\<사용자>\GitHub
-git clone --recurse-submodules https://github.com/EIDOSDATA/NU54DK_Arduino_Core.git
-Set-Location .\NU54DK_Arduino_Core
+git clone --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+Set-Location .\NU54VDK_Arduino_Core
 git submodule update --init --recursive
 git submodule status --recursive
 ```
@@ -163,8 +163,10 @@ sdk-manager·NCS·Zephyr·Toolchain을 설치한다. 기본 설치 위치는 다
 ```text
 %USERPROFILE%\ncs\v3.4.0
 %USERPROFILE%\ncs\toolchains\dcbdc366a1
-%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core
+%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core
 ```
+
+이전 이름의 사용자 데이터 폴더만 있으면 설치기와 빌더가 해당 폴더를 재사용합니다.
 
 저장소 루트에서 실행한다. 다운로드 용량이 크므로 충분한 디스크 공간과 안정적인 인터넷
 연결이 필요하다. 중간에 중단돼도 같은 명령으로 재개할 수 있다.
@@ -210,7 +212,7 @@ $env:NUCODE_TOOLCHAIN_ROOT = Join-Path $NcsBase 'toolchains\dcbdc366a1'
 환경 변수는 필요한 PowerShell session에만 설정하는 편이 안전하다. 향후 pin이 바뀌었는데
 사용자 전역 변수에 과거 경로가 남아 잘못된 Toolchain을 선택하는 일을 피할 수 있다.
 
-## 7. pyOCD와 NU54DK 연결 확인
+## 7. pyOCD와 NU54VDK 연결 확인
 
 pyOCD는 Nordic Toolchain의 Python으로 module을 직접 실행한다. Windows의 bundled `pyocd.exe`는
 launcher 내부의 `#!python.exe`에 따라 PATH의 다른 Python을 선택할 수 있다. 따라서 실행 파일의
@@ -229,7 +231,7 @@ $PyOcd = Join-Path $ToolchainRoot 'opt\bin\Scripts\pyocd.exe'
 & $NcsPython -I -m pyocd list
 ```
 
-NU54DK의 debug USB connector를 **data 통신이 가능한 cable**로 연결한다. `pyocd list`에
+NU54VDK의 debug USB connector를 **data 통신이 가능한 cable**로 연결한다. `pyocd list`에
 온보드 CMSIS-DAP V2 probe가 하나 나타나고, Windows 장치 관리자에는 target UART용 COM port가
 나타나야 한다. probe UID는 장치 선택 정보이므로 Issue, 공개 log 또는 화면 캡처에 그대로
 노출하지 않는다.
@@ -267,7 +269,13 @@ nRF Util로 새 terminal을 열 수 있다.
 ```powershell
 $RepoRoot = (Get-Location).Path
 $NcsBase = Join-Path $env:USERPROFILE 'ncs'
-$ApplicationRoot = Join-Path $env:LOCALAPPDATA 'NUCODE\NU54DK_Arduino_Core'
+$ApplicationRoot = Join-Path $env:LOCALAPPDATA 'NUCODE\NU54VDK_Arduino_Core'
+$LegacyApplicationRoot = Join-Path $env:LOCALAPPDATA 'NUCODE\NU54DK_Arduino_Core'
+if (-not (Test-Path -LiteralPath $ApplicationRoot) -and
+    (Test-Path -LiteralPath $LegacyApplicationRoot -PathType Container))
+{
+    $ApplicationRoot = $LegacyApplicationRoot
+}
 $env:NRFUTIL_HOME = Join-Path $ApplicationRoot 'nrfutil'
 $NrfUtil = Join-Path $ApplicationRoot 'tools\nrfutil.exe'
 
@@ -280,7 +288,7 @@ $NrfUtil = Join-Path $ApplicationRoot 'tools\nrfutil.exe'
 
 열린 terminal에서 `python --version`, `west --version`, `cmake --version`, `ninja --version`,
 `pyocd --version`을 확인한다. HIL별 실제 build·배선·실행 명령은
-[NU54DK HIL 시험](../../tests/hil/nu54dk/README.md)을 따른다.
+[NU54VDK HIL 시험](../../tests/hil/nu54dk/README.md)을 따른다.
 
 ### Host MinGW와 target 도구의 PATH 분리
 
@@ -499,9 +507,9 @@ gate와 해당 Zephyr target build를 다시 실행하고, 동작 설명 일반 
 
 ## 10. 실물 시험 준비물
 
-- NU54DK 한 대: Blink, GPIO, 단일 보드 peripheral, upload/debug 시험
-- NU54DK 두 대: BLE Central/Peripheral pair와 일부 peripheral 동시 시험
-- NU54DK 세 대: M28 mixed-role·PAST·동시 link 제어·soak, M29 MULTI/REG 통합 시험
+- NU54VDK 한 대: Blink, GPIO, 단일 보드 peripheral, upload/debug 시험
+- NU54VDK 두 대: BLE Central/Peripheral pair와 일부 peripheral 동시 시험
+- NU54VDK 세 대: M28 mixed-role·PAST·동시 link 제어·soak, M29 MULTI/REG 통합 시험
 - 보드별 USB data cable과 독립 CMSIS-DAP V2/UART 연결
 - HIL 문서가 지정한 jumper wire와 pin fixture
 - 외장 J-Link 경로를 시험할 때만 SEGGER J-Link Software와 외장 probe
@@ -511,13 +519,13 @@ gate와 해당 Zephyr target build를 다시 실행하고, 동작 설명 일반 
 결선하지 않는다.
 
 `v0.4.0`은 [코어 기능 검증 범위 합의](<../04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에
-따라 두 NU54DK의 peer/loopback·합성 신호·capture를 사용한다. 별도 로직 분석기·오실로스코프·
+따라 두 NU54VDK의 peer/loopback·합성 신호·capture를 사용한다. 별도 로직 분석기·오실로스코프·
 교정 신호원·실제 마이크/코덱/엔코더는 필수가 아니다. 필요한 pull-up 등 수동 부품은 시험별로
 준비하며, 정밀 계측·외부 부품 호환성은 코어 기능 PASS에 포함하지 않는다.
 
 HIL PASS는 firmware가 한번 실행됐다는 사실만으로 선언하지 않는다. 시험 runner가 요구하는
 exact Core/board revision, artifact hash, probe와 COM 선택, wiring 조건과 evidence 파일을 모두
-충족해야 한다. 각 시험의 구체적인 조건은 [NU54DK HIL 시험](../../tests/hil/nu54dk/README.md)을
+충족해야 한다. 각 시험의 구체적인 조건은 [NU54VDK HIL 시험](../../tests/hil/nu54dk/README.md)을
 단일 원본으로 삼는다.
 
 ## 11. 자주 생기는 문제
@@ -537,7 +545,7 @@ exact Core/board revision, artifact hash, probe와 COM 선택, wiring 조건과 
 | `gh auth status` 실패 | `gh auth login` 실행; Git push credential과 별도임에 유의 |
 | `clang-format 22.1.8 필요` | 위 명령으로 정확한 사용자 범위 버전을 설치하고 `--clang-format`에 실제 경로 지정 |
 
-Prerequisite 설치 log는 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\logs`에 남는다. 정식
+Prerequisite 설치 log는 위에서 계산한 `$ApplicationRoot` 아래의 `logs` 폴더에 남는다. 정식
 Core 설치·빌드 문제는 [v0.5.0 문제 해결](../05_릴리스/v0.5.0/TROUBLESHOOTING.md)도 함께
 확인한다.
 
@@ -547,7 +555,7 @@ Core 설치·빌드 문제는 [v0.5.0 문제 해결](../05_릴리스/v0.5.0/TROU
 - [ ] 저장소와 `board_package/NU54DK_Zephyr_DTS` submodule이 초기화됐다.
 - [ ] `.venv`에 hash 고정 host 요구사항을 설치했다.
 - [ ] `verify-nordic.ps1 -Json` 결과가 `status: ready`다.
-- [ ] 고정 Toolchain의 `pyocd list`가 연결한 NU54DK를 표시한다.
+- [ ] 고정 Toolchain의 `pyocd list`가 연결한 NU54VDK를 표시한다.
 - [ ] docs, contract, host, package, examples software gate가 통과한다.
 - [ ] 작업할 HIL의 보드 수, USB cable과 fixture 조건을 확인했다.
 - [ ] GitHub 작업이 필요하면 `gh auth status`와 저장소 권한을 확인했다.
@@ -560,6 +568,6 @@ Core 설치·빌드 문제는 [v0.5.0 문제 해결](../05_릴리스/v0.5.0/TROU
 - [Upload와 debug](./05_업로드와_디버그.md)
 - [Boards Manager 설치와 package](./06_Boards_Manager_설치와_패키징.md)
 - [CI/CD와 재현 build](./08_M12_CI_CD와_재현_빌드.md)
-- [NU54DK HIL 시험](../../tests/hil/nu54dk/README.md)
+- [NU54VDK HIL 시험](../../tests/hil/nu54dk/README.md)
 - [v0.5.0 설치와 시험](../05_릴리스/v0.5.0/TESTING.md)
 - [v0.5.0 문제 해결](../05_릴리스/v0.5.0/TROUBLESHOOTING.md)

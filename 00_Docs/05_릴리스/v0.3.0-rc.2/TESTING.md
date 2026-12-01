@@ -14,9 +14,9 @@
 
 | 목적 | URL |
 | --- | --- |
-| Release 페이지 | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.3.0-rc.2> |
-| Boards Manager RC index | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json> |
-| Core archive | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/nucode-nu54dk-zephyr-0.3.0-rc.2.zip> |
+| Release 페이지 | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.3.0-rc.2> |
+| Boards Manager RC index | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json> |
+| Core archive | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/nucode-nu54dk-zephyr-0.3.0-rc.2.zip> |
 
 Release 페이지가 `Pre-release`로 표시되고 다음 7개 자산만 있는지 확인합니다.
 
@@ -53,7 +53,7 @@ SHA-256은 [M22 RC2 검증 기록](<../../04_검증 기록/30_M22_v0.3.0_rc2_통
 3. RC1 per-tag URL을 등록했다면 제거하고 아래 RC2 URL로 교체합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 4. Stable URL이 이미 있다면 그대로 둡니다.
@@ -147,5 +147,5 @@ Issue 또는 시험 기록에는 다음을 남깁니다.
 - Storage 시험이면 reset 횟수와 기존 데이터 삭제 승인 여부
 - BLE/주변장치 시험이면 board 수, wiring, peer 역할과 전원 조건
 
-문제는 [GitHub Issues](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/issues)에 보고할 수
+문제는 [GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)에 보고할 수
 있습니다. Stable로 복귀하려면 [Migration](./MIGRATION.md)의 downgrade 절차를 따릅니다.

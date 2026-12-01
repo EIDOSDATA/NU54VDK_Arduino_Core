@@ -37,7 +37,7 @@ RC_INDEX_URL = (
     f"{RC_INDEX_FILENAME}"
 )
 STABLE_INDEX_URL = (
-    "https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/"
+    "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/"
     "package_nucode_nu54dk_index.json"
 )
 ARDUINO_CLI_VERSION = "1.5.1"

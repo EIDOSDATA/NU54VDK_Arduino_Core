@@ -3,7 +3,7 @@
  * @par 목적
  * scanner radio event 시작에 caller 소유 GPIOTE task를 결합합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

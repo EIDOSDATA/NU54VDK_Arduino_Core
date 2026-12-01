@@ -3,7 +3,7 @@
  * @par 목적
  * NU54DK PIN_PWM0/P1.10을 8-bit analogWrite로 변화시킵니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

@@ -89,7 +89,9 @@ jobs:
       - name: Restore Windows Builder cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: ~\AppData\Local\NUCODE\NU54DK_Arduino_Core
+          path: |
+            ~\AppData\Local\NUCODE\NU54VDK_Arduino_Core
+            ~\AppData\Local\NUCODE\NU54DK_Arduino_Core
           key: ${{ steps.lock.outputs.windows_cache_key }}-builder-v2
       - name: Restore exact NCS and toolchain cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
@@ -194,7 +196,9 @@ jobs:
       - name: Restore Windows Builder cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
-          path: ~\AppData\Local\NUCODE\NU54DK_Arduino_Core
+          path: |
+            ~\AppData\Local\NUCODE\NU54VDK_Arduino_Core
+            ~\AppData\Local\NUCODE\NU54DK_Arduino_Core
           key: ${{ steps.lock.outputs.windows_cache_key }}-builder-v2
       - name: Restore exact NCS and toolchain cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9

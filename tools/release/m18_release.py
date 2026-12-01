@@ -82,6 +82,10 @@ PUBLISHED_STABLE_ROOT_INDEX_IDENTITIES = {
         2901,
         "6c45d5526ce37b5a696a8a207eda6b399643b965c93e2e01223f926d380f3b22",
     ),
+    "0.6.0-repository-rename": (
+        2908,
+        "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
+    ),
 }
 STABLE_SOURCE_PATHS = (
     EXPECTED_STABLE_INDEX_FILENAME,

@@ -14,6 +14,7 @@ from .channels import (
 )
 from .model import (
     ARCHITECTURE,
+    CATALOG_REPOSITORY_URL,
     CONTACT_EMAIL,
     INDEX_FILENAME,
     MAINTAINER,
@@ -33,6 +34,16 @@ from .validation import (
 )
 
 
+LEGACY_DISPLAY_NAMES = ("NUCODE NU54DK Zephyr Boards", "NU54DK (nRF54L15, Zephyr)")
+DISPLAY_NAMES = ("NUCODE NU54VDK Zephyr Boards", "NU54VDK (nRF54L15, Zephyr)")
+
+## @brief v0.7.0부터 Boards Manager의 플랫폼 및 보드 표시명을 전환합니다.
+def _display_names(version: str) -> tuple[str, str]:
+    if version_sort_key(version)[:3] >= (0, 7, 0):
+        return DISPLAY_NAMES
+    return LEGACY_DISPLAY_NAMES
+
+
 ## @brief 로컬 archive들을 읽어 공식 Arduino package index를 생성합니다.
 def generate_index(output_dir: Path, versions: list[str], destination: Path | None = None) -> Path:
     output_dir = output_dir.resolve()
@@ -48,6 +59,7 @@ def generate_index(output_dir: Path, versions: list[str], destination: Path | No
         archive_path = output_dir / archive_filename(version)
         validate_index_archive(archive_path, version)
         dependencies = []
+        platform_name, board_name = _display_names(version)
         if native.is_native_version(version):
             bootstrap = native.bootstrap_from_archive(archive_path, version)
             dependencies = native.tool_dependency(bootstrap)
@@ -58,16 +70,16 @@ def generate_index(output_dir: Path, versions: list[str], destination: Path | No
             tools[identity] = definition
         platforms.append(
             {
-                "name": "NUCODE NU54DK Zephyr Boards",
+                "name": platform_name,
                 "architecture": ARCHITECTURE,
                 "version": version,
                 "category": "Contributed",
-                "url": release_asset_url(version, archive_path.name),
+                "url": release_asset_url(version, archive_path.name, repository_url=CATALOG_REPOSITORY_URL),
                 "archiveFileName": archive_path.name,
                 "checksum": f"SHA-256:{sha256_bytes(archive_path.read_bytes())}",
                 "size": str(archive_path.stat().st_size),
-                "boards": [{"name": "NU54DK (nRF54L15, Zephyr)"}],
-                "help": {"online": f"{REPOSITORY_URL}/tree/{release_tag(version)}"},
+                "boards": [{"name": board_name}],
+                "help": {"online": f"{CATALOG_REPOSITORY_URL}/tree/{release_tag(version)}"},
                 "toolsDependencies": dependencies,
             }
         )
@@ -76,9 +88,9 @@ def generate_index(output_dir: Path, versions: list[str], destination: Path | No
             {
                 "name": VENDOR,
                 "maintainer": MAINTAINER,
-                "websiteURL": REPOSITORY_URL,
+                "websiteURL": CATALOG_REPOSITORY_URL,
                 "email": CONTACT_EMAIL,
-                "help": {"online": f"{REPOSITORY_URL}/issues"},
+                "help": {"online": f"{CATALOG_REPOSITORY_URL}/issues"},
                 "platforms": platforms,
                 "tools": [value for _, value in sorted(tools.items())],
             }
@@ -106,10 +118,12 @@ def validate_index(index_path: Path, *, artifact_dir: Path | None = None) -> dic
     if not isinstance(packages, list) or len(packages) != 1 or not isinstance(packages[0], dict):
         raise PackageError("package index에는 package가 정확히 하나 있어야 합니다.")
     package = packages[0]
+    repository_url = package.get("websiteURL")
+    if repository_url not in (CATALOG_REPOSITORY_URL, REPOSITORY_URL):
+        raise PackageError("package index identity websiteURL이 고정값과 다릅니다.")
     expected_identity = {
         "name": VENDOR,
         "maintainer": MAINTAINER,
-        "websiteURL": REPOSITORY_URL,
         "email": CONTACT_EMAIL,
     }
     for field, expected in expected_identity.items():
@@ -128,12 +142,14 @@ def validate_index(index_path: Path, *, artifact_dir: Path | None = None) -> dic
             raise PackageError(f"package index version이 유효하지 않습니다: {version}")
         versions.append(version)
         filename = archive_filename(version)
+        platform_name, board_name = _display_names(version)
+        if platform.get("name") != platform_name or platform.get("boards") != [{"name": board_name}]:
+            raise PackageError("package index의 플랫폼 및 보드 표시명이 고정값과 다릅니다.")
         fixed = {
-            "name": "NUCODE NU54DK Zephyr Boards",
             "architecture": ARCHITECTURE,
             "category": "Contributed",
             "archiveFileName": filename,
-            "url": release_asset_url(version, filename),
+            "url": release_asset_url(version, filename, repository_url=repository_url),
         }
         for field, expected in fixed.items():
             if platform.get(field) != expected:
@@ -146,7 +162,7 @@ def validate_index(index_path: Path, *, artifact_dir: Path | None = None) -> dic
             validate_index_archive(archive_path, version)
             bootstrap = native.bootstrap_from_archive(archive_path, version)
             dependencies = native.tool_dependency(bootstrap)
-            definition = native.tool_definition(bootstrap)
+            definition = native.tool_definition(bootstrap, repository_url=repository_url)
             identity = (definition['name'], definition['version'])
             if identity in expected_tools and expected_tools[identity] != definition:
                 raise PackageError('같은 초기 Python version의 archive pin이 충돌합니다.')

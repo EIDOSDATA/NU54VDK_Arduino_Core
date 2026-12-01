@@ -306,6 +306,16 @@ def application_data_root(
     return user_home / "Library" / "Application Support"
 
 
+## @brief 이름 변경 전 설치를 재사용하고 새 설치의 사용자 데이터 경로를 계산합니다.
+def core_application_root() -> Path:
+    base = application_data_root() / "NUCODE"
+    current = base / "NU54VDK_Arduino_Core"
+    legacy = base / "NU54DK_Arduino_Core"
+    if not current.exists() and legacy.is_dir():
+        return legacy
+    return current
+
+
 ## @brief Host별 사용자 cache root를 계산합니다.
 def user_cache_root(
     descriptor: HostDescriptor | None = None,

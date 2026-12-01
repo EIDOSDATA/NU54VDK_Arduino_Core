@@ -1,4 +1,4 @@
-# NU54DK Build Adapter 설계 — v0.5.0
+# NU54VDK Build Adapter 설계 — v0.5.0
 
 | 항목 | 내용 |
 | --- | --- |
@@ -42,7 +42,7 @@ Adapter는 다음 경계를 유지한다.
 - 최초 cache identity만 pristine configure하고 이후에는 Ninja 증분 build를 사용한다.
 - 일반 Upload는 manifest를 검증하고 mass erase/recover 없이 실행한다.
 
-최종 firmware에는 Zephyr kernel, 선택 subsystem, NU54DK board 설정, Core, Variant, Sketch와
+최종 firmware에는 Zephyr kernel, 선택 subsystem, NU54VDK board 설정, Core, Variant, Sketch와
 선택 library가 하나의 ELF로 정적 링크된다.
 
 ## 2. 현재 처리 흐름

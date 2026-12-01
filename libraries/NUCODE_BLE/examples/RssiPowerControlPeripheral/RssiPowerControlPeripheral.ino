@@ -3,7 +3,7 @@
  * @par 목적
  * RSSI 기반 Central의 표준 송신 전력 변경 요청을 받는 Peripheral 예제입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "example_count": 204,
-  "board": "NU54DK (nRF54L15, Zephyr)",
+  "board": "NU54VDK (nRF54L15, Zephyr)",
   "upload_probe_policy": {
     "single": "CMSIS-DAP 자동 선택",
     "multiple": "Arduino CLI --upload-field probe_id=<UID> 명시 선택",

@@ -2,10 +2,10 @@
 
 | 항목 | 계약 |
 | --- | --- |
-| 목표 | 고정 NCS `v3.4.0`에서 nRF54L15에 적용 가능한 Bluetooth 기능·예제를 NU54DK Arduino 환경에서 사용할 수 있게 한다 |
+| 목표 | 고정 NCS `v3.4.0`에서 nRF54L15에 적용 가능한 Bluetooth 기능·예제를 NU54VDK Arduino 환경에서 사용할 수 있게 한다 |
 | 대상 | stable/source `v0.5.0`의 M31 Windows 릴리스와 `v0.6.0` 계획의 M32·M33, M34~M45 인계 의존성 |
 | 현재 상태 | **M31 8/8 완료, M32 12/12 완료, M33 수락 6/8·기술 5/8**. M33-W01~W05 기술 완료와 W06 수락 예외를 구분 |
-| 장비 입력 | 사용자가 NU54DK 3개 연결·보드만 보유한다고 확인. 실제 시험 전 identity·serial·role·firmware를 다시 대조 |
+| 장비 입력 | 사용자가 NU54VDK 3개 연결·보드만 보유한다고 확인. 실제 시험 전 identity·serial·role·firmware를 다시 대조 |
 | 기능 검증 범위 | 예제의 실제 송수신·제어·보안·오류 복구와 Arduino 사용성. 합성 데이터·합성 PCM을 사용할 수 있음 |
 | 범위 제외·후속 | 정밀 RF·거리/각도·음질 보증은 범위 밖. Apple/Google와 외장 I/O 실물 운용·검증은 사용자 후속이며 개발·릴리스 필수 gate가 아님 |
 | 최종 갱신일 | 2026-11-15 |
@@ -127,7 +127,7 @@ M31~M33의 고정 v3.4.0 SDK와 제품 SDC를 이번 문서 정비에서 바꾸�
 | NCS | `99553055607b2e9885fbc80ccd11fa9da81c2df0` | `nrf/samples/bluetooth`, software maturity, Nordic Host/controller extension |
 | Zephyr | `bf801e4e3d19e1ffa76164346480cb7734dd2800` | `zephyr/samples/bluetooth`, Kconfig, 공개 header, Audio/Mesh 구현 |
 | nrfxlib | `d4ce5fe1a7d8af29bc01a4e1ddf5540ef65b6a3b` | SDC feature·제한·variant·vendor 명령 |
-| Board | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` | NU54DK 실제 DTS·핀·메모리·peripheral 적용성 |
+| Board | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` | NU54VDK 실제 DTS·핀·메모리·peripheral 적용성 |
 
 주요 원본은 [SDC 기능·제한](https://github.com/nrfconnect/sdk-nrfxlib/blob/d4ce5fe1a7d8af29bc01a4e1ddf5540ef65b6a3b/softdevice_controller/README.rst),
 [NCS software maturity](https://github.com/nrfconnect/sdk-nrf/blob/99553055607b2e9885fbc80ccd11fa9da81c2df0/doc/nrf/releases_and_maturity/software_maturity.rst),
@@ -149,12 +149,12 @@ M31~M33의 고정 v3.4.0 SDK와 제품 SDC를 이번 문서 정비에서 바꾸�
 | Source 발견 | `source_candidate`: 고정 source에 symbol/API/sample가 있음. target 적용성은 아직 별도 |
 | Upstream nRF54L15 근거 | sample의 `platform_allow`, `integration_platforms`, board overlay 및 maturity를 각각 저장. 명시가 없으면 `null` 또는 미판정 |
 | Target 적용성 | `unresolved`, `applicable`, `experimental`, `unsupported`, `not_applicable`; controller/profile별 이유·근거 필수 |
-| 실행 결과 | `NOT_RUN`, `PASS`, `FAIL`, `HOLD`, `NOT_APPLICABLE`; native nRF54L15 build·NU54DK build·Arduino build·runtime·negative·interop마다 독립 |
+| 실행 결과 | `NOT_RUN`, `PASS`, `FAIL`, `HOLD`, `NOT_APPLICABLE`; native nRF54L15 build·NU54VDK build·Arduino build·runtime·negative·interop마다 독립 |
 | Scope | 필수 구현/자동 검증, 사용자 후속 실물 검증, 최종 Host 실물 gate, 사용자 제외, 고정 SDK 비적용을 이유·소유자와 함께 기록 |
 
 `build_only: true`는 upstream 시험 실행 방식이며 nRF54L15 미지원 표시가 아니다. 반대로
 `build_only: false`, `integration_platforms`에 target이 있음, Kconfig enable 성공 중 어느 하나도
-실제 NU54DK runtime PASS가 아니다. NCS maturity와 Zephyr Kconfig의 experimental 표기가 다르면
+실제 NU54VDK runtime PASS가 아니다. NCS maturity와 Zephyr Kconfig의 experimental 표기가 다르면
 양쪽 근거를 남기고 이 Core의 opt-in 정책을 명시한다. M29 EATT의 기존 experimental 정책은 유지한다.
 
 | Arduino 제공 경로 | 사용 계약 |
@@ -232,7 +232,7 @@ CIS·BIS·암호화·wrong code·sync loss·time sync·세 보드 CIS→BIS 무�
 
 아래 11개 묶음은 [214번 완료 감사](<../04_검증 기록/214_M31_W03_LE_Audio_Profile_완료.md>)에서
 공개 역할별 build·기능·negative·복구 검증을 닫았다. 표는 각 묶음의 기능 계약을 유지하며 실제 Sketch와
-source별 증거는 readiness가 소유한다. nRF5340·simulation의 결과를 NU54DK로 복사하지 않고,
+source별 증거는 readiness가 소유한다. nRF5340·simulation의 결과를 NU54VDK로 복사하지 않고,
 지원 가능한 역할을 임의로 생략하지 않는다.
 
 | 묶음 | 반드시 명시·구현할 기능 | 고정 source 근거 | Arduino 경로·계획 예제 | 검증·장비 |
@@ -271,7 +271,7 @@ timestamp에 근거한 소프트웨어 관측 지연과 외부 계측 end-to-end
 | M31-W05 CS negative·다중 peer | 보안·procedure/state·M28 link handle | CS 예제 공통 runner, `ChannelSoundingMultiPeer` | 2보드 negative, 3보드 peer 격리; insecure ACL·잘못된 config·timeout·peer loss·reconnect |
 
 고정 [Zephyr 수신 README](https://github.com/nrfconnect/sdk-zephyr/blob/bf801e4e3d19e1ffa76164346480cb7734dd2800/samples/bluetooth/direction_finding_connectionless_rx/README.rst)는
-AoA antenna matrix를 선택 사항으로 적는다. 이는 NU54DK 수신 PASS가 아니라 **배열이 없다는 이유만으로
+AoA antenna matrix를 선택 사항으로 적는다. 이는 NU54VDK 수신 PASS가 아니라 **배열이 없다는 이유만으로
 원시 IQ의 지원 여부를 안테나 배열 유무만으로 판단하면 안 된다는 근거**다. 같은 경로의 `sample.yaml`에는 nRF54L15가 없으므로,
 Zephyr LL RX 코드·DTS `dfe-supported` 존재만으로 해당 SoC/보드의 수신 적용성을 확정하지 않는다.
 제품 지원 판정은 [259번 고정 SDK 지원 경계](<../04_검증 기록/259_M31_P2_DF_고정_SDK_지원_경계.md>)를 따른다.
@@ -291,7 +291,7 @@ NCS의 `nrf_dm`은 이 고정 버전의 sample metadata에 nRF54L15가 없고 nR
 ## 6. M32-A — modern LE controller·Host와 Nordic 확장
 
 다음 표가 M28 완료 이후 추가하는 controller/Host 기능의 구현 목록이다. NCS maturity·SDC 기능표와
-Host API의 존재를 대조하고 NU54DK image·runtime을 별도로 기록한다.
+Host API의 존재를 대조하고 NU54VDK image·runtime을 별도로 기록한다.
 
 | 소유자·기능 | 고정 source 근거 | Arduino 경로·계획 예제와 역할 | 검증·장비 |
 | --- | --- | --- | --- |
@@ -321,7 +321,7 @@ Host API의 존재를 대조하고 NU54DK image·runtime을 별도로 기록한�
 
 W02는 exact `9a7d0351…`에서 Power report 40/40과 Path Loss zone event 60/60, callback main-thread
 귀속과 STOP 2/2를 완료했다. 외부 제품 peer 상호운용은 별도 `NOT_RUN`이다. Kconfig의 허용 최대값이나
-upstream 예제의 set 개수를 그대로 Core 자원 상한으로 삼지 않는다. 해당 NU54DK
+upstream 예제의 set 개수를 그대로 Core 자원 상한으로 삼지 않는다. 해당 NU54VDK
 profile가 실제로 build·동작하는 상한을 측정하고 요청 초과는 명시적 오류로 거부한다.
 ARF-01 BLE role-budget의 `C1P1/C2P0/C0P2`는 M32-W04 자원 preset에 통합한다. 기존 기본값
 2-link·1-set을 유지하고 새 preset별 역할·buffer·상한·초과 거절을 검증한다. ARF-01을 별도 구현
@@ -470,7 +470,7 @@ sample 원장은 서로 다른 목적이며 함께 연결한다. 개별 예제 t
 | 자원·장비 | 최소 보드 수, roles, controller/peer·외부 장비/계정·결선 의존성, RAM/RRAM/slots/buffer 상한 |
 | 검증 계약 | 고정 local test ID, timeout/iterations/denominator, metric·단위·수락 조건, negative 기대 오류, 중단/재시험 한도 |
 | 책임·차단 정책 | case별 `verification_owner`·`verification_stage`·`development_blocker`·`release_blocker`, 사용자 결정 근거/날짜. 구현/자동 검사와 외부 실물 case를 분리 |
-| 개별 결과 | native nRF54L15 build, NU54DK target build, Arduino build, runtime, negative, interoperability 각각 status·exact source/profile·evidence |
+| 개별 결과 | native nRF54L15 build, NU54VDK target build, Arduino build, runtime, negative, interoperability 각각 status·exact source/profile·evidence |
 | 증거 identity | firmware/image SHA-256, board/submodule·SDK lock, probe SHA-256 identity, role·serial mapping의 익명화된 참조, nonce·attempt ID·raw evidence hash |
 | 예외·인계 | `scope_status`, reason, 결정 근거·날짜, external dependency, follow-up owner, 알려진 제한 |
 
@@ -512,7 +512,7 @@ case를 합치지 않으며, 기능별 외부 경로 구현/검증은 담당 작
 - `discovered`: 전체 sample·test variant·source-only feature 각각의 원수.
 - `mapped`: owner와 Arduino 제공 경로 또는 근거 있는 제외를 가진 행 수.
 - `unresolved`: target 적용성, owner, 제공 경로 중 미판정이 남은 행 수.
-- `applicable_required`: nRF54L15/NU54DK에 적용되는 필수 행 수.
+- `applicable_required`: nRF54L15/NU54VDK에 적용되는 필수 행 수.
 - build/runtime/negative/interop의 `PASS`, `FAIL`, `HOLD`, `NOT_RUN`, `NOT_APPLICABLE` 각각의 수.
 - 조건부 external 행·사용자 범위 제외·고정 SDK 비적용 행 수와 이유별 합계.
 - 구현/자동 검증 필수 case, 사용자 후속 실물 case, 최종 Host 실물 case의 분모와 blocker 수.
@@ -566,7 +566,7 @@ mass erase/recover, 전체 flash 초기화, 임의 GPIO, 전원 차단은 자동
 | --- | --- |
 | M34 Storage·PSA/Cracen·KMU | EAD key/IV·CSIP SIRK·Audio broadcast code·bond·Mesh NetKey/AppKey·DFU key의 식별자, 저장 수명·접근·삭제·migration 요구 |
 | M35 TF-M·secure/non-secure | SDC non-secure experimental 판정, radio/crypto/IPC ownership, direct API 경계·fault/복구 영향 |
-| M36 layout·MCUboot·다중 DFU | M30 서명/복구 기준선, M32 Mesh DFU/BLOB/distributor 공간·서명·transport, 외장 flash 없는 NU54DK 예산·복구 요구 |
+| M36 layout·MCUboot·다중 DFU | M30 서명/복구 기준선, M32 Mesh DFU/BLOB/distributor 공간·서명·transport, 외장 flash 없는 NU54VDK 예산·복구 요구 |
 | M37 Security/Update 공개 | 변경된 key/layout/profile의 BLE/Mesh 회귀·예제·지원표와 설치 migration |
 | M38 공개 Radio profile | M32 최소 802.15.4/ESB backend, clock/radio/timeslot 자원·release·직접 API 예제 |
 | M39 802.15.4·ESB 제품화 | M32 단독 TX/RX·선택 공존 증거, 확대 PHY/channel/topology·예제·negative 목록 |

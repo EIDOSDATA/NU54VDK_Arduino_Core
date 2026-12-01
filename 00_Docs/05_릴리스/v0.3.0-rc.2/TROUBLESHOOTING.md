@@ -20,7 +20,7 @@
 다음 per-tag URL이 정확히 등록됐는지 확인합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 - GitHub Release가 `Pre-release`로 공개됐는지 확인합니다.

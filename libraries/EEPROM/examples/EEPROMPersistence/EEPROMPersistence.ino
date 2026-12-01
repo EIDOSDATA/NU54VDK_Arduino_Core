@@ -3,7 +3,7 @@
  * @par 목적
  * reset 뒤에도 유지되는 EEPROM counter와 명시적 commit을 보여 줍니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

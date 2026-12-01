@@ -16,7 +16,7 @@ python tools/bluetooth/m33_ecosystem_hil.py build --role peer --sdk C:/ncs/v3.4.
 
 성공한 `build-manifest.json`의 `identity_stable`을 확인한다. `identity`는 core HEAD(40 hex)+관련 source SHA-256(64 hex)이며 양 역할이 같아야 한다. source dirty 개발 검증과 clean revision 릴리스 검증은 구분한다. image SHA-256은 역할마다 다르다.
 
-각 image를 정확한 NU54DK에 배치하는 flash, debugger CPUID/FICR 확인, verify/readback은 부모 HIL 관리자가 수행한다. 이 tool은 flash·unlock·recover·mass erase를 하지 않는다. 세 번째 등 참여하지 않는 보드는 CPU halt와 RADIO disabled를 실제로 확인하여 격리한다. raw probe UID는 공개 증거에 기록하지 않는다.
+각 image를 정확한 NU54VDK에 배치하는 flash, debugger CPUID/FICR 확인, verify/readback은 부모 HIL 관리자가 수행한다. 이 tool은 flash·unlock·recover·mass erase를 하지 않는다. 세 번째 등 참여하지 않는 보드는 CPU halt와 RADIO disabled를 실제로 확인하여 격리한다. raw probe UID는 공개 증거에 기록하지 않는다.
 
 ## Fixture와 실행
 

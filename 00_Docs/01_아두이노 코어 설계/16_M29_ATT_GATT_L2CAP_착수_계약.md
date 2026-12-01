@@ -31,7 +31,7 @@ M29 완료는 아래 열 개 test ID의 Host·target·실기 증거가 모두 PA
 
 ## 2. 고정 SDK capability와 제품 정책
 
-고정 NCS source의 API·Kconfig 존재는 구현 후보일 뿐 실제 NU54DK 지원 PASS가 아니다. W01 target
+고정 NCS source의 API·Kconfig 존재는 구현 후보일 뿐 실제 NU54VDK 지원 PASS가 아니다. W01 target
 capability image와 이후 peer negotiation·RF HIL을 분리한다.
 
 | 기능 | 고정 source 상태 | M29 제품 정책 |
@@ -154,7 +154,7 @@ counter를 확보한다. 원인 분류, 단일 수정, 동일 조건 재검증 �
 
 ## 7. 장비와 완료 결과
 
-NU54DK 3개와 독립 DAP/UART 3경로로 2보드 LONG/DESC/CACHE/COC/NEG/SIGN/EATT와 3보드
+NU54VDK 3개와 독립 DAP/UART 3경로로 2보드 LONG/DESC/CACHE/COC/NEG/SIGN/EATT와 3보드
 MULTI/REG를 실행했다. Windows 11의 Intel Bluetooth/WinRT peer로 기본 M20 GATT 상호운용도
 확인했다. 외부 sniffer와 Android/iOS/Linux peer, Windows EATT·robust caching은 확인하지 않았으며
 이 미확인 범위를 M29 PASS에 포함하지 않는다.
@@ -164,12 +164,12 @@ W01은 exact `d604642b…`에서 parser 16/16, target 1/1 warning 0과 실제 `M
 Signed Write/EATT peer negotiation과 부하까지 실행해 `M29-SIGN-01`·`M29-EATT-01`을 PASS했다.
 
 W02는 exact `dacf6341…`에서 link별 고정 client context와 512-byte long read를 구현했다. 전체 Host
-gate, W02 source 계약 6개·parser 11개와 target role 2/2가 PASS했고 두 NU54DK에서 MTU 247,
+gate, W02 source 계약 6개·parser 11개와 target role 2/2가 PASS했고 두 NU54VDK에서 MTU 247,
 512-byte read 100/100, corrupt·stale 0과 main-thread callback을 확인했다.
 
 W03은 exact `babba5a1…`에서 link별 prepare transaction과 512-byte reliable write를 구현했다.
 Host production 15개 시나리오, source 계약 6개·parser 11개, target role 2/2가 PASS했고 두
-NU54DK에서 MTU 247, 512-byte reliable write·read-back 100/100, corrupt·partial commit 0과
+NU54VDK에서 MTU 247, 512-byte reliable write·read-back 100/100, corrupt·partial commit 0과
 main-thread callback을 확인했다. 따라서 `M29-LONG-01`은 PASS다. 첫 실기에서 DAPLink reset 뒤
 READY 앞에 raw `0x1c`가 붙은 시작 noise를 protocol 위반으로 거부했고, flash 뒤 입력을 비운 다음
 고정 `M29W03|1|READY?` 질의에 응답하도록 수정해 동일 조건에서 PASS했다. 이 실패는 RF·GPIO·ATT
@@ -178,7 +178,7 @@ READY 앞에 raw `0x1c`가 붙은 시작 noise를 protocol 위반으로 거부�
 W04는 exact `068a1765…`에서 characteristic당 descriptor 4개, read/write authorization,
 generation link별 descriptor cache와 4-handle Read Multiple, link 지정 notify/indicate를 구현했다.
 Host production 17개 시나리오, source 계약 8개·parser 11개, target role 2/2와 Arduino BLE 예제
-6개가 PASS했다. 두 NU54DK의 `M29-DESC-01`은 MTU 247, descriptor 4개, Read Multiple 100/100,
+6개가 PASS했다. 두 NU54VDK의 `M29-DESC-01`은 MTU 247, descriptor 4개, Read Multiple 100/100,
 authorization 402회 중 허용 401·예상 거부 1·오판 0, corrupt·stale 0을 확인했다. 첫 실기는
 예상 ATT `0x08`에 앞선 전역 `-EIO`를 target이 실패로 오판했으며, rejecting phase에서는 상세
 GATT event의 ATT 값을 기다리도록 수정한 뒤 동일 조건 PASS했다. 제품의 오류 보고 의미를
@@ -188,7 +188,7 @@ W05는 exact `e587c4fe…`에서 bonded resolved identity, database hash, target
 CRC를 결합한 4×84-byte 고정 cache를 구현했다. Service Changed와 hash 변경은 해당 generation
 link handle을 먼저 폐기한 뒤 재탐색하며 손상·잘린·미래 schema·다른 identity record는 복원하지
 않는다. Production Host 18개 시나리오, source 계약 9개·parser 14개, target role 2/2와 Arduino
-BLE 예제 8개가 PASS했다. 두 NU54DK의 `M29-CACHE-01`은 bonded reconnect 20/20, database hash
+BLE 예제 8개가 PASS했다. 두 NU54VDK의 `M29-CACHE-01`은 bonded reconnect 20/20, database hash
 read 24, cache restore 20, Service Changed 1, migration 1, corrupt cache 거부 1, stale handle 0을
 확인했다. 첫 `8f1f167d…` 실기의 `-ENOTCONN`은 CMSIS-DAP/GDB에서 Zephyr property bit를 공개
 enum으로 직접 cast해 write를 notify로 오인한 것으로 확정했고 `publicProperties()` 변환 뒤 같은
@@ -196,20 +196,20 @@ enum으로 직접 cast해 write를 notify로 오인한 것으로 확정했고 `p
 
 W06은 exact `767bb4af…`에서 generation opaque handle의 LE CoC server 1개·channel 2개,
 512-byte SDU, channel당 RX record 4개와 전체 TX buffer 4개를 구현했다. Production Host 7개
-시나리오, source 계약 7개·parser 12개와 target role 2/2 warning 0이 PASS했다. 두 NU54DK의
+시나리오, source 계약 7개·parser 12개와 target role 2/2 warning 0이 PASS했다. 두 NU54VDK의
 `M29-COC-01`·`M29-NEG-01`은 방향별 channel당 1,000 SDU, malformed·offset·execute·PSM·credit
 각 20회 거부, payload/cross-channel·예상 밖 수락·resource recovery·stale accept 0을 확인했다.
 첫 실행의 W06 광고 PSM과 공통 runner 기대값 불일치는 RF 시작 전에 fail-closed로 거부했고,
 역할별 광고 field를 명시하도록 수정한 뒤 같은 조건에서 PASS했다.
 
 W07-C는 exact `c71ef4a21465923760933f6b87ad7d92d9a95698`에서 Host 계약 17/17, parser 16/16,
-target role 2/2 warning 0을 확인했다. 두 NU54DK의 단일 strict runner session은 Signed Write
+target role 2/2 warning 0을 확인했다. 두 NU54VDK의 단일 strict runner session은 Signed Write
 20회와 각 warm reboot 사이의 counter 영속, 동일 signed ATT PDU replay 수락 0을 검증했다.
 EATT는 암호화 전 거부, 암호화 뒤 bearer 2개와 상한 초과 거부, production enhanced read/write,
 bearer별 1,000 SDU와 payload 오류·deadlock·starvation 0을 확인했다. 따라서
 `M29-SIGN-01`·`M29-EATT-01`은 PASS다.
 
-W07-D exact `16eb8fce204f656beb6ed0a0d6f763cc7d492215`의 세 NU54DK에서는 mixed DUT의 central
+W07-D exact `16eb8fce204f656beb6ed0a0d6f763cc7d492215`의 세 NU54VDK에서는 mixed DUT의 central
 1-link와 peripheral 1-link를 동시에 유지했다. 두 link 각각 GATT 1,000회와 LE CoC 1,000회,
 수신측 sequence 검증, cross-link event·payload 오류·dropped event 0을 확인해
 `M29-MULTI-01`을 PASS했다. 같은 revision의 W07-E는 M19 GAP, M20 GATT, M21 security,

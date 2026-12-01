@@ -3,7 +3,7 @@
  * @par 목적
  * 버튼 확인 뒤 bonding하고 암호화 BLE HID key report를 보냅니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

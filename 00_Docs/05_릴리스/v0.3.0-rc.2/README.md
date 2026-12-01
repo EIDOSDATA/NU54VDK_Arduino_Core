@@ -23,7 +23,7 @@ clean-room 도구가 Nordic SDK와 Toolchain 설치 대상 leaf를 먼저 만든
 일반 사용자 package의 firmware 또는 API 결함으로 판정된 것은 아닙니다.
 
 RC2 Public Prerelease와 7개 고정 자산은
-[GitHub Release](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.3.0-rc.2)에
+[GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.3.0-rc.2)에
 공개됐습니다. 설치본 예제 29/29, 실제 pyOCD Upload, 공개 URL clean-room lifecycle·cleanup 및
 stable index 불변 검증을 통과했습니다. RC2는 검증된 시험 후보이며 당시 production stable은
 `v0.2.0`입니다.

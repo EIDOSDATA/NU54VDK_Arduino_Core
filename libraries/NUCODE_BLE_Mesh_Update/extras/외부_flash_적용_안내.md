@@ -1,6 +1,6 @@
 # Mesh update 외부 flash 적용 안내
 
-NU54DK 기본 보드 정의에는 검증된 외부 flash 부품이 없으므로 기본 Mesh update 경로는 내부
+NU54VDK 기본 보드 정의에는 검증된 외부 flash 부품이 없으므로 기본 Mesh update 경로는 내부
 `slot1_partition`을 사용한다. 내부 저장소 경로는 BLOB 10/10회와 signed Mesh DFU 5회·두 target
 10/10 배포, confirm/rollback·negative·STOP 검증을 완료했다. 결과와 적용 범위는
 [M32 TODO](<../../../00_Docs/TODO_M32.md>)를 따른다. 내부 저장소를 사용하는 Mesh 업데이트 예제는 v0.6.0에 포함됩니다.

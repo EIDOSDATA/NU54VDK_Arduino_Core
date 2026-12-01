@@ -26,7 +26,7 @@
 Additional Boards Manager URLs에 RC 전용 index URL이 한 줄로 등록됐는지 확인한다.
 
 ~~~text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.1.0-rc.1/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.1.0-rc.1/package_nucode_nu54dk_rc_index.json
 ~~~
 
 preview `0.0.96`/`0.0.97`을 설치하는 경우에만 main의

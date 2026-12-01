@@ -23,7 +23,7 @@ Current exact source에서 W02~W10 native 역할·negative build **62/62**를 �
 M32 contract, readiness·closure unit 14개, 문서 477개와 inventory도 이 source에서 PASS했다.
 
 GitHub Actions run
-[`37070892326`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37070892326)은
+[`37070892326`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37070892326)은
 같은 full SHA에서 8 job success, failed 0이다. 대표 build는 workflow 조건에 따라 skipped됐으며
 실패로 계산하지 않는다. Native 결과와 workflow 입력은
 [`native-build-62.json`](evidence/m32-w11-exact-94f02544/native-build-62.json),

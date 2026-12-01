@@ -35,7 +35,7 @@ ERASEALL은 필요하지 않았고 실행하지 않았다. M32는 마감했다. 
 당시 M32 진행 지시는 별개 Host의 재개 승인으로 해석하지 않았다.
 
 최종 구현 source `49099e74fec60566f8708e8398d6c1def86dd6d6`의
-[Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37099299097)는 9/9 성공했다.
+[Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37099299097)는 9/9 성공했다.
 시험군은 **23 PASS + `M32-ACL-01` 1 HOLD / 24**다. ACL은 고정 SDK의 Host TX 경로 부재로
 `unsupported`이며 M32 기능 PASS에 합산하지 않는다. 문서 정비와 main squash 통합은
 [295번 기록](<04_검증 기록/295_M32_문서_전수_정비와_main_Squash_통합.md>)을 따른다.

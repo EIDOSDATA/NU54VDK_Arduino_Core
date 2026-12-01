@@ -51,7 +51,7 @@ firmware runtime, NU54DK DTS, pin mapping과 Upload 구현은 rc.2 이후 변경
 | Archive | 760,412 byte, SHA-256 `722a46685b97aff42a75fb84db8ea74de75f3c32f59ea58225cd86d5acd141a6` |
 | Stable index snapshot | 1,125 byte, SHA-256 `385445512ba6bb842024979e8314f2f953eb15a14e3ce72076b6d475e2e7583d` |
 | Runtime fingerprint | `e6d205e261328c842a164762f1df1ff010b0a209319c925df89ee797ad99f659` — rc.2와 일치 |
-| GitHub Release | [v0.1.0](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.1.0), Draft 아님·Prerelease 아님 |
+| GitHub Release | [v0.1.0](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.1.0), Draft 아님·Prerelease 아님 |
 
 전체 자산과 검증 경계는
 [정식 릴리스 공개 기록](<../../04_검증 기록/13_v0.1.0_정식_릴리스_공개_기록.md>)에 있다.
@@ -59,7 +59,7 @@ firmware runtime, NU54DK DTS, pin mapping과 Upload 구현은 rc.2 이후 변경
 ## 설치
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 자세한 절차는 [마이그레이션 안내](MIGRATION.md)를 따른다.

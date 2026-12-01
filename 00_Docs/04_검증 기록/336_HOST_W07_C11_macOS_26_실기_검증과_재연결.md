@@ -1,6 +1,6 @@
 # HOST-W07 C11 — macOS 26 실기와 물리 USB 재연결
 
-2026-11-23 macOS 26.7.3 (25G342) 네이티브 ARM64, 제품 `d304f369c0d3ebbac35c3bf0ef3b7b2887f40dfa`, 원본 C11 kit `mac26-a002`에서 실행했다. SDK·패키지 설치와 대표 빌드 근거는 [335번](335_HOST_W07_C11_macOS_26_SDK_설치와_대표_빌드.md)에 있다. 사용자 지시에 따라 기존 USB 허브 경유 연결을 사용했다. 준비 문서 commit `870b69b9`의 [exact CI 45185528829/1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/45185528829)은 8 PASS·범위 SKIP 1로 완료됐다.
+2026-11-23 macOS 26.7.3 (25G342) 네이티브 ARM64, 제품 `d304f369c0d3ebbac35c3bf0ef3b7b2887f40dfa`, 원본 C11 kit `mac26-a002`에서 실행했다. SDK·패키지 설치와 대표 빌드 근거는 [335번](335_HOST_W07_C11_macOS_26_SDK_설치와_대표_빌드.md)에 있다. 사용자 지시에 따라 기존 USB 허브 경유 연결을 사용했다. 준비 문서 commit `870b69b9`의 [exact CI 45185528829/1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/45185528829)은 8 PASS·범위 SKIP 1로 완료됐다.
 
 | 실기 항목 | 관측·판정 |
 | --- | --- |

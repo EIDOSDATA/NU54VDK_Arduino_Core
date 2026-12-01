@@ -3,7 +3,7 @@
  * @par 목적
  * 두 TX/RX buffer를 예약해 외부 I2C controller의 두 write/read를 처리합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Peripheral Fabric (DAP UART disconnected) (`fabric`)
  * 호환 대안: 없음

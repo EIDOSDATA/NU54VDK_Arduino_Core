@@ -17,7 +17,7 @@
 Additional Boards Manager URLs에 stable URL이 아니라 다음 **RC 전용** URL도 등록했는지 확인합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.1/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.1/package_nucode_nu54dk_rc_index.json
 ```
 
 Release가 public prerelease로 전환되기 전에는 URL이 열리지 않습니다. GitHub Release 페이지에서

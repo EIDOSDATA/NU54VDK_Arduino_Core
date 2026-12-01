@@ -6,7 +6,7 @@
 
 ## 준비물과 결선
 
-NU54DK 1대만 필요하며 외부 analog 결선은 없다. 내부 VDD를 쓰므로 다른 pad에 전압을 인가하지 않는다.
+NU54VDK 1대만 필요하며 외부 analog 결선은 없다. 내부 VDD를 쓰므로 다른 pad에 전압을 인가하지 않는다.
 
 공통으로 Tools → Feature set에서 **Peripheral Fabric (DAP UART disconnected)** (`fabric`)를 선택한다.
 `Serial`/`Wire`/`SPI` singleton, analogRead/analogWrite와 동시에 쓰지 않는다. DAP UART 분리 여부와

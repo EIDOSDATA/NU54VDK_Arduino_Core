@@ -30,7 +30,7 @@
 
 | 검사 | 실제 결과 | 증거 |
 | --- | --- | --- |
-| GitHub Actions | plan·4 shard·aggregate SUCCESS, attempt 1 | [run 37265515608](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37265515608), head SHA 6867 exact |
+| GitHub Actions | plan·4 shard·aggregate SUCCESS, attempt 1 | [run 37265515608](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37265515608), head SHA 6867 exact |
 | 로컬 artifact 재집계 | 150 slot 중 build 141/141, runtime 9 `NOT_PROVIDED`; HIL/physical/soak `NOT_RUN` | `gha\download\local-m33-w06-ci-build-aggregate.json` |
 | Exact Host | PASS 59 suites / 487 tests / failed 0 / skipped 0, source clean | `host-regression\result.json` |
 | 당시 board inventory | READY 3, hash-only identity | `gha\inputs\board-inventory.runtime.json` |
@@ -75,7 +75,7 @@ reset latch와 상태 복원 의미가 다를 수 있으므로 무조건 복사�
 `9f961d3a…` 이미지와 dirty development 진단의 `DIAGNOSTIC_PASS`다. 3 security session·14 object·
 2 glucose·cleanup을 관측했지만 current clean W06의 대체 증거가 아니다. 진단 source
 `C:\n54w06diag-profile-portable`과 앞선 실패 root도 보존한다. `e4ced2f8…`의 Actions
-[37264060631](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37264060631)도 최종 SUCCESS를
+[37264060631](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37264060631)도 최종 SUCCESS를
 확인했으나 최신 source/산출물과 섞지 않는다.
 
 ## 4. artifact와 무결성 재사용
@@ -186,7 +186,7 @@ CI 금지, W05 69/69 표현만 교정했다. 변경 문서 hash와 실제 gate �
 - `C:\n54w06s19\source-lf`·`C:\n54w06o19`와 §3의 두 진단 root,
   `C:\n54w06s4`·`C:\n54w06s5`는 `Test-Path`로 없음이 확인됐다. 이 목록 밖의 모든 C 드라이브 자료가
   삭제됐다고 확대하지 않는다. Git 저장소·두 이력 bundle·SDK/toolchain 디렉터리는 존재했다.
-- 94bb의 [Actions 37287774267 attempt 1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37287774267)는
+- 94bb의 [Actions 37287774267 attempt 1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37287774267)는
   SUCCESS이고 API의 plan·4 shard·aggregate 총 6개는 `expired=false`였다. 옛 6867 run의 6개도
   조회 시점에는 만료되지 않았다. 둘을 섞지 않으며 현재 다운로드 가능·hash 일치는 실제 복구 때 검증한다.
   94bb artifact ID는 plan `11335725081`, shard 0 `11337242599`, 1 `11337282119`,

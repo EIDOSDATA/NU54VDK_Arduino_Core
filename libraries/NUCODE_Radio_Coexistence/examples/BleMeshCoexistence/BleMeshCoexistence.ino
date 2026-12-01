@@ -3,7 +3,7 @@
  * @par 목적
  * 한 image에서 BLE NUS peripheral과 Bluetooth Mesh node를 함께 관측합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE + Bluetooth Mesh coexistence (`coexistence_ble_mesh`)
  * 호환 대안: 없음

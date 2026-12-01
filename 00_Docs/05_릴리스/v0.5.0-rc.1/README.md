@@ -11,7 +11,7 @@
 새 Bluetooth 기능의 시험 배포로 공개했으며 당시 정식 stable·지원 기준은
 [v0.4.1](../v0.4.1/README.md)이었습니다. RC는 당시에도 stable root catalog에 넣지 않았습니다.
 
-- [GitHub Pre-release와 다운로드](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0-rc.1)
+- [GitHub Pre-release와 다운로드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0-rc.1)
 - [변경점](RELEASE_NOTES.md) · [이전/복귀](MIGRATION.md) · [검증 범위](TESTING.md)
 - [알려진 제한](KNOWN_ISSUES.md) · [문제 해결](TROUBLESHOOTING.md)
 
@@ -25,7 +25,7 @@
    이후 고급 예제는 폴더 내 설정 파일과 README를 함께 사용합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json
 ```
 
 설치에는 인터넷 연결과 SDK·Toolchain을 위한 디스크 공간이 필요합니다.
@@ -37,7 +37,7 @@ NCS v3.4.0과 Windows toolchain `dcbdc366a1`을 사용하며 임의의 다른 SD
 PowerShell에서 사용할 수 있는 명령입니다. 설치 작업을 실행하는 예시이며 검증 결과 자체는 아닙니다.
 
 ```powershell
-$RcIndex = "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json"
+$RcIndex = "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json"
 arduino-cli core update-index --additional-urls $RcIndex
 arduino-cli core install nucode:zephyr@0.5.0-rc.1 --additional-urls $RcIndex --run-post-install
 arduino-cli core list

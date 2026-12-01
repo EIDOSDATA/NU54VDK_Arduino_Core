@@ -9,7 +9,7 @@
 Additional Boards Manager URLs가 다음 stable index인지 확인하고 index를 새로 고칩니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 v0.4.1 공개 당시 stable index는 `0.4.1` 하나만 제공했고 별도 preview/RC index를 사용하지 않았습니다.

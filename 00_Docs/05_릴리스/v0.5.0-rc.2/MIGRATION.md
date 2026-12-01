@@ -7,7 +7,7 @@
 ## RC1에서 RC2
 
 1. Sketch와 sidecar를 별도로 보관한다. Boards Manager가 교체하는 설치 폴더에 개인 파일을 두지 않는다.
-2. 환경설정의 RC1 index URL을 [RC2 index](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json)로 교체한다.
+2. 환경설정의 RC1 index URL을 [RC2 index](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json)로 교체한다.
 3. Boards Manager에서 `NUCODE NU54DK Zephyr Boards` **0.5.0-rc.2**를 선택한다.
 4. 예제를 새 설치본에서 다시 열고 `.ino` 상단의 Feature set·보드 수·역할을 확인한다.
 5. Upload probe 메뉴를 다시 선택한다. 폐지된 UID 자리표시자 메뉴 대신 실제 UID 환경 변수/CLI 선택을 사용한다.
@@ -27,7 +27,7 @@ Secure BLE DFU의 partition/key와 일반 image 전환은 별도 절차이며 �
 Stable index URL을 유지/추가하고 Boards Manager에서 **0.4.1**을 명시적으로 설치한다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 RC 전용 ISO/Audio/CS 등의 Sketch는 stable 지원이 아니다. Stable 예제로 기능을 확인한다.

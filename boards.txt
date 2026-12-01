@@ -1,4 +1,4 @@
-nu54dk.name=NU54DK (nRF54L15, Zephyr)
+nu54dk.name=NU54VDK (nRF54L15, Zephyr)
 nu54dk.build.board=NUCODE_NU54DK
 nu54dk.build.core=arduino
 nu54dk.build.variant=nu54dk

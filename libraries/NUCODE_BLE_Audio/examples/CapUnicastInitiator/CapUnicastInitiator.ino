@@ -3,7 +3,7 @@
  * @par 목적
  * CAP Acceptor를 확인하고 LC3 unicast의 시작·취소·중단을 반복합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: Adaptive capabilities (experimental) (adaptive, 실험적 대안)

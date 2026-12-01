@@ -104,6 +104,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
   새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.
 - [ ] SDK/toolchain/profile/source identity가 cache·resolved manifest에 반영되는지 확인하고,
   이전/새 SDK 전환·격리 설치·재설치·제거·오류 복구에서 잘못된 cache 재사용을 차단한다.
+- [ ] v0.7.0 공개 후보의 Boards Manager, 보드 및 예제 메뉴에서 `NU54VDK` 표시명을 확인한다. 기존 FQBN `nucode:zephyr:nu54dk`로 예제를 찾고 빌드한다.
 - [ ] 현재 승인된 Host 범위에서 CI·재현 build·package allowlist·manifest/hash·license를 검증한다.
   설치본에서 기존 전체 예제를 발견·compile하고 대표 upload/runtime·serial/debug를 확인한다.
 - [ ] 이전 공개 tag/Release/asset·역사 lock/evidence는 덮어쓰지 않는다. 새 패키지의 SDK 요구사항과

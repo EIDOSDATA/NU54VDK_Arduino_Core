@@ -6,7 +6,7 @@ Exact H6 source는 `2f656943318f66a33627cd1905d4488d2d78bc0b`이며
 
 ## 실제 결과와 원본 보존
 
-[Package CI42774982286](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42774982286)는
+[Package CI42774982286](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42774982286)는
 producer 성공·세 OS smoke 실패로 종료했다. 전체204개 예제와 artifact 비교는 실행되지 않았다.
 Producer의 같은 source package·sidecar 두 번 동일 및 검증은 통과했지만 설치 gate 성공으로 세지 않는다.
 
@@ -32,7 +32,7 @@ Windows의 초기 Python은 실제3.12.16·isolated1로 실행됐고 설치 상�
 원문 job log도 별도 raw/clean hash와 함께 보존했다. 감사 정본은
 `D:/w06/control/host-w06-h6-source-audit-20261110.json`(`2c206d/exit0`)이다.
 
-별도 [H6 prerequisite CI42774982248](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42774982248)는
+별도 [H6 prerequisite CI42774982248](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42774982248)는
 세 OS의 실제 SDK 설치·저장 상태 재검증 모두 통과했다. Source·platform pin·backend hash·SDK/Zephyr
 revision·bundle·실제 도구 출력을 원문과 대조했다. Unit은 OS별67개씩, 총201개 중195 PASS·조건부 SKIP6이다.
 이 성공을 package smoke의 실패 칸에 합성하지 않는다. H6 software/build-only는 별도 추적한다.
@@ -68,7 +68,7 @@ Ubuntu/macOS 물리 USB·Serial·debug·lifecycle은 RC1 최종 사용자 gate `
 ## H7 fresh 실행 후속
 
 교정 source H7 `64b488bfcbe979375ff2c5e2b93e251636a6cf54`의
-[native package CI42777568938](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42777568938)는
+[native package CI42777568938](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42777568938)는
 Ubuntu 단위30개 모두 통과한 뒤 producer의 exact-source 진입 guard에서 실패했다.
 실제 세 OS 설치·전체 예제는 아직 재실행되지 않았다. 허용 version·HEAD·작업본 상태를 묶은
 기존 메시지만으로 어느 조건이 거부됐는지는 미확정이다. Guard를 완화하지 않고 실제 version·HEAD·

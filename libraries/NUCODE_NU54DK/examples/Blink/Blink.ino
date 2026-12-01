@@ -3,7 +3,7 @@
  * @par 목적
  * NU54DK 내장 LED를 250 ms 간격으로 점멸합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

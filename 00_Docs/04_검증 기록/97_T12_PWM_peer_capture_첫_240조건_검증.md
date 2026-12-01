@@ -73,8 +73,8 @@ DMA word 극성과 idle inversion은 별개다. A는 GPIOTE20→DPPI20→TIMER22
   차단이다. compile/link·constexpr 결과와 native 실행을 구분하며 정책을 변경하지 않았다.
 - 계약 45·package 20·문서 207 개 PASS, C/C++ 정렬 373 개 PASS. DUT/peer target **2/2**,
   109.915 초 build-only. HIL wrapper만 달라졌지만 새 SHA로 두 이미지를 준비했다.
-- 앞서 푸시한 054d08f는 [Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34100094685)
-  7/7과 [Reproducible Builds](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34100094766)
+- 앞서 푸시한 054d08f는 [Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34100094685)
+  7/7과 [Reproducible Builds](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34100094766)
   8/8 모두 SUCCESS다. 인계 f42bda5의 15/15는 96번의 별도 결과다. 이 후속 push의 CI는 새 SHA로 구분한다.
 
 ## 증거와 다음 단계

@@ -3,7 +3,7 @@
  * @par 목적
  * signed Mesh DFU image의 test boot와 명시적 confirm 경계를 제공합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Secure BLE DFU (MCUboot) (`secure_ble_dfu`)
  * 호환 대안: 없음

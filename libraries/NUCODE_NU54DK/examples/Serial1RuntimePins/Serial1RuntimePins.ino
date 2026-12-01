@@ -3,7 +3,7 @@
  * @par 목적
  * uart30 Serial1의 핀 선택과 begin/end 재시작 예제입니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: Standard peripherals (`standard`)
  * 호환 대안: 없음

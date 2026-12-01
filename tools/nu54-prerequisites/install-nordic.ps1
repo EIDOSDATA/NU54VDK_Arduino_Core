@@ -222,7 +222,13 @@ try {
     }
     $pinsSha256 = Get-Sha256 $pinsPath
 
-    $applicationRoot = Join-Path $env:LOCALAPPDATA 'NUCODE\NU54DK_Arduino_Core'
+    $applicationRoot = Join-Path $env:LOCALAPPDATA 'NUCODE\NU54VDK_Arduino_Core'
+    $legacyApplicationRoot = Join-Path $env:LOCALAPPDATA 'NUCODE\NU54DK_Arduino_Core'
+    if (-not (Test-Path -LiteralPath $applicationRoot) -and
+        (Test-Path -LiteralPath $legacyApplicationRoot -PathType Container))
+    {
+        $applicationRoot = $legacyApplicationRoot
+    }
     $stateRoot = if ($env:NUCODE_PREREQUISITE_STATE_ROOT) {
         [IO.Path]::GetFullPath($env:NUCODE_PREREQUISITE_STATE_ROOT)
     } else {

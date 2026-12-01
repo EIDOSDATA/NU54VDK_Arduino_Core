@@ -10,10 +10,10 @@ M28~M31의 확장 Bluetooth 기능, 113개 공개 예제, 업로드 진단과 �
 3. **0.5.0**을 선택해 설치하고 post-install 실행을 승인합니다.
 4. `Nordic prerequisite installation PASS`를 확인합니다.
 
-[Boards Manager stable index](https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json):
+[Boards Manager stable index](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json):
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 보드는 `NU54DK (nRF54L15, Zephyr)`, 기본 Feature set은 `Standard peripherals`입니다.
@@ -42,7 +42,7 @@ nRF Connect for Desktop 또는 VS Code 설치는 필수가 아닙니다. Serial 
 
 | 항목 | 값 |
 | --- | --- |
-| Release | [v0.5.0](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0) |
+| Release | [v0.5.0](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0) |
 | 보드 | NU54DK nRF54L15 CPUAPP |
 | Host | Windows 10/11 x64 |
 | SDK | NCS v3.4.0 / Zephyr 4.4.0 / 고정 toolchain |

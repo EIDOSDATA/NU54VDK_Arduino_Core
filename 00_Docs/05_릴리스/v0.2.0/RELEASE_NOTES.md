@@ -21,7 +21,7 @@
 | Zephyr | `4.4.0` / `bf801e4e3d19e1ffa76164346480cb7734dd2800` |
 | Nordic Toolchain bundle | `dcbdc366a1` |
 | NU54DK board package | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
-| Core repository | `https://github.com/EIDOSDATA/NU54DK_Arduino_Core` |
+| Core repository | `https://github.com/EIDOSDATA/NU54VDK_Arduino_Core` |
 
 아래 값은 승격 근거인 공개 RC2의 불변 이력이다. RC2는 tag commit
 `1c5dcecfc0dba2ef25e06963dcba61c63f454db9`와 12개 asset을 가진다.
@@ -142,8 +142,8 @@ HIL은 위 M16의 frame boundary·disconnect/reconnect 전문 HIL을 재실행�
 `0.2.0`, `0.1.0`을 함께 제공하며 RC1·RC2 index와 자산은 검증 이력으로 보존한다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0
 ```
 
 정식 공개 산출물의 source commit, 크기와 SHA-256, 공개 시각 및 lifecycle 결과는

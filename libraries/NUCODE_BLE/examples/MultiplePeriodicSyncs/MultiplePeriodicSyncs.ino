@@ -3,7 +3,7 @@
  * @par 목적
  * 검색한 서로 다른 두 periodic advertiser에 bounded sync를 생성합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음

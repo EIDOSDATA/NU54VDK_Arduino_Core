@@ -336,7 +336,7 @@ M32·M33에서 추가한 예제를 v0.6.0에 포함했습니다. 배정된 OS별
 - source/native target/Arduino compile·설치 discovery·role runtime·negative·외부 peer 상태를 각각 기록한다.
 - 해당 릴리스 gate에서 설치 archive의 예제 집합·설정·upstream provenance를 원장과 대조한다.
   M31-W08과 공개 RC는 완료했으며 M32/M33의 추가 예제는 후속 원장과 별도 검증한다.
-- NU54DK의 board-only 기능은 합성 payload/PCM과 실제 무선 결과로 검증한다. 외장 Audio는
+- NU54VDK의 board-only 기능은 합성 payload/PCM과 실제 무선 결과로 검증한다. 외장 Audio는
   M31, Apple/Google 신규 기능은 후속 M33의 채택 범위에서 구현·예제·설정/연결 안내·자동 검사를
   제공한다. 실물 운용·상호운용은 각 담당 제품선의 사용자 후속 NOT RUN·비차단으로 명시한다.
 - DF는 고정 NCS v3.4.0·nRF54L15 제품 SDC IQ RX의 `UNSUPPORTED`·P2 범위 제외와

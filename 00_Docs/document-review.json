@@ -4,6 +4,57 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 문서 정비는 전체 문서 재감사나 새로운 기능·실기 PASS가 아니다.",
   "follow_up_reviews": [
     {
+      "id": "NU54VDK_REPOSITORY_RENAME_20261201",
+      "date": "2026-12-01",
+      "reviewed_parent": "22e9434fc7cf4b62bd51efb3883eb31269e1c22d",
+      "scope": "v0.6.0 공개 후 유지보수. 설치 주소와 현행 제품명을 동기화하고 README 배지를 추가. 공개 v0.6.0의 IDE 메뉴를 보존하며 공개 설치본의 표시명 전환은 v0.7.0에서 확인.",
+      "checks": {
+        "docs": "M12 Markdown 561개, 생성 계약 5개, M17 coverage, 예제 안내 204개 검사 통과.",
+        "catalog": "새 주소의 Core ZIP을 내려받아 공개 SHA-256 대조. 기존 카탈로그와 변경 카탈로그를 공개 ZIP으로 검증하고 변경 카탈로그를 같은 바이트로 재생성. 초기 Python 3개 URL 응답 확인.",
+        "prerequisites": "새 설치 기본 경로, 기존 경로 재사용, 두 경로 공존 시 새 경로의 우선순위를 설치기와 빌더에서 대조. 실물 보드 검증 미실행.",
+        "display": "격리된 Arduino CLI에서 차기 공개용 소스의 새 플랫폼·보드·예제 라이브러리 표시명 확인. 공개 v0.6.0 ZIP의 기존 표시명과 README 배지의 MIT 및 Quantum @ NUCODE 표기 확인."
+      },
+      "document_set": {
+        "count": 200,
+        "sha256": "b30107a6abac4206fcd9af76ce0742b647f0f604d085397f15f79c1808d44744",
+        "format": "수정된 Markdown과 MAC_START_PROMPT.txt를 경로 순서로 정렬해 각 UTF-8 LF SHA-256, 공백 두 칸, 상대 경로, LF를 이어 붙인 UTF-8 바이트."
+      },
+      "documents": [
+        {
+          "path": "00_Docs/05_릴리스/v0.6.0/README.md",
+          "sha256_utf8_lf": "ecf54225fe15a415cba1d5d3d42ee53932acdc4bbe51780f11dcfd1897fc9b6e"
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md",
+          "sha256_utf8_lf": "9742694b7e9fccef3306b31b130e053fcd75280c6313e0011a20e68333ad8842"
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "112598e7fab6d1f4b8b6df6a37c9b91f624ed6efe102a0a068d0cfbe0fedef81"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "c47bfa426d65fee8da20d82816089158230467b5e9b73c255b5dfb7a96e5aabb"
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "9d90a7099c041ccde392cfe616826d0f9521badc4bafb70a7ec00c623ca29e70"
+        },
+        {
+          "path": "libraries/EXAMPLES.md",
+          "sha256_utf8_lf": "4da442b2a3028a6a5cbafd5807357a46a02d8e7010341fc7db86c1df943dea6c"
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "99ac02b334ca195e42cdd1b91fd4f80a60582ece3991544509661e28ef3e78ea"
+        },
+        {
+          "path": "tools/nu54-prerequisites/README.md",
+          "sha256_utf8_lf": "6a10533fce809172a9cc4236991a7908f9ceb2b251f91772f47d0e509826de17"
+        }
+      ]
+    },
+    {
       "id": "V060_LINUX_USB_AND_UPLOAD_LOCK_20261124",
       "date": "2026-11-24",
       "reviewed_parent": "454e9a679c44ff716c744db58bd15fce7acc34e3",

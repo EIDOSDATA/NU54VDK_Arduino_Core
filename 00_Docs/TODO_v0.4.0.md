@@ -49,7 +49,7 @@ PASS가 아닙니다.
 
 - **T01~T25: 25/25 완료(100%)**, R00~R14 완료. 합의한 범위의 수정 대기 확정 코어 결함은 없습니다.
 - 정식 source는 `ad829439e570c7510fce2f8cc7252e5b9ef32b04`, 공개 버전은
-  [`v0.4.0`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.4.0)입니다.
+  [`v0.4.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.4.0)입니다.
 - 공개 package는 library 9개·예제 30개입니다. 공개 URL 설치 후 **30/30 compile**, 대표 Blink Upload,
   `0.4.0 → 0.3.0 → 0.4.0` 전환·제거·재설치·prerequisite 보존을 확인했습니다.
 - 최종 마감 commit `5a3fcbf3`의 원격 Software Gates 7/7, Reproducible Builds 8/8이 성공했습니다.
