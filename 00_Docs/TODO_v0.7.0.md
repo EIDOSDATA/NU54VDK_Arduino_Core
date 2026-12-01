@@ -1,14 +1,14 @@
-# v0.7.0 개발 계획 — NCS 3.4.1 전체 SDK 전환
+# v0.7.0 개발 계획 — NCS 3.4.2 전체 SDK 전환
 
-**v0.7.0은 NCS 3.4.0에서 3.4.1로 개발·빌드·설치·배포 기준선을 전환하는 릴리스다.**
-2026-10-01 사용자 결정에 따라 SDK 호환 수정과 기존 기능의 회귀 검증만 수행하며 신기능을
-추가하지 않는다. 별도 작업 ID `SDK-W01~SDK-W06`을 사용하고 기존 M 번호는 유지한다.
+**v0.7.0은 NCS 3.4.0에서 3.4.2로 직접 개발·빌드·설치·배포 기준선을 전환하는 릴리스다.**
+2026-12-01 사용자 결정에 따라 목표를 NCS 3.4.2로 조정했다. SDK 호환 수정과 기존 기능의
+회귀 검증에 집중하며 신기능은 후속 제품선에 배정한다. 별도 작업 ID `SDK-W01~SDK-W06`을 사용하고 기존 M 번호는 유지한다.
 
 | 항목 | 현재 상태 |
 | --- | --- |
 | 계획 | SDK-W01~SDK-W06 **0/6, 모두 미착수** |
 | 실제 개발 환경 | NCS **3.4.0 유지**. 설치·checkout·lock·toolchain·board·firmware 미전환 |
-| 목표 환경 | NCS **3.4.1 전체 manifest**와 검증된 대응 toolchain·board 조합 |
+| 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 현재 설치·지원 배포 | [v0.6.0 stable](05_릴리스/v0.6.0/README.md), NCS 3.4.0 |
 | 전환 전 기준선 | [v0.6.0 검증 근거](05_릴리스/v0.6.0/TESTING.md) |
 | Host | [현행 인계](HANDOFF.md)의 승인된 순차 작업. SDK 전환과 실적 분리 |
@@ -22,7 +22,7 @@ v0.6.0의 완료 범위는 [v0.6.0 TODO](TODO_v0.6.0.md)에서 관리한다.
 | 제품선 | 배정 작업 | 경계 |
 | --- | --- | --- |
 | v0.6.0 | M32·M33 | NCS 3.4.0에서 기존 계획을 마감 |
-| v0.7.0 | SDK-W01~SDK-W06 | NCS 3.4.1 전체 SDK 전환·기존 기능 유지·전환 검증만 |
+| v0.7.0 | SDK-W01~SDK-W06 | NCS 3.4.2 전체 SDK 전환·기존 기능 유지·전환 검증만 |
 | v0.8.0 | M34~M37 | Security·Storage·Update 확장 |
 | v0.9.0 | M38~M41 | Radio·Network 확장 |
 | v0.10.0 | M42~M45 | Matter |
@@ -53,13 +53,16 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 ### SDK-W01 — 비교 가능한 전환 기준선
 
 - [ ] v0.6.0에서 수용·마감한 exact source와 기능/예제/role/profile 목록을 전환 기준선으로 고정한다.
-  M32의 완료 근거를 보존하며, M33-W06의 명시 수락과 당시 FAIL은 별도의 검증 기록으로 보존한다.
+  M32의 완료 근거, 공개 Host 지원 범위와 M33-W06의 명시 수락 및 당시 FAIL을 함께 기록한다.
+  현행 source의 CI 결과와 공개 v0.6.0의 검증 근거는 각각 해당 SHA에 연결한다.
 - [ ] 3.4.0의 manifest·module SHA·toolchain·board gitlink·지원 계약과 공개 자산을 보존한다.
-  3.4.1은 별도 환경에서 전체 manifest와 대응 toolchain을 확인하고 새 exact lock을 만든다.
-- [ ] 공식 release note·보안 권고·module 이력을 다시 확인하고 Kconfig/API/binding·board 호환성을
-  대조한다. 기존 board 변경이 필요하면 전환에 필요한 최소 범위와 변경 사유를 기록한다.
+  3.4.2는 별도 환경에서 공식 태그, Zephyr import를 포함한 전체 manifest와 OS별 대응
+  toolchain을 확인하고 새 exact lock을 만든다.
+- [ ] 3.4.0에서 3.4.2까지의 누적 변경을 검토한다. 3.4.1과 3.4.2의 공식 릴리스 노트,
+  보안 권고, module 이력으로 Kconfig/API/binding과 board 호환성을 대조한다.
+  기존 board 변경이 필요하면 전환에 필요한 최소 범위와 변경 사유를 기록한다.
 - [ ] 현재 사용 조건과 공식 결함 조건을 대조해 적용/비적용/미확정 및 회귀 test ID를 연결한다.
-  [SDK 변경·개발 영향](<00_사전 리서치/03_NCS_3.4.1_변경과_개발_영향.md>)은 조사 출발점이며
+  [SDK 변경·개발 영향](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)은 조사 출발점이며
   모든 module diff나 새 SDK 동작 검증을 대신하지 않는다.
 
 ### SDK-W02 — 기존 코드·구성 호환
@@ -89,7 +92,9 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
   DFU·공존의 적용 경로를 검증한다. 기존 기능의 정상·오류·취소·복구·유한 soak 기준을 유지한다.
 - [ ] 관련 SDK 패치 조건을 포함한다: latency/Subrating 전환, CIS 종료 부하, BIS 재가입/손실,
   CS 종료/peer loss, Mesh LPN 해제, BLOB·signed MDFU 및 사용 중 watchdog의 boot/update 경로.
-  비대상 칩·미사용 기능은 근거와 함께 비적용으로 분리한다.
+  3.4.2에서 바뀐 PAwR 응답 순서·재동기·종료, BLE peripheral의 연결 직후 데이터 교환과
+  MCUboot 이미지·슬롯 경계를 추가로 확인한다.
+  direct-XIP·serial recovery·Find Hub는 사용 여부를 먼저 확인한다. 비대상 칩·미사용 기능은 근거를 기록한다.
 - [ ] 기존 3.4.0 기반 image에서 새 image로의 승인된 업데이트 경로, invalid image/key 거부,
   counter/rollback·설정 보존을 검증한다. 새 power-cut·layout/transport 확장은 M36의 별도 범위다.
 - [ ] 실행 시 현재 CMSIS-DAP **V2**·USB/COM 역할을 다시 확인하고 exact source/image·nonce·
@@ -102,11 +107,13 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 
 - [ ] prerequisite URL/hash·NCS/module/toolchain pin, 완료 marker와 Build Adapter의 exact 검사를
   새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.
+  외장 J-Link에는 Nordic의 v9.82 요구 조건을 대조하고 기본 CMSIS-DAP 경로도 검증한다.
 - [ ] SDK/toolchain/profile/source identity가 cache·resolved manifest에 반영되는지 확인하고,
   이전/새 SDK 전환·격리 설치·재설치·제거·오류 복구에서 잘못된 cache 재사용을 차단한다.
 - [ ] v0.7.0 공개 후보의 Boards Manager, 보드 및 예제 메뉴에서 `NU54VDK` 표시명을 확인한다. 기존 FQBN `nucode:zephyr:nu54dk`로 예제를 찾고 빌드한다.
 - [ ] 현재 승인된 Host 범위에서 CI·재현 build·package allowlist·manifest/hash·license를 검증한다.
   설치본에서 기존 전체 예제를 발견·compile하고 대표 upload/runtime·serial/debug를 확인한다.
+  v0.6.0의 다섯 환경과 후속 영향 검증 기준은 [공개 지원표](05_릴리스/v0.6.0/SUPPORT_MATRIX.md)를 따른다.
 - [ ] 이전 공개 tag/Release/asset·역사 lock/evidence는 덮어쓰지 않는다. 새 패키지의 SDK 요구사항과
   migration 안내를 분리한다. 별도 승인된 HOST-W05 이후 작업의 실적을 SDK 전환 실적으로 합치거나 새 OS 지원을 자동 선언하지 않는다.
 
@@ -121,6 +128,8 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 - [ ] 비공개 package/RC 준비와 공개 tag·Release·catalog 게시를 분리한다. 공개는 새 exact
   source·plan·자산에 대한 **별도 사용자 승인** 뒤 수행하고 공개 URL 설치 smoke를 기록한다.
   과거 v0.5.0/v0.6.0 승인을 v0.7.0 공개 승인으로 재사용하지 않는다.
+- [ ] v0.8.0에 전환한 SDK·toolchain·board lock, 변경된 API/설정, 설치·업데이트 회귀와
+  지원 제한을 인계한다. [후속 버전 착수 조건](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
 
 ## 3. 착수·인계 규칙
 

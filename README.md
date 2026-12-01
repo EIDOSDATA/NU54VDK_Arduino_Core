@@ -30,7 +30,8 @@ NU54VDK의 nRF54L15 애플리케이션 코어(CPUAPP)에서 Arduino 스케치를
 
 - [v0.6.0 변경 사항](<00_Docs/05_릴리스/v0.6.0/RELEASE_NOTES.md>), [버전 전환 안내](<00_Docs/05_릴리스/v0.6.0/MIGRATION.md>)
 - [검증한 소스와 결과](<00_Docs/05_릴리스/v0.6.0/TESTING.md>), [정식 배포 및 공개 설치 기록](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)
-- [문서 목차](00_Docs/README.md), [개발 인계](00_Docs/HANDOFF.md), [기여 및 검사 방법](CONTRIBUTING.md)
+- [후속 개발 계획](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>), [개발 인계](00_Docs/HANDOFF.md)
+- [문서 목차](00_Docs/README.md), [기여 및 검사 방법](CONTRIBUTING.md)
 
 ## 문제 보고와 기여
 

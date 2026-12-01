@@ -4,6 +4,130 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 문서 정비는 전체 문서 재감사나 새로운 기능·실기 PASS가 아니다.",
   "follow_up_reviews": [
     {
+      "id": "V070_NCS_342_TRANSITION_PLAN_20261201",
+      "date": "2026-12-01",
+      "reviewed_parent": "80a5a6de5355f6aba85931f2f33c8e360210ee9d",
+      "scope": "v0.7.0의 NCS 목표를 3.4.2로 결정하고 v0.10.0까지의 착수·인계와 별도 후속 범위를 정합화. 예제 메뉴명 변경에 따른 검색 검사와 현행 M33 예제 hash를 교정.",
+      "checks": {
+        "upstream": "Nordic 3.4.2 릴리스 노트, NCS·Zephyr manifest, sdk-nrf·sdk-zephyr·sdk-nrfxlib·sdk-mcuboot의 원격 태그 커밋 확인.",
+        "docs": "M12 Markdown 562개, 착수·인계 링크 anchor, 생성 계약 5개, M17 coverage, 예제 안내 204개 및 git diff --check 통과.",
+        "m33_policy": "NCS 3.4.0에서 M33 원장 검증과 관련 단위시험 31개 통과. 새 SDK 목표와 현행 204개 예제의 설명 변경에 따른 hash를 반영하고 기존 완료·실기 증거를 보존.",
+        "execution": "SDK 설치·checkout·lock·toolchain·board gitlink·firmware·공개 카탈로그 변경 없음. 3.4.2 빌드와 실기 미실행.",
+        "arduino_examples": "Arduino CLI 1.5.1로 현행 checkout과 SHA-256 대조한 공개 v0.6.0 ZIP의 예제 검색을 별도로 확인.",
+        "roadmap": "SDK-W01~W06와 M34~M45의 제품선 배정, 공통 완료 조건, Host·ARF·외부 시험 및 W06 유예 상태 대조."
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/02_Arduino_구성_프로필과_예제_노출_결정.md",
+          "sha256_utf8_lf": "6a086782042340301d1cdbf14fb5a16974403a483d8150de472dee5f69f488a5"
+        },
+        {
+          "path": "00_Docs/00_사전 리서치/03_NCS_3.4.1_변경과_개발_영향.md",
+          "sha256_utf8_lf": "91ae48df72d21f26ab2b576aad798cf4548cdd5198a331fc1136e5afe9dfdeca"
+        },
+        {
+          "path": "00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md",
+          "sha256_utf8_lf": "5e5ef7d64dd9492429dc3cb40eaa38901765d7d879c864181ba2650b8e8b8de4"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "2db92765dcc9e981f23850926df53aefb84a5668c5fcc9aec7cf7f03ee8e1a16"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "6ee5e23646516d44fa7a57267690244d51818d1741b593cb1b7406a38a226889"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/06_NCS_3.4.0_기능과_예제_지원_매트릭스.md",
+          "sha256_utf8_lf": "61586b2a804a0d515ec9c735755ba5adb9812963463e2b37b3ab1ba281623274"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/08_전_인스턴스_DMA_BLE_경쟁_마일스톤.md",
+          "sha256_utf8_lf": "19b11b249869d33163f0eb3f007c28d7a325b0b1a185ea492011617283825320"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "279b83a258da94a6f6ad3cbc833f3afe37256a382ce3fe83926000e4e24739e4"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "775b774b2cbe8779c4e53b7554c6c6c17eb813838b42e287727a3891d707ff8e"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/22_M32_BLE_Mesh_무선_착수_계약.md",
+          "sha256_utf8_lf": "f7bb3d2aa7eb1adaca0c53e104dfa972160b01dad539fb55ac4a2d5f2d14edca"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/23_M33_전체_예제_원장과_릴리스_계약.md",
+          "sha256_utf8_lf": "393f3cf7b136b9e9d5b8ffcd3bddfdd6ac2bf28dbb73a78be0378fbf489c66e9"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/02_Build_Adapter_설계.md",
+          "sha256_utf8_lf": "cd862d91ededfe1d7e198c1340697e543dd4df00d4ae4bf7af18767c6d2c5312"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "114002b4e8fff131edc2192e617019ab64f0f9a7e416be3d27b5c172b29fd74c"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md",
+          "sha256_utf8_lf": "657b40ce7588f8d7a4f9132d9f386f35e0b66877cbf3fe55f0d177d4bceae685"
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/10_Arduino_Storage_API.md",
+          "sha256_utf8_lf": "89045802f93a9444e5eb662b80fb966bb6eeb3b75a3dfce4fc06c6d86b719bc2"
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "8bd36af3c62d10f9499c5191a6c861d77e5d5e5e4e88a8fc9f1af40b02c50c12"
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "e68546b06f38f40ab180e121b686f7249a90f9beab84601f1e0de322c6f5c7eb"
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "c9c399c1fe5dfa89095af071d44ffd4effe1abe09fa6ac7c752d1dc0b1bbaec9"
+        },
+        {
+          "path": "00_Docs/TODO_M33.md",
+          "sha256_utf8_lf": "3f5237b3b4e62a9ddfc98c2f263acb7e3f80ebde44e7fdba2e80543544a0f0ab"
+        },
+        {
+          "path": "00_Docs/TODO_v0.6.0.md",
+          "sha256_utf8_lf": "6817cb24032a24524a5c4ca31d68005512fdb4ccd7e7636ba6e1374b764736f0"
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "5307602b27947635e0650f08051174c1ccd391ad9a6650c161e06df95f9deb2b"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "372d1a6e5a5280afd00594b96598f521305b3260577105ac6d1ac39d153851e0"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "fcbd638cfecc461e5e473550d34be012767edbac3de7ae11d90054bdad9a2ade"
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "16046925860f1a59901b00a288d6102b27dd4477797dd5ec6f196acfba625474"
+        },
+        {
+          "path": "libraries/NUCODE_BLE_Companion/README.md",
+          "sha256_utf8_lf": "8475ec0156498ecf0e9f923adfd4a0fcd1f672cd36900fb0df2f380f4fd9e1ee"
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "91906f4e7b7bdc825e4c161b77a7373ebdb144a5831cbf4b05f3e74dafd7ebb4"
+        },
+        {
+          "path": "tools/nu54-prerequisites/README.md",
+          "sha256_utf8_lf": "b47e3701e13dbe2bac40059b91516059bbe8d08c84eb0bb400a11e0b716e2573"
+        }
+      ]
+    },
+    {
       "id": "NU54VDK_REPOSITORY_RENAME_20261201",
       "date": "2026-12-01",
       "reviewed_parent": "22e9434fc7cf4b62bd51efb3883eb31269e1c22d",

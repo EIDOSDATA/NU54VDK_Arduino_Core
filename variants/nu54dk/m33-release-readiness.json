@@ -16,7 +16,7 @@
   },
   "sdk_policy": {
     "active_version": "3.4.0",
-    "next_version": "3.4.1",
+    "next_version": "3.4.2",
     "transition_owner": "v0.7.0 SDK-W01~W06",
     "automatic_upgrade_allowed": false,
     "patch_note_is_failure_cause": false
@@ -9903,7 +9903,7 @@
           "evidence": null
         }
       },
-      "sha256": "02fb4aecd88ad74cac2d4e5c1aa32cc74a2c91fc933afe05af465e7e1e28e98e"
+      "sha256": "e4e7a89796086e1ecaf880769c60b6708302162e1511e4280a2fa4b8c15712a0"
     },
     {
       "path": "libraries/LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino",
@@ -9940,7 +9940,7 @@
           "evidence": null
         }
       },
-      "sha256": "3ecedb572a300f7ecbee9320e068ef09da6e849df2d26e593a01c8ff5fa886f6"
+      "sha256": "e02c5e5cc2009ffca6662fb31a2f682bba6db2c4b5e3bf83a85a1b33d3ac0fae"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/AdvertisingAcceptList/AdvertisingAcceptList.ino",
@@ -9979,7 +9979,7 @@
           "evidence": null
         }
       },
-      "sha256": "502bf673ab179c5f8f75936b638a4d3f095265bdd3acdf3ac2682fbf9697bc41"
+      "sha256": "672c6971f37f3b4d541f2dc639dbc4ad0d7b8a78fa865ef53cda8ee8a5ae1234"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/AdvertisingCodingSelection/AdvertisingCodingSelection.ino",
@@ -10018,7 +10018,7 @@
           "evidence": null
         }
       },
-      "sha256": "6731ce7d62321a5a7b0b34135ea9955c904d80dbbe2be288e568c8827618f4bb"
+      "sha256": "00a8e3081636034c5d9c4bef0346177a287063b7b6565a06a1243c77dde79f36"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/BeaconAdvertiser/BeaconAdvertiser.ino",
@@ -10055,7 +10055,7 @@
           "evidence": null
         }
       },
-      "sha256": "f0068591bbf0f95d87347e5b5d443953e4bcf430694e8c63f621a45afeb29fc3"
+      "sha256": "ddee646ea662fa8b169963bea5f7cb14d305ca0bed9ba8e90ccceff6a95d2cca"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/BeaconObserver/BeaconObserver.ino",
@@ -10092,7 +10092,7 @@
           "evidence": null
         }
       },
-      "sha256": "d37344869d688b6ae33792dbc838e487712a7a7e2fd672255f2958760b6d7e09"
+      "sha256": "5a9ee22c67e2f7891d6670cbc26bac06c2c81f9cc37f5b096e290d42ef05cf95"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/BleThroughputCentral/BleThroughputCentral.ino",
@@ -10129,7 +10129,7 @@
           "evidence": null
         }
       },
-      "sha256": "1f6b903190ee48a1c0c308a571ae94fc4d5d604e8651db0e3e36c79088170258"
+      "sha256": "7a49d93d45103aa77a5428f0e6d783b3a3422eb6f3871733ce13e8ccec163ce7"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/BleThroughputPeripheral/BleThroughputPeripheral.ino",
@@ -10166,7 +10166,7 @@
           "evidence": null
         }
       },
-      "sha256": "d43cc3c1acdd7b5eebc69e638f28ae082224271c9b64ea17f922291e1e1848b8"
+      "sha256": "5ffdb7fdb3aa974b6783f2f80efbf7527a90a7f2cf2d47d44537565485f6c317"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ConnectionRadioNotification/ConnectionRadioNotification.ino",
@@ -10205,7 +10205,7 @@
           "evidence": null
         }
       },
-      "sha256": "300831353c19b1dc11faaf87fd17c87328cf32f974fe82f645e573ac5a1d2c91"
+      "sha256": "e9140a23fbdb0c4c299ed19c97fbd1b943166b4c6351fae2d8c0a5fafd4ac0f1"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ConnectionSubratingCentral/ConnectionSubratingCentral.ino",
@@ -10242,7 +10242,7 @@
           "evidence": null
         }
       },
-      "sha256": "15f553c9cb2bcd7d03f7402fb273292a669211a9c8ec99301822294cc9cc1c6b"
+      "sha256": "93a38d74b20633dacbdf250b32448f2eb24064147e1bc7a2ae39547b2a64c120"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ConnectionSubratingPeripheral/ConnectionSubratingPeripheral.ino",
@@ -10279,7 +10279,7 @@
           "evidence": null
         }
       },
-      "sha256": "b3704004e442e1b87b583ecee1326928efe71d4b669beb40575316a88f6c61a6"
+      "sha256": "9db69a83f74cc19a7a1ace6258b143761392600c6e785b914ae7e36ce03983af"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ConnectionTimeSyncCentral/ConnectionTimeSyncCentral.ino",
@@ -10318,7 +10318,7 @@
           "evidence": null
         }
       },
-      "sha256": "d6a15e5acefbc6e396572d22b3c8e8bb5984e8d15388590243e0f520b5e5f197"
+      "sha256": "0e88a525bd47c948ab3bf08e70680840c6777be95d37404b0bc7e13060658f50"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ConnectionTimeSyncPeripheral/ConnectionTimeSyncPeripheral.ino",
@@ -10357,7 +10357,7 @@
           "evidence": null
         }
       },
-      "sha256": "8b8a990af8d73a85aed0c754df74187c188a616fed2fc9167a9c084719e01b60"
+      "sha256": "0e63cf9855d6942e49c8de974857e14f3ec615eddefa989a4162277f459e12eb"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/CustomGattCentral/CustomGattCentral.ino",
@@ -10396,7 +10396,7 @@
           "evidence": null
         }
       },
-      "sha256": "e5e92658d3994396fffd115b6b50b9c1577c274f074b6ee0c8b273f8ba48729b"
+      "sha256": "2c4a1062466dbed0de0664ccb3159fa3489b31358f4bd978631ab66876e1174d"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/CustomGattPeripheral/CustomGattPeripheral.ino",
@@ -10435,7 +10435,7 @@
           "evidence": null
         }
       },
-      "sha256": "7f4a91d7d6365c466631f944ade4acea38b95f882a05b12a9ee36aa139a63211"
+      "sha256": "9b96c29f32d7fbd4305252677da3512e9da513392ca9c6075678deb7c8dec141"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/DirectedAdvertisingCentral/DirectedAdvertisingCentral.ino",
@@ -10472,7 +10472,7 @@
           "evidence": null
         }
       },
-      "sha256": "4028d93e3b27561dff9496cbf7cbc6dfecc4cd460d45c710676b98fbc3f3fda0"
+      "sha256": "cee19ce25916ea2e942f00748e0d5902b4ea373d1d733774060a0dffd491b327"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/DirectedAdvertisingPeripheral/DirectedAdvertisingPeripheral.ino",
@@ -10509,7 +10509,7 @@
           "evidence": null
         }
       },
-      "sha256": "65665b1a8b8ec169cabf520475301c3e1284fa848d55dc91ff71e104d8e12d67"
+      "sha256": "afb7136969927bd4bddfbe574f8702f72b275781bd3daae99783e3cc34609f9c"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/EncryptedAdvertisingCentral/EncryptedAdvertisingCentral.ino",
@@ -10548,7 +10548,7 @@
           "evidence": null
         }
       },
-      "sha256": "dd1dc12a1126a36c79460ecb198a769e5314e12f7c5ff6c6e18944b52b907ce1"
+      "sha256": "20ab8a554f40a13408d457c3cbae858421f0376ef97434f7e74e5fb10b88a294"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/EncryptedAdvertisingPeripheral/EncryptedAdvertisingPeripheral.ino",
@@ -10587,7 +10587,7 @@
           "evidence": null
         }
       },
-      "sha256": "6608846d4b65fc75008598050e44a9563851e56e5370936ebb1f98fb2edcbda3"
+      "sha256": "3afe4b7a094fd325d5f29df5847acad0dcc75963d2b379baabaeb986fea3bf91"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ExtendedAdvertising/ExtendedAdvertising.ino",
@@ -10624,7 +10624,7 @@
           "evidence": null
         }
       },
-      "sha256": "261f4123f8c65131397bb0db8217abb47b679c049b8fcaefd3b931f5dd8fd167"
+      "sha256": "19625ef48dc42669cfa0e8a6425ce1b02f347ae090eb83fbf6d2011dce16ac08"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ExtendedLeFeaturePages/ExtendedLeFeaturePages.ino",
@@ -10661,7 +10661,7 @@
           "evidence": null
         }
       },
-      "sha256": "b7402f6811a8c386103d05ccbdcc704bca28ea5f9af5e267388124c7fb8ecd62"
+      "sha256": "e99849599c12bb88376695ec1980183088e509a9496412ae8eed83327dfba836"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ExtendedScanner/ExtendedScanner.ino",
@@ -10698,7 +10698,7 @@
           "evidence": null
         }
       },
-      "sha256": "52b1f85da3b5741824a1c8fa955aa85537eb98bfb3682d5c09f5d4c33b460e7f"
+      "sha256": "57f4a45e7d4a1d55f6106f4abaf4c38572adeaf7e246104ea2236e978461eacf"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/FlushableAclData/FlushableAclData.ino",
@@ -10737,7 +10737,7 @@
           "evidence": null
         }
       },
-      "sha256": "8b5f8a2242109e2e5e1f8c5f607b0f272601e86c450a254dd1b024670ff9dcba"
+      "sha256": "5746427634bf30258cb97ee4f322fb94e8477dd6142e1b58d0ca585cb0a2aa0e"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/FrameSpaceUpdateCentral/FrameSpaceUpdateCentral.ino",
@@ -10774,7 +10774,7 @@
           "evidence": null
         }
       },
-      "sha256": "c673a1d85df413f1e9ad85eda9e55400a969177d8cf34f2191c5400137166014"
+      "sha256": "bd9ea805b3d74793af3c1b41a588fcaf0b64596274a1dcebe6d4a9cb3739192b"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/FrameSpaceUpdatePeripheral/FrameSpaceUpdatePeripheral.ino",
@@ -10811,7 +10811,7 @@
           "evidence": null
         }
       },
-      "sha256": "f5ad71cc10b4312507685266102313a704b9eecd3bb56afa6de4fd5b68470937"
+      "sha256": "428bfeb3795ee2a3656f78cae326f6484e9fba9f533ba95b10b6517ecd270c92"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/GAPCentral/GAPCentral.ino",
@@ -10848,7 +10848,7 @@
           "evidence": null
         }
       },
-      "sha256": "a5dc3113629c9aeb95303d639a40e792d6c7a4ebe67f4bc00aef0d951aad80a8"
+      "sha256": "04630b562c0acb871e036409636265c8a39f11cb5d45324ce7865c6c8b508ea2"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/GAPPeripheral/GAPPeripheral.ino",
@@ -10885,7 +10885,7 @@
           "evidence": null
         }
       },
-      "sha256": "8a716355017112356bda9681759630121617234e1bf4304e11d81eb03d893d50"
+      "sha256": "2aa9dbd5fbb95338002e6397081a03b2809fe3328b7af1523bf972041d065396"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/GattAuthorization/GattAuthorization.ino",
@@ -10922,7 +10922,7 @@
           "evidence": null
         }
       },
-      "sha256": "08c65332a4d82b1b323169a63dab0034d0ba352587e88d1f50805a84a96b31b9"
+      "sha256": "1ef22b91f84ba106ddc0c7e9138a0a8a7e31a6d9465f3375556d2441d66a7e22"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/GattDescriptors/GattDescriptors.ino",
@@ -10959,7 +10959,7 @@
           "evidence": null
         }
       },
-      "sha256": "7d9c80f4a2cd7bcc8194f728321aad4b386106d532632621cfe74c8f5e599248"
+      "sha256": "b0b69a62d5ab05f42e1fa80b12a1679cd01a26338993ccb8fcb937fa185d9a0c"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/L2capCocClient/L2capCocClient.ino",
@@ -10998,7 +10998,7 @@
           "evidence": null
         }
       },
-      "sha256": "e229a1d70dc499f9b601f1102a4bde12df7fde8c9389c6d513e8ec39bd49426e"
+      "sha256": "85ed33f0748fde8a707cdd45a4ecb7ec31d1e72f207898d0ea6d243e6598927f"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/L2capCocServer/L2capCocServer.ino",
@@ -11035,7 +11035,7 @@
           "evidence": null
         }
       },
-      "sha256": "c351e958de48913d189c2702c3f9788d80d7fb20142a89bf7ad028a9056f36e5"
+      "sha256": "c5255868af7f000b3e90f25fa684eac8735c82219c4f5231ad04ed8694a136c2"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/LeChannelMapControl/LeChannelMapControl.ino",
@@ -11072,7 +11072,7 @@
           "evidence": null
         }
       },
-      "sha256": "8037a1560339085794cdbb5dd9560b132c5dbda16a4ec0f9f5cf4528ea9f70c6"
+      "sha256": "a779c4e154c0fcd8a9ef4f9ae82702efdf4d246ccd6b3586c303e5a07d04fef2"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/LePowerControlCentral/LePowerControlCentral.ino",
@@ -11109,7 +11109,7 @@
           "evidence": null
         }
       },
-      "sha256": "da7fbe93dd66318a19362963a6beda72f2e67183dca49292f85df98ea76fcef6"
+      "sha256": "435921f665b74c0f4b7d5683b404c1072d9445f2ac251bf132ce81dc102cf821"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/LePowerControlPeripheral/LePowerControlPeripheral.ino",
@@ -11146,7 +11146,7 @@
           "evidence": null
         }
       },
-      "sha256": "3ecbc9018e69c31bca0c998277978abd563e61036fb0fe6c9a86668683512992"
+      "sha256": "c21d4bb502c378d87c0e23985a6d78f3b4ce3727b00d7fb0a24ad77fce2c0608"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/LongGattCentral/LongGattCentral.ino",
@@ -11183,7 +11183,7 @@
           "evidence": null
         }
       },
-      "sha256": "28f83355df743c8dcb9e6a11bd45806b4fdbffbfe4e0000f51185bdc34df15d6"
+      "sha256": "401118fc2b98357d33d29902981607009c3c71ecb68fc05de9ce6c7077322cc0"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/LongGattPeripheral/LongGattPeripheral.ino",
@@ -11220,7 +11220,7 @@
           "evidence": null
         }
       },
-      "sha256": "cf539c67d209bd6fdee76a6d2caa99ed366e1005813fb0841bb30c8d884d4678"
+      "sha256": "3db688d235929ed3ee8411b3c04e2b7c8aed28718e16a60c1ad1a7e95ba89da1"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/MixedGattCocLinks/MixedGattCocLinks.ino",
@@ -11259,7 +11259,7 @@
           "evidence": null
         }
       },
-      "sha256": "dbb7ed865211853c0a861d355994e26fe066c96783ca16fcac870323ca94c069"
+      "sha256": "234ad28097f79f048db207798d4c3fddcc7a8446c9d66dd02035742b2f332f1a"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/MixedRoleLinks/MixedRoleLinks.ino",
@@ -11296,7 +11296,7 @@
           "evidence": null
         }
       },
-      "sha256": "b0123d212259c6d48e13b65f765cc1726201b99ae4beba7994b12438b6aadead"
+      "sha256": "e77c0b8b42141c47ce454d57fed99e5c3f23954bec07b265b370d409c05c0261"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/MultipleAdvertisingSets/MultipleAdvertisingSets.ino",
@@ -11335,7 +11335,7 @@
           "evidence": null
         }
       },
-      "sha256": "0d73a3c4ebc2ac3762d02f4baadcd663fd25dd0e9eb66e93f6a14ac60fbe962b"
+      "sha256": "8618f3e2aa4f3164f28e11ae4fda4f30886eed6885151f63403b28467fc00037"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/MultipleBleIdentities/MultipleBleIdentities.ino",
@@ -11374,7 +11374,7 @@
           "evidence": null
         }
       },
-      "sha256": "0b47439a9fcc901354e9e079b5868290419e612ddfed789bd8a419e6bee6f0a5"
+      "sha256": "39f781268703784cd0e539c48cea136e0d5f2306421e300e3111a14270894fac"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/MultiplePeriodicSyncs/MultiplePeriodicSyncs.ino",
@@ -11413,7 +11413,7 @@
           "evidence": null
         }
       },
-      "sha256": "54ac18869224814d382cad61b331c986c8a9078972ee25189f1adc8457dcd6d0"
+      "sha256": "5f788417acfa2bdde7e1ba60993a95c4b4c0641c9af419e2a40e8e65562a5884"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/NordicChannelSurvey/NordicChannelSurvey.ino",
@@ -11452,7 +11452,7 @@
           "evidence": null
         }
       },
-      "sha256": "b8e5c9243d42c8c608914e826a1669cc620136ea741438d2e6482f4338fd429d"
+      "sha256": "71dfed081ceecd521b0bfcb137660713622dd9e1f79ab7736a5117699ccacf1d"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/NordicConnectionEventQos/NordicConnectionEventQos.ino",
@@ -11491,7 +11491,7 @@
           "evidence": null
         }
       },
-      "sha256": "ab773d3b1136b533abebfdae02ab96a41426f1118e02ec236c3418e8e38424d4"
+      "sha256": "2867e0ecd398f08a8086e9d0ba45c20860db591101759fa287fb7416d0091514"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/NordicLlpmPair/NordicLlpmPair.ino",
@@ -11530,7 +11530,7 @@
           "evidence": null
         }
       },
-      "sha256": "1e11c9955afb33b8a5b948a92562fc4ae2e07e1111ab2ae9f681a6a84f081c31"
+      "sha256": "9b5577e87298fe238939642d43f1775251c231821bd808f0ceee1e3cb9207be6"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/NUSCentral/NUSCentral.ino",
@@ -11569,7 +11569,7 @@
           "evidence": null
         }
       },
-      "sha256": "a63a8e4fa742919d2eec5d57e0aaf24772e7d2b048376a1b973753e105dc3639"
+      "sha256": "1724e8592513071b9c372254b2aaae41f8b5857c6abda212baf9029ef1347773"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/NUSPeripheral/NUSPeripheral.ino",
@@ -11606,7 +11606,7 @@
           "evidence": null
         }
       },
-      "sha256": "6f82da1d909d012265a910f623bfdb87203461224d04f129b3c9e16104fbc9ec"
+      "sha256": "b213ca820b72b74d97365f9729e54f4bbe110d8985746da5a3b22cfd4b9048e8"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PastReceiver/PastReceiver.ino",
@@ -11643,7 +11643,7 @@
           "evidence": null
         }
       },
-      "sha256": "829194e8de643962c5fb6b29f9987b1d1fd075a54f35da8eef7f663ca665e642"
+      "sha256": "67c38acb977d6efd6455f91fc8dd364a37c2fea590379094307a527ff899ea61"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PastSender/PastSender.ino",
@@ -11680,7 +11680,7 @@
           "evidence": null
         }
       },
-      "sha256": "741aaa70cd19b7ef56875ea2c8daf77f3a8613cf0cb4303c397a027e51ecbc3e"
+      "sha256": "ed840fb3404afff6327cc984d3d67e4cb7934c75e56ce54e0152a4979abe825d"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PathLossMonitorCentral/PathLossMonitorCentral.ino",
@@ -11717,7 +11717,7 @@
           "evidence": null
         }
       },
-      "sha256": "f458c8fcc1cff88212ea613c22c4645cb5ee2f54bd1c6fcc68b2e2439b351057"
+      "sha256": "a949588aac8c56609ba57a73804765bbbc674d9ef0f083da00d73ac1f05becac"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PathLossMonitorPeripheral/PathLossMonitorPeripheral.ino",
@@ -11754,7 +11754,7 @@
           "evidence": null
         }
       },
-      "sha256": "e74f98630a2715fdd04fef94db6ad8d8752c53cfcad5c99cd42088efaa5c6b50"
+      "sha256": "b40db135d4c932b36e3e9723c70614c0b489124caa6dce24ef61ff4cfc52cda2"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PawrAdvertiser/PawrAdvertiser.ino",
@@ -11791,7 +11791,7 @@
           "evidence": null
         }
       },
-      "sha256": "ac2f49e53828d9ab4432de36e0fcb63ec7f02221086000f18574926ccdc065fd"
+      "sha256": "f5d5fa7cb5f16df7026a001f812e0bcb3312350e8b3ec97bb68bbaf5b10ec7a9"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PawrScanner/PawrScanner.ino",
@@ -11828,7 +11828,7 @@
           "evidence": null
         }
       },
-      "sha256": "4fd4fb21bbce1aa61dcd284da130c24ecb8445545006a8692e89f28850c7a6a1"
+      "sha256": "b59bd39da7edd744cdbfc018497272b99d24dd42410d53d46dada29c17bc7d2b"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PeriodicAdvertiser/PeriodicAdvertiser.ino",
@@ -11865,7 +11865,7 @@
           "evidence": null
         }
       },
-      "sha256": "c1e4d2cb0d90dfa859048ec03880c5c36a0170c8fe8adaa38bbb080da7cfbfa5"
+      "sha256": "f675734bf2ee35f9eee6fa81bc8c2fa2b01b28eb855c6aa86b9e91e1cda711cc"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PeriodicAdvertiserList/PeriodicAdvertiserList.ino",
@@ -11904,7 +11904,7 @@
           "evidence": null
         }
       },
-      "sha256": "1bcbf6fdbf522d4537d3b6f951896d2b03749efef7713e526ac6d4f1ec27a970"
+      "sha256": "5c43815b88f55adb2fa78622ccd89d1bc973257c36a96e695cea0ac2371028b1"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PeriodicScanner/PeriodicScanner.ino",
@@ -11941,7 +11941,7 @@
           "evidence": null
         }
       },
-      "sha256": "b18000838d9d33082da84e7f31ceaae19ccbb4cfb935c246f918264dc58ece8a"
+      "sha256": "d490f60c179de4155b104afea200c10ed675fa1206edbcfcfeec647e46498a1a"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PerLinkControl/PerLinkControl.ino",
@@ -11978,7 +11978,7 @@
           "evidence": null
         }
       },
-      "sha256": "f21bee4d86aad24104e02afe0c70a810453c0a79b49d8549927c8ca9878e39b2"
+      "sha256": "7d5e45610067e75b8142add6b9403ac919360d8bc62b56dcbda275ccdb5b816f"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/PrivacyPeripheral/PrivacyPeripheral.ino",
@@ -12015,7 +12015,7 @@
           "evidence": null
         }
       },
-      "sha256": "1ff86a8064f1e90c56597e6c19ca69ceeda3aeb3e9de68f96430c22074049896"
+      "sha256": "4bec2e0a9e84761248049209c25b5ba5bd6c242ea89798bb39af54acfd03e780"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/RadioEventTrigger/RadioEventTrigger.ino",
@@ -12054,7 +12054,7 @@
           "evidence": null
         }
       },
-      "sha256": "f65654656b0470e75b12e42a4868d27a4c3f032726bb09e2555bcc2d5a0231bd"
+      "sha256": "5a59bf8275ad607da6022398ecec203074b1ce7439f3a01ff058f07024e4fc82"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ReliableWriteCentral/ReliableWriteCentral.ino",
@@ -12091,7 +12091,7 @@
           "evidence": null
         }
       },
-      "sha256": "1281a3f79fb2f441575066c1e3d901468aa0587f1a8471bd576d750dceaf802e"
+      "sha256": "42c633f818a617442035c113ebe7179d082992ac14fed5dc73e602f4643124ff"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ReliableWritePeripheral/ReliableWritePeripheral.ino",
@@ -12128,7 +12128,7 @@
           "evidence": null
         }
       },
-      "sha256": "71324afdbe2e65b0a39ca4bdfecc2c04168168abe3f953fd9a91e146edd46328"
+      "sha256": "ae768f1b09489a038ec051a9a41d907b4b22b7aaa2d5f8f60bdbbf185fc725cd"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/RssiPowerControlCentral/RssiPowerControlCentral.ino",
@@ -12165,7 +12165,7 @@
           "evidence": null
         }
       },
-      "sha256": "5a7d94e46a901bab5098bc0bc5de4825064f8c50d10fef2c78c9d3c04f0244fe"
+      "sha256": "d4df99df42f53cce2fce5daa567048fe7dafca187accc5171cba55e9a61b75b1"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/RssiPowerControlPeripheral/RssiPowerControlPeripheral.ino",
@@ -12202,7 +12202,7 @@
           "evidence": null
         }
       },
-      "sha256": "d03adc225ca2bfb789145326b765cc3d2aebf0cb2ad35377e96c74c468021f05"
+      "sha256": "b7bbb78c6246d32b1df4d5cf309e6d90aeb999e2cb41741a5a27098469e07e59"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ScalableBleResources/ScalableBleResources.ino",
@@ -12241,7 +12241,7 @@
           "evidence": null
         }
       },
-      "sha256": "fbb5c84343aaab47ed73cc877a470d9827af631491b016c8debfb535c68a68ca"
+      "sha256": "9f6fb522939ac66660c588943d3957d0d35007b35b5ad862d50f8de654da84cd"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ScanWhileConnecting/ScanWhileConnecting.ino",
@@ -12280,7 +12280,7 @@
           "evidence": null
         }
       },
-      "sha256": "3cb55c6a55d6236cfa05ef120c6c10e2efc4b51d8674d53f1b91b156da29e1b7"
+      "sha256": "4c2f4d8ba56f185d0bba885f6ef9d72821217b17b84bbe81d601828c68441b84"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ShorterConnectionIntervalsCentral/ShorterConnectionIntervalsCentral.ino",
@@ -12317,7 +12317,7 @@
           "evidence": null
         }
       },
-      "sha256": "2d733037fdd84551b32e2207352206470afc2f4f707e3711197297389ec5dfa0"
+      "sha256": "db262a3f3c21dda008c66fbf5d8ec5466fc0e538ed9196245f3834a72d64eeb1"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/ShorterConnectionIntervalsPeripheral/ShorterConnectionIntervalsPeripheral.ino",
@@ -12354,7 +12354,7 @@
           "evidence": null
         }
       },
-      "sha256": "297f59662a1132643091aaa76a8719bae4661956e3d3a20a814883da6290a878"
+      "sha256": "0cf32be4b32b50b90efd53aa5999fa0da2bc3a4902fb2542cd91538614ed2ab3"
     },
     {
       "path": "libraries/NUCODE_BLE/examples/SleepClockAccuracyUpdate/SleepClockAccuracyUpdate.ino",
@@ -12391,7 +12391,7 @@
           "evidence": null
         }
       },
-      "sha256": "ee14bd705f9f38edd3bebb47d642987feb3c459365438e690bcd47195f30f450"
+      "sha256": "9f494abfb100f119fb7ff2d7ff0a9c4e1f1fa6938d1a7d08439314f608b576c1"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/AudioControlController/AudioControlController.ino",
@@ -12431,7 +12431,7 @@
           "evidence": null
         }
       },
-      "sha256": "1ba18021514157027a84933d2d90cc345e8cbc40dcd67f1531c390cabfb39c78"
+      "sha256": "c7534da8da979bdcb6e51ec16c0a93b9fd39abd2714239973596a17a7dc294a2"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/AudioControlDevice/AudioControlDevice.ino",
@@ -12471,7 +12471,7 @@
           "evidence": null
         }
       },
-      "sha256": "beb966c3291bad0b6f72258403e8ba1630beae5306aaa4852b01b1f5e31d0d4e"
+      "sha256": "9b4ad467c4f94abc258444399c66b0fdb87e84213e54b6d10963eccb1591c88d"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapBroadcastAssistant/BapBroadcastAssistant.ino",
@@ -12511,7 +12511,7 @@
           "evidence": null
         }
       },
-      "sha256": "aaa35488f51e213bdec53416afa04f933000bb99fbd3d23706b009a7f1836fef"
+      "sha256": "467eb9ee7e5f1856b4dc4c1103d1ce7e4e95a85493099d21be973852250edeeb"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapBroadcastDelegatorSink/BapBroadcastDelegatorSink.ino",
@@ -12551,7 +12551,7 @@
           "evidence": null
         }
       },
-      "sha256": "05a3dd8cfd2ed41491aaae4587276e04282c9a54c2aca17f53764153be807aae"
+      "sha256": "598decf2a042724838e0782331e1e4106a2f211f6cfd00dd62e7c512ecbac692"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapBroadcastSink/BapBroadcastSink.ino",
@@ -12591,7 +12591,7 @@
           "evidence": null
         }
       },
-      "sha256": "cfed73bc3739a343520a41bdc5bc293641cfc5af56306f655cf2fdf035297cd0"
+      "sha256": "b99507e5bcd2a7089b597b53fb4d0f06349b8a6b43a9f7fb1f00c473b5909236"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapBroadcastSource/BapBroadcastSource.ino",
@@ -12631,7 +12631,7 @@
           "evidence": null
         }
       },
-      "sha256": "be140b76f872d35992ba91398cec3abe63dbc8459f8e126834cbe367ed704e4d"
+      "sha256": "f75cf5935724dcbc4be5a2d8e1651b2afa8859adab1e2bdb3eb23ea98de65d0c"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapUnicastCycle/BapUnicastCycle.ino",
@@ -12671,7 +12671,7 @@
           "evidence": null
         }
       },
-      "sha256": "6039ea26373b78101015fb7fe50e6b3add825da6131557213fc38b6a0d2eab1b"
+      "sha256": "f6972b1c9a4810d113ed12ee23c7f0112cd7147f9deec5fbbc53cea5461112e3"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapUnicastDuplexClient/BapUnicastDuplexClient.ino",
@@ -12711,7 +12711,7 @@
           "evidence": null
         }
       },
-      "sha256": "ef67806abeb3c7715dfd560a8a0f643a5ff050124c127a6f8333e48a7aeeaa53"
+      "sha256": "596c5666d57660ec4b2dc2b751fb8d2b8a09db98b5bf64cdba3ed84bc6bca4ac"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapUnicastDuplexServer/BapUnicastDuplexServer.ino",
@@ -12751,7 +12751,7 @@
           "evidence": null
         }
       },
-      "sha256": "32c17b64907977b7cd3881c10782eb68b05edad29ee115e4e8be4db26073cc0a"
+      "sha256": "80c7107c4303946b1071036687d0188d9b88b7e9e1fa5d5d1b809b0303c0f5d5"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapUnicastSink/BapUnicastSink.ino",
@@ -12791,7 +12791,7 @@
           "evidence": null
         }
       },
-      "sha256": "451f7f369e4e15cd1276b17a3aa716fb304d23c42084d8b57da88a52e0683f62"
+      "sha256": "2827a246d8c2aaf526c70b9797265a1af053c608cc45960f72ec70f50caf607b"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/BapUnicastSource/BapUnicastSource.ino",
@@ -12831,7 +12831,7 @@
           "evidence": null
         }
       },
-      "sha256": "4b878be8c69e54050c50cf52533e0afdfb9f242fe1172479f1cf09530ad8fefa"
+      "sha256": "4b2dd86a6ac7a1c890fd4d6af7080c31109d806cc616eeb6839bd934c7c85f10"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CallControlClient/CallControlClient.ino",
@@ -12871,7 +12871,7 @@
           "evidence": null
         }
       },
-      "sha256": "6356f458f4ef9377537c09dadc0ef32ca885a30b554c0031113dacb569d6d932"
+      "sha256": "98b27f1146b0135f3041fc54c721ecf863d77ed8703ab0b3818cd282c56be9f5"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CallControlServer/CallControlServer.ino",
@@ -12911,7 +12911,7 @@
           "evidence": null
         }
       },
-      "sha256": "661f0249e1d8ba62ba36647738e9a8da83e19a96002057c19b697106a115619c"
+      "sha256": "f48becd3bc31afcdfa5f798ae59abd7a7206329f11bfd76c7c0f3a6e3e403efa"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CapAcceptor/CapAcceptor.ino",
@@ -12951,7 +12951,7 @@
           "evidence": null
         }
       },
-      "sha256": "565d0cd5264315584163f4be8bb7911bf270ab86d03e6ad8faea5bd6859777a8"
+      "sha256": "9c1041b2a8893ef94902944b856d3c9194482df5818980387a182a2e96653ebb"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CapCommander/CapCommander.ino",
@@ -12991,7 +12991,7 @@
           "evidence": null
         }
       },
-      "sha256": "98baf6048593b85000ecaae98cb20ab746d1c65a2d98d5cb4638c63bad759b17"
+      "sha256": "bed2e561679b8d27ef4d02ebeab8c0cb7794e4d0de100abba6c4ef5023c20a18"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CapInitiator/CapInitiator.ino",
@@ -13031,7 +13031,7 @@
           "evidence": null
         }
       },
-      "sha256": "628f5b5e2f29c7644423efe4d66ab7f9ec16c1194036f40f084e3f9459e2e4fa"
+      "sha256": "771d21472019557efb22e36e9100f26229dc3965cda622eef46708b923eed163"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CapUnicastAcceptor/CapUnicastAcceptor.ino",
@@ -13071,7 +13071,7 @@
           "evidence": null
         }
       },
-      "sha256": "1a815dfdcd5d92ace4f9911455f773904c488c7a51e99e5e9476e448ea9a0b8a"
+      "sha256": "d55425d400398241b0c85752a46887a3b8d9ecb167466a166cf9a0ac689c6ffa"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CapUnicastInitiator/CapUnicastInitiator.ino",
@@ -13111,7 +13111,7 @@
           "evidence": null
         }
       },
-      "sha256": "8e8b738bf825dcf2de130764784e6d6ff1729cfff40bd54716c1f9135e48429e"
+      "sha256": "16e25aafa1961f3429945bf9e3b2ea426a3201ba2bf92e703d567b6ec0bec40f"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CsipSetCoordinator/CsipSetCoordinator.ino",
@@ -13151,7 +13151,7 @@
           "evidence": null
         }
       },
-      "sha256": "c2410e6c75bccb9c28e49ae1831a1e3da14177669d3ad327d0ee21daf2a8267a"
+      "sha256": "e083522b59a2a803b0aab9c52603b9bcb211c02c62abffc45387326e0357ac77"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/CsipSetMember/CsipSetMember.ino",
@@ -13191,7 +13191,7 @@
           "evidence": null
         }
       },
-      "sha256": "30fa3c6426a4cf98b2c36656c7e3a25e6317a47cb1db312ff525e91d9bc8a0a1"
+      "sha256": "32e22a62168b7c83d015601dde0251364442fc3c41ddd110cb3bde63a965a5e6"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/ExternalI2sSpeakerSink/ExternalI2sSpeakerSink.ino",
@@ -13230,7 +13230,7 @@
           "evidence": null
         }
       },
-      "sha256": "258925fad7980ee3ddfed969f56c0d2fc7dcc42ab7db8dba6687623abd7c4f98"
+      "sha256": "5c0b71dd9b138b6356bd88d4079079ec4ca625515bb4d061f406d3d1fe124bf3"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/ExternalPdmMicrophoneSource/ExternalPdmMicrophoneSource.ino",
@@ -13269,7 +13269,7 @@
           "evidence": null
         }
       },
-      "sha256": "344063b2a34c5a3b82a0036fa96479c0a1cdb851af00abb6d80f4f27eefd3572"
+      "sha256": "15bbfdd79e86dfa2e5cd10968dbb14dbe464485666df1fdd5139649d9440eed5"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/GamingAudioBroadcaster/GamingAudioBroadcaster.ino",
@@ -13309,7 +13309,7 @@
           "evidence": null
         }
       },
-      "sha256": "8d201d2c081aaa116f09ada91536ebe4a72fddba82be8cb0e873a7d69f53d303"
+      "sha256": "82e05eee82d56a025196b8d90e0fcaef49437dcfa6c83de00a02d6b6e570bdfc"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/GamingAudioGateway/GamingAudioGateway.ino",
@@ -13349,7 +13349,7 @@
           "evidence": null
         }
       },
-      "sha256": "93192209fdd5877be28d448e6c4aec0d2303a8a523e489f62b3bfb33d3ce1bb0"
+      "sha256": "b5f4f6bba91e3ff9e74a2debd7fe4e2c091a38b768f8d674925e4279a7d20b98"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/GamingAudioReceiver/GamingAudioReceiver.ino",
@@ -13389,7 +13389,7 @@
           "evidence": null
         }
       },
-      "sha256": "fd9e5b87fbcfafac02cc486a62ef2a9cd6215725f5ebb831c45e2df5b32e491a"
+      "sha256": "633a3b2bfe12836d175c20a48b7dc2d0942b3851b6767770315c3f60b84d110d"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/GamingAudioTerminal/GamingAudioTerminal.ino",
@@ -13429,7 +13429,7 @@
           "evidence": null
         }
       },
-      "sha256": "1eff683d6e76f404f0953d1c43923e763b72abf45a95cc5dc3201b5ee4822c97"
+      "sha256": "061aa824f549836c91663aed99b67ce77caced1a99341cc403485f61617c6ab0"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/HearingAccessClient/HearingAccessClient.ino",
@@ -13469,7 +13469,7 @@
           "evidence": null
         }
       },
-      "sha256": "452ae4927ec801c40dd22aff95653c7ce0ea82dff76fceebf012584b3ede03db"
+      "sha256": "39a2abaaea4eed3286dee162f40a3131063aa8e1b1a8da6d6dfbf0f9e33400a7"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/HearingAccessServer/HearingAccessServer.ino",
@@ -13509,7 +13509,7 @@
           "evidence": null
         }
       },
-      "sha256": "ded3037f153208de847dff725f56f391c4e7bea89467fd10df61ffbc09ae7e14"
+      "sha256": "6e69436071bcf405cf154f0a8b0bda9dd25d94337228fd5db5b06fab901e9257"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/Lc3SyntheticLoopback/Lc3SyntheticLoopback.ino",
@@ -13548,7 +13548,7 @@
           "evidence": null
         }
       },
-      "sha256": "0ceec440a0b45fa062529ab2ea57d7331068768f95dde67f31145d8d4c38305b"
+      "sha256": "843dea3e5ccfe8b5f35b4fcb52a57d4c8ac395868530fd7661a85f910b10ecea"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/MediaControlClient/MediaControlClient.ino",
@@ -13588,7 +13588,7 @@
           "evidence": null
         }
       },
-      "sha256": "eabdb9dc77047f278c10f4e8e7330eb2c9573fa8070c34ae45576ca24cbda21d"
+      "sha256": "4c40bdc4b58ecc662df62373cdb209890ab1b1402307a6efd17057a243fdb8c2"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/MediaControlPlayer/MediaControlPlayer.ino",
@@ -13628,7 +13628,7 @@
           "evidence": null
         }
       },
-      "sha256": "b6eb1af7144a51b359d4ebfe1a956ead71a663a6ba8f76087791f49c8e169064"
+      "sha256": "7aac71735f7e1724a0ed7e76de78de636cd74c489294223b2e056e3953601640"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/PublicAudioBroadcastSink/PublicAudioBroadcastSink.ino",
@@ -13668,7 +13668,7 @@
           "evidence": null
         }
       },
-      "sha256": "1029c901a6d44fc1e24a4f4d069b8fc7703d45733816b59351bd95de043f91fa"
+      "sha256": "abd347bec4aad1212e486b7ee63aa4e644cc8af35bf77ae827023f74dae531c2"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/PublicAudioBroadcastSource/PublicAudioBroadcastSource.ino",
@@ -13708,7 +13708,7 @@
           "evidence": null
         }
       },
-      "sha256": "46715d2fbd153f48665397160ec5b75bdc94862f6e97a5d74ca2647e00fbfc64"
+      "sha256": "ffba1ab5de2b6abd981e6e80ad8cdc3f791a7a0ca2830890be0f92a82be038b1"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/TelephonyMediaBroadcaster/TelephonyMediaBroadcaster.ino",
@@ -13748,7 +13748,7 @@
           "evidence": null
         }
       },
-      "sha256": "0338e17cd6fd48393ca8a11894886f49bad4298603554e31a98b18bb033d1e63"
+      "sha256": "261a117fb66c20681d81e90be95e76a28a4cb519f57ad75489e4dfa316c33ff4"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/TelephonyMediaGateway/TelephonyMediaGateway.ino",
@@ -13788,7 +13788,7 @@
           "evidence": null
         }
       },
-      "sha256": "a44a356c6b3904d5fa770716fcc6818fd5e13d14771ad3cdf5e23803b2e9b690"
+      "sha256": "a1d28a34e8bb929e287a3145be0e5db46fdb848c52ad6ed7e06727657678e2c6"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/TelephonyMediaReceiver/TelephonyMediaReceiver.ino",
@@ -13828,7 +13828,7 @@
           "evidence": null
         }
       },
-      "sha256": "a0181a6618ce2c6f91008d53deafc076228345a06fe12868decdc50d1619edf0"
+      "sha256": "f7ad06d9bc8aa3c45583b3db6aeebea5f21cfe45cea7d539069e88dbf7033dc9"
     },
     {
       "path": "libraries/NUCODE_BLE_Audio/examples/TelephonyMediaTerminal/TelephonyMediaTerminal.ino",
@@ -13868,7 +13868,7 @@
           "evidence": null
         }
       },
-      "sha256": "8c575b3c82091577eb86375393287cb8243933a8182a7f6ca3b4785fc1b4bbef"
+      "sha256": "256e56bdf1da09b156f8898370e7c8055473037ac9dc1e6819aa7e72ab9bb2f5"
     },
     {
       "path": "libraries/NUCODE_BLE_ChannelSounding/examples/RasInitiator/RasInitiator.ino",
@@ -13909,7 +13909,7 @@
           "evidence": null
         }
       },
-      "sha256": "80670f04740960f19686f1589a4bad469d239fbdcb36b269354a98041120ebc4"
+      "sha256": "40b15871618504033c8cb437c7c3b011d7c8792561a1c70901d5c6e5a705ae3c"
     },
     {
       "path": "libraries/NUCODE_BLE_ChannelSounding/examples/RasReflector/RasReflector.ino",
@@ -13950,7 +13950,7 @@
           "evidence": null
         }
       },
-      "sha256": "1757dbc056d255dbe0816cd766def57470a5eda8254d36d20e8203d1cbda5d46"
+      "sha256": "f24af92de8b5d0dd7c288169ae6cf66c013dc9dc0be217976258763ccef6116d"
     },
     {
       "path": "libraries/NUCODE_BLE_Companion/examples/AppleMediaClient/AppleMediaClient.ino",
@@ -13987,7 +13987,7 @@
           "evidence": null
         }
       },
-      "sha256": "7dceb96764bda689f2274404e9283f63559ca3e21936fa77bedfa1234a531d6b"
+      "sha256": "48e597da776d78bb168fcaaae4bdbb9df9768af581a346b277fbd88466ebfda5"
     },
     {
       "path": "libraries/NUCODE_BLE_Companion/examples/AppleNotificationClient/AppleNotificationClient.ino",
@@ -14024,7 +14024,7 @@
           "evidence": null
         }
       },
-      "sha256": "158a741cc3275164f0640e89a700dbb9e5804c327e7c4fa7b44dde7f65c97086"
+      "sha256": "4aea3dbcf77249546b6101ff7c33e4ca72592fe31c0916cb1dde305347e0e476"
     },
     {
       "path": "libraries/NUCODE_BLE_DFU/examples/SecureDfuPeripheral/SecureDfuPeripheral.ino",
@@ -14061,7 +14061,7 @@
           "evidence": null
         }
       },
-      "sha256": "7e8f75dcd53f13b51794211ad9921118bd3b522345bedab3b615512e33c5cf31"
+      "sha256": "9b6c7afc91d03e01deb91f3233c286585382e49373da6a013f8faa5aae524380"
     },
     {
       "path": "libraries/NUCODE_BLE_DirectionFinding/examples/ConnectedCteResponder/ConnectedCteResponder.ino",
@@ -14103,7 +14103,7 @@
           "evidence": null
         }
       },
-      "sha256": "c4da457e829b35c92431517673239657858f7e83d710dd3fbacfb79cbec938ce"
+      "sha256": "92ae2992b774b13e4bc1877685e4672533b3d224a5e2daa407540ec02538da00"
     },
     {
       "path": "libraries/NUCODE_BLE_DirectionFinding/examples/CteBeacon/CteBeacon.ino",
@@ -14143,7 +14143,7 @@
           "evidence": null
         }
       },
-      "sha256": "5fcef15ac6e4831eb26ce1da81b2a483505b4d2e881368e48c1fcaa03ed50da9"
+      "sha256": "aea099aa415e42ebcb57f9ebfa5c77be5f249c4a69c42d01fda25c00252f85d1"
     },
     {
       "path": "libraries/NUCODE_BLE_EATT/examples/EattCentral/EattCentral.ino",
@@ -14180,7 +14180,7 @@
           "evidence": null
         }
       },
-      "sha256": "4df99ab308fd3ef1345d63036ebcf902a4d0310d32014118523e17c5911c988c"
+      "sha256": "e2f4cf3b9004e520d0df30c95fcff77c92c8fd819e42b455db2b5bd3dfc197b2"
     },
     {
       "path": "libraries/NUCODE_BLE_EATT/examples/EattPeripheral/EattPeripheral.ino",
@@ -14217,7 +14217,7 @@
           "evidence": null
         }
       },
-      "sha256": "7cd39c9aa368d19f653e30608615a0fe7c58cecb08b857034c7898c4a9b62eb2"
+      "sha256": "1b9c4029dc69cd74c480e95d3e6a14432f19e0f87c5a23ad2fa47aa580e8408d"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/BISEncryptedReceiver/BISEncryptedReceiver.ino",
@@ -14257,7 +14257,7 @@
           "evidence": null
         }
       },
-      "sha256": "21a7a17f4bb276cbf190d26e5dadd463a7e9cb7a4c52ced83275de551f287b0d"
+      "sha256": "a2ad585153f720ef73e39e3fb65bfed5a0eb8501d4e3ecbd0e31b46a560fadd8"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/BISEncryptedSource/BISEncryptedSource.ino",
@@ -14297,7 +14297,7 @@
           "evidence": null
         }
       },
-      "sha256": "26fbe1aeccf8a8c31a99270ba21d6d25f06f462ea2defe75a5d9bf0166d4f9c0"
+      "sha256": "909b33527f943384c13981983a74e143547900a56a0458d913b800629985caf6"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/BISReceiver/BISReceiver.ino",
@@ -14337,7 +14337,7 @@
           "evidence": null
         }
       },
-      "sha256": "4f30def8d409ead07368ac6d6ddaf2ed61dd67ad90feb1da90be6d6309def55e"
+      "sha256": "39bdb78dcbd48081edb81d14898983bd544a2e127b58b1e76262dea3cd4625ff"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/BISSource/BISSource.ino",
@@ -14377,7 +14377,7 @@
           "evidence": null
         }
       },
-      "sha256": "9251b58119c04ff22d0d8c26a69d8d7351b981ffac1dba03483c2cec0c8997b5"
+      "sha256": "6c691775cc91dff87040a53e2756b0c4a6d810b467b9401557f5fbbf0f041ee7"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/BISTimeReceiver/BISTimeReceiver.ino",
@@ -14417,7 +14417,7 @@
           "evidence": null
         }
       },
-      "sha256": "cc868934194a6335c5bb8348c3747c9fe9789d92c1cc5e5c5a9a3be938b777c1"
+      "sha256": "2ebd6ad911c911b3c7c8a1210fcb9b87c4d39ff402f285b8e2efde7af23b9e07"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/BISTimeSource/BISTimeSource.ino",
@@ -14457,7 +14457,7 @@
           "evidence": null
         }
       },
-      "sha256": "7e95d0d7a49b574da5f2c20e84576492ff1be10cf5a38891faff33c46ee65189"
+      "sha256": "e558fe306e588853ab8b6d9ed2d9578a7245bb72bad8e4088b481d9d6326550b"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/CISCentral/CISCentral.ino",
@@ -14497,7 +14497,7 @@
           "evidence": null
         }
       },
-      "sha256": "8083180d12acbf01fd08422faef874ba703da1ca48f2780364634002465b1a43"
+      "sha256": "b4f446f4dd40d4dd7b50c0f98afd196299bd4ade9dc97e36f34fa32b8e833557"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/CISPeripheral/CISPeripheral.ino",
@@ -14537,7 +14537,7 @@
           "evidence": null
         }
       },
-      "sha256": "6cb005ae844b5956a95080e3568ae40b787dd7239e34c2b57727a529db0827ed"
+      "sha256": "062efec53dfc2e9af191173905a7ad3fe2ab47002b14589e16874cee44f00320"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/CISToBISBridge/CISToBISBridge.ino",
@@ -14577,7 +14577,7 @@
           "evidence": null
         }
       },
-      "sha256": "f2d794744a1a1c18b4b05afad47f2ebe66c9c4c5c254c15bbeb7e52c1320e0c2"
+      "sha256": "9ef1377f6c76cb64543e7c490a1f37410b9f5dc8dd71f11ae1d2c558a83e182b"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/CISToBISPeer/CISToBISPeer.ino",
@@ -14617,7 +14617,7 @@
           "evidence": null
         }
       },
-      "sha256": "2e8d9aaca04b650d4cffa9e92d0355870e1d0fcd418a2ca9b184eeb4c42b9a1b"
+      "sha256": "25329b25b695656e282d9ea091db768891285d408de131069bd2b1445ca073d1"
     },
     {
       "path": "libraries/NUCODE_BLE_ISO/examples/CISToBISReceiver/CISToBISReceiver.ino",
@@ -14657,7 +14657,7 @@
           "evidence": null
         }
       },
-      "sha256": "b26790f77c217e8618d9a8e3f839f81318cbd75cb903dec1f971ee5ba192ee49"
+      "sha256": "55b322ea37cb92c226c449ad936f2364e0371fb545a9396cf7ba843675ac4e02"
     },
     {
       "path": "libraries/NUCODE_BLE_LegacySigning/examples/LegacySignedWriteCentral/LegacySignedWriteCentral.ino",
@@ -14694,7 +14694,7 @@
           "evidence": null
         }
       },
-      "sha256": "b37b2294bfa3cf98c5fb779e447baa5a329a50fe5f0bd922d4c466bad34b1f29"
+      "sha256": "aa96f216d6dfe094b88ebe3893fd890ce275d5a99ec74a007fd31a47a3b78490"
     },
     {
       "path": "libraries/NUCODE_BLE_LegacySigning/examples/LegacySignedWritePeripheral/LegacySignedWritePeripheral.ino",
@@ -14731,7 +14731,7 @@
           "evidence": null
         }
       },
-      "sha256": "73ae1cec5fa9e818909c445becf271cfabf78cf3ad7ff384d5f1a73d9e120812"
+      "sha256": "5f637b72d78bad51085864ad7e70ffd30adab579d4ed1aa29f3374eb41405dfc"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshFriend/MeshFriend.ino",
@@ -14770,7 +14770,7 @@
           "evidence": null
         }
       },
-      "sha256": "dae0055c463f0eda7dc41c51ed0264ff8c05f7c4a4c61a8d5de15244294cc1f9"
+      "sha256": "3edefab303c7157b5331146c7bf5c56bbd9a0773299a48804ca3d91bff8fcd91"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshHealth/MeshHealth.ino",
@@ -14809,7 +14809,7 @@
           "evidence": null
         }
       },
-      "sha256": "d95ea006ec1e8f5ef7201663f91cb977b4ad5555dd61c5a191f7fb9fd840bc9b"
+      "sha256": "39cff2136f44fab8e7f23c8058067a2e45a7f0fbf7306a939a634dcfa97cb6de"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshLevel/MeshLevel.ino",
@@ -14848,7 +14848,7 @@
           "evidence": null
         }
       },
-      "sha256": "762665548a8c3969465c836ac8dcca8722f6539170ba5c698a2f765e4e5428d9"
+      "sha256": "8512a3d8b20471da6528446d13b1c7d3b70ff422c124e346a06085f7709b43fb"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshLight/MeshLight.ino",
@@ -14887,7 +14887,7 @@
           "evidence": null
         }
       },
-      "sha256": "8e9eebdf290618f9ec50ec55a324818a85c059ec2d2b2b016eb280404c8c7adf"
+      "sha256": "a628aefd9854f3d8f1b3b308d68c2d8c78d9c02b0a756802b725debb71dbb331"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshLowPowerNode/MeshLowPowerNode.ino",
@@ -14926,7 +14926,7 @@
           "evidence": null
         }
       },
-      "sha256": "8d9d4510b4c9d5fe22ea329b9841d753a6e4c2ae2136fe0d0cf9b8106832d6aa"
+      "sha256": "71a2a5a577e3b9a8d0615009cbbd70588c63628d24bd795bb529eb95c7d3b1b2"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshNode/MeshNode.ino",
@@ -14965,7 +14965,7 @@
           "evidence": null
         }
       },
-      "sha256": "208cb54cd2cb59ea9b30a79d9a95f0ca2de1656a271caeb633ce92cd0b78a9d6"
+      "sha256": "16c8b9ca56134921fba331f1e6b1324f4fae9b6bac54cb74e02b688291724da8"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshOnOff/MeshOnOff.ino",
@@ -15004,7 +15004,7 @@
           "evidence": null
         }
       },
-      "sha256": "536ee5116af63fddae903314fe4147e2979d916fe93f7a98d41827eb97285aa3"
+      "sha256": "2c708b9fe31d6ff54328cd79468613dfdcf5e89041ef080681e25090927228d7"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshProvisioner/MeshProvisioner.ino",
@@ -15044,7 +15044,7 @@
           "evidence": null
         }
       },
-      "sha256": "80aab5de41476c3573b6b5e316391dbe5dfb1b0b0001fdf26677d3d086dfae72"
+      "sha256": "f0d74f3ff2898dda07cb2e28eef6ae5e6f849d6d94b3195f8ff4108d9c53924a"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshProxy/MeshProxy.ino",
@@ -15083,7 +15083,7 @@
           "evidence": null
         }
       },
-      "sha256": "dcd1cf38b2befff969cafcf757845004775bf8ee8f2bb589b7d35bcdbc8e1fd4"
+      "sha256": "11af4bdfbe8f7618558f6725a515ae49b448001b74e9ae5bf25eda4327a9c9d2"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshRelay/MeshRelay.ino",
@@ -15122,7 +15122,7 @@
           "evidence": null
         }
       },
-      "sha256": "ed9882db59fe6ca1c32bbe6df7dc6f08ac330e6d5428aa7e52fa64f623c62dd8"
+      "sha256": "2e834cbbf1c34681235d843a4bc9850120f3043d64a3777e7f9bcf23b640f70e"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshSensor/MeshSensor.ino",
@@ -15161,7 +15161,7 @@
           "evidence": null
         }
       },
-      "sha256": "b0f5c252e39b6598fb29e5a59f0f818422fe925ed758b7a7512e42b467da4744"
+      "sha256": "b39173be17bcf154642b3499af209987b35bcadd8e04f641dc3629b474d6cf9b"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh/examples/MeshTimeSceneScheduler/MeshTimeSceneScheduler.ino",
@@ -15200,7 +15200,7 @@
           "evidence": null
         }
       },
-      "sha256": "e536aa5b4fc4546a3e43ff588265b33f501fd535a076a686620293da7fa674fd"
+      "sha256": "64b979524b4de32834d466ba63ea06b0fabac39e70ecab5baefd5aa0cb6a9d8e"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshLargeCompositionDataClient/MeshLargeCompositionDataClient.ino",
@@ -15239,7 +15239,7 @@
           "evidence": null
         }
       },
-      "sha256": "c81c449d84befcb7472736de3e45698d912ec0c2b49e89acf865505601b06724"
+      "sha256": "ee738c28267361d9adf815b91d8dce4c52a902d9bde8972c294db5a996875f0f"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshLargeCompositionDataServer/MeshLargeCompositionDataServer.ino",
@@ -15278,7 +15278,7 @@
           "evidence": null
         }
       },
-      "sha256": "4c6d2203bf123217b8c9520da950e6f7931913c5bc5224440205e45245b949a5"
+      "sha256": "1dfa7ac6319d9a7ed68349af8f8e6081c9b1547aecf8d79106d901a34cc1bad7"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshOnDemandPrivateProxy/MeshOnDemandPrivateProxy.ino",
@@ -15317,7 +15317,7 @@
           "evidence": null
         }
       },
-      "sha256": "0fee94405851a877836c9e9183b5cc043996af236f26334d7c76ba94b20426d9"
+      "sha256": "fabe963aba9b7c28212a5065a74993d6f21706026c7c09d0658c70bcd82d1d5e"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshOpcodeAggregatorClient/MeshOpcodeAggregatorClient.ino",
@@ -15356,7 +15356,7 @@
           "evidence": null
         }
       },
-      "sha256": "2b7b8ea5e5b79aa6a6da102fb2e6be1d2b4c56b5f5cf48241f9696186cfa16a8"
+      "sha256": "f845b0b3b65efbb22cdd023b6cb15c82d3b59fd2c6415edccfc82848fb982614"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshOpcodeAggregatorServer/MeshOpcodeAggregatorServer.ino",
@@ -15395,7 +15395,7 @@
           "evidence": null
         }
       },
-      "sha256": "fbe96be84c929ec4514ae92514a15fe134a4b1e8a39ef978ef662d987be2f693"
+      "sha256": "2e6d93ca7bbe4e02e5cbc67cc2d2bb224265d0d5188ccb1c167f75f349e4cb67"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshPrivateBeaconClient/MeshPrivateBeaconClient.ino",
@@ -15434,7 +15434,7 @@
           "evidence": null
         }
       },
-      "sha256": "aa39d6b08eebcfd7676eede613ef281b2ff54e90aa69470f9109d6252af71b34"
+      "sha256": "f62703c3d0a1e057347926936d06de6ec9b03d6c2a0aae3c9518331305e245f9"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshPrivateBeaconServer/MeshPrivateBeaconServer.ino",
@@ -15473,7 +15473,7 @@
           "evidence": null
         }
       },
-      "sha256": "8e49e212a213e111d5d320343b7c1b87a60079fe634ebaa719ffbf27090a83d8"
+      "sha256": "de29226dbaaa819b9cde73bd8480d7167d14e5c92b786eb56780953253705a2b"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshProxySolicitation/MeshProxySolicitation.ino",
@@ -15512,7 +15512,7 @@
           "evidence": null
         }
       },
-      "sha256": "4c0845a49ba3ee005f3ae9da5039a1ef89849fbc80e68f1422ba272624a5b520"
+      "sha256": "a04a0532c4110190a4f185d2001135b466df56e00d6849a27d3668534e863a55"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshRemoteProvisioner/MeshRemoteProvisioner.ino",
@@ -15551,7 +15551,7 @@
           "evidence": null
         }
       },
-      "sha256": "5053d731e765bf8d9a1e0a4252a1d153948779eb0afb5afad31bd0161508073f"
+      "sha256": "daa00b9440bd33cd1a9c6024e9f4362c1ae986e70e3067987c88f198b0f00be6"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshRemoteProvisioningServer/MeshRemoteProvisioningServer.ino",
@@ -15590,7 +15590,7 @@
           "evidence": null
         }
       },
-      "sha256": "38e13467305bee42595790fcb46e4be96add41a0693b5b885d9adf53f53ded22"
+      "sha256": "54bb6e1f40e8a6d05d2d127ba508a37cda9dbd06500b7e6f882640bec30cbbde"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshSarConfigurationClient/MeshSarConfigurationClient.ino",
@@ -15629,7 +15629,7 @@
           "evidence": null
         }
       },
-      "sha256": "f8a628f8ee236acba27e9df909a97acc6c2d11a6f6b7547402482df87942921d"
+      "sha256": "22126ab053ed454266bad6aa24d155f389f952d7f56060d5e7f94511e3f2b34c"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshSarConfigurationServer/MeshSarConfigurationServer.ino",
@@ -15668,7 +15668,7 @@
           "evidence": null
         }
       },
-      "sha256": "6c7ebe2e3a9f95d09f9e7885ee41420e4f99e74bec014482a036555280b5bba5"
+      "sha256": "1b8dd3657a3b135902835372ba011e5ef4774b9812c24d11afde7ead85b435d7"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Management/examples/MeshSubnetBridge/MeshSubnetBridge.ino",
@@ -15707,7 +15707,7 @@
           "evidence": null
         }
       },
-      "sha256": "46cdfaf1b131f1f8265595b2ab97d18327e256047c0dc848d0bb94e26768a279"
+      "sha256": "47f59ee06f1c7d5321459277e80af9d7b67e88efdc4312e56d53c39739428d0c"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Update/examples/MeshBlobClient/MeshBlobClient.ino",
@@ -15746,7 +15746,7 @@
           "evidence": null
         }
       },
-      "sha256": "a85e897f0097011fa34f0f1f35944168e7ea042a41e94e26c775fa796a82f88a"
+      "sha256": "f4aa3ecbb7d47626cd2c21a527a7573c39476e7da8d1ad82f0b538dafd978012"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Update/examples/MeshBlobServer/MeshBlobServer.ino",
@@ -15785,7 +15785,7 @@
           "evidence": null
         }
       },
-      "sha256": "0e4be5e9566d961d7eb4bc74c50a6d50eab73cad03da50031b8ae04d878dfa1e"
+      "sha256": "a917c8bc940c0ecd2836105da681538540592c7bc07d4c1a5bcb80b8c8542043"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Update/examples/MeshDfuTarget/MeshDfuTarget.ino",
@@ -15824,7 +15824,7 @@
           "evidence": null
         }
       },
-      "sha256": "4759c5d15819200251e658707529197e10359b54b1ddafdeb55b218fcd3f5c1b"
+      "sha256": "0be58104af12129b674f611365c53d72f0a1196e1545191cf367d46e1238ab7f"
     },
     {
       "path": "libraries/NUCODE_BLE_Mesh_Update/examples/MeshFirmwareDistributor/MeshFirmwareDistributor.ino",
@@ -15863,7 +15863,7 @@
           "evidence": null
         }
       },
-      "sha256": "4db3b3b2c2e76abada31b082f5148d7c733568ba4dc078f16e0bd251c3e5c049"
+      "sha256": "bab6178c25c035ce75db98dbfb4cb2c87583ce3deec18b9898c7eb1ff61030d5"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/AlertSensor/AlertSensor.ino",
@@ -15900,7 +15900,7 @@
           "evidence": null
         }
       },
-      "sha256": "06a5c92a587d9e303b1eeb3f57a742ff2ae95652152f8f518641dce7a6d0837c"
+      "sha256": "4857c3df7ede660f9bf7ff89ac93caf73eb8b402472f31a525294b7befa12f4c"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/BondManagement/BondManagement.ino",
@@ -15937,7 +15937,7 @@
           "evidence": null
         }
       },
-      "sha256": "297d9bb4067de01c61a2e97b4e480423e10f0fa7524f071d61d63077f2cc782d"
+      "sha256": "4a6146131fbc8ed1e177d8166483601c1e964a0fb3b9917e1f4565dbe10b137e"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/GlucoseSensor/GlucoseSensor.ino",
@@ -15976,7 +15976,7 @@
           "evidence": null
         }
       },
-      "sha256": "7f4dc3cfcbd2bc4fbb62b647fb442d90c845180e9580e6d4f80425dfe5acb5f0"
+      "sha256": "547e0cb1a0bab37b1027cf29090c741d3c7443d202cb37317f403c5bdf4e2db9"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/ObjectClient/ObjectClient.ino",
@@ -16015,7 +16015,7 @@
           "evidence": null
         }
       },
-      "sha256": "50189b497bd92c7c8b04a9e513946358317b80cc968103bc913e3dfd4380c9d1"
+      "sha256": "929f32ccbd9f91af44f632a4c9f12f1d4743b3d4e0c6efd9580ba2788727c5dc"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/ObjectServer/ObjectServer.ino",
@@ -16054,7 +16054,7 @@
           "evidence": null
         }
       },
-      "sha256": "86a7952cd9526854e1606da3ccb8407be42a00dbadc2c65082c63607662ff432"
+      "sha256": "ef958502379f6df651f19fecb0e9a4e91ed5b28cbfb3056b850263d31d7ef6c0"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/StandardCollector/StandardCollector.ino",
@@ -16091,7 +16091,7 @@
           "evidence": null
         }
       },
-      "sha256": "3f84737a2aae83f6425043c7133ed813f1b5901dab68bfa0aa97134567e4244e"
+      "sha256": "f52d92d33c2a7cda31fdfc00e658b4ede9990b4c9e0e812a355fc91baedaccb8"
     },
     {
       "path": "libraries/NUCODE_BLE_Profiles/examples/StandardSensor/StandardSensor.ino",
@@ -16128,7 +16128,7 @@
           "evidence": null
         }
       },
-      "sha256": "424f3c327f347c56abd096f09236a34f9c59f205f52c79297f9a66d59327856b"
+      "sha256": "25439002ab8e5b228ce8d64bdcc57b561668edef3ab5240939c631fc6b159b2c"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/EnvironmentalSensing/EnvironmentalSensing.ino",
@@ -16165,7 +16165,7 @@
           "evidence": null
         }
       },
-      "sha256": "9e3640899171f23d46f012653c844e6af65b4e9e5a3274b7b6b5b851eb597f72"
+      "sha256": "6a7e78562b8b2e87dfe72dedb1f586afaa08b43407bbe3dd27341767f8c8d978"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/GattCacheCentral/GattCacheCentral.ino",
@@ -16202,7 +16202,7 @@
           "evidence": null
         }
       },
-      "sha256": "b8c576e6be9f1afb8689da6b85f1bd808bdd21614932ec247fa043554fb16bfa"
+      "sha256": "22ed0ef05289ca30c4080924ca28748127164babb27206ff535eb5a09afd9651"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/GattCachePeripheral/GattCachePeripheral.ino",
@@ -16239,7 +16239,7 @@
           "evidence": null
         }
       },
-      "sha256": "b1bb0b9d3ac4e41131c8440724bba8670ef31c1e5960c0b136b45c40a3e2eb20"
+      "sha256": "410ef02259eef45730f31dcc0b1b2c6e533286f5d1d5ae680c221bc71fcad190"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/HeartRate/HeartRate.ino",
@@ -16276,7 +16276,7 @@
           "evidence": null
         }
       },
-      "sha256": "2225063ddb114d38343b1878523a0f5be3d68deb894a9fb0f4c59618f5df2992"
+      "sha256": "697f2d5cf6dba87f7e3442fd20bcca92b34f921d1af17d36d0f51c5f1aaeed48"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/SecureConsumerControl/SecureConsumerControl.ino",
@@ -16313,7 +16313,7 @@
           "evidence": null
         }
       },
-      "sha256": "eb735f1961db66d9dafcfe8f597bdede02928bc4c9ec858ab7be1779fab3c4da"
+      "sha256": "d7cceb978c88a56c33c22887318fe48d979dee84e56aafe2ea648af6e15f4e94"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/SecureKeyboard/SecureKeyboard.ino",
@@ -16350,7 +16350,7 @@
           "evidence": null
         }
       },
-      "sha256": "0459bd432d5680453f3d30839dce51d5b960428fcc64dd7f19de4ab0bb9214bd"
+      "sha256": "cabf514ca67c2ee386d4749502c2c9414215ffa22b647de65c782ffdbbcc4703"
     },
     {
       "path": "libraries/NUCODE_BLE_Security/examples/SecureMouse/SecureMouse.ino",
@@ -16387,7 +16387,7 @@
           "evidence": null
         }
       },
-      "sha256": "858ec02a264043d832aa459d238c4674249f7290f797dc0ca6be587a3537fba7"
+      "sha256": "5915ea0e3433ce08c1aa2b21cf38793a1f4559c449e6e7241c9050e3ccba1489"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/AnalogChannels/AnalogChannels.ino",
@@ -16424,7 +16424,7 @@
           "evidence": null
         }
       },
-      "sha256": "26f10bf31b36384ebef3f9a73a55519530aaa5e7b0f3ac50e007b48fbde7d074"
+      "sha256": "af1936b13d495e222f348e47159fe5a9ed0325da89225ac782cad77796544f07"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/AnalogReadA0/AnalogReadA0.ino",
@@ -16461,7 +16461,7 @@
           "evidence": null
         }
       },
-      "sha256": "37a10dec8714f913552f5dc51997b572842db6956199d3917d00865ed69c65f2"
+      "sha256": "ebeba07d918fe963a01e5ea9954525335853f4410a57f995914998bdb1034b21"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/AnalogResolution/AnalogResolution.ino",
@@ -16498,7 +16498,7 @@
           "evidence": null
         }
       },
-      "sha256": "a73f6f000614d90f7dbc0329247d3db3118d883f8984cae69fedc98058d9f623"
+      "sha256": "e9292bd98f7858b706dda6f84ab36e2f5d7a34faae9d49e61275065308db660b"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
@@ -16535,7 +16535,7 @@
           "evidence": null
         }
       },
-      "sha256": "adc851ebd610daef90f4c2e68824a6bac6d2dc1604a47d9c0260b383cfdb627d"
+      "sha256": "9cb1f3fe60bb2a5d3412ff985b4714b23268c1668f993f0288b38db76632a0d4"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/BoardInfo/BoardInfo.ino",
@@ -16572,7 +16572,7 @@
           "evidence": null
         }
       },
-      "sha256": "7948c655218db92bb8c380bd993d2f6e93d5a0c239760d9f3f707fc106db5184"
+      "sha256": "70d30413838f5b35c1013458608d625dac23b9e0257e7f053ed540413d7e2b81"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/CounterAlarm/CounterAlarm.ino",
@@ -16609,7 +16609,7 @@
           "evidence": null
         }
       },
-      "sha256": "4ee6b2261d1b239eecdbaa850cae157e67f9d70845afc1afe9205bd5213ab20c"
+      "sha256": "c7c4fa539b498e7d480c4174b3158e1971d7633a5932e238a98df30a19b85261"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/DynamicPWM/DynamicPWM.ino",
@@ -16646,7 +16646,7 @@
           "evidence": null
         }
       },
-      "sha256": "922f15114d2da10f692c669d70e6943825a7318314621a82d72c64bdbe4a8361"
+      "sha256": "c25065839cda6a51b6bab5f240bff7357a38dbdd1d654e436563022d652f0e93"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/InterruptButton/InterruptButton.ino",
@@ -16683,7 +16683,7 @@
           "evidence": null
         }
       },
-      "sha256": "fee7430faae423a96a48b7e1b9930a9d0f277a10b04307838c9a225b02a79575"
+      "sha256": "9f325f7fbfdb58b239c33da07338856ce38130f039d0d8d413321d03a95a4019"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/PWMFade/PWMFade.ino",
@@ -16720,7 +16720,7 @@
           "evidence": null
         }
       },
-      "sha256": "69eb4b143cd514f7b392434dc7ccd098fc270dc8ff9f50056db832304a552c67"
+      "sha256": "7279d0c98397b5ed879635653ae6176317cad8e2a50664f299b9c36ef7daba3a"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/Serial1RuntimePins/Serial1RuntimePins.ino",
@@ -16757,7 +16757,7 @@
           "evidence": null
         }
       },
-      "sha256": "075ea4e6730b89e496a518c0587f2c49075d486aeb03ccc998755394b6e2d2ca"
+      "sha256": "e6ce5b2eac7acc4bba61c087554652684a6a18cccfa309260846ee4de94dfaf7"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/SerialEcho/SerialEcho.ino",
@@ -16794,7 +16794,7 @@
           "evidence": null
         }
       },
-      "sha256": "4f4a9013ccb18d3eda8d8e12c3899f00460c57bf4923a33af9ddeb329b9b07f3"
+      "sha256": "370dd1ccf5eb6144883363f2fd2cc11ff525e2b53735da0beb78e4109ef7b3ac"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino",
@@ -16831,7 +16831,7 @@
           "evidence": null
         }
       },
-      "sha256": "901d7cec37f3899d193ddc80741bab5fe6aca0a8c0a4b3e3582f6a51ebb0e17a"
+      "sha256": "4cebbb9304e9426423171239db59d6a32a3745adc78b5ce247ed45f63791c009"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/SPI00RuntimePins/SPI00RuntimePins.ino",
@@ -16868,7 +16868,7 @@
           "evidence": null
         }
       },
-      "sha256": "088d7f1380bf9227804f592ebd50053e84583428efd176252c3e6dc62671c3e2"
+      "sha256": "3a69898841f3c88981c72265c4886b7b593ef6700925736eacf2fb0fc1038ce0"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/SystemOffWake/SystemOffWake.ino",
@@ -16905,7 +16905,7 @@
           "evidence": null
         }
       },
-      "sha256": "31d2cada88ed596c83cae552d160bd797cb6ee2566f29d9df7e53fc12eb09287"
+      "sha256": "47c89727634290667333299a3d9eb18ef58265429d69fdfe1bc9f87222c0157b"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/ToneOutput/ToneOutput.ino",
@@ -16942,7 +16942,7 @@
           "evidence": null
         }
       },
-      "sha256": "4f09c87a621e45271cba1c5d451b141d0fa94bafc64d968fbf1cf1f2874ffe8a"
+      "sha256": "0cd133315f8c9fa1d3aa587070e8b68d04784b3e33102191b9163912ffa2f7bc"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/WatchdogBasic/WatchdogBasic.ino",
@@ -16979,7 +16979,7 @@
           "evidence": null
         }
       },
-      "sha256": "2405e850f88430818b4035d24c06f4dd5b4912a0175b2917eacc3c7974cfe666"
+      "sha256": "48893479d37252ba60f505767047f653dbcded3a250d5838dd5ec12180073076"
     },
     {
       "path": "libraries/NUCODE_NU54DK/examples/WireRuntimePins/WireRuntimePins.ino",
@@ -17016,7 +17016,7 @@
           "evidence": null
         }
       },
-      "sha256": "a52f8c2ddac1bee5d3b59f2fa358e0a03b241f4a64d9d1a00d258afbae8ef81b"
+      "sha256": "b7162e613c2cea7c5eb7077e0cba97ba57749d0c4211874e63d7db61a731579c"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/AdcContinuousDma/AdcContinuousDma.ino",
@@ -17055,7 +17055,7 @@
           "evidence": null
         }
       },
-      "sha256": "90c2a625dfa69da1a5ff4ef5782fddf8464dec060c2a7229e7520cea430202ee"
+      "sha256": "57ab5ddc5777926493b48327d723dbaa502fba3ab0726d7d940e2ab44c674642"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/FabricCapabilities/FabricCapabilities.ino",
@@ -17092,7 +17092,7 @@
           "evidence": null
         }
       },
-      "sha256": "5cc7a3bd009f0a1ae649c6d8edcbbc616ec38853dbd773ae196f031d208a9b75"
+      "sha256": "bc645dab58d2d940c61dca918f987990eaffe2ada98f978868de7341f62ffe24"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/PwmSequencePlayback/PwmSequencePlayback.ino",
@@ -17131,7 +17131,7 @@
           "evidence": null
         }
       },
-      "sha256": "2b93e0723978c24cc2cbbb9f48d17e84ea47f1945b772c4387f94dad6ffd5e3c"
+      "sha256": "30ea80af8cecc4469fffd4ee2f19c30ddd4a2fc6b467cfe1f73849341f68e97c"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/ResourceConflictDemo/ResourceConflictDemo.ino",
@@ -17170,7 +17170,7 @@
           "evidence": null
         }
       },
-      "sha256": "6a9e2279e536f7c28ce8bb130c3f334ab05bf9f2d10f52a02c60d8806bfdacdc"
+      "sha256": "2b0bf29ad9cbcb5ea611454dcb340554331e2344d14cab00268e24bb37199d91"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/SpiAsyncLoopback/SpiAsyncLoopback.ino",
@@ -17209,7 +17209,7 @@
           "evidence": null
         }
       },
-      "sha256": "9c9391a45503913a48b13906663843174b97eb69ac0977961e499eff6aec739b"
+      "sha256": "b7bd866d90cda0109ea5f85ff64f7035e6fde96b1245332bf6eff8f785156778"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/TwisTargetDoubleBuffer/TwisTargetDoubleBuffer.ino",
@@ -17248,7 +17248,7 @@
           "evidence": null
         }
       },
-      "sha256": "7500144032b58725d9d88e8ee84a5653c439fc6d32ce79eaf7e2d0230803668e"
+      "sha256": "b1ff9120376271320f12fb071362e17f724b54cdd9749d71f2ae606c2490a3ff"
     },
     {
       "path": "libraries/NUCODE_Peripheral_Fabric/examples/UarteAsyncEcho/UarteAsyncEcho.ino",
@@ -17287,7 +17287,7 @@
           "evidence": null
         }
       },
-      "sha256": "9382d28ae5089e9b6db983fb7b2978801aad5bb5d6771a04abd31de9c06542a0"
+      "sha256": "6dea31a05e162144382596407e98ef96d44bd247379f0b7c6943abc42300d9a6"
     },
     {
       "path": "libraries/NUCODE_Radio_Coexistence/examples/Ble154Coexistence/Ble154Coexistence.ino",
@@ -17326,7 +17326,7 @@
           "evidence": null
         }
       },
-      "sha256": "f103f63b66bc687667d012fa8d4301cb083ba4da429c371b0a556da4aced048c"
+      "sha256": "94480dccd96218266486fb39448a9264a82cf8a082037e7c4153087471c44297"
     },
     {
       "path": "libraries/NUCODE_Radio_Coexistence/examples/BleEsbCoexistence/BleEsbCoexistence.ino",
@@ -17365,7 +17365,7 @@
           "evidence": null
         }
       },
-      "sha256": "1da6352392c419f0b529a2ce373d6beaa041c979e0d816bb689150ecd536104a"
+      "sha256": "2bd941613b4fc3618e32f65af861b27a30d544b7515bf8afe8ec94aa2c0a66e1"
     },
     {
       "path": "libraries/NUCODE_Radio_Coexistence/examples/BleMeshCoexistence/BleMeshCoexistence.ino",
@@ -17404,7 +17404,7 @@
           "evidence": null
         }
       },
-      "sha256": "fa302576018edfe048d1c9952c95ed4e7c576278c82aa612edad3056502a8377"
+      "sha256": "edcd47f82cb4606af4dca7c82e250722b3eeac9c3c7c720275c46101fcf184e8"
     },
     {
       "path": "libraries/NUCODE_Radio_Coexistence/examples/RadioCoexistenceOneWire/RadioCoexistenceOneWire.ino",
@@ -17443,7 +17443,7 @@
           "evidence": null
         }
       },
-      "sha256": "19cc7347755630c0fca424440df209c5dfce56ecdc131b0c55902c0e3448afeb"
+      "sha256": "717492131b99296437245af7e661872fc77f3996547aa4c8e832fbe16fda20e2"
     },
     {
       "path": "libraries/NUCODE_Radio_ESB/examples/EsbPrx/EsbPrx.ino",
@@ -17482,7 +17482,7 @@
           "evidence": null
         }
       },
-      "sha256": "f7505c25ae08e994f340a7d8d9dc20628a5adb31e2fef43bca861894f72a9f83"
+      "sha256": "6527cdac87a25cd143aa2cb0768123c734f2d747711e712ffeb13b2dad161b24"
     },
     {
       "path": "libraries/NUCODE_Radio_ESB/examples/EsbPtx/EsbPtx.ino",
@@ -17521,7 +17521,7 @@
           "evidence": null
         }
       },
-      "sha256": "3a77c6499cc368bac0ee85a24d8bff23fd80284e782a8fa32732180a60e30976"
+      "sha256": "2af96e14a418144189d8b55e6720207c5c94ab5df5f18530963621e6c142f2bf"
     },
     {
       "path": "libraries/NUCODE_Radio_IEEE802154/examples/Radio154Receiver/Radio154Receiver.ino",
@@ -17560,7 +17560,7 @@
           "evidence": null
         }
       },
-      "sha256": "fa5c14cec81f8fe89b50546ebf50052746a29ac3cd6bc2c3864e2b85e701d793"
+      "sha256": "841f9d8835b2c86211246fcca4b17fd74831e42fbd7bf2c55a215e5dfafdff3c"
     },
     {
       "path": "libraries/NUCODE_Radio_IEEE802154/examples/Radio154Transmitter/Radio154Transmitter.ino",
@@ -17599,7 +17599,7 @@
           "evidence": null
         }
       },
-      "sha256": "cbcef4a7cda1244c441d8397102d58839a82b41e6dcca44857580d7df53572c0"
+      "sha256": "49191bd03ce4359f4fe8ac1893dfd6694353307fe923d2e8a3a392992f3cd0c5"
     },
     {
       "path": "libraries/Servo/examples/Sweep/Sweep.ino",
@@ -17636,7 +17636,7 @@
           "evidence": null
         }
       },
-      "sha256": "2f97d843416f99f293317cca1dab2f53da618bb94dc06ce3680fe15fa55ddb65"
+      "sha256": "87b4087fd06cf6acbe413353c62e8489c5299f4a38983e722f7a027ed436031b"
     },
     {
       "path": "libraries/SPI/examples/SPITransaction/SPITransaction.ino",
@@ -17673,7 +17673,7 @@
           "evidence": null
         }
       },
-      "sha256": "efeaa683bc4359dcd994ebd19897aabe04edcfecc457d9db5515f58a5c60af12"
+      "sha256": "e25b03805f7c75fd3049afa2c2c6567e0500932a9bab783234cfea5c126b0d7f"
     },
     {
       "path": "libraries/Wire/examples/WirePmicId/WirePmicId.ino",
@@ -17710,7 +17710,7 @@
           "evidence": null
         }
       },
-      "sha256": "328100ff246ceafdd0cb279581d4f707e64b62017e30328b920f1a0188698487"
+      "sha256": "483fd02620939696c7d56900b025a16fec127dfadce888e223a8600ccc1fbb95"
     }
   ],
   "sig_service_source": {

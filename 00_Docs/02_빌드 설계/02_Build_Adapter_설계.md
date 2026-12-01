@@ -16,7 +16,7 @@ Build Adapter는 Arduino의 전처리·library discovery lifecycle을 보존하�
 본문의 기본 계약은 stable v0.5.0이며 §4.1·§4.2의 확장을 포함한다.
 패키지별 현재 상태와 설치 경로는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md)를 따른다.
 
-후속 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.1 전체 SDK 전환 전용이다. 기존 recipe·profile·예제의
+후속 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.2 전체 SDK 전환 전용이다. 기존 recipe·profile·예제의
 호환성과 build/cache/package 정합화를 검증하며 신규 기능이나 M36의 layout·transport 확장은 포함하지 않는다.
 현재 NCS v3.4.0 pin과 제품 기능 경계는 실제 전환 작업 전까지 유지한다.
 

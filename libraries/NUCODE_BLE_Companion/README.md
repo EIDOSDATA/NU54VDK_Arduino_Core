@@ -117,7 +117,7 @@ python tools/bluetooth/m33_ecosystem_hil.py build --role client --sdk C:/ncs/v3.
 
 실물 runner는 `tests/zephyr/m33_ecosystem_hil/README.md`를 따른다. fixed revision+source hash, image readback, nonce, 2회 재연결, 다른 peer nonce, malformed packet, STOP을 요구한다. 45초 lease/5초 hardware watchdog이 있으며 flash·mass erase·unlock·recover를 실행하지 않는다.
 
-고정 SDK 위험 기록의 Fast Pair 광고/인증 경계 및 DULT start/stop·motion 중단 위험을 실제 Google 후속 시험에 포함한다. malformed·인증 거부·disconnect/재연결·start/stop을 각각 분리해 기록하며 근거 없이 SDK 문제로 실패 원인을 단정하지 않는다. 3.4.1 또는 DULT v2 전환은 이 library 작업이 아니다.
+고정 SDK 위험 기록의 Fast Pair 광고/인증 경계 및 DULT start/stop·motion 중단 위험을 실제 Google 후속 시험에 포함한다. malformed·인증 거부·disconnect/재연결·start/stop을 각각 분리해 기록하며 근거 없이 SDK 문제로 실패 원인을 단정하지 않는다. SDK 3.4.2 전체 전환은 v0.7.0이 담당하며 DULT v2 확장은 별도 기능 범위다.
 
 | peer/OS | 적용 기능 | 현재 분류 |
 |---|---|---|

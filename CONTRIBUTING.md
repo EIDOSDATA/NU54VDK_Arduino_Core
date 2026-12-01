@@ -16,8 +16,8 @@ git submodule status --recursive
 [Host별 고정 Nordic 환경 설치](<00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>)에 따라 NCS 3.4.0과 운영체제에 맞는 toolchain을 준비합니다. [SDK lock](tools/ci/ncs-3.4.0.lock.json)에 revision이 있습니다. 보드 정의는
 `board_package/NU54DK_Zephyr_DTS` submodule이며 Core 변경과 별도로 관리합니다.
 
-NCS v3.4.1 전체 전환은 제품 v0.7.0의 유일한 목표입니다. 현재 v0.6.0 개발의 SDK·toolchain pin은
-유지하고 [수정 내역·적용 조건·전환 검사](<00_Docs/00_사전 리서치/03_NCS_3.4.1_변경과_개발_영향.md>)를 먼저 확인합니다.
+NCS v3.4.2 전체 전환은 제품 v0.7.0의 유일한 목표입니다. 현재 v0.6.0 개발의 SDK·toolchain pin은
+유지하고 [수정 내역·적용 조건·전환 검사](<00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)를 먼저 확인합니다.
 최신 웹 문서의 기능이나 버그 수정을 고정 v3.4.0의 지원·해결 결과로 소급하지 않습니다.
 
 작업 전에 [HANDOFF](00_Docs/HANDOFF.md)와 해당 현행 TODO를 읽고 변경 전 branch·commit·작업 트리·

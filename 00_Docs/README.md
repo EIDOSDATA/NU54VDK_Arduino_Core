@@ -21,7 +21,7 @@
 | 소스별 CI와 실기 | [검증 근거](<05_릴리스/v0.6.0/TESTING.md>), [번호별 검증 기록](<04_검증 기록/README.md>) |
 | Mac 실기 자료와 writer 인계 | [Mac 인계](MAC_HANDOFF.md), [Mac 후속 작업 안내](MAC_START_PROMPT.txt) |
 | 설치 및 패키징 설계 | [native Boards Manager 설계](<02_빌드 설계/14_native_Boards_Manager_package와_CI.md>), [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>) |
-| SDK 후속 전환 | [v0.7.0 계획](TODO_v0.7.0.md) |
+| 후속 개발 계획 | [v0.7.0~v0.10.0 착수와 인계](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>), [v0.7.0 SDK 계획](TODO_v0.7.0.md), [NCS 3.4.2 회귀 검토](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>) |
 
 ## TODO 읽기·갱신 범위
 
