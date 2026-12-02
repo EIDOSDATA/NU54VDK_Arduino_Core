@@ -185,6 +185,9 @@ Secure BLE DFU의 이미지 관리 설정과 M32 signed MDFU의 swap 설정을 �
 공개 예제 204개의 전수 빌드를 시작했다. NCS 3.4.2 전환 lock과 각 예제의 권장 Feature set을
 사용한다. `D:/n54v070/ard/all1/evidence.json`에 빌드 결과와 HEX, 최종 Kconfig와 Devicetree의
 해시를 예제별로 기록한다. SDK-W02의 대표 빌드 결과는 해당 단계의 근거로 보관한다.
+공개 v0.6.0 태그와 비교한 204개 예제의 `.ino` 변경은 각 Doxygen 보드명 주석 한 줄이었다.
+M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Feature set 204개가 일치했다.
+대조 기록은 `D:/n54v070/ard/w03-v060-example-input-diff.json`에 있다.
 
 - [ ] 착수 기준선의 모든 공개 예제, 지원 role/profile 및 기존 필수 native/HIL target을 새 SDK로
   clean build한다. 목록·분모·source·SDK/toolchain·설정·image hash를 남긴다.
@@ -212,6 +215,10 @@ Secure BLE DFU의 이미지 관리 설정과 M32 signed MDFU의 swap 설정을 �
   CS loss/counter gap의 기존 비차단 정책과 새로운 assert·fault·데이터 손상은 구분한다.
 
 ### SDK-W05 — 설치·빌드·배포 도구 전환
+
+NCS 3.4.2 소스 및 Windows, Linux, macOS toolchain 아카이브의 공식 SHA-256과 크기를
+`D:/n54v070/ard/toolchain-archive-headers-v3.4.2.json`에 기록했다. 소스 아카이브와 Windows
+toolchain의 로컬 파일도 이 값과 대조했다. 이 기록을 설치기 pin 갱신의 입력으로 사용한다.
 
 - [ ] prerequisite URL/hash·NCS/module/toolchain pin, 완료 marker와 Build Adapter의 exact 검사를
   새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.
