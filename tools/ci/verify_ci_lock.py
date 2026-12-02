@@ -83,7 +83,7 @@ def source_constant(source: str, name: str) -> str:
 
 
 ## @brief SDK lock과 이 저장소의 보드 gitlink를 검증합니다.
-def validate_lock(lock: dict[str, Any]) -> None:
+def validate_lock(lock: dict[str, Any], *, installed_lock_path: Path | None = None) -> None:
     schema_version = lock.get("schema_version")
     if schema_version not in (1, 2):
         raise LockFailure("지원하지 않는 M12 lock schema입니다.")
@@ -141,6 +141,21 @@ def validate_lock(lock: dict[str, Any]) -> None:
         validate_release_contract(lock)
     else:
         validate_transition_contract(lock)
+
+    if installed_lock_path is not None:
+        package = strict_json_object(REPOSITORY / "release-manifest.json")
+        if (
+            schema_version != 2
+            or installed_lock_path.resolve() != REPOSITORY / "tools/ci/ncs-3.4.2.lock.json"
+            or package.get("schema_version") != 1
+            or package.get("sdk_lock_sha256") != hashlib.sha256(installed_lock_path.read_bytes()).hexdigest()
+            or package.get("board_revision") != board["revision"]
+            or package.get("ncs_version") != ncs["tag"]
+            or package.get("ncs_revision") != ncs["revision"]
+            or package.get("zephyr_revision") != zephyr["revision"]
+        ):
+            raise LockFailure("설치본의 board·SDK manifest와 전환 lock이 다릅니다.")
+        return
 
     gitlink = subprocess.run(
         (
@@ -337,10 +352,13 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lock", type=Path, default=LOCK_PATH)
     parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--installed-core", action="store_true")
     parser.add_argument("--github-output", action="store_true")
     args = parser.parse_args(arguments)
     lock = strict_json_object(args.lock.resolve())
-    validate_lock(lock)
+    if args.installed_core and args.workspace is None:
+        raise LockFailure("설치본을 검증할 실제 SDK 경로가 필요합니다.")
+    validate_lock(lock, installed_lock_path=args.lock if args.installed_core else None)
     if args.workspace is not None:
         validate_workspace(args.workspace.resolve(), lock)
     outputs = cache_keys(lock)

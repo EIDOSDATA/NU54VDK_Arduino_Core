@@ -367,9 +367,12 @@ def development_sdk_lock(
         return None
 
     try:
+        command = [sys.executable, "-I", "-B", str(lock_path.with_name("verify_ci_lock.py")),
+                   "--lock", str(lock_path), "--workspace", str(ncs_root)]
+        if package is not None:
+            command.append("--installed-core")
         result = subprocess.run(
-            [sys.executable, "-I", "-B", str(lock_path.with_name("verify_ci_lock.py")),
-             "--lock", str(lock_path), "--workspace", str(ncs_root)],
+            command,
             env=environment, capture_output=True, text=True, encoding="utf-8", errors="replace",
             check=False,
         )

@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest import mock
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -42,6 +44,33 @@ class M12CiContractTests(unittest.TestCase):
         del lock["west_projects"]["nrfxlib"]["revision"]
         with self.assertRaisesRegex(LOCK_MODULE.LockFailure, "nrfxlib"):
             LOCK_MODULE.validate_lock(lock)
+
+    ## @brief 설치본은 Git 저장소 없이 고정 lock과 배포 manifest를 검증합니다.
+    def test_installed_transition_lock_requires_matching_manifest(self) -> None:
+        data = LOCK_SCRIPT.with_name("ncs-3.4.2.lock.json").read_bytes()
+        lock = json.loads(data)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            lock_path = root / "tools/ci/ncs-3.4.2.lock.json"
+            lock_path.parent.mkdir(parents=True)
+            lock_path.write_bytes(data)
+            manifest = root / "release-manifest.json"
+            package = {
+                "schema_version": 1,
+                "sdk_lock_sha256": hashlib.sha256(data).hexdigest(),
+                "board_revision": lock["board"]["revision"],
+                "ncs_version": lock["ncs"]["tag"],
+                "ncs_revision": lock["ncs"]["revision"],
+                "zephyr_revision": lock["zephyr"]["revision"],
+            }
+            manifest.write_text(json.dumps(package), encoding="utf-8")
+            with mock.patch.object(LOCK_MODULE, "REPOSITORY", root), mock.patch.object(LOCK_MODULE.subprocess, "run") as git:
+                LOCK_MODULE.validate_lock(lock, installed_lock_path=lock_path)
+                package["board_revision"] = "0" * 40
+                manifest.write_text(json.dumps(package), encoding="utf-8")
+                with self.assertRaisesRegex(LOCK_MODULE.LockFailure, "manifest"):
+                    LOCK_MODULE.validate_lock(lock, installed_lock_path=lock_path)
+                git.assert_not_called()
 
     ## @brief cache key가 exact revision·toolchain·digest를 모두 포함하는지 검증합니다.
     def test_cache_keys_include_exact_identity(self) -> None:
