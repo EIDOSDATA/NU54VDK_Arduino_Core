@@ -22,7 +22,7 @@ permissions:
   packages: read
 
 concurrency:
-  group: m12-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.sdk || '3.4.0' }}
+  group: m12-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.sdk == '3.4.2' && github.sha || '3.4.0' }}
   cancel-in-progress: true
 
 jobs:
@@ -114,11 +114,28 @@ jobs:
           --workspace "$NCS_CI_WORKSPACE"
           --outdir "$M12_EVIDENCE/m14-qemu"
       - name: Upload software build and runtime evidence
-        if: always()
+        if: always() && inputs.sdk != '3.4.2'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: m12-zephyr-${{ matrix.group }}-${{ github.sha }}
           path: ${{ env.M12_EVIDENCE }}
+          if-no-files-found: warn
+          retention-days: 14
+      - name: Archive transition build reports and firmware
+        if: always() && inputs.sdk == '3.4.2'
+        run: |
+          mkdir -p "$M12_EVIDENCE"
+          cd "$M12_EVIDENCE"
+          find . -type f \( -name '*.json' -o -name '*.xml' -o -name '*.log' -o -name '.config' \
+            -o -name 'domains.yaml' -o -name 'zephyr.dts' -o -name 'zephyr.map' \
+            -o -name '*.elf' -o -name '*.hex' -o -name 'zephyr.signed.bin' \) -print0 |
+            tar -czf "$M12_EVIDENCE/ncs-transition-evidence.tar.gz" --null -T -
+      - name: Upload transition build reports and firmware
+        if: always() && inputs.sdk == '3.4.2'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: m12-zephyr-${{ matrix.group }}-${{ github.sha }}
+          path: ${{ env.M12_EVIDENCE }}/ncs-transition-evidence.tar.gz
           if-no-files-found: warn
           retention-days: 14
 
