@@ -225,8 +225,12 @@ M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Featu
   잔여 건수는 대조 후 기록하고, 빌드한 항목의 SDK, 툴체인, 설정과 이미지 해시를 남긴다.
 - [ ] 기존 조건과 같은 입력으로 FLASH/RRAM·RAM·stack/heap·SDC pool 요구량과 정렬을 비교한다.
   크기 증가·warning·잔여 여유를 기록하고 합격 기준을 실행 전에 확정한다.
-  RAM 경고가 발생한 `TelephonyMediaGateway`와 `TelephonyMediaTerminal`부터 기존 3.4.0 측정값을 대조한다.
-  비교 가능한 원본이 없는 항목은 동일 조건에서 기준값을 측정한다.
+  RAM 경고가 발생한 `TelephonyMediaGateway`와 `TelephonyMediaTerminal`은 소스 `f02810ff`와
+  `ble` 설정을 고정해 3.4.0과 3.4.2를 비교했다. FLASH는 각각 852 B와 916 B, RAM은 둘 다
+  55 B 증가했다. 기존 3.4.0에서도 두 예제는 75% 경고 기준을 넘었다. 3.4.2에서 RAM 여유는
+  48,057 B와 56,722 B다. 비교 원장에 기록된 스택·힙·컨트롤러 버퍼 설정과 링크 메모리 영역은
+  두 SDK에서 일치했다. [메모리 비교 기록](<04_검증 기록/evidence/sdk-w03-ncs-3.4.0-to-3.4.2-resources.json>)
+  각 대표 Feature set은 같은 입력으로 추가 대조한다.
 - [ ] 최소/기능 선택/profile/전문가 override와 서명 image 생성·layout 검사를 적용 범위대로
   확인한다. 이전 SDK cache나 생성 산출물이 새 성공에 섞이지 않게 한다.
 - [ ] 실패는 원인·수정·같은 조건 재검증으로 닫는다. compile PASS를 runtime PASS로 확대하지 않는다.

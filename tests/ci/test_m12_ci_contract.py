@@ -331,7 +331,10 @@ class M12CiContractTests(unittest.TestCase):
         path = REPOSITORY / ".github" / "workflows" / "m12-reproducible-build.yml"
         text = path.read_text(encoding="utf-8")
         linux_job, windows_job = text.split("\n  arduino-build:\n", 1)
-        self.assertIn("NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v3.4.0", linux_job)
+        self.assertIn("options: ['3.4.0', '3.4.2']", linux_job)
+        self.assertIn("NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v${{ inputs.sdk || '3.4.0' }}", linux_job)
+        self.assertIn("NCS_CI_LOCK: tools/ci/ncs-${{ inputs.sdk || '3.4.0' }}.lock.json", linux_job)
+        self.assertEqual(linux_job.count('--lock "$NCS_CI_LOCK"'), 3)
         self.assertNotIn("/../", linux_job)
         self.assertIn("NUCODE_NCS_INSTALL_ROOT: D:\\ncs", windows_job)
         self.assertIn('-NcsRoot "$env:NUCODE_NCS_INSTALL_ROOT"', windows_job)
