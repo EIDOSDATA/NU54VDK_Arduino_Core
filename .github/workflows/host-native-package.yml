@@ -26,7 +26,7 @@ on:
       version:
         description: Private validation version; does not publish a release or index
         type: choice
-        options: ['0.6.0-host.1', '0.6.0-rc.1', '0.6.0']
+        options: ['0.6.0-host.1', '0.6.0-rc.1', '0.6.0', '0.7.0-rc.1']
         default: '0.6.0'
       full_examples:
         description: Explicit full regression after reviewed firmware, SDK or compiler impact

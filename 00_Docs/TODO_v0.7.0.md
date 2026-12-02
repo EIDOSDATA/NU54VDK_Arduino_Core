@@ -6,7 +6,7 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **2/6 완료**. SDK-W03 공개 예제 빌드 204/204 통과, 지원 역할 빌드와 자원 비교 진행 예정 |
+| 진행 | **2/6 완료**. SDK-W03 공개 예제 204/204와 우선 검증 대상 8/8 빌드 통과. 다음 작업은 NCS 3.4.0 대비 자원 사용량 비교 |
 | 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
@@ -46,9 +46,9 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 | --- | --- | --- | --- |
 | SDK-W01 | 환경·manifest·toolchain·board 기준선 | 완료 | [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)과 [영향·회귀 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>) |
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
-| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 진행 중 | 공개 예제 204/204 통과. 지원 역할, 추가 profile, native/HIL target 빌드 및 자원 비교 남음 |
+| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 진행 중 | 공개 예제 204/204 및 우선 검증 대상 8/8 통과. 3.4.0 대비 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
-| SDK-W05 | 설치기·빌더·CI·package 전환 | 미착수 | exact pin·cache 분리·격리 설치·재현성 검증 |
+| SDK-W05 | 설치기·빌더·CI·package 전환 | 진행 중 | exact pin·cache 분리·격리 설치·재현성 검증 |
 | SDK-W06 | 문서·기계 원장·마감과 공개 승인 | 미착수 | 정합한 지원/증거·완료 판정·별도 exact 공개 승인 |
 
 ### SDK-W01 — 비교 가능한 전환 기준선
@@ -200,12 +200,33 @@ NCS 3.4.2(Zephyr 4.4.2), Windows 툴체인 `5f5ef0cea0`과 각 예제의 권장 
 M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Feature set 204개가 일치했다.
 대조 기록은 `D:/n54v070/ard/w03-v060-example-input-diff.json`에 있다.
 
+#### 2026-12-03 기존 시험의 추가 빌드
+
+공개 예제와 별도로 관리하는 우선 검증 대상 **8/8개**를 Windows NCS 3.4.2에서 빌드했다.
+공개 예제 전수 빌드와 같은 소스 `f02810ff`, Windows bundle `5f5ef0cea0`을 사용했다.
+
+- M23 주변장치 inventory 1개와 M24 serial fabric, UARTE, SPI, TWI 계약 4개가 통과했다.
+  M30 MCUboot 시험은 애플리케이션과 부트로더를 빌드했다. 생성 설정에서 ECDSA P-256,
+  swap-move와 다운그레이드 방지를 확인했고 시험 공개 키로 서명 BIN을 검증했다.
+- 채널 사운딩 `p2_cs_initiator`, `p2_cs_reflector`를 `adaptive`로 빌드했다.
+  두 이미지의 Kconfig에 각 역할과 전용 컨트롤러 설정이 적용됐고 HEX 해시가 달랐다.
+  첫 시도에서 `P2MemoryTelemetry.h`를 찾지 못해, 기존 검증 명령의 테스트 라이브러리 경로를 지정한 뒤 두 역할이 통과했다.
+- Twister 원본은 `D:/g`, Arduino 재실행은 `D:/n54v070/ard/w03-cs2`, 첫 실패 기록은
+  `D:/n54v070/ard/w03-cs1`에 있다. 실기 실행 상태는 8개 모두 `NOT_RUN`이다.
+  [추가 빌드와 산출물 해시](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-follow-up-builds.json>)
+
 - [x] 착수 기준선의 공개 예제 204개를 각각 권장 Feature set으로 Windows에서 clean build한다.
   목록·분모·source·SDK/toolchain·설정·image hash를 남긴다.
-- [ ] 지원 role, 추가 profile 및 기존 필수 native/HIL target을 새 SDK로 clean build한다.
-  목록·분모·source·SDK/toolchain·설정·image hash를 남긴다.
+- [x] 기존 검증 절차에서 먼저 확인하기로 한 채널 사운딩 스케치 2개와 M23, M24, M30 펌웨어 6개를 빌드한다.
+- [ ] SDK-W01에서 고정한 v0.6.0 필수 시험을 시험 대상, 역할, 빌드 설정, 소스별로 3.4.2 기록과 대조한다.
+  공개 예제 204개, 대표 Feature set 12개, 잘못된 조합 9개, Twister 대표 펌웨어 9개와 추가 빌드 8개의 기록을 사용한다.
+  [SDK 영향표](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)
+- [ ] 대조 결과 해당 소스와 조건의 빌드 근거가 부족한 필수 항목만 3.4.2로 빌드한다.
+  잔여 건수는 대조 후 기록하고, 빌드한 항목의 SDK, 툴체인, 설정과 이미지 해시를 남긴다.
 - [ ] 기존 조건과 같은 입력으로 FLASH/RRAM·RAM·stack/heap·SDC pool 요구량과 정렬을 비교한다.
   크기 증가·warning·잔여 여유를 기록하고 합격 기준을 실행 전에 확정한다.
+  RAM 경고가 발생한 `TelephonyMediaGateway`와 `TelephonyMediaTerminal`부터 기존 3.4.0 측정값을 대조한다.
+  비교 가능한 원본이 없는 항목은 동일 조건에서 기준값을 측정한다.
 - [ ] 최소/기능 선택/profile/전문가 override와 서명 image 생성·layout 검사를 적용 범위대로
   확인한다. 이전 SDK cache나 생성 산출물이 새 성공에 섞이지 않게 한다.
 - [ ] 실패는 원인·수정·같은 조건 재검증으로 닫는다. compile PASS를 runtime PASS로 확대하지 않는다.
@@ -232,6 +253,10 @@ M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Featu
 NCS 3.4.2 소스 및 Windows, Linux, macOS toolchain 아카이브의 공식 SHA-256과 크기를
 `D:/n54v070/ard/toolchain-archive-headers-v3.4.2.json`에 기록했다. 소스 아카이브와 Windows
 toolchain의 로컬 파일도 이 값과 대조했다. 이 기록을 설치기 pin 갱신의 입력으로 사용한다.
+
+비공개 `0.7.0-rc.1` 후보에 SDK 3.4.2 설치 pin과 전체 모듈 lock을 포함한다. 설치기가 사용하는
+완료 상태 경로에 SDK 버전을 넣고, 빌드 어댑터가 후보 manifest의 pin 및 lock 해시와 실제 모듈 리비전을
+대조한다. 검증은 이 후보를 격리한 Boards Manager에 설치한 상태에서 진행한다.
 
 - [ ] prerequisite URL/hash·NCS/module/toolchain pin, 완료 marker와 Build Adapter의 exact 검사를
   새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.

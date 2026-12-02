@@ -43,10 +43,16 @@ Windows NCS 3.4.2의 활성 모듈 53개와 OS별 툴체인을 [전환 lock](../
 1. 개발 checkout에서 `NUCODE_NCS_ROOT=D:/n54v070/sdk/v3.4.2`와
    `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`로 Arduino CLI를 실행한다.
    대표 Feature set 12개 빌드와 잘못된 조합 9개 거부를 확인했다. 증거는 `D:/n54v070/ard`에 있다.
-2. 2026-12-03 Windows의 `f02810ff`에서 공개 예제 204/204개 빌드와 산출물 검증을 완료했다.
-   실패는 0건이다. 지원 역할, 추가 profile, 필수 native/HIL target 빌드와 NCS 3.4.0 대비
-   자원 비교를 이어간다. [예제별 빌드 검증 원장](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-arduino-examples.json>)
-3. 보드를 사용할 수 있을 때 SDK-W04 실기 검증을 진행한다.
+2. 보드 없이 SDK-W03을 마무리한다. Windows 개발 소스 `f02810ff`의 권장 설정 예제 204/204와 우선 검증
+   대상 8/8개가 통과했다. `TelephonyMediaGateway`, `TelephonyMediaTerminal`부터 같은 설정의 3.4.0 자원
+   사용량과 대조한다. 기존 필수 시험에서 추가로 발견한 빌드 근거의 빈 항목을 확인한다.
+   [기존 시험 대조 순서](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀), [예제별 결과](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-arduino-examples.json>), [추가 빌드 결과](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-follow-up-builds.json>)
+3. 보드를 기다리는 동안 SDK-W05 설치 후보를 준비한다. 3.4.2 설치와 복구, `NU54VDK` 메뉴,
+   기존 FQBN 호환성, 지원 환경에서 후보 패키지로 설치한 예제의 발견과 빌드를 확인한다.
+4. 보드 확보 후 SDK-W04의 기존 기능, 오류 복구 및 펌웨어 업데이트를 확인한다. SDK-W05 설치 후보로
+   IDE 업로드, 실행, 시리얼과 디버그도 확인한다.
+5. SDK-W06에서 문서, 검증 결과, CI와 배포 후보를 마감한다. 해당 후보의 공개 승인을 받은 뒤
+   태그, 릴리스, Boards Manager 인덱스를 게시하고 공개 URL에서 직접 설치를 확인한다.
 
 2026-12-02 사용자 요청에 따라 보드 없이 검증 가능한 작업을 진행한다.
 

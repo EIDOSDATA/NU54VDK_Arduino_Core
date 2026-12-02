@@ -16,7 +16,7 @@ from typing import Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 FINAL_VERSION = '0.6.0'
-PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION)
+PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1')
 
 
 def load_package(root: Path = ROOT):

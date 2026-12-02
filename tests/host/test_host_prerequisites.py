@@ -86,6 +86,19 @@ class HostPrerequisiteTests(unittest.TestCase):
         with self.assertRaisesRegex(P.AdapterError, 'E_HOST_SDK_PIN'):
             P.load_manifest(path)
 
+    def test_transition_prerequisite_state_is_versioned(self):
+        """! @brief 구버전 ready 경로와 후보 ready 경로를 대조합니다."""
+        document = P.load_manifest(P.TRANSITION_MANIFEST_PATH)
+        _, pin = P.select_platform(document)
+        host = BUILDER.implementation.host
+        builder = BUILDER.implementation.environment
+        with mock.patch.object(host, 'application_data_root', return_value=self.root), mock.patch.dict(os.environ):
+            os.environ.pop('NUCODE_PREREQUISITE_STATE_ROOT', None)
+            previous, _ = P.roots(pin)
+            current, _ = P.roots(pin, ncs_version='v3.4.2')
+            self.assertEqual(current, previous / 'v3.4.2')
+            self.assertEqual(current, builder.prerequisite_state_root('v3.4.2'))
+
     def test_unsupported_os_architecture_and_emulation_are_rejected(self):
         """! @brief 지원 Ubuntu AMD64 외 Linux와 CPU emulation을 승인하지 않습니다. """
         for arguments in (

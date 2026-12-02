@@ -210,7 +210,8 @@ def setup(args, base: Path) -> tuple:
     descriptor = builder.describe_host()
     builder.require_supported_host(descriptor)
     key = descriptor['os'] + '-' + descriptor['architecture']
-    pins = json.loads((ROOT / 'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+    pins_path = P.load_package().implementation.inputs.native.platform_pins_path(args.version)
+    pins = json.loads((ROOT / pins_path).read_text(encoding='utf-8'))
     if set(base.iterdir()) - {base / 'state'}:
         raise ValueError('기존 consumer attempt를 덮어쓰지 않습니다.')
     state = base / 'state'
@@ -338,7 +339,8 @@ def validate_compiled(manifest: dict, build: Path, sketch: Path, fqbn: str, cont
     """! @brief source·Host·SDK·bundle·실제 설치 sketch와 공개 artifact byte를 결합합니다. """
     common = builder.implementation.common
     inputs = manifest.get('cache', {}).get('input_manifest', {})
-    pins = json.loads((ROOT / 'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+    pins_path = P.load_package().implementation.inputs.native.platform_pins_path(context.get('version'))
+    pins = json.loads((ROOT / pins_path).read_text(encoding='utf-8'))
     if (manifest.get('fqbn') != fqbn or manifest.get('board') != EXAMPLES.TARGET_BOARD
             or inputs.get('adapter', {}).get('embedded_core_revision') != context['source_revision']
             or inputs.get('board_package', {}).get('revision') != pins['board_revision']

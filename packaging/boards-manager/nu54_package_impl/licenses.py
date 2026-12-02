@@ -170,7 +170,7 @@ def build_native_external_prerequisites(files: list[SourceFile], version: str) -
     """! @brief native 세 OS별 외부 archive와 bootstrap의 provenance를 서로 구분합니다. """
     payload = {item.path: item.data for item in files}
     bootstrap = native.bootstrap_from_files(files)
-    pins = native.load_platform_pins(payload.get(native.PLATFORM_PINS_PATH, b''))
+    pins = native.load_platform_pins(payload.get(native.platform_pins_path(version), b''), version)
     common = {'distribution': 'external-not-redistributed', 'license_expression': 'NOASSERTION',
         'legal_review_status': legal_review_status(version), 'required': True,
         'installer': 'post_install.bat/post_install.sh -> tools/nu54-prerequisites/nordic.py'}
@@ -196,7 +196,7 @@ def build_native_external_prerequisites(files: list[SourceFile], version: str) -
     result.extend([
         {**common, 'name': 'nRF Connect SDK', 'version': pins['ncs']['version'],
             'revision': pins['ncs']['revision'], 'source': pins['ncs']['archive']['url'], 'sha256': pins['ncs']['archive']['sha256']},
-        {**common, 'name': 'Zephyr', 'version': ZEPHYR_VERSION, 'revision': pins['zephyr']['revision'],
+        {**common, 'name': 'Zephyr', 'version': native.sdk_identity(version)['zephyr_version'], 'revision': pins['zephyr']['revision'],
             'source': 'https://github.com/nrfconnect/sdk-zephyr', 'installer': 'pinned nRF Connect SDK manifest'},
         {**common, 'name': 'pyOCD', 'version': '0.45.1', 'source': 'https://github.com/pyocd/pyOCD',
             'installer': 'selected native NCS toolchain bundle'},
@@ -295,6 +295,7 @@ def build_license_inventory(
 
 ## @brief 배포물에 동봉할 third-party 고지를 만듭니다.
 def build_third_party_notices(board_revision: str, version: str | None = None) -> bytes:
+    sdk = native.sdk_identity(version)
     text = f"""# Third-party notices
 
 이 파일은 Boards Manager 패키지에 포함된 외부 구성요소를 식별합니다. 저장소 최상위
@@ -325,9 +326,9 @@ def build_third_party_notices(board_revision: str, version: str | None = None) -
 법률 검토가 필요합니다.
 
 - nRF Util `8.2.1` 및 nRF Util sdk-manager `1.16.1`
-- nRF Connect SDK `{NCS_VERSION}` (`{NCS_REVISION}`)
-- Zephyr `{ZEPHYR_VERSION}` (`{ZEPHYR_REVISION}`)
-- nRF Connect SDK toolchain bundle `{TOOLCHAIN_BUNDLE_ID}`
+- nRF Connect SDK `{sdk['ncs_version']}` (`{sdk['ncs_revision']}`)
+- Zephyr `{sdk['zephyr_version']}` (`{sdk['zephyr_revision']}`)
+- nRF Connect SDK toolchain bundle `{sdk['toolchain_bundle_id']}`
 - toolchain에 포함된 pyOCD `0.45.1`
 - 사용자가 선택적으로 설치하는 SEGGER J-Link Software
 
