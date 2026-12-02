@@ -44,8 +44,8 @@ Windows NCS 3.4.2의 활성 모듈 53개와 OS별 툴체인을 [전환 lock](../
    `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`로 Arduino CLI를 실행한다.
    대표 Feature set 12개 빌드와 잘못된 조합 9개 거부를 확인했다. 증거는 `D:/n54v070/ard`에 있다.
 2. 보드 없이 SDK-W03을 마무리한다. Windows 개발 소스 `f02810ff`의 권장 설정 예제 204/204와 우선 검증
-   대상 8/8개가 통과했다. `TelephonyMediaGateway`, `TelephonyMediaTerminal`부터 같은 설정의 3.4.0 자원
-   사용량과 대조한다. 기존 필수 시험에서 추가로 발견한 빌드 근거의 빈 항목을 확인한다.
+   대상 8/8개가 통과했다. 같은 소스에서 RAM 경고 예제 2개와 대표 Feature set 12개의 3.4.0 및 3.4.2
+   자원 사용량을 비교했다. 필수 Zephyr 빌드는 3.4.2 lock을 지정한 CI에서 재검증 중이다.
    [기존 시험 대조 순서](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀), [예제별 결과](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-arduino-examples.json>), [추가 빌드 결과](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-follow-up-builds.json>)
 3. 보드를 기다리는 동안 SDK-W05 설치 후보를 준비한다. 3.4.2 설치와 복구, `NU54VDK` 메뉴,
    기존 FQBN 호환성, 지원 환경에서 후보 패키지로 설치한 예제의 발견과 빌드를 확인한다.

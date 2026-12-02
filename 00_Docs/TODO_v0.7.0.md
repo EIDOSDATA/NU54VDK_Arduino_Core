@@ -6,7 +6,7 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **2/6 완료**. SDK-W03 공개 예제 204/204와 우선 검증 대상 8/8 빌드 통과. 다음 작업은 NCS 3.4.0 대비 자원 사용량 비교 |
+| 진행 | **2/6 완료**. SDK-W03 공개 예제 204/204와 우선 검증 대상 8/8 통과, 대표 자원 사용량 비교 완료. Zephyr 전수 빌드와 SDK-W05 설치 후보 검증 진행 중 |
 | 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
@@ -46,7 +46,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 | --- | --- | --- | --- |
 | SDK-W01 | 환경·manifest·toolchain·board 기준선 | 완료 | [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)과 [영향·회귀 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>) |
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
-| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 진행 중 | 공개 예제 204/204 및 우선 검증 대상 8/8 통과. 3.4.0 대비 자원 비교 |
+| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 진행 중 | 공개 예제 204/204, 우선 검증 대상 8/8 및 자원 비교 완료. 필수 Zephyr 빌드 검증 진행 중 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
 | SDK-W05 | 설치기·빌더·CI·package 전환 | 진행 중 | exact pin·cache 분리·격리 설치·재현성 검증 |
 | SDK-W06 | 문서·기계 원장·마감과 공개 승인 | 미착수 | 정합한 지원/증거·완료 판정·별도 exact 공개 승인 |
@@ -223,14 +223,17 @@ M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Featu
   [SDK 영향표](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)
 - [ ] 대조 결과 해당 소스와 조건의 빌드 근거가 부족한 필수 항목만 3.4.2로 빌드한다.
   잔여 건수는 대조 후 기록하고, 빌드한 항목의 SDK, 툴체인, 설정과 이미지 해시를 남긴다.
-- [ ] 기존 조건과 같은 입력으로 FLASH/RRAM·RAM·stack/heap·SDC pool 요구량과 정렬을 비교한다.
+- [x] 기존 조건과 같은 입력으로 FLASH/RRAM·RAM·stack/heap·SDC pool 요구량과 정렬을 대표 Feature set 및 RAM 경고 예제에서 비교한다.
   크기 증가·warning·잔여 여유를 기록하고 합격 기준을 실행 전에 확정한다.
   RAM 경고가 발생한 `TelephonyMediaGateway`와 `TelephonyMediaTerminal`은 소스 `f02810ff`와
   `ble` 설정을 고정해 3.4.0과 3.4.2를 비교했다. FLASH는 각각 852 B와 916 B, RAM은 둘 다
   55 B 증가했다. 기존 3.4.0에서도 두 예제는 75% 경고 기준을 넘었다. 3.4.2에서 RAM 여유는
   48,057 B와 56,722 B다. 비교 원장에 기록된 스택·힙·컨트롤러 버퍼 설정과 링크 메모리 영역은
   두 SDK에서 일치했다. [메모리 비교 기록](<04_검증 기록/evidence/sdk-w03-ncs-3.4.0-to-3.4.2-resources.json>)
-  각 대표 Feature set은 같은 입력으로 추가 대조한다.
+  대표 Feature set 12개의 쌍을 같은 소스에서 비교했다. FLASH는 180~1,352 B, RAM은 4~71 B 증가했다.
+  3.4.2의 최대 RAM 예약률은 `ble_audio_io`의 70.88%였고, 12개 모두 75% 경고 기준 아래였다.
+  원장에 기록된 스택·힙·컨트롤러 버퍼 설정과 링크 메모리 영역도 일치했다.
+  [대표 Feature set 비교 기록](<04_검증 기록/evidence/sdk-w03-ncs-3.4.0-to-3.4.2-feature-sets.json>)
 - [ ] 최소/기능 선택/profile/전문가 override와 서명 image 생성·layout 검사를 적용 범위대로
   확인한다. 이전 SDK cache나 생성 산출물이 새 성공에 섞이지 않게 한다.
 - [ ] 실패는 원인·수정·같은 조건 재검증으로 닫는다. compile PASS를 runtime PASS로 확대하지 않는다.
@@ -261,6 +264,18 @@ toolchain의 로컬 파일도 이 값과 대조했다. 이 기록을 설치기 p
 비공개 `0.7.0-rc.1` 후보에 SDK 3.4.2 설치 pin과 전체 모듈 lock을 포함한다. 설치기가 사용하는
 완료 상태 경로에 SDK 버전을 넣고, 빌드 어댑터가 후보 manifest의 pin 및 lock 해시와 실제 모듈 리비전을
 대조한다. 검증은 이 후보를 격리한 Boards Manager에 설치한 상태에서 진행한다.
+
+첫 후보 `5032e967`의 세 Host는 설치까지 진행했으나, 설치본에서 Git의 보드 gitlink를 읽는 단계가
+실패했다. `b11d1e35`에서 설치본의 배포 manifest를 검증하도록 수정해 Windows와 Linux가 설치 후
+Blink 빌드를 통과했다. macOS에서 Nordic archive의 `aarch64`와 Host 키 `arm64`를 맞추는 수정은
+`d23c5ded`에 반영하고 세 Host를 다시 실행했다.
+[첫 설치 후보](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46976318095),
+[설치본 검증 수정](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46978325962),
+[세 Host 재검증](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46983882838)
+
+`d23c5ded`에서 세 Host의 실제 설치와 Blink 빌드가 모두 통과했다. 최초 집계는 3.4.0 bundle과
+대조해 중단됐다. 후보 버전에 따라 설치 pin을 선택하도록 고친 집계기로 같은 세 출력과 후보 ZIP을
+다시 검사해 ARM 로드 이미지 일치를 확인했다. 전수 빌드는 수정한 집계기를 포함한 소스로 실행한다.
 
 - [ ] prerequisite URL/hash·NCS/module/toolchain pin, 완료 marker와 Build Adapter의 exact 검사를
   새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.
