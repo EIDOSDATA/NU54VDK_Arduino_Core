@@ -346,6 +346,21 @@ class M9SafetyContractTests(unittest.TestCase):
                 support.patch_environment(self.root / "foreign-platform")
         approved.assert_not_called()
 
+    def test_link_rejects_transition_context_after_switching_sdks(self) -> None:
+        """! @brief SDK 변경 후 앞 configure의 source graph와 cache를 참조하지 않습니다. """
+
+        args, _, _, tools = self.prepare_fixture()
+        build = MODULE.implementation.build
+        with (
+            mock.patch.object(build, "tool_environment", return_value=tools),
+            mock.patch.object(build, "patch_environment", return_value={}),
+            mock.patch.object(build, "load_context", return_value={"sdk_lock_sha256": "a" * 64}),
+            mock.patch.object(build, "records_for_objects") as records,
+        ):
+            with self.assertRaisesRegex(MODULE.AdapterError, "E_SDK_LOCK"):
+                build.link(args)
+        records.assert_not_called()
+
     def test_west_build_working_directory_rejects_split_cache_volumes(self) -> None:
         """! @brief application과 build가 서로 다른 Windows volume이면 명시적으로 거부합니다. """
 

@@ -20,7 +20,7 @@ v0.6.0 공개 후 Linux의 CMSIS-DAP USB 접근 권한과 업로드 잠금 디�
 | 범위 | 상태·정본 |
 | --- | --- |
 | 현재 제품 | [stable v0.6.0](<05_릴리스/v0.6.0/README.md>) |
-| SDK 전환 | [v0.7.0](TODO_v0.7.0.md) NCS 3.4.0에서 3.4.2로 직접 전환. `Dev-0.7.0`에서 SDK-W01 완료, SDK-W02 진행 중, 1/6 완료 |
+| SDK 전환 | [v0.7.0](TODO_v0.7.0.md) NCS 3.4.0에서 3.4.2로 직접 전환. `Dev-0.7.0`에서 SDK-W01과 SDK-W02 완료, 2/6 완료 |
 | v0.6.0 개발 | M32 12/12, M33 W07 최종 후보와 W08 공개 설치 완료. W06 수락 예외 보존 — [계획](TODO_v0.6.0.md) |
 | Host | **8/8**, 지원 목표 검증 **5/5**. HOST-W08 최종 패키지와 공개 설치 확인 완료 |
 | HOST-W06 마감 검증 | H12 `6364a1d9955f79fef0ac1f3219883a9d77e24f32`: 세 OS 각204예제·거부9개, 204개 실제 image 비교 PASS. native30/30·software9/9·prerequisite3/3·build-only6/6 — [322번](<04_검증 기록/322_HOST_W06_H12_native_전체_검증_마감과_W07_준비.md>). 실제 OS USB gate는 NOT_RUN |
@@ -40,11 +40,13 @@ Windows NCS 3.4.2의 활성 모듈 53개와 OS별 툴체인을 [전환 lock](../
 [기준선과 영향 검토](TODO_v0.7.0.md#sdk-w01--비교-가능한-전환-기준선),
 [호환 빌드](TODO_v0.7.0.md#sdk-w02--기존-코드구성-호환)
 
-1. 3.4.2 전환 lock으로 Arduino 빌드 어댑터와 Feature set 프로필을 검증한다.
+1. 개발 checkout에서 `NUCODE_NCS_ROOT=D:/n54v070/sdk/v3.4.2`와
+   `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`로 Arduino CLI를 실행한다.
+   대표 Feature set 12개 빌드와 잘못된 조합 9개 거부를 확인했다. 증거는 `D:/n54v070/ard`에 있다.
 2. 전체 공개 예제 204개와 지원 역할의 빌드 및 자원 검증으로 확대한다.
 3. 보드를 사용할 수 있을 때 SDK-W04 실기 검증을 진행한다.
 
-2026-12-01 사용자가 보드 없이 가능한 작업을 우선 진행하도록 요청했다.
+2026-12-02 사용자 요청에 따라 보드 없이 검증 가능한 작업을 진행한다.
 
 ## 후속 계획과 공개 후 확인
 

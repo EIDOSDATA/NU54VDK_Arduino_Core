@@ -21,6 +21,8 @@ class ToolEnvironment(TypedDict):
     size: Path
     ccache: Path | None
     ccache_root: Path
+    sdk_lock: NotRequired[dict[str, Any]]
+    sdk_lock_sha256: NotRequired[str]
 
 
 class BuildContext(TypedDict):
@@ -35,6 +37,7 @@ class BuildContext(TypedDict):
     sysbuild: bool
     ncs_version: str
     zephyr_version: str
+    sdk_lock_sha256: NotRequired[str]
     platform_root: str
     platform_build_root: NotRequired[str]
     board_root: str

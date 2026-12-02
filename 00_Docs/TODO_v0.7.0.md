@@ -6,7 +6,7 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **1/6 완료**, SDK-W02 진행 중 |
+| 진행 | **2/6 완료**, 다음 작업은 SDK-W03 전체 빌드 |
 | 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
@@ -45,7 +45,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 | ID | 작업 | 상태 | 완료 산출물 |
 | --- | --- | --- | --- |
 | SDK-W01 | 환경·manifest·toolchain·board 기준선 | 완료 | [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)과 [영향·회귀 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>) |
-| SDK-W02 | 기존 코드·Kconfig 호환 수정 | 진행 중 | 기존 API/profile 계약을 유지하는 호환 변경·자동 검사 |
+| SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 미착수 | clean build matrix·자원 비교·실패 판정 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
 | SDK-W05 | 설치기·빌더·CI·package 전환 | 미착수 | exact pin·cache 분리·격리 설치·재현성 검증 |
@@ -138,13 +138,45 @@ Secure BLE DFU의 이미지 관리 설정과 M32 signed MDFU의 swap 설정을 �
   내용이 바뀐 복제본은 해시 검증에서 거부됐다. `D:/n54v070/w02/m32-image-verification.log`에 기록했다.
 - CI 계약 47개, PAwR 및 Mesh DFU/업데이트 호스트 테스트 17개, inventory 및 문서 검사를 통과했다.
 
-- [ ] 변경·삭제된 SDK API, Kconfig symbol/default, Devicetree binding과 link 구성을 확인하고
+#### 2026-12-02 Arduino 개발 빌드
+
+- 개발 checkout에서 `NUCODE_NCS_ROOT`로 3.4.2를 선택하면 어댑터가 전환 lock, 보드 checkout,
+  해당 OS의 toolchain bundle을 대조한다. configure와 link 사이의 SDK 또는 lock 변경도 거부한다.
+  빌드 cache와 산출물 manifest에는 선택한 SDK와 lock SHA-256이 들어간다.
+- Windows에서 NCS 3.4.2와 기존 3.4.0 toolchain을 조합했을 때 어댑터가 빌드 전에 거부했다.
+  Cache, SDK patch, 예제 검색, 어댑터 안전, 프로필 및 기능 선택 호스트 테스트는 139개가
+  통과했다. 기존 설치본 전용 예제 검색 테스트 1개는 실행 조건에 따라 건너뛰었으며, 개발
+  checkout의 예제 검색은 아래에 기록했다. CI 계약 47개와 inventory 및 문서 검사도 통과했다.
+- 격리한 Arduino CLI 1.5.1이 `NU54VDK (nRF54L15, Zephyr)`, `nucode:zephyr:nu54dk`,
+  Feature set 12개와 라이브러리 24개의 공개 예제 204/204를 발견했다.
+  `D:/n54v070/ard/board-details.json`, `D:/n54v070/ard/development-example-discovery.json`에 기록했다.
+- `Blink`의 `standard` 빌드는 Windows NCS 3.4.2, Zephyr 4.4.2, bundle `5f5ef0cea0`으로
+  링크와 HEX hash 검증을 통과했다. Arduino CLI 보고 크기는 프로그램 81,868 B, 동적 메모리
+  29,443 B다. HEX SHA-256은 `d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d`다.
+  `D:/n54v070/ard/blink1`에 build manifest와 HEX를 보관했다. 별도 build 경로의 재실행에서도
+  HEX와 메모리 주소 배치가 일치했다.
+- `SecureDfuPeripheral`의 `secure_ble_dfu`는 앱과 MCUboot를 sysbuild로 빌드했다.
+  앱 영역은 slot 0 `0x10000/0xb2000`이다. 시험 키의 공개 키로 `imgtool verify`가 통과한
+  업데이트 BIN SHA-256은 `560e545e798367e2cb3daad8eb001d6d8a63bd045bad5786f1c237c30b410456`이다.
+  `D:/n54v070/ard/profiles1/secure-image-verification.log`에 기록했다.
+- `PawrScanner`의 `ble` 빌드는 링크와 HEX 검사를 통과했다. 최종 Kconfig에서
+  `CONFIG_BT_PER_ADV_RSP=y` 및 `CONFIG_BT_PER_ADV_SYNC_RSP=y`를 확인했다.
+- 대표 Arduino 스케치에서 Feature set 12/12의 컴파일, 링크 및 HEX hash 검사가 통과했다.
+  `Adaptive`의 `Blink`는 GPIO와 Core 런타임 기능을 선택했고 최종 설정에서 Bluetooth는
+  비활성이었다. 원본 `D:/n54v070/ard/profiles1/evidence.json`의 SHA-256은
+  `01d06f735067fb8af11d05f5dbf0ef88e317abe3a8585fc989478907d8d15927`이며, 실제 사용한
+  `e4d14e7a` 기준 어댑터 변경분은 같은 경로의 `source.diff`에 보관했다.
+- 잘못된 Feature set 9/9가 `E_FEATURE_PROFILE`로 거부됐다. HEX와 빌드 manifest가 생성되지
+  않았음을 확인했다. 원본 `D:/n54v070/ard/negative1/evidence.json`의 SHA-256은
+  `928c3fa72fdc2ce9d235ee7f340d186a5e47fd83cd8cd1244e39394273d8938f`다.
+
+- [x] 변경·삭제된 SDK API, Kconfig symbol/default, Devicetree binding과 link 구성을 확인하고
   기존 Core/library/Sketch 동작을 유지하는 호환 수정만 적용한다.
-- [ ] profile·library feature·전문가 override의 병합·금지 조합·진단을 검사한다. 존재하지 않는
+- [x] profile·library feature·전문가 override의 병합·금지 조합·진단을 검사한다. 존재하지 않는
   symbol이나 기능을 조용히 무시하지 않으며 최종 `.config`·DTS·link 결과를 확인한다.
-- [ ] 기존 loaderless 및 승인된 MCUboot profile의 partition·storage 주소·서명·rollback 계약을
+- [x] 기존 loaderless 및 승인된 MCUboot profile의 partition·storage 주소·서명·rollback 계약을
   보존한다. build 성공을 위해 새 layout이나 신뢰키 정책을 임의 도입하지 않는다.
-- [ ] 영향받는 Host unit/contract/negative 검사와 생성 계약 검사를 통과한다. 구현 검사와
+- [x] 영향받는 Host unit/contract/negative 검사와 생성 계약 검사를 통과한다. 구현 검사와
   target build·실기 결과는 분리한다.
 
 ### SDK-W03 — 기존 전체 build·자원 회귀

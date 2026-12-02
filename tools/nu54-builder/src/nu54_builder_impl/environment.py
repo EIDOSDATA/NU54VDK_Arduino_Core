@@ -8,6 +8,7 @@ from typing import Any, Mapping
 import json
 import os
 import subprocess
+import sys
 from .common import (
     AdapterError,
     BUILD_ENVIRONMENT_OVERRIDE_KEYS,
@@ -338,6 +339,53 @@ def validate_packaged_prerequisites(
         raise AdapterError("[NU54:E_PREREQUISITE_ZEPHYR] Zephyr revision이 고정 pin과 다릅니다.")
 
 
+## @brief 개발 checkout이 명시적으로 선택한 전환 SDK와 toolchain을 검증합니다.
+def development_sdk_lock(
+    platform_root: Path, ncs_root: Path, toolchain_root: Path, git: Path,
+    environment: dict[str, str],
+) -> tuple[dict[str, Any], str] | None:
+    lock_path = platform_root / "tools/ci/ncs-3.4.2.lock.json"
+    if "NUCODE_NCS_ROOT" not in os.environ or not lock_path.is_file():
+        return None
+    digest = file_sha256(lock_path)
+    lock = load_json_object(lock_path, "E_SDK_LOCK")
+    ncs = lock.get("ncs")
+    if lock.get("schema_version") != 2 or not isinstance(ncs, dict):
+        raise AdapterError("[NU54:E_SDK_LOCK] 개발 전환 lock 형식이 잘못됐습니다.")
+    if ncs_root.name != ncs.get("tag") and (
+        exact_git_revision(ncs_root / "nrf", git_executable=git) != ncs.get("revision")
+    ):
+        return None
+
+    try:
+        result = subprocess.run(
+            [sys.executable, "-I", "-B", str(lock_path.with_name("verify_ci_lock.py")),
+             "--lock", str(lock_path), "--workspace", str(ncs_root)],
+            env=environment, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            check=False,
+        )
+        if result.returncode != 0:
+            raise AdapterError(f"[NU54:E_SDK_LOCK] {result.stderr.strip() or result.stdout.strip()}")
+        verified = json.loads(result.stdout)
+    except (OSError, ValueError) as error:
+        raise AdapterError(f"[NU54:E_SDK_LOCK] 전환 SDK 검증 실패: {error}") from error
+
+    if (
+        not isinstance(verified, dict) or verified.get("lock_sha256") != digest
+        or file_sha256(lock_path) != digest
+    ):
+        raise AdapterError("[NU54:E_SDK_LOCK] 검증 중 전환 lock이 변경됐습니다.")
+    host_key, host_archive = prerequisites.select_platform({"platforms": lock["toolchain_archives"]})
+    bundle = host_archive["bundle_id"]
+    toolchain_manifest = load_json_object(toolchain_root / "manifest.json", "E_SDK_LOCK")
+    if toolchain_root.name != bundle or toolchain_manifest.get("bundle_id") != bundle:
+        raise AdapterError(f"[NU54:E_SDK_LOCK] 전환 SDK에는 {host_key} bundle {bundle}이 필요합니다.")
+    board = platform_root / "board_package/NU54DK_Zephyr_DTS"
+    if exact_git_revision(board, git_executable=git) != lock["board"]["revision"]:
+        raise AdapterError("[NU54:E_SDK_LOCK] checkout된 보드가 전환 lock과 다릅니다.")
+    return lock, digest
+
+
 ## @brief west와 compiler에 필요한 실행 환경 및 절대 경로를 구성합니다.
 def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
     packaged = platform_root is not None and not is_development_checkout(platform_root)
@@ -360,6 +408,10 @@ def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
     assert compiler is not None
     assert size_tool is not None
     environment['NUCODE_SDK_GIT'] = str(git)
+    development_lock = (
+        development_sdk_lock(platform_root, ncs_root, toolchain_root, git, environment)
+        if platform_root is not None and not packaged else None
+    )
     ccache_root = build_cache_root() / "compiler-cache"
     if ccache is not None:
         ensure_writable_cache_root(build_cache_root())
@@ -369,7 +421,7 @@ def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
             "NUCODE_CCACHE_MAX_SIZE", DEFAULT_CCACHE_MAX_SIZE
         )
         environment["CCACHE_COMPILERCHECK"] = "content"
-    return {
+    tools: ToolEnvironment = {
         "ncs_root": ncs_root,
         "toolchain_root": toolchain_root,
         "zephyr_base": zephyr_base,
@@ -381,6 +433,9 @@ def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
         "ccache": ccache,
         "ccache_root": ccache_root,
     }
+    if development_lock is not None:
+        tools["sdk_lock"], tools["sdk_lock_sha256"] = development_lock
+    return tools
 
 
 ## @brief compiler의 version 첫 줄을 build identity로 읽습니다.
