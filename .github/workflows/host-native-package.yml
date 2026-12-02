@@ -112,7 +112,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ matrix.root }}/state/downloads
-          key: host-native-download-v1-${{ matrix.platform }}-${{ hashFiles('tools/nu54-prerequisites/platform-pins.json') }}
+          key: host-native-download-v1-${{ matrix.platform }}-${{ env.HOST_PACKAGE_VERSION == '0.7.0-rc.1' && hashFiles('tools/nu54-prerequisites/platform-pins-3.4.2.json') || hashFiles('tools/nu54-prerequisites/platform-pins.json') }}
       - name: Prepare the required macOS SDK directory
         if: runner.os == 'macOS'
         shell: bash
@@ -220,7 +220,7 @@ jobs:
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ matrix.root }}/state/downloads
-          key: host-native-download-v1-${{ matrix.platform }}-${{ hashFiles('tools/nu54-prerequisites/platform-pins.json') }}
+          key: host-native-download-v1-${{ matrix.platform }}-${{ env.HOST_PACKAGE_VERSION == '0.7.0-rc.1' && hashFiles('tools/nu54-prerequisites/platform-pins-3.4.2.json') || hashFiles('tools/nu54-prerequisites/platform-pins.json') }}
       - name: Prepare the required macOS SDK directory
         if: runner.os == 'macOS'
         shell: bash
