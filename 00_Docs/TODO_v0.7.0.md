@@ -6,7 +6,7 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **2/6 완료**, 다음 작업은 SDK-W03 전체 빌드 |
+| 진행 | **2/6 완료**, SDK-W03 전체 빌드 진행 중 |
 | 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
@@ -46,7 +46,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 | --- | --- | --- | --- |
 | SDK-W01 | 환경·manifest·toolchain·board 기준선 | 완료 | [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)과 [영향·회귀 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>) |
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
-| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 미착수 | clean build matrix·자원 비교·실패 판정 |
+| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 진행 중 | clean build matrix·자원 비교·실패 판정 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
 | SDK-W05 | 설치기·빌더·CI·package 전환 | 미착수 | exact pin·cache 분리·격리 설치·재현성 검증 |
 | SDK-W06 | 문서·기계 원장·마감과 공개 승인 | 미착수 | 정합한 지원/증거·완료 판정·별도 exact 공개 승인 |
@@ -180,6 +180,11 @@ Secure BLE DFU의 이미지 관리 설정과 M32 signed MDFU의 swap 설정을 �
   target build·실기 결과는 분리한다.
 
 ### SDK-W03 — 기존 전체 build·자원 회귀
+
+2026-12-02 Windows에서 `f02810ff317ca54009e97fb5e5a4fb1fd815dbda`의 깨끗한 checkout으로
+공개 예제 204개의 전수 빌드를 시작했다. NCS 3.4.2 전환 lock과 각 예제의 권장 Feature set을
+사용한다. `D:/n54v070/ard/all1/evidence.json`에 빌드 결과와 HEX, 최종 Kconfig와 Devicetree의
+해시를 예제별로 기록한다. SDK-W02의 대표 빌드 결과는 해당 단계의 근거로 보관한다.
 
 - [ ] 착수 기준선의 모든 공개 예제, 지원 role/profile 및 기존 필수 native/HIL target을 새 SDK로
   clean build한다. 목록·분모·source·SDK/toolchain·설정·image hash를 남긴다.
