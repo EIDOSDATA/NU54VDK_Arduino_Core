@@ -32,6 +32,12 @@ TRANSITION_NCS_VERSION = 'v3.4.2'
 BUNDLES = {'windows-x86_64': 'dcbdc366a1', 'linux-x86_64': 'fbf7391cab', 'macos-arm64': 'ccc010f809'}
 
 
+def transition_toolchain_archives(lock: dict[str, Any]) -> dict[str, Any]:
+    """! @brief Nordic의 macOS aarch64 이름을 설치 Host의 arm64 키로 맞춥니다."""
+    return {key.replace('macos-aarch64', 'macos-arm64'): value
+            for key, value in lock['toolchain_archives'].items()}
+
+
 def require(condition: bool, code: str, message: str) -> None:
     """! @brief 설치 입력의 모호함이나 불일치를 명시적 오류로 거부합니다. """
     if not condition:
@@ -72,8 +78,7 @@ def load_manifest(path: Path = MANIFEST_PATH) -> dict[str, Any]:
     if transition:
         lock = read_object(TRANSITION_LOCK_PATH)
         expected = (TRANSITION_NCS_VERSION, lock['ncs']['revision'], lock['zephyr']['revision'])
-        archives = {key.replace('macos-aarch64', 'macos-arm64'): value
-                    for key, value in lock['toolchain_archives'].items()}
+        archives = transition_toolchain_archives(lock)
         bundles = {key: value['bundle_id'] for key, value in archives.items()}
         require(document['ncs']['archive'].get('sha512') == lock['ncs']['archive_sha512']
                 and document.get('board_revision') == lock['board']['revision'],

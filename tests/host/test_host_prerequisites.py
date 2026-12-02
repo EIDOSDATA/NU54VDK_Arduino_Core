@@ -99,6 +99,14 @@ class HostPrerequisiteTests(unittest.TestCase):
             self.assertEqual(current, previous / 'v3.4.2')
             self.assertEqual(current, builder.prerequisite_state_root('v3.4.2'))
 
+    def test_transition_lock_selects_macos_arm64_bundle(self):
+        """! @brief Nordic archive 이름과 실제 macOS Host 이름을 같은 bundle에 연결합니다."""
+        lock = P.read_object(P.TRANSITION_LOCK_PATH)
+        host = BUILDER.describe_host(system_name='Darwin', machine='arm64', version='26', native=True)
+        key, archive = P.select_platform({'platforms': P.transition_toolchain_archives(lock)}, host)
+        self.assertEqual(key, 'macos-arm64')
+        self.assertEqual(archive['bundle_id'], 'fa36dcc52a')
+
     def test_unsupported_os_architecture_and_emulation_are_rejected(self):
         """! @brief 지원 Ubuntu AMD64 외 Linux와 CPU emulation을 승인하지 않습니다. """
         for arguments in (

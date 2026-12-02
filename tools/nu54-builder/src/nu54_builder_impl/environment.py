@@ -387,7 +387,9 @@ def development_sdk_lock(
         or file_sha256(lock_path) != digest
     ):
         raise AdapterError("[NU54:E_SDK_LOCK] 검증 중 전환 lock이 변경됐습니다.")
-    host_key, host_archive = prerequisites.select_platform({"platforms": lock["toolchain_archives"]})
+    host_key, host_archive = prerequisites.select_platform(
+        {"platforms": prerequisites.transition_toolchain_archives(lock)}
+    )
     bundle = host_archive["bundle_id"]
     toolchain_manifest = load_json_object(toolchain_root / "manifest.json", "E_SDK_LOCK")
     if toolchain_root.name != bundle or toolchain_manifest.get("bundle_id") != bundle:
