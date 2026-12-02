@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "linux_zephyr_build_only",
+  "source": "39cbdf97d5a05cf9a4d21bfce3030a96875eba0b",
+  "ncs": "v3.4.2",
+  "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+  "run_id": 46983476230,
+  "run_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46983476230",
+  "built": 210.0,
+  "hardware_operations": 0,
+  "groups": [
+    {
+      "group": "v0.1.0",
+      "built": 4,
+      "job_id": 143830712220,
+      "artifact_id": 15658519479,
+      "artifact_digest": "sha256:f1a961b99c30903d172b96b82c8abdf2f57c5a70e38ccb2bcef068135bdb2aa7",
+      "artifact_size": 6803187
+    },
+    {
+      "group": "v0.2.0",
+      "built": 10,
+      "job_id": 143830712245,
+      "artifact_id": 15661114271,
+      "artifact_digest": "sha256:bec548d66651d580de16b9b6b348d42973ea34278e510b520e00e288b64c8b52",
+      "artifact_size": 19011513
+    },
+    {
+      "group": "v0.3.0",
+      "built": 19,
+      "job_id": 143830712091,
+      "artifact_id": 15661825986,
+      "artifact_digest": "sha256:867c4ed6b9484ac1e63f1054738c991fbb696a07b830d42adc34a0c1a00e69bf",
+      "artifact_size": 47186038
+    },
+    {
+      "group": "v0.4.0",
+      "built": 35,
+      "job_id": 143830712134,
+      "artifact_id": 15662955754,
+      "artifact_digest": "sha256:0abd3dfcfbc5b579a63eb946795ea51edec42681e3698c362adcbbdacc44552e",
+      "artifact_size": 60473683
+    },
+    {
+      "group": "v0.5.0",
+      "built": 77,
+      "job_id": 143830711682,
+      "artifact_id": 15664118960,
+      "artifact_digest": "sha256:103d0163ae8cbf3605ad2127bb0ea7d357c813e1e912cafec8c41dfc36735bca",
+      "artifact_size": 254948489
+    },
+    {
+      "group": "v0.6.0",
+      "built": 65,
+      "job_id": 143830712115,
+      "artifact_id": 15662183327,
+      "artifact_digest": "sha256:3da16f3cc01c2fbb438db6e57edcb75be3a3da156ac73e6b09a7113973bdad0d",
+      "artifact_size": 218575096
+    }
+  ]
+}

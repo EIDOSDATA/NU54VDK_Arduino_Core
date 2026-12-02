@@ -6,7 +6,7 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **2/6 완료**. SDK-W03 공개 예제 204/204와 우선 검증 대상 8/8 통과, 대표 자원 사용량 비교 완료. Zephyr 전수 빌드와 SDK-W05 설치 후보 검증 진행 중 |
+| 진행 | **3/6 완료**. SDK-W03 공개 예제 204/204, 추가 8/8, Zephyr 210/210 빌드 통과 및 대표 자원 비교 완료. SDK-W05 설치 후보 검증 진행 중 |
 | 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
 | 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
 | 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
@@ -46,7 +46,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 | --- | --- | --- | --- |
 | SDK-W01 | 환경·manifest·toolchain·board 기준선 | 완료 | [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json)과 [영향·회귀 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>) |
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
-| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 진행 중 | 공개 예제 204/204, 우선 검증 대상 8/8 및 자원 비교 완료. 필수 Zephyr 빌드 검증 진행 중 |
+| SDK-W03 | 기존 전체 예제·역할 build와 자원 | 완료 | 공개 예제 204/204, 추가 8/8, Zephyr 210/210 및 대표 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
 | SDK-W05 | 설치기·빌더·CI·package 전환 | 진행 중 | exact pin·cache 분리·격리 설치·재현성 검증 |
 | SDK-W06 | 문서·기계 원장·마감과 공개 승인 | 미착수 | 정합한 지원/증거·완료 판정·별도 exact 공개 승인 |
@@ -218,11 +218,17 @@ M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Featu
 - [x] 착수 기준선의 공개 예제 204개를 각각 권장 Feature set으로 Windows에서 clean build한다.
   목록·분모·source·SDK/toolchain·설정·image hash를 남긴다.
 - [x] 기존 검증 절차에서 먼저 확인하기로 한 채널 사운딩 스케치 2개와 M23, M24, M30 펌웨어 6개를 빌드한다.
-- [ ] SDK-W01에서 고정한 v0.6.0 필수 시험을 시험 대상, 역할, 빌드 설정, 소스별로 3.4.2 기록과 대조한다.
+- [x] SDK-W01에서 고정한 v0.6.0 필수 시험을 시험 대상, 역할, 빌드 설정, 소스별로 3.4.2 기록과 대조한다.
   공개 예제 204개, 대표 Feature set 12개, 잘못된 조합 9개, Twister 대표 펌웨어 9개와 추가 빌드 8개의 기록을 사용한다.
   [SDK 영향표](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)
-- [ ] 대조 결과 해당 소스와 조건의 빌드 근거가 부족한 필수 항목만 3.4.2로 빌드한다.
-  잔여 건수는 대조 후 기록하고, 빌드한 항목의 SDK, 툴체인, 설정과 이미지 해시를 남긴다.
+- [x] 기존 릴리스 빌드 절차의 Zephyr 6개 그룹을 3.4.2 lock과 Linux bundle `197d1ad490`으로 검증했다.
+  `39cbdf97`에서 그룹별 4/4, 10/10, 19/19, 35/35, 77/77, 65/65개가 모두 빌드됐다.
+  실패했던 Companion 시험 2개는 컨테이너의 Git 소유권 검사를 빌드 소스 경로로 한정해 해결했다.
+  같은 재실행에서 결과·펌웨어 파일을 묶어 업로드 단계의 메모리 오류도 해결했다.
+  6개 CI 산출물은 개별 SHA-256을 대조한 뒤 `D:/n54v070/w03-ci/46983476230`에 보관했다.
+  [첫 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46977144198),
+  [통과한 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46983476230),
+  [그룹별 결과와 산출물 해시](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-zephyr-build-ci.json>)
 - [x] 기존 조건과 같은 입력으로 FLASH/RRAM·RAM·stack/heap·SDC pool 요구량과 정렬을 대표 Feature set 및 RAM 경고 예제에서 비교한다.
   크기 증가·warning·잔여 여유를 기록하고 합격 기준을 실행 전에 확정한다.
   RAM 경고가 발생한 `TelephonyMediaGateway`와 `TelephonyMediaTerminal`은 소스 `f02810ff`와
@@ -234,9 +240,9 @@ M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Featu
   3.4.2의 최대 RAM 예약률은 `ble_audio_io`의 70.88%였고, 12개 모두 75% 경고 기준 아래였다.
   원장에 기록된 스택·힙·컨트롤러 버퍼 설정과 링크 메모리 영역도 일치했다.
   [대표 Feature set 비교 기록](<04_검증 기록/evidence/sdk-w03-ncs-3.4.0-to-3.4.2-feature-sets.json>)
-- [ ] 최소/기능 선택/profile/전문가 override와 서명 image 생성·layout 검사를 적용 범위대로
+- [x] 최소/기능 선택/profile/전문가 override와 서명 image 생성·layout 검사를 적용 범위대로
   확인한다. 이전 SDK cache나 생성 산출물이 새 성공에 섞이지 않게 한다.
-- [ ] 실패는 원인·수정·같은 조건 재검증으로 닫는다. compile PASS를 runtime PASS로 확대하지 않는다.
+- [x] 위 빌드 실패를 원인 수정과 재실행으로 닫았다. 보드 실행은 SDK-W04에 기록한다.
 
 ### SDK-W04 — 기존 기능 영향 HIL 회귀
 
@@ -276,6 +282,14 @@ Blink 빌드를 통과했다. macOS에서 Nordic archive의 `aarch64`와 Host �
 `d23c5ded`에서 세 Host의 실제 설치와 Blink 빌드가 모두 통과했다. 최초 집계는 3.4.0 bundle과
 대조해 중단됐다. 후보 버전에 따라 설치 pin을 선택하도록 고친 집계기로 같은 세 출력과 후보 ZIP을
 다시 검사해 ARM 로드 이미지 일치를 확인했다. 전수 빌드는 수정한 집계기를 포함한 소스로 실행한다.
+[설치본 전수 빌드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46988088514)
+
+Windows의 격리 환경에서 공개 0.6.0 설치 후 `d23c5ded` 후보로 갱신했다. 사용자 스케치 byte를
+보존했으며, `NU54VDK` 보드명, 기존 FQBN, 오래된 ready marker 거부, 제거 및 재설치 후 Blink
+빌드를 확인했다. 첫 로컬 갱신은 SDK 압축 해제 중 시험기의 20분 한도를 넘겼다. 53개 활성 모듈을
+고정 lock과 다시 대조한 SDK 복사본으로 해당 설치 경로를 복구하고 실제 설치 진입점으로 ready를 만들었다.
+그 경로를 재사용한 이후 갱신 및 재설치 검증이 통과했다.
+[Windows 갱신과 재설치 기록](<04_검증 기록/evidence/sdk-w05-windows-candidate-lifecycle.json>)
 
 - [ ] prerequisite URL/hash·NCS/module/toolchain pin, 완료 marker와 Build Adapter의 exact 검사를
   새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.

@@ -20,7 +20,7 @@ v0.6.0 공개 후 Linux의 CMSIS-DAP USB 접근 권한과 업로드 잠금 디�
 | 범위 | 상태·정본 |
 | --- | --- |
 | 현재 제품 | [stable v0.6.0](<05_릴리스/v0.6.0/README.md>) |
-| SDK 전환 | [v0.7.0](TODO_v0.7.0.md) NCS 3.4.0에서 3.4.2로 직접 전환. `Dev-0.7.0`에서 SDK-W01과 SDK-W02 완료, SDK-W03에서 공개 예제 204/204 빌드 통과, 2/6 완료 |
+| SDK 전환 | [v0.7.0](TODO_v0.7.0.md) NCS 3.4.0에서 3.4.2로 직접 전환. `Dev-0.7.0`에서 SDK-W01~W03 완료, SDK-W05 설치 후보 검증 진행 중, 3/6 완료 |
 | v0.6.0 개발 | M32 12/12, M33 W07 최종 후보와 W08 공개 설치 완료. W06 수락 예외 보존 — [계획](TODO_v0.6.0.md) |
 | Host | **8/8**, 지원 목표 검증 **5/5**. HOST-W08 최종 패키지와 공개 설치 확인 완료 |
 | HOST-W06 마감 검증 | H12 `6364a1d9955f79fef0ac1f3219883a9d77e24f32`: 세 OS 각204예제·거부9개, 204개 실제 image 비교 PASS. native30/30·software9/9·prerequisite3/3·build-only6/6 — [322번](<04_검증 기록/322_HOST_W06_H12_native_전체_검증_마감과_W07_준비.md>). 실제 OS USB gate는 NOT_RUN |
@@ -43,10 +43,10 @@ Windows NCS 3.4.2의 활성 모듈 53개와 OS별 툴체인을 [전환 lock](../
 1. 개발 checkout에서 `NUCODE_NCS_ROOT=D:/n54v070/sdk/v3.4.2`와
    `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`로 Arduino CLI를 실행한다.
    대표 Feature set 12개 빌드와 잘못된 조합 9개 거부를 확인했다. 증거는 `D:/n54v070/ard`에 있다.
-2. 보드 없이 SDK-W03을 마무리한다. Windows 개발 소스 `f02810ff`의 권장 설정 예제 204/204와 우선 검증
+2. SDK-W03을 마쳤다. Windows 개발 소스 `f02810ff`의 권장 설정 예제 204/204와 우선 검증
    대상 8/8개가 통과했다. 같은 소스에서 RAM 경고 예제 2개와 대표 Feature set 12개의 3.4.0 및 3.4.2
-   자원 사용량을 비교했다. 필수 Zephyr 빌드는 3.4.2 lock을 지정한 CI에서 재검증 중이다.
-   [기존 시험 대조 순서](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀), [예제별 결과](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-arduino-examples.json>), [추가 빌드 결과](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-follow-up-builds.json>)
+   자원 사용량을 비교했다. 3.4.2 lock을 사용한 Linux CI에서 Zephyr 210개도 통과했다.
+   [기존 시험 결과](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀), [Zephyr CI 기록](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-zephyr-build-ci.json>)
 3. 보드를 기다리는 동안 SDK-W05 설치 후보를 준비한다. 3.4.2 설치와 복구, `NU54VDK` 메뉴,
    기존 FQBN 호환성, 지원 환경에서 후보 패키지로 설치한 예제의 발견과 빌드를 확인한다.
 4. 보드 확보 후 SDK-W04의 기존 기능, 오류 복구 및 펌웨어 업데이트를 확인한다. SDK-W05 설치 후보로
