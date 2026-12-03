@@ -8,7 +8,7 @@
 | --- | --- | --- |
 | SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
 | SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) | 완료 |
-| SDK-W05 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개와 잘못된 조합 9개 및 이미지 비교 확인. [초기 후보 CI](<04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>) | 공개 RC1을 실물 Windows, Linux, macOS에서 설치하고 IDE와 장치 검증 |
+| SDK-W05 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개와 잘못된 조합 9개 및 이미지 비교 확인. [초기 후보 CI](<04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>). RC1 공개, 세 OS CI와 Windows CLI의 패키지 설치 확인. [공개 검증 기록](<04_검증 기록/evidence/sdk-w05-public-rc1.json>) | 공개 RC1을 실물 Windows, Linux, macOS에서 설치하고 IDE와 장치 검증 |
 | SDK-W06 | 마감 전 | W05 결과 및 지원표 정리, v0.7.0 정식 소스와 자산의 별도 공개 승인 |
 
 **전체 진행률은 4/6이다.** SDK-W05의 세 실물 호스트 검증과 SDK-W06의 정식 릴리스 마감이 남았다.

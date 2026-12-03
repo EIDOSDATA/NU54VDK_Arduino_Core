@@ -4,6 +4,65 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 문서 정비는 전체 문서 재감사나 새로운 기능·실기 PASS가 아니다.",
   "follow_up_reviews": [
     {
+      "id": "sdk-w05-public-rc1-verification",
+      "date": "2026-12-04",
+      "reviewed_parent": "35877169a6cffdd77def244695b525c2281a13c3",
+      "scope": "공개 RC1의 자산, 세 OS CI 및 Windows CLI 설치 결과를 반영하고 초기 후보 기록의 소스를 명시했다.",
+      "checks": {
+        "receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-public-rc1.json",
+        "run": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47162275088",
+        "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+        "strict_utf8_lf": "문서를 UTF-8과 LF로 정규화해 SHA-256과 바이트 수를 기록했다."
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md",
+          "sha256_utf8_lf": "fc3998a706172454e083ba3f52cdb2b9f552ebf9c415d0d8f15104354fc561cf",
+          "bytes_utf8_lf": 10557
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md",
+          "sha256_utf8_lf": "ab5fcdfc996e9472146a1dad72771cedff7ea148708c94b44b23725a061e6cbd",
+          "bytes_utf8_lf": 12986
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md",
+          "sha256_utf8_lf": "6a4b6ae418a61f389f7b85db9e4f6b4301f6387f72d403acc7c98a369fcb1671",
+          "bytes_utf8_lf": 16731
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "659c7a38cfa7ca9de45ab3edfba0967c1b9721abd8c539ba9e224adc55fd8b08",
+          "bytes_utf8_lf": 52517
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "ba62ec3cd9850bcb0d122c444abf8f1803ed7269ebb3d5f00a9be5eb8e496959",
+          "bytes_utf8_lf": 3366
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "e52b065ae2c10be5b96f12ec4914879df0b181086387b4e323754b252c572f34",
+          "bytes_utf8_lf": 4763
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "fdd3b87c792185970fb37b9c9a034fb3a8cc6ea245bcf2f3588744314fb3b7c7",
+          "bytes_utf8_lf": 47102
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "41c799cea7cfdc81541014136d08b2e198205c6ff26c34fccb3f2ea4b29d99de",
+          "bytes_utf8_lf": 10041
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "55d90a6d8a449a52e5649dbb7d2f918adc61e4cf3221441dbdc682fad7d8a082",
+          "bytes_utf8_lf": 4951
+        }
+      ]
+    },
+    {
       "id": "V070_SDK_W04_NRF54L15DK_RUNTIME_CLOSE",
       "date": "2026-12-04",
       "reviewed_parent": "95a7c61796773bbd9cb5a187180949382eb70e6a",

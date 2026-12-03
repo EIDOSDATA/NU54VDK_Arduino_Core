@@ -10,7 +10,7 @@
 | 설치, 컴파일, 업로드 문제 | [문제 해결](v0.6.0/TROUBLESHOOTING.md), [알려진 제한](v0.6.0/KNOWN_ISSUES.md) |
 | 게시, 해시, 공개 설치 | [릴리스 체크리스트](v0.6.0/RELEASE_CHECKLIST.md) |
 
-`Release-0.6.0`에서 배포 기록을 관리합니다. `Dev-0.7.0`에서 검증 중인 `0.7.0-rc.1`은 NCS 3.4.2를 사용하는 비공개 설치 후보입니다. 후보의 메뉴와 J-Link 실기 범위는 [v0.7.0 계획](../TODO_v0.7.0.md#sdk-w05-package)에 있습니다.
+`Release-0.6.0`에서 배포 기록을 관리합니다. `0.7.0-rc.1`은 NCS 3.4.2 기반의 공개 프리릴리스입니다. [GitHub RC1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json). 후보의 메뉴와 J-Link 실기 범위는 [v0.7.0 계획](../TODO_v0.7.0.md#sdk-w05-package)에 있습니다.
 
 ## 이전 버전 — 지원·공급 종료
 

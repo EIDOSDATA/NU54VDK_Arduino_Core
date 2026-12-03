@@ -6,7 +6,7 @@
 | --- | --- |
 | 완료 | **SDK-W01~W04, 4/6**. 기존 빌드 회귀와 Nordic DK 3대의 실기 23개 통과 |
 | 실기 장비 | Nordic nRF54L15 DK 3대. 온보드 J-Link로 이미지를 기록하고 MCU에서 읽어 대조했다. 시험별 결과는 [실기 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>)에서 확인한다. |
-| 설치 후보 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개 통과. W05 실물 호스트의 설치 및 장치 검증에는 GitHub RC1 사용 |
+| 설치 후보 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개 통과. GitHub RC1 공개 및 Windows CLI 패키지 확인 완료. [공개 검증 기록](<04_검증 기록/evidence/sdk-w05-public-rc1.json>) |
 | 다음 작업 | [SDK-W05 설치본 확인](#sdk-w05-package), [개발 인계](HANDOFF.md) |
 
 ## 1. 제품선과 범위
@@ -40,7 +40,7 @@ Matter, 그 밖의 보드와 추가 호스트 OS 지원은 **v0.7.0 범위 밖**
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 완료 | 공개 예제 204/204, 추가 8/8, Zephyr 210/210 및 대표 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 완료 | Nordic DK 3대, 실기 23/23 및 Arduino CLI 업로드와 SerialEcho 복귀. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) |
-| SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | 초기 후보 CI 통과, 실제 호스트 검증 대기 | GitHub RC1을 Windows, Linux, macOS 실물 호스트에 설치한 뒤 메뉴, 업로드, Serial과 수동 디버그 확인 |
+| SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | RC1 공개 및 세 OS CI 통과, 실물 호스트 검증 대기 | GitHub RC1을 Windows, Linux, macOS 실물 호스트에 설치한 뒤 메뉴, 업로드, Serial과 수동 디버그 확인 |
 | SDK-W06 | 문서, 원장, 마감 및 공개 승인 | W05 결과 대기 | 지원표와 정식 릴리스 소스 및 자산별 공개 승인 |
 
 ### SDK-W01 — 비교 가능한 전환 기준선
@@ -57,7 +57,7 @@ Matter, 그 밖의 보드와 추가 호스트 OS 지원은 **v0.7.0 범위 밖**
 | 3.4.2 Windows 후보 | `D:/n54v070/sdk/v3.4.2`에 SDK와 Windows bundle `5f5ef0cea0`을 설치했다. NCS `f0b8ad4c737745efc407b294d99fbc2279ea09a1`, Zephyr `9133dab6b066f9d43a04aa6f645473f499d97522` 및 공식 manifest 원본과 일치한다. Zephyr SDK 1.0.1과 ARM GCC 14.3.0 실행을 확인했다. [SDK 3.4.2 변경과 회귀](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>) |
 | 3.4.2 manifest와 보드 | 전체 resolve 72개, 활성 freeze 53개. 실제 HEAD 53개가 freeze와 일치한다. 3.4.0과 비교해 활성 목록은 같고 10개 모듈의 SHA가 바뀌었다. 기존 board gitlink에서 `west boards`가 양쪽 SDK의 `nrf54l15dk/nrf54l15/cpuapp/nu54dk`를 확인했다. |
 | 3.4.2 Linux CI 후보 | `ghcr.io/nrfconnect/sdk-nrf-toolchain`의 `v3.4.2`, toolchain ID `197d1ad490`. 레지스트리에서 `linux/amd64` 및 `sha256:54d1b800cc92602b5206b21a447696982177ac89cdef8c8ca8ef5cab419e0046` 대조 완료. W01에서는 컨테이너 식별값을 확인했고 W03에서 같은 lock으로 210개를 빌드했다. [Nordic 패키지](https://github.com/nrfconnect/sdk-nrf/pkgs/container/sdk-nrf-toolchain/1487528867?tag=v3.4.2) |
-| 3.4.2 Host 설치 후보 | Windows x64 `5f5ef0cea0`, Linux x64 `197d1ad490`, macOS ARM64 `fa36dcc52a`. 각 Nordic 인덱스에서 archive와 SHA-512를 확인했고 원본과 `ncs-3.4.2-official-archives.json`을 `D:/n54v070/w01`에 보관했다. W01에서 확인한 것은 아카이브 정보다. 이후 SDK-W05에서 세 OS의 설치를 확인했다. [Windows](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-windows-x86_64.json), [Linux](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-linux-x86_64.json), [macOS](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-macos-aarch64.json) |
+| 3.4.2 Host 설치 후보 | Windows x64 `5f5ef0cea0`, Linux x64 `197d1ad490`, macOS ARM64 `fa36dcc52a`. 각 Nordic 인덱스에서 archive와 SHA-512를 확인했고 원본과 `ncs-3.4.2-official-archives.json`을 `D:/n54v070/w01`에 보관했다. W01에서 확인한 것은 아카이브 정보다. 이후 초기 후보 `48df0b25`의 CI에서 세 OS의 설치를 확인했다. [Windows](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-windows-x86_64.json), [Linux](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-linux-x86_64.json), [macOS](https://files.nordicsemi.com/artifactory/NCS/external/bundles/v3/index-macos-aarch64.json) |
 
 Windows 설치 검증은 번들 Python의 격리 모드(`python -I -m west`)에서 실행했다.
 West 출력, 보드 목록과 `active-project-diff-3.4.0-to-3.4.2.json`은 `D:/n54v070/w01`에 보관했다.
@@ -349,6 +349,8 @@ Mesh 시험 소스 `f95300c2`와 최종 소스 `794d69ee`를 같은 컴파일러
 SDK-W05의 배포 대상은 GitHub 태그 `v0.7.0-rc.1`의 ZIP과 RC 인덱스다. 초기 후보 `48df0b25`의 3-OS CI 결과와 W04 개발 환경에서의 Arduino CLI 업로드는 각 소스의 기록에 보존한다. 정식 stable 설치는 계속 v0.6.0 인덱스를 사용한다. [W05용 RC1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json)
 <!-- sdk-w04-candidate-end -->
 
+공개 RC1의 소스는 `35877169a6cffdd77def244695b525c2281a13c3`다. 세 OS의 CI에서 이 소스를 패키지로 설치하고 Blink를 빌드해 ARM 이미지를 대조했다. 공개 자산 7개와 세 OS의 초기 Python 아카이브를 익명으로 내려받아 크기와 SHA-256을 확인했다. Windows의 격리된 Arduino CLI에서 stable과 RC를 함께 검색하고 RC를 `--skip-post-install`로 설치해 보드명과 J-Link 메뉴를 확인했다. 실제 세 호스트의 IDE 설치와 장치 검증은 W05에서 진행한다. [세 OS CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47162275088), [공개 검증 기록](<04_검증 기록/evidence/sdk-w05-public-rc1.json>)
+
 NCS 3.4.2 소스 및 Windows, Linux, macOS toolchain 아카이브의 공식 SHA-256과 크기를
 `D:/n54v070/ard/toolchain-archive-headers-v3.4.2.json`에 기록했다. 소스 아카이브와 Windows
 toolchain의 로컬 파일도 이 값과 대조했다. 이 기록을 설치기 pin 갱신의 입력으로 사용한다.
@@ -378,7 +380,7 @@ Blink 빌드를 통과했다. macOS에서 Nordic archive의 `aarch64`와 Host �
 [설치본 전수 빌드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46988088514),
 [설치본 전수 검증 기록](<04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>)
 
-이후 개발 브랜치에서 예제 사용 안내를 수정했다. MixedGattCocLinks와 MixedRoleLinks의 세 역할을 반영해 현행 안내는 376개 역할을 담는다. M33 당시 원본은 372개 역할로 검증했다. 위 빌드 결과와 첫 실기용 이미지는 `48df0b25`에 고정한다. 다음 배포 후보에는 갱신한 안내를 포함한다.
+이후 개발 브랜치에서 예제 사용 안내를 수정했다. MixedGattCocLinks와 MixedRoleLinks의 세 역할을 반영해 현행 안내는 376개 역할을 담는다. M33 당시 원본은 372개 역할로 검증했다. 위 빌드 결과와 첫 실기용 이미지는 `48df0b25`에 고정한다. 공개 RC1에는 갱신한 안내를 포함했다.
 
 Windows Arduino IDE 2.3.11의 내장 CLI는 같은 후보의 패키지명 `NUCODE NU54VDK Zephyr Boards`와
 보드명 `NU54VDK (nRF54L15, Zephyr)`를 반환했다. 후보 index와 설치본의 라이브러리명
@@ -398,12 +400,13 @@ NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`�
 [설치기의 고정 버전과 완료 marker](../tools/nu54-prerequisites/README.md)
 
 - [x] NCS 3.4.2의 다운로드 URL, 해시, 모듈 SHA, 툴체인과 버전별 설치 marker를 고정했다.
-  각 Host의 실제 설치 상태를 확인했고 Windows에서 이전 marker를 거부했다.
+  초기 후보 CI에서 세 OS의 설치 상태를 확인했고 Windows의 격리 환경에서 이전 marker를 거부했다.
 - [x] SDK, 툴체인, profile, source를 설치 cache와 빌드 manifest의 식별값에 반영했다.
   Windows 갱신, 제거, 재설치 뒤 Blink와 사용자 스케치 보존을 확인했다.
 - [x] 패키지와 설치본의 `NU54VDK` 표시값을 확인했다. 기존 FQBN `nucode:zephyr:nu54dk`로
-  예제 204개를 세 OS에서 발견하고 빌드했다. 패키지 재현성, allowlist, manifest, 해시와
+  초기 후보 `48df0b25`의 CI에서 세 OS별 예제 204개를 발견하고 빌드했다. 패키지 재현성, allowlist, manifest, 해시와
   MIT 라이선스를 검증했다.
+- [x] W05 실기용 RC1과 Boards Manager 인덱스를 GitHub에 공개하고 익명 다운로드를 검증했다. [공개 검증 기록](<04_검증 기록/evidence/sdk-w05-public-rc1.json>)
 - [ ] 실제 macOS, Linux, Windows 각각에서 GitHub의 `0.7.0-rc.1` 인덱스로 설치하고 IDE 화면에서 Boards Manager의 `NUCODE NU54VDK Zephyr Boards`, 보드 `NU54VDK (nRF54L15, Zephyr)`, 예제 메뉴 `NUCODE NU54VDK`를 확인한다.
 - [ ] 같은 설치본에서 Nordic DK 한 대와 해당 온보드 J-Link를 지정해 대표 예제를 업로드한다. Blink의 LED 전이, SerialEcho의 송수신, 지원하는 수동 디버그의 중단점과 재개를 확인한다. `Upload probe`에서 `Nordic DK onboard J-Link (exact serial)`을 선택하고 USB로 내장 프로브를 사용한다. 이번 결과에는 실제 사용한 보드, 프로브, OS와 후보 소스를 적는다. [업로드와 수동 디버그](<02_빌드 설계/05_업로드와_디버그.md>), [기존 환경별 검증](05_릴리스/v0.6.0/SUPPORT_MATRIX.md)
 - [ ] 이전 공개 tag/Release/asset·역사 lock/evidence는 덮어쓰지 않는다. 새 패키지의 SDK 요구사항과
@@ -417,7 +420,7 @@ NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`�
   필요한 검증이 남으면 6/6이나 SDK 전환 완료로 표시하지 않는다.
 - [ ] 완료 항목별 변경·검증·인계를 남기고 커밋·푸시 및 해당 source의 CI를 확인한다. 현재 문서
   계획 작성만으로 SDK 전환 작업의 완료 수를 올리지 않는다.
-- [ ] W05 실기용 RC1은 2026-12-03 사용자 지시에 따라 GitHub 프리릴리스로 배포한다. v0.7.0 정식 릴리스 및 stable 인덱스는 W05 결과를 취합한 뒤 해당 소스와 자산에 대한 별도 공개 승인을 받아 게시한다.
+- [ ] v0.7.0 정식 릴리스 및 stable 인덱스는 W05 결과를 취합한 뒤 해당 소스와 자산에 대한 별도 공개 승인을 받아 게시한다.
 - [ ] v0.8.0에 전환한 SDK·toolchain·board lock, 변경된 API/설정, 설치·업데이트 회귀와
   지원 제한을 인계한다. [후속 버전 착수 조건](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
 

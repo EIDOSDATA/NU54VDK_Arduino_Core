@@ -6,7 +6,8 @@
 | --- | --- |
 | NCS 3.4.2 개발 소스 빌드 | [Arduino 예제 204개](evidence/sdk-w03-ncs-3.4.2-arduino-examples.json), [Zephyr 시험 210개](evidence/sdk-w03-ncs-3.4.2-zephyr-build-ci.json) |
 | 실기 준비 | [Nordic nRF54L15 DK 3대의 J-Link와 UART 열거](evidence/sdk-w04-nrf54l15dk-preflight.json). 타깃 접속 0회, 펌웨어 쓰기 0회. [실기 범위와 기존 보드 시험 결과](../TODO_v0.7.0.md#sdk-w04-fixture) |
-| 비공개 설치 후보 | [세 OS의 예제 빌드와 이미지 비교](evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json), [Windows 갱신과 재설치](evidence/sdk-w05-windows-candidate-lifecycle.json) |
+| 공개 RC1 | [공개 자산과 Windows CLI 설치 확인](evidence/sdk-w05-public-rc1.json), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json) |
+| 초기 비공개 설치 후보 | [세 OS의 예제 빌드와 이미지 비교](evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json), [Windows 갱신과 재설치](evidence/sdk-w05-windows-candidate-lifecycle.json) |
 
 <!-- sdk-w04-index-begin -->
 Nordic nRF54L15 DK 3대의 W04 실기 23개가 완료되었다. 운영 확인과 재시도 이력은 [실기 원장](evidence/sdk-w04-nrf54l15dk-runtime.json)과 [원본별 해시 및 UART 기록](evidence/sdk-w04-nrf54l15dk-evidence.zip)에 있다. [W05 실제 호스트 검증](../TODO_v0.7.0.md#sdk-w05-package)

@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tag": "v0.7.0-rc.1",
+  "source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
+  "ncs": "3.4.2",
+  "verified_utc": "2026-12-03T17:38:01.550910+00:00",
+  "public_prerelease": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1",
+  "boards_manager_index": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json",
+  "stable_latest_tag": "v0.6.0",
+  "producer_and_native_smoke": {
+    "run": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47162275088",
+    "jobs": {
+      "Exact reproducible private package": "success",
+      "Native package smoke (windows-x86_64)": "success",
+      "Native package smoke (linux-x86_64)": "success",
+      "Native package smoke (macos-arm64)": "success",
+      "Compare three native smoke images": "success"
+    },
+    "scope": "Two deterministic package builds, native Boards Manager installation, installed Blink build and ARM image comparison."
+  },
+  "anonymous_download": {
+    "release_assets": {
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.CHECKSUMS.sha256": {
+        "size": 572,
+        "sha256": "81b4a260fdcd42f1d581f63ee7bd25e38037c78cb959837c6395816d422d37d6",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/nucode-nu54dk-zephyr-0.7.0-rc.1.CHECKSUMS.sha256"
+      },
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.THIRD_PARTY_NOTICES.md": {
+        "size": 2712,
+        "sha256": "9e7d30121ad2b90605865a27a37250a2539e76f528204edc1b18f3dc125e91ee",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/nucode-nu54dk-zephyr-0.7.0-rc.1.THIRD_PARTY_NOTICES.md"
+      },
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.license-inventory.json": {
+        "size": 54197,
+        "sha256": "8d868267e22c57eb4d5bcad52f4fd833a9722462976315bd6200ec94425f40d3",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/nucode-nu54dk-zephyr-0.7.0-rc.1.license-inventory.json"
+      },
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.release-manifest.json": {
+        "size": 420278,
+        "sha256": "e9685d00cfa7d1080922b668e04a8c2c3eecc9a3352cc73913739a5575a1efad",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/nucode-nu54dk-zephyr-0.7.0-rc.1.release-manifest.json"
+      },
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.spdx.json": {
+        "size": 741632,
+        "sha256": "3ac55a8357edd6c5d73c4ee5084ee15759fb6c594dad00fd9d61d5025a8adab8",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/nucode-nu54dk-zephyr-0.7.0-rc.1.spdx.json"
+      },
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.zip": {
+        "size": 13071579,
+        "sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/nucode-nu54dk-zephyr-0.7.0-rc.1.zip"
+      },
+      "package_nucode_nu54dk_rc_index.json": {
+        "size": 3007,
+        "sha256": "2c2a9458d91ff2f804e7837fae85ab8842ce8515f1b185948c437e5f04bd049b",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json"
+      }
+    },
+    "bootstrap_archives": {
+      "arm64-apple-darwin": {
+        "size": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2"
+      },
+      "x86_64-linux-gnu": {
+        "size": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2"
+      },
+      "x86_64-mingw32": {
+        "size": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2"
+      }
+    }
+  },
+  "public_windows_cli": {
+    "status": "PASS",
+    "host": "x86_64-mingw32",
+    "cli": "1.5.1",
+    "discovery": {
+      "0.6.0": {
+        "name": "NUCODE NU54DK Zephyr Boards",
+        "board_names": [
+          "NU54DK (nRF54L15, Zephyr)"
+        ],
+        "index_sha256": "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc"
+      },
+      "0.7.0-rc.1": {
+        "name": "NUCODE NU54VDK Zephyr Boards",
+        "board_names": [
+          "NU54VDK (nRF54L15, Zephyr)",
+          "Nordic nRF54L15 DK"
+        ],
+        "index_sha256": "2c2a9458d91ff2f804e7837fae85ab8842ce8515f1b185948c437e5f04bd049b"
+      }
+    },
+    "downloaded": {
+      "nucode-nu54dk-zephyr-0.7.0-rc.1.zip": {
+        "size": 13071579,
+        "sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a"
+      },
+      "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2": {
+        "size": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4"
+      }
+    },
+    "installed_source": "35877169a6cffdd77def244695b525c2281a13c3",
+    "installed_board": "NU54VDK (nRF54L15, Zephyr)",
+    "fqbn": "nucode:zephyr:nu54dk",
+    "selected_upload_option": {
+      "value": "dk_jlink",
+      "value_label": "Nordic DK onboard J-Link (exact serial)",
+      "selected": true
+    },
+    "post_install_executed": false,
+    "sdk_bootstrap_executed": false,
+    "compiled": false,
+    "hardware_operations": 0
+  },
+  "public_windows_cli_install_flag": "--skip-post-install",
+  "next": "SDK-W05 physical Windows, Linux and macOS Arduino IDE installation, upload, Serial and manual debug."
+}
