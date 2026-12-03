@@ -6,10 +6,10 @@
 
 | 항목 | 현재 상태 |
 | --- | --- |
-| 진행 | **3/6 완료**. SDK-W03 공개 예제 204/204, 추가 8/8, Zephyr 210/210 빌드 통과 및 대표 자원 비교 완료. SDK-W05 설치 후보 검증 진행 중 |
-| 활성 개발·배포 기준 | NCS **3.4.0**. Windows 전환 후보는 별도 경로에서 준비한다. |
-| 목표 환경 | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
-| 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. SDK-W05에서 메뉴와 기존 FQBN 호환성을 확인한다. |
+| 진행 | **3/6 완료**. SDK-W03의 Zephyr 210/210 빌드와 대표 자원 비교 완료. SDK-W05의 설치 후보는 Windows, Linux, macOS에서 각각 204/204 예제 빌드와 9/9 오류 설정 거부를 통과했다. |
+| 공개 배포 SDK | NCS **3.4.0** |
+| v0.7.0 설치 후보 SDK | NCS **3.4.2 전체 manifest**와 검증된 대응 toolchain·board 조합 |
+| 공개 제품명 | v0.7.0 공개 패키지, Arduino IDE 메뉴와 현행 문서의 `NU54VDK` 표기. 후보의 보드명, 패키지명, 예제 라이브러리명과 기존 FQBN을 SDK-W05에 기록했다. |
 | 현재 설치·지원 배포 | [v0.6.0 stable](05_릴리스/v0.6.0/README.md), NCS 3.4.0 |
 | 전환 전 기준선 | [v0.6.0 검증 근거](05_릴리스/v0.6.0/TESTING.md) |
 | Host | [현행 인계](HANDOFF.md)의 승인된 순차 작업. SDK 전환과 실적 분리 |
@@ -48,7 +48,7 @@ Matter, 새 보드·Host 지원은 **v0.7.0 범위 밖**이다. SDK가 새로 �
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 완료 | 공개 예제 204/204, 추가 8/8, Zephyr 210/210 및 대표 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 미착수 | 적용 기능별 새 image의 runtime·복구·STOP 증거 |
-| SDK-W05 | 설치기·빌더·CI·package 전환 | 진행 중 | exact pin·cache 분리·격리 설치·재현성 검증 |
+| SDK-W05 | 설치기·빌더·CI·package 전환 | 설치 및 빌드 통과, 실기 대기 | 세 OS의 후보 설치·예제 전수 빌드·오류 설정 거부·펌웨어 비교. IDE 메뉴 화면 확인 후 업로드·런타임·Serial·Debug |
 | SDK-W06 | 문서·기계 원장·마감과 공개 승인 | 미착수 | 정합한 지원/증거·완료 판정·별도 exact 공개 승인 |
 
 ### SDK-W01 — 비교 가능한 전환 기준선
@@ -246,6 +246,13 @@ M33-W05의 NCS 3.4.0 빌드 원장과 대조해 예제 식별자와 권장 Featu
 
 ### SDK-W04 — 기존 기능 영향 HIL 회귀
 
+보드 연결 전에는 SDK-W03에서 빌드한 210개 시험의 펌웨어와 결과를 보존했다.
+보드를 확보하면 [영향 및 시험 목록](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md#변경-모듈과-먼저-대조할-nu54vdk-경로>)을
+기준으로 CMSIS-DAP V2와 UART의 역할을 확인한다. 첫 업로드와 기본 GPIO/Serial을 확인한 뒤
+BLE/PAwR, ISO/Audio/CS, Mesh/공존, DFU와 복구 순으로 해당 fixture를 사용한다.
+Zephyr 시험별 source와 빌드 산출물 위치는 [SDK-W03 기록](<04_검증 기록/evidence/sdk-w03-ncs-3.4.2-zephyr-build-ci.json>)에
+연결했다. 실기 시작 시 사용할 image와 hash를 다시 대조한다.
+
 - [ ] W01에서 확정한 영향 matrix에 따라 기존 GPIO/Serial/Analog/Storage·BLE·ISO/Audio·CS·Mesh·
   DFU·공존의 적용 경로를 검증한다. 기존 기능의 정상·오류·취소·복구·유한 soak 기준을 유지한다.
 - [ ] 관련 SDK 패치 조건을 포함한다: latency/Subrating 전환, CIS 종료 부하, BIS 재가입/손실,
@@ -281,8 +288,21 @@ Blink 빌드를 통과했다. macOS에서 Nordic archive의 `aarch64`와 Host �
 
 `d23c5ded`에서 세 Host의 실제 설치와 Blink 빌드가 모두 통과했다. 최초 집계는 3.4.0 bundle과
 대조해 중단됐다. 후보 버전에 따라 설치 pin을 선택하도록 고친 집계기로 같은 세 출력과 후보 ZIP을
-다시 검사해 ARM 로드 이미지 일치를 확인했다. 전수 빌드는 수정한 집계기를 포함한 소스로 실행한다.
-[설치본 전수 빌드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46988088514)
+다시 검사해 ARM 로드 이미지 일치를 확인했다.
+
+집계기 수정이 포함된 후보 `48df0b25`의 전수 검증은 2026-12-03에 30/30 작업을 통과했다.
+세 OS가 각각 격리된 Boards Manager에서 `0.7.0-rc.1`과 NCS 3.4.2를 설치하고, 예제 204개를
+발견 및 빌드했다. 각각 잘못된 Feature set 조합 9개를 거부했다. 세 OS의 ARM 로드 이미지와
+메모리 사용량이 204개 모두 일치했다. 서명 없는 199개는 정규화한 HEX도 일치했다.
+서명 예제 5개는 각 서명을 검증하고 동일한 앱과 부트 이미지를 확인했다.
+부트 이미지 비교에서 CI용 공개 키가 들어간 범위만 제외했다.
+[설치본 전수 빌드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46988088514),
+[설치본 전수 검증 기록](<04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>)
+
+Windows Arduino IDE 2.3.11의 내장 CLI는 같은 후보의 패키지명 `NUCODE NU54VDK Zephyr Boards`와
+보드명 `NU54VDK (nRF54L15, Zephyr)`를 반환했다. 후보 index와 설치본의 라이브러리명
+`NUCODE NU54VDK`도 확인했다. IDE가 격리 경로에서 후보를 로드했고, 메뉴 화면 확인은
+Windows 입력 권한 오류로 중단됐다. 메뉴 표시명은 다음 IDE 업로드 전에 화면에서 재확인한다.
 
 Windows의 격리 환경에서 공개 0.6.0 설치 후 `d23c5ded` 후보로 갱신했다. 사용자 스케치 byte를
 보존했으며, `NU54VDK` 보드명, 기존 FQBN, 오래된 ready marker 거부, 제거 및 재설치 후 Blink
@@ -291,14 +311,21 @@ Windows의 격리 환경에서 공개 0.6.0 설치 후 `d23c5ded` 후보로 갱�
 그 경로를 재사용한 이후 갱신 및 재설치 검증이 통과했다.
 [Windows 갱신과 재설치 기록](<04_검증 기록/evidence/sdk-w05-windows-candidate-lifecycle.json>)
 
-- [ ] prerequisite URL/hash·NCS/module/toolchain pin, 완료 marker와 Build Adapter의 exact 검사를
-  새 기준선에 맞춘다. marker/pin 불일치는 실패하며 다른 SDK의 수동 설치를 자동 승인하지 않는다.
-  외장 J-Link에는 Nordic의 v9.82 요구 조건을 대조하고 기본 CMSIS-DAP 경로도 검증한다.
-- [ ] SDK/toolchain/profile/source identity가 cache·resolved manifest에 반영되는지 확인하고,
-  이전/새 SDK 전환·격리 설치·재설치·제거·오류 복구에서 잘못된 cache 재사용을 차단한다.
-- [ ] v0.7.0 공개 후보의 Boards Manager, 보드 및 예제 메뉴에서 `NU54VDK` 표시명을 확인한다. 기존 FQBN `nucode:zephyr:nu54dk`로 예제를 찾고 빌드한다.
-- [ ] 현재 승인된 Host 범위에서 CI·재현 build·package allowlist·manifest/hash·license를 검증한다.
-  설치본에서 기존 전체 예제를 발견·compile하고 대표 upload/runtime·serial/debug를 확인한다.
+공개 0.6.0에서 후보로 갱신할 때는 사용자 스케치 폴더를 그대로 사용한다. 후보 설치기가
+NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 생성한다.
+설치가 끝나면 기존 FQBN으로 다시 빌드한다. 현재 후보와 인덱스는 격리된 검증에 사용한다.
+[설치기의 고정 버전과 완료 marker](../tools/nu54-prerequisites/README.md)
+
+- [x] NCS 3.4.2의 다운로드 URL, 해시, 모듈 SHA, 툴체인과 버전별 설치 marker를 고정했다.
+  각 Host의 실제 설치 상태를 확인했고 Windows에서 이전 marker를 거부했다.
+- [x] SDK, 툴체인, profile, source를 설치 cache와 빌드 manifest의 식별값에 반영했다.
+  Windows 갱신, 제거, 재설치 뒤 Blink와 사용자 스케치 보존을 확인했다.
+- [x] 패키지와 설치본의 `NU54VDK` 표시값을 확인했다. 기존 FQBN `nucode:zephyr:nu54dk`로
+  예제 204개를 세 OS에서 발견하고 빌드했다. 패키지 재현성, allowlist, manifest, 해시와
+  MIT 라이선스를 검증했다.
+- [ ] Arduino IDE의 Boards Manager, 보드 및 예제 메뉴 화면에서 후보의 표시명을 재확인한다.
+  장치로 대표 업로드, 실행, Serial, Debug와 기본 CMSIS-DAP을 확인한다. 외장 J-Link를 쓰면
+  Nordic의 v9.82 요구 조건을 대조한다.
   v0.6.0의 다섯 환경과 후속 영향 검증 기준은 [공개 지원표](05_릴리스/v0.6.0/SUPPORT_MATRIX.md)를 따른다.
 - [ ] 이전 공개 tag/Release/asset·역사 lock/evidence는 덮어쓰지 않는다. 새 패키지의 SDK 요구사항과
   migration 안내를 분리한다. 별도 승인된 HOST-W05 이후 작업의 실적을 SDK 전환 실적으로 합치거나 새 OS 지원을 자동 선언하지 않는다.
