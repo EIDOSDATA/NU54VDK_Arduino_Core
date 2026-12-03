@@ -4,7 +4,7 @@
 
 | 찾는 내용 | 문서 |
 | --- | --- |
-| 처음 설치하고 Blink 업로드하기 | [프로젝트 README](../README.md#빠른-시작) |
+| v0.6.0 설치와 첫 Blink 업로드 | [정식 버전 빠른 시작](../README.md#빠른-시작) |
 | v0.6.0 공개 설치와 버전 전환 | [설치 안내](<05_릴리스/v0.6.0/README.md>), [버전 전환](<05_릴리스/v0.6.0/MIGRATION.md>) |
 | 지원 OS, IDE Upload, YAML 오류 | [검증 환경](<05_릴리스/v0.6.0/SUPPORT_MATRIX.md>), [문제 해결](<05_릴리스/v0.6.0/TROUBLESHOOTING.md>) |
 | IDE의 Feature set 12개 비교 | [메뉴 이름별 용도, 준비물과 대표 예제](<05_릴리스/v0.6.0/FEATURE_SETS.md>) |
@@ -16,12 +16,12 @@
 | 찾는 내용 | 문서 |
 | --- | --- |
 | 브랜치 준비와 검사 | [기여 안내](../CONTRIBUTING.md), [고정 Nordic 환경 설치](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>) |
-| 현재 진행과 다음 작업 | [개발 인계](HANDOFF.md), [v0.7.0 계획](TODO_v0.7.0.md) |
+| v0.7.0 다음 작업: 실제 Linux PC 검증 | [공개 RC1 Linux 실기 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>), [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [개발 인계](HANDOFF.md) |
 | Nordic nRF54L15 DK로 검증할 기능과 장비 수 | [SDK-W04의 보드별 역할과 NU54VDK 기존 근거](TODO_v0.7.0.md#sdk-w04-fixture), [SDK-W05의 IDE 메뉴와 설치본 확인](TODO_v0.7.0.md#sdk-w05-package) |
 | M33-W06 수락 범위와 원형 증거 | [M33 인계](M33_HANDOFF.md#판단-정정과-증거-경계) |
 | 소스별 CI와 실기 | [검증 근거](<05_릴리스/v0.6.0/TESTING.md>), [번호별 검증 기록](<04_검증 기록/README.md>) |
-| Mac 실기 자료와 writer 인계 | [Mac 인계](MAC_HANDOFF.md), [Mac 후속 작업 안내](MAC_START_PROMPT.txt) |
-| 설치 및 패키징 설계 | [native Boards Manager 설계](<02_빌드 설계/14_native_Boards_Manager_package와_CI.md>), [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>) |
+| v0.6.0 macOS 실기 재현 | [당시 Mac 인계](MAC_HANDOFF.md), [C11 작업 안내](MAC_START_PROMPT.txt) |
+| 설치 및 패키징 설계 | [native Boards Manager 설계](<02_빌드 설계/14_native_Boards_Manager_package와_CI.md>), [v0.6.0 HOST-W07 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>) |
 | 후속 개발 계획 | [v0.7.0~v0.10.0 착수와 인계](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>), [v0.7.0 SDK 계획](TODO_v0.7.0.md), [NCS 3.4.2 회귀 검토](<00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>) |
 
 ## TODO 읽기·갱신 범위
@@ -72,6 +72,8 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 - [M33 전체 예제 원장과 릴리스 계약](<01_아두이노 코어 설계/23_M33_전체_예제_원장과_릴리스_계약.md>)
 
 ### 설치·빌드·업로드
+
+- [공개 RC1을 실제 Linux PC에 설치하고 Nordic DK 검증하기](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 - [West Native Blink PoC — M3 역사적 기준선](<02_빌드 설계/01_West_Native_Blink_PoC.md>)
 - [NU54VDK Build Adapter 설계](<02_빌드 설계/02_Build_Adapter_설계.md>)

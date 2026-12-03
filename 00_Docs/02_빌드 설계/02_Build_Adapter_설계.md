@@ -16,9 +16,7 @@ Build Adapter는 Arduino의 전처리·library discovery lifecycle을 보존하�
 본문의 기본 계약은 stable v0.5.0이며 §4.1·§4.2의 확장을 포함한다.
 패키지별 현재 상태와 설치 경로는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md)를 따른다.
 
-후속 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.2 전체 SDK 전환 전용이다. 기존 recipe·profile·예제의
-호환성과 build/cache/package 정합화를 검증하며 신규 기능이나 M36의 layout·transport 확장은 포함하지 않는다.
-공개 v0.6.0은 NCS 3.4.0에 고정한다. 개발 소스와 `0.7.0-rc.1` 설치본의 SDK 선택 및 검증은 [3.4.2 전환 계획](../TODO_v0.7.0.md)을 따른다.
+공개 v0.6.0 빌더는 NCS 3.4.0을 사용한다. 개발 소스와 공개 RC1은 NCS 3.4.2에서 기존 레시피, 프로필, 캐시와 패키지를 검증한다. 두 지원 보드의 FQBN은 같고, Nordic DK는 전용 온보드 J-Link 업로드 옵션을 사용한다. [고정 환경과 검증 계획](../TODO_v0.7.0.md)
 
 - `platform.txt`
 - `tools/nu54-builder/nu54-builder.cmd`

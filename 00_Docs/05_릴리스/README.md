@@ -10,7 +10,13 @@
 | 설치, 컴파일, 업로드 문제 | [문제 해결](v0.6.0/TROUBLESHOOTING.md), [알려진 제한](v0.6.0/KNOWN_ISSUES.md) |
 | 게시, 해시, 공개 설치 | [릴리스 체크리스트](v0.6.0/RELEASE_CHECKLIST.md) |
 
-`Release-0.6.0`에서 배포 기록을 관리합니다. `0.7.0-rc.1`은 NCS 3.4.2 기반의 공개 프리릴리스입니다. [GitHub RC1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json). 후보의 메뉴와 J-Link 실기 범위는 [v0.7.0 계획](../TODO_v0.7.0.md#sdk-w05-package)에 있습니다.
+정식판 배포 기록은 `Release-0.6.0`에서 관리합니다.
+
+## 공개 시험판 0.7.0-rc.1
+
+NU54VDK와 Nordic nRF54L15 DK는 NCS 3.4.2와 같은 Arduino 보드 정의를 사용합니다. IDE의 Additional Boards Manager URLs에 RC 인덱스를 추가하고 `NUCODE NU54VDK Zephyr Boards`의 `0.7.0-rc.1`을 선택하세요. [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json), [릴리스 자산](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1)
+
+Windows 11에서 설치와 장치 시험을 통과했습니다. 다음은 실제 Linux PC, 이후 macOS에서 같은 패키지를 검증합니다. [Windows 실기 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 검증 절차](<../02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 ## 이전 버전 — 지원·공급 종료
 

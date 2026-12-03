@@ -2,7 +2,7 @@
 
 v0.6.0은 Windows, Linux, macOS용 초기 Python으로 SDK를 준비하고 같은 Core ZIP을 설치합니다. 이 문서는 그 패키지를 검증한 CI와 후보 구성의 설계를 설명합니다. 세 OS의 전체 예제 빌드 기준선은 C5입니다. [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md), [공개 설치 결과](../05_릴리스/v0.6.0/RELEASE_CHECKLIST.md)
 
-공개 `0.7.0-rc.1`은 같은 설치 방식으로 NCS 3.4.2를 준비한다. 후보 소스, 세 OS의 설치와 예제 빌드, 남은 IDE 및 장치 검증은 [SDK-W05](../TODO_v0.7.0.md#sdk-w05-package)에서 확인한다.
+공개 `0.7.0-rc.1`은 NCS 3.4.2를 설치한다. 초기 후보의 전수 빌드, 공개 자산의 CI, 실물 호스트별 결과는 [SDK-W05](../TODO_v0.7.0.md#sdk-w05-package)에 있다. 다음 실물 호스트는 [Linux PC](<16_SDK-W05_Linux_실기_검증.md>)다.
 
 ## 초기 실행 환경
 
@@ -45,7 +45,7 @@ symlink placeholder 생성은 부모를 생성하지 않는다. 교정은 원형
 모든 부모 디렉터리를 먼저 넣는 USTAR/bzip2 archive를 실제 생성하는 것이다. 별도 tool version은
 `3.12.16-20261026.nu54.1`이며 각 OS의 원문 고지20개와 upstream provenance도 동봉한다.
 원본 upstream pin과 파생 archive pin을 구분하고 두 번 생성한 실제 byte를 검사한다.
-`tools-nu54-python-…` URL은 미게시 후보이며 tag·Release·asset을 아직 공개하지 않았다.
+초기 Python은 별도 도구 자산으로 게시했다. 공개 RC1 검증에서 세 OS의 아카이브를 익명으로 내려받아 크기와 SHA-256을 대조했다. [공개 다운로드 기록](<../04_검증 기록/evidence/sdk-w05-public-rc1.json>)
 
 ## Native CI 단계
 

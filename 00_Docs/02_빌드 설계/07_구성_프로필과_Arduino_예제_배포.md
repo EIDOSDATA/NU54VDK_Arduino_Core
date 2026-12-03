@@ -197,8 +197,7 @@ ELF·linker map·adaptive capability 결과 hash, FLASH/RAM 사용량과 headroo
 sysbuild와 maximum size `729088` byte를 선택한다. 이전 v0.4.1의 세 profile에는 포함되지 않았다.
 
 `v0.8.0` M36은 이 최소 기반을 여러 layout·update transport로 확장하는 후속 계획이다.
-선행 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.2 전체 SDK 전환만 수행하며 신규 profile·기능이나
-M36의 layout·transport 확장을 포함하지 않는다. 기존 profile·예제의 호환성은 전환 회귀로 검증한다.
+[v0.7.0](../TODO_v0.7.0.md)에서는 NCS 3.4.2에서 기존 프로필과 예제를 검증한다. 공개 RC1의 IDE 예제 메뉴 이름은 `NUCODE NU54VDK`다.
 고급 `Tools → Memory layout`을 제공할 때에는 검증된 preset이 feature set과 별개의 명시적
 입력이 되고, fixed partition, linker 경계, Arduino maximum size와 cache identity가 함께
 바뀌어야 한다. 현재는 임의 숫자나 Sketch `app.overlay` 하나만으로 partition을 바꾸는 구성을

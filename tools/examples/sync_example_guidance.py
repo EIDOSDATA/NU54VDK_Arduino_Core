@@ -638,10 +638,10 @@ def render_example_guide(
         "[Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
         "00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.",
         "",
-        "v0.7.0 개발 후보의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
+        "공개 0.7.0-rc.1의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
         "공통 MCU와 무선 예제는 Nordic nRF54L15 DK에서도 온보드 J-Link로 실행할 수 있습니다. "
         "`WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다. "
-        "[개발 후보의 실기 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.7.0/"
+        "[보드별 실기 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.7.0/"
         "00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)",
         "",
         "아래에서 해 보고 싶은 작업을 고르세요. 기능별로 비교할 때는 Functional Recipe를, "

@@ -8,16 +8,14 @@
 | --- | --- | --- |
 | SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
 | SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) | 완료 |
-| SDK-W05 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개와 잘못된 조합 9개 및 이미지 비교 확인. [초기 후보 CI](<04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>). RC1 공개, 세 OS CI와 Windows CLI의 패키지 설치 확인. [공개 검증 기록](<04_검증 기록/evidence/sdk-w05-public-rc1.json>) | 공개 RC1을 실물 Windows, Linux, macOS에서 설치하고 IDE와 장치 검증 |
-| SDK-W06 | 마감 전 | W05 결과 및 지원표 정리, v0.7.0 정식 소스와 자산의 별도 공개 승인 |
-
-**전체 진행률은 4/6이다.** SDK-W05의 세 실물 호스트 검증과 SDK-W06의 정식 릴리스 마감이 남았다.
+| SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>) | 실물 호스트 1/3. 다음은 Linux, 이후 macOS |
+| SDK-W06 | W05 결과 대기 | 지원표와 릴리스 문서 마감, 정식 배포 승인 |
 
 ## v0.7.0 재개 순서
 
-1. 실제 Windows, Linux, macOS 호스트 각각에서 GitHub의 RC1 인덱스를 등록하고 `0.7.0-rc.1`을 설치한다. IDE 메뉴와 패키지 소스를 기록한다. [W05용 RC1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json)
-2. 각 설치본에서 Nordic DK 온보드 J-Link로 Blink를 업로드하고 LED 전이, SerialEcho 송수신, 지원하는 수동 디버그의 중단점 및 재개를 확인한다. [SDK-W05 시험 목록](TODO_v0.7.0.md#sdk-w05-package)
-3. SDK-W06에서 지원표와 릴리스 문서를 정리한다. v0.7.0 정식 릴리스 및 stable 인덱스는 별도 공개 승인 후 게시한다.
+1. 실제 Ubuntu x86_64 PC에 공개 `0.7.0-rc.1`을 설치한다. Nordic nRF54L15 DK 한 대로 IDE 메뉴, Blink와 LED, SerialEcho, 수동 하드웨어 중단점과 재개를 확인하고 결과를 기록한다. [Linux 검증 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+2. 실제 macOS 26 이상 Apple Silicon에서 같은 RC 인덱스와 장치 시험을 진행한다. 호스트마다 패키지 소스, IDE에서 본 이름, 사용한 업로드 경로와 장치 결과를 남긴다. [W05 완료 기준](TODO_v0.7.0.md#sdk-w05-package)
+3. 두 호스트 결과를 반영한 뒤 SDK-W06에서 지원표, 정식 소스와 배포 자산을 확정한다. 현재 완료한 단계는 6개 중 4개다.
 
 ## 개발 환경과 결과 기록
 

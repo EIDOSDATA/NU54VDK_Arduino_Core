@@ -2,7 +2,7 @@
 
 ## 소스와 환경 준비
 
-v0.7.0 개발은 `Dev-0.7.0`에서 진행합니다. 공개판을 재현할 때는 `v0.6.0` 태그를 사용합니다. `Release-0.6.0`은 공개판 유지보수와 배포 기록 브랜치입니다. [개발 인계](00_Docs/HANDOFF.md), [공개 기록](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)
+개발 브랜치는 `Dev-0.7.0`입니다. 정식판은 태그 `v0.6.0`으로 재현하고 배포 기록은 `Release-0.6.0`에서 확인합니다. SDK-W05 실기는 GitHub에 공개된 `v0.7.0-rc.1`의 Boards Manager 패키지를 설치해 진행합니다. [개발 인계](00_Docs/HANDOFF.md), [RC1 릴리스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1)
 
 ```powershell
 git clone --branch Dev-0.7.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
@@ -16,7 +16,7 @@ git submodule status --recursive
 | 개발 소스와 `0.7.0-rc.1` | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](tools/ci/ncs-3.4.2.lock.json), [설치기 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 공개 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
 
-보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. SDK-W04 및 W05의 실기는 같은 제품 타깃으로 빌드해 Nordic nRF54L15 DK에서 진행합니다. 상세 역할과 보드별 회로 차이는 [v0.7.0 검증 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)에 있습니다.
+보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. W04는 Nordic nRF54L15 DK 3대로 마쳤습니다. W05는 호스트별로 한 대를 사용합니다. [보드별 시험 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture), [Linux에서 시작하기](<00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 실기 writer와 무거운 로컬 빌드는 하나씩 실행하고 병렬 검토는 읽기 전용으로 진행합니다. 변경할 때는 담당 계약, 예제와 관련 검사를 함께 확인합니다.
 

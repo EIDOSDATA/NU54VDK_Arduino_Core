@@ -2,7 +2,12 @@
 
 ## v0.7.0 실기 장비
 
-Nordic nRF54L15 DK 3대로 `NU54VDK` 타깃의 NCS 3.4.2 펌웨어를 검증한다. 한 대로 Blink와 SerialEcho를 확인하고, 두 대 또는 세 대가 필요한 무선 시험에는 해당 역할별 이미지를 올린다. USB 연결마다 온보드 J-Link와 CPUAPP UART20에 연결된 VCOM1의 대응을 확인한다. 포트 이름은 재연결 후 바뀔 수 있다. [SDK-W04 실기와 기존 보드별 근거](../../../00_Docs/TODO_v0.7.0.md#sdk-w04-fixture), [SDK-W05 설치본](../../../00_Docs/TODO_v0.7.0.md#sdk-w05-package)
+| 단계 | 장비와 시험 범위 |
+| --- | --- |
+| SDK-W04 완료 | Nordic nRF54L15 DK 3대로 NCS 3.4.2 공통 MCU, 무선, 서명 업데이트 실기 23개를 통과했다. [보드별 역할과 결과](../../../00_Docs/TODO_v0.7.0.md#sdk-w04-fixture) |
+| SDK-W05 진행 | 호스트마다 Nordic DK 한 대로 공개 RC1의 Blink, SerialEcho, 수동 디버그를 확인한다. Windows 11 완료, 다음은 실제 Linux PC다. [Linux 실기 절차](<../../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
+
+USB 재연결 후에는 온보드 J-Link 일련번호와 해당 보드의 UART20(VCOM1) 포트를 다시 확인한다.
 
 아래 실행기 목록의 보드와 프로브는 각 시험이 구현된 조건이다. J-Link 지원 여부는 실행기별로 확인한다. DAP 전용 자동 탐색에 Nordic DK를 전달하지 않는다. 유선 시험은 MCU 신호와 DK의 실제 결선을 맞춘다. BQ25186 및 배터리 회로는 NU54VDK 전용이다. [보드 정의 비교](../../../board_package/NU54DK_Zephyr_DTS/00_Docs/02_NRF54L15DK_DELTA.md)
 

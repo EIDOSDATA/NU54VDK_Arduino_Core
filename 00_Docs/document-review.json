@@ -1,8 +1,186 @@
 {
   "schema_version": 9,
   "review_date": "2026-10-03",
-  "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 문서 정비는 전체 문서 재감사나 새로운 기능·실기 PASS가 아니다.",
+  "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
+    {
+      "id": "sdk-w05-windows-public-rc1-runtime",
+      "date": "2026-12-04",
+      "reviewed_parent": "8e8fac3396f92a368e93a9594cbe33aba3324ae5",
+      "scope": "저장소의 Markdown 563개에서 인코딩과 로컬 링크를 검사하고, 현행 안내와 버전별 기록을 대조했다. 문서 30개를 정비하고 공개 RC1 Windows 실기 결과와 실제 Ubuntu PC용 W05 절차를 연결했다.",
+      "checks": {
+        "receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json",
+        "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+        "markdown_utf8_and_local_links": 563,
+        "edited_markdown_documents": 30,
+        "markdown_fragment_references_touching_edited_documents": 87,
+        "unresolved_fragments_touching_edited_documents": 0,
+        "example_guidance_sync": 204,
+        "example_guidance_unit_tests": 5,
+        "bash_syntax_blocks": 4,
+        "public_release_assets": 7,
+        "public_rc1_source": "35877169a6cffdd77def244695b525c2281a13c3",
+        "receipt_sha256_utf8_lf": "6cb4e7d12521396f7dc785b02bf8fa121faba2b476b67597d8663403d82bdd84"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md",
+          "sha256_utf8_lf": "bc9854bce658127a9788223a3740bf895de09a80827aab7ddd0722a7498db962",
+          "bytes_utf8_lf": 7629
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "0bb1bc254f41074995bb2943ebff6f7f071b4687aa26a6c85d70c0247873e493",
+          "bytes_utf8_lf": 23174
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "67596cf23909f0c4e1f7d3831345de05b8b910436a5703787fce255f5352c167",
+          "bytes_utf8_lf": 52488
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/06_NCS_3.4.0_기능과_예제_지원_매트릭스.md",
+          "sha256_utf8_lf": "ed60f87569ee2eb5217865f22dd1ccfcad4395b096d9590e25fdddd8ee7778c9",
+          "bytes_utf8_lf": 22827
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/08_전_인스턴스_DMA_BLE_경쟁_마일스톤.md",
+          "sha256_utf8_lf": "5eefcd178441e69f780e4df00f4e329fc62d326ccf2a07bca69295fba93ad217",
+          "bytes_utf8_lf": 58348
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "a34ae6723fdce1a13ceda345f59208ddd4ef5fd9d8144a9304f558c97a41893e",
+          "bytes_utf8_lf": 21888
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "a9e7323db02e1d85f53b99db85dfc45ea2c3df125e7cb7b302a861e77d2c63d1",
+          "bytes_utf8_lf": 70928
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/02_Build_Adapter_설계.md",
+          "sha256_utf8_lf": "dae50d5290d4d013a3e8cbe0c946c44ed53b49bb8b87facec0b295d30cc9ce1a",
+          "bytes_utf8_lf": 20136
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "bfffc73e14e0692bab3efd873b8837a64362d3226e1f4c93bbf3d24ca49e4981",
+          "bytes_utf8_lf": 9570
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "3fe66ec144a3ffc8dad8633705f20abb05523d8609973ad0c97eb4ed88bd777b",
+          "bytes_utf8_lf": 27328
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md",
+          "sha256_utf8_lf": "cf7deb00a87164f87eb8d524b7f9689a6b491b0da428feac39d4e999310a0156",
+          "bytes_utf8_lf": 30527
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md",
+          "sha256_utf8_lf": "995d3ca52ae8aeadd819d027fa4bab2afeb88abeacbf5e65c00fe684e6a4e6dc",
+          "bytes_utf8_lf": 10595
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md",
+          "sha256_utf8_lf": "03061166b691f562f22abe41758003819aa57f46e8c534d9d74e59b708e7fa0c",
+          "bytes_utf8_lf": 13176
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md",
+          "sha256_utf8_lf": "d1aae1c81e7f05da04a0a728529628f3ce9ae86c553d9994c311f7a5002395fe",
+          "bytes_utf8_lf": 16718
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md",
+          "sha256_utf8_lf": "0015caf57320a790261ffa5d7a4183182f547a0241aead0edab63636b88c7f05",
+          "bytes_utf8_lf": 7980
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/04_테스트와_검증.md",
+          "sha256_utf8_lf": "ccc433ff577188694c8961296d69c1495eae164debdfed420af1282b59294722",
+          "bytes_utf8_lf": 22973
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/10_Arduino_Storage_API.md",
+          "sha256_utf8_lf": "698a72c0dbb4b7312479b5bd65f8f51e7dfc2f086417d901ed13c1ee043040f3",
+          "bytes_utf8_lf": 11527
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "828b39a459d94ad7d272839b9d80781aa1309e58ac368ec65d1f532881bcfcc8",
+          "bytes_utf8_lf": 52869
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "5c58c107778c2b0eeb2b744f1bce92f5434493d5d647021ea958154e6f849854",
+          "bytes_utf8_lf": 3789
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "ccb3f83ad7dcbfecaafed95b52017e9e4daa0be87b79cb83c5bc998aac1cac85",
+          "bytes_utf8_lf": 4367
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "01b814f90be3ce5413102487c64ec4961b97378ca5fcc7cc0662c78898ac2a29",
+          "bytes_utf8_lf": 12222
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "d988fb1941088eea4a108c237ad4b43be02d466b061d75ce79aea29a202c3370",
+          "bytes_utf8_lf": 44027
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "e15680f82d9b2cdd9c8189e1970a157e88fd1cfc9afdb46438b49e54a6f46236",
+          "bytes_utf8_lf": 18528
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "cd1bf5202fed6ae2a2cc2965e12ad38649f504c04ccfea23e40e07f78f52bcfa",
+          "bytes_utf8_lf": 7728
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "d076e237450bf7ffe6cbc5f709fdb11c1be70c0180b54c40925b6aaa40879d97",
+          "bytes_utf8_lf": 5987
+        },
+        {
+          "path": "libraries/EXAMPLES.md",
+          "sha256_utf8_lf": "6254e2f64fd7672002378984347bfbcbb6839f0434bcc30a4961c5a295b35931",
+          "bytes_utf8_lf": 72650
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "182c861d5aa890bd24f34cbbe2808ee93786479e2512c362fe745f6e47aba2d2",
+          "bytes_utf8_lf": 10085
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "b0a43020119778f9fb26b21a1a693725e2d48622526cea254550dea083a33955",
+          "bytes_utf8_lf": 91035
+        },
+        {
+          "path": "tools/nu54-prerequisites/README.md",
+          "sha256_utf8_lf": "c31b32fe148f6d82ac268a759af5b6cacc22d56f6da984cf26378cce813d0e4d",
+          "bytes_utf8_lf": 6307
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "d6cf28f677bf2976aa36e019e34318d569771730192d6ecddcf97b381500eed0",
+          "bytes_utf8_lf": 5087
+        }
+      ],
+      "physical_hosts": {
+        "windows_x86_64": "PASS",
+        "linux_x86_64": "NOT RUN",
+        "macos_arm64": "NOT RUN"
+      },
+      "next": "00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md"
+    },
     {
       "id": "sdk-w05-public-rc1-verification",
       "date": "2026-12-04",

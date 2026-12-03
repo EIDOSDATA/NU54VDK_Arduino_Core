@@ -5,7 +5,7 @@
 | 용도 | SDK | 툴체인 bundle (Windows / Linux / macOS) | 설치 결과 |
 | --- | --- | --- | --- |
 | 공개 v0.6.0 | [3.4.0 설치 입력](../../tools/nu54-prerequisites/platform-pins.json) | `dcbdc366a1` / `fbf7391cab` / `ccc010f809` | [공개판 설치와 OS별 증거](../05_릴리스/v0.6.0/TESTING.md) |
-| 공개 0.7.0-rc.1 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | `prerequisites/v3.4.2/ready.json`. [초기 후보의 세 OS 설치 및 빌드](<../04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>) |
+| 공개 0.7.0-rc.1 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | `prerequisites/v3.4.2/ready.json`. [Windows 설치와 실기](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 설치 확인](<16_SDK-W05_Linux_실기_검증.md>) |
 
 아래 절차는 NCS 3.4.0의 HOST 작업을 재현할 때 참조한다. `Dev-0.7.0`의 준비와 실기 순서는 [개발 인계](../HANDOFF.md)를 따른다.
 

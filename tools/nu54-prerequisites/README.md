@@ -13,9 +13,9 @@ v0.6.0의 SDK는 NCS 3.4.0입니다. OS별 도구와 체크섬은 [고정 설치
 
 Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 `nordic.py install`을 실행합니다. 기본 SDK 경로는 `%USERPROFILE%\ncs`입니다. 설치기가 SDK와 도구 검증을 끝내면 현재 계정의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`에 결과를 기록합니다. 파일이 없을 때 실행할 PowerShell 명령은 [Windows SDK 설치 복구](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md#windows-sdk-설치-복구)에 있습니다.
 
-## v0.7.0 후보 설치본
+## 공개 0.7.0-rc.1 설치본
 
-격리한 Boards Manager에 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 대조하고 `prerequisites/v3.4.2/ready.json`을 만든다. 패키지에는 [3.4.2 설치 입력](platform-pins-3.4.2.json)과 [전체 SDK lock](../ci/ncs-3.4.2.lock.json)이 포함된다. [세 OS의 설치 및 빌드 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>)
+Boards Manager에서 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 설치 확인](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 ## 소스 checkout의 Windows PowerShell 설치기 (3.4.0)
 
@@ -47,7 +47,7 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
 [native package 설계](<../../00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md>)를 따른다.
 시스템 Python/Git fallback을 허용하지 않으며 공개 allowlist는 변경하지 않는다.
 
-## 설치 출력과 실패 판정
+## Windows PowerShell 설치기의 출력과 실패 판정
 
 - 기존 `ready.json` 재사용 검증이 실패하면 **복구 안내는 stdout**에 표시하고 고정 환경의
   설치·복구를 계속한다. 이 사전 검증의 stderr는 console로 흘리지 않으며, 단계(phase),
@@ -60,7 +60,7 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
 이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [v0.6.0 설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>)에서 확인한다. 지원 종료된 이전 package와
 사용자 설치본을 교체하지 않으며, 이전 설치에 변경이 자동 적용됐다고 보지 않는다.
 
-## 수동 검증
+## Windows 소스 설치 수동 검증
 
 수동 검증은 다음처럼 실행한다.
 

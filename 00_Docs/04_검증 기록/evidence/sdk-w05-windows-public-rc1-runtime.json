@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
+  "public_index": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json",
+  "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+  "installation": {
+    "entry": "Arduino IDE 2.3.11 bundled Arduino CLI 1.6.0 core install --run-post-install",
+    "profile": "Default Windows Arduino IDE profile",
+    "from": "0.6.0",
+    "to": "0.7.0-rc.1",
+    "ncs_root": "%USERPROFILE%/ncs",
+    "sdk_source_archive_reused_after_sha256_verification": true,
+    "ncs_version": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "toolchain_bundle_id": "5f5ef0cea0",
+    "SDK_install_route": "PINNED_ARCHIVE_EXTRACT_EXPLICIT_VERSION_BUNDLE_ROOT_REGISTER",
+    "SDK_archive_extracted": false,
+    "SDK_archive_sha256": "ee35cab127c9a2bc592254df40c4be3f885d424a7afed6aaa2860894f430e397"
+  },
+  "sdk_extract_attempts": [
+    {
+      "status": "INTERRUPTED",
+      "checked_utc": "2026-12-03T18:35:01.2908487Z",
+      "read_bytes": 82418778263,
+      "written_bytes": 4305731732,
+      "reason": "SDK compressed random-seek path made negligible write progress"
+    },
+    {
+      "status": "PASS",
+      "archive_sha256": "ee35cab127c9a2bc592254df40c4be3f885d424a7afed6aaa2860894f430e397",
+      "route": "Pinned archive decompressed to seekable tar, extracted with Python data filter to the default SDK location",
+      "post_install_retry": "PASS"
+    }
+  ],
+  "ide": {
+    "status": "PASS",
+    "windows": "Windows 11 Pro x64 (build 26300)",
+    "arduino_ide": "2.3.11",
+    "package_installed": "NUCODE NU54VDK Zephyr Boards 0.7.0-rc.1 installed",
+    "tool_board": "NU54VDK (nRF54L15, Zephyr)",
+    "examples_menu": "NUCODE NU54VDK",
+    "examples_visible": [
+      "Blink",
+      "SerialEcho"
+    ],
+    "opened_builtin_example": "Blink",
+    "upload_probe_menu": "Nordic DK onboard J-Link (exact serial)",
+    "observed_utc": "2026-12-03T18:21:41.8503716Z"
+  },
+  "physical": {
+    "board": "Nordic nRF54L15 DK",
+    "probe_backend": "onboard J-Link via SDK pyOCD",
+    "probe_sha256": "bfc180be1a471b5d463a8b5a74504d68f15118a4d543df3c1ba0165eacce3771",
+    "target_uid_sha256": "cc9747e096fa6b17c8dba8a562da47e0c851d0a69cc2b8bcb606df5d7b30258f",
+    "started_utc": "2026-12-03T18:41:38.859903+00:00",
+    "finished_utc": "2026-12-03T18:56:28.510922+00:00",
+    "blink": {
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "87e2377aa2ebc4159d11e951154b822421627db89399c5fb99773fa5d2c10046",
+      "readback_ranges": [
+        {
+          "start": 0,
+          "length": 1148,
+          "expected_sha256": "ec81c88229a6c5b1473a760e0835677285ea3f9e954095e95202884984c7645d",
+          "observed_sha256": "ec81c88229a6c5b1473a760e0835677285ea3f9e954095e95202884984c7645d",
+          "status": "PASS"
+        },
+        {
+          "start": 1152,
+          "length": 71108,
+          "expected_sha256": "04a420650157d444d03c03c505e1f88ea90b7a9bf7d7f427bebbe7d526a2ccb0",
+          "observed_sha256": "04a420650157d444d03c03c505e1f88ea90b7a9bf7d7f427bebbe7d526a2ccb0",
+          "status": "PASS"
+        },
+        {
+          "start": 72272,
+          "length": 9612,
+          "expected_sha256": "129c16abed4c43c621cd641f92db570e0d16193bcf4d2f55d99bc37bacf2fae4",
+          "observed_sha256": "129c16abed4c43c621cd641f92db570e0d16193bcf4d2f55d99bc37bacf2fae4",
+          "status": "PASS"
+        }
+      ],
+      "symbol": "writeBuiltinLed(bool)",
+      "hardware_breakpoint": true,
+      "pc_matches_symbol": true,
+      "command_bytes_match_elf": true,
+      "resumed": true,
+      "gpio_transitions_before": 9,
+      "gpio_transitions_after": 9,
+      "program_operations": 0,
+      "reset_operations": 0
+    },
+    "serial_echo": {
+      "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+      "elf_sha256": "30612f99a30852d9fb25c6a8d0ba72c21d74546dab4951a34244685e6dea263b",
+      "readback_ranges": [
+        {
+          "start": 0,
+          "length": 69384,
+          "expected_sha256": "41c30015e04d5aa3ed5eb3401a2c523b3acd7bf879fc6ade753ef69a7945a3c4",
+          "observed_sha256": "41c30015e04d5aa3ed5eb3401a2c523b3acd7bf879fc6ade753ef69a7945a3c4",
+          "status": "PASS"
+        },
+        {
+          "start": 69392,
+          "length": 9688,
+          "expected_sha256": "5316aa2f8ff9868c93ba610daad0fc19260da44db073dbfe12ddc5b312d9f38c",
+          "observed_sha256": "5316aa2f8ff9868c93ba610daad0fc19260da44db073dbfe12ddc5b312d9f38c",
+          "status": "PASS"
+        }
+      ],
+      "baudrate": 115200,
+      "opens": 2,
+      "match_count": 6,
+      "exact_nonce_matches": [
+        {
+          "round": 1,
+          "nonce_sha256": "623f8c53dff3bb463d372c6f12ecb3a20a058039f98fd75ed3f72ae5c9c7aa9f"
+        },
+        {
+          "round": 2,
+          "nonce_sha256": "5247f20fafb0543dbbd08b120a450ef28114fa94abd9a6c55510ae25d4f300f6"
+        },
+        {
+          "round": 3,
+          "nonce_sha256": "e0c56952cb35808be5ae69aed5a5861957fb61395845e6b71daa9e6ba653b05d"
+        },
+        {
+          "round": 1,
+          "nonce_sha256": "0a63c0a4c51956b117be431372dd3c7e020b3a047e57ac5164e83d8b53ba186b"
+        },
+        {
+          "round": 2,
+          "nonce_sha256": "adfa7ffec423e306648a4b803e8bc1c662377fc968cba866c32701419a1be291"
+        },
+        {
+          "round": 3,
+          "nonce_sha256": "da41d64615b654fc6db08fe29dd3dc0476552b82a57107a4782c0787056f0b13"
+        }
+      ]
+    }
+  },
+  "failed_runtime_harness_attempts": [],
+  "remaining_physical_hosts": [
+    "Linux",
+    "macOS"
+  ]
+}

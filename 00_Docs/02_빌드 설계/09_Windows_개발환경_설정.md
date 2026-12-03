@@ -1,6 +1,8 @@
 # NU54VDK Arduino Core — Windows 개발환경 설정
 
-**Dev-0.7.0의 Windows 환경.** 개발 소스 검증에는 `NUCODE_NCS_ROOT`를 NCS 3.4.2의 경로로, `NUCODE_TOOLCHAIN_ROOT`를 Windows bundle `5f5ef0cea0`의 경로로 지정한다. 후보 설치본은 `prerequisites/v3.4.2/ready.json`을 사용한다. 실기 장비는 Nordic nRF54L15 DK의 온보드 J-Link다. [현재 환경과 재개 순서](../HANDOFF.md), [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json)
+**공개 RC1의 Windows 11 검증.** 기본 Arduino 프로필에서 0.6.0을 0.7.0-rc.1로 갱신했다. 첫 SDK 압축 해제는 중단했고, 해시를 확인한 동일 아카이브를 다시 풀고 설치기를 재실행해 NCS 3.4.2와 툴체인 `5f5ef0cea0`을 등록했다. IDE 2.3.11에서 메뉴를 확인하고 내장 CLI 1.6.0으로 Nordic DK에 업로드했다. [설치와 장치 시험 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
+
+개발 소스에서 별도 SDK를 쓸 때는 `NUCODE_NCS_ROOT`와 `NUCODE_TOOLCHAIN_ROOT`에 SDK 및 툴체인 경로를 지정한다. [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json)
 
 아래 명령과 버전 표는 **NCS 3.4.0을 사용한 이전 Windows 환경**을 재현할 때 사용한다. 공개 v0.6.0 설치에는 [Boards Manager 안내](../05_릴리스/v0.6.0/README.md)를 따른다.
 

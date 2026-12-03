@@ -54,7 +54,7 @@ stable 이름의 build를 허용합니다. `PUBLISHED_STABLE_ARCHIVE_IDENTITIES`
 
 | 대상 | 사용할 절차 |
 | --- | --- |
-| 공개 `0.7.0-rc.1` | [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json). NCS 3.4.2 설치 입력과 `NU54VDK` 표시명. [초기 후보의 세 OS 전수 빌드](<../../00_Docs/04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>), [IDE 및 J-Link 확인 범위](../../00_Docs/TODO_v0.7.0.md#sdk-w05-package) |
+| 공개 `0.7.0-rc.1` | NCS 3.4.2, 표시명 `NU54VDK`. [RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json), [공개 자산과 CI](<../../00_Docs/04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 검증 절차](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
 | 정식 `v0.6.0` | [최종 후보 준비](<../../00_Docs/04_검증 기록/339_HOST_W08_v0.6.0_최종_후보와_배포_자산_준비.md>), [공개 설치 결과](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>) |
 | 정식 `v0.5.0` | [`v050_release.py`](../../tools/release/v050_release.py)와 [274번 기록](<../../00_Docs/04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>) |
 | 정식 `v0.4.1` | [`v041_release.py`](../../tools/release/v041_release.py)와 [129번 기록](<../../00_Docs/04_검증 기록/129_v0.4.1_설치기_유지보수_릴리스.md>) |
