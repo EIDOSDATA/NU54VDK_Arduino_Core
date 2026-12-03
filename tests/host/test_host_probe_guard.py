@@ -274,6 +274,20 @@ class GuardTests(unittest.TestCase):
         self.assertIs(probe._nu54_probe_guard,proof)
         self.assertIs(type(probe),cls)
 
+    def test_nordic_dk_menu_requires_jlink_before_open(self):
+        """! @brief DK 메뉴에서 같은 숫자 ID의 CMSIS-DAP도 열기 전에 거부합니다. """
+        probe_type = type('CMSISDAPProbe', (), {'__module__': 'pyocd.probe.cmsis_dap_probe'})
+        probe = probe_type()
+        probe.unique_id = '1234567890'
+        environment = {
+            'NUCODE_SELECTED_PROBE_SHA256': hashlib.sha256(probe.unique_id.encode()).hexdigest(),
+            'NUCODE_ALLOW_JLINK_BACKEND': '1',
+            'NUCODE_REQUIRE_JLINK_BACKEND': '1',
+        }
+        with mock.patch.dict(M.os.environ, environment), self.assertRaisesRegex(ValueError, 'E_PROBE_BACKEND'):
+            M.guard_session(SimpleNamespace(probe=probe, options={}))
+        self.assertEqual(M.canonical_serial('001234567890'), probe.unique_id)
+
     def test_guarded_open_uses_safe_link_and_real_bool(self):
         probe = self.probe()
         proof = self.guard(probe)

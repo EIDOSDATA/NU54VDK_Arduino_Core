@@ -4,6 +4,272 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 문서 정비는 전체 문서 재감사나 새로운 기능·실기 PASS가 아니다.",
   "follow_up_reviews": [
     {
+      "id": "V070_SDK_W04_NRF54L15DK_RUNTIME_CLOSE",
+      "date": "2026-12-04",
+      "reviewed_parent": "95a7c61796773bbd9cb5a187180949382eb70e6a",
+      "scope": "W04 실기 23개, 운영 확인 2개와 보조 확인의 최종 결과 및 실패 후 재실행을 반영했다. W05의 실물 호스트 설치 및 W06 정식 공개 절차는 별도 단계다.",
+      "checks": {
+        "strict_utf8_lf": "UTF-8로 읽고 CRLF와 CR을 LF로 바꾼 본문의 SHA-256과 바이트 수를 기록했다.",
+        "runtime_summary": "00_Docs/04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json",
+        "runtime_archive": "sdk-w04-nrf54l15dk-evidence.zip",
+        "runtime_archive_sha256": "339966c2d3a7c1d93848788d60980ed417826fe4ad015560e2398d7d117a4177",
+        "physical_pass_count": 23,
+        "required_operations": {
+          "arduino-cli-dk-upload": "PASS",
+          "radio-idle-SerialEcho": "PASS"
+        },
+        "supplementary_receipts": {
+          "pawr-acl-reuse": "receipts/20261203T151950108400-pawr-acl-reuse.json",
+          "radio-ble_mesh-counts": "receipts/20261203T154051161629-radio-ble_mesh-counts.json",
+          "radio-ble_154-counts": "receipts/20261203T152918588498-radio-ble_154-counts.json",
+          "radio-ble_esb-counts": "receipts/20261203T122619477314-radio-ble_esb-counts.json",
+          "radio-bap-counts": "receipts/20261203T125229892813-radio-bap-counts.json"
+        }
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "37ed874b81e0065970a1e7dd8d89ac7311e419a4584649c2472b5372928b761c",
+          "bytes_utf8_lf": 9122
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "ea0c1abc943f94234f827790754e6e63cc660ae23573532349781cae4ed90356",
+          "bytes_utf8_lf": 52266
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "77149004a83a82bd6bc4bbf39ae52814faba536727b5e149ff674427b8b29f7c",
+          "bytes_utf8_lf": 4621
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "7daa279700b2cbb7607fc14a7800fe4c95bfc04832ed91c169d1756c44d928d5",
+          "bytes_utf8_lf": 46154
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "50321f6d69c6e075eafcbf059eb866a02eb76d199ccd71c2fead9c6125c5114a",
+          "bytes_utf8_lf": 6254
+        }
+      ]
+    },
+    {
+      "id": "V070_DOCUMENTATION_AND_NRF54L15DK_FIXTURE_20261203",
+      "date": "2026-12-03",
+      "reviewed_parent": "95a7c61796773bbd9cb5a187180949382eb70e6a",
+      "scope": "상위 저장소의 Markdown, 인계 텍스트, 공개 예제 안내와 문서 원장을 검토했다. 현재 계획에서 SDK-W04의 MCU 회귀, SDK-W05 설치본 확인, 기존 NU54VDK 실기 및 미실행 배터리 측정의 범위를 명시했다.",
+      "inventory": {
+        "tracked_markdown": 562,
+        "edited_markdown": 35,
+        "markdown_tree_sha256": "0e307feb718d27ce66943b45383bd73923dda6d1d9862279a488e149024c9c58",
+        "public_sketch_guides": 204,
+        "sketch_tree_sha256": "e3a5b5345e8e4b8b0a6deae050c8a3f92a9abe97598ba951769229b04908ab98",
+        "hash_method": "경로를 정렬하고 각 줄을 UTF-8 LF 파일 SHA-256, 공백 두 개, 저장소 상대 경로, LF 순서로 연결해 SHA-256을 계산했다."
+      },
+      "checks": {
+        "docs": "M12 Markdown UTF-8 및 로컬 파일 링크 562개 문서 통과. 로컬 절 링크 162개 도착점 확인. 누락 0개. 문서 관리용 JSON 구문 및 UTF-8 LF 해시 대조.",
+        "generated": "생성 계약 5개, M12 inventory, M17 coverage, 예제 안내 204개 동기화, M31 예제 감사 24개 라이브러리 및 M33 원장 검사 통과.",
+        "tests": "M12 CI 계약 48개, M29/M30 인계 15개, RC2 예제 안내 5개, M33 ARF 예제 11개, M33 readiness 31개 통과.",
+        "examples": "예제 204개 모두 Doxygen 주석을 제외한 텍스트가 검토 시작 시점과 같다. 기본 Serial 속도 4건을 115200으로 바로잡고 두 예제의 다중 역할을 정정했다. 기존 M33 시험의 372개 역할과 현재 안내의 376개 역할을 각각 보존했다.",
+        "hardware": "기존 USB 열거 JSON을 원본과 바이트 대조했다. 해당 실행에서 타깃 접속 및 펌웨어 쓰기 각 0회. 이번 문서 작업 중 실기 실행 0회."
+      },
+      "upload_path_comparison": {
+        "archives_sha256": {
+          "v0.6.0": "574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a",
+          "0.7.0-rc.1": "ea95a09f5de3c9f03af7331952a4c62d4040c3329469e3062859d2666dc94d74"
+        },
+        "matching_package_inputs": {
+          "tools/nu54-builder/src/nu54_builder_impl/upload.py": "b7d15c29d7177a0237311f7b593a9d2aaa3600a7db657816f9c6bae2ffcb9a28",
+          "tools/nu54-builder/src/nu54_builder_impl/probe_guard.py": "4a4eaf805d209cca8c4b67e70b770bc0351812ef9c5a1fd55efd1784649a9bb9",
+          "board_package/NU54DK_Zephyr_DTS/boards/nucode/nu54dk/board.cmake": "61d447fe8100a6897dd4c5342848f4fa39ff8d9bc2576ab4329d7b054446a0d2",
+          "platform.txt": {
+            "lines": 6,
+            "sha256_joined_lf": "93f8e3d88ff3568e20a2165e773e03607188a32d8c1de37c57081643f809ee65"
+          },
+          "boards.txt": {
+            "lines": 5,
+            "sha256_joined_lf": "c436cf7c5f26f129f1dc6ea65d3ab704dfe85b1f1dae2e0af42c6a29c2cc7bca"
+          }
+        },
+        "matching_sdk_pyocd_runner_sha256": "81c937b0f91195f26912af08fea187a15be1e52c76ebaf751b78ec7dc47cd476",
+        "sdk_versions": [
+          "3.4.0",
+          "3.4.2"
+        ]
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/03_NCS_3.4.1_변경과_개발_영향.md",
+          "sha256_utf8_lf": "78e80d283769d9dd8f3f3d046f3e7225267374c4a9ac03b567b21656426c2568"
+        },
+        {
+          "path": "00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md",
+          "sha256_utf8_lf": "15a3976367f23f571e4e1fce27b1519b8d0244c4f1cec9904e0c4bb0aa2e6ddd"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "62d4a93e910a536b39ce06e08bf84edb74b243b540d66975bb6dfa232244d559"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "fd40cc3e88cc6e6cf353b034bf8a75e339429ca941da4e99e626f2b8ebd4dd53"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/06_NCS_3.4.0_기능과_예제_지원_매트릭스.md",
+          "sha256_utf8_lf": "916590f306e21e799fb7f307526d4ebbdbcf014afe8b5e96761f47ef7a7beb96"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md",
+          "sha256_utf8_lf": "b1a14793cff8a3165bdb4b04b03d19b7fc1f0193dbfb85b78ac6fdf07058ae43"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "73ece5ca543d34a3044406bda1ebe540fa0b663dbb97b43874f21aa434f9f751"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "89f7af23f593bb80949d4156c772e507368d1aef5b6189bde298ac121c1bfb8b"
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/22_M32_BLE_Mesh_무선_착수_계약.md",
+          "sha256_utf8_lf": "3b8ca0b0667da6e23b4fb0c71e988c218643e32a3fa90803d7d3f14c4c5e63ec"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/02_Build_Adapter_설계.md",
+          "sha256_utf8_lf": "b4bf8b3ff693a853aa7b7a5372eb3aacc0f8336d7551d89a0c0708cce4bed1fc"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "95066da0dd0ee4d7e94b93c612e2a26cb98c2c706814c0e30c377c48f9d49b1b"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md",
+          "sha256_utf8_lf": "72d51634ae4b72d3f6f7a3cfe423b70547cee81b5d6402b71c48a2f5e5fc87b1"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md",
+          "sha256_utf8_lf": "cd8a53daa0879ad93842c5e186b7b48827e02675fa78cc529b4cfb1934f25da6"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md",
+          "sha256_utf8_lf": "347c96262898eee706a8db0bc2edec30d56c2ab86fb0d4ec3b4bd0d10e49e8eb"
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md",
+          "sha256_utf8_lf": "f8a5708aafe619220b3e1cf034c5cb90addf59ba9bc4922fe6b95d8a705fbabc"
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/04_테스트와_검증.md",
+          "sha256_utf8_lf": "b0b1e2355515eca3052c8492ed6b7748977e110572f1f50870d77af5bbfe9418"
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/05_NU54DK_Board_System_API.md",
+          "sha256_utf8_lf": "ce311395d956a4e6e14d861e4c7fb9f8e3add5dbed0c8db043e6b533bdbe5331"
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/07_BLE_Core_GAP_API.md",
+          "sha256_utf8_lf": "bd869bf73d9c372c0df78cdf52fd9395630e4fa49789db42153dc838421ed06e"
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "4093124d43970051a958b9f86e90ec416eec27fbaab33604df727c8fcaa9200d"
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/sdk-w04-nrf54l15dk-preflight.json",
+          "sha256_utf8_lf": "ec1b5c6c854d66924f6a2c83c3c925444641494112d479b3ef2e25ee5defb126"
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "be73ca05a30940aced04cb6b2b20fe511cc88f6d0da35612939c14c221db6d32"
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "8d047688c0770c6aea21087b396b06fbc99cfb23f4f1674fb3fac7856fb6b962"
+        },
+        {
+          "path": "00_Docs/M33_HANDOFF.md",
+          "sha256_utf8_lf": "a135237963f5f7c0bb79c337b33a3b59a29e2dc2fc6b7f7b9c267014d8da2c68"
+        },
+        {
+          "path": "00_Docs/MAC_HANDOFF.md",
+          "sha256_utf8_lf": "fd71ccd0c5754ef2961c387f2ee69c4102200255765c6d05b1f1224d92ddd8fc"
+        },
+        {
+          "path": "00_Docs/MAC_START_PROMPT.txt",
+          "sha256_utf8_lf": "b12afe05728daccb825a425f982cdde6ba1dd3588e416c1bfd421e74032053f2"
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "40beb79fb270d649ce1e4ea0adf17e868f54bdefec2618ca79357e78e7d17007"
+        },
+        {
+          "path": "00_Docs/TODO_v0.6.0.md",
+          "sha256_utf8_lf": "337699f0a1e0677b20cba2138f625bbec546c78ee725be4d652ac5aa0a28797b"
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "f03f545ad8d521fe11438cb5c1b5ff41746be30f2a499b449ac4f671aef36556"
+        },
+        {
+          "path": "00_Docs/mac-handoff.json",
+          "sha256_utf8_lf": "2dfc1fd6a159fa1728ff70d345efbfe7943e1d06a146f27650add94e28014aba"
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "a7579ca55df0303a20abf0e125c7cb5c82dacadf426a1264309214cf0600ab82"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "9b27d41b39de05e7c0e45bafb374504a224267170cafb9b1798973611e294e17"
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "c74d848a1a910b1a0fa53a9011e4d37ceb6f206e0f4ab55dc178867b1a010f06"
+        },
+        {
+          "path": "libraries/EXAMPLES.md",
+          "sha256_utf8_lf": "946002e39782149359fb83d062dd9cc3fad44368e79de06581f69058de2ce514"
+        },
+        {
+          "path": "libraries/example-metadata.json",
+          "sha256_utf8_lf": "f9513011087a401a5189dc478cb363ec9eabded7ef6da82663e57bbafa18dcac"
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "582cbd2fa37ddd21a57aa6ebecfc776cffc0f61d467a1a564d626e21fbaa6720"
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "a9e48bd6688c5ed7325e2c887c93d5af762489544c79c2779b069511aaf43cbf"
+        },
+        {
+          "path": "tests/host/test_m33_readiness_contract.py",
+          "sha256_utf8_lf": "d996a8e3af8eb79eda3833e2a7cf96e517e5784bc63be6a59fd8ada6a4fc5a73"
+        },
+        {
+          "path": "tools/ci/m33_w06_artifacts.md",
+          "sha256_utf8_lf": "c9225d7499a23d26b9b9fa2964da7c43de0c7d288fc8c6aa420355b9c398cc9a"
+        },
+        {
+          "path": "tools/examples/sync_example_guidance.py",
+          "sha256_utf8_lf": "e6fd907054de13976f31b9b6ae8a588b1f6015974c289155acc73ab8d89db3b9"
+        },
+        {
+          "path": "tools/nu54-prerequisites/README.md",
+          "sha256_utf8_lf": "a98616ee7b953c17a13dcc302757047dba78f4530daf68f6a9d594087ba4e251"
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "6fa99f3c41b7f98f5f42ace242f79f27869e632ab8f239841977581eb961c973"
+        },
+        {
+          "path": "variants/nu54dk/m33-release-readiness.json",
+          "sha256_utf8_lf": "82f5d36d6ed2d82562d675044e00141dd7bbd7dd1a781bd04f770baac9cab363"
+        }
+      ]
+    },
+    {
       "id": "V070_NCS_342_TRANSITION_PLAN_20261201",
       "date": "2026-12-01",
       "reviewed_parent": "80a5a6de5355f6aba85931f2f33c8e360210ee9d",

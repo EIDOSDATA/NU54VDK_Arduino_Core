@@ -87,6 +87,17 @@ def _validate_result(scenario: str, role: str, fields: dict[str, str]) -> None:
         for key in ("ble_gap_ms", "radio_gap_ms"):
             if _integer(fields, key) > SERVICE_GAP_LIMIT_MS:
                 raise CoexistenceFailure(f"{scenario}/dut {key}")
+        if scenario == "ble_154" and "driver_rx_frames" in fields:
+            received = _integer(fields, "radio_received")
+            duplicates = _integer(fields, "radio_duplicates")
+            last_sequence = _integer(fields, "radio_last_sequence")
+            if (
+                not received <= last_sequence + 1 <= PACKET_TARGET
+                or _integer(fields, "driver_rx_frames") != received + duplicates
+                or _integer(fields, "driver_rx_dropped") != 0
+                or _integer(fields, "driver_rx_hash_errors") != 0
+            ):
+                raise CoexistenceFailure(f"{scenario}/dut frame accounting")
         if scenario != "ble_mesh" and _integer(
             fields, "double_owner_rejected"
         ) != 1:
@@ -108,6 +119,17 @@ def _validate_result(scenario: str, role: str, fields: dict[str, str]) -> None:
             raise CoexistenceFailure(f"{scenario}/radio_peer traffic denominator")
         if failures > ALLOWED_LOSS or acknowledged + failures != sent:
             raise CoexistenceFailure(f"{scenario}/radio_peer failure boundary")
+        if scenario == "ble_154" and "facade_submissions" in fields:
+            retries = _integer(fields, "facade_retries")
+            peak = _integer(fields, "max_packet_retries")
+            if (
+                acknowledged != sent
+                or _integer(fields, "facade_submissions") != sent + retries
+                or retries > ALLOWED_LOSS
+                or peak > min(3, retries)
+                or (peak == 0) != (retries == 0)
+            ):
+                raise CoexistenceFailure(f"{scenario}/radio_peer retry accounting")
         for key in (
             "restarts",
             "invalid_configuration_rejected",

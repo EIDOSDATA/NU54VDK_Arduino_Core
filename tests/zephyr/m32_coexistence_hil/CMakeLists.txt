@@ -71,6 +71,14 @@ else()
     message(FATAL_ERROR "M32_COEX_ROLE is invalid")
 endif()
 
+if(("${M32_COEX_SCENARIO}" STREQUAL "ble_mesh" OR "${M32_COEX_SCENARIO}" STREQUAL "ble_154") AND
+   NOT "${M32_COEX_ROLE}" STREQUAL "ble_peer")
+    set(fixture_source "${CMAKE_CURRENT_LIST_DIR}/src/main.cpp")
+    set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS "${fixture_source}")
+    file(SHA256 "${fixture_source}" fixture_sha256)
+    target_compile_definitions(app PRIVATE M32_COEX_FIXTURE_SHA256="${fixture_sha256}")
+endif()
+
 if("${M32_COEX_SCENARIO}" STREQUAL "ble_154" AND
    NOT "${M32_COEX_ROLE}" STREQUAL "ble_peer")
     target_sources(app PRIVATE

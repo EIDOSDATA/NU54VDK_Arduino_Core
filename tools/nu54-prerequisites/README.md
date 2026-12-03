@@ -13,7 +13,11 @@ v0.6.0의 SDK는 NCS 3.4.0입니다. OS별 도구와 체크섬은 [고정 설치
 
 Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 `nordic.py install`을 실행합니다. 기본 SDK 경로는 `%USERPROFILE%\ncs`입니다. 설치기가 SDK와 도구 검증을 끝내면 현재 계정의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`에 결과를 기록합니다. 파일이 없을 때 실행할 PowerShell 명령은 [Windows SDK 설치 복구](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md#windows-sdk-설치-복구)에 있습니다.
 
-## 소스 checkout의 Windows PowerShell 설치기
+## v0.7.0 후보 설치본
+
+격리한 Boards Manager에 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 대조하고 `prerequisites/v3.4.2/ready.json`을 만든다. 패키지에는 [3.4.2 설치 입력](platform-pins-3.4.2.json)과 [전체 SDK lock](../ci/ncs-3.4.2.lock.json)이 포함된다. [세 OS의 설치 및 빌드 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>)
+
+## 소스 checkout의 Windows PowerShell 설치기 (3.4.0)
 
 저장소 루트의 `post_install.bat`은 `install-nordic.ps1`을 호출합니다. 다음 경로는 새 소스 설치 기준입니다. 기존 `NU54DK_Arduino_Core` 폴더만 있으면 설치기와 빌더가 해당 폴더를 재사용합니다.
 
@@ -28,14 +32,6 @@ Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 
 실행하면 Nordic `sdk-manager`의 멱등 명령으로 설치를 재개한다. `pins.json`과 완료
 marker, NCS/Zephyr revision 또는 Toolchain bundle이 다르면 Build Adapter는 package
 build를 시작하지 않는다.
-
-NCS v3.4.2가 공개돼도 현재 설치기의 v3.4.0 pin을 자동 갱신하지 않는다.
-[v0.7.0 계획](../../00_Docs/TODO_v0.7.0.md)은 신기능 없이 3.4.2 전체 SDK 전환만 수행하며,
-SDK-W05의 비공개 `0.7.0-rc.1` 후보는 [NCS 3.4.2 설치 pin](platform-pins-3.4.2.json)과
-[모듈 lock](../ci/ncs-3.4.2.lock.json)을 사용한다. 후보의 기본 완료 marker는
-`prerequisites/v3.4.2/ready.json`에 기록된다. [v0.7.0 개발 계획](../../00_Docs/TODO_v0.7.0.md)
-[변경·개발 영향 검토](<../../00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)와 exact
-재검증이 필요하며, 다른 SDK의 수동 설치나 이 계획 문서만으로 지원 기준선이 변경되지는 않는다.
 
 공식 nRF Util 실행 파일은 버전과 빌드 식별자가 포함된 URL로 고정한다.
 후속 Host 구현에서는 `platform-pins.json`의 공식 core8.2.1 archive도 SHA-256 검증 후

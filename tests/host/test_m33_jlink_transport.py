@@ -467,6 +467,21 @@ class LibraryAndCloseTests(unittest.TestCase):
             {'operation': name, 'status': 'RETURNED'}
             for name in ('_trace_stop', 'uninit', 'disconnect', 'close')])
 
+    def test_checked_close_without_optional_trace_hook(self):
+        """! @brief NCS 3.4.2의 pyOCD에서도 실제 disconnect 및 close를 확인합니다. """
+        session, probe = self.close_fixture()
+        del session._trace_stop
+
+        def close():
+            probe.disconnect()
+            probe.close()
+
+        session.close = close
+        row = {}
+        adapter.checked_close(session, probe, row)
+        self.assertEqual(row['session_close'], {'status': 'PASS', 'operations': [
+            {'operation': name, 'status': 'RETURNED'} for name in ('disconnect', 'close')]})
+
 
 class PluginImportTests(unittest.TestCase):
     """! @brief 실제 pyOCD import 없이 scoped plugin 차단과 복원을 검증합니다. """

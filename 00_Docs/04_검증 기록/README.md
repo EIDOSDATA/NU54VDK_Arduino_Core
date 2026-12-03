@@ -1,5 +1,19 @@
 # 검증 기록
 
+## v0.7.0 SDK 전환
+
+| 확인할 내용 | 기록 |
+| --- | --- |
+| NCS 3.4.2 개발 소스 빌드 | [Arduino 예제 204개](evidence/sdk-w03-ncs-3.4.2-arduino-examples.json), [Zephyr 시험 210개](evidence/sdk-w03-ncs-3.4.2-zephyr-build-ci.json) |
+| 실기 준비 | [Nordic nRF54L15 DK 3대의 J-Link와 UART 열거](evidence/sdk-w04-nrf54l15dk-preflight.json). 타깃 접속 0회, 펌웨어 쓰기 0회. [실기 범위와 기존 보드 시험 결과](../TODO_v0.7.0.md#sdk-w04-fixture) |
+| 비공개 설치 후보 | [세 OS의 예제 빌드와 이미지 비교](evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json), [Windows 갱신과 재설치](evidence/sdk-w05-windows-candidate-lifecycle.json) |
+
+<!-- sdk-w04-index-begin -->
+Nordic nRF54L15 DK 3대의 W04 실기 23개가 완료되었다. 운영 확인과 재시도 이력은 [실기 원장](evidence/sdk-w04-nrf54l15dk-runtime.json)과 [원본별 해시 및 UART 기록](evidence/sdk-w04-nrf54l15dk-evidence.zip)에 있다. [W05 실제 호스트 검증](../TODO_v0.7.0.md#sdk-w05-package)
+<!-- sdk-w04-index-end -->
+
+## v0.6.0 및 이전 버전
+
 - [343. v0.6.0 Ubuntu USB와 업로드 잠금 권한](<343_v0.6.0_Ubuntu_USB와_업로드_잠금_권한.md>)
 - [342. v0.6.0 Windows SWD 오류와 Blink Upload](<342_v0.6.0_Windows_SWD_오류와_Blink_Upload.md>)
 - [341. v0.6.0 Windows SDK 복구와 Blink Verify](<341_v0.6.0_Windows_SDK_복구와_Blink_Verify.md>)
@@ -68,7 +82,7 @@
 | v0.5.0 공개 후 모든 문서 재검토·현행 안내와 역사 기록 분리 | [275번](275_v0.5.0_공개_후_문서_전수_재검토.md) |
 | v0.5.0 정식 승인·이력 Squash·Release·stable catalog·공개 smoke | [274번](274_v0.5.0_정식_릴리스_승인과_공개.md) |
 | RC2 GUI 연속 Upload No ACK·runtime PM 원인·교정 PASS | [273번](273_RC2_GUI_연속_Upload_Runtime_PM_교정.md) |
-| 과거 RC2 사용자 수용·main 통합·GUI 후속 시험용 배포 | [272번](272_RC2_사용자_수용과_main_통합_및_시험배포.md) — 현재 설치 대상은 v0.5.0 stable |
+| 과거 RC2 사용자 수용·main 통합·GUI 후속 시험용 배포 | [272번](272_RC2_사용자_수용과_main_통합_및_시험배포.md) — 당시 설치 대상은 v0.5.0 stable |
 | RC2 최종 exact 기능 검증·CI 시간 FAIL·GUI HOLD | [271번](271_v0.5.0-rc.2_사용자경험_교정과_검증.md) — M12 9/9, M31 11/11, 예제 113/113, 최종 설치본 HIL PASS |
 | main RC 통합·개발 이력 squash·문서 동기화 | [270번](270_main_RC_통합_Squash와_문서_동기화.md) |
 | RC 브랜치 이력 정리·문서 전수 정비 | [269번](269_공개_RC_이력_Squash와_문서_전수_정비.md) |
@@ -84,12 +98,7 @@
 | M28 · M29 · M30 | [140번](<140_M28_W07_3보드_HIL과_W08_완료.md>) · [149번](<149_M29_W07_3보드_회귀_상호운용과_W08_완료.md>) · [161번](<161_M30_W08_실제_전원_HIL과_M30_완료.md>) — 각 W01~W08 완료 |
 | v0.4.0 기능 기준선·QDEC 지원 경계 | [124번](<124_T22전_QDEC_지원_범위_재확정.md>) · [125번](<125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>) |
 
-v0.5.0은 Windows 10/11 x64 stable입니다. v0.6.0의 M32는 **W01~W12 12/12 완료**입니다.
-W08 BLOB·signed MDFU, W10 공존 HIL, W11 exact 회귀·soak, W12 최종 증거 정합화와 인계를
-완료했습니다. 각 증거의 source와 시험 분모는 해당 기록 당시 수치입니다.
-M33은 W01~W05 기술 완료 5/8이며 W06 사용자 수락 마감으로 수락 집계 6/8입니다. 실제 PASS 46개·승인 3개와 strict 예외는 [310번](310_M33_W06_사용자_수락_마감_완료.md), 명시 수락 시점 정정은 [311번](311_M33_W06_명시_수락_정정과_HOST_W04_착수.md)에 기록합니다.
-HOST-W01~W06은 완료했고 HOST-W07은 C5 Windows 11 완료를 보존하며 C8 실적 보존 후 C9 실적·FAIL을 보존하고 C10 Ubuntu24.04/WSL2의 기준선·변경 영향 검증을 마감했습니다. 후속 개발 결과를 v0.5.0
-지원 기능으로 소급 해석하지 않습니다.
+v0.5.0은 Windows 10/11 x64용으로 배포했다. v0.6.0은 M32-W01~W12를 마쳤고 M33-W06은 PASS 46개와 사용자 수락 3개로 마감했다. 이후 HOST-W07의 다섯 환경과 W08의 공개 설치를 확인했다. [M33-W06 수락 기록](310_M33_W06_사용자_수락_마감_완료.md), [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
 
 ## 기록 읽는 방법
 

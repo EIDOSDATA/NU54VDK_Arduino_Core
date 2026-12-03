@@ -1,5 +1,14 @@
 # Host별 고정 Nordic 환경 설치
 
+## 버전별 설치 입력
+
+| 용도 | SDK | 툴체인 bundle (Windows / Linux / macOS) | 설치 결과 |
+| --- | --- | --- | --- |
+| 공개 v0.6.0 | [3.4.0 설치 입력](../../tools/nu54-prerequisites/platform-pins.json) | `dcbdc366a1` / `fbf7391cab` / `ccc010f809` | [공개판 설치와 OS별 증거](../05_릴리스/v0.6.0/TESTING.md) |
+| 비공개 0.7.0-rc.1 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | `prerequisites/v3.4.2/ready.json`. [세 OS 후보 설치 및 빌드](<../04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>) |
+
+아래 절차는 NCS 3.4.0의 HOST 작업을 재현할 때 참조한다. `Dev-0.7.0`의 준비와 실기 순서는 [개발 인계](../HANDOFF.md)를 따른다.
+
 v0.6.0의 Host 작업 8개와 지원 목표 5개의 검증을 마쳤습니다. macOS 26 및 Ubuntu 24.04의 기존 근거를 유지하며 후속 해당 계열 검증에는 macOS 27 및 Ubuntu 26.04를 사용합니다. [OS별 결과](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>), [공개 설치 기록](<../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
 HOST-W04~W07을 완료했다. macOS 27.2.1은 고정 macOS bundle을 재검증했고 C11 native CI 27.0.1의 새 설치 근거를 보존한다.
@@ -47,7 +56,7 @@ macOS 고정 경로의 쓰기 권한은 OS 관리 절차로 준비한다. 설치
 
 초기 backend에는 Python3.12 이상이 필요하다. 설치 후 SDK 검증·build에는 toolchain의 Python·Git를 쓴다.
 Boards Manager 초기 runtime 공급과 post-install 연결은 HOST-W06의 별도 작업이다.
-현재 Windows stable의 `post_install.bat`·PowerShell 경로는 보존한다.
+이전 Windows 소스 설치기의 `post_install.bat`과 PowerShell 경로는 [설치기 안내](../../tools/nu54-prerequisites/README.md)에 있다.
 
 ```sh
 python3 -I tools/nu54-prerequisites/nordic.py plan

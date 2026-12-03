@@ -1,31 +1,24 @@
 # 개발에 기여하기
 
-v0.6.0 배포 기록과 해당 버전의 유지보수는 `Release-0.6.0` 브랜치에서 관리합니다. 작업 전 실제 checkout, HEAD, 미커밋 변경, 보드 submodule과 현재 writer를 확인하세요. 새 빌드와 캐시는 해당 OS의 쓰기 가능한 로컬 경로에 둡니다. `D:/w06`은 이전 Windows 실행의 보존 위치입니다. 실기 writer와 무거운 작업은 하나씩 실행하고 병렬 검토는 읽기 전용으로 진행합니다.
-
-v0.6.0을 게시했고 macOS 27에서 공개 설치를 확인했습니다. [개발 인계](00_Docs/HANDOFF.md), [체크리스트](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)
-
 ## 소스와 환경 준비
 
+v0.7.0 개발은 `Dev-0.7.0`에서 진행합니다. 공개판을 재현할 때는 `v0.6.0` 태그를 사용합니다. `Release-0.6.0`은 공개판 유지보수와 배포 기록 브랜치입니다. [개발 인계](00_Docs/HANDOFF.md), [공개 기록](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)
+
 ```powershell
-git clone --branch Release-0.6.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+git clone --branch Dev-0.7.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
 cd NU54VDK_Arduino_Core
 git status --short --branch
 git submodule status --recursive
 ```
 
-[Host별 고정 Nordic 환경 설치](<00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>)에 따라 NCS 3.4.0과 운영체제에 맞는 toolchain을 준비합니다. [SDK lock](tools/ci/ncs-3.4.0.lock.json)에 revision이 있습니다. 보드 정의는
-`board_package/NU54DK_Zephyr_DTS` submodule이며 Core 변경과 별도로 관리합니다.
+| 작업 | SDK와 보드 |
+| --- | --- |
+| 개발 소스와 `0.7.0-rc.1` | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](tools/ci/ncs-3.4.2.lock.json), [설치기 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
+| 공개 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
 
-NCS v3.4.2 전체 전환은 제품 v0.7.0의 유일한 목표입니다. 현재 v0.6.0 개발의 SDK·toolchain pin은
-유지하고 [수정 내역·적용 조건·전환 검사](<00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)를 먼저 확인합니다.
-최신 웹 문서의 기능이나 버그 수정을 고정 v3.4.0의 지원·해결 결과로 소급하지 않습니다.
+보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. SDK-W04 및 W05의 실기는 같은 제품 타깃으로 빌드해 Nordic nRF54L15 DK에서 진행합니다. 상세 역할과 보드별 회로 차이는 [v0.7.0 검증 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)에 있습니다.
 
-작업 전에 [HANDOFF](00_Docs/HANDOFF.md)와 해당 현행 TODO를 읽고 변경 전 branch·commit·작업 트리·
-submodule 상태를 기록합니다. M33의 현행 TODO는 [M33](00_Docs/TODO_M33.md)와
-[v0.6.0](00_Docs/TODO_v0.6.0.md)이며, 예정된 v0.7.0은 SDK 전환 작업 때 확인합니다.
-완료 TODO 6개는 기본 필독·정기 갱신 대상이 아니며 필요한 과거 계약·증거만 참조합니다.
-구분은 [문서 안내](00_Docs/README.md#todo-읽기갱신-범위)를 따릅니다.
-기능/API 변경은 담당 계약·예제·검사와 함께 수정합니다.
+실기 writer와 무거운 로컬 빌드는 하나씩 실행하고 병렬 검토는 읽기 전용으로 진행합니다. 변경할 때는 담당 계약, 예제와 관련 검사를 함께 확인합니다.
 
 ## 변경에 맞는 검사
 
@@ -101,7 +94,7 @@ git submodule update --init --recursive
 ```
 
 M32 개발 branch를 최신 `main`에 다시 일반 merge하면 squash 전 중간 이력이 합쳐집니다.
-후속 개발은 최신 `main`에서 새 branch를 만들고 필요한 추가 변경만 검토해 가져옵니다.
+M32 통합 이후의 v0.7.0 개발은 `Dev-0.7.0`에서 이어갑니다.
 M32 실기 재현은 각 검증 기록의 원본 SHA, 공개 제품 재현은 해당 release tag를 사용합니다.
 
 ## 이전 이력·공개 근거

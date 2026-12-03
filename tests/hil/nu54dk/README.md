@@ -1,10 +1,12 @@
 # NU54VDK HIL 시험
 
-현재 설치·지원 버전은 [v0.6.0 stable](<../../../00_Docs/05_릴리스/v0.6.0/README.md>)입니다.
-v0.4.0의 T01~T25와 합의한 HIL 범위도 완료했으며, 이 문서는 재현에 필요한 실행기·fixture
-계약을 보존합니다. 현재 보드의 결선 상태나 자동 재시험 지시가 아닙니다. v0.4.0 당시 지원·검증
-범위는 [완료 TODO](<../../../00_Docs/TODO_v0.4.0.md>), 현재 제품 상태는
-[v0.6.0 TODO](../../../00_Docs/TODO_v0.6.0.md)에서 확인합니다.
+## v0.7.0 실기 장비
+
+Nordic nRF54L15 DK 3대로 `NU54VDK` 타깃의 NCS 3.4.2 펌웨어를 검증한다. 한 대로 Blink와 SerialEcho를 확인하고, 두 대 또는 세 대가 필요한 무선 시험에는 해당 역할별 이미지를 올린다. USB 연결마다 온보드 J-Link와 CPUAPP UART20에 연결된 VCOM1의 대응을 확인한다. 포트 이름은 재연결 후 바뀔 수 있다. [SDK-W04 실기와 기존 보드별 근거](../../../00_Docs/TODO_v0.7.0.md#sdk-w04-fixture), [SDK-W05 설치본](../../../00_Docs/TODO_v0.7.0.md#sdk-w05-package)
+
+아래 실행기 목록의 보드와 프로브는 각 시험이 구현된 조건이다. J-Link 지원 여부는 실행기별로 확인한다. DAP 전용 자동 탐색에 Nordic DK를 전달하지 않는다. 유선 시험은 MCU 신호와 DK의 실제 결선을 맞춘다. BQ25186 및 배터리 회로는 NU54VDK 전용이다. [보드 정의 비교](../../../board_package/NU54DK_Zephyr_DTS/00_Docs/02_NRF54L15DK_DELTA.md)
+
+## 이전 버전의 실기 근거
 
 | 개발 범위 | 현재 실기·작업 상태 | 근거 |
 | --- | --- | --- |
@@ -16,12 +18,7 @@ v0.4.0의 T01~T25와 합의한 HIL 범위도 완료했으며, 이 문서는 재�
 
 M32는 v0.6.0에 포함되며 M33의 W06 마감 시점 집계는 수락 6/8·기술 5/8입니다. W06은 실제 PASS 46개와
 사용자 수락 #29·#40·#44를 구분해 마감했고 기존 FAIL과 source별 실적을 보존합니다. #29 분석은 유예합니다.
-현재 문서 작업 중에는 실기를 시작하지 않으며, 범위와 재개 절차는 [M33 인계](../../../00_Docs/M33_HANDOFF.md)를 따릅니다.
-과거 inventory·image·STOP/cleanup이 현재도 유효하다고 가정하지 않습니다. 현재 파일·보드 상태를
-확인하고 실기 writer와 로컬 무거운 build/HIL은 하나씩 실행합니다.
-OS별 장치 검증 범위와 제품 소스는 [v0.6.0 지원표](<../../../00_Docs/05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)에 있습니다.
-NCS v3.4.0 pin을 유지하며 [v0.7.0](../../../00_Docs/TODO_v0.7.0.md)의 SDK 3.4.2 전환은
-별도 0/6 미착수 작업입니다. 현재 보드 mapping·접근성·image는 새 실기 직전에 다시 확인합니다.
+W06과 HOST의 당시 환경은 [M33 인계](../../../00_Docs/M33_HANDOFF.md)와 [v0.6.0 지원표](<../../../00_Docs/05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)를 따른다. 현재 실기는 보드, 이미지, 결선을 대조한 뒤 한 작업씩 실행한다.
 
 | 완료 증거 | source·결과와 보존 경계 |
 | --- | --- |
@@ -46,8 +43,7 @@ UARTE00 4신호+GND 결선에서 정상 180초, RTS/CTS 200회와 TX/RX 취소 4
 S 종료 근거는 [113번](<../../../00_Docs/04_검증 기록/113_T13_S_범위_종료와_U_준비.md>),
 U 완료와 T13 종료는 [115번](<../../../00_Docs/04_검증 기록/115_T13_U_UART00_완료와_T13_종료.md>)을 확인합니다.
 
-이 디렉터리는 NU54VDK 실물 보드가 필요한 host-side 시험만 관리합니다. 일반 host unit test나
-Arduino compile test와 분리하며, 장치가 없는 CI에서 PASS로 추정하지 않습니다.
+이 디렉터리는 실물 장치에서 실행하는 시험을 관리한다. Host 단위시험과 CI 빌드 결과는 각 실행 조건으로 기록한다.
 
 ## 시험별 바로가기
 
@@ -205,7 +201,7 @@ Runner는 UID와 DAPLink volume을 exact role에 결합하고 `auto`에서 inter
 전원 배선은 필요하지 않다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Commit = git -C $CoreRoot rev-parse HEAD
 
@@ -257,7 +253,7 @@ Core·board·application source digest와 HEX 옆 build record를 검사한 뒤�
 사용한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Python = "C:\ncs\toolchains\dcbdc366a1\opt\bin\python.exe"
 $Commit = git -C $CoreRoot rev-parse HEAD
@@ -287,7 +283,7 @@ Flash 뒤 UART input을 비우고 각 role에 `M29W03|1|READY?`를 보낸 뒤 �
 128-bit nonce와 full Core SHA를 사용한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Python = "C:\ncs\toolchains\dcbdc366a1\opt\bin\python.exe"
 $Commit = git -C $CoreRoot rev-parse HEAD
@@ -321,7 +317,7 @@ authorization한다. Central은 exact UUID 4개를 현재 characteristic handle 
 record를 검사하며 noise·누락·중복·재배치·stale nonce·wrong revision·target FAIL을 거부한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Commit = git -C $CoreRoot rev-parse HEAD
 $BuildRoot = "C:\<아직 없는 한 글자 경로>"
@@ -365,7 +361,7 @@ central의 bonded reconnect 20회, handle migration과 손상 cache 주입 뒤 �
 session에서 수행한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Commit = git -C $CoreRoot rev-parse HEAD
 $PeripheralHex = "<nucode.m29.ble_cache_peripheral의 zephyr.hex>"
@@ -397,7 +393,7 @@ board·application·공통 runner와 각 HEX 옆 build record를 검증하고, `
 peripheral 광고를 먼저 확인한 다음 central을 시작한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Commit = git -C $CoreRoot rev-parse HEAD
 $PeripheralHex = "<nucode.m29.ble_coc_peripheral의 zephyr.hex>"
@@ -431,7 +427,7 @@ Peripheral·central은 먼저 bond/CSRK를 만들고 20회 재부팅 사이에�
 암호화 뒤 정확히 2 bearer에서 각각 1,000 ATT operation과 production read/write를 실행한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $Python = "C:\ncs\toolchains\dcbdc366a1\opt\bin\python.exe"
 $Commit = git -C $CoreRoot rev-parse HEAD
@@ -501,7 +497,7 @@ M14 로컬 build/HIL은 기존대로 실제 working-tree byte를 검증합니다
 비버튼 자동 HIL image는 artifact 안의 다음 경로를 사용합니다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $ArtifactRoot = "<다운로드해 압축을 푼 m12-zephyr-v0.2.0 artifact>"
 $Python = "C:\ncs\toolchains\dcbdc366a1\opt\bin\python.exe"
@@ -545,7 +541,7 @@ build-only를 실행합니다. 일반 PowerShell이라면 먼저 nRF Connect ext
 고정 Toolchain 환경을 적용해야 합니다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $NcsRoot = "C:\ncs\v3.4.0"
 $BoardRoot = "$CoreRoot\board_package\NU54DK_Zephyr_DTS"
@@ -604,7 +600,7 @@ HEX 옆 build record의 Core·board revision, NCS/Zephyr revision과 세 source 
 exact 일치할 때만 flash합니다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $NcsRoot = "C:\ncs\v3.4.0"
 $BoardRoot = "$CoreRoot\board_package\NU54DK_Zephyr_DTS"
@@ -663,7 +659,7 @@ round에서 exact `0x41`을 요구합니다. PMIC data register는 쓰지 않습
 다음 두 production target을 각각 pristine build합니다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $NcsRoot = "C:\ncs\v3.4.0"
 $BoardRoot = "$CoreRoot\board_package\NU54DK_Zephyr_DTS"
@@ -760,7 +756,7 @@ compile-time assert와 protocol record로 함께 확인한다. GPIO 점퍼는 �
 검사하므로 현재 working-tree build를 다른 commit의 HIL에 재사용하지 못한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $Commit = git rev-parse HEAD
 $Hex = "<nucode.m28.ble_capability의 zephyr.hex 절대 경로>"
 $Evidence = "<새 evidence JSON 절대 경로>"
@@ -800,7 +796,7 @@ corrupt/out-of-window/drop, identity mismatch와 stale handle은 즉시 실패�
 commit에서 아래 두 suite를 다시 build해야 한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $Commit = git rev-parse HEAD
 $BuildRoot = "C:\<아직 없는 한 글자 경로>"
 $Toolchain = "C:\ncs\toolchains\dcbdc366a1"
@@ -850,7 +846,7 @@ M19 GAP·M20 GATT·M21 security 3/3도 별도 image로 회귀했다. Exact sourc
 NCS Python은 `-I`로 실행한다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $Commit = git rev-parse HEAD
 $Python = "C:\ncs\toolchains\dcbdc366a1\opt\bin\python.exe"
 
@@ -900,7 +896,7 @@ wake는 결합 HIL PASS 또는 API FAIL로 판정하지 않으며, SWD가 격리
 사용하지 않습니다.
 
 ```powershell
-Set-Location "<NU54DK_Arduino_Core 저장소 경로>"
+Set-Location "<NU54VDK_Arduino_Core 저장소 경로>"
 $CoreRoot = (Get-Location).Path
 $ArtifactRoot = "<다운로드해 압축을 푼 m12-zephyr-v0.2.0 artifact>"
 $WakeHex = Join-Path $ArtifactRoot `

@@ -43,5 +43,7 @@ nu54dk.menu.feature_set.external_coexistence=BLE external 1-wire coexistence
 nu54dk.menu.feature_set.external_coexistence.build.nu54_profile=external_coexistence
 nu54dk.menu.upload_probe.pyocd=CMSIS-DAP - one probe auto (multiple: CLI UID)
 nu54dk.menu.upload_probe.pyocd.upload.tool.default=nu54_pyocd
+nu54dk.menu.upload_probe.dk_jlink=Nordic DK onboard J-Link (exact serial)
+nu54dk.menu.upload_probe.dk_jlink.upload.tool.default=nu54_dk_jlink
 nu54dk.menu.upload_probe.jlink=SEGGER J-Link - external SWD/VTref/GND (CLI serial)
 nu54dk.menu.upload_probe.jlink.upload.tool.default=nu54_jlink

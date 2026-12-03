@@ -221,6 +221,8 @@ def guard_session(session):
     """! @brief SDK의 공식 user-script 초기화 시점에 probe open보다 먼저 보호 정책을 적용합니다. """
     proof=guard_probe(session.probe,expected_sha256=os.environ.get('NUCODE_SELECTED_PROBE_SHA256'),
         allow_jlink_backend=os.environ.get('NUCODE_ALLOW_JLINK_BACKEND')=='1')
+    if os.environ.get('NUCODE_REQUIRE_JLINK_BACKEND') == '1' and proof['backend'] != 'J-Link-via-pyOCD':
+        raise ValueError('[NU54:E_PROBE_BACKEND] Nordic DK 메뉴는 온보드 J-Link를 선택해야 합니다.')
     if proof['backend']=='J-Link-via-pyOCD':
         session.options['jlink.non_interactive']=False
         session.options['jlink.device']=None

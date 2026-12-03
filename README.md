@@ -1,14 +1,20 @@
 # NU54VDK Arduino Core
 
-NU54VDK의 nRF54L15 애플리케이션 코어(CPUAPP)에서 Arduino 스케치를 실행합니다. 스케치와 라이브러리를 고정된 nRF Connect SDK(NCS) 3.4.0으로 빌드하고, 보드에 내장된 CMSIS-DAP으로 업로드합니다.
+NU54VDK의 nRF54L15 애플리케이션 코어(CPUAPP)에서 Arduino 스케치를 실행합니다. 공개 v0.6.0은 스케치와 라이브러리를 nRF Connect SDK(NCS) 3.4.0으로 빌드하고, NU54VDK의 온보드 CMSIS-DAP으로 업로드합니다.
 
 ## 버전 선택
 
 **현재 stable은 v0.6.0**입니다. 라이브러리 24개, 예제 204개와 빌드 레시피 29개를 포함합니다. Windows 11 x64, Ubuntu 24.04 및 26.04 LTS AMD64(WSL2 실기), macOS 26 및 27 Apple Silicon의 검증 범위는 지원표에서 확인하세요. [설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>), [OS별 지원표](<00_Docs/05_릴리스/v0.6.0/SUPPORT_MATRIX.md>), [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.6.0)
 
+**v0.7.0의 지원 하드웨어는 NU54VDK와 Nordic nRF54L15 DK(`nRF54L15DK`)입니다.** 두 보드는 NCS 3.4.2와 같은 Arduino 보드 정의를 사용합니다. IDE에서 `NU54VDK (nRF54L15, Zephyr)`를 선택하세요. `Tools > Upload probe`는 NU54VDK의 기본 프로브에는 `CMSIS-DAP`, Nordic DK의 온보드 프로브에는 `Nordic DK onboard J-Link (exact serial)`를 선택합니다. J-Link를 사용할 때는 IDE나 CLI를 실행하기 전에 `NUCODE_PROBE_UID`에 사용할 프로브의 전체 일련번호를 지정하세요. BQ25186과 배터리 전압 측정 예제는 NU54VDK 전용입니다. [개발 현황](00_Docs/HANDOFF.md), [보드별 실기 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)
+
+<!-- sdk-w04-release-begin -->
+SDK-W04는 Nordic nRF54L15 DK 3대의 실기 23개를 통과했습니다. 다음 단계인 SDK-W05에서는 Windows, Linux, macOS 실물 호스트에서 GitHub RC1을 설치하고 IDE 메뉴, 업로드, Serial과 수동 디버그를 확인합니다. 초기 비공개 후보 `48df0b25`의 CI 결과는 개발 기록에서 확인할 수 있습니다. [W05용 RC1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json)
+<!-- sdk-w04-release-end -->
+
 ## 빠른 시작
 
-아래 절차는 공개 v0.6.0의 Arduino IDE 메뉴를 기준으로 합니다. `NU54VDK` 메뉴 이름은 차기 공개 버전부터 적용합니다.
+아래 절차는 공개 v0.6.0의 Arduino IDE 메뉴를 기준으로 합니다. `NU54VDK` 메뉴 이름은 v0.7.0 후보에서 사용합니다.
 
 1. Arduino IDE의 **Additional Boards Manager URLs**에 stable 인덱스를 추가합니다. Boards Manager에서 **NUCODE NU54DK Zephyr Boards 0.6.0**을 설치합니다. [stable 인덱스](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json), [설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>)
 2. 데이터 통신용 USB 케이블로 NU54VDK 한 대를 연결합니다. Arduino IDE에서 보드 `NU54DK (nRF54L15, Zephyr)`와 현재 보드의 직렬 포트를 선택합니다. `Tools > Feature set`은 `Standard peripherals`, `Upload probe`는 기본 CMSIS-DAP 설정을 사용합니다.

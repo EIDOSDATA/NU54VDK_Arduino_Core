@@ -18,7 +18,7 @@ Build Adapter는 Arduino의 전처리·library discovery lifecycle을 보존하�
 
 후속 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.2 전체 SDK 전환 전용이다. 기존 recipe·profile·예제의
 호환성과 build/cache/package 정합화를 검증하며 신규 기능이나 M36의 layout·transport 확장은 포함하지 않는다.
-현재 NCS v3.4.0 pin과 제품 기능 경계는 실제 전환 작업 전까지 유지한다.
+공개 v0.6.0은 NCS 3.4.0에 고정한다. 개발 소스와 `0.7.0-rc.1` 설치본의 SDK 선택 및 검증은 [3.4.2 전환 계획](../TODO_v0.7.0.md)을 따른다.
 
 - `platform.txt`
 - `tools/nu54-builder/nu54-builder.cmd`

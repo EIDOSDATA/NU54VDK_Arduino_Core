@@ -65,9 +65,38 @@ class M32CoexistenceHilTests(unittest.TestCase):
         runner._validate_result("ble_esb", "radio_peer", radio_peer)
         runner._validate_result("ble_mesh", "ble_peer", ble_peer)
         runner._validate_result("ble_mesh", "mesh_peer", mesh_peer)
+        received_154 = {
+            **dut, "radio_received": "4000", "radio_loss": "0", "radio_last_sequence": "3999",
+            "radio_duplicates": "2", "driver_rx_frames": "4002", "driver_rx_dropped": "0",
+            "driver_rx_hash_errors": "0",
+        }
+        sent_154 = {
+            **radio_peer, "acknowledged": "4000", "failures": "0", "facade_submissions": "4080",
+            "facade_retries": "80", "max_packet_retries": "3", "driver_retries": "115",
+        }
+        runner._validate_result("ble_154", "dut", received_154)
+        runner._validate_result("ble_154", "radio_peer", sent_154)
+        for changes in ({"driver_rx_frames": "4001"}, {"driver_rx_dropped": "1"},
+                        {"driver_rx_hash_errors": "1"}, {"radio_last_sequence": "4000"}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(
+                runner.CoexistenceFailure, "frame accounting"
+            ):
+                runner._validate_result("ble_154", "dut", {**received_154, **changes})
+        for changes in ({"facade_submissions": "4079"}, {"max_packet_retries": "4"},
+                        {"facade_submissions": "4081", "facade_retries": "81"}):
+            with self.subTest(changes=changes), self.assertRaisesRegex(
+                runner.CoexistenceFailure, "retry accounting"
+            ):
+                runner._validate_result("ble_154", "radio_peer", {**sent_154, **changes})
         with self.assertRaisesRegex(runner.CoexistenceFailure, "receive denominator"):
             runner._validate_result(
                 "ble_154", "dut", {**dut, "radio_received": "3919"}
+            )
+        with self.assertRaisesRegex(runner.CoexistenceFailure, "radio_gap_ms"):
+            runner._validate_result("ble_mesh", "dut", {**dut, "radio_gap_ms": "501"})
+        with self.assertRaisesRegex(runner.CoexistenceFailure, "mesh_peer boundary"):
+            runner._validate_result(
+                "ble_mesh", "mesh_peer", {**mesh_peer, "acknowledgment_retries": "81"}
             )
 
     def test_hil_source_covers_three_radios_recovery_and_negative(self) -> None:
@@ -86,14 +115,18 @@ class M32CoexistenceHilTests(unittest.TestCase):
             "allowed_loss = 80U",
             "service_gap_limit_ms = 500U",
             "esb_send_interval_ms = 10",
+            "radio154_retry_limit = 3U",
+            "NUCODERadio154.send(completed_packets, payload, sizeof(payload))",
             "mesh_configuration_settle_ms = 1500",
             "mesh_acknowledgment_retry_limit = 3U",
-            "mesh_acknowledgment_timeout_ms = 300",
+            "mesh_acknowledgment_timeout_ms = 180",
             "mesh_ble_payload_delay_ms = 30000",
             "ble_reconnect_discovery_miss_limit = 2U",
             "retryMeshConfiguration",
             "configuration_retries=",
             "acknowledgment_retries=",
+            "retry_packets=",
+            "radio_gap_packet=",
             "NUCODERadio154.send",
             "NUCODEEsb.send",
             "NUCODEMesh.sendOnOff",

@@ -91,8 +91,8 @@ C11 kit artifact `14180370671`은 보존 당시 API에 `2026-11-29T20:57:20Z` �
 
 ```sh
 set -eu
-gh api repos/EIDOSDATA/NU54DK_Arduino_Core/actions/artifacts/14180370671 > artifact-metadata.json
-gh api repos/EIDOSDATA/NU54DK_Arduino_Core/actions/artifacts/14180370671/zip > original-kit-artifact.zip
+gh api repos/EIDOSDATA/NU54VDK_Arduino_Core/actions/artifacts/14180370671 > artifact-metadata.json
+gh api repos/EIDOSDATA/NU54VDK_Arduino_Core/actions/artifacts/14180370671/zip > original-kit-artifact.zip
 printf '%s  %s\n' '6112f3bbe55e061715ce7ca5d2107b61bef611fdea9835ea9c47327b6e24038f' 'original-kit-artifact.zip' | shasum -a 256 -c -
 ```
 

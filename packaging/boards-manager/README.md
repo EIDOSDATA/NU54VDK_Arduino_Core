@@ -2,7 +2,7 @@
 
 공개 stable 인덱스는 **v0.6.0**을 제공합니다. 설치본의 `release-manifest.json`에서 제품 소스를, 공개 기록에서 ZIP 및 초기 Python 자산의 SHA-256을 확인할 수 있습니다. [설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>), [340번 공개 기록](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
-NCS 3.4.0을 사용합니다. C11과 C12는 시험용 패키지 `0.6.0-rc.1`입니다. 아래 버전별 재현 도구와 해시는 해당 릴리스 당시의 입력을 가리킵니다. [후보별 검증](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)
+공개 v0.6.0은 NCS 3.4.0을 사용합니다. C11과 C12는 시험용 패키지 `0.6.0-rc.1`입니다. 아래 버전별 재현 도구와 해시는 해당 릴리스 당시의 입력을 가리킵니다. [후보별 검증](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)
 
 이 디렉터리의 도구는 지정한 Git commit과 board submodule을 입력으로 사용해 Arduino
 Boards Manager ZIP, index, checksum, release manifest, SPDX SBOM, license inventory와
@@ -54,6 +54,7 @@ stable 이름의 build를 허용합니다. `PUBLISHED_STABLE_ARCHIVE_IDENTITIES`
 
 | 대상 | 사용할 절차 |
 | --- | --- |
+| 비공개 `0.7.0-rc.1` | NCS 3.4.2 설치 입력과 `NU54VDK` 표시명. [세 OS 설치본 검증](<../../00_Docs/04_검증 기록/evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json>), [IDE 및 J-Link 확인 범위](../../00_Docs/TODO_v0.7.0.md#sdk-w05-package) |
 | 정식 `v0.6.0` | [최종 후보 준비](<../../00_Docs/04_검증 기록/339_HOST_W08_v0.6.0_최종_후보와_배포_자산_준비.md>), [공개 설치 결과](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>) |
 | 정식 `v0.5.0` | [`v050_release.py`](../../tools/release/v050_release.py)와 [274번 기록](<../../00_Docs/04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>) |
 | 정식 `v0.4.1` | [`v041_release.py`](../../tools/release/v041_release.py)와 [129번 기록](<../../00_Docs/04_검증 기록/129_v0.4.1_설치기_유지보수_릴리스.md>) |

@@ -1,37 +1,37 @@
 /** @nucode_example_setup_begin
  * @brief 이 블록은 `libraries/example-metadata.json`에서 생성한 Arduino IDE 설정 안내입니다.
  * @par 목적
- * 한 NU54DK가 central 1-link와 peripheral 1-link를 동시에 유지하는 예제입니다.
+ * 한 NU54VDK가 central 1-link와 peripheral 1-link를 동시에 유지하는 예제입니다.
  * @par Board
  * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음
  * @par 보드와 역할
- * 1대 — 1) MixedRoleLinks 실행 보드
+ * 3대 — 1) NU54-GAP-P를 광고하는 peripheral; 2) MixedRoleLinks 실행 보드; 3) NU54-MIXED에 연결하는 central
  * @par Serial Monitor
  * 115200 baud
  * @par 필수 sidecar
  * 없음
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
- * 동작에 필요한 compatible BLE peer 또는 mobile/host client를 별도로 준비합니다.
+ * 첫 peer가 NU54-GAP-P로 광고하면 혼합 역할 보드가 연결한다. 두 번째 peer는 이후 시작되는 NU54-MIXED 광고에 연결한다.
  * @par 준비물
- * - NU54DK 보드 1대 — 1) MixedRoleLinks 실행 보드
- * - 동작에 필요한 compatible BLE peer 또는 mobile/host client를 별도로 준비합니다.
+ * - NU54VDK 타깃을 실행할 보드 3대
+ * - 첫 peer가 NU54-GAP-P로 광고하면 혼합 역할 보드가 연결한다. 두 번째 peer는 이후 시작되는 NU54-MIXED 광고에 연결한다.
  * @par 설정
  * - Tools → Feature set에서 `ble` profile을 선택합니다.
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial Monitor에서 오류 문구 없이 목적 기능의 상태 전이가 완료되는지 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `mixed-role setup failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `central connect failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `peripheral advertising failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
@@ -53,15 +53,15 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `ble_gap_multilink`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_BLE/MixedRoleLinks`, sha256 `5861e4602eff466bfa34060ec974be7147fbbc1ef42f7c334cc52b9704b1119a`
+ * identity `NUCODE_BLE/MixedRoleLinks`, sha256 `01063b2f428eb454dd1643f40cd7c5d9a8cba33d48a769492f334368a4e9acfd`
  * @nucode_example_setup_end */
 
 /**
  * @file MixedRoleLinks.ino
- * @brief 한 NU54DK가 central 1-link와 peripheral 1-link를 동시에 유지하는 예제입니다.
+ * @brief 한 NU54VDK가 central 1-link와 peripheral 1-link를 동시에 유지하는 예제입니다.
  *
  * Central peer는 `NU54-GAP-P`로 광고해야 하며, 세 번째 peer는 `NU54-MIXED`에 연결합니다.
  * 도구 → Feature set → BLE NUS를 선택해야 합니다.

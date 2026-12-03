@@ -14,18 +14,18 @@
  * @par 필수 sidecar
  * 없음
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * Apple·Google peer와 외장 Beacon 실기 상호운용은 사용자 후속 검증 항목
  * @par 준비물
- * - NU54DK 보드 2대 — 1) BeaconAdvertiser (broadcaster); 2) BeaconObserver (passive scanner)
+ * - NU54VDK 타깃을 실행할 보드 2대
  * - Apple·Google peer와 외장 Beacon 실기 상호운용은 사용자 후속 검증 항목
  * @par 설정
  * - Tools → Feature set에서 `ble` profile을 선택합니다.
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial 문구 `iBeacon UUID=`를 포함한 정상 상태 전이를 확인합니다.
@@ -33,7 +33,7 @@
  * - Serial 문구 `minor=`를 포함한 정상 상태 전이를 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `beacon passive scan failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * @par 다음 예제
  * - `NUCODE_BLE/BleThroughputCentral`
@@ -53,10 +53,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `ble_beacons`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_BLE/BeaconObserver`, sha256 `2f3404a346d4f38073cb5f69c1a5fcc51b1fd8820bd85c318291e017e440ecac`
+ * identity `NUCODE_BLE/BeaconObserver`, sha256 `646b54711b6c4e4dca3231aa2dcdbae35774d00541187f449e53c014715d1867`
  * @nucode_example_setup_end */
 
 /**
@@ -65,7 +65,7 @@
  * @par 목적
  * 세 가지 Beacon 포맷의 원본 AD payload를 공통 코덱으로 안전하게 해석합니다.
  * @par 준비물
- * NU54DK 2대를 권장하며 한 대에는 BeaconAdvertiser를 업로드합니다.
+ * NU54VDK 2대를 권장하며 한 대에는 BeaconAdvertiser를 업로드합니다.
  * @par 설정
  * BLE NUS feature set을 선택하고 Serial Monitor를 115200 baud로 엽니다.
  * @par 실행

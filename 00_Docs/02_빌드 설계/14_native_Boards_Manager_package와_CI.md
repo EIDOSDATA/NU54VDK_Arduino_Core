@@ -2,6 +2,8 @@
 
 v0.6.0은 Windows, Linux, macOS용 초기 Python으로 SDK를 준비하고 같은 Core ZIP을 설치합니다. 이 문서는 그 패키지를 검증한 CI와 후보 구성의 설계를 설명합니다. 세 OS의 전체 예제 빌드 기준선은 C5입니다. [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md), [공개 설치 결과](../05_릴리스/v0.6.0/RELEASE_CHECKLIST.md)
 
+v0.7.0 비공개 후보는 같은 설치 방식으로 NCS 3.4.2를 준비한다. 후보 소스, 세 OS의 설치와 예제 빌드, 남은 IDE 및 장치 검증은 [SDK-W05](../TODO_v0.7.0.md#sdk-w05-package)에서 확인한다.
+
 ## 초기 실행 환경
 
 기존 Windows stable 0.5.0의 package·index·설치 계약은 유지한다. v0.6.0 패키지는

@@ -215,10 +215,7 @@ def _materialized_record(
     result = dict(record)
     source = sketch.read_text(encoding="utf-8")
     library, example = identity.split("/", 1)
-    role_text = "; ".join(
-        f"{index + 1}) {role}" for index, role in enumerate(record["roles"])
-    )
-    requirements = [f"NU54DK 보드 {record['board_count']}대 — {role_text}"]
+    requirements = [f"NU54VDK 타깃을 실행할 보드 {record['board_count']}대"]
     requirements.extend(record["conditions"])
     configuration = [
         f"Tools → Feature set에서 `{record['recommended_profile']}` profile을 선택합니다.",
@@ -234,7 +231,7 @@ def _materialized_record(
     )
     run_steps = [
         "권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.",
-        "probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.",
+        "J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.",
         "peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.",
     ]
     successes = _serial_messages(source, failures=False)
@@ -247,7 +244,7 @@ def _materialized_record(
     errors = _serial_messages(source, failures=True)
     common_errors = [
         "권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.",
-        "여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.",
+        "CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.",
     ]
     common_errors.extend(f"`{message}` 출력은 실패이며 원인을 확인한 뒤 재시작합니다." for message in errors)
     same_library = [candidate for candidate in identities if candidate.startswith(f"{library}/")]
@@ -565,7 +562,7 @@ def render_guidance(identity: str, record: dict[str, Any]) -> str:
         " * @par 필수 sidecar",
         f" * {sidecars}",
         " * @par Upload probe",
-        " * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.",
+        " * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.",
         " * @par 추가 조건",
         f" * {conditions}",
     ]
@@ -587,7 +584,7 @@ def render_guidance(identity: str, record: dict[str, Any]) -> str:
     lines.extend((
         " * @par Traceability",
         f" * Recipe `{record['recipe_group']}`; 내부 증거 ID는 metadata에서 관리합니다.",
-        f" * 직접 upstream 복사 아님; NCS `{traceability['ncs_revision']}`, Zephyr `{traceability['zephyr_revision']}`",
+        f" * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `{traceability['ncs_revision']}`, Zephyr `{traceability['zephyr_revision']}`입니다.",
         f" * build `{record['build_classification']}`, runtime `{record['runtime_classification']}`",
         " * @par Metadata",
         f" * identity `{identity}`, sha256 `{digest}`",
@@ -640,6 +637,12 @@ def render_example_guide(
         "00_Docs/05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)를 읽고, 다른 기능을 사용할 때는 "
         "[Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
         "00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.",
+        "",
+        "v0.7.0 개발 후보의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
+        "공통 MCU와 무선 예제는 Nordic nRF54L15 DK에서도 온보드 J-Link로 실행할 수 있습니다. "
+        "`WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다. "
+        "[개발 후보의 실기 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.7.0/"
+        "00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)",
         "",
         "아래에서 해 보고 싶은 작업을 고르세요. 기능별로 비교할 때는 Functional Recipe를, "
         "이름으로 찾을 때는 Reference를 사용하세요.",

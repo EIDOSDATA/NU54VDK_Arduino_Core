@@ -1,15 +1,10 @@
 # 저장소 작업 안내
 
-v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)와 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)에서 남은 범위를 확인합니다.
+현재 개발 브랜치는 `Dev-0.7.0`이다. v0.7.0은 NCS 3.4.2 전환과 `NU54VDK` 제품명 반영을 진행한다. 공개 v0.6.0의 설치 및 지원 범위는 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)에 있다.
 
 ## 시작 전에
 
-1. [HANDOFF](00_Docs/HANDOFF.md)에서 현재 작업의 정본을 찾고 해당 현행 TODO·계약·검증 기록을 읽습니다.
-   M33 작업은 [M33 인계](00_Docs/M33_HANDOFF.md), [M33 TODO](00_Docs/TODO_M33.md),
-   [v0.6.0 계획](00_Docs/TODO_v0.6.0.md)을 읽습니다. SDK 전환 작업에 한해서
-   [v0.7.0 SDK 전용 계획](00_Docs/TODO_v0.7.0.md)을 별도로 읽습니다.
-   완료 TODO 6개(v0.4.0·v0.4.1·v0.5.0-RC2·v0.5.0·M31·M32)는 동결된 증거 기록입니다.
-   매 작업 시작 시 전체 읽기 대상이 아니며 관련 회귀·지원 경계·원본 근거가 필요할 때 해당 부분만 참조합니다.
+1. [개발 인계](00_Docs/HANDOFF.md)와 [v0.7.0 계획](00_Docs/TODO_v0.7.0.md)을 읽는다. SDK-W04의 MCU 회귀와 SDK-W05의 후보 검증은 Nordic nRF54L15 DK 3대로 진행한다. 기존 NU54VDK CMSIS-DAP 업로드, BQ25186 읽기, 전원 차단 복구 결과와 배터리 실측 범위는 [보드별 검증 기준](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)을 따른다.
 2. R00~R14 리팩토링 관련 변경은 [리팩토링 안내](<00_Docs/01_아두이노 코어 설계/14_리팩토링/README.md>)와
    [진행 체크리스트](<00_Docs/01_아두이노 코어 설계/14_리팩토링/05_리팩토링_진행_체크리스트.md>)도 읽습니다.
 3. 실제 저장소·branch·HEAD·미커밋 변경·board submodule을 확인하고 기존 사용자 변경을 보존합니다.
@@ -18,22 +13,9 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
 
 ## 작업 운영과 로컬 자료
 
-### 현재 Host 순차 작업과 W06 보존 지시
-
-- W06은 실제 PASS46과 명시 수락 #29·40·44를 구분해 마감했다. #29 원인 분석은 유예한다.
-- HOST-W07의 배정 검증은 다섯 목표 행에서 완료했다. HOST-W08 최종 패키지와 공개 설치 확인을 완료했다. [현행 인계](00_Docs/HANDOFF.md)
-- v0.6.0 배포 기록 브랜치는 `Release-0.6.0`이다. Windows 보존 저장소는 `D:\w06\a\user\hardware\nucode\zephyr`,
-  해당 실행·writer 원장은 `D:\w06\control\continuation.json`의 `active_workflow`다.
-  Mac에서 작업을 인수할 때는 실제 checkout과 원격 HEAD를 최신 writer 해제 기록과 대조한 뒤 새 control 원장을 만든다. 최초 Windows 전달 기록은 [Mac 인계](00_Docs/MAC_HANDOFF.md)에 보존한다.
-- W06의 개발 단계 수정별 검증과 최종 source 고정 후 전체 검증은 해당 W06 계약 범위다.
-  Host 후속 변경은 다중 Host 계약의 기준선·호환성·영향 검증을 따르며 매 변경마다 전체 시험을 반복하지 않는다.
-  과거 source의 PASS/FAIL 원본은 보존하며 다른 source의 최종 실적으로 합성하지 않는다.
-- 단일 writer·단일 heavy job·기존 SDK/build/probe lock 정책과 최소 여유4GiB를 유지한다.
-  Windows 출력/TMP는 `D:\w06`, Mac은 새 로컬 work root를 사용한다. Windows lock 경로를 Mac에 억지로 이식하지 않는다.
-- 병렬 검토는 읽기 전용이다. 자동점검 w06은 PAUSED 유지. DAP/J-Link firmware 작업,
-  Defender 보호 해제·예외·우회, mass erase·unlock·recover는 금지한다.
-- 중복·폐기 지시는 현행 문서에서 제거하되 과거 PASS/FAIL 원본·완료 TODO·공개 자산은 보존한다.
-  [304~309번 기록](00_Docs/M33_HANDOFF.md#판단-정정과-증거-경계)은 당시 source와 판단의 역사 기록이다.
+- 실기 writer와 무거운 로컬 작업은 각각 하나씩 사용하고 SDK, 빌드, 프로브의 잠금과 최소 여유 4 GiB를 유지한다. Windows의 이번 개발 환경은 [현행 인계](00_Docs/HANDOFF.md)에 기록한다.
+- 병렬 검토는 읽기 전용이다. DAP/J-Link 펌웨어 변경, Defender 보호 해제나 예외 설정, mass erase, unlock, recover는 금지한다.
+- 이전 M33 및 HOST 시험의 고정 소스, PASS/FAIL 원본, 예외 수락과 공개 자산을 보존한다. v0.6.0의 W06은 PASS 46개와 사용자 수락 3개(#29, #40, #44)로 마감했고 #29 원인 분석은 유예 상태다. 당시 자동점검 w06은 PAUSED 상태를 유지한다. [M33 인계](00_Docs/M33_HANDOFF.md), [Mac 재현 자료](00_Docs/MAC_HANDOFF.md)
 
 ### 이전 결정 — 현행 실행 지시 아님
 
@@ -68,7 +50,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
   위치·hash와 새 채팅 지시는 [M33 인계](00_Docs/M33_HANDOFF.md)를 따릅니다.
   원격 `Release-0.5.0`은 `4790e3fa…` 공개 마감 기준선으로 보존합니다.
   공개 tag·Release·asset은 불변이며, 과거 이력 정리와 기존 checkout 갱신은 [기여 안내](CONTRIBUTING.md)를 따릅니다.
-  현재 소스의 `coreVersion()`은 **0.6.0**이고 공개 stable도 **0.6.0**입니다. C11과 C12는 비공개 **0.6.0-rc.1** 패키지입니다. M32의 38개 지원 후보는 `not_published`입니다.
+  공개 v0.6.0의 `coreVersion()`은 **0.6.0**입니다. C11과 C12는 비공개 **0.6.0-rc.1** 패키지입니다. M32의 38개 지원 후보는 `not_published`입니다.
 - W06 수락 마감 시점의 M33 집계는 **수락 6/8·기술 5/8**입니다. 이후 W07 최종 후보와 W08 공개 설치 범위를 완료했습니다. W05 exact `5f9b2257…`에서
   24개 library·204개 예제의 catalog·설치 발견·compile 204/204와 잘못된 profile 9/9를 PASS했습니다.
   문서화 role 372개는 물리 runtime과 분리했고 실제 Apple/Google·외장 ecosystem 실기는 사용자 후속
@@ -79,7 +61,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
   재개 입력은 [HANDOFF](00_Docs/HANDOFF.md), 제품선 범위는 [v0.6.0 계획](00_Docs/TODO_v0.6.0.md)을 따릅니다.
   과거 94bb halt 수정·로컬 자료 삭제와 미커밋 패치 인계는
   [302번](<00_Docs/04_검증 기록/302_M33_W06_빌드_통과와_runtime_중단_인계.md>)의 역사 기록입니다.
-  해당 패치는 이미 이력에 반영됐습니다. 현행 계획은 [M33 TODO의 W06 절](00_Docs/TODO_M33.md#m33-w06--자원회귀상호운용), Windows의 실제 작업본·source·종료 상태는 `D:\w06\control\continuation.json`의 `active_workflow`, Mac 재개는 [Mac 인계](00_Docs/MAC_HANDOFF.md)를 따릅니다.
+  해당 패치는 이미 이력에 반영됐습니다. 당시 Windows 원장과 Mac 전달 자료는 [M33 인계](00_Docs/M33_HANDOFF.md)에 있습니다.
 - M33 구현 전에는 [전체 Bluetooth 기능·예제 계약](<00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md>)과
   현행 [M33 TODO](00_Docs/TODO_M33.md)를 읽습니다. 완료된 [M31](00_Docs/TODO_M31.md)·[M32](00_Docs/TODO_M32.md)는 관련 근거만 참조합니다.
   계획 분모는 8·12·8이고 문서 개정은 구현 완료가 아닙니다. 2026-09-16 사용자 결정에 따라 보드 기반
@@ -92,7 +74,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
 - **제품선:** M32·M33은 v0.6.0, **v0.7.0은 NCS 3.4.0에서 3.4.2로 전체 전환만** 수행합니다.
   SDK-W01~W06은 기존 기능 유지·호환 수정·회귀·배포 전환이며 신규 기능을 추가하지 않습니다.
   M34-M37은 v0.8.0, M38-M41은 v0.9.0, M42-M45는 v0.10.0입니다. 기존 M 번호·기능·완료 조건은 유지합니다.
-  현재 결정은 [293번](<00_Docs/04_검증 기록/293_v0.7.0_SDK_전환_전용과_후속_마일스톤_재배정.md>), 앞선 276번 배정은 역사입니다.
+  제품선 배정 경위는 [293번](<00_Docs/04_검증 기록/293_v0.7.0_SDK_전환_전용과_후속_마일스톤_재배정.md>), 현재 SDK 버전과 진행은 [v0.7.0 계획](00_Docs/TODO_v0.7.0.md)에 있습니다.
   별도 ARF 버전을 임의 배정하지 않습니다.
 - **v0.5.0은 Windows 10/11 x64 범위로 공개 완료했습니다.** 기능 완료와 패키지·설치·RC·공개 gate는 별도 판정입니다.
   문서·main 갱신은 tag·Release·catalog 공개 승인이 아닙니다. 이력 squash는 해당 사용자 요청의 범위로만 수행합니다.
@@ -100,7 +82,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
   동등 조건 Nordic native FLASH/RAM 비용 비교. W06도 독립 image 자원·수명주기와 M19~M30
   영향 회귀를 완료했고 W07도 설치 예제와 3보드 역할 HIL을 완료했다. 세부 근거는
   [M31 TODO](00_Docs/TODO_M31.md#p2-완료--세-축)를 따른다.
-- **NCS v3.4.0·제품 SDC를 유지한다.** nRF54L15 제품 DF IQ RX·AoD는 공식 고정 SDK 근거로
+- **공개 v0.6.0의 기준은 NCS v3.4.0과 제품 SDC다.** nRF54L15 제품 DF IQ RX·AoD는 공식 고정 SDK 근거로
   `UNSUPPORTED`이며 IQ RX를 P2 필수 gate로 되살리지 않는다. [259번](<00_Docs/04_검증 기록/259_M31_P2_DF_고정_SDK_지원_경계.md>)을
   따른다. Zephyr LL 연결형 내부 IQ 성공과 connectionless 실패·fault는 역사 증거로 보존하며
   제품 수신 PASS나 SDK/controller 변경 허가로 확대하지 않는다.
@@ -143,7 +125,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
 - 현재 연결 상태를 과거 문서에서 추정하지 않습니다. 해당 fixture의 GPIO 연결성을 먼저 확인합니다.
   S는 17신호, U는 연결된 UART00 4신호만 검사합니다.
 - 사용자가 유지한다고 확인한 결선에 임의 시간 만료를 붙이지 않습니다. 새 오류가 생기면 GPIO 연결성부터
-  확인하고, nRF54L15의 CMSIS-DAP으로 GPIO·주변장치·DMA·IRQ·오류 상태를 확보해 진단합니다.
+  확인하고, NU54VDK의 CMSIS-DAP 또는 Nordic nRF54L15 DK의 온보드 J-Link로 GPIO, 주변장치, DMA, IRQ와 오류 상태를 확인합니다.
 - 원인 규명 → 근거 있는 수정 → 동일 조건 재검증 순서를 지킵니다. 이유 없는 무한 재시도는 하지 않습니다.
 - Firmware watchdog·명령 lease·STOP/핀 반환·배타 probe lock은 유지합니다.
   양쪽 STOP·clock 해제·GPIO 반환이 확인되지 않으면 후속 시험을 시작하지 않습니다.
