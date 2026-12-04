@@ -62,7 +62,7 @@ EEPROM/LittleFS까지 포함한 library 8개·예제 29개다. `Standard periphe
 BLE 7개를 M22 package lock과 installed-package gate로 모두 compile했다. 해당 29개 기대값을
 과거 `v0.2.0` artifact 기록에 소급 적용하지 않는다.
 v0.4.1 stable은 `NUCODE Peripheral Fabric`을 포함해 9개 library·30개 예제를 제공한 역사 기준선이다.
-이전 v0.5.0은 라이브러리 16개와 예제 113개를 제공했다. 현행 stable 인덱스에는 v0.6.0과 초기 Python의 세 Host 자산이 게시되어 있다. [v0.6.0 배포 기록](<../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
+이전 v0.5.0은 라이브러리 16개와 예제 113개를 제공했다. v0.6.0 공개 당시 stable 인덱스는 Core와 세 호스트의 초기 Python 자산을 제공했다. [v0.6.0 배포 기록](<../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 이전 package lock과 identity는 역사 회귀 입력으로만 검사한다.
 
 로컬 진입점은 다음과 같다.
@@ -79,7 +79,7 @@ python tools/ci/run_m12_gate.py examples --arduino-cli <exact-path>
 
 ## 2. 재현 Build workflow
 
-[`m12-reproducible-build.yml`](../../.github/workflows/m12-reproducible-build.yml)은 `main` push와
+[`m12-reproducible-build.yml`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/.github/workflows/m12-reproducible-build.yml)은 `main` push와
 수동 실행에서 Linux와 Windows build를 분리하고, 다시 릴리스 도입 기능군별 matrix job으로
 병렬화한다. 여기서 `v0.1.0`·`v0.2.0`·`v0.3.0`은 **과거 tag checkout을 다시 만드는 뜻이
 아니다.** 현재 `main` source가 각 버전에서 도입한 계약을 계속 만족하는지 검사하는 회귀 그룹명이다.
@@ -358,9 +358,9 @@ negative의 nonzero exit·timeout 없음·artifact 0을 재검증한다. 최초 
 
 ## 8. 관련 구현과 기록
 
-- [`verify_ci_lock.py`](../../tools/ci/verify_ci_lock.py)
+- [`verify_ci_lock.py`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/verify_ci_lock.py)
 - [`prepare_ncs_workspace.py`](../../tools/ci/prepare_ncs_workspace.py)
-- [`run_zephyr_build.py`](../../tools/ci/run_zephyr_build.py)
+- [`run_zephyr_build.py`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/run_zephyr_build.py)
 - [`run_build_matrix.py`](../../tools/ci/run_build_matrix.py)
 - [`verify_m23_inventory.py`](../../tools/peripheral/verify_m23_inventory.py)
 - [`run_m14_qemu.py`](../../tools/ci/run_m14_qemu.py)

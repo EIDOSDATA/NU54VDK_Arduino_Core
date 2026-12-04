@@ -1,0 +1,137 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "recorded_at": "2026-12-03T05:32:44+09:00",
+  "scope": "windows_checkout_build_only",
+  "source": "f02810ff317ca54009e97fb5e5a4fb1fd815dbda",
+  "board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "v3.4.2",
+  "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+  "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+  "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+  "windows_toolchain_bundle_id": "5f5ef0cea0",
+  "arduino_cli_version": "1.5.1",
+  "twister": {
+    "report_sha256": "4aee284ef9708b55ccc7a72b3a788b0f6c956b1215a8936372b6c2608d041021",
+    "gate_sha256": "236d2d96df2125245b50d5baf8db86358a647d34d279852d10b0bb0cea1a1ccc",
+    "cases": [
+      {
+        "scenario": "nucode.m23.inventory_contract",
+        "build": "PASS",
+        "runtime": "NOT_RUN",
+        "sha256": {
+          "build.log": "ebd881bdea5b25ff44122a1af42cf0cfd0eca55993b35b63297a6a97db756eef",
+          "m23_inventory_contract/zephyr/.config": "dd7bb3173189cb56613dd4ae7812519afa463cc8abe12d8292568ba2eeeb99b8",
+          "m23_inventory_contract/zephyr/zephyr.dts": "dc58545d6d1e7b0da69b8d1808b64bdaa8ea50bfc8ba508879a3cd7577444696",
+          "m23_inventory_contract/zephyr/zephyr.elf": "57b581b3f50fc08665d08b51eb6e87144fba3f23d4338d3198de1024ab8ca4c9",
+          "m23_inventory_contract/zephyr/zephyr.hex": "17af68325bfbb86ba23baa3e3003678a63c6add4e5b36130ef0ff75626c6641e"
+        }
+      },
+      {
+        "scenario": "nucode.m24.fabric",
+        "build": "PASS",
+        "runtime": "NOT_RUN",
+        "sha256": {
+          "build.log": "642000a280da8a6c1264d31e094080679786c22d1248af52e1eef10e08102f43",
+          "m24_serial_fabric_contract/zephyr/.config": "46891377640f9d3572720e042de6b92b05b19e86333d42a05573247a2c0d20a0",
+          "m24_serial_fabric_contract/zephyr/zephyr.dts": "efbc47a8a93cf1f588b8f5ccf7e8124d675e613f4d4d865e47acc79a2191b387",
+          "m24_serial_fabric_contract/zephyr/zephyr.elf": "b8507715039bcb919002098a87c8accbb238cb72a76ae59b84fcaefa6d489626",
+          "m24_serial_fabric_contract/zephyr/zephyr.hex": "e7e6511f8282ed135dab76948a26ec184ae64d498672e9dda480ba789b7621b3"
+        }
+      },
+      {
+        "scenario": "nucode.m24.spi",
+        "build": "PASS",
+        "runtime": "NOT_RUN",
+        "sha256": {
+          "build.log": "4121cd790c8b29a23845fce962c00f4a89e29da5228e286d40d2a682f58ff1f1",
+          "m24_spi_driver_contract/zephyr/.config": "6ce8325dd6d839c71b9929a3b6707bda4705edb75eda049de3f2b67e4ec8aad1",
+          "m24_spi_driver_contract/zephyr/zephyr.dts": "5610793a4edac20b7e1b418181734b9b5f8bbf861353df8ce6768fd6b7bdd529",
+          "m24_spi_driver_contract/zephyr/zephyr.elf": "bc93cf433015eab42c950839f6e7db65ffff564d5c462d6bcd3c4a4aff48ae19",
+          "m24_spi_driver_contract/zephyr/zephyr.hex": "6c4dc6446fe4f6f84fed99511e72540e5171f8f700b1ce7473c93c80b0cdd357"
+        }
+      },
+      {
+        "scenario": "nucode.m24.twi",
+        "build": "PASS",
+        "runtime": "NOT_RUN",
+        "sha256": {
+          "build.log": "343e45529365fed7c34037064ea486ef2be9b2263c66c60f64299dc179faf510",
+          "m24_twi_driver_contract/zephyr/.config": "756009bd3063e230cfbb17c36ebfc884e44b543bd1ecfdc927de81f942e73a57",
+          "m24_twi_driver_contract/zephyr/zephyr.dts": "a5ea3bc3200925d8541b93643b856bab00a13d8a6212776308c9f608cb4aed42",
+          "m24_twi_driver_contract/zephyr/zephyr.elf": "ab5d799eba418436fa304fbdae5a3884484d4299e995cc65bd9633de70d47d88",
+          "m24_twi_driver_contract/zephyr/zephyr.hex": "c83d27351eb776ebbb0fcf34b970181735d38fa8d27e61c9a9a4807fa07e114e"
+        }
+      },
+      {
+        "scenario": "nucode.m24.uarte",
+        "build": "PASS",
+        "runtime": "NOT_RUN",
+        "sha256": {
+          "build.log": "95c6c859627839c40c98d572cba16e8eb9129bfc8dca8c3d77a90e78b51cf69c",
+          "m24_uarte_driver_contract/zephyr/.config": "5521b983d7dad982097768913735308396e7e274d8a3833aecb6b6526a756c0d",
+          "m24_uarte_driver_contract/zephyr/zephyr.dts": "9ed119dff8fcc2afb32bfcb157f4db1cd415b335c92b0f0ac668908401f0899d",
+          "m24_uarte_driver_contract/zephyr/zephyr.elf": "f207f9531ed141756ee72f852dd514fb909091614611d3759569c640a7c56bf8",
+          "m24_uarte_driver_contract/zephyr/zephyr.hex": "e7e03bc36d2abf3170a44cf4fa7971559621f686cf02bc14c2a35eeead42e7d7"
+        }
+      },
+      {
+        "scenario": "nucode.m30.mcuboot_hil",
+        "build": "PASS",
+        "runtime": "NOT_RUN",
+        "sha256": {
+          "build.log": "ef4f091e2f6563e045ebd6cf34f8827bc27d790fe300932d2b01e48f78c59d1e",
+          "m30_mcuboot_hil/zephyr/.config": "cc979c20d006db5b4db1cbb887617698029c688dffe514be806e9b1b0cdcc3f8",
+          "m30_mcuboot_hil/zephyr/zephyr.dts": "dc58545d6d1e7b0da69b8d1808b64bdaa8ea50bfc8ba508879a3cd7577444696",
+          "m30_mcuboot_hil/zephyr/zephyr.elf": "325075e765add68da2ca024cc6c8512521ea6ddb2c25d61bf294e5c402e68cd5",
+          "m30_mcuboot_hil/zephyr/zephyr.hex": "ba0c416ebfb4a285658b5f667fdaf924fbf83d334d873571a32ae209102ec913",
+          "mcuboot/zephyr/.config": "5038263a2822f4a7e5c83dedd9f817b43c08d7ddebd0ed8570707ec4d305a2f4",
+          "mcuboot/zephyr/zephyr.dts": "64841ed7862ab46d5887c38db67520762ad0cd75f5d1dd1e1deb935fcfb27cac",
+          "mcuboot/zephyr/zephyr.elf": "9945ec763df73f8b6e96af80832d8c9dc6b9eac2dea3dc547081d48e74f29f4e",
+          "mcuboot/zephyr/zephyr.hex": "4faa8d071e61b430d9c07f4f57670b7d8aede8d242ff68b5da47144c54712425",
+          "m30_mcuboot_hil/zephyr/zephyr.signed.bin": "7ef040a224054cb88d391b619fdd203b3acfbb1e032ba7154afd7eee73a05db7",
+          "m30_mcuboot_hil/zephyr/zephyr.signed.hex": "2f60f711a98a7a1a861b0fb5c3a618115e8c8c1f11ad25a620b024e0a5f4433b"
+        }
+      }
+    ],
+    "m30_signature_verification_log_sha256": "76ebbf42b48557a9ca4902c6892ae8f3dd968861dd8cfcd4de35c4f4b681947e"
+  },
+  "arduino": {
+    "report_sha256": "861081a12c934a49e03c82f1040170e1671cbd06cad34891a06a5cdb5ba0542e",
+    "cases": [
+      {
+        "identity": "p2_cs_initiator",
+        "profile": "adaptive",
+        "status": "PASS",
+        "exit_code": 0,
+        "elapsed_s": 146.188,
+        "sketch_sha256": "11e908586d91945eb3988c5b89af9056d92d9384f83b5aaec8684446057c60f2",
+        "log_sha256": "05555ef53747462eee9b66592d01a14192bcefa8aaca9199443f8bbe4a0478c5",
+        "failure": null,
+        "manifest_sha256": "1fa88ff9f645873368a685001b6de9f3138c6d669ef67bde2e8fe7b3c69daa6f",
+        "hex_sha256": "001245ceef6a60b33c800071d69a839c0235a8831105702b0d3867e191687c03",
+        "config_sha256": "42ce6505aeabb77b75fc94eef1deda9a91151505b321ec785631e7d916f5ef04",
+        "devicetree_sha256": "b8889542e16b1fc1307cd2d424e025352e4a8998489d4f5ec0a44689664494f2",
+        "verified_role": "initiator",
+        "runtime": "NOT_RUN"
+      },
+      {
+        "identity": "p2_cs_reflector",
+        "profile": "adaptive",
+        "status": "PASS",
+        "exit_code": 0,
+        "elapsed_s": 173.672,
+        "sketch_sha256": "caf58b577a7a358d5908d3e4103e4063ba9085c2048b4ac7f6e798f333e40c88",
+        "log_sha256": "83201a4ad30d225cc2055b6327464ab4dee4e3dabb637096f9694c050e9252de",
+        "failure": null,
+        "manifest_sha256": "9f3f9d4f9f28ce817b30b147f1fab8a0afa46eb68ff3072fa351d3f3c3d73d82",
+        "hex_sha256": "b534ef8da56185cc84980a9bf0645e1f5fb645e4f69526d917a15220d83bc599",
+        "config_sha256": "abf9cf877033af5298f3701ca7d6e8b1070f97b3736520dd4e7327eda1f567a8",
+        "devicetree_sha256": "b8889542e16b1fc1307cd2d424e025352e4a8998489d4f5ec0a44689664494f2",
+        "verified_role": "reflector",
+        "runtime": "NOT_RUN"
+      }
+    ]
+  }
+}

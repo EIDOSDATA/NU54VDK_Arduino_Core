@@ -1,13 +1,15 @@
 # v0.6.0 설치 안내
 
-**v0.6.0**은 공개 stable 버전입니다. 소스는 `0a63c501ccd0d2e26298f1ad98a81a99cddc565f`이고, NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.6.0), [OS별 지원 및 검증](SUPPORT_MATRIX.md)
+> 이 문서는 v0.6.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
-공개 v0.6.0의 Arduino IDE 메뉴에는 `NU54DK`가 표시됩니다. 이전 저장소 주소를 등록했다면 아래 주소로 교체하세요.
+**v0.6.0**은 2026년 11월 24일 공개한 정식 버전입니다. 소스는 `0a63c501ccd0d2e26298f1ad98a81a99cddc565f`이고, NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.6.0), [OS별 지원 및 검증](SUPPORT_MATRIX.md)
+
+공개 v0.6.0의 Arduino IDE 메뉴에는 `NU54DK`가 표시됩니다. 아래는 공개 당시 인덱스를 사용해 v0.6.0을 재현하는 절차입니다.
 
 1. macOS는 `Arduino IDE > Settings`, Windows와 Linux는 `File > Preferences`를 열고 **Additional Boards Manager URLs**에 아래 주소를 등록합니다.
 
    ```text
-   https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
+   https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/21819ea1df010625ec366fd367de279e5a42b3a1/package_nucode_nu54dk_index.json
    ```
 
 2. Boards Manager에서 **NUCODE NU54DK Zephyr Boards 0.6.0**을 설치합니다. 초기 Python과 Nordic SDK가 설치되므로 첫 설치에는 다운로드 시간이 필요합니다.
@@ -19,7 +21,7 @@ Linux에서 첫 업로드에 `E_PROBE_NONE` 또는 `E_LOCK_PERMISSION`이 표시
 
 1. LED를 켜 보고 싶으면 **Tools > Feature set > Standard peripherals**를 선택하세요. Blink 업로드, 점멸 속도 바꾸기, 직렬 모니터로 한 줄 주고받기를 순서대로 설명합니다. [첫 예제 따라 하기](EXAMPLE_WALKTHROUGH.md)
 2. BLE나 외장 장치를 쓰려면 IDE 메뉴 이름으로 설정을 찾아보세요. 프로필마다 필요한 보드 수와 확인할 결과가 다릅니다. [Feature set 선택 안내](FEATURE_SETS.md)
-3. 다른 스케치를 찾으려면 라이브러리별 목록을 열고 이름을 선택하세요. [예제 색인](../../../libraries/EXAMPLES.md)
+3. 다른 스케치를 찾으려면 라이브러리별 목록을 열고 이름을 선택하세요. [예제 색인](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)
 
 ## 배포 정보
 

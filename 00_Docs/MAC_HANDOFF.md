@@ -2,12 +2,12 @@
 
 macOS 26.7.3과 27.2.1의 C11 실기와 C12의 macOS 27 IDE Upload를 완료했습니다. macOS 27에서 정식 v0.6.0 공개 설치, Blink·BoardInfo 빌드와 재설치도 통과했습니다. [340번 기록](<04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
-아래 절차는 2026-11-16 Windows 인계의 C11 원본을 복구하거나 같은 조건을 재현할 때 사용합니다. 후속 작업은 [현행 인계](HANDOFF.md)에서 범위를 확인합니다. 당시 writer 인계의 브랜치, SHA와 상태는 원본 receipt와 [기계 판독 인계](mac-handoff.json)에 보존했습니다.
+아래 절차는 2026-11-16 Windows 인계의 C11 원본을 복구하거나 같은 조건을 재현할 때 사용합니다. 후속 작업은 [현행 인계](HANDOFF.md)에서 범위를 확인합니다. 당시 writer 인계의 브랜치, SHA와 상태는 원본 receipt와 [기계 판독 인계](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/00_Docs/mac-handoff.json)에 보존했습니다.
 
 ## 1. 보존된 C11 자료 확인
 
 1. 저장소 `EIDOSDATA/NU54VDK_Arduino_Core`의 **`Release-0.6.0`**에서 최신 배포 기록을 확인한다.
-2. 아래 읽기 순서에서 필요한 문서와 [후속 작업 안내](MAC_START_PROMPT.txt)를 확인한다.
+2. 아래 읽기 순서에서 필요한 문서와 [후속 작업 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/00_Docs/MAC_START_PROMPT.txt)를 확인한다.
 3. Windows에서 준비한 **`NU54DK-Mac-handoff-20261116.zip`**을 Mac으로 옮긴다.
 4. 전달 묶음의 hash·writer 해제 기록과 실제 Mac 상태를 확인한 뒤 새 작업 폴더에서 시작한다.
 
@@ -31,7 +31,7 @@ Git 인증이나 OS 최초 개발 도구 설치가 필요하면 해당 Mac의 �
 
 | 순서 | 파일 | 확인할 내용 |
 | --- | --- | --- |
-| 1 | [AGENTS](../AGENTS.md), 이 문서, [기계 판독 인계](mac-handoff.json) | 운영 경계·source·kit·재개 조건 |
+| 1 | [AGENTS](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/AGENTS.md), 이 문서, [기계 판독 인계](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/00_Docs/mac-handoff.json) | 운영 경계·source·kit·재개 조건 |
 | 2 | [HANDOFF](HANDOFF.md), [M33 인계](M33_HANDOFF.md) | 현재 단계와 보존된 W06/Host 결과 |
 | 3 | [M33 TODO](TODO_M33.md)의 W07·W08, [v0.6.0 계획](TODO_v0.6.0.md) | 최종 마감·공개 경계 |
 | 4 | [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>), [고정 Nordic 설치](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>) | Mac 설치·USB·IDE의 배정 범위와 판정 |
@@ -53,7 +53,7 @@ Windows/WSL 원인이 필요하면329·330번의 해당 부분만 확인한다. 
 | 문서 인계의 부모 | `09da4d740fb751904e939ca0f1ef944cdf1b720b`; 새 인계 문서 commit은 Git과 전달 receipt로 확인 |
 | board submodule | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | Mac SDK | NCS 3.4.0, bundle `ccc010f809`, SDK root `/opt/nordic/ncs` |
-| 비공개 package | 현재 `0.6.0-rc.1`, 이전 `0.6.0-host.1`, **둘 다 같은 C11 source** |
+| C11 갱신 시험 패키지 | 갱신 후 `0.6.0-rc.1`, 갱신 전 `0.6.0-host.1`, **둘 다 같은 C11 source** |
 | 원본 kit | `NU54DK-C11-d304f369-macOS-kit.tar.gz`, 201,857,017바이트 |
 | kit SHA-256 | `c1792818979453ce3150d7b19abf960f3d14a31f970c4578f5f41afcf5cf8208` |
 | C11 software CI | [43760678488/attempt1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/43760678488),5/5SUCCESS |
@@ -91,8 +91,8 @@ C11 kit artifact `14180370671`은 보존 당시 API에 `2026-11-29T20:57:20Z` �
 
 ```sh
 set -eu
-gh api repos/EIDOSDATA/NU54DK_Arduino_Core/actions/artifacts/14180370671 > artifact-metadata.json
-gh api repos/EIDOSDATA/NU54DK_Arduino_Core/actions/artifacts/14180370671/zip > original-kit-artifact.zip
+gh api repos/EIDOSDATA/NU54VDK_Arduino_Core/actions/artifacts/14180370671 > artifact-metadata.json
+gh api repos/EIDOSDATA/NU54VDK_Arduino_Core/actions/artifacts/14180370671/zip > original-kit-artifact.zip
 printf '%s  %s\n' '6112f3bbe55e061715ce7ca5d2107b61bef611fdea9835ea9c47327b6e24038f' 'original-kit-artifact.zip' | shasum -a 256 -c -
 ```
 

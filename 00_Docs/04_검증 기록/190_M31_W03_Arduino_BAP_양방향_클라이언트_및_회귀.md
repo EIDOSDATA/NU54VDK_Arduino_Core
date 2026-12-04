@@ -1,13 +1,10 @@
 # M31-W03 Arduino BAP 양방향 client/server와 단방향 회귀
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 clean Core `d29ee27e61acf600b6792282be8d0c3d3bf50a1c`에서 공개
-[`BapUnicastDuplexClient`](../../libraries/NUCODE_BLE_Audio/examples/BapUnicastDuplexClient/BapUnicastDuplexClient.ino)와
-[`BapUnicastDuplexServer`](../../libraries/NUCODE_BLE_Audio/examples/BapUnicastDuplexServer/BapUnicastDuplexServer.ino)를
+[`BapUnicastDuplexClient`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/BapUnicastDuplexClient/BapUnicastDuplexClient.ino)와
+[`BapUnicastDuplexServer`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/BapUnicastDuplexServer/BapUnicastDuplexServer.ino)를
 각각 NU54DK Zephyr / BLE로 빌드했다. `.ino`는 일반 C++로 PCM을 만들고
 `NUCODE_BLE_Audio` API로 LC3 encode/send 및 receive/decode를 수행한다.
 PACS/ASCS·CIS와 Zephyr 호출은 library `.cpp`에 있다. 기존 단방향

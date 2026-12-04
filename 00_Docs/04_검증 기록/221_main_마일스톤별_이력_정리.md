@@ -1,9 +1,6 @@
 # 221 — main 마일스톤별 이력 정리
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 ## 1. 요청과 정리 범위
 
@@ -64,7 +61,7 @@ HOST-W04 이후는 계속 보류다. W04/W05 진단 묶음은 **미완료 기능
 - Board gitlink `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`, SDK lock SHA-256
   `8c5ab4deaf0bb21dc83957330c49531d011e142959c6f93f7b47052bba5146f3`를 유지한다.
 - 문서 UTF-8/local-link·문서 감사 hash와 M31 readiness 계약을 로컬에서 확인한다.
-  실제 검사 결과는 [문서 감사 원장](../document-review.json)의 이력 유지보수 검사에 기록한다.
+  실제 검사 결과는 [문서 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)의 이력 유지보수 검사에 기록한다.
 - 새 firmware build·물리 HIL·전체 Host 회귀는 **NOT RUN**이다. Tree 동일성은 내용 보존 증거이며
   새 SHA로 실기했다는 뜻이 아니다. CI/CD 실행 요청·조회·완료 대기는 사용자 지시대로 생략한다.
 

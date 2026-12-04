@@ -3,10 +3,10 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | FW-BLE-GAP-001 |
-| 문서 개정 | 1.9 |
-| 문서 상태 | v0.5.0 stable GAP 계약과 M28 확장, v0.6.0 M32-W03~W05 완료한 개발 API |
-| 적용 제품 버전 | stable `v0.5.0`의 `ble`·지정 확장 profile, 개발 중 `v0.6.0` |
-| 최종 갱신일 | 2026-10-01 |
+| 문서 개정 | 1.10 |
+| 문서 상태 | v0.5.0의 GAP 및 M28 계약과 v0.6.0의 M32-W03~W05 확장 |
+| 적용 제품 버전 | v0.5.0과 v0.6.0에서 각 기능에 지정한 profile |
+| 최종 갱신일 | 2026-12-03 |
 | 대상 library | `NUCODE_BLE` |
 | 기준 SDK | NCS `v3.4.0`, Zephyr `4.4.0` |
 
@@ -210,7 +210,7 @@ exact JSON이 판정을 소유한다. 이 v0.6.0 개발 결과를 v0.5.0 당시�
 실행하지 않았으며, 기존 source의 검증 결과를 이 변경의 PASS로 사용하지 않는다.
 
 이 절의 미실행·후보 표기는 **2026-10-29 작성 시점의 상태**다. 이후의 적용 source와 시험·최종 판정은
-[현행 M33 인계](../M33_HANDOFF.md), [M33 TODO](../TODO_M33.md),
+[M33 당시 인계](../M33_HANDOFF.md), [M33 TODO](../TODO_M33.md),
 [번호별 검증 기록](<../04_검증 기록/README.md>)이 소유한다.
 
 Nordic의 [NCSDK-30959 알려진 문제](https://github.com/nrfconnect/sdk-nrf/blob/bc4fe62c3a30b541691e5752b659d5e86d16b4c9/doc/nrf/releases_and_maturity/known_issues.rst#L479-L484)는

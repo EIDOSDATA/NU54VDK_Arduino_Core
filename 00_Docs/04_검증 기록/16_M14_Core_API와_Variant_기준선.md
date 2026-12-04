@@ -12,6 +12,8 @@
 
 ---
 
+[공개 Diagnostics 기준선](#3-공개-diagnostics-기준선) · [Variant/DTS 경계와 실기 HIL 결과](#5-variantdts-경계와-실기-hil-결과) · [판정](#7-판정)
+
 ## 1. 목적과 완료 경계
 
 M14는 v0.2.0의 Core API 부채와 Variant 기준선을 다룬다. 이 기록은 보드 없이

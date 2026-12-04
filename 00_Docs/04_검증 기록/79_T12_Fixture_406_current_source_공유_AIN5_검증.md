@@ -22,7 +22,7 @@ A DUT P1.12/AIN5(P4-10) ↔ B peer P1.14(P4-12), 공통 GND(P2-30)다. 이전 A 
 [checkpoint](evidence/t12-fixture406-96f38e9/checkpoint.json)와 [confirmation](evidence/t12-fixture406-96f38e9/confirmation.json)에 보존했다.
 전원 rail은 연결하지 않았다. A는 D/COM5·6, B는 E/COM7·8이며 실제 probe UID는 SHA-256으로 보존한다.
 
-[보드 원본 회로도](<../../board_package/NU54DK_Zephyr_DTS/NU54-DK Schematic.pdf>) 1·3쪽에서
+[보드 원본 회로도](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/NU54-DK%20Schematic.pdf) 1·3쪽에서
 P1.12 → SB4 → VBAT_MON, R8 470kΩ/VBAT·R11 1MΩ/GND·C12 100nF 공유 회로를 대조했다.
 B P1.14는 **시험 내내 INPUT**을 유지하고 내부 pull-down → pull-up → pull-down으로 입력을 바꾼다.
 각 단계 25 ms 정착 후 2 ms 간격의 manual SAADC SAMPLE을 사용한다. 강한 출력은 활성화하지 않으며

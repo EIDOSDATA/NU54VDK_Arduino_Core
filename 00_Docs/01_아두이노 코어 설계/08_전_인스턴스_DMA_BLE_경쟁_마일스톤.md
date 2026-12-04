@@ -527,13 +527,12 @@ W11 exact 회귀·soak와 W12 정합성 감사·후속 인계를 PASS했다. 과
 
 Mesh DFU의 최소 layout·transfer·서명·복구는 M32 범위다. 저장소 용량/배포자 역할의 제약과
 확장 partition·transport는 M36으로 인계한다. 실제 전원 차단은 자동화 허가에 포함하지 않으며 별도
-요청과 실행 계약이 필요하다. HOST-W07의 실행기·절차·C5 자동 검사와 Windows 11 검증은 완료했다. Ubuntu/macOS의
-실제 설치·upload/debug/serial/lifecycle은 해당 OS 후속 릴리스의 사용자 검증으로 남긴다.
+요청과 실행 계약이 필요하다. HOST-W07의 실행기·절차·C5 자동 검사와 Windows 11 검증은 완료했다. 이후 Ubuntu와 macOS에서 수행한 장치 시험은 [실물 호스트 지원표](../05_릴리스/v0.7.0/SUPPORT_MATRIX.md)에 기록했다.
 
 ### M33 — 전체 Bluetooth 예제·상호운용·후속 릴리스
 
 M31 Windows v0.5.0은 M31-W08에서 마감했다. M33의 추가 기능·전체 catalog·Host 확대·공개는
-v0.6.0 계획으로 배정한다. 현재 M33은 수락 6/8, 기술 완료 5/8이다. [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
+v0.6.0에 배정했다. M33-W06 수락 당시의 집계는 수락 6/8, 기술 완료 5/8이었다. 이후 W07·W08에서 정식판 공개와 설치를 확인했다. [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
 
 - M28~M32의 API, profile, memory·throughput·power 한계와 interop 결과를 통합한다.
 - [M33 TODO](../TODO_M33.md)의 **8개 작업**으로 전체 NCS sample/test ID를 마감한다.
@@ -572,7 +571,7 @@ CMSIS-DAP 실패 진단은
 전체 Bluetooth catalog 완료는 M33의 후속 목표이며 v0.5.0의 지원 명칭으로 사용하지 않는다.
 하드웨어에 없는 BR/EDR, 모든 SIG profile의 무제한 구현 또는 인증 자동 획득을 뜻하지도 않는다.
 
-M33 다음 [v0.7.0](../TODO_v0.7.0.md)은 **NCS 3.4.0 → 3.4.2 전체 SDK 전환 전용**이다.
+M33 다음 [v0.7.0](../TODO_v0.7.0.md)에서는 NCS 3.4.2와 `NU54VDK` 표시명을 적용한다.
 SDK-W01~W06에서 기존 API·예제·동작의 호환성과 회귀·설치·문서 정합화만 검증하며 새 기능이나
 독립 ARF를 추가하지 않는다. 이후 M34-M37 Security/Update는 v0.8.0, M38-M41 Radio/Network는
 v0.9.0, M42~M45 Matter는 v0.10.0으로 이동하고 기존 M번호·기능은 유지한다.

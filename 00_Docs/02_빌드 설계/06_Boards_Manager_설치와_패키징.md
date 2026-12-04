@@ -1,6 +1,6 @@
 # v0.5.0 Boards Manager 패키징 기록
 
-이 문서는 v0.5.0 당시 Windows용 패키지와 검증 방법을 기록합니다. 아래 버전 번호와 명령은 이력 재현용입니다. 현재 설치는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md), 패키지 구조는 [다중 Host 패키징 설계](14_native_Boards_Manager_package와_CI.md), 실기 결과는 [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md)에 있습니다.
+이 문서는 v0.5.0 당시 Windows용 패키지와 검증 방법을 기록합니다. 아래 버전 번호와 명령은 이력 재현용입니다. 현재 설치는 [릴리스 안내](../05_릴리스/README.md), 패키지 구조는 [다중 Host 패키징 설계](14_native_Boards_Manager_package와_CI.md), 실기 결과는 [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md)에 있습니다.
 
 ## Stable index와 설치
 
@@ -82,7 +82,7 @@ BLE profile과 J-Link 경로는 [Arduino CLI 통합](03_Arduino_CLI_통합.md)�
 재현 가능한 ZIP과 metadata 생성기는
 [`nu54_package.py`](../../packaging/boards-manager/nu54_package.py)입니다. 이미 공개한 `v0.3.0`을
 감사할 때는 해당 tag의 별도 worktree와 원래 도구를 사용합니다. 명령과 고정 identity는
-[패키징 안내](../../packaging/boards-manager/README.md#공개-stable-감사)에 모아 두었습니다.
+[패키징 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/packaging/boards-manager/README.md#공개-stable-감사)에 모아 두었습니다.
 현재 `main`의 HEAD를 `0.3.0`으로 다시 포장하지 않습니다.
 
 Package gate는 archive root, allowlist, executable metadata, version, board submodule revision,

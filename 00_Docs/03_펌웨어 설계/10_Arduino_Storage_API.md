@@ -80,8 +80,7 @@ signed update·BLE update·rollback 기반을 구현했다. Boot/update 영역�
 [161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
 [v0.5.0 착수 계획](../TODO_v0.5.0.md)을 따른다.
 
-선행 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.2 전체 SDK 전환 전용이다. 기존 Storage API·데이터
-보존·오류 경로의 회귀만 검증하며 새 storage 기능이나 M36의 고급 layout·transport를 추가하지 않는다.
+[v0.7.0](../TODO_v0.7.0.md)의 Storage 검증은 NCS 3.4.2에서 기존 API, 데이터 보존과 오류 경로를 확인하는 범위다. 고급 layout과 transport는 M36에서 다룬다.
 
 ## 3. EEPROM 계약
 

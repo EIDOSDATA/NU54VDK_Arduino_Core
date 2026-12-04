@@ -2,7 +2,7 @@
 
 > **역사적 온보드 재검증 기록:** 아래 외부 fixture·release HOLD는 당시 상태이며 원래 판정·증거를 보존한다.
 > 후속 결과는 [v0.4.0 완료 TODO](../TODO_v0.4.0.md)에 있다. 현재 작업은
-> [현재 인계 문서](../HANDOFF.md), 현재 정식 설치·지원은 [v0.5.0 안내](../05_릴리스/v0.5.0/README.md)를 따른다.
+> [현재 인계 문서](../HANDOFF.md), 현재 설치는 [설치 안내](../../README.md)를 따른다.
 
 | 항목 | 내용 |
 | --- | --- |
@@ -32,7 +32,7 @@ RAM의 lease 충돌 검사도 그대로 유지한다.
 
 M26 protocol v2의 예상 reset 구간은 최대 64바이트 prefix를 별도로 기록할 수 있지만, 최초 READY,
 AR26, 최종 NU26은 정확히 32바이트여야 한다. 다른 VCOM 데이터, checksum 불일치, watchdog bit
-누락, 지원 mask 밖 reset cause는 계속 실패다. 세부 계약은 [HIL 안내](../../tests/hil/nu54dk/README.md)를
+누락, 지원 mask 밖 reset cause는 계속 실패다. 세부 계약은 [HIL 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)를
 따른다.
 
 ## 2. 환경과 재현 입력

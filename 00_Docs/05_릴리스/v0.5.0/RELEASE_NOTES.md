@@ -1,5 +1,7 @@
 # v0.5.0 Release notes
 
+> 이 문서는 v0.5.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
 `v0.5.0`은 v0.4.1의 Arduino 주변장치·Storage·Peripheral Fabric 기반에 M28~M31의 Bluetooth 기능과
 RC2 사용자 경험 교정을 더한 Windows 정식 릴리스입니다.
 

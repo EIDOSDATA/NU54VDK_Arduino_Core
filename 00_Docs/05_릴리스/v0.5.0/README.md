@@ -1,19 +1,21 @@
 # NU54DK Arduino Core v0.5.0
 
+> 이 문서는 v0.5.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
 `v0.5.0`은 Windows 10/11 x64와 Arduino IDE 2.x/Arduino CLI를 지원하는 정식 릴리스입니다.
 M28~M31의 확장 Bluetooth 기능, 113개 공개 예제, 업로드 진단과 증분 빌드 교정을 포함합니다.
 
-## Arduino IDE 설치
+## v0.5.0 설치 재현
 
 1. `File → Preferences → Additional Boards Manager URLs`에 아래 URL을 추가합니다.
 2. Boards Manager에서 `NUCODE NU54DK Zephyr Boards`를 찾습니다.
 3. **0.5.0**을 선택해 설치하고 post-install 실행을 승인합니다.
 4. `Nordic prerequisite installation PASS`를 확인합니다.
 
-[Boards Manager stable index](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json):
+[v0.5.0 공개 당시 인덱스](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/399adf657436fd86fbb34c964e858c385170065b/package_nucode_nu54dk_index.json):
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/399adf657436fd86fbb34c964e858c385170065b/package_nucode_nu54dk_index.json
 ```
 
 보드는 `NU54DK (nRF54L15, Zephyr)`, 기본 Feature set은 `Standard peripherals`입니다.

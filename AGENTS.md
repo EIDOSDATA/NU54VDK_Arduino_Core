@@ -1,6 +1,6 @@
 # 저장소 작업 안내
 
-v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)와 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)에서 남은 범위를 확인합니다.
+공개 stable은 v0.7.0입니다. main은 Boards Manager 인덱스와 사용자 안내를 제공합니다. 정식 제품 소스는 v0.7.0 태그를 사용합니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)와 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md>)에서 남은 범위를 확인합니다.
 
 ## 시작 전에
 
@@ -53,7 +53,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
 - **v0.4.0의 T01-T25와 R00-R14는 완료됐습니다.** 공개·T24 설치 수명주기·T25 마감은
   [125번 기록](<00_Docs/04_검증 기록/125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>)을 따릅니다.
   과거의 “U 진행 중”, “다음 T22 승인”을 현재 작업으로 재개하지 않습니다.
-- **현재 stable·지원 대상은 v0.6.0입니다.** 이전 stable·RC·preview는 지원·stable catalog
+- **현재 stable·지원 대상은 v0.7.0입니다.** 이전 stable·RC·preview는 지원·stable catalog
   공급을 종료하며, 과거 tag·Release·자산·검증 기록은 삭제하거나 소급 수정하지 않습니다.
 - **M28~M31과 Windows v0.5.0 정식 공개, M32 12/12를 완료했습니다.**
   M31은 W01~W08 8/8·W03 LE Audio 11/11입니다. M30 전원 차단 4지점×3회(12/12),
@@ -68,7 +68,7 @@ v0.6.0은 공개 stable입니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)
   위치·hash와 새 채팅 지시는 [M33 인계](00_Docs/M33_HANDOFF.md)를 따릅니다.
   원격 `Release-0.5.0`은 `4790e3fa…` 공개 마감 기준선으로 보존합니다.
   공개 tag·Release·asset은 불변이며, 과거 이력 정리와 기존 checkout 갱신은 [기여 안내](CONTRIBUTING.md)를 따릅니다.
-  현재 소스의 `coreVersion()`은 **0.6.0**이고 공개 stable도 **0.6.0**입니다. C11과 C12는 비공개 **0.6.0-rc.1** 패키지입니다. M32의 38개 지원 후보는 `not_published`입니다.
+  v0.6.0 태그의 `coreVersion()`은 **0.6.0**입니다. C11과 C12는 비공개 **0.6.0-rc.1** 패키지입니다. M32의 38개 지원 후보는 `not_published`입니다.
 - W06 수락 마감 시점의 M33 집계는 **수락 6/8·기술 5/8**입니다. 이후 W07 최종 후보와 W08 공개 설치 범위를 완료했습니다. W05 exact `5f9b2257…`에서
   24개 library·204개 예제의 catalog·설치 발견·compile 204/204와 잘못된 profile 9/9를 PASS했습니다.
   문서화 role 372개는 물리 runtime과 분리했고 실제 Apple/Google·외장 ecosystem 실기는 사용자 후속

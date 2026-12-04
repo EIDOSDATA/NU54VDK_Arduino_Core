@@ -1,14 +1,11 @@
 # M31-W03 Arduino BASS 3역할과 복구 완료
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 clean Core `a318c7ba9b5fa84d586c35fadab88c1675163100`에서 공개
-[`BapBroadcastSource`](../../libraries/NUCODE_BLE_Audio/examples/BapBroadcastSource/BapBroadcastSource.ino),
-[`BapBroadcastAssistant`](../../libraries/NUCODE_BLE_Audio/examples/BapBroadcastAssistant/BapBroadcastAssistant.ino),
-[`BapBroadcastDelegatorSink`](../../libraries/NUCODE_BLE_Audio/examples/BapBroadcastDelegatorSink/BapBroadcastDelegatorSink.ino)을
+[`BapBroadcastSource`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/BapBroadcastSource/BapBroadcastSource.ino),
+[`BapBroadcastAssistant`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/BapBroadcastAssistant/BapBroadcastAssistant.ino),
+[`BapBroadcastDelegatorSink`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/BapBroadcastDelegatorSink/BapBroadcastDelegatorSink.ino)을
 다시 빌드·flash했다. `.ino`는 사용자가 읽고 바꿀 수 있는 NUCODE C++ API로 검색, 보안 연결,
 source add/modify/remove, Broadcast Code, receive-state notification과 LC3 decode를 수행한다.
 Zephyr 직접 호출과 개발 milestone 표식은 공개 예제에 없다.

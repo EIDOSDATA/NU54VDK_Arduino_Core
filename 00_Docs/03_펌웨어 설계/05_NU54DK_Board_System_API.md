@@ -3,10 +3,10 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | FW-M15-BOARD-SYSTEM-001 |
-| 문서 개정 | 2.3 |
+| 문서 개정 | 2.4 |
 | 문서 상태 | v0.5.0에서도 유지하는 Board/System 정식 계약 |
 | 적용 제품 버전 | `v0.3.0`~`v0.5.0`의 지원 profile |
-| 최종 갱신일 | 2026-09-12 |
+| 최종 갱신일 | 2026-12-03 |
 | 작성자 | Quantum / NUCODE |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 기준 보드 | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
@@ -22,6 +22,8 @@ System OFF와 BQ25186 전원 관리 기능을 `NUCODE_NU54DK` Arduino library �
 
 이 library는 Arduino portable API가 아니다. 물리 장치와 pin의 단일 원본은 계속
 `board_package/NU54DK_Zephyr_DTS`이며, Core 저장소는 보드 DTS를 복제하거나 수정하지 않는다.
+
+SDK-W04에서 Nordic nRF54L15 DK로 확인하는 항목은 공통 MCU 기능이다. BQ25186과 VBAT_MON은 NU54VDK의 보드 회로를 사용한다. 기존 PMIC 읽기, 배터리 전기 측정 여부, DFU 전원 차단 복구는 [보드별 시험 결과](../TODO_v0.7.0.md#sdk-w04-fixture)에서 확인한다.
 
 ## 2. 구성과 소유권
 
@@ -71,7 +73,7 @@ NU54DK.boardModel();
 | `boardTarget()` | build에 사용한 Zephyr board target |
 | `socName()` | build의 SoC 이름 |
 | `ncsVersion()` / `zephyrVersion()` | 고정 compatibility identity |
-| `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION` 반환; v0.6.0 공개 소스 값은 `0.6.0`이며 설치 배포 version은 `platform.txt`와 release manifest로 확인 |
+| `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION` 반환; 정식 v0.7.0에서 `0.7.0` 반환. 설치한 패키지 버전과 원본 커밋은 `platform.txt`와 `release-manifest.json`에서 확인 |
 | `deviceId()` | `hwinfo_get_device_id()`의 raw 값을 16진 문자열로 복사 |
 | `resetReport()` | reset cause와 하드웨어 지원 mask를 함께 반환 |
 | `clearResetCause()` | 누적 reset cause latch 제거 |

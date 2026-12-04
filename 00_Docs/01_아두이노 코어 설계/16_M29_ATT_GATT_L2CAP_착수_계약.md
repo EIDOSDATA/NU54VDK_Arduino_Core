@@ -237,7 +237,7 @@ Android/iOS/Linux와 Windows의 모든 adapter·고급 profile을 시험한 결�
 | `NUCODE_BLE_EATT` | `EattPeripheral`, `EattCentral` | experimental opt-in·암호화·최대 2 bearer |
 
 `MixedGattCocLinks`는 peripheral·mixed·central role을 같은 source에서 선택하고, mixed 보드의 두
-generation link를 별도 handle로 유지한다. 예제 파일은 [`libraries`](../../libraries) 아래 각
+generation link를 별도 handle로 유지한다. 예제 파일은 [`libraries`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries) 아래 각
 library의 `examples`가 단일 원본이다.
 
 모든 예제는 시작 함수와 비동기 결과를 검사하고 runtime 실패를 Serial에 출력한다. callback-only

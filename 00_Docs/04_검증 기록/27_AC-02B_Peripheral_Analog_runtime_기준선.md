@@ -251,4 +251,4 @@ Upload와 public clean-room gate다.
 - [주변장치 API](<../03_펌웨어 설계/03_주변장치_API.md>)
 - [테스트와 검증](<../03_펌웨어 설계/04_테스트와_검증.md>)
 - [AC-02A 소유권 기준선](26_AC-02A_핀과_주변장치_소유권_기준선.md)
-- [AC-02B HIL 실행 안내](<../../tests/hil/nu54dk/README.md>)
+- [AC-02B HIL 실행 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)

@@ -1,5 +1,7 @@
 # v0.6.0 검증 근거와 재실행 범위
 
+> 이 문서는 v0.6.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
 전체 빌드 기준선, OS별 실기, IDE Upload 수정은 서로 다른 소스에서 검증했습니다. 아래 표에서 재현하려는 항목의 소스와 기록을 먼저 선택하세요.
 
 | 증거 단위 | exact source | 범위·색인 |
@@ -34,7 +36,7 @@ Ubuntu 26.04.1 native에서는 공개 v0.6.0의 스케치 빌드, CMSIS-DAP USB 
 | 공개 자산 해시, stable 인덱스, macOS 27 설치 및 재설치 | [340번 공개 설치 기록](<../../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>), [릴리스 체크리스트](RELEASE_CHECKLIST.md) |
 | OS별로 실행한 USB, UART, IDE 시험 | [지원표](SUPPORT_MATRIX.md), [Host 원장](../../../variants/nu54dk/host-readiness.json) |
 
-[기능 검증 원장](../../../variants/nu54dk/m33-release-readiness.json)의 `M33-PACKAGE-01`, `M33-INSTALL-01`, `M33-RELEASE-01`은 원래 시험 계약의 판정을 보존합니다. 현재 배포 상태와 설치한 환경은 위 공개 기록에서 확인하세요.
+[기능 검증 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/variants/nu54dk/m33-release-readiness.json)의 `M33-PACKAGE-01`, `M33-INSTALL-01`, `M33-RELEASE-01`은 원래 시험 계약의 판정을 보존합니다. 현재 배포 상태와 설치한 환경은 위 공개 기록에서 확인하세요.
 
 ## 필요한 때에만 확대
 

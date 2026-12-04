@@ -152,7 +152,7 @@ HIL driver는 의존성이 설치된 현재 Python(`py -3`)을 사용한다. NCS
    기존 clean source의 증거를 새 source로 재명명하거나 provenance를 합성하지 않는다.
 4. 필요한 exact runtime producer를 성공시키고 9 runtime slot 결합 → symlink stage → validate를 완료한다.
    각 campaign 직전 group 20 BAP·31 ecosystem·33 third-idle의 deterministic restore 계약을 유지한다.
-5. [실행 절차](../../tools/ci/m33_w06_artifacts.md) §8에 따라 49 group → 별도 3보드 1,800초 soak →
+5. [실행 절차](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/m33_w06_artifacts.md) §8에 따라 49 group → 별도 3보드 1,800초 soak →
    exact Host/SDK risk/qualification → assemble/validate를 수행하고 지원표·TODO·인계를 마감한다.
    실제 조건 미충족 SDK 위험을 PASS로 합성하지 않고 외부 Apple/Google·외장 장치는 `NOT_RUN`으로 남긴다.
 6. W06 완료 조건을 충족하면 문서 갱신·커밋·푸시하고 결과를 보고한다. 자동 진행 목표는 W06까지다.
@@ -170,7 +170,7 @@ strict UTF-8로 읽고 전체 텍스트 상태/정책 키워드를 점검했다.
 뜻이 아니다. AGENTS·현행 TODO·인계·계약·SDK 기록·296~301 결과와 변경 문맥을 본문/증거로 대조했다.
 과거 PASS/FAIL/HOLD/NOT_RUN·공개 자산·295번 감사 snapshot은 보존하고 현재 안내의 낡은 M33 0/8·1/8,
 CI 금지, W05 69/69 표현만 교정했다. 변경 문서 hash와 실제 gate 결과는
-[감사 원장](../document-review.json)의 2026-10-05 후속 항목에 남긴다.
+[감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)의 2026-10-05 후속 항목에 남긴다.
 
 문서 전용 push 뒤 자동 CI가 시작되더라도 그것을 보드 시험 재개나 W06 완료로 해석하지 않는다.
 인계 commit·원격 일치·clean 확인과 해당 SHA CI의 조회 시점 상태는 최종 인계 응답에 별도로 남긴다.

@@ -1,8 +1,6 @@
 # v0.5.0-rc.1 Troubleshooting
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.5.0-rc.1` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.5.0-rc.1 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 ## RC가 설치 목록에 없음
 
@@ -24,7 +22,7 @@ Arduino의 platform 등록만으로 Nordic prerequisite 설치가 완료되는 �
 `E_PREREQUISITE_READY`는 marker 누락·잘못된 상태·다른 NCS/toolchain 경로를 지정한 경우
 fail-closed로 발생합니다. Marker에 기록된 고정 NCS v3.4.0 환경을 사용하며 내용을 수동으로
 성공 상태로 바꾸지 않습니다. 자세한 로그·재검증 절차는
-[prerequisite 안내](../../../tools/nu54-prerequisites/README.md)를 따릅니다.
+[prerequisite 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/tools/nu54-prerequisites/README.md)를 따릅니다.
 
 ## 특정 예제만 실패하거나 기능이 없음
 

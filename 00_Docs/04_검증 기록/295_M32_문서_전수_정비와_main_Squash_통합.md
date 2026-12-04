@@ -25,7 +25,7 @@ exact SHA에서 9/9 성공했고 이번 정비에서도 조회해 확인했다. 
 시작 시 본 저장소 Markdown 477개를 목록화했다. 이 기록 추가 후 478개와 고정 board submodule의
 Markdown 6개, 총 484개를 감사 원장에서 추적한다. 경로·UTF-8·내용 hash·분류를 전수 확인하고,
 현행 설명과 변경 문맥은 작업별 담당 검토로 대조한다. 과거 원시 실기 결과·외부 URL·하드웨어를
-다시 시험한 것은 아니다. 파일별 방법과 보존 사유는 [문서 감사 원장](../document-review.json)에 남긴다.
+다시 시험한 것은 아니다. 파일별 방법과 보존 사유는 [문서 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에 남긴다.
 
 - M32가 8/12·중단·실기 잔여라고 적힌 현행 표·본문을 12/12 완료와 M33 인계로 맞췄다.
 - README는 stable 설치와 미공개 개발 소스를 구분하고, HANDOFF는 다음 작업과 완료 증거를 먼저 보여 준다.
@@ -52,7 +52,7 @@ Markdown 6개, 총 484개를 감사 원장에서 추적한다. 경로·UTF-8·�
 ## 검사와 결과 확인
 
 문서 링크·heading·hash, 생성 문서, CI 계약, M31/M32 원장과 변경 범위를 검사한다.
-실행 결과는 [감사 원장 checks](../document-review.json)에 기록한다.
+실행 결과는 [감사 원장 checks](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에 기록한다.
 이번 문서 작업으로 firmware·SDK·board를 변경하거나 새로운 HIL을 실행하지 않는다.
 
 이 문서를 포함하는 commit 자체의 SHA는 본문에 자기 참조로 고정할 수 없으므로 Git ref와

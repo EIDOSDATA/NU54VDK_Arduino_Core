@@ -1,33 +1,25 @@
 # NU54VDK Arduino Core — Windows 개발환경 설정
 
-v0.4.0 완료 상태·검증 범위는 [v0.4.0 완료 TODO](<../TODO_v0.4.0.md>)에서 관리합니다.
+**공개 RC1의 Windows 11 검증.** 기본 Arduino 프로필에서 0.6.0을 0.7.0-rc.1로 갱신했다. 첫 SDK 압축 해제는 중단했고, 해시를 확인한 동일 아카이브를 다시 풀고 설치기를 재실행해 NCS 3.4.2와 툴체인 `5f5ef0cea0`을 등록했다. IDE 2.3.11에서 메뉴를 확인하고 내장 CLI 1.6.0으로 Nordic DK에 업로드했다. [설치와 장치 시험 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
+
+개발 소스에서 별도 SDK를 쓸 때는 `NUCODE_NCS_ROOT`와 `NUCODE_TOOLCHAIN_ROOT`에 SDK 및 툴체인 경로를 지정한다. [3.4.2 설치 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json)
+
+아래 명령과 버전 표는 **NCS 3.4.0을 사용한 이전 Windows 환경**을 재현할 때 사용한다. 공개 v0.6.0 설치에는 [Boards Manager 안내](../05_릴리스/v0.6.0/README.md)를 따른다.
 
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | BUILD-WINDOWS-DEV-001 |
-| 문서 개정 | 1.17 |
-| 문서 상태 | 현재 source 개발 기준 |
-| 적용 제품 버전 | `v0.5.0` stable 및 이후 개발 소스 |
+| 문서 개정 | 1.18 |
+| 문서 상태 | Windows 도구 설치와 버전별 환경 안내 |
+| 아래 재현 절차 | v0.5.0 Windows 개발 소스 |
 | 지원 host | Windows 10/11 x64 |
-| 최종 갱신일 | 2026-10-01 |
+| 최종 갱신일 | 2026-12-03 |
 | 작성자 | Quantum / NUCODE |
 
 이 문서는 새 Windows PC에서 NU54VDK Arduino Core의 source를 수정하고 로컬 gate와 실물 보드
 시험을 실행할 수 있는 환경을 준비하는 절차다. Arduino IDE에서 정식 Core를 설치해 Sketch만
 작성하려는 사용자는 저장소 개발 도구를 모두 설치할 필요가 없으며, 최상위
 [빠른 시작](../../README.md#빠른-시작)을 따르면 된다.
-
-이 절차는 v0.5.0 당시의 Windows 개발 환경을 설명한다. 현재 보드 설치는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md)를 따른다. M30은 W01~W08 8/8·test ID
-10/10·실제 전원 차단 12/12를 완료했고 HOST-W01~HOST-W03도 완료했다. `v0.5.0`은 M31 완료 뒤
-Windows 10/11 x64 지원 릴리스다. 공개 RC와 stable v0.5.0 승격을 완료했다.
-v0.6.0 후보에서 Windows 11 및 각 OS에 배정한 검증을 완료했다. Ubuntu 사용자 실기는 WSL2에서 수행했다. [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
-M31-W08의 Windows package·설치 예제·수명주기는 사용자 승인에 따라 GitHub Actions 병렬
-workflow로 검증했으며 [CI/CD 계약](08_M12_CI_CD와_재현_빌드.md)을 따른다.
-
-RC2의 설치 package·CLI·대표 HIL 자동 검증과 실제 Arduino IDE GUI는 별도로 판정했다.
-사용자는 Arduino IDE에서 Blink 수정 뒤 연속 재compile·upload 성공을 확인했으며 상세 진단은
-[RC2 설치 안내](../05_릴리스/v0.5.0-rc.2/README.md)와 정식 v0.5.0 문제 해결 문서에 보존한다.
-Fast/Full CI의 시간 목표 미달을 자동 PASS로 바꾸지 않는다.
 
 ---
 
@@ -68,11 +60,7 @@ Git과 GitHub CLI는 제품 산출물의 고정 입력이 아니다. 보안 수�
 release 증거에는 실제 사용 버전을 기록한다. WinLibs POSIX/UCRT GCC 16.1.0 r4는 Windows host
 gate에서 검증한 권장 조합이며 target build identity에는 들어가지 않는다.
 
-NCS 3.4.2 출시로 위 고정값이 자동 변경되지는 않는다. `v0.5.0`과 `v0.6.0`은 NCS 3.4.0을
-유지하며 [제품 v0.7.0](../TODO_v0.7.0.md)은 **NCS 3.4.2 전체 SDK 전환 전용**으로 배정했다.
-SDK-W01~W06에서 기존 기능 호환·회귀·설치/package·정합화를 검증하고 신규 기능은 추가하지 않는다.
-SDK 전환 계획은 현재 SDK 설치·pin을 바꾸지 않는다. 별도 승인된 Host 작업은 NCS 3.4.0을 유지해 진행한다.
-[NCS 3.4.2 전환과 회귀](<../00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)을 참고한다.
+NCS 3.4.2의 SDK, 툴체인과 검증 상태는 [v0.7.0 계획](../TODO_v0.7.0.md)에 있다.
 
 ## 3. Windows 기본 도구 설치
 
@@ -288,7 +276,7 @@ $NrfUtil = Join-Path $ApplicationRoot 'tools\nrfutil.exe'
 
 열린 terminal에서 `python --version`, `west --version`, `cmake --version`, `ninja --version`,
 `pyocd --version`을 확인한다. HIL별 실제 build·배선·실행 명령은
-[NU54VDK HIL 시험](../../tests/hil/nu54dk/README.md)을 따른다.
+[NU54VDK HIL 시험](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)을 따른다.
 
 ### Host MinGW와 target 도구의 PATH 분리
 
@@ -525,7 +513,7 @@ gate와 해당 Zephyr target build를 다시 실행하고, 동작 설명 일반 
 
 HIL PASS는 firmware가 한번 실행됐다는 사실만으로 선언하지 않는다. 시험 runner가 요구하는
 exact Core/board revision, artifact hash, probe와 COM 선택, wiring 조건과 evidence 파일을 모두
-충족해야 한다. 각 시험의 구체적인 조건은 [NU54VDK HIL 시험](../../tests/hil/nu54dk/README.md)을
+충족해야 한다. 각 시험의 구체적인 조건은 [NU54VDK HIL 시험](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)을
 단일 원본으로 삼는다.
 
 ## 11. 자주 생기는 문제
@@ -563,11 +551,11 @@ Core 설치·빌드 문제는 [v0.5.0 문제 해결](../05_릴리스/v0.5.0/TROU
 
 ## 13. 관련 문서
 
-- [Nordic prerequisite 설치 계약](../../tools/nu54-prerequisites/README.md)
+- [Nordic prerequisite 설치 계약](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/tools/nu54-prerequisites/README.md)
 - [Arduino CLI와 IDE 통합](./03_Arduino_CLI_통합.md)
 - [Upload와 debug](./05_업로드와_디버그.md)
 - [Boards Manager 설치와 package](./06_Boards_Manager_설치와_패키징.md)
 - [CI/CD와 재현 build](./08_M12_CI_CD와_재현_빌드.md)
-- [NU54VDK HIL 시험](../../tests/hil/nu54dk/README.md)
+- [NU54VDK HIL 시험](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)
 - [v0.5.0 설치와 시험](../05_릴리스/v0.5.0/TESTING.md)
 - [v0.5.0 문제 해결](../05_릴리스/v0.5.0/TROUBLESHOOTING.md)

@@ -1,6 +1,6 @@
 # 구성 프로필과 Arduino 예제 배포 — 정식 지원과 개발 경로
 
-v0.6.0은 보드 메뉴 12개와 라이브러리 24개의 예제 204개를 제공합니다. IDE에서 고를 이름과 필요한 장비는 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md), 스케치 실행과 결과는 [첫 예제 따라 하기](../05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)에서 확인하세요.
+정식 v0.7.0의 예제는 라이브러리 24개에 나뉜 204개다. **File > Examples > NUCODE NU54VDK**에서 첫 Blink를 열고, 다른 예제는 예제별 안내에 지정된 Feature set과 준비물을 확인한다. [설치와 보드 선택](../05_릴리스/v0.7.0/README.md), [전체 예제 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)
 
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는
@@ -49,7 +49,7 @@ Zephyr 직접 호출은 library 구현 내부가 소유하며 개발 마일스�
 
 ## 2. Profile 계약
 
-메뉴의 표시 이름과 `build.nu54_profile` 매핑은 [boards.txt](../../boards.txt)에 있습니다. 기본값은 `standard`입니다. 사용자가 선택한 profile과 스케치가 가져온 라이브러리 설정을 조합해 고정 NCS 3.4.0용 이미지를 만듭니다. 실험적 `adaptive`의 역할 선언, 서명 키가 필요한 DFU, DAP UART를 분리하는 두 구성의 차이는 [메뉴별 예제](../05_릴리스/v0.6.0/FEATURE_SETS.md)를 참고하세요.
+메뉴의 표시 이름과 `build.nu54_profile` 매핑은 [boards.txt](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/boards.txt)에 있습니다. 기본값은 `standard`입니다. 사용자가 선택한 profile과 스케치가 가져온 라이브러리 설정을 조합해 고정 NCS 3.4.0용 이미지를 만듭니다. 실험적 `adaptive`의 역할 선언, 서명 키가 필요한 DFU, DAP UART를 분리하는 두 구성의 차이는 [메뉴별 예제](../05_릴리스/v0.6.0/FEATURE_SETS.md)를 참고하세요.
 
 `fabric`은 v0.4.0에서 도입해 v0.5.0에도 유지한 정식 profile입니다. 직접 nrfx IRQ와 peripheral block을 소유하므로 standard
 singleton을 함께 활성화하지 않습니다. P1.4~P1.7을 route로 쓰려면 보드의 DAP UART가 물리적으로
@@ -61,7 +61,7 @@ singleton을 함께 활성화하지 않습니다. P1.4~P1.7을 route로 쓰려�
 
 배포 library별 feature·호환 profile의 단일 원본은 각 `libraries/<library>/zephyr/feature.yml`이다.
 아래 아홉 행과 JSON 예시는 v0.4.1 당시 기준선이다. 이후 추가한 DFU·LegacySigning·EATT·ISO·Audio·
-DirectionFinding·ChannelSounding 및 확장 profile은 현재 manifest와 [예제 metadata](../../libraries/example-metadata.json)를 따른다.
+DirectionFinding·ChannelSounding 및 확장 profile은 현재 manifest와 [예제 metadata](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/example-metadata.json)를 따른다.
 과거 표의 `ble` 단독 호환 값을 후속 버전의 library 전체에 적용하지 않는다.
 
 | Library | feature ID | 추가 conf/overlay | 호환 profile |
@@ -197,8 +197,7 @@ ELF·linker map·adaptive capability 결과 hash, FLASH/RAM 사용량과 headroo
 sysbuild와 maximum size `729088` byte를 선택한다. 이전 v0.4.1의 세 profile에는 포함되지 않았다.
 
 `v0.8.0` M36은 이 최소 기반을 여러 layout·update transport로 확장하는 후속 계획이다.
-선행 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.2 전체 SDK 전환만 수행하며 신규 profile·기능이나
-M36의 layout·transport 확장을 포함하지 않는다. 기존 profile·예제의 호환성은 전환 회귀로 검증한다.
+[v0.7.0](../TODO_v0.7.0.md)에서는 NCS 3.4.2에서 기존 프로필과 예제를 검증한다. 공개 RC1의 IDE 예제 메뉴 이름은 `NUCODE NU54VDK`다.
 고급 `Tools → Memory layout`을 제공할 때에는 검증된 preset이 feature set과 별개의 명시적
 입력이 되고, fixed partition, linker 경계, Arduino maximum size와 cache identity가 함께
 바뀌어야 한다. 현재는 임의 숫자나 Sketch `app.overlay` 하나만으로 partition을 바꾸는 구성을
@@ -265,10 +264,10 @@ M31-W01~W08과 DF·CS를 포함한 지원 역할별 기능 검증도 완료했�
 [M31 readiness](../../variants/nu54dk/m31-ble-readiness.json)와 [M31 TODO](../TODO_M31.md)를 따른다.
 
 RC2부터 113개 예제의 사용자 설정 안내는
-[`libraries/example-metadata.json`](../../libraries/example-metadata.json)을 단일 원본으로 사용한다.
+[`libraries/example-metadata.json`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/example-metadata.json)을 단일 원본으로 사용한다.
 각 identity에는 권장 Feature set, 호환 대안과 실험/전용 여부, 보드 수·역할, Serial baud,
 필수 sidecar와 외장 I/O·bootloader 조건을 기록한다. 생성기
-[`sync_example_guidance.py`](../../tools/examples/sync_example_guidance.py)는 각 `.ino`의 맨 위에
+[`sync_example_guidance.py`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/examples/sync_example_guidance.py)는 각 `.ino`의 맨 위에
 한국어 Doxygen 안내 block을 동기화한다. `--check`, Host test와 공개 예제 audit는 metadata의
 exact 113 identity, 실제 sidecar와 표시 block의 byte drift를 모두 거부한다. Channel Sounding
 Initiator/Reflector는 BLE NUS를 기본으로 하고 Adaptive를 실험적 대안으로 표시하며, 두 보드와
@@ -350,7 +349,7 @@ upstream case를 포괄하면 대응 case 전부를 명시하고, 발견 개수�
 
 ### 기존 구현 링크
 
-- [`boards.txt`](../../boards.txt)
+- [`boards.txt`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/boards.txt)
 - [`standard` profile](../../variants/nu54dk/profiles/standard/profile.json)
 - [`ble` profile](../../variants/nu54dk/profiles/ble/profile.json)
 - [`fabric` profile](../../variants/nu54dk/profiles/fabric/profile.json)
