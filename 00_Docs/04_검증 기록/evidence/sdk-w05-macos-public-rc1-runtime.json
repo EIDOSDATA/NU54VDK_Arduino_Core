@@ -1,10 +1,10 @@
 {
-  "status": "FAIL",
+  "status": "PASS",
   "schema_version": 1,
   "checked_local_date": "2026-12-04",
   "source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
   "development_branch": "Dev-0.7.0",
-  "development_parent": "09d6b207993394227d99e125b659855d573aa62f",
+  "development_parent": "a746e0c05860c19540708a851cb9bf9f6a776590",
   "development_board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
   "public_index": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json",
   "public_index_sha256": "2c2a9458d91ff2f804e7837fae85ab8842ce8515f1b185948c437e5f04bd049b",
@@ -103,10 +103,31 @@
         "exact_jlink_enumerated_by_sdk": false,
         "target_sessions_opened": 0
       },
-      "intended_debug_auto_unlock": false
+      "intended_debug_auto_unlock": false,
+      "segger_package": {
+        "package_source": "https://www.segger.com/downloads/jlink/JLink_MacOSX_V998_arm64.pkg",
+        "package_sha256": "d67e0560b36e970ba86fb88a1900ebd4bdeab80aecec7fba0b0c76904a072d6d",
+        "package_signature": "Developer ID Installer: SEGGER Microcontroller GmbH (ARN59C373Q); Apple notarization trusted",
+        "license_accepted_with_user_approval": true,
+        "lib_architecture": "arm64",
+        "version": "9.98"
+      },
+      "segger_standard_path": {
+        "status": "PASS",
+        "checked_utc": "2026-12-04T14:36:52.123911+00:00",
+        "library_path": "/Applications/SEGGER/JLink_V998/libjlinkarm.9.98.0.dylib",
+        "sdk_lookup_path": "/Applications/SEGGER/JLink_V998/libjlinkarm.dylib",
+        "dll_version_raw": 99800,
+        "library_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+        "scope": "verified arm64 library payload only at the standard pylink macOS path",
+        "dyld_library_path_override": false,
+        "exact_jlink_enumerated_by_sdk": true,
+        "target_sessions_opened": 0
+      },
+      "serial_frontend": "pySerial 3.5 in the pinned Nordic toolchain"
     },
     "blink": {
-      "status": "FAIL",
+      "status": "PASS",
       "build": {
         "status": "PASS",
         "example": "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
@@ -121,43 +142,203 @@
         "hex_matches_recorded_linux_build": true
       },
       "upload": {
-        "status": "FAIL",
-        "started_utc": "2026-12-04T14:23:14Z",
-        "finished_utc": "2026-12-04T14:23:16Z",
-        "arduino_cli_exit_code": 1,
-        "adapter_exit_code": 2,
-        "runner_requested": "west flash / SDK pyOCD (--require-jlink-backend)",
-        "upload_probe": "Nordic DK onboard J-Link (exact serial)",
+        "status": "PASS",
+        "attempt": 3,
+        "started_utc": "2026-12-04T14:36:52Z",
+        "finished_utc": "2026-12-04T14:37:10Z",
+        "arduino_cli_exit_code": 0,
+        "runner": "west flash / pinned SDK pyOCD (--require-jlink-backend)",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
         "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
         "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
-        "first_error": "nu54-builder: error: [NU54:E_PROBE_NOT_FOUND] Requested CMSIS-DAP UID is not connected. requested=[J-Link SHA-256은 physical.probe_sha256 참조]; detected=none. USB/전원과 UID·COM·보드 역할 매핑을 다시 확인하십시오.",
-        "cause": "같은 USB 장치가 IOUSB와 IOService에 표시됐지만, SEGGER dylib가 없어 고정 SDK의 pyOCD가 exact J-Link를 열거할 수 없었다.",
-        "stage_reached": "공개 RC1 어댑터의 프로브 열거와 exact 선택",
-        "guarded_probe_open_observed": false,
-        "program_operations": 0
+        "runner_flash_input_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "sector_erase": {
+          "bytes": 81920,
+          "sectors": 20
+        },
+        "programmed": {
+          "bytes": 81920,
+          "pages": 20
+        },
+        "skipped": {
+          "bytes": 0,
+          "pages": 0
+        },
+        "auto_unlock": false,
+        "guard": {
+          "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+          "SDK_files_modified": false,
+          "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+          "backend": "J-Link-via-pyOCD",
+          "dll_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+          "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+          "unlock_recover": "DENIED"
+        },
+        "observed_warnings": [
+          "NRF54L15 is not in a secure state"
+        ]
       },
       "led_before_debug": {
-        "status": "NOT RUN",
-        "reason": "Blink 펌웨어를 업로드하지 못했다."
+        "status": "PASS",
+        "observed_utc": "2026-12-04T14:37:31.291951+00:00",
+        "pin": "LED0 P2.09",
+        "sampling_method": "read-only SWD GPIO OUT register with DIR check",
+        "out_register": "0x50050400",
+        "dir_register": "0x50050410",
+        "direction_output": true,
+        "states": [
+          "SLEEPING",
+          "SLEEPING"
+        ],
+        "register_writes": 0,
+        "transition_count": 13,
+        "interval_ms": [
+          244.505,
+          257.522,
+          247.608,
+          249.951,
+          256.647,
+          242.952,
+          255.787,
+          246.26,
+          247.984,
+          245.392,
+          258.569,
+          243.48
+        ],
+        "median_interval_ms": 247.796,
+        "probe_closed": true,
+        "sample_count": 239,
+        "edge_ms": [
+          92.474,
+          336.979,
+          594.501,
+          842.109,
+          1092.06,
+          1348.707,
+          1591.659,
+          1847.446,
+          2093.706,
+          2341.69,
+          2587.082,
+          2845.651,
+          3089.131
+        ],
+        "optical_observation": "NOT RUN"
       },
       "hardware_debug": {
-        "status": "NOT RUN",
-        "reason": "같은 빌드의 Blink 펌웨어를 업로드한 뒤 실행해야 한다.",
+        "status": "PASS",
         "symbol": "writeBuiltinLed(bool)",
+        "pc": "0x0000be32",
+        "elf_symbol_address": "0x0000be32",
+        "target_bytes_hex": "01460020",
+        "elf_bytes_hex": "01460020",
+        "instruction": "mov r1, r0",
+        "pc_matches_symbol": true,
+        "instruction_bytes_match_elf": true,
+        "hardware_breakpoint": true,
+        "hit_count": 1,
+        "breakpoint_removed": true,
+        "detached": true,
         "elf_sha256": "b20b6041a35f54298ac5d8d2a97a506cd0f7b1c477cd62c5ffab0e1f33151fe2",
-        "pc": null,
-        "target_bytes_hex": null,
-        "elf_bytes_hex": null,
-        "resumed": null,
-        "planned_server": "고정 SDK pyOCD GDBServer API와 공개 RC1 guard, auto_unlock=false"
+        "started_utc": "2026-12-04T14:37:44Z",
+        "finished_utc": "2026-12-04T14:38:07Z",
+        "frontend": "GNU GDB 16.2 from Zephyr SDK 1.0.1, manual commands in the GDB console",
+        "server": "Pinned SDK pyOCD GDBServer API, loopback 127.0.0.1:3333, unchanged public RC1 nu54_pyocd_guard.py",
+        "command_sequence": [
+          "target remote 127.0.0.1:3333",
+          "hbreak 'writeBuiltinLed(bool)'",
+          "continue",
+          "info breakpoints",
+          "x/i $pc",
+          "x/4bx $pc",
+          "delete breakpoints",
+          "info breakpoints",
+          "detach"
+        ],
+        "gdb_trust_readonly_sections": false,
+        "pyocd_caches_disabled": [
+          "read_code_from_elf",
+          "memory",
+          "register"
+        ],
+        "session": {
+          "python": "3.12.4",
+          "python_path": "/opt/nordic/ncs/toolchains/fa36dcc52a/Cellar/python@3.12/3.12.4/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+          "pyocd": "0.42.0",
+          "pylink_square": "1.7.0",
+          "guard_sha256": "5fe801bca994fb370eeda86d8bbf73b62ed4f28d11c64d28af130be80cbb27ec",
+          "connect_mode": "attach",
+          "auto_unlock": false,
+          "segger_library_path": "/Applications/SEGGER/JLink_V998/libjlinkarm.9.98.0.dylib",
+          "segger_dll_version_raw": 99800,
+          "guard": {
+            "backend": "J-Link-via-pyOCD",
+            "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+            "dll_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+            "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+            "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+            "unlock_recover": "DENIED",
+            "SDK_files_modified": false
+          }
+        },
+        "probe_closed": true,
+        "program_operations": 0,
+        "reset_operations": 0,
+        "resumed": true,
+        "resume_evidence": "GDB detach and subsequent LED0 GPIO OUT transitions with the core sleeping between transitions"
       },
       "led_after_debug": {
-        "status": "NOT RUN",
-        "reason": "GDB 세션을 열지 않았다."
+        "status": "PASS",
+        "observed_utc": "2026-12-04T14:38:34.461417+00:00",
+        "pin": "LED0 P2.09",
+        "sampling_method": "read-only SWD GPIO OUT register with DIR check",
+        "out_register": "0x50050400",
+        "dir_register": "0x50050410",
+        "direction_output": true,
+        "states": [
+          "SLEEPING",
+          "SLEEPING"
+        ],
+        "register_writes": 0,
+        "transition_count": 13,
+        "interval_ms": [
+          244.0,
+          255.406,
+          252.978,
+          239.602,
+          253.161,
+          256.881,
+          248.403,
+          248.579,
+          242.977,
+          248.804,
+          259.015,
+          249.223
+        ],
+        "median_interval_ms": 249.014,
+        "probe_closed": true,
+        "sample_count": 244,
+        "edge_ms": [
+          169.251,
+          413.251,
+          668.657,
+          921.635,
+          1161.237,
+          1414.398,
+          1671.279,
+          1919.682,
+          2168.261,
+          2411.238,
+          2660.042,
+          2919.057,
+          3168.28
+        ],
+        "optical_observation": "NOT RUN"
       }
     },
     "serial_echo": {
-      "status": "NOT RUN",
+      "status": "PASS",
       "build": {
         "status": "PASS",
         "example": "libraries/NUCODE_NU54DK/examples/SerialEcho/SerialEcho.ino",
@@ -172,20 +353,129 @@
         "hex_matches_recorded_linux_build": true
       },
       "upload": {
-        "status": "NOT RUN"
+        "status": "PASS",
+        "attempt": 1,
+        "started_utc": "2026-12-04T14:38:34Z",
+        "finished_utc": "2026-12-04T14:38:50Z",
+        "arduino_cli_exit_code": 0,
+        "runner": "west flash / pinned SDK pyOCD (--require-jlink-backend)",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+        "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "runner_flash_input_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "sector_erase": {
+          "bytes": 81920,
+          "sectors": 20
+        },
+        "programmed": {
+          "bytes": 81920,
+          "pages": 20
+        },
+        "skipped": {
+          "bytes": 0,
+          "pages": 0
+        },
+        "auto_unlock": false,
+        "guard": {
+          "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+          "SDK_files_modified": false,
+          "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+          "backend": "J-Link-via-pyOCD",
+          "dll_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+          "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+          "unlock_recover": "DENIED"
+        },
+        "observed_warnings": [
+          "NRF54L15 is not in a secure state"
+        ]
       },
       "settings": {
-        "interface": "UART20 (VCOM1)",
+        "interface": "UART20 / VCOM1",
         "baud": 115200,
         "frame": "8N1",
-        "terminator": "LF",
-        "dtr": true
+        "tx_terminator": "LF",
+        "dtr": true,
+        "flow_control": "none"
       },
       "requested_inputs": 6,
-      "matched_responses": 0,
-      "sessions": [],
-      "reason": "같은 보드에서 Blink 업로드와 하드웨어 중단점·재개를 마친 뒤 실행한다."
-    }
+      "matched_responses": 6,
+      "sessions": [
+        {
+          "session": 1,
+          "open_started_utc": "2026-12-04T14:38:50.538684+00:00",
+          "rows": [
+            {
+              "input": "macos-1-first-alpha",
+              "input_hex": "6d61636f732d312d66697273742d616c7068610a",
+              "raw_hex": "4e55434f44455f4d365f4543484f3a6d61636f732d312d66697273742d616c7068610d0a",
+              "response": "NUCODE_M6_ECHO:macos-1-first-alpha",
+              "match": true
+            },
+            {
+              "input": "macos-1-first-bravo",
+              "input_hex": "6d61636f732d312d66697273742d627261766f0a",
+              "raw_hex": "4e55434f44455f4d365f4543484f3a6d61636f732d312d66697273742d627261766f0d0a",
+              "response": "NUCODE_M6_ECHO:macos-1-first-bravo",
+              "match": true
+            },
+            {
+              "input": "macos-1-first-charlie",
+              "input_hex": "6d61636f732d312d66697273742d636861726c69650a",
+              "raw_hex": "4e55434f44455f4d365f4543484f3a6d61636f732d312d66697273742d636861726c69650d0a",
+              "response": "NUCODE_M6_ECHO:macos-1-first-charlie",
+              "match": true
+            }
+          ],
+          "opening_bytes": {
+            "raw_hex": "",
+            "response": ""
+          },
+          "closed_utc": "2026-12-04T14:38:50.921569+00:00",
+          "closed": true
+        },
+        {
+          "session": 2,
+          "open_started_utc": "2026-12-04T14:38:51.276027+00:00",
+          "rows": [
+            {
+              "input": "macos-1-reopen-alpha",
+              "input_hex": "6d61636f732d312d72656f70656e2d616c7068610a",
+              "raw_hex": "4e55434f44455f4d365f4543484f3a6d61636f732d312d72656f70656e2d616c7068610d0a",
+              "response": "NUCODE_M6_ECHO:macos-1-reopen-alpha",
+              "match": true
+            },
+            {
+              "input": "macos-1-reopen-bravo",
+              "input_hex": "6d61636f732d312d72656f70656e2d627261766f0a",
+              "raw_hex": "4e55434f44455f4d365f4543484f3a6d61636f732d312d72656f70656e2d627261766f0d0a",
+              "response": "NUCODE_M6_ECHO:macos-1-reopen-bravo",
+              "match": true
+            },
+            {
+              "input": "macos-1-reopen-charlie",
+              "input_hex": "6d61636f732d312d72656f70656e2d636861726c69650a",
+              "raw_hex": "4e55434f44455f4d365f4543484f3a6d61636f732d312d72656f70656e2d636861726c69650d0a",
+              "response": "NUCODE_M6_ECHO:macos-1-reopen-charlie",
+              "match": true
+            }
+          ],
+          "opening_bytes": {
+            "raw_hex": "",
+            "response": ""
+          },
+          "closed_utc": "2026-12-04T14:38:51.665004+00:00",
+          "closed": true
+        }
+      ],
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "started_utc": "2026-12-04T14:38:50.538490+00:00",
+      "finished_utc": "2026-12-04T14:38:52.017669+00:00",
+      "line_sync_used": false,
+      "extra_bytes_observed": false,
+      "same_image_retest_required": false
+    },
+    "probe_backend": "onboard J-Link via pinned SDK pyOCD",
+    "probe_reidentified_for_retest": true
   },
   "failures_and_retries": [
     {
@@ -193,26 +483,46 @@
       "first_error": "nu54-builder: error: [NU54:E_PROBE_NOT_FOUND] Requested CMSIS-DAP UID is not connected. requested=[J-Link SHA-256은 physical.probe_sha256 참조]; detected=none. USB/전원과 UID·COM·보드 역할 매핑을 다시 확인하십시오.",
       "cause": "같은 USB 장치가 IOUSB와 IOService에 표시됐지만, SEGGER dylib가 없어 고정 SDK의 pyOCD가 exact J-Link를 열거할 수 없었다.",
       "diagnostic": "IOUSB/IOService의 같은 J-Link와 VCOM1이 존재한다. SDK의 J-Link 라이브러리 탐색과 exact USB 열거는 둘 다 실패했고 타깃 세션은 열리지 않았다.",
-      "recovery_status": "PENDING",
-      "retry": "NOT RUN",
-      "recovery": "공식 SEGGER Apple Silicon 패키지의 이용약관 동의를 요청했다. 라이브러리 확인 후 같은 RC1과 같은 Blink HEX로 재시험한다.",
-      "segger_download_page": "https://www.segger.com/downloads/jlink/JLink_MacOSX_V998_arm64.pkg"
+      "recovery_status": "PASS",
+      "retry": "PASS on attempt 3",
+      "recovery": "사용자 승인 후 SEGGER 공식 패키지에서 서명된 arm64 라이브러리를 추출해 표준 검색 경로에 배치했다.",
+      "segger_download_page": "https://www.segger.com/downloads/jlink/JLink_MacOSX_V998_arm64.pkg",
+      "attempt": 1,
+      "started_utc": "2026-12-04T14:23:14Z",
+      "finished_utc": "2026-12-04T14:23:16Z",
+      "program_operations": 0
+    },
+    {
+      "phase": "Blink 업로드",
+      "attempt": 2,
+      "started_utc": "2026-12-04T14:36:09Z",
+      "finished_utc": "2026-12-04T14:36:11Z",
+      "first_error": "nu54-builder: error: [NU54:E_PROBE_NOT_FOUND] Requested CMSIS-DAP UID is not connected. requested=[J-Link SHA-256은 physical.probe_sha256 참조]; detected=none. USB/전원과 UID·COM·보드 역할 매핑을 다시 확인하십시오.",
+      "conditions": "작업 폴더에서 공식 dylib를 DYLD_LIBRARY_PATH로 지정했다. 고정 SDK Python의 직접 열거는 성공했다.",
+      "cause": "이 경로를 사용한 Arduino CLI의 공개 RC1 업로드 하위 프로세스에서는 동일 프로브를 열거하지 못했다.",
+      "recovery": "동일한 서명·SHA-256의 arm64 dylib를 macOS pylink의 표준 검색 경로 /Applications/SEGGER/JLink_V998에 배치했다.",
+      "recovery_status": "PASS",
+      "retry": "PASS on attempt 3",
+      "program_operations": 0
     }
   ],
-  "document_status": "FAIL",
-  "document_summary": "설치, IDE 메뉴, Blink·SerialEcho 빌드에 통과했다. Blink 업로드는 SEGGER 라이브러리 부재로 프로브 선택에서 실패했다. LED0, GDB 중단점과 재개, SerialEcho 송수신은 NOT RUN이다.",
-  "document_next": "macOS에 공식 SEGGER J-Link arm64 라이브러리를 준비한 뒤 공개 RC1의 Blink 업로드부터 재시험한다.",
   "artifact_bundle": {
     "name": "sdk-w05-macos-public-rc1-elf-hex.zip",
     "sha256": "942f2b869aad2e132d4a210940f462f2fb68bb19b024d81d62a8047793a2a2e5"
   },
   "device_operation_counts": {
-    "program_operations": 0,
-    "hardware_debug_sessions": 0,
-    "uart_open_operations": 0,
+    "program_operations": 2,
+    "hardware_debug_sessions": 1,
+    "uart_open_operations": 2,
     "mass_erase": 0,
     "recover": 0,
     "unlock": 0,
     "probe_firmware_updates": 0
+  },
+  "initial_development_parent": "09d6b207993394227d99e125b659855d573aa62f",
+  "previous_result": {
+    "status": "FAIL",
+    "commit": "a746e0c05860c19540708a851cb9bf9f6a776590",
+    "receipt_sha256_utf8_lf": "ad479b7e225d765dbd11ffd57eaa401ff0658a1d198960fcd74ea39a77ff6723"
   }
 }

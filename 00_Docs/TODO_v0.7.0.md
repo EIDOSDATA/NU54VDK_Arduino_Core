@@ -40,8 +40,8 @@ Matter, 그 밖의 보드와 추가 호스트 OS 지원은 **v0.7.0 범위 밖**
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 완료 | 공개 예제 204/204, 추가 8/8, Zephyr 210/210 및 대표 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 완료 | Nordic DK 3대, 실기 23/23 및 Arduino CLI 업로드와 SerialEcho 복귀. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) |
-| SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | 공개 RC1 실물 호스트 2/3 | macOS에 공식 SEGGER J-Link arm64 라이브러리를 준비한 뒤 공개 RC1의 Blink 업로드부터 재시험한다. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) |
-| SDK-W06 | 문서, 원장, 마감 및 공개 승인 | W05 결과 대기 | 지원표와 정식 릴리스 소스 및 자산별 공개 승인 |
+| SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | 공개 RC1 실물 호스트 3/3 완료 | Windows 11, Ubuntu 26.04.1, macOS 27.2.1 통과. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) |
+| SDK-W06 | 문서, 원장, 마감 및 공개 승인 | 다음 단계 | 지원표와 정식 릴리스 소스 및 자산별 공개 승인 |
 
 ### SDK-W01 — 비교 가능한 전환 기준선
 
@@ -349,13 +349,13 @@ Mesh 시험 소스 `f95300c2`와 최종 소스 `794d69ee`를 같은 컴파일러
 시험 대상은 GitHub에 게시된 `0.7.0-rc.1`과 NCS 3.4.2다. 태그의 소스는 `35877169a6cffdd77def244695b525c2281a13c3`이다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json)
 <!-- sdk-w04-candidate-end -->
 
-**실물 호스트 2/3 완료.** 각 호스트에 공개 패키지를 설치하고 Nordic nRF54L15 DK 한 대를 USB로 연결한다. 같은 FQBN `nucode:zephyr:nu54dk`로 빌드한다.
+**실물 호스트 3/3 완료.** 각 호스트에 공개 패키지를 설치하고 Nordic nRF54L15 DK 한 대를 USB로 연결한다. 같은 FQBN `nucode:zephyr:nu54dk`로 빌드한다.
 
 | 실물 호스트 | 상태 | 근거 또는 다음 작업 |
 | --- | --- | --- |
 | Windows 11 x64 | PASS | 기본 Arduino 프로필에서 0.6.0을 갱신. IDE 2.3.11 메뉴 확인, 내장 CLI로 Blink와 SerialEcho 업로드, LED와 UART, 하드웨어 중단점 및 재개 확인. [실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>) |
 | Ubuntu 26.04.1 LTS x86_64 | PASS | Boards Manager로 0.6.0 갱신. IDE 메뉴, CLI의 J-Link 업로드, LED, GDB 하드웨어 중단점과 재개, UART 6/6 확인. GDB 서버와 최초 UART 시험의 오류 및 복구를 기록했다. [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>) |
-| macOS 27.2.1 Apple Silicon | FAIL | 설치, IDE 메뉴, Blink·SerialEcho 빌드에 통과했다. Blink 업로드는 SEGGER 라이브러리 부재로 프로브 선택에서 실패했다. LED0, GDB 중단점과 재개, SerialEcho 송수신은 NOT RUN이다. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) |
+| macOS 27.2.1 Apple Silicon | PASS | 공개 RC1 갱신과 IDE 메뉴를 확인했다. 같은 Blink HEX로 J-Link 업로드를 재시험해 LED0 GPIO 전이, GDB 하드웨어 중단점과 재개, SerialEcho 6/6을 통과했다. 공식 SEGGER arm64 라이브러리를 표준 경로에 배치해 최초 프로브 열거 실패를 해결했다. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) |
 
 #### 호스트별 완료 기준
 

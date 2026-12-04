@@ -16,7 +16,7 @@
 
 NU54VDK와 Nordic nRF54L15 DK는 NCS 3.4.2와 같은 Arduino 보드 정의를 사용합니다. IDE의 Additional Boards Manager URLs에 RC 인덱스를 추가하고 `NUCODE NU54VDK Zephyr Boards`의 `0.7.0-rc.1`을 선택하세요. [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json), [릴리스 자산](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1)
 
-Windows 11과 Ubuntu 26.04.1에서 설치와 장치 시험을 통과했습니다. macOS 27.2.1에서는 설치와 IDE 메뉴를 확인했고, Blink 업로드는 SEGGER 라이브러리 부재로 중단됐습니다. [Windows 실기 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<../04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<../04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>)
+Windows 11, Ubuntu 26.04.1, macOS 27.2.1의 실물 호스트 3/3에서 공개 RC1 설치와 장치 시험을 통과했습니다. [Windows 실기 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<../04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<../04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>)
 
 ## 이전 버전 — 지원·공급 종료
 

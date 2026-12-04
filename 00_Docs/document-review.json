@@ -4,6 +4,68 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "sdk-w05-macos-public-rc1-retest",
+      "date": "2026-12-04",
+      "reviewed_parent": "a746e0c05860c19540708a851cb9bf9f6a776590",
+      "scope": "macOS 27.2.1에서 같은 공개 RC1로 Blink 업로드를 재시험했다. LED0 GPIO 전이, 하드웨어 중단점과 재개, SerialEcho 6/6을 확인하고 세 OS 실물 검증 완료와 SDK-W06 인계를 반영했다.",
+      "checks": {
+        "markdown_utf8_and_local_links": 563,
+        "local_markdown_links": 6373,
+        "edited_markdown_documents": 7,
+        "markdown_fragment_references_touching_edited_documents": 73,
+        "unresolved_fragments_touching_edited_documents": 0,
+        "receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json",
+        "receipt_sha256_utf8_lf": "568d710f3b7e0f690b322a76f0746db54febd68d34162e74dee54da843ae71cb",
+        "public_rc1_source": "35877169a6cffdd77def244695b525c2281a13c3",
+        "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+        "result_json_and_runtime_invariants": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "e6b0b1b3e2956c2b6ae4c8129a18876ebc09234c628ac3f1bc84e0973bf4d18a",
+          "bytes_utf8_lf": 52609
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "787b15c18a3491700edd62bed416b7a0d9035f142f5a8877b7bcd29ba8f562e1",
+          "bytes_utf8_lf": 53304
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "957282feb9960a7da62489bc928b81069291d179b3073df809019a87ee20942c",
+          "bytes_utf8_lf": 3877
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "9642e97b16ff612e64f486ab8f886ea0153dfe00d44b122b4a9cbb82da870785",
+          "bytes_utf8_lf": 5129
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "5df3c1d6f54076953cb82d15ea96d1857eb49113ec2763a082a70b7e8e043bb6",
+          "bytes_utf8_lf": 44647
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "c0f5fecc9c34b9c628829b3f4aca9bafd4f80a691c52902df5bf5b8dc68c28d4",
+          "bytes_utf8_lf": 6097
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "eb45fb1b382c122b3e6cae953764c1f70efdf7e471adf3f1625ca59ee6fe221b",
+          "bytes_utf8_lf": 91115
+        }
+      ],
+      "physical_hosts": {
+        "windows_x86_64": "PASS",
+        "linux_x86_64": "PASS",
+        "macos_arm64": "PASS"
+      },
+      "next": "00_Docs/TODO_v0.7.0.md#sdk-w06--문서원장마감과-별도-공개-승인"
+    },
+    {
       "id": "sdk-w05-macos-public-rc1-runtime",
       "date": "2026-12-04",
       "reviewed_parent": "09d6b207993394227d99e125b659855d573aa62f",

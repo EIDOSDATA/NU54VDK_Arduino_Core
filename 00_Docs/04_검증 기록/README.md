@@ -9,7 +9,7 @@
 | 공개 RC1 | [배포 자산, 세 OS 설치 CI와 Windows 격리 CLI](evidence/sdk-w05-public-rc1.json), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json) |
 | 공개 RC1의 Windows 11 실기 | [기본 Arduino 프로필 설치, IDE 메뉴, J-Link, UART, 하드웨어 중단점](evidence/sdk-w05-windows-public-rc1-runtime.json) |
 | 공개 RC1의 Ubuntu 26.04.1 LTS x86_64 실기 | PASS. [Boards Manager 갱신, IDE 메뉴, Blink LED, 하드웨어 중단점과 재개, SerialEcho 6/6 및 재시도](evidence/sdk-w05-linux-public-rc1-runtime.json), [Linux 검증 절차](<../02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
-| 공개 RC1의 macOS 27.2.1 arm64 실기 | FAIL. 설치, IDE 메뉴, Blink·SerialEcho 빌드에 통과했다. Blink 업로드는 SEGGER 라이브러리 부재로 프로브 선택에서 실패했다. LED0, GDB 중단점과 재개, SerialEcho 송수신은 NOT RUN이다. [실기 기록](evidence/sdk-w05-macos-public-rc1-runtime.json) |
+| 공개 RC1의 macOS 27.2.1 arm64 실기 | PASS. 공개 RC1 갱신과 IDE 메뉴를 확인했다. 같은 Blink HEX로 J-Link 업로드를 재시험해 LED0 GPIO 전이, GDB 하드웨어 중단점과 재개, SerialEcho 6/6을 통과했다. [실기 기록](evidence/sdk-w05-macos-public-rc1-runtime.json) |
 | 초기 비공개 설치 후보 | [세 OS의 예제 빌드와 이미지 비교](evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json), [Windows 갱신과 재설치](evidence/sdk-w05-windows-candidate-lifecycle.json) |
 
 <!-- sdk-w04-index-begin -->
