@@ -251,30 +251,33 @@ class M10PackagingTests(unittest.TestCase):
             PACKAGE.validate_index(broken, artifact_dir=self.output)
 
     def test_10a_checked_in_stable_index_has_current_public_identity(self) -> None:
-        """! @brief 공개 v0.6.0 catalog와 세 Host의 초기 Python pin을 검증합니다. """
+        """! @brief 공개 v0.7.0 catalog와 세 Host의 초기 Python pin을 검증합니다. """
 
         index = REPO_ROOT / PACKAGE.STABLE_INDEX_FILENAME
         data = index.read_bytes()
-        self.assertEqual(len(data), 2908)
+        self.assertEqual(len(data), 2982)
         self.assertEqual(
             hashlib.sha256(data).hexdigest(),
-            "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
+            "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
         )
         package, = json.loads(data)["packages"]
         platform, = package["platforms"]
         self.assertEqual(package["websiteURL"], PACKAGE.implementation.model.CATALOG_REPOSITORY_URL)
         self.assertEqual(package["name"], PACKAGE.VENDOR)
         self.assertEqual(platform["architecture"], PACKAGE.ARCHITECTURE)
-        self.assertEqual(platform["version"], "0.6.0")
-        self.assertEqual(platform["name"], "NUCODE NU54DK Zephyr Boards")
-        self.assertEqual(platform["boards"], [{"name": "NU54DK (nRF54L15, Zephyr)"}])
-        filename = PACKAGE.archive_filename("0.6.0")
+        self.assertEqual(platform["version"], "0.7.0")
+        self.assertEqual(platform["name"], "NUCODE NU54VDK Zephyr Boards")
+        self.assertEqual(
+            platform["boards"],
+            [{"name": "NU54VDK (nRF54L15, Zephyr)"}, {"name": "Nordic nRF54L15 DK"}],
+        )
+        filename = PACKAGE.archive_filename("0.7.0")
         self.assertEqual(platform["archiveFileName"], filename)
-        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.6.0/{filename}")
-        self.assertEqual(platform["size"], "12999042")
+        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.7.0/{filename}")
+        self.assertEqual(platform["size"], "13062054")
         self.assertEqual(
             platform["checksum"],
-            "SHA-256:574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a",
+            "SHA-256:d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
         )
         native = PACKAGE.implementation.native
         pins = native.load_bootstrap((REPO_ROOT / native.BOOTSTRAP_PATH).read_bytes())
@@ -304,7 +307,7 @@ class M10PackagingTests(unittest.TestCase):
         crlf_bytes = stable_bytes.replace(b"\n", b"\r\n")
         self.assertNotEqual(
             hashlib.sha256(crlf_bytes).hexdigest(),
-            "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
+            "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
         )
 
     def test_10ab_retired_preview_feed_advertises_no_downloads(self) -> None:

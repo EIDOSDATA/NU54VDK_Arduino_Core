@@ -510,13 +510,17 @@ class M18ReleaseTests(unittest.TestCase):
                     2908,
                     "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
                 ),
+                "0.7.0": (
+                    2982,
+                    "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+                ),
             },
         )
         current = (REPO_ROOT / M18.EXPECTED_STABLE_INDEX_FILENAME).read_bytes()
         current_identity = (len(current), hashlib.sha256(current).hexdigest())
         self.assertEqual(
             current_identity,
-            M18.PUBLISHED_STABLE_ROOT_INDEX_IDENTITIES["0.6.0-repository-rename"],
+            M18.PUBLISHED_STABLE_ROOT_INDEX_IDENTITIES["0.7.0"],
         )
         M18.assert_stable_root_index(FakeRunner(), REPO_ROOT, CORE_COMMIT)
 
