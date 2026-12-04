@@ -2,12 +2,12 @@
 
 **Dev-0.7.0의 목표는 기존 Arduino 기능을 NCS 3.4.2로 옮기고, 배포 패키지와 IDE에서 제품명을 `NU54VDK`로 표시하는 것이다.** 공개 v0.6.0은 NCS 3.4.0과 `NU54DK` 메뉴를 사용한다. 두 버전 모두 스케치의 FQBN은 `nucode:zephyr:nu54dk`다. [공개 설치 안내](05_릴리스/v0.6.0/README.md)
 
-| 2026-12-04 기준 | 결과 |
+| 2026-12-05 기준 | 결과 |
 | --- | --- |
-| 완료 | **SDK-W01~W04, 4/6**. 기존 빌드 회귀와 Nordic DK 3대의 실기 23개 통과 |
+| 완료 | **SDK-W01~W05, 5/6**. Nordic DK 실기 23/23, 공개 RC1 실물 호스트 3/3 통과 |
 | 실기 장비 | Nordic nRF54L15 DK 3대. 온보드 J-Link로 이미지를 기록하고 MCU에서 읽어 대조했다. 시험별 결과는 [실기 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>)에서 확인한다. |
-| 설치 후보 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개 통과. 공개 RC1의 Windows 11 및 Ubuntu 26.04.1 설치와 Nordic DK 실기 통과. [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>) |
-| 다음 작업 | 실제 macOS 26 이상 Apple Silicon에서 공개 RC1 검증. [macOS 고정 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [W05 완료 기준](#sdk-w05-package) |
+| 실물 호스트 | Windows 11, Ubuntu 26.04.1, macOS 27.2.1에서 공개 RC1 설치와 Nordic DK 실기 통과. [지원표](05_릴리스/v0.7.0/SUPPORT_MATRIX.md) |
+| 정식 후보 | 소스 `4c2400979576fc0d864fef2aabf47bb389c68e2a`. 공개 승인 대기. [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) |
 
 ## 1. 제품선과 범위
 
@@ -41,7 +41,7 @@ Matter, 그 밖의 보드와 추가 호스트 OS 지원은 **v0.7.0 범위 밖**
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 완료 | 공개 예제 204/204, 추가 8/8, Zephyr 210/210 및 대표 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 완료 | Nordic DK 3대, 실기 23/23 및 Arduino CLI 업로드와 SerialEcho 복귀. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) |
 | SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | 공개 RC1 실물 호스트 3/3 완료 | Windows 11, Ubuntu 26.04.1, macOS 27.2.1 통과. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) |
-| SDK-W06 | 문서, 원장, 마감 및 공개 승인 | 다음 단계 | 지원표와 정식 릴리스 소스 및 자산별 공개 승인 |
+| SDK-W06 | 문서, 원장, 마감 및 공개 승인 | 공개 승인 대기 | [지원표](05_릴리스/v0.7.0/SUPPORT_MATRIX.md), [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) |
 
 ### SDK-W01 — 비교 가능한 전환 기준선
 
@@ -378,14 +378,15 @@ Mesh 시험 소스 `f95300c2`와 최종 소스 `794d69ee`를 같은 컴파일러
 
 ### SDK-W06 — 문서·원장·마감과 별도 공개 승인
 
-- [ ] README·환경/설치·API/지원 경계·release/migration/known issues와 기계 원장을 같은 exact
+[릴리스 문서](05_릴리스/v0.7.0/README.md)와 [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>)에서 시험의 exact 소스와 실제 범위를 확인한다. 정식 공개의 승인 대상은 후보 소스 `4c2400979576fc0d864fef2aabf47bb389c68e2a`와 원장에 해시로 연결한 자산이다.
+
+- [x] README·환경/설치·API/지원 경계·release/migration/known issues와 기계 원장을 같은 exact
   SDK·source·예제·시험 근거로 맞추고 문서 링크·생성 정합 검사를 통과한다.
-- [ ] W01~W05의 변경·실제 PASS·FAIL·NOT RUN·비적용, 기존 제한과 잔여 위험을 검토한다.
+- [x] W01~W05의 변경·실제 PASS·FAIL·NOT RUN·비적용, 기존 제한과 잔여 위험을 검토한다.
   필요한 검증이 남으면 6/6이나 SDK 전환 완료로 표시하지 않는다.
-- [ ] 완료 항목별 변경·검증·인계를 남기고 커밋·푸시 및 해당 source의 CI를 확인한다. 현재 문서
-  계획 작성만으로 SDK 전환 작업의 완료 수를 올리지 않는다.
+- [x] 변경과 검증 근거를 기록하고 정확한 후보 소스를 `Dev-0.7.0`에 반영했다. 같은 소스에서 세 OS의 설치와 Blink 빌드를 확인했다. [정식 후보 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47363042339)
 - [ ] v0.7.0 정식 릴리스 및 stable 인덱스는 W05 결과를 취합한 뒤 해당 소스와 자산에 대한 별도 공개 승인을 받아 게시한다.
-- [ ] v0.8.0에 전환한 SDK·toolchain·board lock, 변경된 API/설정, 설치·업데이트 회귀와
+- [x] v0.8.0에 전환한 SDK·toolchain·board lock, 변경된 API/설정, 설치·업데이트 회귀와
   지원 제한을 인계한다. [후속 버전 착수 조건](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
 
 ## 3. 착수·인계 규칙

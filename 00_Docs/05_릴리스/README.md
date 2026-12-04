@@ -18,6 +18,8 @@ NU54VDK와 Nordic nRF54L15 DK는 NCS 3.4.2와 같은 Arduino 보드 정의를 �
 
 Windows 11, Ubuntu 26.04.1, macOS 27.2.1의 실물 호스트 3/3에서 공개 RC1 설치와 장치 시험을 통과했습니다. [Windows 실기 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<../04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<../04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>)
 
+정식 v0.7.0 후보의 배포 자산과 지원 범위는 후보 검증 문서에 있습니다. 공개 stable 주소는 v0.6.0을 제공합니다. [v0.7.0 릴리스 문서](v0.7.0/README.md), [정식 공개 승인](v0.7.0/RELEASE_CHECKLIST.md)
+
 ## 이전 버전 — 지원·공급 종료
 
 아래 문서는 당시 artifact·migration 경계·검증 판단을 보존하는 역사 자료입니다. stable 설치 목록에서

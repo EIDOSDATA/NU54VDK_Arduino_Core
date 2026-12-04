@@ -1,0 +1,535 @@
+{
+  "schema_version": 1,
+  "work_package": "SDK-W06",
+  "status": "PASS_AWAITING_PUBLICATION_APPROVAL",
+  "updated_utc": "2026-12-04T15:31:00.391421+00:00",
+  "checked_local_date": "2026-12-05",
+  "development_branch": "Dev-0.7.0",
+  "release_version": "0.7.0",
+  "release_candidate_source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+  "public_rc1_source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
+  "public_rc1_archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+  "public_rc1_physical_os": {
+    "passed": 3,
+    "planned": 3,
+    "receipts": {
+      "windows": {
+        "host": "Windows 11 x64",
+        "status": "PASS",
+        "uart_pass": 6,
+        "rc1_receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json",
+        "receipt_git_blob_sha256_lf": "6cb4e7d12521396f7dc785b02bf8fa121faba2b476b67597d8663403d82bdd84"
+      },
+      "linux": {
+        "host": "Ubuntu 26.04.1 LTS x86_64",
+        "status": "PASS",
+        "uart_pass": 6,
+        "rc1_receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json",
+        "receipt_git_blob_sha256_lf": "554cafe4706a234b95c9bb8a184974bceea976c2f07fb6ccf2d7e61272dbffc8"
+      },
+      "macos": {
+        "host": "macOS 27.2.1 Apple Silicon",
+        "status": "PASS",
+        "uart_pass": 6,
+        "rc1_receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json",
+        "receipt_git_blob_sha256_lf": "568d710f3b7e0f690b322a76f0746db54febd68d34162e74dee54da843ae71cb"
+      }
+    }
+  },
+  "sdk_w04_physical": {
+    "passed": 23,
+    "planned": 23,
+    "receipt": "00_Docs/04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json"
+  },
+  "stable_candidate_assets": {
+    "status": "PASS",
+    "checked_utc": "2026-12-04T15:17:29.662302+00:00",
+    "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "ncs_version": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_version": "4.4.2",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "toolchain_bundle_ids": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "runtime_payload_sha256": "b08f2b565044d198161fe87fa23e46da83f1e44b90c3b96f058824f22a435198",
+    "bootstrap_pins_sha256": "0b4536072e7df2eba9ae60cbdd1784248065b2b1a90df6f6ada5d2a5dc6fbf6b",
+    "package_files_including_metadata": 963,
+    "archive": {
+      "filename": "nucode-nu54dk-zephyr-0.7.0.zip",
+      "sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+      "size": 13062054
+    },
+    "sidecar_and_archive_assets": [
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.CHECKSUMS.sha256",
+        "size": 547,
+        "sha256": "35a89c4cff59ade569dfca8c067a5911d66a228373a69e5d0fde318bb7ae930d",
+        "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.CHECKSUMS.sha256"
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.THIRD_PARTY_NOTICES.md",
+        "size": 2712,
+        "sha256": "9e7d30121ad2b90605865a27a37250a2539e76f528204edc1b18f3dc125e91ee",
+        "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.THIRD_PARTY_NOTICES.md"
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.license-inventory.json",
+        "size": 54192,
+        "sha256": "a0bd2fe09590db11431fbc4424b4cbeaee11f2c03c388ebb68a2be8fe64b1609",
+        "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.license-inventory.json"
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.release-manifest.json",
+        "size": 420248,
+        "sha256": "3ebf1e7d44732b0c9f2125ef5f5d7acfc7b3cc4c53b8ceae643852a6a12ec150",
+        "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.release-manifest.json"
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.spdx.json",
+        "size": 741607,
+        "sha256": "a4e318650634912c4c9e69d33f8d1eae64a49c6e4561529da2186dd0e08d20fa",
+        "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.spdx.json"
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.zip",
+        "size": 13062054,
+        "sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip"
+      }
+    ],
+    "byte_reproducibility": {
+      "core_and_sidecars_independent_builds": 2,
+      "stable_index_independent_builds": 2,
+      "bootstrap_derivations_per_os": 2
+    },
+    "index": {
+      "path": "package_nucode_nu54dk_index.json",
+      "new_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+      "new_size": 2982,
+      "target_branch": "main",
+      "current_main_sha": "aaa907130af4b14106ba0e0d91f063ce26ae3a3b",
+      "current_sha256": "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
+      "current_version": "0.6.0",
+      "publication_order": "Verify all public Core assets by size and SHA-256 before updating the stable index."
+    },
+    "release_plan_sha256": "69a02b17856c81831fdb551c1043aca1e4a3c9492c6880a318a055cc899dad95",
+    "manifest_catalog_url_relationship": {
+      "legacy_gitHub_repo_resolves_to_canonical": true,
+      "existing_legacy_release_asset_head_200": true
+    },
+    "licenses": {
+      "status": "required-before-final-public-release",
+      "spdx": "SPDX-2.3",
+      "spdx_files": 958,
+      "spdx_packages": 20,
+      "license_files": 4,
+      "notice_files": 2,
+      "external_prerequisites": 19
+    },
+    "earlier_stable_candidate_runtime_payload_matches": true,
+    "public_bootstrap": [
+      {
+        "name": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "size": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+        "published_bytes_match_regenerated": true
+      },
+      {
+        "name": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "size": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+        "published_bytes_match_regenerated": true
+      },
+      {
+        "name": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "size": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+        "published_bytes_match_regenerated": true
+      }
+    ],
+    "rc1_to_final_zip": {
+      "rc1_archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+      "file_set_matches": true,
+      "different_files": [
+        "CHECKSUMS.sha256",
+        "cores/arduino/internal/CoreIdentity.h",
+        "libraries/EXAMPLES.md",
+        "license-inventory.json",
+        "platform.txt",
+        "release-manifest.json",
+        "sbom.spdx.json",
+        "tools/nu54-prerequisites/README.md"
+      ],
+      "non_metadata_changes": [
+        "cores/arduino/internal/CoreIdentity.h",
+        "libraries/EXAMPLES.md",
+        "platform.txt",
+        "tools/nu54-prerequisites/README.md"
+      ],
+      "platform_recipe_matches_after_version_stamp": true,
+      "source_identity_header_changes_only_version": true,
+      "core_firmware_sdk_and_probe_logic_diffs": 0
+    }
+  },
+  "stable_candidate_native_ci": {
+    "status": "PASS",
+    "run_id": 47363042339,
+    "run_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47363042339",
+    "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "runner_passed": 3,
+    "runner_planned": 3,
+    "jobs": [
+      {
+        "platform": "linux-x86_64",
+        "status": "PASS",
+        "job_id": 145145395137,
+        "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47363042339/job/145145395137",
+        "artifact_id": 15853919389,
+        "artifact_sha256": "4d8af3604db629c8b34c0c06a537ac332465e784d3bf055ba7510f3e56429638",
+        "runner_os": {
+          "os": "linux",
+          "architecture": "x86_64",
+          "distribution": "ubuntu",
+          "version": "24.04",
+          "native": true,
+          "execution_environment": "native",
+          "supported": true,
+          "reason": "supported"
+        },
+        "package_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "index_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+        "installed_payload_files": 963,
+        "discovered_examples": 204,
+        "arduino_cli_version": "1.5.1",
+        "toolchain_bundle_id": "197d1ad490",
+        "blink_elf_arm_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "blink_hex_file_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "blink_normalized_hex_sha256": "9013ed06be702a6d5e1b41eb1ea31d59b0849ef37b71891a9141cb7a2ca6883c",
+        "started_utc": "2026-12-04T15:19:03.166059+00:00",
+        "finished_utc": "2026-12-04T15:22:51.801284+00:00"
+      },
+      {
+        "platform": "macos-arm64",
+        "status": "PASS",
+        "job_id": 145145395673,
+        "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47363042339/job/145145395673",
+        "artifact_id": 15855677937,
+        "artifact_sha256": "b1dcd39c13b205fd43b22280f75e1858c8993cff6c2e7f390163334d6643388f",
+        "runner_os": {
+          "os": "macos",
+          "architecture": "arm64",
+          "distribution": "macos",
+          "version": "26.7.2",
+          "native": true,
+          "execution_environment": "native",
+          "supported": true,
+          "reason": "supported"
+        },
+        "package_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "index_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+        "installed_payload_files": 963,
+        "discovered_examples": 204,
+        "arduino_cli_version": "1.5.1",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "blink_elf_arm_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "blink_hex_file_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "blink_normalized_hex_sha256": "9013ed06be702a6d5e1b41eb1ea31d59b0849ef37b71891a9141cb7a2ca6883c",
+        "started_utc": "2026-12-04T15:19:30.085842+00:00",
+        "finished_utc": "2026-12-04T15:24:17.300627+00:00"
+      },
+      {
+        "platform": "windows-x86_64",
+        "status": "PASS",
+        "job_id": 145145395794,
+        "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47363042339/job/145145395794",
+        "artifact_id": 15856628114,
+        "artifact_sha256": "ca92199e7ac3354d8059eea630b4fd1829c1a662af86fd6a5133c7fe1558932d",
+        "runner_os": {
+          "os": "windows",
+          "architecture": "x86_64",
+          "distribution": "windows",
+          "version": "2025Server",
+          "native": true,
+          "execution_environment": "native",
+          "supported": true,
+          "reason": "supported"
+        },
+        "package_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "index_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+        "installed_payload_files": 963,
+        "discovered_examples": 204,
+        "arduino_cli_version": "1.5.1",
+        "toolchain_bundle_id": "5f5ef0cea0",
+        "blink_elf_arm_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "blink_hex_file_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "blink_normalized_hex_sha256": "9013ed06be702a6d5e1b41eb1ea31d59b0849ef37b71891a9141cb7a2ca6883c",
+        "started_utc": "2026-12-04T15:19:32.245022+00:00",
+        "finished_utc": "2026-12-04T15:29:38.985069+00:00"
+      }
+    ],
+    "archive_and_index_and_sidecars_match_across_runners": true,
+    "arm_elf_load_image_matches_across_runners": true,
+    "normalized_blink_hex_matches_across_runners": true,
+    "raw_blink_hex_matches_local_mac_and_physical_rc1": true,
+    "scope": "One installed Blink build and discovery of all 204 examples per runner; USB runtime and full example builds are covered by their separate SDK-W05 receipts."
+  },
+  "stable_candidate_mac_lifecycle": {
+    "status": "PASS",
+    "host": "macOS 27.2.1 (26B131) arm64",
+    "arduino_cli": {
+      "version": "1.5.1",
+      "commit": "01f3d4f2b",
+      "executable_sha256": "29bb1cdb3646be8f924f474816c50b66541ee9090a309a1c78d917aff9ab2549"
+    },
+    "steps": [
+      {
+        "name": "cli-version",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "index-update",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "install-rc1-clean",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "upgrade-to-stable-candidate",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "same-version-install",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "remove-candidate",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "reinstall-candidate",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "initial-runtime",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "installed-sdk-verify",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "compile-Blink",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "compile-BoardInfo",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "compile-SerialEcho",
+        "status": "PASS",
+        "error_type": null
+      }
+    ],
+    "installed_rc1": {
+      "source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
+      "version": "0.7.0-rc.1",
+      "verified_archive_files": 963,
+      "git_checkout_used_as_installation": false
+    },
+    "installed_candidate": {
+      "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+      "version": "0.7.0",
+      "verified_archive_files": 963,
+      "git_checkout_used_as_installation": false
+    },
+    "candidate_removed_and_reinstalled": true,
+    "user_data_preserved": true,
+    "live_arduino_ready_marker_preserved": true,
+    "ready_identity": {
+      "status": "ready",
+      "platform_key": "macos-arm64",
+      "ncs_version": "v3.4.2",
+      "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+      "toolchain_bundle_id": "fa36dcc52a",
+      "toolchain_root": "/opt/nordic/ncs/toolchains/fa36dcc52a",
+      "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+      "SDK_archive_extracted": false
+    },
+    "isolated_ready_sha256": "4f6a10f46e002c71d3f922e92ce9d6c3484784904bf3b40bb784b267632ba1ac",
+    "managed_runtime": {
+      "version": "3.12.16",
+      "isolated": 1
+    },
+    "example_count": 204,
+    "builds": {
+      "Blink": {
+        "status": "PASS",
+        "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "elf_sha256": "5bd9e8af181216b8274d6162acac2a71390aecb1ffec9406a9b1aeff28203fef",
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "product_identity": {
+          "package_version": "0.7.0",
+          "source_version": "0.7.0"
+        },
+        "rc1_runtime_hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "exact_runtime_hex_match": true
+      },
+      "BoardInfo": {
+        "status": "PASS",
+        "hex_sha256": "a99021aff160497cc30760171e127fe5db8f1760771950e14897ead056ee162d",
+        "elf_sha256": "0ff09585831fb53fc08922823d4a966f26347424de435ca718a72ecb4c19a436",
+        "elf_load_sha256": "1a32273e2eed1da9db77337a0f7d53c2dc517a0a664a576d896696307d32962f",
+        "product_identity": {
+          "package_version": "0.7.0",
+          "source_version": "0.7.0"
+        },
+        "core_version_in_elf": "0.7.0"
+      },
+      "SerialEcho": {
+        "status": "PASS",
+        "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "elf_sha256": "3ab560b3665861686ad44eb03cde536605a5fd8909bb0b8d8a98e2bf80194515",
+        "elf_load_sha256": "ac8770e970bd44564b1ffadd14aaaf5e6381c48be452e3481aa7051046d43e32",
+        "product_identity": {
+          "package_version": "0.7.0",
+          "source_version": "0.7.0"
+        },
+        "rc1_runtime_hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "exact_runtime_hex_match": true
+      }
+    },
+    "hardware_operations": 0
+  },
+  "mac_lifecycle_full_evidence_sha256": "4c1fbfaae2f385d321d36b9e7a891f1de89905e7ffc604a4696113ed3bdfc64b",
+  "stable_candidate_mac_direct_upgrade": {
+    "status": "PASS",
+    "host": "macOS 27.2.1 (26B131) arm64",
+    "previous_source": "0a63c501ccd0d2e26298f1ad98a81a99cddc565f",
+    "previous_sha256": "574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a",
+    "installed_previous": {
+      "source_revision": "0a63c501ccd0d2e26298f1ad98a81a99cddc565f",
+      "version": "0.6.0",
+      "verified_archive_files": 960,
+      "git_checkout_used_as_installation": false
+    },
+    "installed_candidate": {
+      "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+      "version": "0.7.0",
+      "verified_archive_files": 963,
+      "git_checkout_used_as_installation": false
+    },
+    "ready_identity": {
+      "status": "ready",
+      "platform_key": "macos-arm64",
+      "ncs_version": "v3.4.2",
+      "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+      "toolchain_bundle_id": "fa36dcc52a",
+      "toolchain_root": "/opt/nordic/ncs/toolchains/fa36dcc52a",
+      "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+      "SDK_archive_extracted": false
+    },
+    "user_data_preserved": true,
+    "public_v060_sdk_preserved": true,
+    "live_ready_markers_preserved": true,
+    "hardware_operations": 0,
+    "steps": [
+      {
+        "name": "cli-version",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "index-update",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "install-public-v060-clean",
+        "status": "PASS",
+        "error_type": null
+      },
+      {
+        "name": "upgrade-v060-to-v070-candidate",
+        "status": "PASS",
+        "error_type": null
+      }
+    ],
+    "isolated_ready_sha256": "2cb3f64cfabc346861aa4b1a6f68a45b9f85661675cb5db7662845abd1286324",
+    "full_evidence_sha256": "29059909225c3e0bb975fad7ff0147b5bf00c585dad5d5a8717aa11aca9f9762"
+  },
+  "source_checks": {
+    "ncs_workspace_lock": "PASS",
+    "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "generated_example_guidance": "PASS",
+    "generated_examples": 204,
+    "local_unit_tests": 52
+  },
+  "first_failed_attempts": [
+    {
+      "stage": "candidate source R05 contract in CI",
+      "source_revision": "34037c7d8344f02aef1baa6b1a79eb091f8b849c",
+      "run_id": 47358628980,
+      "status": "FAIL",
+      "cause": "R05 test fixture still asserted 0.6.0 and its mutation matched only that version.",
+      "recovery": "Updated the release fixture to 0.7.0, preserved the source-versus-package assertions, and reran the three native CI jobs on the exact corrected source."
+    },
+    {
+      "stage": "Windows native verification report upload",
+      "source_revision": "264a4855d1459f5e28eface658572ec3b35635fa",
+      "run_id": 47359739363,
+      "windows_job_id": 145133772160,
+      "status": "FAIL",
+      "windows_package_producer": "PASS",
+      "windows_install_and_blink_smoke": "PASS",
+      "discovered_examples": 204,
+      "cause": "The artifact uploader chose a Windows root that was not a parent of both evidence directories.",
+      "recovery": "Copied only JSON reports and logs into one runner directory before artifact upload and regenerated the candidate from the corrected source."
+    },
+    {
+      "stage": "local archive producer, first attempt",
+      "status": "FAIL",
+      "first_error": "SSL: CERTIFICATE_VERIFY_FAILED",
+      "cause": "The Nordic SDK Python default CA bundle did not verify the server chain on this Mac.",
+      "recovery": "Reran with the macOS trusted certificate bundle /etc/ssl/cert.pem and verified each pinned upstream size and digest."
+    },
+    {
+      "stage": "local lifecycle proof for the initial source",
+      "status": "FAIL",
+      "first_error": "KeyError: 'core_source_version'",
+      "cause": "W06 scratch receipt code read the wrong key after the Blink build. The actual manifest carries source_version.",
+      "recovery": "Read the actual manifest key and repeated the complete lifecycle on the regenerated, corrected-source candidate."
+    }
+  ],
+  "publication": {
+    "status": "AWAITING_SEPARATE_USER_APPROVAL",
+    "public_stable": "v0.6.0",
+    "stable_index_publication": "NOT RUN",
+    "public_release_or_tag_created": false,
+    "public_installation": "NOT RUN",
+    "draft_plan_sha256": "69a02b17856c81831fdb551c1043aca1e4a3c9492c6880a318a055cc899dad95"
+  }
+}

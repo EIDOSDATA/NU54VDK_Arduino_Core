@@ -4,6 +4,111 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "sdk-w06-v0.7.0-release-candidate",
+      "date": "2026-12-05",
+      "reviewed_parent": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+      "scope": "공개 RC1의 실물 호스트 3/3을 새 지원표에 반영했다. 정식 후보의 source·자산·설치 및 세 OS CI와 공개 전 범위를 검증했다.",
+      "checks": {
+        "markdown_utf8_and_local_links": 570,
+        "local_markdown_links": 6438,
+        "edited_markdown_documents": 14,
+        "markdown_fragment_references_touching_edited_documents": 47,
+        "unresolved_fragments_touching_edited_documents": 0,
+        "receipt": "00_Docs/04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json",
+        "receipt_sha256_utf8_lf": "ebde1fa2ba952f069aaa7c44f77f7afee309a74d4837dba4f62bce689aea6fd4",
+        "result_json_and_runtime_invariants": "PASS",
+        "generated_example_guidance": 204,
+        "local_unit_tests": 52,
+        "git_diff_check": "PASS",
+        "source_candidate": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+        "native_candidate_ci_run_id": 47363042339,
+        "native_candidate_ci": "PASS",
+        "candidate_archive_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "candidate_index_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+        "draft_publication_plan_sha256": "69a02b17856c81831fdb551c1043aca1e4a3c9492c6880a318a055cc899dad95"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "c48baa096a852171031c0c6d7e3f0e8743a97a857bce184c28308545a9897b6e",
+          "bytes_utf8_lf": 53500
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "c26a969ac07b7905492a0472dce146d509213d3d2e29173a1f6c556d16722134",
+          "bytes_utf8_lf": 4122
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/KNOWN_ISSUES.md",
+          "sha256_utf8_lf": "0bd4a497b568d76f6a07523b6a3ce42cbcebf836db7550d94b47d866e56eb0d6",
+          "bytes_utf8_lf": 2207
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/MIGRATION.md",
+          "sha256_utf8_lf": "f4752e368206e26dcac973f50b376feeef9afb1a7c3708ad920c7d3cfd7f8489",
+          "bytes_utf8_lf": 2293
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/README.md",
+          "sha256_utf8_lf": "c5f304787149e59c84a8bf51dda185ae3bf88641d299229c23cbfc1c95d7ff46",
+          "bytes_utf8_lf": 1375
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md",
+          "sha256_utf8_lf": "562f55bc920669ffdc7b1cacb9adb809d383e7979f320728c5bc50acfc6a12a4",
+          "bytes_utf8_lf": 1950
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/RELEASE_NOTES.md",
+          "sha256_utf8_lf": "8b17a8c5ff1deacbcbf86df8437ff3c952940e5bdb1ebecf1951da0815046a9e",
+          "bytes_utf8_lf": 1298
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md",
+          "sha256_utf8_lf": "86ec7b400984ea93c9736688475d3ad9251f0d01f7839347a1730d1dc2833aeb",
+          "bytes_utf8_lf": 2976
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/TESTING.md",
+          "sha256_utf8_lf": "da80fd9f5d0482c0eca7a4e9b8cbcde5607ca7bec8dbd9434774a8abe1354174",
+          "bytes_utf8_lf": 2442
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "61eec5c6d6295ffab0c4fd648889fbce6de0a1c5712a92c8eb04731a10c36cc9",
+          "bytes_utf8_lf": 5798
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "3e64d1c0f7f56c6fc1b12e1307c7bf12a14822e39dbac0a7867eef5b42e2ce99",
+          "bytes_utf8_lf": 12422
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "5ac879aa7e17c9135f43ff3cbfea174965e003df08228ce09994e4e76642cc5b",
+          "bytes_utf8_lf": 44921
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "361047a2d3249235ed169c4aa95a045f06e7b01604332528b7aaa99df0010dc5",
+          "bytes_utf8_lf": 6308
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "08d1a3023e091e127b5a86d2de835230b1afad97e938af03d6a4150d4b20500d",
+          "bytes_utf8_lf": 5297
+        }
+      ],
+      "public_rc1_physical_hosts": {
+        "windows_x86_64": "PASS",
+        "linux_x86_64": "PASS",
+        "macos_arm64": "PASS"
+      },
+      "public_stable": "v0.6.0",
+      "publication": "AWAITING_SEPARATE_USER_APPROVAL",
+      "next": "00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md"
+    },
+    {
       "id": "sdk-w05-macos-public-rc1-retest",
       "date": "2026-12-04",
       "reviewed_parent": "a746e0c05860c19540708a851cb9bf9f6a776590",

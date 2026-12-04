@@ -15,6 +15,8 @@ nRF54L15 애플리케이션 코어(CPUAPP)에서 Arduino 스케치를 빌드하�
 Nordic DK 3대로 SDK-W04 실기 23개를 통과했습니다. 공개 RC1은 Windows 11, Ubuntu 26.04.1, macOS 27.2.1의 실물 호스트 3/3에서 설치, IDE 메뉴, Blink 업로드와 LED0 전이, SerialEcho, 하드웨어 중단점과 실행 재개를 확인했습니다. [Windows 실기 기록](<00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<00_Docs/04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<00_Docs/04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>)
 <!-- sdk-w04-release-end -->
 
+정식 후보의 지원표, 버전 전환 안내와 배포 검증 결과를 확인할 수 있습니다. 현재 공개 stable은 v0.6.0입니다. [v0.7.0 릴리스 문서](00_Docs/05_릴리스/v0.7.0/README.md)
+
 ## 빠른 시작
 
 아래 절차는 정식 v0.6.0 기준입니다. 라이브러리 24개, 예제 204개와 빌드 레시피 29개를 포함합니다. [OS별 지원표](00_Docs/05_릴리스/v0.6.0/SUPPORT_MATRIX.md)

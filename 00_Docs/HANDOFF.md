@@ -9,11 +9,13 @@
 | SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
 | SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) | 완료 |
 | SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11·Ubuntu 26.04.1·macOS 27.2.1 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) | 실물 호스트 3/3 완료 |
-| SDK-W06 | 다음 단계 | 지원표와 릴리스 문서 마감, 정식 배포 승인 |
+| SDK-W06 | 지원표와 릴리스 문서, 정식 후보 소스와 배포 자산 검증 및 세 OS 설치·Blink 빌드 통과. [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) | 정식 공개 승인 대기 |
 
 ## v0.7.0 재개 순서
 
-SDK-W01~W05를 마쳤다. 다음 단계에서 지원표와 정식 소스 및 배포 자산을 검토하고 정식 공개 승인을 받는다. [SDK-W06](TODO_v0.7.0.md#sdk-w06--문서원장마감과-별도-공개-승인)
+정식 후보 소스는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`다. 검증 결과와 자산 해시를 확인한 뒤 정식 태그, GitHub Release 및 stable 인덱스 게시를 승인받는다. [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
+
+v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 
 ## 개발 환경과 결과 기록
 
