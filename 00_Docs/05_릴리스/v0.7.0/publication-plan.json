@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "status": "DRAFT_REQUIRES_SEPARATE_USER_APPROVAL",
+  "version": "0.7.0",
+  "candidate_source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "artifact_channel": "stable",
+  "release_tag": "v0.7.0",
+  "release_assets": [
+    {
+      "name": "nucode-nu54dk-zephyr-0.7.0.CHECKSUMS.sha256",
+      "size": 547,
+      "sha256": "35a89c4cff59ade569dfca8c067a5911d66a228373a69e5d0fde318bb7ae930d",
+      "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.CHECKSUMS.sha256"
+    },
+    {
+      "name": "nucode-nu54dk-zephyr-0.7.0.THIRD_PARTY_NOTICES.md",
+      "size": 2712,
+      "sha256": "9e7d30121ad2b90605865a27a37250a2539e76f528204edc1b18f3dc125e91ee",
+      "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "name": "nucode-nu54dk-zephyr-0.7.0.license-inventory.json",
+      "size": 54192,
+      "sha256": "a0bd2fe09590db11431fbc4424b4cbeaee11f2c03c388ebb68a2be8fe64b1609",
+      "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.license-inventory.json"
+    },
+    {
+      "name": "nucode-nu54dk-zephyr-0.7.0.release-manifest.json",
+      "size": 420248,
+      "sha256": "3ebf1e7d44732b0c9f2125ef5f5d7acfc7b3cc4c53b8ceae643852a6a12ec150",
+      "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.release-manifest.json"
+    },
+    {
+      "name": "nucode-nu54dk-zephyr-0.7.0.spdx.json",
+      "size": 741607,
+      "sha256": "a4e318650634912c4c9e69d33f8d1eae64a49c6e4561529da2186dd0e08d20fa",
+      "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.spdx.json"
+    },
+    {
+      "name": "nucode-nu54dk-zephyr-0.7.0.zip",
+      "size": 13062054,
+      "sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+      "release_asset_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip"
+    }
+  ],
+  "existing_runtime_assets_reused": [
+    {
+      "name": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+      "size": 30937948,
+      "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+      "published_bytes_match_regenerated": true
+    },
+    {
+      "name": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+      "size": 22300814,
+      "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+      "published_bytes_match_regenerated": true
+    },
+    {
+      "name": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+      "size": 18977684,
+      "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+      "published_bytes_match_regenerated": true
+    }
+  ],
+  "stable_index": {
+    "path": "package_nucode_nu54dk_index.json",
+    "new_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+    "new_size": 2982,
+    "target_branch": "main",
+    "current_main_sha": "aaa907130af4b14106ba0e0d91f063ce26ae3a3b",
+    "current_sha256": "ead3b2e3a38a882d89b681fd247065a602f4e101c9b538fbc6a4269afaad4efc",
+    "current_version": "0.6.0",
+    "publication_order": "Verify all public Core assets by size and SHA-256 before updating the stable index."
+  },
+  "legal_review_status": "required-before-final-public-release",
+  "release_notes_path": "00_Docs/05_릴리스/v0.7.0/RELEASE_NOTES.md",
+  "release_notes_sha256": "8b17a8c5ff1deacbcbf86df8437ff3c952940e5bdb1ebecf1951da0815046a9e"
+}
