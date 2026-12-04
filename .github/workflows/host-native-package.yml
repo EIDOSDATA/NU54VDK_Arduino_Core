@@ -2,7 +2,7 @@ name: HOST Native Boards Manager Package
 
 on:
   push:
-    branches: [Dev-0.6.0-M33]
+    branches: [Dev-0.6.0-M33, Dev-0.7.0]
     paths:
       - '.github/workflows/host-native-package.yml'
       - 'packaging/boards-manager/**'
@@ -26,7 +26,7 @@ on:
       version:
         description: Private validation version; does not publish a release or index
         type: choice
-        options: ['0.6.0-host.1', '0.6.0-rc.1', '0.6.0', '0.7.0-rc.1']
+        options: ['0.6.0-host.1', '0.6.0-rc.1', '0.6.0', '0.7.0-rc.1', '0.7.0']
         default: '0.6.0'
       full_examples:
         description: Explicit full regression after reviewed firmware, SDK or compiler impact
@@ -47,7 +47,64 @@ env:
   HOST_PACKAGE_VERSION: ${{ inputs.version || '0.6.0' }}
 
 jobs:
+
+  stable_candidate:
+    name: v0.7.0 local package and smoke (${{ matrix.platform }})
+    if: inputs.version == '0.7.0' || (github.event_name == 'push' && github.ref_name == 'Dev-0.7.0')
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: windows-x86_64
+            runner: windows-2025
+            root: D:/n7
+          - platform: linux-x86_64
+            runner: ubuntu-24.04
+            root: /tmp/n7
+          - platform: macos-arm64
+            runner: macos-26
+            root: /tmp/n7
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+          fetch-depth: 0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: 3.12.10
+      - name: Run package and source-identity contracts
+        run: python -B -m unittest -v tests.host.test_host_native_package tests.host.test_host_native_consumer tests.host.test_host_installed_platform tests.host.test_r05_identity
+      - name: Build and validate the exact stable candidate on this runner
+        shell: bash
+        run: python -B tools/ci/host_native_package.py --source "${{ github.sha }}" --version 0.7.0 --output "${{ runner.temp }}/n7-producer"
+      - name: Restore checksum-verified upstream downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ matrix.root }}/state/downloads
+          key: host-native-download-v1-${{ matrix.platform }}-${{ hashFiles('tools/nu54-prerequisites/platform-pins-3.4.2.json') }}
+      - name: Prepare the required macOS SDK directory
+        if: runner.os == 'macOS'
+        shell: bash
+        run: sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/nordic/ncs
+      - name: Install through the local index and compile the installed Blink
+        shell: bash
+        run: python -B tools/ci/host_native_package_consumer.py --producer "${{ runner.temp }}/n7-producer" --source "${{ github.sha }}" --version 0.7.0 --work-root "${{ matrix.root }}" --mode smoke --jobs 1
+      - name: Preserve verification reports
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: sdk-w06-stable-smoke-${{ matrix.platform }}-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/n7-producer/producer.json
+            ${{ matrix.root }}/reports/**
+            ${{ matrix.root }}/logs/**
+          if-no-files-found: warn
+          retention-days: 14
+
   producer:
+    if: inputs.version != '0.7.0' && (github.event_name != 'push' || github.ref_name != 'Dev-0.7.0')
     name: Exact reproducible private package
     runs-on: ubuntu-24.04
     timeout-minutes: 30
