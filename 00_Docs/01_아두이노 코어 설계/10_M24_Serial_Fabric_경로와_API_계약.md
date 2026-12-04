@@ -227,9 +227,9 @@ checksum, stable singleton, 가짜 alias, lifecycle·errata, profile/stable 경�
 
 ## 11. 근거
 
-- [board-schematic](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/NU54-DK%20Schematic.pdf) — SHA-256 `7e959be6d8db5d31c55366bd118093727062588770772b226117dd3826798466` (`raw`)
-- [board-pinctrl](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/boards/nucode/nu54dk/nu54dk-pinctrl.dtsi) — SHA-256 `5ec7648319b0941753486e6895f2615c4a9728cd5256b0a27086a793cffc48e7` (`lf-normalized`)
-- [board-common-dts](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/boards/nucode/nu54dk/nu54dk_cpuapp_common.dtsi) — SHA-256 `bfb90dd8dad909a3e30d57043aa03b1aa9d4b1d7cf064430af1b542b6743c9c2` (`lf-normalized`)
+- [board-schematic](../../board_package/NU54DK_Zephyr_DTS/NU54-DK%20Schematic.pdf) — SHA-256 `7e959be6d8db5d31c55366bd118093727062588770772b226117dd3826798466` (`raw`)
+- [board-pinctrl](../../board_package/NU54DK_Zephyr_DTS/boards/nucode/nu54dk/nu54dk-pinctrl.dtsi) — SHA-256 `5ec7648319b0941753486e6895f2615c4a9728cd5256b0a27086a793cffc48e7` (`lf-normalized`)
+- [board-common-dts](../../board_package/NU54DK_Zephyr_DTS/boards/nucode/nu54dk/nu54dk_cpuapp_common.dtsi) — SHA-256 `bfb90dd8dad909a3e30d57043aa03b1aa9d4b1d7cf064430af1b542b6743c9c2` (`lf-normalized`)
 - [variant-pin-policy](../../dts/nucode/nu54dk-arduino-pins.dtsi) — SHA-256 `2f2b6add061b0c9c51c75e7790784155110ce5e9c88ababdd0fbd807a2b29a35` (`lf-normalized`)
 - [runtime-dts](../../dts/nucode/nu54dk-arduino-runtime.dtsi) — SHA-256 `77fc0a2e9cb99cb630f82950b3b7bbfceee57c68023dd0cf19ee5f9c92d9620e` (`lf-normalized`)
 - [nordic-uarte](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/uarte.html-topic)
