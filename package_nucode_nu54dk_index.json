@@ -10,19 +10,22 @@
       "platforms": [
         {
           "architecture": "zephyr",
-          "archiveFileName": "nucode-nu54dk-zephyr-0.6.0.zip",
+          "archiveFileName": "nucode-nu54dk-zephyr-0.7.0.zip",
           "boards": [
             {
-              "name": "NU54DK (nRF54L15, Zephyr)"
+              "name": "NU54VDK (nRF54L15, Zephyr)"
+            },
+            {
+              "name": "Nordic nRF54L15 DK"
             }
           ],
           "category": "Contributed",
-          "checksum": "SHA-256:574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a",
+          "checksum": "SHA-256:d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
           "help": {
-            "online": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/v0.6.0"
+            "online": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/v0.7.0"
           },
-          "name": "NUCODE NU54DK Zephyr Boards",
-          "size": "12999042",
+          "name": "NUCODE NU54VDK Zephyr Boards",
+          "size": "13062054",
           "toolsDependencies": [
             {
               "name": "nu54-python",
@@ -30,8 +33,8 @@
               "version": "3.12.16-20261026.nu54.1"
             }
           ],
-          "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.6.0/nucode-nu54dk-zephyr-0.6.0.zip",
-          "version": "0.6.0"
+          "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip",
+          "version": "0.7.0"
         }
       ],
       "tools": [
