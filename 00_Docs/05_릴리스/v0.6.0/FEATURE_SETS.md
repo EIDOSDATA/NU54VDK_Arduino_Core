@@ -1,5 +1,7 @@
 # Arduino IDE에서 Feature set 고르기
 
+> 이 문서는 v0.6.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
 `Tools > Board`에서 **NU54DK (nRF54L15, Zephyr)**를 고르면 `Tools > Feature set` 메뉴가 나타납니다. 여기서 스케치를 빌드할 때 사용할 주변장치, 무선 기능, 핀 구성을 고릅니다. 처음 LED를 켜거나 직렬 통신을 해 볼 때는 기본값 **Standard peripherals**로 시작하세요. 다른 예제를 열면 스케치 첫 주석의 권장 항목을 선택하고 다시 **Verify**, **Upload**를 누릅니다. [설치 안내](README.md) · [첫 예제 따라 하기](EXAMPLE_WALKTHROUGH.md)
 
 아래는 v0.6.0의 메뉴 순서입니다. 굵은 이름은 IDE에 보이는 글자이고, `standard` 같은 값은 CLI에서 쓰는 `feature_set` 값입니다. 예제 이름을 누르면 실제 스케치가 열립니다. IDE에서는 `File > Examples` 아래의 NUCODE 라이브러리에서 같은 이름을 찾을 수 있습니다. [보드 메뉴 원본](../../../boards.txt) · [전체 예제 색인](../../../libraries/EXAMPLES.md)

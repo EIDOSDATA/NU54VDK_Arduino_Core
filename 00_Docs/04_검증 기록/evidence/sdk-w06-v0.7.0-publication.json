@@ -1,0 +1,169 @@
+{
+  "schema_version": 1,
+  "version": "0.7.0",
+  "status": "PASS",
+  "date_kst": "2026-12-05",
+  "approval": {
+    "owner_confirmed_redistribution_review": true,
+    "owner_approved_final_publication": true,
+    "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "approved_plan_sha256": "69a02b17856c81831fdb551c1043aca1e4a3c9492c6880a318a055cc899dad95"
+  },
+  "release": {
+    "mode": "assets",
+    "started_utc": "2026-12-04T15:42:11.960613+00:00",
+    "status": "PASS",
+    "release_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0",
+    "release_id": 469364905,
+    "source": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "published_at": "2026-12-04T15:42:01Z",
+    "assets": [
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.CHECKSUMS.sha256",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.CHECKSUMS.sha256",
+        "sha256": "35a89c4cff59ade569dfca8c067a5911d66a228373a69e5d0fde318bb7ae930d",
+        "size": 547,
+        "reused": false
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.THIRD_PARTY_NOTICES.md",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.THIRD_PARTY_NOTICES.md",
+        "sha256": "9e7d30121ad2b90605865a27a37250a2539e76f528204edc1b18f3dc125e91ee",
+        "size": 2712,
+        "reused": false
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.license-inventory.json",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.license-inventory.json",
+        "sha256": "a0bd2fe09590db11431fbc4424b4cbeaee11f2c03c388ebb68a2be8fe64b1609",
+        "size": 54192,
+        "reused": false
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.release-manifest.json",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.release-manifest.json",
+        "sha256": "3ebf1e7d44732b0c9f2125ef5f5d7acfc7b3cc4c53b8ceae643852a6a12ec150",
+        "size": 420248,
+        "reused": false
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.spdx.json",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.spdx.json",
+        "sha256": "a4e318650634912c4c9e69d33f8d1eae64a49c6e4561529da2186dd0e08d20fa",
+        "size": 741607,
+        "reused": false
+      },
+      {
+        "name": "nucode-nu54dk-zephyr-0.7.0.zip",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip",
+        "sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "size": 13062054,
+        "reused": false
+      },
+      {
+        "name": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+        "size": 30937948,
+        "reused": true
+      },
+      {
+        "name": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+        "size": 22300814,
+        "reused": true
+      },
+      {
+        "name": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+        "size": 18977684,
+        "reused": true
+      }
+    ],
+    "finished_utc": "2026-12-04T15:42:20.819726+00:00"
+  },
+  "public_stable_index": {
+    "mode": "index",
+    "started_utc": "2026-12-04T15:43:20.422205+00:00",
+    "status": "PASS",
+    "url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json",
+    "sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+    "core_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+    "finished_utc": "2026-12-04T15:43:20.701019+00:00",
+    "commit": "6f49c0ff302631635b57b0df318a317cb4bc2b67"
+  },
+  "publication_workflow": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47367637272",
+  "public_installation": {
+    "upgrade_from": "0.7.0-rc.1",
+    "installation_method": "Arduino IDE bundled CLI, default IDE data, public stable index, empty package download cache",
+    "first_attempt": {
+      "mode": "install",
+      "started_utc": "2026-12-04T15:43:25.063982+00:00",
+      "status": "FAIL",
+      "error": "ValueError('설치 library 발견 결과가 정확히 하나가 아닙니다: EEPROM')",
+      "finished_utc": "2026-12-04T15:43:32.593173+00:00"
+    },
+    "retry": {
+      "started_utc": "2026-12-04T15:44:21.026180+00:00",
+      "status": "PASS",
+      "index": {
+        "url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json",
+        "sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+        "core_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7"
+      },
+      "package_install_log": {
+        "first_attempt": "ide-install-01",
+        "sha256": "e8f842076dc87de810c6e420f070431b14fe7c730537e246a8c1d8eddbe51ecf",
+        "route": "replaced 0.7.0-rc.1 with downloaded public 0.7.0; post-install succeeded"
+      },
+      "first_example_query": {
+        "error": "ValueError('설치 library 발견 결과가 정확히 하나가 아닙니다: EEPROM')",
+        "cause": "The real IDE also has an AVR core providing EEPROM. An unrestricted example query returned both libraries. The retry queried the selected FQBN and checked each library and sketch installation path."
+      },
+      "configuration": "Arduino IDE default data, user, locale and built-in libraries; stable catalog URL only",
+      "download_cache": "empty at installation invocation",
+      "cli": "1.6.0",
+      "ide": "2.3.11",
+      "macos": "27.2.1",
+      "macos_build": "26B131",
+      "architecture": "arm64",
+      "installed": {
+        "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+        "version": "0.7.0",
+        "verified_archive_files": 963,
+        "git_checkout_used_as_installation": false
+      },
+      "core_list_installed": "0.7.0",
+      "library_count": 24,
+      "examples_discovered": 204,
+      "ready_sha256": "2178ebc47bdfe464f17d6ba309c88aa2c86ca71592d0e321ddedd74e5548a1fd",
+      "ncs_version": "v3.4.2",
+      "toolchain_bundle_id": "fa36dcc52a",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "images": {
+        "Blink": {
+          "ELF_sha256": "f8c37d62f133304db7fff99310955ba59cf4e8595c5f28600bf22c10405139b0",
+          "HEX_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+          "matches_validated_candidate_HEX": true
+        },
+        "BoardInfo": {
+          "ELF_sha256": "67e24d8bdfdcf1a74179fe1aae90a2da679a5c15f31a0c7151f747b3795a1e55",
+          "HEX_sha256": "a99021aff160497cc30760171e127fe5db8f1760771950e14897ead056ee162d",
+          "matches_validated_candidate_HEX": true
+        }
+      },
+      "hardware_operations": 0,
+      "finished_utc": "2026-12-04T15:46:27.649053+00:00"
+    },
+    "gui": {
+      "ide": "2.3.11",
+      "view": "Boards Manager",
+      "package": "NUCODE NU54VDK Zephyr Boards",
+      "observed": "0.7.0 installed",
+      "board": "NU54VDK (nRF54L15, Zephyr)",
+      "configured_url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json"
+    }
+  }
+}

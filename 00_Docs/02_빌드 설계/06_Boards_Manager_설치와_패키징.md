@@ -1,6 +1,6 @@
 # v0.5.0 Boards Manager 패키징 기록
 
-이 문서는 v0.5.0 당시 Windows용 패키지와 검증 방법을 기록합니다. 아래 버전 번호와 명령은 이력 재현용입니다. 현재 설치는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md), 패키지 구조는 [다중 Host 패키징 설계](14_native_Boards_Manager_package와_CI.md), 실기 결과는 [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md)에 있습니다.
+이 문서는 v0.5.0 당시 Windows용 패키지와 검증 방법을 기록합니다. 아래 버전 번호와 명령은 이력 재현용입니다. 현재 설치는 [릴리스 안내](../05_릴리스/README.md), 패키지 구조는 [다중 Host 패키징 설계](14_native_Boards_Manager_package와_CI.md), 실기 결과는 [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md)에 있습니다.
 
 ## Stable index와 설치
 

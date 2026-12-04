@@ -1,6 +1,6 @@
 # NU54VDK Arduino API 지원 범위
 
-이 문서는 GPIO, 직렬 통신, 저장소와 BLE 등 **기본 API의 동작과 핀 제약**을 설명합니다. v0.6.0에서 추가한 Bluetooth Mesh, 단독 무선과 공존 구성은 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)에서 메뉴별로 찾을 수 있습니다. 지원 Host와 실행한 시험은 [v0.6.0 지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md)를 확인하세요.
+이 문서는 GPIO, 직렬 통신, 저장소와 BLE 등 **기본 API의 동작과 핀 제약**을 설명합니다. v0.6.0에서 추가한 Bluetooth Mesh, 단독 무선과 공존 구성은 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)에서 메뉴별로 찾을 수 있습니다. 지원 호스트와 SDK 전환 후 실행한 시험은 [v0.7.0 지원표](../05_릴리스/v0.7.0/SUPPORT_MATRIX.md)를 확인하세요.
 
 ## 판정 기준
 

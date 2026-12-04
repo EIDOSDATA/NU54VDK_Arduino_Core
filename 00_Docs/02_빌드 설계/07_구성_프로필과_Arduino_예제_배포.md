@@ -1,6 +1,6 @@
 # 구성 프로필과 Arduino 예제 배포 — 정식 지원과 개발 경로
 
-v0.6.0은 보드 메뉴 12개와 라이브러리 24개의 예제 204개를 제공합니다. IDE에서 고를 이름과 필요한 장비는 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md), 스케치 실행과 결과는 [첫 예제 따라 하기](../05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)에서 확인하세요.
+정식 v0.7.0의 예제는 라이브러리 24개에 나뉜 204개다. **File > Examples > NUCODE NU54VDK**에서 첫 Blink를 열고, 다른 예제는 예제별 안내에 지정된 Feature set과 준비물을 확인한다. [설치와 보드 선택](../05_릴리스/v0.7.0/README.md), [전체 예제 안내](../../libraries/EXAMPLES.md)
 
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는

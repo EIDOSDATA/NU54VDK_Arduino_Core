@@ -1,6 +1,7 @@
 # Nordic prerequisite 설치 계약
 
-v0.6.0의 SDK는 NCS 3.4.0입니다. OS별 도구와 체크섬은 [고정 설치 안내](<../../00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>)와 [설치 입력](platform-pins.json)에서 확인합니다. Mac은 ARM64 bundle `ccc010f809`와 `/opt/nordic/ncs`를 사용합니다. [v0.6.0 지원표](<../../00_Docs/05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
+정식 v0.7.0은 NCS 3.4.2를 사용합니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](<../../00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [설치 입력](platform-pins-3.4.2.json)
+
 새 공통 설치기는 SDK archive를 안전하게 추출하고 원형 VERSION을 바꾸지 않은 채 명시 version으로 등록한다.
 읽기 전용 `host-doctor.py`는 시스템 의존 패키지와 비식별 serial·선택적 CMSIS-DAP 열거 결과를 기록한다.
 처음 실패·원인·교정 검증은 [312번](<../../00_Docs/04_검증 기록/312_HOST_W04_최초_CI_실패와_교정_검증.md>)을 따른다.
@@ -13,9 +14,9 @@ v0.6.0의 SDK는 NCS 3.4.0입니다. OS별 도구와 체크섬은 [고정 설치
 
 Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 `nordic.py install`을 실행합니다. 기본 SDK 경로는 `%USERPROFILE%\ncs`입니다. 설치기가 SDK와 도구 검증을 끝내면 현재 계정의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`에 결과를 기록합니다. 파일이 없을 때 실행할 PowerShell 명령은 [Windows SDK 설치 복구](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md#windows-sdk-설치-복구)에 있습니다.
 
-## 공개 0.7.0-rc.1 설치본
+## 정식 v0.7.0 및 공개 RC1 설치본
 
-Boards Manager에서 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 설치 확인](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+Boards Manager에서 `0.7.0` 또는 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 설치 확인](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 ## 소스 checkout의 Windows PowerShell 설치기 (3.4.0)
 
@@ -57,7 +58,7 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
   검증하지 않은 환경을 `ready`로 승인하지 않는다.
 - 아래 수동 `verify-nordic.ps1` 검증은 실패 시 기존대로 stderr와 실패 종료 code를 반환한다.
 
-이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [v0.6.0 설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>)에서 확인한다. 지원 종료된 이전 package와
+이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [릴리스 안내](<../../00_Docs/05_릴리스/README.md>)에서 확인한다. 지원 종료된 이전 package와
 사용자 설치본을 교체하지 않으며, 이전 설치에 변경이 자동 적용됐다고 보지 않는다.
 
 ## Windows 소스 설치 수동 검증

@@ -15,7 +15,7 @@
 
 아래 메뉴와 사용자 출력은 stable `v0.5.0` 구현 기준이다. 이전 stable `v0.4.1`의 profile 세 개와
 v0.5.0의 adaptive·DFU·Audio I/O 선택은 [프로필 계약](07_구성_프로필과_Arduino_예제_배포.md)에서
-구분한다. 현재 IDE의 메뉴와 실행 절차는 [v0.6.0 Feature set](../05_릴리스/v0.6.0/FEATURE_SETS.md)과 [예제 따라 하기](../05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)에서 확인한다.
+구분한다. 현재 IDE에서 사용할 보드·프로브 설정과 첫 업로드 순서는 [정식판 안내](../05_릴리스/v0.7.0/README.md)에 있다.
 
 ## 1. 사용자에게 보이는 흐름
 

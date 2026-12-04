@@ -210,7 +210,7 @@ exact JSON이 판정을 소유한다. 이 v0.6.0 개발 결과를 v0.5.0 당시�
 실행하지 않았으며, 기존 source의 검증 결과를 이 변경의 PASS로 사용하지 않는다.
 
 이 절의 미실행·후보 표기는 **2026-10-29 작성 시점의 상태**다. 이후의 적용 source와 시험·최종 판정은
-[현행 M33 인계](../M33_HANDOFF.md), [M33 TODO](../TODO_M33.md),
+[M33 당시 인계](../M33_HANDOFF.md), [M33 TODO](../TODO_M33.md),
 [번호별 검증 기록](<../04_검증 기록/README.md>)이 소유한다.
 
 Nordic의 [NCSDK-30959 알려진 문제](https://github.com/nrfconnect/sdk-nrf/blob/bc4fe62c3a30b541691e5752b659d5e86d16b4c9/doc/nrf/releases_and_maturity/known_issues.rst#L479-L484)는

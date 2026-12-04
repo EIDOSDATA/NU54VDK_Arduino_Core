@@ -10,6 +10,7 @@
 | 공개 RC1의 Windows 11 실기 | [기본 Arduino 프로필 설치, IDE 메뉴, J-Link, UART, 하드웨어 중단점](evidence/sdk-w05-windows-public-rc1-runtime.json) |
 | 공개 RC1의 Ubuntu 26.04.1 LTS x86_64 실기 | PASS. [Boards Manager 갱신, IDE 메뉴, Blink LED, 하드웨어 중단점과 재개, SerialEcho 6/6 및 재시도](evidence/sdk-w05-linux-public-rc1-runtime.json), [Linux 검증 절차](<../02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
 | 공개 RC1의 macOS 27.2.1 arm64 실기 | PASS. 공개 RC1 갱신과 IDE 메뉴를 확인했다. 같은 Blink HEX로 J-Link 업로드를 재시험해 LED0 GPIO 전이, GDB 하드웨어 중단점과 재개, SerialEcho 6/6을 통과했다. [실기 기록](evidence/sdk-w05-macos-public-rc1-runtime.json) |
+| v0.7.0 정식 공개 | [태그, 공개 다운로드 9/9, stable 인덱스 및 Mac 설치](evidence/sdk-w06-v0.7.0-publication.json) |
 | v0.7.0 정식 후보 | [소스, 패키지, 설치 및 공개 전 검증](evidence/sdk-w06-v0.7.0-release-candidate.json), [배포 체크리스트](../05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) |
 | 초기 비공개 설치 후보 | [세 OS의 예제 빌드와 이미지 비교](evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json), [Windows 갱신과 재설치](evidence/sdk-w05-windows-candidate-lifecycle.json) |
 
@@ -17,105 +18,24 @@
 Nordic nRF54L15 DK 3대의 W04 실기 23개가 완료되었다. 운영 확인과 재시도 이력은 [실기 원장](evidence/sdk-w04-nrf54l15dk-runtime.json)과 [원본별 해시 및 UART 기록](evidence/sdk-w04-nrf54l15dk-evidence.zip)에 있다. [W05 실제 호스트 검증](../TODO_v0.7.0.md#sdk-w05-package)
 <!-- sdk-w04-index-end -->
 
-## v0.6.0 및 이전 버전
-
-- [343. v0.6.0 Ubuntu USB와 업로드 잠금 권한](<343_v0.6.0_Ubuntu_USB와_업로드_잠금_권한.md>)
-- [342. v0.6.0 Windows SWD 오류와 Blink Upload](<342_v0.6.0_Windows_SWD_오류와_Blink_Upload.md>)
-- [341. v0.6.0 Windows SDK 복구와 Blink Verify](<341_v0.6.0_Windows_SDK_복구와_Blink_Verify.md>)
-- [340. v0.6.0 게시와 공개 설치 검증](<340_v0.6.0_정식_게시와_공개_설치_검증.md>)
-- [339. v0.6.0 최종 후보와 배포 자산 준비](<339_HOST_W08_v0.6.0_최종_후보와_배포_자산_준비.md>)
-- [338. macOS 27 일반 IDE Upload 수정과 Blink 확인](<338_HOST_W07_macOS_27_Arduino_IDE_Upload_교정.md>)
-- [337. macOS 27 USB, UART 재연결, IDE Verify](<337_HOST_W07_C11_macOS_27_실기_검증과_마감.md>)
-- [336. macOS 26 USB 재연결과 IDE Verify](<336_HOST_W07_C11_macOS_26_실기_검증과_재연결.md>)
-- [335. macOS 26 SDK 설치와 대표 빌드](<335_HOST_W07_C11_macOS_26_SDK_설치와_대표_빌드.md>)
-- [334. macOS 26 첫 시도 및 Gatekeeper 차단](<334_HOST_W07_C11_macOS_26_실기_시작과_Gatekeeper_차단.md>)
-- [333 — Mac 재개 문서·작업지시문·전달 자료](333_Mac_재개_문서와_전달_자료.md)
-- [332 — HOST-W08 문서·지원표 선행 정리와 릴리스 잔여](332_HOST_W08_문서_지원표_선행_정리.md)
-- [331 — C11 macOS 실행기 교정과26·27 호환성](331_HOST_W07_C11_macOS_26_27_호환성.md)
-- [330 — C6~C10 WSL2 검증·C10 재연결/IDE PASS·Ubuntu24 기준/26 호환성](330_HOST_W07_C6_WSL2_지원과_Ubuntu24.04_검증.md)
-- [329 — v0.6.0 OS 지원 범위와 Windows 11 진행](329_M33_W07_v0.6.0_OS_지원_범위와_Windows11_진행.md)
-- [328 — C5 필수 자동 검증과 사용자 OS gate](328_HOST_W07_C5_필수_자동검증과_사용자_OS_gate.md)
-- [327 — C4 실기 통과와 C5 거부 검증 예산 교정](327_HOST_W07_C4_실기_통과와_C5_거부_검증_예산_교정.md)
-- [326 — C3 전체 빌드와 C4 NUS 소유권 교정](326_HOST_W07_C3_전체빌드와_C4_NUS_소유권_교정.md)
-- [325 — C2 Windows 통과와 C3 probe FW 보호](325_HOST_W07_C2_Windows_통과와_C3_probe_FW_보호.md)
-- [324 — HOST-W07 C1 Windows 진입점 FAIL과 C2 교정](324_HOST_W07_C1_Windows_진입점_FAIL과_C2_교정.md)
-- [323 — HOST-W07 도구 통합과 RC1 검증 착수](323_HOST_W07_도구_통합과_RC1_검증_착수.md)
-- [322 — HOST-W06 H12 native 전체 검증 마감과 W07 준비](322_HOST_W06_H12_native_전체_검증_마감과_W07_준비.md)
-- [321 — HOST-W06 H11 Windows·macOS 통과와 Linux source 진단](321_HOST_W06_H11_Windows_macOS_통과와_Linux_source_진단.md)
-- [320 — HOST-W06 H10 POSIX Blink 통과와 Windows mode 교정](320_HOST_W06_H10_POSIX_Blink_통과와_Windows_mode_교정.md)
-- [319 — HOST-W06 H9 Kconfig 경로 원인과 native 교정](319_HOST_W06_H9_Kconfig_경로_원인과_native_교정.md)
-- [318 — HOST-W06 H8 설치 통과와 SDK Git 전달 교정](318_HOST_W06_H8_설치_통과와_SDK_Git_전달_교정.md)
-- [317 — HOST-W06 H6 설치 FAIL 원인과 교정](317_HOST_W06_H6_설치_FAIL_원인과_교정.md)
-- [316 — HOST-W06 native package 구현과 검증 착수](316_HOST_W06_native_package_구현과_검증_착수.md)
-
-위 목록은 최신 번호순입니다. 현재 설치는 [v0.6.0 안내](<../05_릴리스/v0.6.0/README.md>), OS별 검증 결과는 [지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)에서 확인하세요. 번호가 붙은 원본에는 시험 당시의 소스, 조건, 실패 및 후속 교정 근거가 남아 있습니다. [원본 증거](evidence/)
-
-<a id="최근-완료재개-기록"></a>
-
-## 최종 결과부터 확인하기
-
-| 확인할 내용 | 최종 근거 |
-| --- | --- |
-| M33-W06 S19 사용자 수락 마감 | [310번](310_M33_W06_사용자_수락_마감_완료.md) · [311번 명시 수락 정정](311_M33_W06_명시_수락_정정과_HOST_W04_착수.md) — 실제 PASS 46 + 승인 #29·40·44, 원형 soak 1,800초·risk7·qualification3, strict 예외 보존 |
-| M33-W06 S16 독립17개·#18 RRAM 초기화 교정 | [309번](309_M33_W06_DFU_RRAM_초기화_교정과_증거_범위.md) — 최초 FAIL 보존, 관련157·교정 실기87.13초, Host654·소스별 증거 경계 |
-| M33-W06 S15 #1 FAIL·READY 판정 교정·독립 마감 | [308번](308_M33_W06_READY_판정_불일치_교정과_독립_마감_재개.md) — 원본 FAIL·안전종료·관련112 PASS, 당시 Host652 계약 |
-| M33-W06 연속검증 판단 정정·J-Link 경로·현행 1~7 | [307번](307_M33_W06_연속검증_판단_정정과_마감_계획.md) — 독립 증거 인정과 source/원본 조건 구분 |
-| M33-W06 개발 49개 완료·최종 빌드 중단 | [306번](306_M33_W06_개발_49개_완료와_최종_빌드_중단_인계.md) — 개발 49/49와 단일 source 최종 gate 구분, `c6fc5764…` 빌드 중단 지점·남은 분모 |
-| M33-W06 실패별 집중 수정 전환·문서 감사 | [305번](305_M33_W06_집중_수정_정책과_문서_전수_정리.md) — 원본 조사·미실행 범위 구분, 문서 정리, W06 미완료 |
-| M33-W06 현행 결과 | [M33 인계](../M33_HANDOFF.md) · [310번](310_M33_W06_사용자_수락_마감_완료.md) · [311번](311_M33_W06_명시_수락_정정과_HOST_W04_착수.md) — 사용자 수락 마감과 승인 시점 정정, 원형 strict 기술 완료와 구분 |
-| M33-W06 10월 7일 실행 정리·문서 감사 | [304번](304_M33_W06_실행_정리와_문서_전수_검토.md) — 당시 중단·설계 준비 기록 보존 |
-| M33-W06 기존 checkpoint 개선·실패 교정 이력 | [303번](303_M33_W06_재실행_최소화와_checkpoint_개선_계획.md) — 전송 계층·append-only attempt·경로·cache·orphan GATT·UART 경계의 당시 근거 |
-| M33-W06 중단 기록·로컬 정리 후 인계 | [302번](302_M33_W06_빌드_통과와_runtime_중단_인계.md) — 6867의 과거 build/Host·halt FAIL 보존, §7에 로컬 자료 유실·94bb halt 수정/Actions·단일 처리 반영; 현재 절차는 [M33 인계](../M33_HANDOFF.md) |
-| M32 완료 후 문서 정비·main squash 통합 | [295번 기록](295_M32_문서_전수_정비와_main_Squash_통합.md) — 이후 M32 브랜치 로컬·원격 삭제, 로컬 bundle 보관·`Dev-0.6.0-M33` 재개는 [M33 인계](../M33_HANDOFF.md) 참조 |
-| v0.7.0 NCS 3.4.2 전환 결정 | [현행 v0.7.0 계획](../TODO_v0.7.0.md), [공식 릴리스와 회귀 검토](<../00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>) |
-| v0.7.0 SDK 전환 전용 확정·후속 제품선 재배정 당시 기록 | [293번 기록](293_v0.7.0_SDK_전환_전용과_후속_마일스톤_재배정.md) · [v0.7.0 TODO](../TODO_v0.7.0.md) |
-| 전체 문서 검토·NCS 3.4.1 조건부 영향 | [292번 기록](292_문서_전수_검토와_NCS_3.4.1_영향.md) — 당시 전환 시점 해석은 293번에서 대체 · [SDK 영향 검토](<../00_사전 리서치/03_NCS_3.4.1_변경과_개발_영향.md>) |
-| M32 최종 상태 — 12/12 완료 | [287번 W12 마감](287_M32_W12_정합성_감사와_후속_인계.md) · [M32 TODO](../TODO_M32.md) · [HANDOFF](../HANDOFF.md) |
-| M33-W01~W05 기술 완료 | [296번 W01](296_M33_W01_전체_예제_원장과_릴리스_계약.md) · [298번 W02](298_M33_W02_표준_GATT_Beacon_완료.md) · [299번 W03](299_M33_W03_외부_ecosystem과_companion_완료.md) · [300번 W04](300_M33_W04_DTM_HCI_진단_template_완료.md) · [301번 W05](301_M33_W05_전체_예제와_설치_경로_완료.md) · [M33 TODO](../TODO_M33.md). Exact `5f9b2257…` 설치 예제 catalog·발견·compile 204/204와 negative 9/9 PASS |
-| M32-W08 BLOB·signed MDFU exact HIL 완료 | [294번](294_M32_W08_BLOB_PASS와_MDFU_timeout_진단.md) — BLOB 10/10, MDFU 5회·두 target 10/10, negative·confirm/rollback·STOP PASS. [283번](283_M32_W08_BLOB_Mesh_DFU_software와_HIL_blocker.md)은 과거 FAIL 보존 |
-| M32-W07 Mesh 1.1 exact HIL 완료 | [282번](282_M32_W07_Mesh_1.1_software와_HIL_blocker.md) — 350/350 관리 동작·negative·세 역할 STOP |
-| M32-W06 Mesh 기반 exact HIL 완료 | [281번](281_M32_W06_Mesh_기반_software와_HIL_blocker.md) — 두 node 구성·500/500 ACK·negative·STOP. [291번](291_M32_W06_second_node_provisioning_FAIL과_재부팅_인계.md)은 교정 중 과거 인계 |
-| M32-W04 광고·identity·privacy exact HIL 완료 | [290번](290_M32_W04_광고_identity_privacy_exact_HIL_완료.md) — ADV 600/600, PRIV 200/200, EAD 400/400 |
-| M32-W09 IEEE 802.15.4·ESB 단독 exact HIL 완료 | [284번](284_M32_W09_802154_ESB_software와_HIL_blocker.md) — 최신 `115d039f…`에서도 각 2,000/2,000, loss/corrupt/drop 0 재확인 |
-| M32-W03 연결 timing·feature exact HIL 완료 | [288번](288_M32_W03_연결_timing_feature_exact_HIL_완료.md) — packet 2,000/2,000, 네 시험군 PASS |
-| M32-W12 정합성 감사·지원 승격 gate·후속 인계 | [287번](287_M32_W12_정합성_감사와_후속_인계.md) — W12 감사·인계 PASS, M32 12/12 완료 |
-| M32-W11 전체 software 회귀와 HIL·soak 완료 | [286번](286_M32_W11_software_회귀와_HIL_soak_blocker.md) — exact family 12/12·signed MDFU·1,800초 soak PASS |
-| M32-W10 무선 공존 exact HIL 완료 | [285번](285_M32_W10_무선_공존_software와_HIL_blocker.md) — clean `512b027a…`, 세 내부 조합 protocol별 4,000/4,000·negative·restart·STOP PASS |
-| M32-W05 Nordic 확장 software/build와 exact HIL 완료 | [280번](280_M32_W05_Nordic_확장_software와_HIL_blocker.md) — LLPM 1 ms, 역할별 QoS 200·anchor 1,000·event 200; Flushable ACL은 unsupported/HOLD |
-| M32-W02 LE Power Control·Path Loss API·예제·두 보드 기능 HIL | [278번](278_M32_W02_LE_Power_Control_Path_Loss_완료.md) — Power 40/40, Path 60/60, Arduino 6/6 |
-| M32-W01 capability·자원·시험 계약과 baseline/extended HCI query | [277번](277_M32_W01_capability_자원_시험_계약_완료.md) — 2/2 build, 2/2 실물 query |
-| v0.5.0 공개 후 모든 문서 재검토·현행 안내와 역사 기록 분리 | [275번](275_v0.5.0_공개_후_문서_전수_재검토.md) |
-| v0.5.0 정식 승인·이력 Squash·Release·stable catalog·공개 smoke | [274번](274_v0.5.0_정식_릴리스_승인과_공개.md) |
-| RC2 GUI 연속 Upload No ACK·runtime PM 원인·교정 PASS | [273번](273_RC2_GUI_연속_Upload_Runtime_PM_교정.md) |
-| 과거 RC2 사용자 수용·main 통합·GUI 후속 시험용 배포 | [272번](272_RC2_사용자_수용과_main_통합_및_시험배포.md) — 당시 설치 대상은 v0.5.0 stable |
-| RC2 최종 exact 기능 검증·CI 시간 FAIL·GUI HOLD | [271번](271_v0.5.0-rc.2_사용자경험_교정과_검증.md) — M12 9/9, M31 11/11, 예제 113/113, 최종 설치본 HIL PASS |
-| main RC 통합·개발 이력 squash·문서 동기화 | [270번](270_main_RC_통합_Squash와_문서_동기화.md) |
-| RC 브랜치 이력 정리·문서 전수 정비 | [269번](269_공개_RC_이력_Squash와_문서_전수_정비.md) |
-| 이전 stable v0.4.1 · 설치 예제 30개 | [129번](<129_v0.4.1_설치기_유지보수_릴리스.md>) · [역사 문서](<../05_릴리스/v0.4.1/README.md>) |
-| 기존 v0.5.0-rc.1 공개 이력 · 다운로드·설치 smoke | [268번](<268_v0.5.0-rc.1_공개와_다운로드_smoke.md>) · [RC1 역사 문서](<../05_릴리스/v0.5.0-rc.1/README.md>) |
-| M31-W08 · Windows RC 준비 · M31 8/8 | [267번](<267_M31_W08_Windows_RC_준비와_M31_완료.md>) — 설치 예제 113/113, 수명주기·대표 upload/UART/debug |
-| M31-W07 · 설치 예제·3보드 역할 HIL | [266번](<266_M31_W07_설치_예제와_3보드_역할_HIL_완료.md>) — 설치 예제 49/49, 공개 예제 감사 113개, 역할 43개 |
-| M31-W06 · 자원·수명주기·영향 회귀 | [265번](<265_M31_W06_자원_수명주기와_영향_회귀_완료.md>) — 독립 image와 M19~M30 회귀; 당시 debug protection HOLD 원본 보존 |
-| M31-W05 · Channel Sounding | [264번](<264_M31_W05_Channel_Sounding_완료.md>) — secure RAS·256-step·peer-loss 복구·negative |
-| M31-W04 · Direction Finding | [263번](<263_M31_W04_Direction_Finding_완료.md>) — 지원 CTE 송신·별도 LL 연결 응답과 제품 SDC IQ RX/AoD 미지원 |
-| 메모리 최적화 P0·P1·P2 | [222번](<222_M31_메모리_최적화_P0_완료.md>) · [237번](<237_M31_메모리_최적화_P1_정적_저장소_완료.md>) · [262번](<262_M31_메모리_최적화_P2_세_축_완료.md>) — 오류·최악 부하, 최종 크기 유지, 동등 native 비교 |
-| M31-W02 ISO · W03 LE Audio | [199번](<199_M31_W02_격리_설치본_ISO_11예제와_완료.md>) · [214번](<214_M31_W03_LE_Audio_Profile_완료.md>) — ISO 11개 예제, Audio 11/11 |
-| M28 · M29 · M30 | [140번](<140_M28_W07_3보드_HIL과_W08_완료.md>) · [149번](<149_M29_W07_3보드_회귀_상호운용과_W08_완료.md>) · [161번](<161_M30_W08_실제_전원_HIL과_M30_완료.md>) — 각 W01~W08 완료 |
-| v0.4.0 기능 기준선·QDEC 지원 경계 | [124번](<124_T22전_QDEC_지원_범위_재확정.md>) · [125번](<125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>) |
-
-v0.5.0은 Windows 10/11 x64용으로 배포했다. v0.6.0은 M32-W01~W12를 마쳤고 M33-W06은 PASS 46개와 사용자 수락 3개로 마감했다. 이후 HOST-W07의 다섯 환경과 W08의 공개 설치를 확인했다. [M33-W06 수락 기록](310_M33_W06_사용자_수락_마감_완료.md), [v0.6.0 지원표](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
-
 ## 기록 읽는 방법
 
-- PASS는 명시한 source·image·역할·입력·시간에만 적용합니다. Host/mock/build와 물리 HIL,
-  비공개 package 준비와 실제 공개 다운로드 결과를 구분합니다.
-- FAIL·HOLD·NOT RUN·UNSUPPORTED와 후속 수정·재검증을 함께 보존합니다.
-  후속 성공이 과거 실패 원본을 대체하지 않습니다.
-- 원시 transcript·JSON·archive manifest는 해당 번호 문서의 링크로 찾습니다.
-  원본 SHA-256과 Git 줄바꿈 정규화본 SHA-256을 구분합니다.
-- 당시 “다음 작업”을 자동 재개하지 않습니다. 최신 사용자 요청과 현행 TODO를 우선합니다.
-- 파일 번호와 경로는 인용·증거 추적을 위해 유지합니다. 목차의 접힌 구간은 보관 범위이지
-  삭제 목록이 아닙니다.
+시험 기록의 판정은 명시한 소스, 보드, 입력과 실행 시간에 해당합니다. 최초 실패와 후속 재시험은 각 소스에서 확인하세요. 원시 UART 기록과 펌웨어 해시는 해당 문서의 증거 링크에 있습니다. [검증 자료 디렉터리](evidence/)
+
+<a id="최근-완료재개-기록"></a>
+<a id="최종-결과부터-확인하기"></a>
+<a id="주제별-찾아가기"></a>
+
+## v0.6.0 및 이전 버전
+
+| 찾는 자료 | 시작점 |
+| --- | --- |
+| 버전별 설치 및 지원 범위 | [릴리스 목차](../05_릴리스/README.md) |
+| v0.6.0 설치 및 USB 문제 | [공개 설치](340_v0.6.0_정식_게시와_공개_설치_검증.md), [Windows SDK](341_v0.6.0_Windows_SDK_복구와_Blink_Verify.md), [Windows 업로드](342_v0.6.0_Windows_SWD_오류와_Blink_Upload.md), [Ubuntu 권한](343_v0.6.0_Ubuntu_USB와_업로드_잠금_권한.md) |
+| v0.6.0 BLE·Mesh 및 예제 | [M32 마감](287_M32_W12_정합성_감사와_후속_인계.md), [M33 수락 항목](311_M33_W06_명시_수락_정정과_HOST_W04_착수.md), [M33 인계](../M33_HANDOFF.md) |
+| v0.5.0 메모리, 무선 및 공개 | [메모리 최적화 결과](262_M31_메모리_최적화_P2_세_축_완료.md), [Windows 릴리스](274_v0.5.0_정식_릴리스_승인과_공개.md) |
+| v0.4.0 주변장치 실기와 설치기 | [T13 실기](115_T13_U_UART00_완료와_T13_종료.md), [v0.4.0 공개](125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md), [v0.4.1 설치기](129_v0.4.1_설치기_유지보수_릴리스.md) |
+| M29·M33의 개별 증거 묶음 | [EATT 시간 초과](evidence/m29-w07-08cc52d6-signed-eatt/diagnostic.md), [M33-W03 외부 서비스 시험 범위](evidence/m33-w03-exact-17182660/README.md), [M33-W04 DTM 시험](evidence/m33-w04-exact-e3a663d6/README.md) |
 
 ## P2 기록의 현행 판정 경계
 
@@ -130,21 +50,63 @@ P2의 세 기술 축은 [262번](<262_M31_메모리_최적화_P2_세_축_완료.
 | CoC credit | 로컬 net_buf 포화([257번](<257_M31_P2_CoC_송신_버퍼_부하와_복구.md>))와 상대 credit 직접 고갈·복구([262번](<262_M31_메모리_최적화_P2_세_축_완료.md>))는 다른 시험 |
 | Native 비교 | [250번](<250_M31_P2_native_CS_비교와_DF_재진단.md>)의 RAS 진단은 설정이 다른 비교. 동등 조건 CoC·암호화 Audio FLASH/RAM 비용 판정은 [262번](<262_M31_메모리_최적화_P2_세_축_완료.md>) |
 
-## 주제별 찾아가기
-
-| 주제 | 시작점 |
-| --- | --- |
-| 메모리 설계·측정·최종 판단 | [통합 설계](<../01_아두이노 코어 설계/21_M31_메모리_최적화_통합_설계.md>) · [219번](<219_M31_W06_메모리_점유_감사와_최적화_계약.md>) · [262번](<262_M31_메모리_최적화_P2_세_축_완료.md>) |
-| GATT·cache·CoC · Signed Write/EATT | [141번](<141_M29_W01_ATT_GATT_L2CAP_capability.md>)~[149번](<149_M29_W07_3보드_회귀_상호운용과_W08_완료.md>); 최종 범위는 [149번](<149_M29_W07_3보드_회귀_상호운용과_W08_완료.md>) |
-| T13 정상·오류 복구·UART00 종료 | [113번](<113_T13_S_범위_종료와_U_준비.md>) · [115번](<115_T13_U_UART00_완료와_T13_종료.md>) · [116번](<116_T14_자원_충돌_판정과_PWM_식별_교정.md>) |
-| 공개 이력·원본 복원 | [106번](<106_Git_이력_정리와_구버전_패키지_공급_종료.md>) · [215번](<215_M31_W03_이력과_문서_정비.md>) · [221번](<221_main_마일스톤별_이력_정리.md>) |
-| 문서 전수 감사 | [문서 관리 원장](../document-review.json) |
-| 최신 재개 지점 | [HANDOFF](../HANDOFF.md) · [M33 인계](../M33_HANDOFF.md) · [v0.6.0 계획](../TODO_v0.6.0.md) · [M33 TODO](../TODO_M33.md) |
-
 ## 전체 기록 목차
 
-번호순으로 모든 기록을 포함합니다. 206·207번 파일은 현재 저장소에 없으며,
-기존 번호를 다시 매기지 않습니다.
+번호로 기록을 찾을 때는 해당 구간을 펼치세요. 206번과 207번은 저장소에 없습니다. 현행 작업은 [개발 인계](../HANDOFF.md)에서 확인할 수 있습니다.
+
+<details>
+<summary>v0.6.0 호스트별 설치·실기·공개 — 316~343</summary>
+
+- [316번 HOST W06 native package 구현과 검증 착수](<316_HOST_W06_native_package_구현과_검증_착수.md>)
+- [317번 HOST W06 H6 설치 FAIL 원인과 교정](<317_HOST_W06_H6_설치_FAIL_원인과_교정.md>)
+- [318번 HOST W06 H8 설치 통과와 SDK Git 전달 교정](<318_HOST_W06_H8_설치_통과와_SDK_Git_전달_교정.md>)
+- [319번 HOST W06 H9 Kconfig 경로 원인과 native 교정](<319_HOST_W06_H9_Kconfig_경로_원인과_native_교정.md>)
+- [320번 HOST W06 H10 POSIX Blink 통과와 Windows mode 교정](<320_HOST_W06_H10_POSIX_Blink_통과와_Windows_mode_교정.md>)
+- [321번 HOST W06 H11 Windows macOS 통과와 Linux source 진단](<321_HOST_W06_H11_Windows_macOS_통과와_Linux_source_진단.md>)
+- [322번 HOST W06 H12 native 전체 검증 마감과 W07 준비](<322_HOST_W06_H12_native_전체_검증_마감과_W07_준비.md>)
+- [323번 HOST W07 도구 통합과 RC1 검증 착수](<323_HOST_W07_도구_통합과_RC1_검증_착수.md>)
+- [324번 HOST W07 C1 Windows 진입점 FAIL과 C2 교정](<324_HOST_W07_C1_Windows_진입점_FAIL과_C2_교정.md>)
+- [325번 HOST W07 C2 Windows 통과와 C3 probe FW 보호](<325_HOST_W07_C2_Windows_통과와_C3_probe_FW_보호.md>)
+- [326번 HOST W07 C3 전체빌드와 C4 NUS 소유권 교정](<326_HOST_W07_C3_전체빌드와_C4_NUS_소유권_교정.md>)
+- [327번 HOST W07 C4 실기 통과와 C5 거부 검증 예산 교정](<327_HOST_W07_C4_실기_통과와_C5_거부_검증_예산_교정.md>)
+- [328번 HOST W07 C5 필수 자동검증과 사용자 OS gate](<328_HOST_W07_C5_필수_자동검증과_사용자_OS_gate.md>)
+- [329번 M33 W07 v0.6.0 OS 지원 범위와 Windows11 진행](<329_M33_W07_v0.6.0_OS_지원_범위와_Windows11_진행.md>)
+- [330번 HOST W07 C6 WSL2 지원과 Ubuntu24.04 검증](<330_HOST_W07_C6_WSL2_지원과_Ubuntu24.04_검증.md>)
+- [331번 HOST W07 C11 macOS 26 27 호환성](<331_HOST_W07_C11_macOS_26_27_호환성.md>)
+- [332번 HOST W08 문서 지원표 선행 정리](<332_HOST_W08_문서_지원표_선행_정리.md>)
+- [333번 Mac 재개 문서와 전달 자료](<333_Mac_재개_문서와_전달_자료.md>)
+- [334번 HOST W07 C11 macOS 26 실기 시작과 Gatekeeper 차단](<334_HOST_W07_C11_macOS_26_실기_시작과_Gatekeeper_차단.md>)
+- [335번 HOST W07 C11 macOS 26 SDK 설치와 대표 빌드](<335_HOST_W07_C11_macOS_26_SDK_설치와_대표_빌드.md>)
+- [336번 HOST W07 C11 macOS 26 실기 검증과 재연결](<336_HOST_W07_C11_macOS_26_실기_검증과_재연결.md>)
+- [337번 HOST W07 C11 macOS 27 실기 검증과 마감](<337_HOST_W07_C11_macOS_27_실기_검증과_마감.md>)
+- [338번 HOST W07 macOS 27 Arduino IDE Upload 교정](<338_HOST_W07_macOS_27_Arduino_IDE_Upload_교정.md>)
+- [339번 HOST W08 v0.6.0 최종 후보와 배포 자산 준비](<339_HOST_W08_v0.6.0_최종_후보와_배포_자산_준비.md>)
+- [340번 v0.6.0 정식 게시와 공개 설치 검증](<340_v0.6.0_정식_게시와_공개_설치_검증.md>)
+- [341번 v0.6.0 Windows SDK 복구와 Blink Verify](<341_v0.6.0_Windows_SDK_복구와_Blink_Verify.md>)
+- [342번 v0.6.0 Windows SWD 오류와 Blink Upload](<342_v0.6.0_Windows_SWD_오류와_Blink_Upload.md>)
+- [343번 v0.6.0 Ubuntu USB와 업로드 잠금 권한](<343_v0.6.0_Ubuntu_USB와_업로드_잠금_권한.md>)
+
+</details>
+
+<details>
+<summary>M33 최종 회귀와 호스트별 설치 준비 — 302~315</summary>
+
+- [302번 M33 W06 빌드 통과와 runtime 중단 인계](<302_M33_W06_빌드_통과와_runtime_중단_인계.md>)
+- [303번 M33 W06 재실행 최소화와 checkpoint 개선 계획](<303_M33_W06_재실행_최소화와_checkpoint_개선_계획.md>)
+- [304번 M33 W06 실행 정리와 문서 전수 검토](<304_M33_W06_실행_정리와_문서_전수_검토.md>)
+- [305번 M33 W06 집중 수정 정책과 문서 전수 정리](<305_M33_W06_집중_수정_정책과_문서_전수_정리.md>)
+- [306번 M33 W06 개발 49개 완료와 최종 빌드 중단 인계](<306_M33_W06_개발_49개_완료와_최종_빌드_중단_인계.md>)
+- [307번 M33 W06 연속검증 판단 정정과 마감 계획](<307_M33_W06_연속검증_판단_정정과_마감_계획.md>)
+- [308번 M33 W06 READY 판정 불일치 교정과 독립 마감 재개](<308_M33_W06_READY_판정_불일치_교정과_독립_마감_재개.md>)
+- [309번 M33 W06 DFU RRAM 초기화 교정과 증거 범위](<309_M33_W06_DFU_RRAM_초기화_교정과_증거_범위.md>)
+- [310번 M33 W06 사용자 수락 마감 완료](<310_M33_W06_사용자_수락_마감_완료.md>)
+- [311번 M33 W06 명시 수락 정정과 HOST W04 착수](<311_M33_W06_명시_수락_정정과_HOST_W04_착수.md>)
+- [312번 HOST W04 최초 CI 실패와 교정 검증](<312_HOST_W04_최초_CI_실패와_교정_검증.md>)
+- [313번 HOST W04 설치 마감과 HOST W05 경로 cache lock 착수](<313_HOST_W04_설치_마감과_HOST_W05_경로_cache_lock_착수.md>)
+- [314번 HOST W05 경로 cache lock 교정과 native 검증](<314_HOST_W05_경로_cache_lock_교정과_native_검증.md>)
+- [315번 HOST W05 native 마감과 HOST W06 package 착수](<315_HOST_W05_native_마감과_HOST_W06_package_착수.md>)
+
+</details>
 
 <details>
 <summary>P2 실측·최종 기능 완료·RC/stable 공개·M32 마감·M33 W01-W05 — 238-301</summary>
@@ -486,5 +448,3 @@ P2의 세 기술 축은 [262번](<262_M31_메모리_최적화_P2_세_축_완료.
 - [42 — v0.4.0 코어 기능 검증 범위 합의](<42_v0.4.0_코어_기능_검증_범위_합의.md>)
 
 </details>
-
-과거 기록의 당시 OS 수와 전체시험 계획은 현행 검증 배정을 덮어쓰지 않는다. C11 macOS 진행은331번, C6~C10은330번, C5 완료 기준선은328·329번에 보존하며 [Host 계약](<../02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>)의 기준선·호환성·변경 영향 범위를 따른다.

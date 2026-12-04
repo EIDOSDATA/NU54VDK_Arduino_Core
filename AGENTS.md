@@ -1,10 +1,10 @@
 # 저장소 작업 안내
 
-현재 개발 브랜치는 `Dev-0.7.0`이다. v0.7.0은 NCS 3.4.2 전환과 `NU54VDK` 제품명 반영을 진행한다. 공개 v0.6.0의 설치 및 지원 범위는 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)에 있다.
+공개 stable은 v0.7.0이며 NCS 3.4.2를 사용한다. 릴리스 기록은 `Dev-0.7.0` 및 [배포 기록](<00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md>)에 있다. 다음 제품선은 v0.8.0 M34~M37이다.
 
 ## 시작 전에
 
-1. [개발 인계](00_Docs/HANDOFF.md)와 [v0.7.0 계획](00_Docs/TODO_v0.7.0.md)을 읽는다. SDK-W04는 Nordic nRF54L15 DK 3대로 MCU 회귀를 마쳤다. SDK-W05는 실물 호스트마다 Nordic DK 한 대로 공개 RC1을 검증한다. [보드별 검증 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture), [Linux 실기 절차](<00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+1. [개발 인계](00_Docs/HANDOFF.md)와 [v0.7.0 계획](00_Docs/TODO_v0.7.0.md)을 읽는다. SDK-W04는 Nordic nRF54L15 DK 3대로 MCU 회귀를 마쳤다. SDK-W05는 실물 호스트 3/3을, SDK-W06은 정식 공개와 Mac 설치를 마쳤다. [보드별 검증 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture), [Linux 실기 절차](<00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 2. R00~R14 리팩토링 관련 변경은 [리팩토링 안내](<00_Docs/01_아두이노 코어 설계/14_리팩토링/README.md>)와
    [진행 체크리스트](<00_Docs/01_아두이노 코어 설계/14_리팩토링/05_리팩토링_진행_체크리스트.md>)도 읽습니다.
 3. 실제 저장소·branch·HEAD·미커밋 변경·board submodule을 확인하고 기존 사용자 변경을 보존합니다.
@@ -35,7 +35,7 @@
 - **v0.4.0의 T01-T25와 R00-R14는 완료됐습니다.** 공개·T24 설치 수명주기·T25 마감은
   [125번 기록](<00_Docs/04_검증 기록/125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>)을 따릅니다.
   과거의 “U 진행 중”, “다음 T22 승인”을 현재 작업으로 재개하지 않습니다.
-- **현재 stable·지원 대상은 v0.6.0입니다.** 이전 stable·RC·preview는 지원·stable catalog
+- **현재 stable·지원 대상은 v0.7.0입니다.** 이전 stable·RC·preview는 지원·stable catalog
   공급을 종료하며, 과거 tag·Release·자산·검증 기록은 삭제하거나 소급 수정하지 않습니다.
 - **M28~M31과 Windows v0.5.0 정식 공개, M32 12/12를 완료했습니다.**
   M31은 W01~W08 8/8·W03 LE Audio 11/11입니다. M30 전원 차단 4지점×3회(12/12),

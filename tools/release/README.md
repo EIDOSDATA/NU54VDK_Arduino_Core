@@ -1,6 +1,6 @@
 # 릴리스 자동화 안내
 
-v0.6.0은 공개 stable입니다. 당시 C11/C12 검증에는 `host_rc_kit.py`와 `host_rc_entry.py`를 사용했습니다. 공개 자산 및 설치 결과는 [릴리스 체크리스트](<../../00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>), 후보별 소스는 [검증 근거](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)에서 확인하세요.
+정식 v0.7.0의 태그·자산과 공개 설치는 [배포 기록](../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)에 있습니다. v0.6.0은 이전 정식판입니다. 당시 C11/C12 검증에는 `host_rc_kit.py`와 `host_rc_entry.py`를 사용했습니다. 공개 자산 및 설치 결과는 [릴리스 체크리스트](<../../00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>), 후보별 소스는 [검증 근거](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)에서 확인하세요.
 
 공개 v0.5.0의 도구는 `v050_release.py`입니다. 당시 정식 공개 자산과 재현 근거는 [274번 기록](<../../00_Docs/04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>)에서 확인할 수 있습니다.
 
@@ -10,7 +10,7 @@ v0.6.0은 공개 stable입니다. 당시 C11/C12 검증에는 `host_rc_kit.py`�
 | 제품선 | 절차 문서 | 주 도구 | 상태 |
 | --- | --- | --- | --- |
 | `0.7.0-rc.1` / SDK-W05 | [RC1 자산](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [호스트별 완료 기준](../../00_Docs/TODO_v0.7.0.md#sdk-w05-package) | [native 패키지 CI](../../.github/workflows/host-native-package.yml) | [Windows·Linux·macOS 실물 호스트 3/3](../../00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md) |
-| `0.7.0` / SDK-W06 | [정식 후보 체크리스트](../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) | [정식 후보 패키지와 설치 CI](../../.github/workflows/host-native-package.yml) | 정식 공개 승인 대기. [검증 원장](<../../00_Docs/04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) |
+| `0.7.0` / SDK-W06 | [정식 후보 체크리스트](../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) | [정식 후보 패키지와 설치 CI](../../.github/workflows/host-native-package.yml) | 정식 게시 및 공개 설치 완료. [검증 원장](<../../00_Docs/04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) |
 | `v0.6.0` / M32·M33 | [공개 기록](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>) | RC kit 준비 및 실행은 `host_rc_kit.py`, `host_rc_entry.py` | 정식 공개 및 공개 URL 설치 검증 완료 |
 | `v0.5.0` / M31 | [v0.5.0 TODO](../../00_Docs/TODO_v0.5.0.md) | `v050_release.py`, `m31_release.py`, `m31_windows_lifecycle.py`, `m31_windows_example_shard.py`, `m31_ci_aggregate.py` | 정식 공개·stable catalog·공개 smoke 완료 |
 | `v0.4.1` 유지보수 | [v0.4.1 TODO](../../00_Docs/TODO_v0.4.1.md) | `v041_release.py` | 역사적·지원 종료 |

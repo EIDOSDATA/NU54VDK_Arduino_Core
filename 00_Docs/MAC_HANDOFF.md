@@ -53,7 +53,7 @@ Windows/WSL 원인이 필요하면329·330번의 해당 부분만 확인한다. 
 | 문서 인계의 부모 | `09da4d740fb751904e939ca0f1ef944cdf1b720b`; 새 인계 문서 commit은 Git과 전달 receipt로 확인 |
 | board submodule | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | Mac SDK | NCS 3.4.0, bundle `ccc010f809`, SDK root `/opt/nordic/ncs` |
-| 비공개 package | 현재 `0.6.0-rc.1`, 이전 `0.6.0-host.1`, **둘 다 같은 C11 source** |
+| C11 갱신 시험 패키지 | 갱신 후 `0.6.0-rc.1`, 갱신 전 `0.6.0-host.1`, **둘 다 같은 C11 source** |
 | 원본 kit | `NU54DK-C11-d304f369-macOS-kit.tar.gz`, 201,857,017바이트 |
 | kit SHA-256 | `c1792818979453ce3150d7b19abf960f3d14a31f970c4578f5f41afcf5cf8208` |
 | C11 software CI | [43760678488/attempt1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/43760678488),5/5SUCCESS |

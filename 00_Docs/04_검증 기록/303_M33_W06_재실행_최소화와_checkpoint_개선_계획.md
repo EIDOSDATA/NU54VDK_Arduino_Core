@@ -10,6 +10,8 @@
 별도 source의 증거를 이 문서에 소급하지 않고, 최종 exact source·run·attempt·로컬 evidence root를
 확정한 뒤 후속 절에 추가한다.
 
+[현재 판정과 문제 정의](#1-현재-판정과-문제-정의) · [구현·감사 gate](#3-구현감사-gate) · [후속 사용자 수락 마감](#후속-사용자-수락-마감)
+
 ## 1. 현재 판정과 문제 정의
 
 감사 시작 기준 Core는 `a9c306be2d6d3db96e447cb0f4fb17ad8ebafcbc`, board gitlink는

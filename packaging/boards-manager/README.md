@@ -1,8 +1,8 @@
 # NU54VDK Boards Manager 패키징
 
-공개 stable 인덱스는 **v0.6.0**을 제공합니다. 설치본의 `release-manifest.json`에서 제품 소스를, 공개 기록에서 ZIP 및 초기 Python 자산의 SHA-256을 확인할 수 있습니다. [설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>), [340번 공개 기록](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
+공개 stable 인덱스는 **v0.7.0**을 제공합니다. 설치본의 `release-manifest.json`에서 제품 소스를, 배포 기록에서 ZIP과 초기 Python 자산의 SHA-256을 확인하세요. [설치 안내](<../../00_Docs/05_릴리스/v0.7.0/README.md>), [자산과 공개 설치 기록](<../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md>)
 
-공개 v0.6.0은 NCS 3.4.0을 사용합니다. C11과 C12는 시험용 패키지 `0.6.0-rc.1`입니다. 아래 버전별 재현 도구와 해시는 해당 릴리스 당시의 입력을 가리킵니다. [후보별 검증](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)
+아래 표의 이전 버전 해시와 재현 도구는 해당 버전의 원본 소스를 기준으로 합니다.
 
 이 디렉터리의 도구는 지정한 Git commit과 board submodule을 입력으로 사용해 Arduino
 Boards Manager ZIP, index, checksum, release manifest, SPDX SBOM, license inventory와
@@ -45,6 +45,7 @@ R13의 본문·CLI·산출물 byte 비교는
 | `0.4.1` | `bbc2dc1fc5823ca465fc1d1ff2170512282b9313` | 2,633,005 | `90c4993d11fd6fadbc70d32659bd1608a8dfb14264e43cc5faed60c5aa6f4d2d` |
 | `0.5.0` | `0999b6a721b4579faa6a7a4d91d04da5e4960c07` | 8,712,498 | `0a7b72de5772c9d710e521552a6197a8164d5da924f78b64efa6c595fb93c972` |
 | `0.6.0` | `0a63c501ccd0d2e26298f1ad98a81a99cddc565f` | 12,999,042 | `574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a` |
+| `0.7.0` | `4c2400979576fc0d864fef2aabf47bb389c68e2a` | 13,062,054 | `d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7` |
 
 `STABLE_RELEASE_COMMITS`는 source와 packaging tool이 모두 해당 exact commit에 있을 때만 같은
 stable 이름의 build를 허용합니다. `PUBLISHED_STABLE_ARCHIVE_IDENTITIES`는 통합 index에 넣는
@@ -54,7 +55,8 @@ stable 이름의 build를 허용합니다. `PUBLISHED_STABLE_ARCHIVE_IDENTITIES`
 
 | 대상 | 사용할 절차 |
 | --- | --- |
-| 공개 `0.7.0-rc.1` | NCS 3.4.2, 표시명 `NU54VDK`. [RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json), [공개 자산과 CI](<../../00_Docs/04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 검증 절차](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
+| 정식 `v0.7.0` | [게시 및 설치 결과](<../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md>) |
+| 공개 `0.7.0-rc.1` | [RC1 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json), [Windows·Ubuntu·macOS 장치 실기](<../../00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md>) |
 | 정식 `v0.6.0` | [최종 후보 준비](<../../00_Docs/04_검증 기록/339_HOST_W08_v0.6.0_최종_후보와_배포_자산_준비.md>), [공개 설치 결과](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>) |
 | 정식 `v0.5.0` | [`v050_release.py`](../../tools/release/v050_release.py)와 [274번 기록](<../../00_Docs/04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>) |
 | 정식 `v0.4.1` | [`v041_release.py`](../../tools/release/v041_release.py)와 [129번 기록](<../../00_Docs/04_검증 기록/129_v0.4.1_설치기_유지보수_릴리스.md>) |

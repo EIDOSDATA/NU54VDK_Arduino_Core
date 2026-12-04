@@ -1,5 +1,7 @@
 # v0.5.0 Migration
 
+> 이 문서는 v0.5.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
 ## v0.4.1에서 이동
 
 Stable Boards Manager URL은 그대로 사용합니다. Boards Manager에서 `0.5.0`을 선택해 업데이트한 뒤
@@ -19,6 +21,6 @@ RC2 공개 archive에는 연속 Upload 제한이 남아 있으므로 정식 0.5.
 
 ## 되돌리기와 데이터
 
-현재 stable catalog는 0.5.0 하나만 공급합니다. 구버전으로 되돌려야 하면 해당 GitHub Release의
+v0.5.0 공개 당시 stable catalog는 0.5.0 한 버전을 공급했습니다. 구버전으로 되돌려야 하면 해당 GitHub Release의
 고정 자산을 명시적으로 사용해야 하며 일반 지원 대상이 아닙니다. LittleFS format, EEPROM reset,
 DFU slot 초기화는 저장 데이터를 지울 수 있으므로 먼저 필요한 데이터를 백업합니다.

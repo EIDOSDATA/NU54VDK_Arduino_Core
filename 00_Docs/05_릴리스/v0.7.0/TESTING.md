@@ -10,4 +10,6 @@
 
 실제 macOS 27.2.1의 격리 Arduino CLI에서 공개 v0.6.0과 공개 RC1 각각에서 정식 후보로 갱신했습니다. 기존 SDK와 스케치북의 보존, RC1 경로의 제거·재설치, 설치 파일 963개와 예제 204개를 확인했습니다. 같은 정식 설치본의 Blink·BoardInfo·SerialEcho가 빌드됐고, Blink와 SerialEcho HEX는 실제 업로드한 공개 RC1 이미지와 일치했습니다. BoardInfo ELF에서 `0.7.0`을 확인했습니다. [Mac 설치·빌드 원장](<../../04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>)
 
-실물 3/3은 공개 RC1의 판정입니다. 정식 후보의 설치·빌드 결과와 공개 후 URL·설치 판정은 같은 원장의 해당 단계에서 확인합니다. [릴리스 체크리스트](RELEASE_CHECKLIST.md)
+## 정식 공개 후 설치
+
+공개 다운로드 9개와 stable 인덱스의 해시를 확인했습니다. 실제 Mac에서 IDE 내장 CLI로 공개 패키지를 설치하고 Boards Manager에서 **0.7.0 installed**를 확인했습니다. [공개 설치 원장](<../../04_검증 기록/evidence/sdk-w06-v0.7.0-publication.json>)

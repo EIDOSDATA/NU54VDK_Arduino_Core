@@ -1,6 +1,6 @@
 # 개발 인계
 
-공개 stable 버전은 **v0.6.0**, 개발 브랜치는 **`Dev-0.7.0`**이다. v0.7.0에서는 기존 기능을 NCS 3.4.2로 옮기고 패키지, 보드, 예제 메뉴에 `NU54VDK`를 표시한다. 공개 v0.6.0의 `NU54DK` 메뉴와 stable 설치 주소는 [공개 설치 안내](05_릴리스/v0.6.0/README.md)에서 확인한다.
+공개 stable은 **v0.7.0**, 개발 기록 브랜치는 `Dev-0.7.0`입니다. NCS 3.4.2와 보드별 업로드 설정은 설치 안내에서 확인하세요. [정식 설치 안내](05_릴리스/v0.7.0/README.md)
 
 ## 현재 상태
 
@@ -9,11 +9,11 @@
 | SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
 | SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) | 완료 |
 | SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11·Ubuntu 26.04.1·macOS 27.2.1 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) | 실물 호스트 3/3 완료 |
-| SDK-W06 | 지원표와 릴리스 문서, 정식 후보 소스와 배포 자산 검증 및 세 OS 설치·Blink 빌드 통과. [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) | 정식 공개 승인 대기 |
+| SDK-W06 | 지원표와 릴리스 문서, 정식 후보 소스와 배포 자산 검증 및 세 OS 설치·Blink 빌드 통과. [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) | 정식 공개 및 Mac 설치 완료 |
 
-## v0.7.0 재개 순서
+## 다음 개발 작업
 
-정식 후보 소스는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`다. 검증 결과와 자산 해시를 확인한 뒤 정식 태그, GitHub Release 및 stable 인덱스 게시를 승인받는다. [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
+v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. 다음 작업은 v0.8.0 M34의 저장소와 키 관리 범위 확정입니다. [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
 
 v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 
