@@ -6,7 +6,7 @@ I2C target의 두 TX/RX buffer를 미리 예약하고 외부 controller가 수�
 
 ## 준비물과 결선
 
-NU54DK target 1대, 3.3 V I2C controller, SDA/SCL 외부 pull-up(예: 각 4.7 kΩ), 공통 GND. P1.04(`PIN_P1_04`, 20) SDA, P1.05(`PIN_P1_05`, 21) SCL. 해당 DAP UART 경로를 물리 분리한다. PMIC P1.02/P1.03에 연결하지 않는다.
+NU54VDK target 1대, 3.3 V I2C controller, SDA/SCL 외부 pull-up(예: 각 4.7 kΩ), 공통 GND. P1.04(`PIN_P1_04`, 20) SDA, P1.05(`PIN_P1_05`, 21) SCL. 해당 DAP UART 경로를 물리 분리한다. PMIC P1.02/P1.03에 연결하지 않는다.
 
 공통으로 Tools → Feature set에서 **Peripheral Fabric (DAP UART disconnected)** (`fabric`)를 선택한다.
 `Serial`/`Wire`/`SPI` singleton, analogRead/analogWrite와 동시에 쓰지 않는다. DAP UART 분리 여부와

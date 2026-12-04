@@ -3,7 +3,7 @@
  * @par 목적
  * Apple ANCS 알림을 읽고 사용자가 요청한 동작을 전송합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음
@@ -14,18 +14,18 @@
  * @par 필수 sidecar
  * 없음
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * ANCS를 제공하는 실제 Apple peer와 알림 공유 승인이 필요하며 제품 상호운용은 사용자 후속 NOT_RUN입니다.
  * @par 준비물
- * - NU54DK 보드 1대 — 1) AppleNotificationClient (ANCS client)
+ * - NU54VDK 타깃을 실행할 보드 1대
  * - ANCS를 제공하는 실제 Apple peer와 알림 공유 승인이 필요하며 제품 상호운용은 사용자 후속 NOT_RUN입니다.
  * @par 설정
  * - Tools → Feature set에서 `ble` profile을 선택합니다.
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial 문구 `ANCS ready`를 포함한 정상 상태 전이를 확인합니다.
@@ -33,7 +33,7 @@
  * - Serial 문구 `category=`를 포함한 정상 상태 전이를 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `request error:` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `ANCS error:` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * @par 다음 예제
@@ -53,10 +53,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `ble_profiles_and_ecosystems`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_BLE_Companion/AppleNotificationClient`, sha256 `b49ff82124afff16ad866e1b429594894dedf8589af32a4d10be39c4df376acc`
+ * identity `NUCODE_BLE_Companion/AppleNotificationClient`, sha256 `92e3221299b528f2d079dfd2ef4913eff24b7512f4444fb4f7ea794353a2a8f5`
  * @nucode_example_setup_end */
 
 /**
@@ -65,7 +65,7 @@
  * @par 목적
  * iOS notification UID·category를 수신하고 title attribute와 선택한 action을 사용합니다.
  * @par 준비물
- * NU54DK 1대와 ANCS를 제공하는 Apple peer가 필요합니다. 실제 Apple 상호운용은 미검증입니다.
+ * NU54VDK 1대와 ANCS를 제공하는 Apple peer가 필요합니다. 실제 Apple 상호운용은 미검증입니다.
  * @par 설정
  * BLE NUS feature set과 115200 baud를 사용하고 Apple Bluetooth 설정에서 연결·알림 공유를 승인합니다.
  * @par 실행

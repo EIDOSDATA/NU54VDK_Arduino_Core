@@ -18,7 +18,7 @@ NCS 3.4.0 고정 환경에서 Apple ANCS/AMS의 실제 보안 연결·GATT 데�
 
 ## Apple Arduino API
 
-`BLE NUS (ble)` feature set, NU54DK, Serial 115200을 선택한다. 공개 `.ino`는 Zephyr header를 포함하지 않으며 `NUCODE_BLE_Companion.h`와 공개 `NUCODE_BLE`만 사용한다.
+`BLE NUS (ble)` feature set, NU54VDK, Serial 115200을 선택한다. 공개 `.ino`는 Zephyr header를 포함하지 않으며 `NUCODE_BLE_Companion.h`와 공개 `NUCODE_BLE`만 사용한다.
 
 - `AppleClient::advertise()`는 ANCS 또는 AMS의 service solicitation을 광고한다. 연결된 GAP handle을 `begin()`에 전달한다.
 - `begin()`은 L2 암호화 후 해당 service를 실제로 발견하고 두 CCC를 순차 구독한다. UUID·속성·descriptor가 부족하면 연결을 닫는다. 보안·발견 한도 15초다.
@@ -33,7 +33,7 @@ NCS 3.4.0 고정 환경에서 Apple ANCS/AMS의 실제 보안 연결·GATT 데�
 
 ## 독립 application template
 
-Template는 Arduino sketch처럼 보이는 성공 stub가 아니다. 고정 SDK의 실제 application source 전체를 외부 output으로 복제하고 NU54DK board/configuration을 적용한다. upstream license는 그대로 유지한다. 재생성할 때 기존 output을 덮어쓰지 않는다.
+Template는 Arduino sketch처럼 보이는 성공 stub가 아니다. 고정 SDK의 실제 application source 전체를 외부 output으로 복제하고 NU54VDK board/configuration을 적용한다. upstream license는 그대로 유지한다. 재생성할 때 기존 output을 덮어쓰지 않는다.
 
 저장소 루트에서 다음 명령을 사용한다. 경로·종류는 실제 환경에 맞춘다. toolchain은 고정 `dcbdc366a1`, SDK는 3.4.0이어야 한다.
 
@@ -51,13 +51,13 @@ Fast Pair JSON 필드는 `schema_version: 1`, `use_case`(정확한 kind), `envir
 
 누락·placeholder·개행 주입·잘못된 EC scalar는 거부한다. `test`에는 명시적인 `--allow-test-credentials`가 필요하고 production에서는 SDK debug model과 명백한 placeholder key를 거부한다. 형식 검증은 Google/Memfault 권한이나 인증을 증명하지 않는다. 예제 자동 build에 사용한 수학적 시험 credential은 실제 등록·인증 credential이 아니며 제품에 사용하지 않는다.
 
-Fast Pair는 loaderless NU54DK layout으로 `slot0 [0,0x174000)`, provisioning `[0x174000,0x175000)`, settings `[0x175000,0x17d000)`을 사용한다. 기존 Arduino layout과 다르므로 **기존 image/settings에 자동 덮어쓰지 않는다.** DFU/MCUboot는 이 template 범위에서 제외한다. 이 sysbuild에서는 application `build/source/zephyr/zephyr.hex`와 credential이 든 `build/modules/nrf/subsys/bluetooth/fast_pair/fp_provisioning_data.hex`가 별도 산출물일 수 있다. `zephyr.hex`만으로 provisioning 완료라 가정하지 않는다. manifest의 모든 hex·주소 범위·기존 settings 충돌을 검토한 다음 사용자가 명시적으로 승인한 flash 절차를 별도로 수행한다. tool이 두 hex를 자동 병합·flash하지 않는다.
+Fast Pair는 loaderless NU54VDK layout으로 `slot0 [0,0x174000)`, provisioning `[0x174000,0x175000)`, settings `[0x175000,0x17d000)`을 사용한다. 기존 Arduino layout과 다르므로 **기존 image/settings에 자동 덮어쓰지 않는다.** DFU/MCUboot는 이 template 범위에서 제외한다. 이 sysbuild에서는 application `build/source/zephyr/zephyr.hex`와 credential이 든 `build/modules/nrf/subsys/bluetooth/fast_pair/fp_provisioning_data.hex`가 별도 산출물일 수 있다. `zephyr.hex`만으로 provisioning 완료라 가정하지 않는다. manifest의 모든 hex·주소 범위·기존 settings 충돌을 검토한 다음 사용자가 명시적으로 승인한 flash 절차를 별도로 수행한다. tool이 두 hex를 자동 병합·flash하지 않는다.
 
 ### FastPairInputDevice
 
 - 목적: SDK의 실제 GFPS pairing, discoverable/non-discoverable 광고, account-key storage와 HIDS consumer volume을 사용한다.
 - 준비물: Google에 등록된 input model, 그 model의 credential, 승인된 시험 계정/Android Fast Pair Seeker, NU54DK.
-- 설정: `fast_pair_input` credential 및 고정 SDK template. DK TX-power correction은 NU54DK 안테나 교정 완료를 뜻하지 않는다.
+- 설정: `fast_pair_input` credential 및 고정 SDK template. DK TX-power correction은 NU54VDK 안테나 교정 완료를 뜻하지 않는다.
 - 실행: nRF54 DK 표기의 버튼 0은 광고 3모드, 버튼 1/3은 volume up/down, 버튼 2는 bond만 삭제한다. **버튼 2는 account key를 지우지 않는다.**
 - 성공 출력: 실제 pairing·HID 전송·재연결과 credential/account-key 저장을 각각 관측한다. 광고 LED만으로 pairing PASS를 쓰지 않는다.
 - 흔한 오류: registered model과 key mismatch, Android debug-result 설정/계정 누락, non-discoverable 모드에서 일반 pairing 시도. 비밀을 로그로 공유하지 않는다.
@@ -77,7 +77,7 @@ Fast Pair는 loaderless NU54DK layout으로 `slot0 [0,0x174000)`, provisioning `
 
 - 목적: 실제 `bt_enocean` library가 광고를 검증하고 switch/sensor callback을 전달하도록 한다.
 - 준비물: SDK에서 지원하는 실제 EnOcean switch/sensor와 commissioning 정보, NU54DK.
-- 설정: `--kind enocean`; credential JSON 없음. 원본은 nRF52 sample 목록이므로 NU54DK target build 증거와 외장 실기는 분리한다.
+- 설정: `--kind enocean`; credential JSON 없음. 원본은 nRF52 sample 목록이므로 NU54VDK target build 증거와 외장 실기는 분리한다.
 - 실행: generated README와 SDK commissioning 절차에 따라 장치를 등록한 뒤 버튼·occupancy·light·energy 입력을 만든다.
 - 성공 출력: `EnOcean Device commissioned`, 실제 `EnOcean button RX` 또는 `EnOcean sensor RX`와 입력에 맞는 값. `sample is ready`는 초기화 성공만 의미한다.
 - 흔한 오류: 지원하지 않는 EnOcean 모델, commissioning 키/주소 mismatch, 수신 범위. commissioning data를 공개 로그로 남기지 않는다.
@@ -95,7 +95,7 @@ Fast Pair는 loaderless NU54DK layout으로 `slot0 [0,0x174000)`, provisioning `
 
 ### nRF AuraConfig의 적용 경계
 
-고정 `nrf/samples/bluetooth/nrf_auraconfig/sample.yaml`은 `nrf5340_audio_dk/nrf5340/cpuapp`만 허용하고 README도 그 Audio DK를 유일한 대상으로 명시한다. NU54DK에는 원본 USB/audio gateway·codec 하드웨어·nRF5340 구성의 지원을 주장하지 않는다. 원본 native 경로는 `NOT_APPLICABLE`이다.
+고정 `nrf/samples/bluetooth/nrf_auraconfig/sample.yaml`은 `nrf5340_audio_dk/nrf5340/cpuapp`만 허용하고 README도 그 Audio DK를 유일한 대상으로 명시한다. NU54VDK에는 원본 USB/audio gateway·codec 하드웨어·nRF5340 구성의 지원을 주장하지 않는다. 원본 native 경로는 `NOT_APPLICABLE`이다.
 
 공개 broadcast capability를 배우려면 이미 구현된 `PublicAudioBroadcastSource`/`PublicAudioBroadcastSink`의 BLE profile과 sidecar를 사용한다. 합성 PCM→LC3→실제 BIG/BIS 전송, 시작·종료·재시도·metadata는 그 예제에서 확인한다. 외부 Auracast receiver와 실제 오디오 I/O·원본 shell UI·최대 2 BIG/4 BIS 구성 지원이나 인증까지 동일하다는 뜻은 아니다. 이 경계는 `templates/catalog.json`에도 기록한다.
 
@@ -117,7 +117,7 @@ python tools/bluetooth/m33_ecosystem_hil.py build --role client --sdk C:/ncs/v3.
 
 실물 runner는 `tests/zephyr/m33_ecosystem_hil/README.md`를 따른다. fixed revision+source hash, image readback, nonce, 2회 재연결, 다른 peer nonce, malformed packet, STOP을 요구한다. 45초 lease/5초 hardware watchdog이 있으며 flash·mass erase·unlock·recover를 실행하지 않는다.
 
-고정 SDK 위험 기록의 Fast Pair 광고/인증 경계 및 DULT start/stop·motion 중단 위험을 실제 Google 후속 시험에 포함한다. malformed·인증 거부·disconnect/재연결·start/stop을 각각 분리해 기록하며 근거 없이 SDK 문제로 실패 원인을 단정하지 않는다. 3.4.1 또는 DULT v2 전환은 이 library 작업이 아니다.
+고정 SDK 위험 기록의 Fast Pair 광고/인증 경계 및 DULT start/stop·motion 중단 위험을 실제 Google 후속 시험에 포함한다. malformed·인증 거부·disconnect/재연결·start/stop을 각각 분리해 기록하며 근거 없이 SDK 문제로 실패 원인을 단정하지 않는다. SDK 3.4.2 전체 전환은 v0.7.0이 담당하며 DULT v2 확장은 별도 기능 범위다.
 
 | peer/OS | 적용 기능 | 현재 분류 |
 |---|---|---|

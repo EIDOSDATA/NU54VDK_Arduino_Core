@@ -2,6 +2,8 @@
 
 v0.6.0은 Windows, Linux, macOS용 초기 Python으로 SDK를 준비하고 같은 Core ZIP을 설치합니다. 이 문서는 그 패키지를 검증한 CI와 후보 구성의 설계를 설명합니다. 세 OS의 전체 예제 빌드 기준선은 C5입니다. [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md), [공개 설치 결과](../05_릴리스/v0.6.0/RELEASE_CHECKLIST.md)
 
+공개 `0.7.0-rc.1`은 NCS 3.4.2를 설치한다. 초기 후보의 전수 빌드, 공개 자산의 CI, 실물 호스트별 결과는 [SDK-W05](../TODO_v0.7.0.md#sdk-w05-package)에 있다. 다음 실물 호스트는 [Linux PC](<16_SDK-W05_Linux_실기_검증.md>)다.
+
 ## 초기 실행 환경
 
 기존 Windows stable 0.5.0의 package·index·설치 계약은 유지한다. v0.6.0 패키지는
@@ -26,7 +28,7 @@ SPDX의 법무 검토 상태는 자동으로 승인 상태로 올리지 않는�
 
 ## Private package 생성
 
-[producer](../../tools/ci/host_native_package.py)는 clean exact Git source의 archive와 sidecar를 두 번
+[producer](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/host_native_package.py)는 clean exact Git source의 archive와 sidecar를 두 번
 독립 생성해 byte를 비교한다. `0.6.0-host.1` 또는 `0.6.0-rc.1`은 해당 프로세스의 private candidate로만
 허용한다. 공개 allowlist·root index·tag·Release는 수정하지 않는다. Package 검증은 Git blob에서
 선택한 bootstrap pin·notice·platform pin·backend·OS별 recipe와 bundle map을 결합한다.
@@ -43,11 +45,11 @@ symlink placeholder 생성은 부모를 생성하지 않는다. 교정은 원형
 모든 부모 디렉터리를 먼저 넣는 USTAR/bzip2 archive를 실제 생성하는 것이다. 별도 tool version은
 `3.12.16-20261026.nu54.1`이며 각 OS의 원문 고지20개와 upstream provenance도 동봉한다.
 원본 upstream pin과 파생 archive pin을 구분하고 두 번 생성한 실제 byte를 검사한다.
-`tools-nu54-python-…` URL은 미게시 후보이며 tag·Release·asset을 아직 공개하지 않았다.
+초기 Python은 별도 도구 자산으로 게시했다. 공개 RC1 검증에서 세 OS의 아카이브를 익명으로 내려받아 크기와 SHA-256을 대조했다. [공개 다운로드 기록](<../04_검증 기록/evidence/sdk-w05-public-rc1.json>)
 
 ## Native CI 단계
 
-[workflow](../../.github/workflows/host-native-package.yml)는 push 또는 명시 dispatch로 실행한다.
+[workflow](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/.github/workflows/host-native-package.yml)는 push 또는 명시 dispatch로 실행한다.
 예약 실행은 없으며 다른 source의 실행을 취소하지 않는다.
 
 1. Ubuntu producer에서 package·evidence 단위 검사와 두 번 생성한 archive·sidecar의 byte 동일성을 확인한다.
@@ -83,9 +85,9 @@ label은 `xcode-27`이며 macOS26은 `macos-26`이다. 실제 major·architectur
 버전 불일치는 거부한다. 두 Mac artifact는 별도 이름을 사용하며 기존 3플랫폼 전체 집계에 섞지 않는다.
 USB·UART·debug·재연결·IDE 사용자 실기는 별도 `NOT_RUN`이며 이 CI에 장치를 연결하지 않는다.
 
-[consumer](../../tools/ci/host_native_package_consumer.py)는 실제 compile exit0뿐 아니라 manifest의
+[consumer](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/host_native_package_consumer.py)는 실제 compile exit0뿐 아니라 manifest의
 Core·board·SDK/Zephyr·bundle·Host·FQBN·profile과 artifact hash·size·경계를 확인한다.
-[집계기](../../tools/ci/host_native_package_aggregate.py)는 전달된 실제 파일을 다시 분석한다.
+[집계기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/host_native_package_aggregate.py)는 전달된 실제 파일을 다시 분석한다.
 
 ELF 전체 원형 hash와 debug 정보를 보존하면서 ARM ELF32의 실제 PT_LOAD byte·주소·entry와
 할당 section을 비교한다. HEX는 checksum·주소·중복·EOF를 검증하고 line 분할·순서만 정규화한다.

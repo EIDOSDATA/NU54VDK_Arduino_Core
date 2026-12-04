@@ -67,7 +67,7 @@ ARDUINO_CLI_SHA256 = "ba1890afcfc08524f76191b5cc801b0779cb25e81a5e6693eb0e26b50a
 M10_SAFE_INITIAL_VERSION = "0.0.96"
 M10_SAFE_LATEST_VERSION = "0.0.97"
 M10_PREVIEW_INDEX_URL = (
-    "https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/"
+    "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/"
     "main/package_nucode_nu54dk_preview_index.json"
 )
 M10_FQBN = "nucode:zephyr:nu54dk"

@@ -1,4 +1,4 @@
-# NU54DK native BAP unicast LC3 적용성 시험 설정
+# NU54VDK native BAP unicast LC3 적용성 시험 설정
 
 고정 NCS v3.4.0의 `zephyr/samples/bluetooth/bap_unicast_client` 및
 `bap_unicast_server`를 각각 `nrf54l15dk/nrf54l15/cpuapp/nu54dk` 대상으로

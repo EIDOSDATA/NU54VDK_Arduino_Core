@@ -9,7 +9,7 @@ M33의 Host·SoftDevice Controller·Bluetooth Mesh는 모두 제품 기능에 �
 Mesh DN을 병합 셀로 제공한다. 2026-10-25에는 실제 HTML의 `rowspan`까지 확인해 아래 값을 기록했다.
 이전에 기록한 `PLANNED_NO_DN`·`NOT_LISTED_NO_DN`은 현행 판정에 사용하지 않으며 과거 증거 원본은 보존한다.
 
-이 문서는 component 공개 상태를 기록한 조사 결과일 뿐이다. NU54DK Arduino Core, 예제 또는 이를
+이 문서는 component 공개 상태를 기록한 조사 결과일 뿐이다. NU54VDK Arduino Core, 예제 또는 이를
 사용한 최종 제품의 Bluetooth Qualification 완료를 뜻하지 않는다. 제품 자격 상태는 계속
 **`NOT_ASSESSED`**이며, 출시 주체가 자기 회사의 Bluetooth SIG 회원 계정과 Qualification
 Workspace에서 제품별 절차를 완료해야 한다.

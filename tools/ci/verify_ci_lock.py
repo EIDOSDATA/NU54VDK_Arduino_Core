@@ -8,7 +8,7 @@ import hashlib
 import importlib.util
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -82,9 +82,10 @@ def source_constant(source: str, name: str) -> str:
     return match.group(1)
 
 
-## @brief lock 내용과 저장소의 기존 prerequisite·package 계약을 대조합니다.
-def validate_lock(lock: dict[str, Any]) -> None:
-    if lock.get("schema_version") != 1:
+## @brief SDK lock과 이 저장소의 보드 gitlink를 검증합니다.
+def validate_lock(lock: dict[str, Any], *, installed_lock_path: Path | None = None) -> None:
+    schema_version = lock.get("schema_version")
+    if schema_version not in (1, 2):
         raise LockFailure("지원하지 않는 M12 lock schema입니다.")
     ncs = lock.get("ncs")
     zephyr = lock.get("zephyr")
@@ -116,7 +117,7 @@ def validate_lock(lock: dict[str, Any]) -> None:
         raise LockFailure("Linux toolchain container digest가 exact SHA-256이 아닙니다.")
     if (
         linux.get("image") != "ghcr.io/nrfconnect/sdk-nrf-toolchain"
-        or linux.get("tag") != "v3.4.0"
+        or linux.get("tag") != ncs.get("tag")
         or linux.get("platform") != "linux/amd64"
         or not re.fullmatch(r"[0-9a-f]{10}", str(linux.get("toolchain_id", "")))
     ):
@@ -136,32 +137,25 @@ def validate_lock(lock: dict[str, Any]) -> None:
         SDK_PATCH_MODULE.approved_zephyr_patches(lock)
     except SDK_PATCH_MODULE.PatchFailure as error:
         raise LockFailure(f"Zephyr patch lock이 잘못됐습니다: {error}") from error
-    if zephyr != SDK_PATCH_MODULE.RUNTIME_ZEPHYR_LOCK:
-        raise LockFailure("CI lock과 배포 builder의 Zephyr patch 계약이 다릅니다.")
+    if schema_version == 1:
+        validate_release_contract(lock)
+    else:
+        validate_transition_contract(lock)
 
-    pins = strict_json_object(PINS_PATH)
-    expected_pairs = (
-        (ncs.get("tag"), pins.get("ncs", {}).get("version"), "NCS version"),
-        (ncs.get("revision"), pins.get("ncs", {}).get("revision"), "NCS revision"),
-        (zephyr.get("revision"), pins.get("zephyr", {}).get("revision"), "Zephyr revision"),
-        (windows.get("bundle_id"), pins.get("toolchain", {}).get("bundle_id"), "Windows toolchain"),
-    )
-    for actual, expected, label in expected_pairs:
-        if actual != expected:
-            raise LockFailure(f"{label}가 prerequisite pins와 다릅니다: {actual} != {expected}")
-
-    try:
-        package_source = PACKAGE_MODEL.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as error:
-        raise LockFailure(f"package source를 읽지 못했습니다: {error}") from error
-    for name, expected in (
-        ("NCS_VERSION", str(ncs["tag"])),
-        ("NCS_REVISION", str(ncs["revision"])),
-        ("ZEPHYR_VERSION", str(zephyr["version"])),
-        ("ZEPHYR_REVISION", str(zephyr["revision"])),
-    ):
-        if source_constant(package_source, name) != expected:
-            raise LockFailure(f"{name}이 M12 lock과 다릅니다.")
+    if installed_lock_path is not None:
+        package = strict_json_object(REPOSITORY / "release-manifest.json")
+        if (
+            schema_version != 2
+            or installed_lock_path.resolve() != REPOSITORY / "tools/ci/ncs-3.4.2.lock.json"
+            or package.get("schema_version") != 1
+            or package.get("sdk_lock_sha256") != hashlib.sha256(installed_lock_path.read_bytes()).hexdigest()
+            or package.get("board_revision") != board["revision"]
+            or package.get("ncs_version") != ncs["tag"]
+            or package.get("ncs_revision") != ncs["revision"]
+            or package.get("zephyr_revision") != zephyr["revision"]
+        ):
+            raise LockFailure("설치본의 board·SDK manifest와 전환 lock이 다릅니다.")
+        return
 
     gitlink = subprocess.run(
         (
@@ -187,6 +181,107 @@ def validate_lock(lock: dict[str, Any]) -> None:
         raise LockFailure("부모 저장소의 board gitlink가 M12 lock과 다릅니다.")
 
 
+## @brief 공개 SDK lock을 prerequisite와 패키지의 고정 계약에 대조합니다.
+def validate_release_contract(lock: dict[str, Any]) -> None:
+    ncs, zephyr, windows = lock["ncs"], lock["zephyr"], lock["windows_toolchain"]
+    if ncs.get("tag") != "v3.4.0" or zephyr != SDK_PATCH_MODULE.RUNTIME_ZEPHYR_LOCK:
+        raise LockFailure("CI lock과 배포 builder의 SDK 또는 Zephyr patch 계약이 다릅니다.")
+
+    pins = strict_json_object(PINS_PATH)
+    expected_pairs = (
+        (ncs.get("tag"), pins.get("ncs", {}).get("version"), "NCS version"),
+        (ncs.get("revision"), pins.get("ncs", {}).get("revision"), "NCS revision"),
+        (zephyr.get("revision"), pins.get("zephyr", {}).get("revision"), "Zephyr revision"),
+        (windows.get("bundle_id"), pins.get("toolchain", {}).get("bundle_id"), "Windows toolchain"),
+    )
+    for actual, expected, label in expected_pairs:
+        if actual != expected:
+            raise LockFailure(f"{label}가 prerequisite pins와 다릅니다: {actual} != {expected}")
+
+    try:
+        package_source = PACKAGE_MODEL.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError) as error:
+        raise LockFailure(f"package source를 읽지 못했습니다: {error}") from error
+    for name, expected in (
+        ("NCS_VERSION", str(ncs["tag"])),
+        ("NCS_REVISION", str(ncs["revision"])),
+        ("ZEPHYR_VERSION", str(zephyr["version"])),
+        ("ZEPHYR_REVISION", str(zephyr["revision"])),
+    ):
+        if source_constant(package_source, name) != expected:
+            raise LockFailure(f"{name}이 M12 lock과 다릅니다.")
+
+
+## @brief 전환 SDK의 Host archive와 West 모듈 고정 계약을 검증합니다.
+def validate_transition_contract(lock: dict[str, Any]) -> None:
+    ncs, zephyr = lock["ncs"], lock["zephyr"]
+    projects = lock.get("west_projects")
+    manifests = lock.get("west_manifest_sha256")
+    archives = lock.get("toolchain_archives")
+    if (
+        ncs.get("tag") != "v3.4.2"
+        or ncs.get("repository") != "https://github.com/nrfconnect/sdk-nrf"
+        or not re.fullmatch(r"[0-9a-f]{128}", str(ncs.get("archive_sha512", "")))
+        or zephyr.get("repository") != "https://github.com/nrfconnect/sdk-zephyr"
+        or zephyr.get("version") != "4.4.2"
+        or zephyr.get("patches") != []
+    ):
+        raise LockFailure("NCS 3.4.2 전환 SDK identity가 고정 계약과 다릅니다.")
+    if not isinstance(manifests, dict) or set(manifests) != {"nrf", "zephyr"} or any(
+        not re.fullmatch(r"[0-9a-f]{64}", str(digest)) for digest in manifests.values()
+    ):
+        raise LockFailure("전환 SDK의 West manifest SHA-256이 잘못됐습니다.")
+    if not isinstance(archives, dict) or set(archives) != {
+        "windows-x86_64", "linux-x86_64", "macos-aarch64",
+    }:
+        raise LockFailure("전환 SDK에 OS별 toolchain archive가 필요합니다.")
+    for host, archive in archives.items():
+        if not isinstance(archive, dict) or not (
+            re.fullmatch(r"[0-9a-f]{10}", str(archive.get("bundle_id", "")))
+            and re.fullmatch(r"ncs-toolchain-[a-z0-9_-]+\.tar\.gz", str(archive.get("filename", "")))
+            and re.fullmatch(r"[0-9a-f]{128}", str(archive.get("sha512", "")))
+        ):
+            raise LockFailure(f"전환 SDK의 toolchain archive pin이 잘못됐습니다: {host}")
+    if (
+        archives["windows-x86_64"]["bundle_id"] != lock["windows_toolchain"].get("bundle_id")
+        or archives["linux-x86_64"]["bundle_id"] != lock["linux_toolchain_container"]["toolchain_id"]
+    ):
+        raise LockFailure("OS별 toolchain archive가 CI toolchain pin과 다릅니다.")
+    if not isinstance(projects, dict) or len(projects) != 72:
+        raise LockFailure("NCS 3.4.2 manifest의 전체 모듈 72개가 필요합니다.")
+    paths: set[str] = set()
+    active_projects = 0
+    for name, record in projects.items():
+        if not isinstance(record, dict) or type(record.get("active")) is not bool:
+            raise LockFailure(f"West 모듈의 활성 상태가 잘못됐습니다: {name}")
+        relative = record.get("path")
+        if not isinstance(relative, str) or not re.fullmatch(r"[A-Za-z0-9_./-]+", relative):
+            raise LockFailure(f"West 모듈 상대 경로가 잘못됐습니다: {name}")
+        path = PurePosixPath(relative)
+        if (
+            path.is_absolute() or relative == "." or path.as_posix() != relative
+            or ".." in path.parts or relative in paths
+        ):
+            raise LockFailure(f"West 모듈 상대 경로가 잘못됐습니다: {name}")
+        paths.add(relative)
+        if record["active"]:
+            active_projects += 1
+        if not re.fullmatch(r"[0-9a-f]{40}", str(record.get("revision", ""))):
+            if (
+                record["active"] or "revision" in record
+                or not re.fullmatch(r"[\w.-]+", str(record.get("tag", "")))
+            ):
+                raise LockFailure(f"West 모듈 revision이 잘못됐습니다: {name}")
+    zephyr_project = projects.get("zephyr", {})
+    if (
+        active_projects != 53
+        or not zephyr_project.get("active")
+        or zephyr_project.get("path") != "zephyr"
+        or zephyr_project.get("revision") != zephyr["revision"]
+    ):
+        raise LockFailure("활성 West 모듈 목록 또는 Zephyr pin이 고정 계약과 다릅니다.")
+
+
 ## @brief lock의 exact identity를 포함한 GitHub Actions cache key를 만듭니다.
 def cache_keys(lock: dict[str, Any]) -> dict[str, str]:
     ncs = lock["ncs"]["revision"]
@@ -196,7 +291,7 @@ def cache_keys(lock: dict[str, Any]) -> dict[str, str]:
     digest = linux["digest"].removeprefix("sha256:")
     patches = SDK_PATCH_MODULE.approved_zephyr_patches(lock)
     patchset = SDK_PATCH_MODULE.patchset_sha256(patches)
-    return {
+    keys = {
         "linux_cache_key": (
             f"ncs-linux-amd64-{ncs}-{zephyr}-patch-{patchset}-"
             f"tc-{linux['toolchain_id']}-img-{digest}"
@@ -206,18 +301,40 @@ def cache_keys(lock: dict[str, Any]) -> dict[str, str]:
             f"tc-{windows['bundle_id']}"
         ),
     }
+    if lock.get("schema_version") == 2:
+        modules = json.dumps(lock["west_projects"], sort_keys=True, separators=(",", ":"))
+        digest = hashlib.sha256(modules.encode("utf-8")).hexdigest()
+        keys = {name: f"{key}-west-{digest}" for name, key in keys.items()}
+    return keys
 
 
 ## @brief 선택한 NCS workspace가 lock의 exact source revision인지 검증합니다.
 def validate_workspace(workspace: Path, lock: dict[str, Any]) -> None:
-    expected = (
+    expected = [
         (workspace / "nrf", lock["ncs"]["revision"], "NCS"),
         (workspace / "zephyr", lock["zephyr"]["revision"], "Zephyr"),
-    )
+    ]
+    transition = lock.get("schema_version") == 2
+    if transition:
+        expected.extend(
+            (workspace / project["path"], project["revision"], name)
+            for name, project in lock["west_projects"].items()
+            if project["active"] and name != "zephyr"
+        )
     for path, revision, label in expected:
         actual = git_revision(path)
         if actual != revision:
             raise LockFailure(f"{label} workspace revision이 lock과 다릅니다: {actual}")
+    if not transition:
+        return
+    for name, digest in lock["west_manifest_sha256"].items():
+        manifest = workspace / name / "west.yml"
+        try:
+            data = manifest.read_bytes().replace(b"\r\n", b"\n")
+        except OSError as error:
+            raise LockFailure(f"West manifest를 읽을 수 없습니다: {manifest}: {error}") from error
+        if hashlib.sha256(data).hexdigest() != digest:
+            raise LockFailure(f"West manifest 내용이 lock과 다릅니다: {manifest}")
 
 
 ## @brief GitHub Actions output file에 cache key를 기록합니다.
@@ -235,10 +352,13 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--lock", type=Path, default=LOCK_PATH)
     parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--installed-core", action="store_true")
     parser.add_argument("--github-output", action="store_true")
     args = parser.parse_args(arguments)
     lock = strict_json_object(args.lock.resolve())
-    validate_lock(lock)
+    if args.installed_core and args.workspace is None:
+        raise LockFailure("설치본을 검증할 실제 SDK 경로가 필요합니다.")
+    validate_lock(lock, installed_lock_path=args.lock if args.installed_core else None)
     if args.workspace is not None:
         validate_workspace(args.workspace.resolve(), lock)
     outputs = cache_keys(lock)

@@ -1,9 +1,6 @@
 # Bluetooth 전체 기능·예제와 마일스톤 재배치
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 작성일: 2026-09-16
 
@@ -82,10 +79,10 @@
 전제로 실행하는 `test_clean_submodule_status_survives_trimmed_first_prefix` 1건이다. 후자는 변경 전
 clean 기준선에서 실행됐으며, 변경 중의 SKIP을 신규 실패나 물리 검증 성공으로 집계하지 않는다.
 
-시작 시 `ebe74f47`의 [Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34979944172)는
-success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34979944114)는
-cancelled였다. 기반 `eff575da`의 [Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34986568631)는
-success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34986568705)는
+시작 시 `ebe74f47`의 [Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34979944172)는
+success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34979944114)는
+cancelled였다. 기반 `eff575da`의 [Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34986568631)는
+success, [Reproducible Builds](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34986568705)는
 확인 당시 실행 중이었다. 이를 새 문서 commit의 CI 결과로 재사용하지 않는다.
 
 최종 사용자 지시로 **이번 문서 commit의 CI/CD 실행 요청·확인은 생략**한다. 위 기존 CI 조회는

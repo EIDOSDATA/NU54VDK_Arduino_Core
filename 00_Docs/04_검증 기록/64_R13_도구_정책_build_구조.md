@@ -123,7 +123,7 @@ application 설정 전체를 사용한다. M21에서 발견한 SPI driver 누락
 
 ## R13-C 정책·예제 gate·문서 역할
 
-[정책 원본 지도](../../tools/peripheral/README.md)는 기존 JSON/schema와 M23/M24/M26/시험
+[정책 원본 지도](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/tools/peripheral/README.md)는 기존 JSON/schema와 M23/M24/M26/시험
 계획 생성기의 소유 관계를 연결한다. 공개 singleton·silicon/IRQ·지원 상태의 `EXPECTED_*`
 상수는 JSON 원본 오류를 잡는 독립 oracle이므로 JSON에서 다시 생성하지 않는다.
 기존 schema를 합치거나 profile·readiness 지원 상태를 바꾸지 않았다.
@@ -145,11 +145,11 @@ CRLF 정규화를 검증한다. 실제 고정 SDK DTS와 M23 75개·M24 23개 �
 | Loader 없는 전체 Zephyr image | [Arduino CLI 통합](<../02_빌드 설계/03_Arduino_CLI_통합.md>)과 기존 build template |
 | 고정 메모리·lease·generation | [R02](53_R02_Serial_완료와_DMA_수명주기.md), [R08](59_R08_자원과_경로_수명주기.md) |
 | ISR/thread·STOP·오류 소유권 | [검증 기록 index](README.md)의 R02/R03/R08/R10/R11 기록 |
-| DTS 사실 / 제품 정책 | [정책 지도](../../tools/peripheral/README.md)·기존 schema·고정 SDK/board |
+| DTS 사실 / 제품 정책 | [정책 지도](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/tools/peripheral/README.md)·기존 schema·고정 SDK/board |
 | 제품 identity / protocol·schema 수명주기 | [R05](56_R05_Core_소스와_패키지_identity.md), [R06](57_R06_builder_모듈과_설치_경로.md) |
 | Fabric private 경계 / 공개 API 보존 | [R07](58_R07_EventFabric_책임_분할.md)~[R12](63_R12_BLE_Storage_수명주기.md)의 책임·본문·target 증거 |
 | 설계·계약 | 01_아두이노 코어 설계와 code의 기존 공개 header·schema |
-| 실기 runbook / 활성 계획 | [HIL README](../../tests/hil/nu54dk/README.md)와 [TODO](../TODO_v0.4.0.md) |
+| 실기 runbook / 활성 계획 | [HIL README](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)와 [TODO](../TODO_v0.4.0.md) |
 | 생성 문서 / 실행·release 증거 | 생성기는 정책 지도, 실제 판정은 04_검증 기록, 불변 공개 자료는 05_릴리스 |
 
 폴더·과거 raw evidence를 이동하지 않고 원본으로 연결했다. 각 새 evidence 디렉터리는

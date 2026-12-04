@@ -1,8 +1,6 @@
 # GitHub v0.3.0-rc.2 설치와 시험
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.3.0-rc.2` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.3.0-rc.2 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 2026-09-08 공개 공급 종료와 원본 보관 경로는 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 > `v0.3.0-rc.2`는 공개 검증을 완료한 Public Prerelease입니다. 당시 production stable은
@@ -14,9 +12,9 @@
 
 | 목적 | URL |
 | --- | --- |
-| Release 페이지 | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.3.0-rc.2> |
-| Boards Manager RC index | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json> |
-| Core archive | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/nucode-nu54dk-zephyr-0.3.0-rc.2.zip> |
+| Release 페이지 | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.3.0-rc.2> |
+| Boards Manager RC index | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json> |
+| Core archive | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/nucode-nu54dk-zephyr-0.3.0-rc.2.zip> |
 
 Release 페이지가 `Pre-release`로 표시되고 다음 7개 자산만 있는지 확인합니다.
 
@@ -53,7 +51,7 @@ SHA-256은 [M22 RC2 검증 기록](<../../04_검증 기록/30_M22_v0.3.0_rc2_통
 3. RC1 per-tag URL을 등록했다면 제거하고 아래 RC2 URL로 교체합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 4. Stable URL이 이미 있다면 그대로 둡니다.
@@ -147,5 +145,5 @@ Issue 또는 시험 기록에는 다음을 남깁니다.
 - Storage 시험이면 reset 횟수와 기존 데이터 삭제 승인 여부
 - BLE/주변장치 시험이면 board 수, wiring, peer 역할과 전원 조건
 
-문제는 [GitHub Issues](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/issues)에 보고할 수
+문제는 [GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)에 보고할 수
 있습니다. Stable로 복귀하려면 [Migration](./MIGRATION.md)의 downgrade 절차를 따릅니다.

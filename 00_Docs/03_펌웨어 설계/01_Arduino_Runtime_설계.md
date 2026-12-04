@@ -1,4 +1,4 @@
-# NU54DK Arduino Runtime 설계
+# NU54VDK Arduino Runtime 설계
 
 | 항목 | 내용 |
 | --- | --- |
@@ -17,7 +17,7 @@
 
 ## 2. 아키텍처
 
-Sketch, Arduino Core, NU54DK Variant, Zephyr kernel/driver와 선택한 NCS subsystem은 하나의
+Sketch, Arduino Core, NU54VDK Variant, Zephyr kernel/driver와 선택한 NCS subsystem은 하나의
 build graph에서 하나의 실행 image로 정적 링크된다.
 
 ```text
@@ -80,7 +80,7 @@ Core는 두 함수를 weak no-op으로 제공한다. Board/Variant가 필요할 
 - 긴 blocking 초기화
 - Sketch application logic 대행
 
-현재 NU54DK Variant는 별도 `initVariant()` 구현을 요구하지 않는다.
+현재 NU54VDK Variant는 별도 `initVariant()` 구현을 요구하지 않는다.
 
 ### 4.2 `setup()`과 `loop()`
 
@@ -196,7 +196,7 @@ Wire, SPI, ADC, PWM, Board/System과 BLE는 선택 profile 및 library feature m
 - [M16 BLE NUS 기준선](<../04_검증 기록/18_M16_BLE_NUS_기준선.md>)
 
 Thread 모델, 기본 post-loop choice, constructor 순서 또는 callback 문맥을 바꾸면 host 계약,
-NU54DK target build와 관련 HIL을 다시 통과해야 한다. 설계 문서에는 실행별 exact 수치와 로그를
+NU54VDK target build와 관련 HIL을 다시 통과해야 한다. 설계 문서에는 실행별 exact 수치와 로그를
 중복 보관하지 않는다.
 
 ## 12. 범위 밖

@@ -89,7 +89,7 @@ allocation 없는 typed handle로 제공한다. Raw base address는 받지 않�
 
 ## 4. Pin bank 판정
 
-| Route class | Silicon | NU54DK 판정 | Block | 조건·차단 이유 |
+| Route class | Silicon | NU54VDK 판정 | Block | 조건·차단 이유 |
 | --- | --- | --- | --- | --- |
 | `p2-dedicated20` | verified | **approved** | 0, 20 | SPIM00 at 32 MHz uses the required E0/E1 extra-high-drive configuration.<br>Block 20 cross-domain use enters and leaves constant-latency power mode with the lease.<br>Pins already owned by block 00 or block 20 make the route fail before activation. |
 | `p2-dedicated21` | verified | **not-approved** | 0, 21 | The standard board profile rejects this bank; no public route may silently select it.<br>A future board-rework profile requires a separate electrical review and HIL approval.<br>P2.7: LED3 and MOD_SWO board nets<br>P2.8: PMIC_PG board net<br>P2.9: LED1 board net<br>P2.10: PMIC_CE system-owned board net |
@@ -209,7 +209,7 @@ UARTE21 단독 시험은 P1 DAP UART를 재사용하지만 이 최대 동시 top
 UARTE20과 핀이 겹치지 않는 P1.10/P1.14 connector fixture route를 사용한다.
 각 handle의 DMA buffer는 겹치지 않아야 하며 LED/PMIC/DAP 전기 상태도 함께 기록한다.
 
-[42번 범위 합의](<../04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에 따라 두 NU54DK의
+[42번 범위 합의](<../04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에 따라 두 NU54VDK의
 실제 통신·기대 데이터·DMA·복구·허용 동시성·soak를 검증한다. 외부 계측기는 필수가 아니며
 정밀 파형·전력·부품별 호환성을 보증하지 않는다. Errata 대응과 안전한 배선 조건은 유지하고
 기능 시험이 성립하지 않은 항목은 HOLD로 남긴다.

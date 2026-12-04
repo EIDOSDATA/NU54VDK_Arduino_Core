@@ -8,8 +8,8 @@ W06의 S19 source·실제 PASS46·명시 수락 #29·40·44 및 기존 FAIL은 �
 
 | 실행 | 실제 결과 | 원인과 처리 |
 | --- | --- | --- |
-| [native prerequisite CI 42742780994](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42742780994) | 세 OS 전체 설치 FAIL, bootstrap 세 구성요소는 성공 | 새 설치기의 `sdk install --tarball` 경로가 고정 SDK의 다중 행 `VERSION`을 version 문자열로 해석했다. 원문과 세 artifact를 hash 검증해 보존했다. |
-| [software CI 42742796093](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42742796093) | 8성공/1실패, 6종 대표 build 성공 | installer logging 시험 fixture가 새 `platform-pins.json`을 누락했다. 실제 설치기의 고정 core archive 환경 변수도 fixture에서 검사하도록 교정했다. |
+| [native prerequisite CI 42742780994](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42742780994) | 세 OS 전체 설치 FAIL, bootstrap 세 구성요소는 성공 | 새 설치기의 `sdk install --tarball` 경로가 고정 SDK의 다중 행 `VERSION`을 version 문자열로 해석했다. 원문과 세 artifact를 hash 검증해 보존했다. |
+| [software CI 42742796093](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42742796093) | 8성공/1실패, 6종 대표 build 성공 | installer logging 시험 fixture가 새 `platform-pins.json`을 누락했다. 실제 설치기의 고정 core archive 환경 변수도 fixture에서 검사하도록 교정했다. |
 | 로컬 전체 Host A001, native69452 | exit1, EEPROM Host 시험에서 중단 | MSYS2 GCC16.2로 만든 바이너리가 PATH 앞의 NCS MinGW C++ 런타임 DLL을 읽었다. 동일 바이너리에서 PATH만 맞추자 예상 `-ENOENT`와 `EEPROM.begin()` 성공을 확인했다. EEPROM 제품 코드 변경은 없다. |
 
 원본은 `D:/w06/control/host-w04-native-a001-preservation-20261110.json`,
@@ -23,7 +23,7 @@ W06의 S19 source·실제 PASS46·명시 수락 #29·40·44 및 기존 FAIL은 �
 logging fixture 교정 검사는 실제6 PASS와 Windows8.3 alias 미충족1 SKIP이며 이를 7 PASS로 세지 않는다.
 원형 EEPROM 시험은 일치 런타임에서 1 PASS다. 교정 후 전체 Host A002는 native24343/exit0으로 종료했다(2389개 실행 중 조건 SKIP3). 도중 추가한 진단·portability10개는 별도 exit0으로 검사했다. fresh 세 OS CI는 아직 미실행이다.
 
-자동 push 규칙으로 시작한 H1 [build-only shard CI42742780285](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42742780285)도
+자동 push 규칙으로 시작한 H1 [build-only shard CI42742780285](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42742780285)도
 별도 관찰한다. 이 실행의 결과는 동결한 S19 W06 결과를 대체하지 않는다.
 
 현행 상태는 [Host 원장](../../variants/nu54dk/host-readiness.json)과
@@ -36,11 +36,11 @@ Windows 읽기 전용 실제 진단은 serial6개와 CMSIS-DAP identity hash3개
 ## H2 실제 결과와 후속 교정
 
 교정 source `beb69193140eba95d2b7b2af333da7df908b751d`(H2)의
-[native CI42747429243](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42747429243)도 세 OS FAIL이다.
+[native CI42747429243](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42747429243)도 세 OS FAIL이다.
 Windows·Ubuntu는 새 `sdk register`의 `--toolchain-path`와 `--install-dir` 조합이 CLI에서 충돌했다.
 macOS는 SDK 추출·등록 후 revision 검사를 지나 Python 파일 탐색에서 실패했다.
 전체 설치 PASS로 올리지 않으며 원문3개와 artifact3개를 SHA-256 검증해 별도 보존했다.
-H2 [software CI42747433635](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42747433635)의 Host 전체 작업은 실제 성공했다.
+H2 [software CI42747433635](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42747433635)의 Host 전체 작업은 실제 성공했다.
 최종 전체 결과는 남은 대표 build 종료 후 별도 확정한다.
 
 후속 작업본에서는 등록 명령의 충돌 인자를 제거했다. 고정 nRF Util의 실제 CLI로 잘못된 SDK 경로를
@@ -67,7 +67,7 @@ SDK 공유 파일에 쓰지 않도록 교정했다. SDK·grammar 원본을 수�
 ## H3 실제 native 결과와 Windows root 교정
 
 `e8cae4a517440b58fcfbc7a947743680e847efaf`(H3)의
-[native CI42749677608](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42749677608)은
+[native CI42749677608](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42749677608)은
 Ubuntu·macOS 성공2와 Windows 실패1로 종료했다. 성공 두 OS는 실제 `ready`와 재검증 JSON,
 Python·west·compiler·size 실행 출력, exact revision을 보존했다. 세 OS artifact 모두 ZIP digest·크기를 검증했다.
 전체3 PASS로 합산하지 않는다.

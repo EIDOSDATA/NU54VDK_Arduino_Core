@@ -21,7 +21,7 @@ A **P1.13/AIN6(P4-11)** ↔ B **P1.14(P4-12)**와 공통 GND(P2-30), 이전 A P1
 양쪽 USB 분리 후 변경·재연결, DAP UART 분리·SWD 연결·버튼 미누름 안내 조건이다.
 [사용자 확인 기록](evidence/t12-fixture407-preparation-076685a/checkpoint.json)에 당시 안내와 답변을 함께 보존했다.
 
-[보드 회로도](<../../board_package/NU54DK_Zephyr_DTS/NU54-DK Schematic.pdf>) 1·8쪽에서 P1.13은
+[보드 회로도](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/NU54-DK%20Schematic.pdf) 1·8쪽에서 P1.13은
 SW1 신호(버튼 부품 SW2)와 공유하며 누르면 GND로 연결됨을 대조했다. 외부 pull-up은 없고
 회로도는 내부 pull-up 사용을 지시한다. B P1.14는 R34 330Ω를 거쳐 LED4용 U9B buffer 입력에도 연결된다.
 407은 B를 **INPUT 상태로 유지**하고 내부 pull-down/up/down으로만 신호를 만든다.

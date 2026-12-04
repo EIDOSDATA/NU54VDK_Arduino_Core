@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.1.0 릴리스 노트
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.1.0` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.1.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 2026-09-08 공개 공급 종료와 원본 보관 경로는 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 `v0.1.0`은 Loader 없이 Sketch와 Zephyr를 하나의 정적 firmware로 만드는 NU54DK 전용 첫
@@ -51,7 +49,7 @@ firmware runtime, NU54DK DTS, pin mapping과 Upload 구현은 rc.2 이후 변경
 | Archive | 760,412 byte, SHA-256 `722a46685b97aff42a75fb84db8ea74de75f3c32f59ea58225cd86d5acd141a6` |
 | Stable index snapshot | 1,125 byte, SHA-256 `385445512ba6bb842024979e8314f2f953eb15a14e3ce72076b6d475e2e7583d` |
 | Runtime fingerprint | `e6d205e261328c842a164762f1df1ff010b0a209319c925df89ee797ad99f659` — rc.2와 일치 |
-| GitHub Release | [v0.1.0](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.1.0), Draft 아님·Prerelease 아님 |
+| GitHub Release | [v0.1.0](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.1.0), Draft 아님·Prerelease 아님 |
 
 전체 자산과 검증 경계는
 [정식 릴리스 공개 기록](<../../04_검증 기록/13_v0.1.0_정식_릴리스_공개_기록.md>)에 있다.
@@ -59,7 +57,7 @@ firmware runtime, NU54DK DTS, pin mapping과 Upload 구현은 rc.2 이후 변경
 ## 설치
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 자세한 절차는 [마이그레이션 안내](MIGRATION.md)를 따른다.

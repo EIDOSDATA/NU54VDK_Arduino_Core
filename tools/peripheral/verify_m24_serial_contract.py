@@ -877,7 +877,7 @@ def render_document(contract: dict[str, Any]) -> str:
             "",
             "## 4. Pin bank 판정",
             "",
-            "| Route class | Silicon | NU54DK 판정 | Block | 조건·차단 이유 |",
+            "| Route class | Silicon | NU54VDK 판정 | Block | 조건·차단 이유 |",
             "| --- | --- | --- | --- | --- |",
         ]
     )
@@ -988,7 +988,7 @@ def render_document(contract: dict[str, Any]) -> str:
             "UARTE20과 핀이 겹치지 않는 P1.10/P1.14 connector fixture route를 사용한다.",
             "각 handle의 DMA buffer는 겹치지 않아야 하며 LED/PMIC/DAP 전기 상태도 함께 기록한다.",
             "",
-            "[42번 범위 합의](<../04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에 따라 두 NU54DK의",
+            "[42번 범위 합의](<../04_검증 기록/42_v0.4.0_코어_기능_검증_범위_합의.md>)에 따라 두 NU54VDK의",
             "실제 통신·기대 데이터·DMA·복구·허용 동시성·soak를 검증한다. 외부 계측기는 필수가 아니며",
             "정밀 파형·전력·부품별 호환성을 보증하지 않는다. Errata 대응과 안전한 배선 조건은 유지하고",
             "기능 시험이 성립하지 않은 항목은 HOLD로 남긴다.",

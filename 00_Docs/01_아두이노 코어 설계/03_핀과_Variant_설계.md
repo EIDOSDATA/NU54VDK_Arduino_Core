@@ -1,4 +1,4 @@
-# NU54DK Arduino 핀과 Variant 설계
+# NU54VDK Arduino 핀과 Variant 설계
 
 | 항목 | 내용 |
 | --- | --- |
@@ -10,7 +10,7 @@
 
 ## 1. 목적
 
-이 문서는 NU54DK의 Devicetree 자원을 Arduino 논리 핀으로 노출하는 현재 계약을 정의한다.
+이 문서는 NU54VDK의 Devicetree 자원을 Arduino 논리 핀으로 노출하는 현재 계약을 정의한다.
 물리 GPIO 번호, pinctrl과 전기적 특성은 보드 패키지가 소유한다. Core-owned DTS는 그 보드
 자원을 Arduino용 capability·policy·route metadata로 투영하고 Variant는 공개 이름과 안정된 논리
 ID를 제공한다.
@@ -39,7 +39,7 @@ capability를 얻는다. 이름이나 `pin < NUM_DIGITAL_PINS`만으로 GPIO·in
 | 동적 핀·주변장치 소유권 상태 | `cores/arduino/internal/IoResourceManager.h` |
 | runtime pinctrl·PM·GPIO handover | `RuntimePeripheralRoute`, `PinHandover` |
 | GPIO·시간·interrupt 동작 | `cores/arduino/wiring_*.cpp` |
-| HIL용 P2/P4 물리 핀 번호↔net | [NU54DK P2/P4 커넥터 핀맵](./13_NU54DK_P2_P4_커넥터_핀맵.md) |
+| HIL용 P2/P4 물리 핀 번호↔net | [NU54VDK P2/P4 커넥터 핀맵](./13_NU54DK_P2_P4_커넥터_핀맵.md) |
 
 Variant C++에는 `P1.x`, `P2.x` 같은 물리 pin 번호를 복제하지 않는다. Board 기본 회로와 역할은
 보드 패키지가 소유하고, Core DTS는 Arduino 관점의 31-pad metadata만 추가한다. Variant는 생성된
@@ -218,7 +218,7 @@ token을 사용한다. `formatDiagnostic()`의 한 줄 형식은
 
 ## 9. 검증과 증거
 
-현재 canonical mapping은 source/host 검사와 NU54DK target build를 통과했다. AC-01 GPIO HIL과
+현재 canonical mapping은 source/host 검사와 NU54VDK target build를 통과했다. AC-01 GPIO HIL과
 AC-02B 주변장치 handover의 exact 3-wire HIL도 완료됐다. Wire는 DUT 온보드 BQ25186 read-only
 경로를 사용했으며 당시 cross-board P1.2/P1.3은 continuity 불연속으로 fixture에서 제외했다. 공유
 P2.5↔P1.12 선은 ADC 구동 뒤 A0/P1.12 PWM polling capture에 재사용한다. 이 설계 문서에는 실행별

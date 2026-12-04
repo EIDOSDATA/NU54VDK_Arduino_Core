@@ -1,0 +1,434 @@
+{
+  "arduino_cli": {
+    "version": "1.5.1"
+  },
+  "board": {
+    "repository": "https://github.com/Nucode01/NU54DK_Zephyr_DTS",
+    "revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "linux_toolchain_container": {
+    "digest": "sha256:54d1b800cc92602b5206b21a447696982177ac89cdef8c8ca8ef5cab419e0046",
+    "distribution": "external-not-redistributed",
+    "image": "ghcr.io/nrfconnect/sdk-nrf-toolchain",
+    "license_expression": "NOASSERTION",
+    "platform": "linux/amd64",
+    "provenance": {
+      "dockerfile": "https://github.com/nrfconnect/sdk-nrf/blob/v3.4.2/scripts/docker/Dockerfile",
+      "package": "https://github.com/nrfconnect/sdk-nrf/pkgs/container/sdk-nrf-toolchain/1487528867?tag=v3.4.2"
+    },
+    "tag": "v3.4.2",
+    "toolchain_id": "197d1ad490"
+  },
+  "ncs": {
+    "archive_sha512": "eabd8bd538f049c7c18c3cd172bd08720d1b179ebe27a6f1f1b14034c90f943afeee06e7095d7c00171828052645322bd21960e929ba5bc85741f2d19b1e8be3",
+    "license_expression": "LicenseRef-Nordic-5-Clause",
+    "repository": "https://github.com/nrfconnect/sdk-nrf",
+    "revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "tag": "v3.4.2"
+  },
+  "schema_version": 2,
+  "toolchain_archives": {
+    "linux-x86_64": {
+      "bundle_id": "197d1ad490",
+      "filename": "ncs-toolchain-x86_64-linux-197d1ad490.tar.gz",
+      "sha512": "b046a15de42318e9606e93c9d10550ddb0d0416a7ee57d01811d74e14ae2e481361839d6c32462f55c6994cc7a86033339a801179039eddd53a17809fdc0ee9a"
+    },
+    "macos-aarch64": {
+      "bundle_id": "fa36dcc52a",
+      "filename": "ncs-toolchain-aarch64-macos-fa36dcc52a.tar.gz",
+      "sha512": "ba6f43bcea27c92d02b749938b94aee5722f84a17fc3774ff6b46a8833dee56b1d7307bd5d901a49eea3c28ecd2123501cd7ae94a3392ffaf2bd12d5e0eabce4"
+    },
+    "windows-x86_64": {
+      "bundle_id": "5f5ef0cea0",
+      "filename": "ncs-toolchain-x86_64-windows-5f5ef0cea0.tar.gz",
+      "sha512": "449cc5e365059238900679cb823f728fdff8dde69b1fc71f13556296e9293778cda25cf4aa7bd7ea0bcdca602fd11877d9049e21d483ea4697dad30d881278a8"
+    }
+  },
+  "west_manifest_sha256": {
+    "nrf": "1256d7ff1f9d84ef5966b2b861255fc1889f00ba53c23905abcc76c1f8ef9861",
+    "zephyr": "fde81fc356b2244d69f6d3b3061b29758c3c355285d18fcc18bd8fd2348542f7"
+  },
+  "west_projects": {
+    "azure-sdk-for-c": {
+      "active": true,
+      "path": "modules/lib/azure-sdk-for-c",
+      "revision": "308c171cb4b5eed266649012a68406487ec81fb2"
+    },
+    "babblesim_base": {
+      "active": false,
+      "path": "tools/bsim/components",
+      "revision": "153101c61ce7106f6ba8b108b5c6488efdc1151a"
+    },
+    "babblesim_ext_2G4_channel_NtNcable": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_channel_NtNcable",
+      "revision": "20a38c997f507b0aa53817aab3d73a462fff7af1"
+    },
+    "babblesim_ext_2G4_channel_multiatt": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_channel_multiatt",
+      "revision": "bde72a57384dde7a4310bcf3843469401be93074"
+    },
+    "babblesim_ext_2G4_device_WLAN_actmod": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_device_WLAN_actmod",
+      "revision": "9cb6d8e72695f6b785e57443f0629a18069d6ce4"
+    },
+    "babblesim_ext_2G4_device_burst_interferer": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_device_burst_interferer",
+      "revision": "5b5339351d6e6a2368c686c734dc8b2fc65698fc"
+    },
+    "babblesim_ext_2G4_device_playback": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_device_playback",
+      "revision": "abb48cd71ddd4e2a9022f4bf49b2712524c483e8"
+    },
+    "babblesim_ext_2G4_device_playbackv2": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_device_playbackv2",
+      "revision": "0a3c28ecd59b5ee08ed4668446c243d3ffd98b46"
+    },
+    "babblesim_ext_2G4_libPhyComv1": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_libPhyComv1",
+      "revision": "15ae0f87fa049e04cbec48a866f3bc37d903f950"
+    },
+    "babblesim_ext_2G4_modem_BLE_simple": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_modem_BLE_simple",
+      "revision": "4d2379de510684cd4b1c3bbbb09bce7b5a20bc1f"
+    },
+    "babblesim_ext_2G4_modem_magic": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_modem_magic",
+      "revision": "edfcda2d3937a74be0a59d6cd47e0f50183453da"
+    },
+    "babblesim_ext_2G4_phy_v1": {
+      "active": false,
+      "path": "tools/bsim/components/ext_2G4_phy_v1",
+      "revision": "62e797b2c518e5bb6123a198382ed2b64b8c068e"
+    },
+    "babblesim_ext_libCryptov1": {
+      "active": false,
+      "path": "tools/bsim/components/ext_libCryptov1",
+      "revision": "da246018ebe031e4fe4a8228187fb459e9f3b2fa"
+    },
+    "bme68x": {
+      "active": false,
+      "path": "modules/lib/bme68x",
+      "revision": "16984f4f25e37c325bd81daafbac7981dbdf3fa6",
+      "tag": "v1.1.40407"
+    },
+    "bsec": {
+      "active": false,
+      "path": "modules/lib/bsec",
+      "revision": "a8fe04a870a459223b3bc3f48cfe2200b9fcc234",
+      "tag": "v1.5.2400"
+    },
+    "bsim": {
+      "active": true,
+      "path": "tools/bsim",
+      "revision": "a88d3353451387ca490a6a7f7c478a90c4ee05b7"
+    },
+    "canopennode": {
+      "active": true,
+      "path": "modules/lib/canopennode",
+      "revision": "dec12fa3f0d790cafa8414a4c2930ea71ab72ffd"
+    },
+    "chre": {
+      "active": true,
+      "path": "modules/lib/chre",
+      "revision": "c4c2f49fdcaa2fed49eb1db027696a5734a010d2"
+    },
+    "cirrus": {
+      "active": true,
+      "path": "modules/hal/cirrus-logic",
+      "revision": "1c837bcc27de9ccc06b020b9500e1547e559a1df"
+    },
+    "cjson": {
+      "active": true,
+      "path": "modules/lib/cjson",
+      "revision": "c6af068b7f05207b28d68880740e4b9ec1e4b50a"
+    },
+    "cmock": {
+      "active": true,
+      "path": "test/cmock",
+      "revision": "f65066f15d8248e6dcb778efb8739904a4512087"
+    },
+    "cmsis": {
+      "active": true,
+      "path": "modules/hal/cmsis",
+      "revision": "512cc7e895e8491696b61f7ba8066b4a182569b8"
+    },
+    "cmsis-dsp": {
+      "active": true,
+      "path": "modules/lib/cmsis-dsp",
+      "revision": "97512610ec92058f0119450b9e743eeb7e95b5c8"
+    },
+    "cmsis-nn": {
+      "active": true,
+      "path": "modules/lib/cmsis-nn",
+      "revision": "d20117c9e88cf9018d6fa06744dddac700c3e3a1"
+    },
+    "cmsis_6": {
+      "active": true,
+      "path": "modules/hal/cmsis_6",
+      "revision": "30a859f44ef8ab4dc8f84b03ed586fd16ccf9d74"
+    },
+    "coremark": {
+      "active": true,
+      "path": "modules/benchmark/coremark",
+      "revision": "d5fad6bd094899101a4e5fd53af7298160ced6ab"
+    },
+    "dhara": {
+      "active": true,
+      "path": "modules/lib/dhara",
+      "revision": "6f163ca05e174b168b4d148160b50eeaeeb561fc"
+    },
+    "doc-internal": {
+      "active": false,
+      "path": "modules/doc-internal",
+      "revision": "ae9f21960477636720a72ced869a6c342d502484"
+    },
+    "dragoon": {
+      "active": false,
+      "path": "dragoon",
+      "revision": "074851e393ba8f45fe5cb45007a348c49b305088"
+    },
+    "edtt": {
+      "active": true,
+      "path": "tools/edtt",
+      "revision": "c282625e694f0b53ea53e13231ea6d2f49411768"
+    },
+    "fatfs": {
+      "active": true,
+      "path": "modules/fs/fatfs",
+      "revision": "f4ead3bf4a6dab3a07d7b5f5315795c073db568d"
+    },
+    "find-my": {
+      "active": false,
+      "path": "find-my",
+      "tag": "v3.4.2"
+    },
+    "hal_nordic": {
+      "active": true,
+      "path": "modules/hal/nordic",
+      "revision": "2a63cca4ebae128e77b02d735525645b701b1ebf"
+    },
+    "hal_st": {
+      "active": true,
+      "path": "modules/hal/st",
+      "revision": "7a792882847223c72944791e0c48eed6101e6569"
+    },
+    "hal_tdk": {
+      "active": true,
+      "path": "modules/hal/tdk",
+      "revision": "fa54cb65535b0ed69564423c9e0bf4e7ee47dcb1"
+    },
+    "hal_wurthelektronik": {
+      "active": true,
+      "path": "modules/hal/wurthelektronik",
+      "revision": "7c1297ea071d03289112eb24e789c89c7095c0a2"
+    },
+    "hostap": {
+      "active": true,
+      "path": "modules/lib/hostap",
+      "revision": "dc22e8cf8dd03c8ff2bdde68002a4496525f6eb2"
+    },
+    "liblc3": {
+      "active": true,
+      "path": "modules/lib/liblc3",
+      "revision": "48bbd3eacd36e99a57317a0a4867002e0b09e183"
+    },
+    "libmetal": {
+      "active": true,
+      "path": "modules/hal/libmetal",
+      "revision": "66e084293b2a7ced5a73fbd247deddba8915883a"
+    },
+    "libmodem": {
+      "active": false,
+      "path": "libmodem",
+      "revision": "f00deb1a24c4591c0941df348ae8e4ce5e9783c6"
+    },
+    "libsbc": {
+      "active": true,
+      "path": "modules/lib/libsbc",
+      "revision": "8e1beda02acb8972e29e6edbb423f7cafe16e445"
+    },
+    "littlefs": {
+      "active": true,
+      "path": "modules/fs/littlefs",
+      "revision": "8f5ca347843363882619d8f96c00d8dbd88a8e79"
+    },
+    "loramac-node": {
+      "active": true,
+      "path": "modules/lib/loramac-node",
+      "revision": "fb00b383072518c918e2258b0916c996f2d4eebe"
+    },
+    "lvgl": {
+      "active": true,
+      "path": "modules/lib/gui/lvgl",
+      "revision": "85aa60d18b3d5e5588d7b247abf90198f07c8a63"
+    },
+    "matter": {
+      "active": true,
+      "path": "modules/lib/matter",
+      "revision": "1206d45da3271670e676f2371670a30154d4429e",
+      "tag": "v3.4.2"
+    },
+    "mbedtls": {
+      "active": true,
+      "path": "modules/crypto/mbedtls",
+      "revision": "804249ddcdcf78a16f9be760b9ff1f65c2f29d9e",
+      "tag": "ncs-v3.4.2"
+    },
+    "mcuboot": {
+      "active": true,
+      "path": "bootloader/mcuboot",
+      "revision": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+      "tag": "ncs-v3.4.2"
+    },
+    "memfault-firmware-sdk": {
+      "active": true,
+      "path": "modules/lib/memfault-firmware-sdk",
+      "revision": "1cae263fb27397628c0d46779295f4067a66b6de",
+      "tag": "1.45.0"
+    },
+    "mipi-sys-t": {
+      "active": true,
+      "path": "modules/debug/mipi-sys-t",
+      "revision": "5a9d6055b62edc54566d6d0034d9daec91749b98"
+    },
+    "mldsa-native": {
+      "active": true,
+      "path": "modules/crypto/mldsa-native",
+      "revision": "3fc19982839305d305071f0de0c540bc9c9bea8a"
+    },
+    "nanopb": {
+      "active": true,
+      "path": "modules/lib/nanopb",
+      "revision": "5499fd4c9a478f8139eeb07a82c3b4468d6067f7"
+    },
+    "net-tools": {
+      "active": true,
+      "path": "tools/net-tools",
+      "revision": "64d7acc661ae2772282570f21beab85d02f2f35c"
+    },
+    "nrf-802154": {
+      "active": false,
+      "path": "nrf-802154",
+      "tag": "v3.4.2"
+    },
+    "nrf_hw_models": {
+      "active": true,
+      "path": "modules/bsim_hw_models/nrf_hw_models",
+      "revision": "158b9710d6e10c57b2c623f8f4178f0bbc85c23f"
+    },
+    "nrf_wifi": {
+      "active": true,
+      "path": "modules/lib/nrf_wifi",
+      "revision": "5046744cb4c9640eb8b11cb92f1ea0b9554c20cf"
+    },
+    "nrfxlib": {
+      "active": true,
+      "path": "nrfxlib",
+      "revision": "43e5c2a78592f917d47b06e56d7df0bce4a87493",
+      "tag": "v3.4.2"
+    },
+    "oberon-psa-crypto": {
+      "active": true,
+      "path": "modules/crypto/oberon-psa-crypto",
+      "revision": "e8db62ed0fba5028e7ae0eba7b1fb63436ae6416",
+      "tag": "ncs-v3.4.2"
+    },
+    "open-amp": {
+      "active": true,
+      "path": "modules/lib/open-amp",
+      "revision": "5efe7974f9546582e99f5a842a816ea4b65f5227"
+    },
+    "openthread": {
+      "active": true,
+      "path": "modules/lib/openthread",
+      "revision": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7"
+    },
+    "percepio": {
+      "active": true,
+      "path": "modules/debug/percepio",
+      "revision": "f9159fe3c79578e8d90c8593e83f9862d9b8962c"
+    },
+    "picolibc": {
+      "active": true,
+      "path": "modules/lib/picolibc",
+      "revision": "01254932e8e81085817ed61fd858648584ffe37c"
+    },
+    "psa-arch-tests": {
+      "active": true,
+      "path": "modules/tee/tf-m/psa-arch-tests",
+      "revision": "2caaea3f7ccd87fad4644bf6e07d197f77257aa7"
+    },
+    "qcbor": {
+      "active": true,
+      "path": "modules/tee/tf-m/qcbor",
+      "revision": "bfe7b348dda29783c960d7a9cac05abecc4a22ed"
+    },
+    "segger": {
+      "active": true,
+      "path": "modules/debug/segger",
+      "revision": "50892fdbcf2f570e67baa72b8894a66b16946f72"
+    },
+    "t_cose": {
+      "active": true,
+      "path": "modules/tee/tf-m/t_cose",
+      "revision": "024c4298f84a82409e0ac0e1d5c2e8ee22cca901"
+    },
+    "tf-m-tests": {
+      "active": true,
+      "path": "modules/tee/tf-m/tf-m-tests",
+      "revision": "46b82fabd35eced75d6efbd219ccb26f1818b4d3"
+    },
+    "tf-psa-crypto": {
+      "active": true,
+      "path": "modules/crypto/tf-psa-crypto",
+      "revision": "fa92349590a54959ee2efc21b668e5afdb144726"
+    },
+    "trusted-firmware-m": {
+      "active": true,
+      "path": "modules/tee/tf-m/trusted-firmware-m",
+      "revision": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+      "tag": "ncs-v3.4.2"
+    },
+    "uoscore-uedhoc": {
+      "active": true,
+      "path": "modules/lib/uoscore-uedhoc",
+      "revision": "dc0ab6345450668de3f9597320a48c5a2d409bb6"
+    },
+    "wfa-qt-control-app": {
+      "active": true,
+      "path": "modules/lib/wfa-qt-control-app",
+      "revision": "1f19f0b23e42205bab5f34ace335fffa5e7d32ff"
+    },
+    "zcbor": {
+      "active": true,
+      "path": "modules/lib/zcbor",
+      "revision": "9164bd18dcd88ff9d9ef98279501fc1093571017"
+    },
+    "zephyr": {
+      "active": true,
+      "path": "zephyr",
+      "revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+      "tag": "ncs-v3.4.2"
+    }
+  },
+  "windows_toolchain": {
+    "bundle_id": "5f5ef0cea0",
+    "distribution": "external-not-redistributed",
+    "license_expression": "NOASSERTION"
+  },
+  "zephyr": {
+    "patches": [],
+    "repository": "https://github.com/nrfconnect/sdk-zephyr",
+    "revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "version": "4.4.2"
+  }
+}

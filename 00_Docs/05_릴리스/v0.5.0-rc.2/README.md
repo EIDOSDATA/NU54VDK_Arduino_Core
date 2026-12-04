@@ -1,8 +1,6 @@
 # v0.5.0-rc.2 — Windows Arduino GUI 시험 후보 기록
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.5.0-rc.2` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.5.0-rc.2 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 RC2는 RC1의 예제 설정·probe 선택·한국어 출력·빌드 진행/캐시를 교정한 **Pre-release**로 공개됐다.
 당시 stable 지원은 v0.4.1이었고 CI 시간 목표 미달은 사용자가 수용했으며 IDE GUI 시험은 사용자에게 인계했다.
@@ -21,10 +19,10 @@ RC2는 RC1의 예제 설정·probe 선택·한국어 출력·빌드 진행/캐�
    Feature set은 `Standard peripherals`, Upload probe는
    `CMSIS-DAP - one probe auto (multiple: CLI UID)`를 선택하고 Verify → Upload한다.
 
-[Boards Manager 설치 index](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json):
+[Boards Manager 설치 index](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json):
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json
 ```
 
 다운로드 파일을 IDE에 직접 여는 것이 아니라 **위 URL을 환경설정에 붙여 넣는다**.
@@ -53,7 +51,7 @@ J-Link 메뉴는 외부 SEGGER 장비·SWD/VTref/GND 결선이 있을 때만 사
 
 | 항목 | 값 |
 | --- | --- |
-| Release | [v0.5.0-rc.2 Pre-release](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0-rc.2) |
+| Release | [v0.5.0-rc.2 Pre-release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0-rc.2) |
 | Core source/tag | `b2e7a587ba6fde31e033dc21008d7084bd6e631b` |
 | Board source | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | SDK | NCS v3.4.0, 고정 Zephyr/toolchain [lock](../../../tools/ci/ncs-3.4.0.lock.json) |
@@ -62,7 +60,7 @@ J-Link 메뉴는 외부 SEGGER 장비·SWD/VTref/GND 결선이 있을 때만 사
 | 패키지 분모 | 16개 library·113개 예제 |
 
 당시 검증한 b2e7 package를 그대로 공개했으며 이후 main의 문서 갱신으로 다시 만들지 않는다.
-Archive 내부 문서는 생성 당시 snapshot이다. 현재 설치·GUI 시험 안내는 [정식 v0.5.0](../v0.5.0/README.md)을 따른다.
+Archive 내부 문서는 생성 당시 snapshot이다. 설치와 IDE 안내는 [현재 릴리스 문서](../README.md)에서 확인한다.
 `NU54DK.coreVersion()`의 `0.4.1-dev`는 source 식별 문자열이며 설치 버전은 Boards Manager/core list/manifest로 확인한다.
 
 [변경점](RELEASE_NOTES.md) · [이동·복귀](MIGRATION.md) · [검증·GUI 체크리스트](TESTING.md) ·

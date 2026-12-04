@@ -10,7 +10,7 @@
 | 현 단계 | **W01~W08 완료 8/8**; W02 설치본 ISO 11예제·11역할, W03 Audio 11/11, W04 DF·W05 CS·W06 자원/회귀·W07 설치 예제/HIL·W08 Windows RC 준비 완료 |
 
 이 계약은 [전체 기능·예제 계약](19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md)의
-source 발견, NU54DK build, Arduino build, HCI query, 실제 기능 HIL, 외부 상호운용을 각각
+source 발견, NU54VDK build, Arduino build, HCI query, 실제 기능 HIL, 외부 상호운용을 각각
 판정한다. M30의 8/8·10/10·전원 차단 12/12 완료 판정은 그대로 보존한다. 고정 lock이나
 기본 controller를 임의로 교체하지 않는다.
 
@@ -79,7 +79,7 @@ stack·buffer·connection 예산과 STOP·disconnect·재시작 뒤 callback·li
 
 동시 실행 subcase는 실제 제품 요구, controller 지원과 자원 예산이 먼저 명시된 조합에만 추가한다.
 그런 조합이 없으면 W06 완료 조건은 독립 image의 자원·수명주기와 회귀 증거로 닫는다. 별도 host
-processor나 확장 가속 자원을 전제로 한 네 기능 전체 동시 운용을 NU54DK MCU 완료 조건으로 만들지 않는다.
+processor나 확장 가속 자원을 전제로 한 네 기능 전체 동시 운용을 NU54VDK MCU 완료 조건으로 만들지 않는다.
 
 ## 유한 시험과 증거 형식
 

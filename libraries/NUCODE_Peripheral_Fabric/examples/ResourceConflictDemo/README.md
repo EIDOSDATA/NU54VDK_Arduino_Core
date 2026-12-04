@@ -6,7 +6,7 @@
 
 ## 준비물과 결선
 
-NU54DK 1대. 외부 peer나 jumper는 필요 없지만 P2.00/01/02/04의 외부 driver를 분리한다. UART/SPI의 idle 출력은 생길 수 있으므로 미확인 장치에 연결하지 않는다.
+NU54VDK 1대. 외부 peer나 jumper는 필요 없지만 P2.00/01/02/04의 외부 driver를 분리한다. UART/SPI의 idle 출력은 생길 수 있으므로 미확인 장치에 연결하지 않는다.
 
 공통으로 Tools → Feature set에서 **Peripheral Fabric (DAP UART disconnected)** (`fabric`)를 선택한다.
 `Serial`/`Wire`/`SPI` singleton, analogRead/analogWrite와 동시에 쓰지 않는다. DAP UART 분리 여부와

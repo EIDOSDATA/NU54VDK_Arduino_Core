@@ -1122,7 +1122,7 @@ def contract(sdk_root: Path) -> dict:
         },
         "sdk_policy": {
             "active_version": "3.4.0",
-            "next_version": "3.4.1",
+            "next_version": "3.4.2",
             "transition_owner": "v0.7.0 SDK-W01~W06",
             "automatic_upgrade_allowed": False,
             "patch_note_is_failure_cause": False,

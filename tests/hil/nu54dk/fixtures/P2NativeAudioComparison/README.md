@@ -1,6 +1,6 @@
 # P2 동등 조건 native Audio 비교
 
-고정 NCS v3.4.0의 Zephyr `bap_broadcast_source`를 제품 SDC와 NU54DK target으로
+고정 NCS v3.4.0의 Zephyr `bap_broadcast_source`를 제품 SDC와 NU54VDK target으로
 빌드한다. `source.conf`는 Arduino P2 source와 동일하게 encrypted BAP broadcast,
 LC3 16 kHz mono, stream/subgroup/ISO channel 1개, 40-byte SDU, TX buffer 6개,
 main 8,192 B, system workqueue 4,096 B, libc arena 8,192 B, 로그 비활성,

@@ -15,7 +15,7 @@
 | 다음 작업 | M33-W01, M33은 0/8 미착수; HOST-W04~W08 사용자 보류 |
 | 제품·SDK | stable/source version 0.5.0, NCS 3.4.0; v0.6.0 미공개 |
 
-최종 구현 `49099e74…`의 [Software Gates 37099299097](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37099299097)는
+최종 구현 `49099e74…`의 [Software Gates 37099299097](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37099299097)는
 exact SHA에서 9/9 성공했고 이번 정비에서도 조회해 확인했다. W11 `94f02544…`의 HIL·signed MDFU·
 1,800초 soak는 [286번](286_M32_W11_software_회귀와_HIL_soak_blocker.md), W12 감사와 adaptive BLE clock 교정은
 [287번](287_M32_W12_정합성_감사와_후속_인계.md)이 소유한다. 새 문서/squash SHA의 CI와 구분한다.
@@ -25,7 +25,7 @@ exact SHA에서 9/9 성공했고 이번 정비에서도 조회해 확인했다. 
 시작 시 본 저장소 Markdown 477개를 목록화했다. 이 기록 추가 후 478개와 고정 board submodule의
 Markdown 6개, 총 484개를 감사 원장에서 추적한다. 경로·UTF-8·내용 hash·분류를 전수 확인하고,
 현행 설명과 변경 문맥은 작업별 담당 검토로 대조한다. 과거 원시 실기 결과·외부 URL·하드웨어를
-다시 시험한 것은 아니다. 파일별 방법과 보존 사유는 [문서 감사 원장](../document-review.json)에 남긴다.
+다시 시험한 것은 아니다. 파일별 방법과 보존 사유는 [문서 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에 남긴다.
 
 - M32가 8/12·중단·실기 잔여라고 적힌 현행 표·본문을 12/12 완료와 M33 인계로 맞췄다.
 - README는 stable 설치와 미공개 개발 소스를 구분하고, HANDOFF는 다음 작업과 완료 증거를 먼저 보여 준다.
@@ -52,7 +52,7 @@ Markdown 6개, 총 484개를 감사 원장에서 추적한다. 경로·UTF-8·�
 ## 검사와 결과 확인
 
 문서 링크·heading·hash, 생성 문서, CI 계약, M31/M32 원장과 변경 범위를 검사한다.
-실행 결과는 [감사 원장 checks](../document-review.json)에 기록한다.
+실행 결과는 [감사 원장 checks](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에 기록한다.
 이번 문서 작업으로 firmware·SDK·board를 변경하거나 새로운 HIL을 실행하지 않는다.
 
 이 문서를 포함하는 commit 자체의 SHA는 본문에 자기 참조로 고정할 수 없으므로 Git ref와

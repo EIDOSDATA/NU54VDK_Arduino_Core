@@ -7,7 +7,7 @@
 | 항목 | 관측·판정 |
 | --- | --- |
 | SDK·lifecycle | `/opt/nordic/ncs`의 NCS 3.4.0·`ccc010f809`를 새 Mac27 상태에 등록·검증했다. lifecycle PASS, 라이브러리 24개·예제 204개 발견. C11 두 버전 fixture이며 공개본 upgrade 증거는 별도다. |
-| 대표 build | 4 cold·4 warm PASS. BIN/HEX 8개가 동일 C11 [software CI artifact 14180588447](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/43760678488)의 macOS 27.0.1 결과와 일치했다. |
+| 대표 build | 4 cold·4 warm PASS. BIN/HEX 8개가 동일 C11 [software CI artifact 14180588447](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/43760678488)의 macOS 27.0.1 결과와 일치했다. |
 | Blink·ELF debug | 승인된 USB 허브에서 새 inventory로 고른 CMSIS-DAP 명시 probe에 업로드했다. Blink GPIO 전이 9회, 실제 PC 명령 byte의 ELF 일치, resume 및 probe close PASS. |
 | SerialEcho | 같은 보드에 업로드, 두 open/close에서 기본 nonce 6/6 PASS. |
 | 첫 USB 관찰 | 분리 미감지 타임아웃. 관찰기 exit 1, UART 미실행. |

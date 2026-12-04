@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.3.0 설치와 시험
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.3.0` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.3.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 ## 기본 확인
 
@@ -31,7 +29,7 @@ Standard profile 예제는 22개, BLE profile 예제는 7개입니다. 정식 �
 ## Arduino CLI smoke test
 
 ```powershell
-$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json'
+$StableIndex = 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json'
 $BuildPath = Join-Path $PWD 'build\blink'
 $Sketch = "$env:LOCALAPPDATA\Arduino15\packages\nucode\hardware\zephyr\0.3.0\libraries\NUCODE_NU54DK\examples\Blink"
 

@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "scope": "SDK-W04 USB and J-Link enumeration before any application upload",
+  "observed_at_utc": "2026-12-03T08:44:41.088212+00:00",
+  "jlink_host_version": "9.82",
+  "jlink_dll_sha256": "ac55116eb0062ea4f7a57c8a292e1b198d3cecb22b62b38dc4886af2217c443f",
+  "core_source": "48df0b25eb6efdd56215dda570ea7376286e3e4c",
+  "probe_target_open_operations": 0,
+  "firmware_writes": 0,
+  "boards": [
+    {
+      "probe_sha256": "bfc180be1a471b5d463a8b5a74504d68f15118a4d543df3c1ba0165eacce3771",
+      "target_vcom1": "COM6",
+      "other_vcom": "COM7"
+    },
+    {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "target_vcom1": "COM9",
+      "other_vcom": "COM8"
+    },
+    {
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "target_vcom1": "COM10",
+      "other_vcom": "COM11"
+    }
+  ]
+}

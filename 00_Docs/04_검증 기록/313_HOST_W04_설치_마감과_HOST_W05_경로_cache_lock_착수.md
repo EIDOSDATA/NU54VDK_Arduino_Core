@@ -4,7 +4,7 @@
 
 HOST-W04의 OS별 prerequisite 설치·검증 범위는 source
 `4988d8723b76171b7caacbe67afb17e48d925ea0`(H4)의
-[native CI42751311805](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42751311805)에서
+[native CI42751311805](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42751311805)에서
 Windows·Ubuntu·macOS 실제3/3, SKIP0으로 완료했다. 세 artifact의 ZIP digest·크기, source·manifest·
 backend SHA-256, 실제 SDK/Zephyr revision과 고정 bundle ID, 도구 실행 결과 및 저장 상태 재검증을 대조했다.
 H1·H2·H3의 원형 FAIL과 source별 성공 구성요소는 [312번](312_HOST_W04_최초_CI_실패와_교정_검증.md)에 보존하며
@@ -19,8 +19,8 @@ H4 결과로 소급 변경하지 않는다.
 세 OS 모두 nRF Util core8.2.1, sdk-manager1.16.1, SDK v3.4.0과 exact NCS/Zephyr revision을 유지했다.
 Python·west·compiler·size의 실제 실행 출력을 artifact에 기록했다.
 비공개 `D:/w06/control/host-w04-h4-native-closure-20261110.json`이 설치 범위의 상세 대조 기록이다.
-후속 관측에서 같은 H4의 [software CI42752228422](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42752228422)는
-9/9 성공했고 [build-only CI42751312030](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42751312030)는
+후속 관측에서 같은 H4의 [software CI42752228422](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42752228422)는
+9/9 성공했고 [build-only CI42751312030](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42751312030)는
 계획·4 shard·집계 6/6 성공으로 종료했다. H2·H3 및 원형 H1 실패와 source별로 구분한다.
 이 build-only 성공은 S19의 실제 HIL 실적을 추가하거나 다시 판정하지 않는다. 전체 예제·Boards Manager bootstrap은 HOST-W06,
 실제 USB·serial·debug·lifecycle은 RC1 최종 사용자 gate이며 아직 `NOT_RUN`이다. Host 전체8/8이나 추가 OS 정식 지원이 아니다.

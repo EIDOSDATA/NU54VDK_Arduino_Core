@@ -1,4 +1,4 @@
-# NU54DK clean Windows SSH 구성
+# NU54VDK clean Windows SSH 구성
 
 `setup-nu54-ci-ssh.ps1`은 M10 Boards Manager clean-machine 시험용 Windows PC를
 SSH 검증기로 구성한다. 대상 PC에서 관리자 PowerShell로 한 번 실행한다.

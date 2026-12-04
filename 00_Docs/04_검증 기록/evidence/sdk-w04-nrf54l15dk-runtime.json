@@ -1,0 +1,1594 @@
+{
+  "schema_version": 2,
+  "scope": "SDK-W04 physical runtime on Nordic nRF54L15 DK",
+  "ncs": "v3.4.2",
+  "board_target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "boards": [
+    {
+      "probe_sha256": "bfc180be1a471b5d463a8b5a74504d68f15118a4d543df3c1ba0165eacce3771",
+      "port": "COM6",
+      "target_uid_sha256": "cc9747e096fa6b17c8dba8a562da47e0c851d0a69cc2b8bcb606df5d7b30258f"
+    },
+    {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port": "COM9",
+      "target_uid_sha256": "1eadf72b7ee4d4da26c095c234585be19df6f1263fd1a85ae8e3f6541ec8823e"
+    },
+    {
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "port": "COM10",
+      "target_uid_sha256": "d5e6c346598e2530186862b9aa3412c0c80eff750c7013719e4744d113ebae37"
+    }
+  ],
+  "results": [
+    {
+      "test": "program",
+      "time": "2026-12-03T09:50:05.496349+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095005496349-program.json",
+      "sha256": "64b164ce02d3738f4788d7815553f1240e975ff00e9c00f55c59eb7a2b71021d"
+    },
+    {
+      "test": "Blink",
+      "time": "2026-12-03T09:50:09.225448+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095009225448-Blink.json",
+      "sha256": "e1c7f24169f99d2685ffa050cb5d42db64598f6cfe7c51dd5810ee4d339dcf8f"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T09:51:04.171324+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095104171324-program.json",
+      "sha256": "65c9f699ce81898e35204681ca32f44ef808fa17383cedc25c76b4890c34763a"
+    },
+    {
+      "test": "SerialEcho",
+      "time": "2026-12-03T09:51:04.787895+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095104787895-SerialEcho.json",
+      "sha256": "e113b856d3e7648010a62c703a20ab0da5cfe4a803c25948011df22b18a7f978"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T09:51:59.242338+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095159242338-program.json",
+      "sha256": "81691639a14030b34f78039986c0678fdfaa4cb25fd88aad209c916bb0fb9f72"
+    },
+    {
+      "test": "Analog",
+      "time": "2026-12-03T09:52:01.254007+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095201254007-Analog.json",
+      "sha256": "c06004b124b16f21f67a3d1e3dc1cee521365af5db048e345a29db883ebba882"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T09:52:55.216675+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095255216675-program.json",
+      "sha256": "b0493fe531061e844381929728ab8c4c38bf40c60242d7c908f5ad6b1881b7ff"
+    },
+    {
+      "test": "Storage",
+      "time": "2026-12-03T09:52:57.617294+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095257617294-Storage.json",
+      "sha256": "38c651ac521c44fc7c7233b762b3292447b38c1df296bbe4971af1a30c5051ac"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T09:55:38.670913+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095538670913-program.json",
+      "sha256": "4944eafeee9c653e3f62ed2c4fe6f28eaa64b18869e046dcdc824ce04c120b27"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T09:57:04.282840+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095704282840-program.json",
+      "sha256": "caa314d7a33aefa328bbaf630a43b5916c664fbd27e21c1ef56d2d8d7ccf5cf8"
+    },
+    {
+      "test": "timing",
+      "time": "2026-12-03T09:57:32.278523+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095732278523-radio-timing-2e5aec6b999632453de7c65517e8393e.json",
+      "sha256": "0a2afcfff10ec3b9c84d77210401d3e3f53125fca5a04301cae5964e84c589ce"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T09:59:22.863489+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T095922863489-program.json",
+      "sha256": "54ae58451fdc237962a36462930eefd1a103e34a6310eab422751f3d53b80acc"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:01:15.223244+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T100115223244-program.json",
+      "sha256": "1b5c092f8e80baa12bbabd3dace4745af7531ca44b53212a828e5d4041131f91"
+    },
+    {
+      "test": "pawr",
+      "time": "2026-12-03T10:03:22.582326+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T100322582326-radio-pawr-159566c92694a9a9ba8d0552c48bc855.json",
+      "sha256": "6cfdf2beab9d5d2278059d27dbab7efeb8100b9a6faeb2562a147eeba8e570e9"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:05:09.836105+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T100509836105-program.json",
+      "sha256": "dcc23b953560318122edec083b2a7862c54f4ad1d88297a34e4b770b6af6eee2"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:06:48.489639+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T100648489639-program.json",
+      "sha256": "935d0a248376866668ae3a17bd4d4ce991553d6a985523b5111ebb15c12ea21d"
+    },
+    {
+      "test": "cis",
+      "time": "2026-12-03T10:07:39.226915+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T100739226915-radio-cis-e12d2481c463fdc32255e46de6c05b35.json",
+      "sha256": "e1534a130bf29c1ca3467e2c5cbcc9ce167dd08889d5405b6e51a631140f8697"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:09:02.492907+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T100902492907-program.json",
+      "sha256": "9ca6b1c009ebc3d45b25fc689e08a199ae99a5a7de0ce65788800c2ea0c77cab"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:10:34.594736+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T101034594736-program.json",
+      "sha256": "f8d544a60ca4bb9b4f9d0826ed473c225a8093466bc2b54cfeee35a75644bf9d"
+    },
+    {
+      "test": "bis",
+      "time": "2026-12-03T10:11:23.726402+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T101123726402-radio-bis-196e1c9d37f0fb4fe2bed726af24bf48.json",
+      "sha256": "75cfe712eb147241c45d810eb686d3e0a99734e54e0041fd0378def04bf91bd5"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:12:59.777630+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T101259777630-program.json",
+      "sha256": "14b8ffccf7efac71cec7c6e5cd8393d6613f2f77efa98986e97977f268cb114b"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:15:02.116315+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T101502116315-program.json",
+      "sha256": "90865035d550f07e5b7f976940b51b02a8c0c82c187e92f3db0b07e7c86a2a5f"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T10:17:07.919571+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T101707919571-program.json",
+      "sha256": "674fd5cc7e3778014d95b4e098de799761790c0b7456d0f7a1e1f80f70f0c568"
+    },
+    {
+      "test": "mesh",
+      "time": "2026-12-03T11:28:49.067045+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T112849067045-radio-mesh-1548a613c13805b3a2617e732a7dca28.json",
+      "sha256": "2613a43012989062f5c4a7a25da7a2330a4ca3a9ceb9007e4b66cc29e17cc0d0"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T11:31:10.906429+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T113110906429-program.json",
+      "sha256": "85c6dc6ce6409a8ae9e039ccc0bbafea4cc042aa40bca2af84fbd44b668cbcde"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T11:33:26.578588+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T113326578588-program.json",
+      "sha256": "102303c0de99c997b6d35c485b660ad1c2dcdcb529c20167711f00552f8e5319"
+    },
+    {
+      "test": "cs",
+      "time": "2026-12-03T11:35:08.645754+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T113508645754-radio-cs-26ac8be05aa61f40c56e638e2e92454f.json",
+      "sha256": "326ab889e2a80053a997bca5c65b355041e00e8ba0b09738414b344edf914a40"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T11:37:39.975259+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T113739975259-program.json",
+      "sha256": "b473166007c9829acab0d3c81e86f2dedf2abb612864c02dd5e2dd5b06be4aff"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T11:40:34.543811+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T114034543811-program.json",
+      "sha256": "70ded7caea30db1e9a3a46d2244d7ae818a8d2c8afe753515f72e20224af91a2"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T11:42:34.795699+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T114234795699-program.json",
+      "sha256": "fb4aca5f4f615d1f0f865fc2f615602d913654fc561b696364a8ffccb139bfe2"
+    },
+    {
+      "test": "ble_mesh",
+      "time": "2026-12-03T11:49:55.614904+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T114955614904-radio-ble_mesh-05f644fb655ba89ce711ff70637ae591.json",
+      "sha256": "12fa885bfe4b1d24772e8f796f714e3abb0963995e3427ff250f2c7c33b778bd"
+    },
+    {
+      "test": "radio-ble_mesh-counts",
+      "time": "2026-12-03T11:53:06.714537+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T114955614904-radio-ble_mesh-counts.json",
+      "sha256": "909fa8b02083350cd8d39c8279247bdf113fda807ac285d9174f431cc870125a"
+    },
+    {
+      "test": "ble_mesh",
+      "time": "2026-12-03T12:01:06.928377+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T120106928377-radio-ble_mesh-f4003eee2e853e0ffe93b339f4a2676d.json",
+      "sha256": "85868660a740c10f7dc9cdb29bc4a241448ab0520b35f7c62d3bbe24deaa2df0"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:02:18.268278+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T120218268278-program.json",
+      "sha256": "b41d66457d261176953d021ce29f9a9730ab9e8142d67c8ffacf23eefeb13c62"
+    },
+    {
+      "test": "ble_154",
+      "time": "2026-12-03T12:02:18.281517+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T120218281517-radio-ble_154-2688a1c59ff057c6ae755470e8b09c29.json",
+      "sha256": "8724a870a4c24e5cd35c3d1f8325e768af5a76f6be66e82fac2cc958cb6771ab"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T12:03:12.216355+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T120312216355-parked.json",
+      "sha256": "d4642a2cd496d03eb77570aeb423cd956947e5a707497765429fa0f49881608c"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:05:17.115199+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T120517115199-program.json",
+      "sha256": "fc3a0b04b787aaf4c9a5e20fc359cd11306d8085fe3654c1fab8f4d5c5070a08"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:06:35.704459+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T120635704459-program.json",
+      "sha256": "dc533999929bfaa738a6a4d8fa5eeb746bc2ab3814ff4bfd4eff3af45b5192c7"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:08:35.820449+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T120835820449-program.json",
+      "sha256": "69cd9861261e95467744dfb31af31d7f03e66c1a2b7a8e58871e24a500824d89"
+    },
+    {
+      "test": "ble_154",
+      "time": "2026-12-03T12:15:24.936575+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T121524936575-radio-ble_154-6ff63b6dc1376a69a308955ec517ab91.json",
+      "sha256": "434a72ddb67fa70dd1891e757fb033b9c8b2de7a070a85a54ba47820a04bd4d9"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T12:15:57.953784+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T121557953784-parked.json",
+      "sha256": "05fd43f6d09eae1f97fe4593e78fdbe5470af846e57d965fe692b1cc1481d172"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T12:15:59.603424+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T121559603424-parked.json",
+      "sha256": "36576b1bc19d7789ec8e99f6794806fa570110ea834c18f9159ef9e661cd530c"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T12:16:01.238734+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T121601238734-parked.json",
+      "sha256": "130b1a7da17aba4d03cd695289541206475018cb0d2bb7ea57467fbb1d188369"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:17:35.901527+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T121735901527-program.json",
+      "sha256": "473b9a50d1c1a67c55095c48154bb0aef9e16f404297e209a89925724b00c1f9"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:18:03.119298+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T121803119298-program.json",
+      "sha256": "ba1de47c1d08bad4ac3fe3538af87c78dea3ee72fcbc301f4256e8309b518bd2"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:19:30.428354+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T121930428354-program.json",
+      "sha256": "319ec1362a6a76bcc032d413fb966f3f105107ea0031508abfd0069d38cd23e3"
+    },
+    {
+      "test": "ble_esb",
+      "time": "2026-12-03T12:26:19.477314+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T122619477314-radio-ble_esb-a6482299149977fc13650bd1c3398f91.json",
+      "sha256": "f8307e80c7018003287789f4c38cd6ca2b18e61a6583e4ccd0f417fd4d09974e"
+    },
+    {
+      "test": "radio-ble_mesh-counts",
+      "time": "2026-12-03T12:26:36.070262+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T120106928377-radio-ble_mesh-counts.json",
+      "sha256": "a0ce822381e32404481f409db6dbd1f6abbb18a8ef5e2f19626fb9af5df949d5"
+    },
+    {
+      "test": "radio-ble_154-counts",
+      "time": "2026-12-03T12:27:53.664828+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T120218281517-radio-ble_154-counts.json",
+      "sha256": "d889137b3cd1c888ca6fef47c385e6e4103e74f85d129b3974120c764dd86aaa"
+    },
+    {
+      "test": "radio-ble_154-counts",
+      "time": "2026-12-03T12:27:53.671387+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T121524936575-radio-ble_154-counts.json",
+      "sha256": "000ebd012645215e6feed68b76fc19eafcdf617ce43b94bc3271790ab87bfe65"
+    },
+    {
+      "test": "radio-ble_esb-counts",
+      "time": "2026-12-03T12:27:53.675410+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T122619477314-radio-ble_esb-counts.json",
+      "sha256": "93e2f71ad04808db985e30e5770dc70a3053962df32628efd3f949115ba7a670"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:28:48.742672+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T122848742672-program.json",
+      "sha256": "c930707f56eb5d16bc9a3abba2bd4064cd8f988e1a86718e0f75f3fb217aaa3a"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:31:05.060390+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T123105060390-program.json",
+      "sha256": "1d4f361ce77caa82f92e628b3230a5fcdf0842d48adf3d81a8428b7c2cbc2e18"
+    },
+    {
+      "test": "cis_risk",
+      "time": "2026-12-03T12:31:22.088950+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T123122088950-radio-cis_risk-62d322d51d4d3780fe7f673a16769f5c.json",
+      "sha256": "7dec6c6f9202f2920e9860007c4f32af1711f18cf803b6669434c61fc813d013"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:33:40.502542+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T123340502542-program.json",
+      "sha256": "5c9ff946141fea053c395e1df848f38aae70464973cbbeac5892faba5239386f"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:34:41.140344+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T123441140344-program.json",
+      "sha256": "07f972c7e643213799d9396c4434ae1aae1d061c9799170e93379ab94582667b"
+    },
+    {
+      "test": "cs_loss",
+      "time": "2026-12-03T12:34:41.148338+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T123441148338-radio-cs_loss-0323e887ae9b405a1d6d84b1e95bb375.json",
+      "sha256": "6b67779281b87748f84b73e6baae2d1eaa6ba6b7faa57787d2c9be31630ca712"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:35:54.891478+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T123554891478-program.json",
+      "sha256": "b913d1dc757a060def3f04122a6036d8be18c32ccd8ae4901306eb7e0c96f5ab"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:36:58.195560+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T123658195560-program.json",
+      "sha256": "cb7ce92559d24740494cabf00e8e1a86d0b24a7c2840066b2a7df2131bae381a"
+    },
+    {
+      "test": "cs_loss",
+      "time": "2026-12-03T12:37:07.952709+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T123707952709-radio-cs_loss-253a5226e9b221bd9052b9ed48a8291f.json",
+      "sha256": "0550c78ac19056393c20dcb45e6cae1407e924159609a4cb7f8e597ede219b9b"
+    },
+    {
+      "test": "cs_risk",
+      "time": "2026-12-03T12:39:44.005961+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T123944005961-radio-cs_risk-6b2717a9a5c0c0e342fb93397978d95a.json",
+      "sha256": "d3fee145eea50925a70ff8a548d8e49bdfd4de1352ba6d58ae3935e9ac92ed07"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:41:10.166147+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T124110166147-program.json",
+      "sha256": "4eda2253fcc5534569bf7dda1505fafc6761cd916b2d36729997a80f260ed88c"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:42:33.303266+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T124233303266-program.json",
+      "sha256": "f2b4b2bed99442f0d101bd30aa20d0b1e3042a47a2cdf2549f6b8a46eeac16ac"
+    },
+    {
+      "test": "nus",
+      "time": "2026-12-03T12:45:50.160998+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T124550160998-radio-nus-3cfcdcd1d84c9a0ab90ecf5cbe4b53a7.json",
+      "sha256": "92d3c58b3124570d5770b5bb6251c4e25009298408665bf18514ca2c0bb48e67"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:47:53.168738+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T124753168738-program.json",
+      "sha256": "b4a2825a120301d5159f394714c01d6729a8e423d66ebd75220f0bda44f20406"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:50:29.810824+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125029810824-program.json",
+      "sha256": "188b8874695459c5faf6c65027ec60d3613565b1b4363b4da7b3c0800bbafb65"
+    },
+    {
+      "test": "bap",
+      "time": "2026-12-03T12:52:29.892813+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125229892813-radio-bap-79bede1b0de02a60836be058fb72fe68.json",
+      "sha256": "37208912b185794d1f3ac6a5f458d851a25e1fde92ee9ae37b1b26fd121565d4"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T12:52:35.671911+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125235671911-parked.json",
+      "sha256": "f39c99090798a65238cb1c41866dd0da10f2194d96b7500038aca8f355f65c84"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T12:52:37.115245+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125237115245-parked.json",
+      "sha256": "6668a824d4432a1577a13d6cf5be1761b69a44e7be38585112a47403ec34fa4f"
+    },
+    {
+      "test": "radio-bap-counts",
+      "time": "2026-12-03T12:53:11.363958+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125229892813-radio-bap-counts.json",
+      "sha256": "355dfce10aeb70229720e59c8370692d96acb2d274a8b0bc6d7286677c978ee9"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:54:51.940681+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125451940681-program.json",
+      "sha256": "bed4b60d35557cf382dd9d6db555905f9024d2878aacd81c879278853b042f01"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:56:42.736180+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125642736180-program.json",
+      "sha256": "2f1c4b78915ae83e0749fa8751afa11fa53f6f9dd03010daa34306bdee890efe"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T12:58:36.306795+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T125836306795-program.json",
+      "sha256": "ba127b23b9edb074328da91f17f77ed8781404f9452446524b4a8b6b718a624d"
+    },
+    {
+      "test": "blob",
+      "time": "2026-12-03T15:10:07.049714+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151007049714-radio-blob-8c9a44361c3aa51cb53d0c061d4f6ebb.json",
+      "sha256": "dbb652d30340374fa31d5f5fccfb43f732ffa3d581f0b3426a287b0731267dd8"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:11:09.865340+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151109865340-program.json",
+      "sha256": "7fadaa130097265a1aad3c1fea07b1c92ab726443a49a527005b23620a2ee84c"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:12:14.327766+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151214327766-program.json",
+      "sha256": "5f613b55d333c16b8f273c1b2322cf337dd7068b756115b36744dfc0b0c171d3"
+    },
+    {
+      "test": "cs_loss",
+      "time": "2026-12-03T15:12:38.007416+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151238007416-radio-cs_loss-a40556c99bdbfe8e64a8a56efd8cdc7d.json",
+      "sha256": "c22cd0accff6bfa32e41b62383c143786a4e42e79a30d332b9677e2c75fae01b"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:13:53.454980+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151353454980-program.json",
+      "sha256": "08d4de5d127c1630701f817cf142c8ffe21f46643a798e1dbeb83aa0f221d030"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:15:06.431208+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151506431208-program.json",
+      "sha256": "1e2a147be540c9a51313c81028703284b0fd8aea52119c7c6ae044c7abc8c729"
+    },
+    {
+      "test": "pawr-order-resync",
+      "time": "2026-12-03T15:15:14.971111+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151514971111-pawr-order-resync.json",
+      "sha256": "1a77b4c06123319b75710b081c98dfbf800ef6f4838a669a6843e494ec73ee8d"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:15:19.157640+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151519157640-parked.json",
+      "sha256": "f6d42c0b9fb3de59c840e32a3433bb077975b05278f55b06ae01230bf6061f79"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:15:20.250027+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151520250027-parked.json",
+      "sha256": "9bed904804050b633c0a01237e553ff479594809083d61325404649170a9aef3"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:15:21.346343+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151521346343-parked.json",
+      "sha256": "22f93fea42f95d330f25707f10ba331041619bc1419129d2a82106928ce61cac"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:16:29.094635+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151629094635-program.json",
+      "sha256": "1e020c5641d8c662a3bc2c3c79d2efff39fbb78a658d25147474cd151cf9b259"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:17:33.739707+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151733739707-program.json",
+      "sha256": "797192b523bcad793da5ceed99cb89ccbed92fd90ac4e80822078a56f64b065a"
+    },
+    {
+      "test": "pawr-acl-reuse",
+      "time": "2026-12-03T15:19:50.108400+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151950108400-pawr-acl-reuse.json",
+      "sha256": "4d93805803283106c54b5df85d176023427b144f04dd795392f0543dd1d1a20e"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:19:54.498594+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151954498594-parked.json",
+      "sha256": "bf6b7e626bffde293e8da19765a0549ec729434a86225c97a6109e1e132c5fcb"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:19:55.613264+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151955613264-parked.json",
+      "sha256": "33865d849aa4a148eab9d2284b683db464a2a52d0ce9e09b591c031ccee6498e"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:19:56.699434+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T151956699434-parked.json",
+      "sha256": "775c3b1179c3bc885430b2fca1e3961835d815be54775fc62d887736956414e4"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:21:07.688116+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152107688116-program.json",
+      "sha256": "aedb44e39aa19d1f8cae161abd49a2044b8e2349d4ccb3a5b585b1f3466b5232"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:21:32.422340+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152132422340-program.json",
+      "sha256": "eafa8003edbfbcf018bb65a4b24186977293f97e0ee94207086b85bc9d127c7a"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:22:29.019809+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152229019809-program.json",
+      "sha256": "93172236eff73a279ce47861e1d5a0cebb17c7dcbd665c6c28aceb28412c1209"
+    },
+    {
+      "test": "ble_154",
+      "time": "2026-12-03T15:29:18.588498+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152918588498-radio-ble_154-0cb0ce39ad78bed68750f3b2fbeda32f.json",
+      "sha256": "d3fcac4724690a5f3dc4c0acdf471e666d01f3623e202f6ff52670a8d618dcfd"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:29:22.802732+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152922802732-parked.json",
+      "sha256": "4ba33a5f42d7660420faa3154b1278742a1b42b71fd02cb4affb79296126c51a"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:29:23.868873+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152923868873-parked.json",
+      "sha256": "9014fbdb7b7ea6683cfa2abb2f6b580f17fe72dd06633f63f1ba99de401cb263"
+    },
+    {
+      "test": "parked",
+      "time": "2026-12-03T15:29:24.942805+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152924942805-parked.json",
+      "sha256": "b3dd6f3adfd6874560c2eb734d0a72e3c8171a1223d769a4025735c54a56ff1d"
+    },
+    {
+      "test": "radio-ble_154-counts",
+      "time": "2026-12-03T15:30:09.750924+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T152918588498-radio-ble_154-counts.json",
+      "sha256": "d76841d4ee805504f975042ef50fcb6f454f3b687a1d1368d9369e5aceb91049"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:31:02.921366+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T153102921366-program.json",
+      "sha256": "16a05c84cdff1943ee46925599bf9f5ba6701f3ad66801d48e4f1477651217c0"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:32:33.622356+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T153233622356-program.json",
+      "sha256": "928cd2cbce3da11d26969ff01a1a25988f51b704c47c08fc45b272fd9a0e74be"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T15:33:29.520226+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T153329520226-program.json",
+      "sha256": "b6478e72f0fcc67d6b9000c7f7912129d85bfbd0289b40bf2811a1337a193a54"
+    },
+    {
+      "test": "ble_mesh",
+      "time": "2026-12-03T15:40:51.161629+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T154051161629-radio-ble_mesh-7a604c777c3b9b44a4224ea897336bcd.json",
+      "sha256": "5dbfb65b1ab83828b277c8a84d5e923477196ba8dea00723c74c58b2f02fca5e"
+    },
+    {
+      "test": "radio-ble_mesh-counts",
+      "time": "2026-12-03T15:41:07.477937+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T154051161629-radio-ble_mesh-counts.json",
+      "sha256": "d8a1032eb97a81afaeaddc6a0ef4427241bec54c54e25f8d3c5e7c25290f1f04"
+    },
+    {
+      "test": "signed-partition-program",
+      "time": "2026-12-03T15:43:16.847695+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T154316847695-signed-partition-program.json",
+      "sha256": "b6aada62e939710205b1ac3162e050cff9564ad3cd52df74618f55934deb9551"
+    },
+    {
+      "test": "signed-partition-program",
+      "time": "2026-12-03T15:45:36.827638+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T154536827638-signed-partition-program.json",
+      "sha256": "1d796b4a71c625837b111ed863ff5d0a65dfd9c4d8c59dd64ce900d552859835"
+    },
+    {
+      "test": "signed-ble-positive",
+      "time": "2026-12-03T15:55:51.185290+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T155551185290-signed-ble-positive.json",
+      "sha256": "433078542ba34f93f515bd9b856256a342761ce666986726205e625adea40b0c"
+    },
+    {
+      "test": "signed-ble-unsigned",
+      "time": "2026-12-03T15:56:55.775765+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T155655775765-signed-ble-unsigned.json",
+      "sha256": "d7016529951a191c7ec4dd516e2c9b1eab99e1a8097bec29d671a435d55abd56"
+    },
+    {
+      "test": "signed-ble-wrong_key",
+      "time": "2026-12-03T15:57:56.572173+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T155756572173-signed-ble-wrong_key.json",
+      "sha256": "be49e5b6fbe1b3a110b207e4aa86fb57b366443d96edf668b4a7480813d40d4a"
+    },
+    {
+      "test": "signed-ble-corrupt",
+      "time": "2026-12-03T15:58:57.095535+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T155857095535-signed-ble-corrupt.json",
+      "sha256": "d02ddb83a26fd4f01d43d9314c3d64adc7f410055b36b8e01799c797141192f0"
+    },
+    {
+      "test": "signed-ble-truncated",
+      "time": "2026-12-03T15:59:58.101631+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T155958101631-signed-ble-truncated.json",
+      "sha256": "78acc1bf6940a50a744440e1e74ff23ece5e187f671553a21948db4758c0eb63"
+    },
+    {
+      "test": "signed-ble-downgrade",
+      "time": "2026-12-03T16:00:58.777523+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T160058777523-signed-ble-downgrade.json",
+      "sha256": "ba3b6ab5da996bf375893409d88008bdbf130df7dd701d34860b62ac2da0c0db"
+    },
+    {
+      "test": "signed-ble-dfu",
+      "time": "2026-12-03T16:03:11.019053+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T160311019053-signed-ble-dfu.json",
+      "sha256": "9b9dc0e4723fea5d77b4d18a61fa9367d85d820812bdd7a5b3e6c2d3816cc387"
+    },
+    {
+      "test": "signed-partition-program",
+      "time": "2026-12-03T16:06:04.057617+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T160604057617-signed-partition-program.json",
+      "sha256": "096eff070a9738a82eea86e5a596dc29b86386cc6a8b15a35ae163ad3af08cc2"
+    },
+    {
+      "test": "signed-partition-program",
+      "time": "2026-12-03T16:08:39.850360+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T160839850360-signed-partition-program.json",
+      "sha256": "94381322d544762e037ea2dbe10613cc55136495be1524dbf8204fc9b1137117"
+    },
+    {
+      "test": "signed-partition-program",
+      "time": "2026-12-03T16:11:13.341623+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T161113341623-signed-partition-program.json",
+      "sha256": "a9cb38419655c66e284bca43c4203417a8e3e64242dbfa73a228e7edec80128d"
+    },
+    {
+      "test": "signed-mesh-iteration",
+      "time": "2026-12-03T16:25:09.870132+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T162509870132-signed-mesh-iteration.json",
+      "sha256": "4a44dce56c92cdf42cca2641f496deb95518275d67a1602e87527cfc0710d366"
+    },
+    {
+      "test": "signed-mesh-iteration",
+      "time": "2026-12-03T16:38:05.318963+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T163805318963-signed-mesh-iteration.json",
+      "sha256": "0c206be1089d1d4d1369b75b475c350d6025736b6ba08d54bb73fad12990215a"
+    },
+    {
+      "test": "signed-mesh-iteration",
+      "time": "2026-12-03T16:51:00.752604+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T165100752604-signed-mesh-iteration.json",
+      "sha256": "98a85e258826cf96664ecadaa351b938830aa3ec94a6df5f934426892e98a4fc"
+    },
+    {
+      "test": "signed-mesh-iteration",
+      "time": "2026-12-03T17:03:56.376016+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T170356376016-signed-mesh-iteration.json",
+      "sha256": "200fa5d56260339c963b2c6b4d43fbfb28f5f405af16c0978a7972727c555b91"
+    },
+    {
+      "test": "signed-mesh-iteration",
+      "time": "2026-12-03T17:16:52.349210+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T171652349210-signed-mesh-iteration.json",
+      "sha256": "a0d0c59b9e5d443af0a621cc227ec83ff799544ba4c219d85431a6960b94546f"
+    },
+    {
+      "test": "signed-mesh-dfu",
+      "time": "2026-12-03T17:16:58.309737+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T171658309737-signed-mesh-dfu.json",
+      "sha256": "0180ee113621eb5569ae59ee3e016c3466c9a888e69ea0cbcd966b80c9b789a4"
+    },
+    {
+      "test": "signed-partition-program",
+      "time": "2026-12-03T17:18:46.846918+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T171846846918-signed-partition-program.json",
+      "sha256": "e8e01f8bd7fc0a7fb5a990bdae19ed847d55bd262e255e875e5d7db364b4498b"
+    },
+    {
+      "test": "signed-active-watchdog",
+      "time": "2026-12-03T17:18:49.931085+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T171849931085-signed-active-watchdog.json",
+      "sha256": "e79ee8cf0cd57a8f77be2dda1df9d95a2303f30a9dc7ecb9cc1bdf360b09bfc9"
+    },
+    {
+      "test": "arduino-cli-dk-upload",
+      "time": "2026-12-03T17:18:54.721217+00:00",
+      "status": "FAIL",
+      "receipt": "receipts/20261203T171854721217-arduino-cli-dk-upload.json",
+      "sha256": "c74ddb77989043a706a206edc65dfd0df0bfd1654c5299a09aaebc55f834c05d"
+    },
+    {
+      "test": "arduino-cli-dk-upload",
+      "time": "2026-12-03T17:20:13.536303+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T172013536303-arduino-cli-dk-upload.json",
+      "sha256": "7e7da510dc3b3d205cd1587ae569741f7daf4ae86fd87aee65ea8d8c44eea0ee"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T17:20:34.731570+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T172034731570-program.json",
+      "sha256": "2b1cf111aedaf55ba41724804d27a306db883ece8932d248a8bc068d9d2f14f5"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T17:20:56.098044+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T172056098044-program.json",
+      "sha256": "b53df1bca604f1aba3aa61144537f90835c1fd8557c19d2a937a0d135fe80d6b"
+    },
+    {
+      "test": "program",
+      "time": "2026-12-03T17:21:17.418531+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T172117418531-program.json",
+      "sha256": "888da9d74391ef688686fe1fea355a56ec632091bbc6a400d46cd47c6c1ff29f"
+    },
+    {
+      "test": "radio-idle-SerialEcho",
+      "time": "2026-12-03T17:21:20.850182+00:00",
+      "status": "PASS",
+      "receipt": "receipts/20261203T172120850182-radio-idle-SerialEcho.json",
+      "sha256": "7305fe68615778f11bddc63fbabf0cd5025cf671050c246c714e3ae474dd7cc8"
+    }
+  ],
+  "planned_physical_cases": {
+    "basic": [
+      "Blink",
+      "SerialEcho",
+      "Analog",
+      "Storage"
+    ],
+    "wireless": [
+      "timing",
+      "pawr",
+      "cis",
+      "bis",
+      "mesh",
+      "cs",
+      "ble_mesh",
+      "ble_154",
+      "ble_esb",
+      "bap",
+      "blob",
+      "cis_risk",
+      "cs_loss",
+      "cs_risk",
+      "nus",
+      "pawr-order-resync"
+    ],
+    "dfu": [
+      "signed-ble-dfu",
+      "signed-mesh-dfu",
+      "signed-active-watchdog"
+    ]
+  },
+  "planned_count": 23,
+  "physical_pass_count": 23,
+  "pending_physical_cases": [],
+  "operational_checks": {
+    "arduino-cli-dk-upload": "PASS",
+    "radio-idle-SerialEcho": "PASS"
+  },
+  "operational_pass_count": 2,
+  "receipt_count": 128,
+  "attempts_by_case": {
+    "Blink": 1,
+    "SerialEcho": 1,
+    "Analog": 1,
+    "Storage": 1,
+    "timing": 1,
+    "pawr": 1,
+    "cis": 1,
+    "bis": 1,
+    "mesh": 1,
+    "cs": 1,
+    "ble_mesh": 3,
+    "ble_154": 3,
+    "ble_esb": 1,
+    "bap": 1,
+    "blob": 1,
+    "cis_risk": 1,
+    "cs_loss": 3,
+    "cs_risk": 1,
+    "nus": 1,
+    "pawr-order-resync": 1,
+    "signed-ble-dfu": 1,
+    "signed-mesh-dfu": 1,
+    "signed-active-watchdog": 1,
+    "arduino-cli-dk-upload": 2,
+    "radio-idle-SerialEcho": 1
+  },
+  "monitoring": {
+    "heartbeat": {
+      "member": "fixture/heartbeat-log.jsonl",
+      "samples": 30,
+      "first": "2026-12-03T09:56:00.9067911Z",
+      "last": "2026-12-03T17:11:00.4089947Z",
+      "maximum_interval_seconds": 900.668784
+    },
+    "checkpoints": {
+      "member": "fixture/checkpoint-results.jsonl",
+      "samples": 29,
+      "first": "2026-12-03T19:41:24.632664+09:00",
+      "last": "2026-12-04T02:21:42.870396+09:00",
+      "maximum_interval_seconds": 968.324755
+    },
+    "requested_period_minutes": 15,
+    "dfu_progress": {
+      "member": "fixture/dfu-progress.jsonl",
+      "samples": 342,
+      "scope": "operational progress",
+      "published_sha256": "89fa155dc4519818b343b7fd44e420c24a633109ff3a3ca81daa31feec825b57"
+    }
+  },
+  "witnesses": {
+    "arduino-cli-dk-upload": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T172013536303-arduino-cli-dk-upload.json",
+      "members": [
+        "arduino/blink-compile.log",
+        "arduino/arduino-upload.log",
+        "arduino/Blink.ino.nu54-build.json"
+      ],
+      "led_transitions": 10,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink"
+    },
+    "signed-active-watchdog": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T171849931085-signed-active-watchdog.json",
+      "members": [
+        "build/wdt.json",
+        "uart/wdt-e0bfd482b0343aab766816cd0943809e-uart.log"
+      ],
+      "inherited": true,
+      "loader": {
+        "inherited": "1",
+        "active": "1",
+        "ticks": "262144",
+        "inactive_hits": "0",
+        "hash_feed": "378",
+        "swap_feed": "24",
+        "erase_calls": "36",
+        "scramble_calls": "2",
+        "erase_feed": "0",
+        "scramble_feed": "1076",
+        "swap_begin": "1"
+      },
+      "stop": {
+        "nonce": "e0bfd482b0343aab766816cd0943809e",
+        "version": "2",
+        "active": "0",
+        "ticks": "262144",
+        "cause": "2",
+        "confirmed": "1",
+        "header_rc": "0",
+        "core": "39cbdf97d5a05cf9a4d21bfce3030a96875eba0b"
+      },
+      "candidate_sha256": "8406bee3ff7e990999c8ed8897369db174ecb2ef1821c98621b7561c06b648fc"
+    },
+    "radio-idle-SerialEcho": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T172120850182-radio-idle-SerialEcho.json",
+      "board_indices": [
+        "0",
+        "1",
+        "2"
+      ],
+      "image_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710"
+    }
+  },
+  "coexistence": {
+    "fixtures": {
+      "ble_mesh": {
+        "archive_prefix": "fixtures/mesh-180ms/",
+        "build_receipt": "build/coex-build.json",
+        "build_receipt_sha256": "52077f66b9789ce325c5bcf01906642a844faf1e5f45760bebd71f7d59c6ba70",
+        "source_sha256": {
+          "ble.conf": "1c22a1a598e1f6df068e79d882df0fba65c4d6374432607f236fd3ceb7370065",
+          "ble_154_dut.conf": "dd5cb79873797929e8a8e0de03a60705967715b549295b47ad9809b4a1e52947",
+          "ble_esb_dut.conf": "d74d18884a9b8d65c1967acfdef642aeebd5c010eca8791998a07e0d8a186920",
+          "ble_mesh_dut.conf": "a47869456039c05e6b2b590ec5616a94e9cb3a472e0c4d62b2e506cb5948f62c",
+          "CMakeLists.txt": "f93ce4079e9c6ebe08e7f6db4af89d8900b09c8f13be4d318c92a094faa3086f",
+          "esb_peer.conf": "83ff47b1d51feedb7a475daddaa48d763e721f251c60eef0cf9c7500b91cb767",
+          "mesh_peer.conf": "7b21ce99b686b3d242c4e43c240c3602ec4f9ccc29dd5383e5b6448021201a8c",
+          "prj.conf": "ae1d099d5e0966692cb6ea3afaa31ff3cd9bef07dc87f7557565db631adff224",
+          "radio154_peer.conf": "470a9dcd710c2082abbbe1e9273880d0baa1cab78e4830f0a224dc9041ae52d9",
+          "src/main.cpp": "f95300c2cafbfb531882792b44da782dfd69c5941dc7bd908d107d89c61e3f77",
+          "testcase.yaml": "99b305de9ce56902fe94135ce99d5422063d16d56a0370af06397ff93f9b255c"
+        },
+        "role_hex_sha256": {
+          "dut": "62a0db788e39f0407e3be6fde580e79d2896c0afbb8ada325e8f123084f27ae0",
+          "mesh_peer": "1f97c03a6b064fcf9de7beb4d126f5f32cf6133fbbfb218292e2db6cf15d3d27"
+        }
+      },
+      "ble_154": {
+        "archive_prefix": "fixtures/radio154-retry/",
+        "build_receipt": "build/radio154-build.json",
+        "build_receipt_sha256": "2a56a7c6be84600131e5f3770b9649096049fae941947bb5bb41b637f79bffaa",
+        "source_sha256": {
+          "ble.conf": "1c22a1a598e1f6df068e79d882df0fba65c4d6374432607f236fd3ceb7370065",
+          "ble_154_dut.conf": "dd5cb79873797929e8a8e0de03a60705967715b549295b47ad9809b4a1e52947",
+          "ble_esb_dut.conf": "d74d18884a9b8d65c1967acfdef642aeebd5c010eca8791998a07e0d8a186920",
+          "ble_mesh_dut.conf": "a47869456039c05e6b2b590ec5616a94e9cb3a472e0c4d62b2e506cb5948f62c",
+          "CMakeLists.txt": "ab0b92752c4805f6d500fec75151800d207cc18015ed2005aeef36dc3710aa81",
+          "esb_peer.conf": "83ff47b1d51feedb7a475daddaa48d763e721f251c60eef0cf9c7500b91cb767",
+          "mesh_peer.conf": "7b21ce99b686b3d242c4e43c240c3602ec4f9ccc29dd5383e5b6448021201a8c",
+          "prj.conf": "ae1d099d5e0966692cb6ea3afaa31ff3cd9bef07dc87f7557565db631adff224",
+          "radio154_peer.conf": "470a9dcd710c2082abbbe1e9273880d0baa1cab78e4830f0a224dc9041ae52d9",
+          "src/main.cpp": "794d69ee75e5bb07ecabbe78da013642b6822a090bc79b0b622e5f55c7b4441e",
+          "testcase.yaml": "99b305de9ce56902fe94135ce99d5422063d16d56a0370af06397ff93f9b255c"
+        },
+        "role_hex_sha256": {
+          "dut": "73705b49d9fb6921085c71b3ee5c7bf8f4e82b4bb60bfe451ea5c1be4ce7f8d0",
+          "radio_peer": "74763b4765f0d3002d25df40838ede39ccb9f5c83ed975ea01238040bdc3a3b2"
+        }
+      }
+    },
+    "attempts": [
+      {
+        "test": "ble_mesh",
+        "attempt": "05f644fb655ba89ce711ff70637ae591",
+        "status": "FAIL",
+        "source_receipt": "receipts/20261203T114955614904-radio-ble_mesh-05f644fb655ba89ce711ff70637ae591.json",
+        "fixture": "W03",
+        "raw_sha256": "7ab54fa0c730e20866c8a5e9fe276c4097bebd5aaa8f771ae9a13a1a7b95d239",
+        "capture": "uart/radio-ble_mesh-05f644fb655ba89ce711ff70637ae591/capture.json",
+        "counters_receipt": "receipts/20261203T114955614904-radio-ble_mesh-counts.json",
+        "counters_status": "FAIL",
+        "transport_counts": {
+          "ble": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": null,
+            "max_service_gap_ms": 200,
+            "peer_acknowledged": null
+          },
+          "radio": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": null,
+            "max_service_gap_ms": 659,
+            "peer_acknowledged": 4000
+          }
+        }
+      },
+      {
+        "test": "ble_mesh",
+        "attempt": "f4003eee2e853e0ffe93b339f4a2676d",
+        "status": "PASS",
+        "source_receipt": "receipts/20261203T120106928377-radio-ble_mesh-f4003eee2e853e0ffe93b339f4a2676d.json",
+        "fixture": "W03",
+        "raw_sha256": "f19c803582472a334c094f87ea59ec710bd272b0fe779ee1e1b6063807658263",
+        "capture": "uart/radio-ble_mesh-f4003eee2e853e0ffe93b339f4a2676d/capture.json",
+        "counters_receipt": "receipts/20261203T120106928377-radio-ble_mesh-counts.json",
+        "counters_status": "PASS",
+        "transport_counts": {
+          "ble": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": 0,
+            "max_service_gap_ms": 201,
+            "peer_acknowledged": null
+          },
+          "radio": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": 0,
+            "max_service_gap_ms": 405,
+            "peer_acknowledged": 4000
+          }
+        }
+      },
+      {
+        "test": "ble_154",
+        "attempt": "2688a1c59ff057c6ae755470e8b09c29",
+        "status": "FAIL",
+        "source_receipt": "receipts/20261203T120218281517-radio-ble_154-2688a1c59ff057c6ae755470e8b09c29.json",
+        "fixture": "W03",
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "capture": "uart/radio-ble_154-2688a1c59ff057c6ae755470e8b09c29/capture.json",
+        "counters_receipt": "receipts/20261203T120218281517-radio-ble_154-counts.json",
+        "counters_status": "FAIL",
+        "transport_counts": {},
+        "stage": "pre_runtime_failure",
+        "measurement": "not_started",
+        "incomplete_programming_roles": [
+          "ble_peer",
+          "dut",
+          "radio_peer"
+        ]
+      },
+      {
+        "test": "ble_154",
+        "attempt": "6ff63b6dc1376a69a308955ec517ab91",
+        "status": "FAIL",
+        "source_receipt": "receipts/20261203T121524936575-radio-ble_154-6ff63b6dc1376a69a308955ec517ab91.json",
+        "fixture": "W03",
+        "raw_sha256": "e723f388ecf2a58aeea595405ba7e3c3cdd034f0e355128e2a7d5038ce7d6f2f",
+        "capture": "uart/radio-ble_154-6ff63b6dc1376a69a308955ec517ab91/capture.json",
+        "counters_receipt": "receipts/20261203T121524936575-radio-ble_154-counts.json",
+        "counters_status": "FAIL",
+        "transport_counts": {
+          "ble": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": null,
+            "max_service_gap_ms": 199,
+            "peer_acknowledged": null
+          },
+          "radio": {
+            "sent": 4000,
+            "received": 3981,
+            "sent_minus_received": 19,
+            "dut_reported_loss": null,
+            "max_service_gap_ms": 303,
+            "peer_acknowledged": 3981
+          }
+        },
+        "peer_tx_failures": 19,
+        "first_tx_error": {
+          "sequence": 177,
+          "driver_error": 1,
+          "uart": "uart/radio-ble_154-6ff63b6dc1376a69a308955ec517ab91/radio_peer-rx.txt"
+        }
+      },
+      {
+        "test": "ble_154",
+        "attempt": "0cb0ce39ad78bed68750f3b2fbeda32f",
+        "status": "PASS",
+        "source_receipt": "receipts/20261203T152918588498-radio-ble_154-0cb0ce39ad78bed68750f3b2fbeda32f.json",
+        "fixture": "build/radio154-build.json",
+        "raw_sha256": "c3b00c88c2e13d375dd7879064c54efa7c99121030af9a62c48c971fd7f8dc73",
+        "capture": "uart/radio-ble_154-0cb0ce39ad78bed68750f3b2fbeda32f/capture.json",
+        "ready": {
+          "dut": {
+            "signature": "794d69ee75e5bb07ecabbe78da013642b6822a090bc79b0b622e5f55c7b4441e",
+            "uart": "uart/radio-ble_154-0cb0ce39ad78bed68750f3b2fbeda32f/dut-rx.txt"
+          },
+          "radio_peer": {
+            "signature": "794d69ee75e5bb07ecabbe78da013642b6822a090bc79b0b622e5f55c7b4441e",
+            "uart": "uart/radio-ble_154-0cb0ce39ad78bed68750f3b2fbeda32f/radio_peer-rx.txt"
+          }
+        },
+        "attribution": {
+          "unique_received": 4000,
+          "first_sequence": 0,
+          "last_sequence": 3999,
+          "driver_rx_frames": 4000,
+          "observed_duplicates": 0,
+          "driver_rx_dropped": 0,
+          "driver_rx_hash_errors": 0,
+          "facade_submissions": 4002,
+          "facade_retries": 2,
+          "driver_retries": 922,
+          "max_packet_retries": 1,
+          "first_retry_sequence": "899",
+          "first_retry_error": "1"
+        },
+        "counters_receipt": "receipts/20261203T152918588498-radio-ble_154-counts.json",
+        "counters_status": "PASS",
+        "transport_counts": {
+          "ble": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": 0,
+            "max_service_gap_ms": 250,
+            "peer_acknowledged": null
+          },
+          "radio": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": 0,
+            "max_service_gap_ms": 43,
+            "peer_acknowledged": 4000
+          }
+        },
+        "peer_tx_failures": 0
+      },
+      {
+        "test": "ble_mesh",
+        "attempt": "7a604c777c3b9b44a4224ea897336bcd",
+        "status": "PASS",
+        "source_receipt": "receipts/20261203T154051161629-radio-ble_mesh-7a604c777c3b9b44a4224ea897336bcd.json",
+        "fixture": "build/coex-build.json",
+        "raw_sha256": "d985bfae63b085d5815b05fe76a73dde21f8f9409e812755c73abb50ebb58f31",
+        "capture": "uart/radio-ble_mesh-7a604c777c3b9b44a4224ea897336bcd/capture.json",
+        "ready": {
+          "dut": {
+            "signature": "f95300c2cafbfb531882792b44da782dfd69c5941dc7bd908d107d89c61e3f77",
+            "uart": "uart/radio-ble_mesh-7a604c777c3b9b44a4224ea897336bcd/dut-rx.txt"
+          },
+          "mesh_peer": {
+            "signature": "f95300c2cafbfb531882792b44da782dfd69c5941dc7bd908d107d89c61e3f77",
+            "uart": "uart/radio-ble_mesh-7a604c777c3b9b44a4224ea897336bcd/mesh_peer-rx.txt"
+          }
+        },
+        "attribution": {
+          "max_gap_packet": 3809,
+          "max_gap_ms": 303,
+          "dut_and_peer_ordinals_linked": true,
+          "retries_for_previous_packet": 1,
+          "retries_for_gap_packet": 0,
+          "maximum_retries_on_one_packet": 1,
+          "packets_by_retry_count": {
+            "1": 21
+          }
+        },
+        "counters_receipt": "receipts/20261203T154051161629-radio-ble_mesh-counts.json",
+        "counters_status": "PASS",
+        "transport_counts": {
+          "ble": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": 0,
+            "max_service_gap_ms": 151,
+            "peer_acknowledged": null
+          },
+          "radio": {
+            "sent": 4000,
+            "received": 4000,
+            "sent_minus_received": 0,
+            "dut_reported_loss": 0,
+            "max_service_gap_ms": 303,
+            "peer_acknowledged": 4000
+          }
+        }
+      }
+    ],
+    "mesh_compiler_comparison": {
+      "member": "build/coex-logic-comparison.json",
+      "raw_sha256": "65fbdc782cef6d07badce02b5f76602d329f56aa59b7b604098fb0cbaec56482",
+      "published_sha256": "65fbdc782cef6d07badce02b5f76602d329f56aa59b7b604098fb0cbaec56482",
+      "old_source_sha256": "f95300c2cafbfb531882792b44da782dfd69c5941dc7bd908d107d89c61e3f77",
+      "final_source_sha256": "794d69ee75e5bb07ecabbe78da013642b6822a090bc79b0b622e5f55c7b4441e",
+      "toolchain": "5f5ef0cea0"
+    },
+    "mesh_linked_comparison": {
+      "member": "build/coex-logic-linked-comparison.json",
+      "raw_sha256": "64e1e9f70662ad29e636381a381beccaaf4f0441d1668bb32ff2c55bcfb505b3",
+      "published_sha256": "64e1e9f70662ad29e636381a381beccaaf4f0441d1668bb32ff2c55bcfb505b3"
+    }
+  },
+  "cs_peer_loss": {
+    "fixture_files": {
+      "build/cs-max/cs-max-build.json": {
+        "source_sha256": "525ef4dd5899220564e64005eaee23f59e2265c9c3df3553e61e18a84b3dc63a",
+        "published_sha256": "d141978c585665a735d65c506897360ced838f74f23d3076bf1b2cb9fe4d76c8"
+      },
+      "build/cs-max/cs-max-ready.json": {
+        "source_sha256": "15f2126d0a6b77b67f1f3d5b908379327b0bb22a74b46e4134314e2473a0fd39",
+        "published_sha256": "15f2126d0a6b77b67f1f3d5b908379327b0bb22a74b46e4134314e2473a0fd39"
+      },
+      "build/cs-max/cs-max-fixture.patch": {
+        "source_sha256": "8286aab85b88d933a492b898e637f71ca2fa7441523d5f05584e58085cfb2d3b",
+        "published_sha256": "8286aab85b88d933a492b898e637f71ca2fa7441523d5f05584e58085cfb2d3b"
+      },
+      "fixtures/cs-max/libraries/NUCODE_BLE_ChannelSounding/src/NUCODE_BLE_ChannelSounding_Initiator.cpp": {
+        "source_sha256": "b56a3caf0d0a0996653ae3d9e052b1782a8f4fc81569f2d0ee31e8a377979154",
+        "published_sha256": "b56a3caf0d0a0996653ae3d9e052b1782a8f4fc81569f2d0ee31e8a377979154"
+      },
+      "fixtures/cs-max/tests/arduino-cli/p2_cs_initiator/p2_cs_initiator.ino": {
+        "source_sha256": "50c874fd689eed5a2c00c7a2847bfc1b2dde1a592aec4432d61cf3ca58ea2683",
+        "published_sha256": "50c874fd689eed5a2c00c7a2847bfc1b2dde1a592aec4432d61cf3ca58ea2683"
+      },
+      "build/cs-max/reflector/.config": {
+        "source_sha256": "1f1a8dd4d592af4ef26a32e58e2fa407240e90b847c90e844f409c2b7ba09d20",
+        "published_sha256": "1f1a8dd4d592af4ef26a32e58e2fa407240e90b847c90e844f409c2b7ba09d20"
+      },
+      "build/cs-max/reflector/nu54-build.json": {
+        "source_sha256": "79a1aa6258e91badfcdba4fd60169eaf34c79d110ac80ee719653407b95c45a2",
+        "published_sha256": "79a1aa6258e91badfcdba4fd60169eaf34c79d110ac80ee719653407b95c45a2"
+      },
+      "build/cs-max/initiator/.config": {
+        "source_sha256": "1547da818b2d9f83e1ab720e6ceeed5a2e9668db6ba2ee3d7e26e53b63a65987",
+        "published_sha256": "1547da818b2d9f83e1ab720e6ceeed5a2e9668db6ba2ee3d7e26e53b63a65987"
+      },
+      "build/cs-max/initiator/nu54-build.json": {
+        "source_sha256": "18be6402a1e818ceb08887162ff67b5dfae4edaecc6959befc244800645cd4aa",
+        "published_sha256": "18be6402a1e818ceb08887162ff67b5dfae4edaecc6959befc244800645cd4aa"
+      }
+    },
+    "historical_receipt_sha256": "9f9dcdfba935bd6174030c27dcbca4689368883f966fb977be3575f7e2f9faea",
+    "core": "f02810ff317ca54009e97fb5e5a4fb1fd815dbda",
+    "procedure": {
+      "channel_map_repetition": 3,
+      "max_procedure_len": 1000,
+      "min_subevent_us": 10000,
+      "max_subevent_us": 75000,
+      "max_steps": 256,
+      "pre_and_post_uart_expected": [
+        "W04_CS_MAP repeat=3",
+        "W04_CS_PARAMS length=1000 min_us=10000 max_us=75000 steps=256 local_bytes=4352 peer_bytes=2820"
+      ]
+    },
+    "role_contracts": {
+      "reflector": {
+        "effective_config_sha256": "1f1a8dd4d592af4ef26a32e58e2fa407240e90b847c90e844f409c2b7ba09d20",
+        "embedded_revisions": {
+          "NUCODE_BOARD_REVISION": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+          "NUCODE_CORE_REVISION": "f02810ff317ca54009e97fb5e5a4fb1fd815dbda",
+          "NUCODE_NCS_REVISION": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+          "NUCODE_ZEPHYR_REVISION": "9133dab6b066f9d43a04aa6f645473f499d97522"
+        },
+        "w03_and_rebuild_dtb_sha256": "0d83db7c930170f043961d6d206cbac503453537fa22bf35aa4debe4b0ea0a90",
+        "linked_implementation": "libraries/NUCODE_BLE_ChannelSounding/src/NUCODE_BLE_ChannelSounding_Reflector.cpp",
+        "linked_implementation_sha256": "1e19fa4111d09489b7004357181d656dc33bdccff3382ad4fe50395309e84f87",
+        "w03_image_sha256": "b534ef8da56185cc84980a9bf0645e1f5fb645e4f69526d917a15220d83bc599",
+        "w03_config_sha256": "abf9cf877033af5298f3701ca7d6e8b1070f97b3736520dd4e7327eda1f567a8",
+        "ram_bytes": 67679,
+        "flash_bytes": 244196
+      },
+      "initiator": {
+        "effective_config_sha256": "1547da818b2d9f83e1ab720e6ceeed5a2e9668db6ba2ee3d7e26e53b63a65987",
+        "embedded_revisions": {
+          "NUCODE_BOARD_REVISION": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+          "NUCODE_CORE_REVISION": "f02810ff317ca54009e97fb5e5a4fb1fd815dbda",
+          "NUCODE_NCS_REVISION": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+          "NUCODE_ZEPHYR_REVISION": "9133dab6b066f9d43a04aa6f645473f499d97522"
+        },
+        "w03_and_rebuild_dtb_sha256": "0d83db7c930170f043961d6d206cbac503453537fa22bf35aa4debe4b0ea0a90",
+        "linked_implementation": "libraries/NUCODE_BLE_ChannelSounding/src/NUCODE_BLE_ChannelSounding_Initiator.cpp",
+        "linked_implementation_sha256": "b56a3caf0d0a0996653ae3d9e052b1782a8f4fc81569f2d0ee31e8a377979154",
+        "w03_image_sha256": "001245ceef6a60b33c800071d69a839c0235a8831105702b0d3867e191687c03",
+        "w03_config_sha256": "42ce6505aeabb77b75fc94eef1deda9a91151505b321ec785631e7d916f5ef04",
+        "ram_bytes": 117334,
+        "flash_bytes": 265380,
+        "live_elf_buffer_bytes": {
+          "net_buf_data_local_steps": 4352,
+          "net_buf_data_peer_steps": 2820,
+          "controllerFlags": 4096,
+          "controllerCallbacks": 4096,
+          "controllerProcedureStatus": 4096,
+          "controllerSubeventStatus": 4096,
+          "controllerReportedSteps": 4096,
+          "controllerProcedureAbortReason": 4096,
+          "controllerSubeventAbortReason": 4096,
+          "deliveredCounters": 1024
+        },
+        "p2_diagnostic_counter_limit": 1024
+      }
+    },
+    "source_files": {
+      "libraries/NUCODE_BLE_ChannelSounding/src/NUCODE_BLE_ChannelSounding_Initiator.cpp": "b56a3caf0d0a0996653ae3d9e052b1782a8f4fc81569f2d0ee31e8a377979154",
+      "tests/arduino-cli/p2_cs_initiator/p2_cs_initiator.ino": "50c874fd689eed5a2c00c7a2847bfc1b2dde1a592aec4432d61cf3ca58ea2683"
+    },
+    "attempts": [
+      {
+        "status": "FAIL",
+        "fixture": "W03 default",
+        "source_receipt": "receipts/20261203T123441148338-radio-cs_loss-0323e887ae9b405a1d6d84b1e95bb375.json",
+        "images": {
+          "reflector": {
+            "sha256": "b534ef8da56185cc84980a9bf0645e1f5fb645e4f69526d917a15220d83bc599",
+            "manifest_sha256": "9f3f9d4f9f28ce817b30b147f1fab8a0afa46eb68ff3072fa351d3f3c3d73d82"
+          },
+          "initiator": {
+            "sha256": "001245ceef6a60b33c800071d69a839c0235a8831105702b0d3867e191687c03",
+            "manifest_sha256": "1fa88ff9f645873368a685001b6de9f3138c6d669ef67bde2e8fe7b3c69daa6f"
+          }
+        },
+        "capture": "uart/radio-cs_loss-0323e887ae9b405a1d6d84b1e95bb375/capture.json",
+        "injection": null,
+        "before_first_raw": null,
+        "cleanup": null,
+        "recovered_256_step_counters": [],
+        "procedure_uart": {},
+        "uart": null,
+        "error": "FlashFailure: flash init timed out"
+      },
+      {
+        "status": "FAIL",
+        "fixture": "W03 default",
+        "source_receipt": "receipts/20261203T123707952709-radio-cs_loss-253a5226e9b221bd9052b9ed48a8291f.json",
+        "images": {
+          "reflector": {
+            "sha256": "b534ef8da56185cc84980a9bf0645e1f5fb645e4f69526d917a15220d83bc599",
+            "manifest_sha256": "9f3f9d4f9f28ce817b30b147f1fab8a0afa46eb68ff3072fa351d3f3c3d73d82"
+          },
+          "initiator": {
+            "sha256": "001245ceef6a60b33c800071d69a839c0235a8831105702b0d3867e191687c03",
+            "manifest_sha256": "1fa88ff9f645873368a685001b6de9f3138c6d669ef67bde2e8fe7b3c69daa6f"
+          }
+        },
+        "capture": "uart/radio-cs_loss-253a5226e9b221bd9052b9ed48a8291f/capture.json",
+        "injection": "PASS",
+        "before_first_raw": true,
+        "cleanup": "PASS",
+        "recovered_256_step_counters": [],
+        "procedure_uart": {},
+        "uart": "uart/radio-cs_loss-253a5226e9b221bd9052b9ed48a8291f/initiator-rx.txt",
+        "first_recovered_steps": {
+          "counter": 0,
+          "local": 97,
+          "peer": 97
+        },
+        "error": "RuntimeError: recovered max-procedure raw is invalid"
+      },
+      {
+        "status": "PASS",
+        "fixture": "max-256",
+        "source_receipt": "receipts/20261203T151238007416-radio-cs_loss-a40556c99bdbfe8e64a8a56efd8cdc7d.json",
+        "images": {
+          "reflector": {
+            "sha256": "b534ef8da56185cc84980a9bf0645e1f5fb645e4f69526d917a15220d83bc599",
+            "manifest_sha256": "79a1aa6258e91badfcdba4fd60169eaf34c79d110ac80ee719653407b95c45a2"
+          },
+          "initiator": {
+            "sha256": "5da668b219afa2af655bedb75010e795101c8655b103c68f9d093f07918d7a20",
+            "manifest_sha256": "18be6402a1e818ceb08887162ff67b5dfae4edaecc6959befc244800645cd4aa"
+          }
+        },
+        "capture": "uart/radio-cs_loss-a40556c99bdbfe8e64a8a56efd8cdc7d/capture.json",
+        "injection": "PASS",
+        "before_first_raw": true,
+        "cleanup": "PASS",
+        "recovered_256_step_counters": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19
+        ],
+        "procedure_uart": {
+          "before_reset": [
+            "W04_CS_MAP repeat=3",
+            "W04_CS_PARAMS length=1000 min_us=10000 max_us=75000 steps=256 local_bytes=4352 peer_bytes=2820",
+            "CS procedures requested"
+          ],
+          "after_reconnect": [
+            "W04_CS_MAP repeat=3",
+            "W04_CS_PARAMS length=1000 min_us=10000 max_us=75000 steps=256 local_bytes=4352 peer_bytes=2820",
+            "CS procedures requested"
+          ]
+        },
+        "uart": "uart/radio-cs_loss-a40556c99bdbfe8e64a8a56efd8cdc7d/initiator-rx.txt",
+        "first_recovered_steps": {
+          "counter": 0,
+          "local": 256,
+          "peer": 256
+        }
+      }
+    ]
+  },
+  "supplementary_checks": {
+    "radio-ble_mesh-counts": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T154051161629-radio-ble_mesh-counts.json"
+    },
+    "radio-ble_154-counts": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T152918588498-radio-ble_154-counts.json"
+    },
+    "radio-ble_esb-counts": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T122619477314-radio-ble_esb-counts.json"
+    },
+    "radio-bap-counts": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T125229892813-radio-bap-counts.json"
+    },
+    "pawr-acl-reuse": {
+      "status": "PASS",
+      "receipt": "receipts/20261203T151950108400-pawr-acl-reuse.json"
+    }
+  },
+  "physical_complete": true,
+  "complete": true,
+  "evidence": {
+    "archive": "sdk-w04-nrf54l15dk-evidence.zip",
+    "sha256": "339966c2d3a7c1d93848788d60980ed417826fe4ad015560e2398d7d117a4177",
+    "entries": 558
+  }
+}

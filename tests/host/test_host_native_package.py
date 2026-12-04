@@ -38,7 +38,7 @@ class NativePackageTests(unittest.TestCase):
         self.assertEqual({row['host'] for row in tool['systems']}, {'x86_64-mingw32', 'x86_64-linux-gnu', 'arm64-apple-darwin'})
         self.assertEqual(N.tool_dependency(pins), [{'packager': 'nucode', 'name': 'nu54-python', 'version': '3.12.16-20261026.nu54.1'}])
         self.assertEqual(len(tool['systems']), 3)
-        self.assertTrue(all(row['url'].startswith('https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/tools-nu54-python-') for row in tool['systems']))
+        self.assertTrue(all(row['url'].startswith('https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-') for row in tool['systems']))
         self.assertTrue(all(row['archive']['url'].startswith('https://github.com/astral-sh/python-build-standalone/releases/download/20261026/') for row in pins['platforms'].values()))
 
     def test_registered_host_candidate_sorts_before_rc_without_opening_allowlist(self):
@@ -47,6 +47,21 @@ class NativePackageTests(unittest.TestCase):
             ['0.5.0', VERSION, '0.6.0-rc.1'])
         with self.assertRaises(PACKAGE.PackageError):
             PACKAGE.version_sort_key('0.6.0-host.2')
+
+    def test_sdk_transition_candidate_requires_matching_lock_and_platform_pins(self):
+        """! @brief v0.7.0 후보에서만 전환 SDK와 세 Host bundle을 함께 고정합니다."""
+        version = '0.7.0-rc.1'
+        self.assertEqual(N.sdk_identity(VERSION)['ncs_version'], 'v3.4.0')
+        self.assertEqual(N.sdk_identity(version)['ncs_version'], 'v3.4.2')
+        files = {name: (ROOT / name).read_bytes() for name in N.TRANSITION_PACKAGE_FILES}
+        pins = N.load_platform_pins((ROOT / N.platform_pins_path(version)).read_bytes(), version)
+        self.assertEqual(N.transition_lock_sha256(files, pins),
+                         hashlib.sha256(files[N.TRANSITION_LOCK_PATH]).hexdigest())
+        with self.assertRaises(PACKAGE.PackageError):
+            N.load_platform_pins(self.payload[N.PLATFORM_PINS_PATH], version)
+        pins['platforms']['linux-x86_64']['toolchain']['bundle_id'] = 'fbf7391cab'
+        with self.assertRaises(PACKAGE.PackageError):
+            N.transition_lock_sha256(files, pins)
 
     def test_foreign_url_host_executable_size_and_digest_are_rejected(self):
         """! @brief 같은 version 표기만으로 임의 executable·다른 Host·잘못된 asset을 허용하지 않습니다. """

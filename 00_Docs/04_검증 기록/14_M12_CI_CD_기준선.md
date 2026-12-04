@@ -2,7 +2,7 @@
 
 > **역사적 M12 기준선:** 아래 job·suite 수, cache와 8자 outdir 명령은 당시 source의 재현 계약이다.
 > 원래 실행 결과를 보존하며 현행 runner의 입력 제한이나 최신 CI 상태로 해석하지 않는다.
-> 현재 작업은 [현재 인계 문서](../HANDOFF.md), 현재 정식 설치·지원은 [v0.5.0 안내](../05_릴리스/v0.5.0/README.md)를 따른다.
+> 현재 작업은 [현재 인계 문서](../HANDOFF.md), 현재 설치는 [설치 안내](../../README.md)를 따른다.
 
 ## 1. 목적과 당시 최종 판정
 
@@ -167,9 +167,9 @@ target gate에서 실제 archive 입력 object 경로가 261자에 도달하는 
 
 | Workflow / job | Run | 결과 |
 | --- | --- | --- |
-| Software Gates — contract, host, documents, package, example-discovery | [33191659417](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33191659417) | **5/5 PASS** |
-| Reproducible Builds — pinned Nordic Linux container | [33191659394](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33191659394) | **PASS** |
-| Reproducible Builds — pinned Windows prerequisites | [33191659394](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33191659394) | **PASS** |
+| Software Gates — contract, host, documents, package, example-discovery | [33191659417](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33191659417) | **5/5 PASS** |
+| Reproducible Builds — pinned Nordic Linux container | [33191659394](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33191659394) | **PASS** |
+| Reproducible Builds — pinned Windows prerequisites | [33191659394](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33191659394) | **PASS** |
 | Self-hosted NU54DK HIL | 수동 workflow | **미실행** |
 
 Linux job은 `M12_ZEPHYR_BUILD_PASS=4`를 기록했고 evidence artifact `9694314540`의 upload
@@ -177,7 +177,7 @@ SHA-256은 `acace7728c6b8d38fd4840d16726989dc00b2928ccc13372b71588601da1c776`다
 Windows job은 `blink`, `m6`, `m7`, `examples` 네 gate를 통과했고 artifact `9694592854`의
 upload SHA-256은 `7d7b67925b27b1a581a50e1b44eea889c47d93d7ed270fb926f27ce2f4c87fb7`다.
 
-첫 Windows 원격 시도 [33190658940](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33190658940)은
+첫 Windows 원격 시도 [33190658940](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33190658940)은
 GitHub Actions Python `3.12.10` 환경에서 NCS Python `3.12.4`의 `ctypes` 표준 library와 extension이
 섞여 실패했다. `nu54-builder.cmd`가 NCS 내장 Python executable directory를 PATH 앞에 두고
 `-I` 격리 mode로 Builder를 실행하도록 수정했다. 오염시킨 `PATH`/`PYTHONHOME`/`PYTHONPATH`
@@ -198,9 +198,9 @@ cache 저장·복원 증거로 사용하지 않는다.
 ### 6.2 Cache 경로 수정과 용량 경계
 
 `b454d0072336628e8bfbfbe7b18b76ca1fd1fd0c`에서 cache 입력을 정규 절대경로로 바꿨다.
-[cold run 33199480089](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33199480089)은
+[cold run 33199480089](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33199480089)은
 Linux와 Windows 기능 gate를 모두 통과하고 양쪽 cache를 실제 저장했다. 같은 commit의
-[warm run 33201447829](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33201447829)은
+[warm run 33201447829](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33201447829)은
 양쪽 exact primary key를 복원한 뒤 NU54DK build 7/7, QEMU 3/3과 Arduino 네 gate를 다시
 통과했다. `Invalid pattern` 경고는 0건이었다.
 
@@ -213,15 +213,15 @@ Linux와 Windows 기능 gate를 모두 통과하고 양쪽 cache를 실제 저�
 
 | 실행 | Linux | Windows | 기능 결과 |
 | --- | --- | --- | --- |
-| [cold run 33202807554](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33202807554) | 기존 exact workspace cache hit | `builder-v1` miss 후 9,266,879 byte 저장 | NU54DK 7/7, QEMU 3/3, Arduino 4/4 PASS |
-| [warm run 33204800541](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33204800541) | exact primary-key hit | exact `builder-v1` primary-key hit | NU54DK 7/7, QEMU 3/3, Arduino 4/4 PASS |
+| [cold run 33202807554](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33202807554) | 기존 exact workspace cache hit | `builder-v1` miss 후 9,266,879 byte 저장 | NU54DK 7/7, QEMU 3/3, Arduino 4/4 PASS |
+| [warm run 33204800541](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33204800541) | exact primary-key hit | exact `builder-v1` primary-key hit | NU54DK 7/7, QEMU 3/3, Arduino 4/4 PASS |
 
-warm Linux [job 98963009158](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33204800541/job/98963009158)은
+warm Linux [job 98963009158](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33204800541/job/98963009158)은
 `M12_ZEPHYR_BUILD_PASS=7`, `M14_QEMU_RUNTIME_PASS=3`을 출력했다. artifact `9699440219`는
 185,916,849 byte이며 upload SHA-256은
 `23587523d6b5c70cd0535ee8096297caa0abd2474f55d0a4fd764ed8583fa6dd`이다.
 
-warm Windows [job 98963008808](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33204800541/job/98963008808)은
+warm Windows [job 98963008808](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33204800541/job/98963008808)은
 exact NCS·Zephyr·toolchain revision을 다시 검사하고 `blink`, `m6`, `m7`, `examples`를 모두
 통과했다. artifact `9699643416`은 443 byte이며 upload SHA-256은
 `78fd77a4fbe68d701f5ac8ffb707b6a802780b42decd1b953655509c100cbf0e`이다. Windows job은

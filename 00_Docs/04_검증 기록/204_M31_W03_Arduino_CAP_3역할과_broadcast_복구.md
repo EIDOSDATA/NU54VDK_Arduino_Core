@@ -1,14 +1,11 @@
 # M31-W03 Arduino CAP 3역할과 broadcast 복구
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 clean tracked source `bfe69aec76ccdc19af73d51a27ec385afacd791f`에서 공개
-[`CapInitiator`](../../libraries/NUCODE_BLE_Audio/examples/CapInitiator/CapInitiator.ino),
-[`CapAcceptor`](../../libraries/NUCODE_BLE_Audio/examples/CapAcceptor/CapAcceptor.ino),
-[`CapCommander`](../../libraries/NUCODE_BLE_Audio/examples/CapCommander/CapCommander.ino)를 같은 revision으로
+[`CapInitiator`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/CapInitiator/CapInitiator.ino),
+[`CapAcceptor`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/CapAcceptor/CapAcceptor.ino),
+[`CapCommander`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_Audio/examples/CapCommander/CapCommander.ino)를 같은 revision으로
 clean build하고 세 보드에 다시 flash했다. `.ino`는 사용자가 읽고 수정할 수 있는 NUCODE C++ API로
 CAP 역할 초기화, CAS/BASS discovery, 암호화 broadcast source 선택, 수신 시작·중단·code 배포와
 복구를 수행한다. 공개 예제에 Zephyr 직접 호출이나 개발 milestone 표식은 없다.

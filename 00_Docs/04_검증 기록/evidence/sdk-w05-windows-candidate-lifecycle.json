@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "candidate_source": "d23c5ded5ba3b104bc63569c2fa1b68d8c7f514e",
+  "version": "0.7.0-rc.1",
+  "previous_source": "0a63c501ccd0d2e26298f1ad98a81a99cddc565f",
+  "previous_archive_sha256": "574e9ca574ab28ebd3d0226af67c88694330eece55e089f708b007b4cb5ecb9a",
+  "archive_sha256": "06db6195027818969c1fdfc12b84573c17535e532777372102b411dc78a66d2d",
+  "user_data_preserved": true,
+  "candidate_state_preserved": true,
+  "recovered_sdk_fixture": true,
+  "hardware_operations": 0,
+  "steps": [
+    {
+      "step": "index",
+      "exit_code": 0,
+      "log_sha256": "ab1c9dc75cb2565233fb59b7dc377a6b236c9f241c81566275f4962426ddf58c"
+    },
+    {
+      "step": "install-stable",
+      "exit_code": 0,
+      "log_sha256": "54231180052e4eca525e5b38bb6e3799b7bb7fc9e308c26f7801605e1b45ffee"
+    },
+    {
+      "step": "upgrade",
+      "exit_code": 0,
+      "log_sha256": "773dceefa0a39bf64b81e586273bcb28caa0ae410e0813e8846839d62c39afea"
+    },
+    {
+      "step": "candidate-name",
+      "exit_code": 0,
+      "log_sha256": "a702a80e1304c5a01b043d1df0ca19da67de79c5487b4f4f82da4a536aa535d2"
+    },
+    {
+      "step": "stale-ready-rejected",
+      "exit_code": 1,
+      "log_sha256": "7aeb6185d5557b75ecaf642211005fa404c90947dbccf6fac627366f496d07ba"
+    },
+    {
+      "step": "uninstall",
+      "exit_code": 0,
+      "log_sha256": "d179988e1f63b89734f570bcd880aa7cf9f5ea849c4b5ebf00725c2604454cfe"
+    },
+    {
+      "step": "reinstall",
+      "exit_code": 0,
+      "log_sha256": "70bba11539763f68dc77eef694bbb5f8e4d29221cd39d191ae28db9b95da3701"
+    },
+    {
+      "step": "blink-after-reinstall",
+      "exit_code": 0,
+      "log_sha256": "b630d52b4d2630181a59e4b7552b1c474bd9aef14ad5b034f1557dd42f1e27f4"
+    }
+  ]
+}

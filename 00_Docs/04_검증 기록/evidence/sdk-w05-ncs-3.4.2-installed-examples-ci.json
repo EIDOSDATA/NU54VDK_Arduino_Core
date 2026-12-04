@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "same_source_native_installed_examples_and_firmware_comparison",
+  "source_revision": "48df0b25eb6efdd56215dda570ea7376286e3e4c",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "v3.4.2",
+  "version": "0.7.0-rc.1",
+  "run_id": 46988088514,
+  "run_attempt": 1,
+  "run_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/46988088514",
+  "completed_at_utc": "2026-12-03T01:38:08Z",
+  "jobs": {
+    "passed": 30,
+    "total": 30,
+    "example_workers": 24
+  },
+  "platforms": {
+    "linux-x86_64": {
+      "compiled": 204,
+      "negative_profile_rejections": 9,
+      "workers": 8,
+      "toolchain_bundle_id": "197d1ad490"
+    },
+    "macos-arm64": {
+      "compiled": 204,
+      "negative_profile_rejections": 9,
+      "workers": 8,
+      "toolchain_bundle_id": "fa36dcc52a"
+    },
+    "windows-x86_64": {
+      "compiled": 204,
+      "negative_profile_rejections": 9,
+      "workers": 8,
+      "toolchain_bundle_id": "5f5ef0cea0"
+    }
+  },
+  "package": {
+    "reproducible_bytes": true,
+    "archive": {
+      "filename": "nucode-nu54dk-zephyr-0.7.0-rc.1.zip",
+      "sha256": "ea95a09f5de3c9f03af7331952a4c62d4040c3329469e3062859d2666dc94d74",
+      "size": 13057032
+    },
+    "index": {
+      "filename": "package_nucode_nu54dk_rc_index.json",
+      "sha256": "a32665bacb8c774180825a036af70c613ca1fb09a7e1b086d16c34372a634b01"
+    },
+    "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "public_release_or_tag_created": false
+  },
+  "comparison": {
+    "passed_examples": 204,
+    "scopes": {
+      "IDENTICAL_ARM_LOAD_AND_NORMALIZED_UNSIGNED_HEX": 199,
+      "IDENTICAL_AUTHENTICATED_APP_AND_BOOT_EXCEPT_DECLARED_CI_PUBLIC_KEY": 5
+    },
+    "aggregate_job_id": 143935351166,
+    "artifact_id": 15675722423,
+    "artifact_size": 47269,
+    "artifact_digest": "sha256:afa9c6ff1d52cf8e113df44a0aead2352b71d97069d4c9539a8b27f26b2c8fc3",
+    "result_json_sha256": "39e6dffa7668dc891763be629b6e0533d62257aa9cb0edaa843fc23e4738f5b1"
+  },
+  "original_artifacts": {
+    "verified_zip_archives": 30,
+    "worker_zip_archives": 27,
+    "local_archive_root": "D:/n54v070/w05-ci/46988088514",
+    "original_zip_manifest": "original-artifacts.json",
+    "original_zip_manifest_sha256": "78567840d69a2977f149c5729df0d7f0a1546a5c3ac046ac80fb92fcd9aaf8ff"
+  },
+  "windows_ide_candidate_admission": {
+    "ide_version": "2.3.11",
+    "embedded_cli_version": "1.6.0",
+    "installed_files_verified": 963,
+    "loaded_candidate_from_isolated_data_directory": true,
+    "board_name": "NU54VDK (nRF54L15, Zephyr)",
+    "platform_name": "NUCODE NU54VDK Zephyr Boards",
+    "examples_library_name": "NUCODE NU54VDK",
+    "fqbn": "nucode:zephyr:nu54dk",
+    "visible_menu_status": "NOT_RUN_WINDOWS_INPUT_ACCESS_DENIED",
+    "input_error": "0x80070005",
+    "user_cli_configuration_bytes_preserved": true
+  },
+  "hardware_operations": 0,
+  "user_physical_OS_gate": "NOT_RUN",
+  "source_credits_combined": false,
+  "first_board_smoke": {
+    "local_receipt": "first-board-smoke/result.json",
+    "runtime": "NOT_RUN",
+    "artifacts": {
+      "Blink": {
+        "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "windows_ci_artifact_id": 15674170249
+      },
+      "SerialEcho": {
+        "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "windows_ci_artifact_id": 15671920657
+      }
+    }
+  }
+}

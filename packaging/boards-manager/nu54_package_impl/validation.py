@@ -28,16 +28,11 @@ from .model import (
     MAX_ARCHIVE_SIZE,
     MAX_FILE_SIZE,
     METADATA_FILES,
-    NCS_REVISION,
-    NCS_VERSION,
     PUBLISHED_STABLE_ARCHIVE_IDENTITIES,
     PackageError,
     REPOSITORY_URL,
     SourceFile,
-    TOOLCHAIN_BUNDLE_ID,
     VENDOR,
-    ZEPHYR_REVISION,
-    ZEPHYR_VERSION,
     ZIP_TIMESTAMP,
 )
 from .serialization import (
@@ -126,12 +121,13 @@ def validate_archive(
             raise PackageError("archive filename 계약이 manifest와 다릅니다.")
         if archive_path.name != archive_filename(version):
             raise PackageError("실제 archive filename이 계약과 다릅니다.")
+        sdk = native.sdk_identity(version)
         required_manifest_fields = {
             "core_revision": r"[0-9a-f]{40}",
             "board_revision": r"[0-9a-f]{40}",
-            "ncs_revision": re.escape(NCS_REVISION),
-            "zephyr_revision": re.escape(ZEPHYR_REVISION),
-            "toolchain_bundle_id": re.escape(TOOLCHAIN_BUNDLE_ID),
+            "ncs_revision": re.escape(sdk["ncs_revision"]),
+            "zephyr_revision": re.escape(sdk["zephyr_revision"]),
+            "toolchain_bundle_id": re.escape(sdk["toolchain_bundle_id"]),
             "prerequisites_pins_sha256": r"[0-9a-f]{64}",
         }
         if version in model.WINDOWS_SAFE_VERSIONS:
@@ -147,8 +143,8 @@ def validate_archive(
             "architecture": ARCHITECTURE,
             "source_repository": REPOSITORY_URL,
             "board_repository": BOARD_REPOSITORY_URL,
-            "ncs_version": NCS_VERSION,
-            "zephyr_version": ZEPHYR_VERSION,
+            "ncs_version": sdk["ncs_version"],
+            "zephyr_version": sdk["zephyr_version"],
             "release_tag": release_tag(version),
             "release_url": release_asset_url(version, archive_filename(version)),
             "source_policy": (
@@ -226,14 +222,18 @@ def validate_archive(
 
         if native.is_native_version(version):
             bootstrap = native.load_bootstrap(relative_data.get(native.BOOTSTRAP_PATH, b''), relative_data)
-            platform_pins = native.load_platform_pins(relative_data.get(native.PLATFORM_PINS_PATH, b''))
+            pins_path = native.platform_pins_path(version)
+            platform_pins = native.load_platform_pins(relative_data.get(pins_path, b''), version)
             expected_native = {
-                'platform_prerequisites_sha256': sha256_bytes(relative_data[native.PLATFORM_PINS_PATH]),
+                'platform_prerequisites_sha256': sha256_bytes(relative_data[pins_path]),
                 'bootstrap_pins_sha256': sha256_bytes(relative_data[native.BOOTSTRAP_PATH]),
                 'native_host_platforms': sorted(native.PLATFORMS),
                 'toolchain_bundle_ids': {key: value['toolchain']['bundle_id'] for key, value in sorted(platform_pins['platforms'].items())},
                 'bootstrap_runtime': {key: bootstrap['runtime'][key] for key in ('name', 'tool_version', 'python_version')},
             }
+            if pins_path == native.TRANSITION_PINS_PATH:
+                expected_native['sdk_lock_sha256'] = native.transition_lock_sha256(relative_data, platform_pins)
+                expected_native['package_name'] = 'NUCODE NU54VDK Zephyr Boards'
             if set(platform_pins['platforms']) != set(native.PLATFORMS) or any(manifest.get(key) != value for key, value in expected_native.items()):
                 raise PackageError('native release manifest의 Host·bootstrap·Nordic pin 결합이 다릅니다.')
             for path in ('post_install.bat', 'post_install.sh'):

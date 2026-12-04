@@ -1,9 +1,6 @@
 # 272 — RC2 사용자 수용과 main 통합 및 시험 배포
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 작성일: 2026-09-27. [271번](271_v0.5.0-rc.2_사용자경험_교정과_검증.md)의 초기 공개 HOLD 이후 결정이다.
 과거 성능 FAIL·GUI HOLD와 실패/재시도 원본을 보존하며 새 수용 결정으로 기술 결과를 덮어쓰지 않는다.
@@ -28,7 +25,7 @@ stable v0.5.0 공개·M32/M33 착수·보류 Host 재개·추가 실물 flash·s
 | Index SHA-256 | `6324f0a2218fa38725e064d004c9eb062cdb743011af5a640743e8d675be8e0a` |
 | Runtime payload SHA-256 | `61e3e30ee797bc019dd3d3c49479b706ed35a49bcc4e6f8114d85f1f3c24d5c8` |
 
-배포 자산은 [Full RC run 36287748550](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36287748550)의
+배포 자산은 [Full RC run 36287748550](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36287748550)의
 재현 package이며 문서 변경으로 재생성하지 않는다. 후속 문서/main HEAD와 tag의 source를 구분한다.
 Archive 내부 문서는 b2e7 생성 당시 snapshot이며 RC2 당시 사용자 안내는 main의 RC2 문서 묶음이었다.
 현재 설치는 [v0.5.0 stable 안내](<../05_릴리스/v0.5.0/README.md>)를 따르며 RC2 문서는 역사 기록이다.
@@ -59,7 +56,7 @@ Archive 내부 문서는 b2e7 생성 당시 snapshot이며 RC2 당시 사용자 
 현행 안내·계획·설계·도구·라이브러리·검증 기록·버전별 릴리스 Markdown **450개**를 분담해 전문 검토했다.
 main 저장소 444개와 board submodule 6개이며, 기존 문서 63개 수정·RC2 문서 6개와 이 기록 1개 추가·380개 보존이다.
 역사 증거와 upstream/board 문서는 사실이 그대로 유효하면 보존했고 문서를 일괄 덮어쓰지 않았다.
-실제 수정한 문서, 보존한 문서, LF 정규화 SHA-256과 검증 결과는 [전수 감사 원장](../document-review.json)에 기록했다.
+실제 수정한 문서, 보존한 문서, LF 정규화 SHA-256과 검증 결과는 [전수 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에 기록했다.
 README/HANDOFF/TODO/설계/인덱스의 현재 버전·probe 메뉴·CI 계약을 동기화했다.
 
 UTF-8/상대 링크 444개, 변경 문서로 들어오는 제목 anchor 65개, peripheral/coverage 생성 문서,
@@ -87,14 +84,14 @@ M31 contract, CI contract, release/readiness/example 경계 집중 Host 47개와
   명시적 UTF-8 로드로 재시작했다. 설치 후에는 정상 stderr 진행 메시지를 `Stop` 오류로 취급해 compile 시작이 중단되었다.
   같은 설치본을 PowerShell 7에서 직접 compile해 성공했으며 adapter의 `state-recovery=1`을 보존한다.
   이를 package compile 실패로 분류하거나 무중단 첫 시도 성공으로 기록하지 않는다.
-- [RC2 Release CI 36299678313](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36299678313)는 성공했다.
+- [RC2 Release CI 36299678313](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36299678313)는 성공했다.
   지정한 Full RC run의 exact b2e7 package/aggregate를 재사용·검증했고 재빌드하지 않았다.
 
-tag push로 시작한 별도 M12 재현 matrix는 [36299830764](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36299830764)다.
+tag push로 시작한 별도 M12 재현 matrix는 [36299830764](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36299830764)다.
 문서 commit 자체의 exact main SHA CI는 commit 시점 `PENDING_AT_COMMIT`으로 구분하고 push 후 최종 인계에서 확인한다.
 앞선 b2e7 9/9·11/11 성공을 새 문서 commit의 검사 결과로 대체하지 않는다.
 
-- 공개 페이지: [v0.5.0-rc.2](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0-rc.2)
-- 당시 설치 URL: [보존 RC2 Boards Manager index](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json) — 현재 지원·catalog 공급 대상 아님
+- 공개 페이지: [v0.5.0-rc.2](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0-rc.2)
+- 당시 설치 URL: [보존 RC2 Boards Manager index](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.2/package_nucode_nu54dk_rc_index.json) — 현재 지원·catalog 공급 대상 아님
 - 당시 인계 기록: [설치](<../05_릴리스/v0.5.0-rc.2/README.md>) · [시험](<../05_릴리스/v0.5.0-rc.2/TESTING.md>) · [제한](<../05_릴리스/v0.5.0-rc.2/KNOWN_ISSUES.md>)
 - 현재 설치: [v0.5.0 stable](<../05_릴리스/v0.5.0/README.md>) — 273번 runtime PM 교정 포함

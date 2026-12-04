@@ -1,12 +1,12 @@
-# NU54DK Board/System API 설계
+# NU54VDK Board/System API 설계
 
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | FW-M15-BOARD-SYSTEM-001 |
-| 문서 개정 | 2.3 |
+| 문서 개정 | 2.4 |
 | 문서 상태 | v0.5.0에서도 유지하는 Board/System 정식 계약 |
 | 적용 제품 버전 | `v0.3.0`~`v0.5.0`의 지원 profile |
-| 최종 갱신일 | 2026-09-12 |
+| 최종 갱신일 | 2026-12-03 |
 | 작성자 | Quantum / NUCODE |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 기준 보드 | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
@@ -15,13 +15,15 @@
 
 ## 1. 목적과 범위
 
-`v0.2.0`부터 NU54DK에 종속된 board identity, reset, watchdog, GRTC, 내부 settings 저장소,
+`v0.2.0`부터 NU54VDK에 종속된 board identity, reset, watchdog, GRTC, 내부 settings 저장소,
 System OFF와 BQ25186 전원 관리 기능을 `NUCODE_NU54DK` Arduino library 안에 캡슐화한다.
 일반 사용자는 `prj.conf`나 Devicetree overlay를 직접 편집하지 않고 `<NUCODE_NU54DK.h>`와
 전역 객체 `NU54DK`를 사용한다.
 
 이 library는 Arduino portable API가 아니다. 물리 장치와 pin의 단일 원본은 계속
 `board_package/NU54DK_Zephyr_DTS`이며, Core 저장소는 보드 DTS를 복제하거나 수정하지 않는다.
+
+SDK-W04에서 Nordic nRF54L15 DK로 확인하는 항목은 공통 MCU 기능이다. BQ25186과 VBAT_MON은 NU54VDK의 보드 회로를 사용한다. 기존 PMIC 읽기, 배터리 전기 측정 여부, DFU 전원 차단 복구는 [보드별 시험 결과](../TODO_v0.7.0.md#sdk-w04-fixture)에서 확인한다.
 
 ## 2. 구성과 소유권
 
@@ -67,11 +69,11 @@ NU54DK.boardModel();
 
 | API | 의미 |
 | --- | --- |
-| `boardModel()` | NU54DK board package와 일치하도록 Core가 고정한 모델 문자열 |
+| `boardModel()` | NU54VDK board package와 일치하도록 Core가 고정한 모델 문자열 |
 | `boardTarget()` | build에 사용한 Zephyr board target |
 | `socName()` | build의 SoC 이름 |
 | `ncsVersion()` / `zephyrVersion()` | 고정 compatibility identity |
-| `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION` 반환; v0.6.0 공개 소스 값은 `0.6.0`이며 설치 배포 version은 `platform.txt`와 release manifest로 확인 |
+| `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION` 반환; 정식 v0.7.0에서 `0.7.0` 반환. 설치한 패키지 버전과 원본 커밋은 `platform.txt`와 `release-manifest.json`에서 확인 |
 | `deviceId()` | `hwinfo_get_device_id()`의 raw 값을 16진 문자열로 복사 |
 | `resetReport()` | reset cause와 하드웨어 지원 mask를 함께 반환 |
 | `clearResetCause()` | 누적 reset cause latch 제거 |
@@ -142,7 +144,7 @@ Wake 준비와 System OFF 진입을 별도 공개 호출로 나누지 않는다.
 Arduino 사용자 버튼과 다른 부품이다. GRTC timed wake와 사용자 버튼 wake는 모두 검증 완료했다.
 
 Exact image, reset cause, 시간, transcript와 commit은
-[M15 NU54DK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)만
+[M15 NU54VDK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)만
 소유한다. GRTC alarm callback 성공을 System OFF wake 성공으로 확대하지 않는다.
 
 v0.4.0 T13에 추가한 UART DMA 정지 후 peer 제어 timer/GPIO System OFF 2건은 사용자 결정으로
@@ -228,7 +230,7 @@ USB/VIN 입력 전원이 있으면 입력 제거 시 진입하고, 입력이 이
 hardware 구성을 함께 검증해야 한다. 요청 bit가 register watchdog에 의해 기본값으로 복원되는
 것을 막기 위해 두 API도 현재 승인에서 watchdog 정책을 먼저 명시해야 한다.
 
-NU54DK 회로에는 이 API가 사용할 실제 배터리 NTC 입력이 없으므로
+NU54VDK 회로에는 이 API가 사용할 실제 배터리 NTC 입력이 없으므로
 `hasBatteryTemperatureProtection()`은 항상 `false`다. 실제 배터리 온도 보호는 미지원이다.
 PMIC write API의 존재나 software semantic test를 전기적 안전성 PASS로 해석하면 안 된다.
 
@@ -246,7 +248,7 @@ PMIC write API의 존재나 software semantic test를 전기적 안전성 PASS�
 | `tests/hil/nu54dk/m15_auto.py`, `tests/hil/nu54dk/m15_system_off.py` | 실제 보드 protocol과 evidence 생성 |
 
 최종 실행 결과와 exact commit은
-[M15 NU54DK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)에
+[M15 NU54VDK Board/System 기준선](<../04_검증 기록/17_M15_NU54DK_Board_System_기준선.md>)에
 기록한다.
 
 ## 11. 현재 완료 경계
@@ -254,7 +256,7 @@ PMIC write API의 존재나 software semantic test를 전기적 안전성 PASS�
 `v0.2.0`은 다음 범위를 완료했다.
 
 - 공개 API와 오류·context negative 시험 통과
-- Arduino 예제 compile/discovery와 production NU54DK target build 통과
+- Arduino 예제 compile/discovery와 production NU54VDK target build 통과
 - board identity, software/watchdog reset, uptime, watchdog stop/expiry, GRTC alarm과
   settings의 비-System-OFF 자동 HIL 결과 확보
 - debug-control `SW1`에서 `DISABLE_SWD`만 격리하고 UART를 유지한 상태에서 GRTC timed

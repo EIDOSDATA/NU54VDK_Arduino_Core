@@ -7,7 +7,7 @@
 
 문서 전용 source `b6169b9af6d3b23d9afd530cc6d4ffc849ec86e5`는 현행 문서·원장34개를 갱신했다.
 전체528Markdown UTF-8/local-link(`32954d/exit0`)·CI 계약46(`bba641/exit0`)을 통과했다.
-해당 exact source의 [software CI42826873833](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42826873833)는
+해당 exact source의 [software CI42826873833](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42826873833)는
 실제9/9 성공·skip0으로 종료했다(`98d825/exit0`).
 
 중첩 README·Host readiness 경로가 자동 native workflow를 요청해 문서 source의 중복 실행3개를

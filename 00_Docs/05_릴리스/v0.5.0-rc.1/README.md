@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.5.0-rc.1
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.5.0-rc.1` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.5.0-rc.1 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 이 문서는 RC1의 고정 배포 기록이다. 후속 [RC2](../v0.5.0-rc.2/README.md)의 GUI 교정과
 별도 승인으로 정식 [v0.5.0](../v0.5.0/README.md)을 공개했으며 RC1의 source·자산·당시 검증은 보존한다.
@@ -11,7 +9,7 @@
 새 Bluetooth 기능의 시험 배포로 공개했으며 당시 정식 stable·지원 기준은
 [v0.4.1](../v0.4.1/README.md)이었습니다. RC는 당시에도 stable root catalog에 넣지 않았습니다.
 
-- [GitHub Pre-release와 다운로드](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.5.0-rc.1)
+- [GitHub Pre-release와 다운로드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.5.0-rc.1)
 - [변경점](RELEASE_NOTES.md) · [이전/복귀](MIGRATION.md) · [검증 범위](TESTING.md)
 - [알려진 제한](KNOWN_ISSUES.md) · [문제 해결](TROUBLESHOOTING.md)
 
@@ -25,7 +23,7 @@
    이후 고급 예제는 폴더 내 설정 파일과 README를 함께 사용합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json
 ```
 
 설치에는 인터넷 연결과 SDK·Toolchain을 위한 디스크 공간이 필요합니다.
@@ -37,7 +35,7 @@ NCS v3.4.0과 Windows toolchain `dcbdc366a1`을 사용하며 임의의 다른 SD
 PowerShell에서 사용할 수 있는 명령입니다. 설치 작업을 실행하는 예시이며 검증 결과 자체는 아닙니다.
 
 ```powershell
-$RcIndex = "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json"
+$RcIndex = "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json"
 arduino-cli core update-index --additional-urls $RcIndex
 arduino-cli core install nucode:zephyr@0.5.0-rc.1 --additional-urls $RcIndex --run-post-install
 arduino-cli core list

@@ -63,7 +63,7 @@ serial20은 repeat1/step09, serial21은 repeat5/step02, serial22는 repeat1/step
 양쪽 STOP·clock 0·17 핀 입력 반환을 확인했다. serial30의 새 100/100도 별도 완료했다.
 `lease renewal failed`를 사용자 확인 만료나 통신 단절의 원인으로 단정하지 않는다.
 
-[고정 board 회로도](<../../board_package/NU54DK_Zephyr_DTS/NU54-DK Schematic.pdf>)의 1·6쪽을
+[고정 board 회로도](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/NU54-DK%20Schematic.pdf)의 1·6쪽을
 확인했다. P1.07은 SB12를 거쳐 U7의 UARTE_CTS에 연결되고, P1.06은 SB11/UARTE_RTS다.
 LED1~4는 각각 P2.09/P1.10/P2.07/P1.14이므로 P1.07의 오류를 LED Schmitt 입력으로 바로
 설명하지 않는다. DAP UART 분리 확인은 유지하되, OE 비활성과 실제 배선의 용량/반사/타이밍은

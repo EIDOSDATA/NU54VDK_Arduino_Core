@@ -838,7 +838,7 @@ if (-not [Uri]::TryCreate($script:IndexUrl, [UriKind]::Absolute, [ref]$indexUri)
     throw 'index_url must be an absolute HTTPS URL.'
 }
 if ($indexUri.Host -ne 'raw.githubusercontent.com' -or
-    $indexUri.AbsolutePath -notmatch '^/EIDOSDATA/NU54DK_Arduino_Core/' -or
+    $indexUri.AbsolutePath -notmatch '^/EIDOSDATA/NU54V?DK_Arduino_Core/' -or
     $indexUri.UserInfo -or $indexUri.Query -or $indexUri.Fragment) {
     throw 'index_url must be the public EIDOSDATA raw GitHub URL without credentials or query.'
 }

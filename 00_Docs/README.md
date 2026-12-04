@@ -1,45 +1,15 @@
 # 문서 안내
 
-## 사용 안내
-
-| 찾는 내용 | 문서 |
+| 하려는 일 | 읽을 순서 |
 | --- | --- |
-| 처음 설치하고 Blink 업로드하기 | [프로젝트 README](../README.md#빠른-시작) |
-| v0.6.0 공개 설치와 버전 전환 | [설치 안내](<05_릴리스/v0.6.0/README.md>), [버전 전환](<05_릴리스/v0.6.0/MIGRATION.md>) |
-| 지원 OS, IDE Upload, YAML 오류 | [검증 환경](<05_릴리스/v0.6.0/SUPPORT_MATRIX.md>), [문제 해결](<05_릴리스/v0.6.0/TROUBLESHOOTING.md>) |
-| IDE의 Feature set 12개 비교 | [메뉴 이름별 용도, 준비물과 대표 예제](<05_릴리스/v0.6.0/FEATURE_SETS.md>) |
-| 예제 코드 따라 하기 | [Blink, SerialEcho, 보드 두 대로 BLE 메시지 보내기](<05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md>) |
-| 더 많은 예제와 결선 찾기 | [204개 예제 색인](../libraries/EXAMPLES.md), [API 범위](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>), [P2/P4 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) |
+| 처음 보드를 연결하고 LED를 깜박이기 | [설치와 첫 업로드](../README.md)에서 USB 케이블, Boards Manager 인덱스, 보드별 프로브를 확인합니다. 운영체제별 검증 범위는 [지원표](05_릴리스/v0.7.0/SUPPORT_MATRIX.md)에 있습니다. |
+| 기존 스케치를 v0.7.0으로 옮기기 | [버전 전환 안내](05_릴리스/v0.7.0/MIGRATION.md)에서 보드 메뉴와 SDK 경로를 확인한 뒤 [변경 사항](05_릴리스/v0.7.0/RELEASE_NOTES.md)을 읽습니다. |
+| 주변장치나 무선 예제 실행하기 | [예제 색인](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)에서 기능, 보드 수, Feature set을 확인합니다. NU54VDK의 배선은 [P2/P4 커넥터 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>), 코드에서 호출할 함수는 [Arduino API](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>)에서 찾습니다. |
+| 설치 또는 업로드 오류 해결하기 | [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)에서 증상을 찾습니다. SDK 설치 오류는 [호스트별 고정 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), 프로브·UART 선택은 [업로드와 디버그](<02_빌드 설계/05_업로드와_디버그.md>)를 확인합니다. |
+| 개발에 참여하거나 다음 기능 찾기 | [기여 안내](../CONTRIBUTING.md), [현재 개발 인계](HANDOFF.md), [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) 순서로 확인합니다. |
+| 특정 결과가 나온 장비·소스·이미지 확인하기 | [v0.7.0 검증 범위](05_릴리스/v0.7.0/TESTING.md)에서 소스와 시험 종류를 고릅니다. [릴리스별 안내](05_릴리스/README.md)와 [검증 기록 목차](<04_검증 기록/README.md>)에서 이전 버전의 결과도 찾을 수 있습니다. |
 
-## 개발과 검증
-
-| 찾는 내용 | 문서 |
-| --- | --- |
-| 브랜치 준비와 검사 | [기여 안내](../CONTRIBUTING.md), [고정 Nordic 환경 설치](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>) |
-| 현재 진행과 다음 작업 | [개발 인계](HANDOFF.md), [M33 TODO](TODO_M33.md), [최종 후보 체크리스트](<05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>) |
-| W06 수락 범위와 원형 증거 | [M33 인계](M33_HANDOFF.md#판단-정정과-증거-경계) |
-| 소스별 CI와 실기 | [검증 근거](<05_릴리스/v0.6.0/TESTING.md>), [번호별 검증 기록](<04_검증 기록/README.md>) |
-| Mac 실기 자료와 writer 인계 | [Mac 인계](MAC_HANDOFF.md), [Mac 후속 작업 안내](MAC_START_PROMPT.txt) |
-| 설치 및 패키징 설계 | [native Boards Manager 설계](<02_빌드 설계/14_native_Boards_Manager_package와_CI.md>), [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>) |
-| SDK 후속 전환 | [v0.7.0 계획](TODO_v0.7.0.md) |
-
-## TODO 읽기·갱신 범위
-
-[M33](TODO_M33.md)과 [v0.6.0](TODO_v0.6.0.md)은 해당 버전의 결과를, [v0.7.0](TODO_v0.7.0.md)은 예정된 SDK 전환을 다룹니다. 이전 버전과 M31, M32의 완료 TODO는 각 검증 당시의 근거를 찾을 때 사용합니다.
-
-## 현행 안내와 기록 구분
-
-| 문서 종류 | 읽는 기준 |
-| --- | --- |
-| README·현행 설계·도구 안내 | 현재 사용·개발 계약. 예전 버전 전용 설계는 제목과 적용 범위에 별도 표시 |
-| TODO·인계 | M33·v0.6.0은 현행 계획, v0.7.0은 예정된 SDK 전환, HANDOFF는 재개 절차. 완료 TODO 6개는 갱신 동결한 당시 이력이며 재실행 지시가 아님 |
-| 검증 기록·evidence | 당시 source·조건·실제 결과. 후속 해결은 안내 링크로 연결하고 원본 판정은 보존 |
-| 버전별 공개 릴리스 문서 | 해당 package에 고정된 내용. 현재 stable은 v0.6.0 안내 사용 |
-
-폴더는 역할에 따라 `00_사전 리서치`(배경), `01_아두이노 코어 설계`(공개 계약),
-`02_빌드 설계`(설치·빌드), `03_펌웨어 설계`(runtime), `04_검증 기록`(재현 증거),
-`05_릴리스`(버전별 사용자 안내)로 구분합니다. 기존 링크와 evidence 경로를 보존하기 위해
-완료 기록을 다른 번호나 폴더로 옮기지 않습니다.
+현행 사용법은 정식판 안내에서, 특정 소스의 시험 조건과 실패·재시도는 번호별 검증 기록에서 확인하세요. 이전 버전의 TODO와 인계는 해당 버전을 재현할 때 사용합니다. [공개 버전별 문서](05_릴리스/README.md)
 
 ## 설계 문서 목차
 
@@ -49,17 +19,17 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 
 - [저장소 구조와 소유권](<01_아두이노 코어 설계/01_저장소_폴더_구조.md>)
 - [제품 로드맵과 구현 마일스톤](<01_아두이노 코어 설계/02_구현_로드맵.md>)
-- [NU54DK Arduino 핀과 Variant 설계](<01_아두이노 코어 설계/03_핀과_Variant_설계.md>)
-- [NU54DK Arduino API 지원 범위](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>)
-- [NU54DK Arduino Core v0.2.0 — 구현 마일스톤](<01_아두이노 코어 설계/05_v0.2.0_구현_마일스톤.md>)
+- [NU54VDK Arduino 핀과 Variant 설계](<01_아두이노 코어 설계/03_핀과_Variant_설계.md>)
+- [NU54VDK Arduino API 지원 범위](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>)
+- [NU54VDK Arduino Core v0.2.0 — 구현 마일스톤](<01_아두이노 코어 설계/05_v0.2.0_구현_마일스톤.md>)
 - [NCS v3.4.0 기능·예제 지원 매트릭스](<01_아두이노 코어 설계/06_NCS_3.4.0_기능과_예제_지원_매트릭스.md>)
-- [NU54DK Arduino Core v0.3.0 — 구현 마일스톤](<01_아두이노 코어 설계/07_v0.3.0_구현_마일스톤.md>)
+- [NU54VDK Arduino Core v0.3.0 — 구현 마일스톤](<01_아두이노 코어 설계/07_v0.3.0_구현_마일스톤.md>)
 - [전 인스턴스·DMA·BLE 경쟁 기준과 마일스톤](<01_아두이노 코어 설계/08_전_인스턴스_DMA_BLE_경쟁_마일스톤.md>)
-- [M23 — nRF54L15/NU54DK Peripheral 인스턴스 매트릭스](<01_아두이노 코어 설계/09_M23_Peripheral_인스턴스_매트릭스.md>)
+- [M23 — nRF54L15/NU54VDK Peripheral 인스턴스 매트릭스](<01_아두이노 코어 설계/09_M23_Peripheral_인스턴스_매트릭스.md>)
 - [M24 작업 1~5 — Serial Fabric 전 instance와 EasyDMA](<01_아두이노 코어 설계/10_M24_Serial_Fabric_경로와_API_계약.md>)
 - [M26 System Peripheral 지원 경계](<01_아두이노 코어 설계/11_M26_System_Peripheral_지원_경계.md>)
 - [v0.4.0 기능 시험 목록](<01_아두이노 코어 설계/12_v0.4.0_기능_시험_목록.md>)
-- [NU54DK P2/P4 커넥터 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>)
+- [NU54VDK P2/P4 커넥터 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>)
 - [M28 BLE GAP·Link·Privacy 착수 계약](<01_아두이노 코어 설계/15_M28_BLE_GAP_Link_Privacy_착수_계약.md>)
 - [M29 ATT/GATT·L2CAP 착수 계약](<01_아두이노 코어 설계/16_M29_ATT_GATT_L2CAP_착수_계약.md>)
 - [M30 BLE Security·Profile·DFU 착수 계약](<01_아두이노 코어 설계/17_M30_BLE_Security_Profile_DFU_착수_계약.md>)
@@ -72,8 +42,10 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 
 ### 설치·빌드·업로드
 
+- [공개 RC1을 실제 Linux PC에 설치하고 Nordic DK 검증하기](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+
 - [West Native Blink PoC — M3 역사적 기준선](<02_빌드 설계/01_West_Native_Blink_PoC.md>)
-- [NU54DK Build Adapter 설계](<02_빌드 설계/02_Build_Adapter_설계.md>)
+- [NU54VDK Build Adapter 설계](<02_빌드 설계/02_Build_Adapter_설계.md>)
 - [Arduino CLI 및 IDE 통합 설계](<02_빌드 설계/03_Arduino_CLI_통합.md>)
 - [빌드 캐시와 산출물](<02_빌드 설계/04_빌드_캐시와_산출물.md>)
 - [Host 경로·권한·cache·lock](<02_빌드 설계/13_Host_경로_권한_cache_lock.md>) — HOST-W05 개발 계약
@@ -86,16 +58,16 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 
 ### Runtime·주변장치·BLE·Storage
 
-- [NU54DK Arduino Runtime 설계](<03_펌웨어 설계/01_Arduino_Runtime_설계.md>)
-- [NU54DK Arduino GPIO와 시간 API 설계](<03_펌웨어 설계/02_GPIO와_시간_API.md>)
-- [NU54DK Arduino 주변장치 API 설계](<03_펌웨어 설계/03_주변장치_API.md>)
-- [NU54DK Arduino Core 테스트와 검증](<03_펌웨어 설계/04_테스트와_검증.md>)
-- [NU54DK Board/System API 설계](<03_펌웨어 설계/05_NU54DK_Board_System_API.md>)
+- [NU54VDK Arduino Runtime 설계](<03_펌웨어 설계/01_Arduino_Runtime_설계.md>)
+- [NU54VDK Arduino GPIO와 시간 API 설계](<03_펌웨어 설계/02_GPIO와_시간_API.md>)
+- [NU54VDK Arduino 주변장치 API 설계](<03_펌웨어 설계/03_주변장치_API.md>)
+- [NU54VDK Arduino Core 테스트와 검증](<03_펌웨어 설계/04_테스트와_검증.md>)
+- [NU54VDK Board/System API 설계](<03_펌웨어 설계/05_NU54DK_Board_System_API.md>)
 - [NUCODE BLE NUS API 설계](<03_펌웨어 설계/06_BLE_NUS_API.md>)
 - [BLE Core/GAP API 설계](<03_펌웨어 설계/07_BLE_Core_GAP_API.md>)
 - [BLE 범용 GATT server/client API 설계](<03_펌웨어 설계/08_BLE_범용_GATT_API.md>)
 - [BLE 보안과 표준 Profile API](<03_펌웨어 설계/09_BLE_보안과_표준_Profile_API.md>)
-- [NU54DK Arduino Storage API 설계](<03_펌웨어 설계/10_Arduino_Storage_API.md>)
+- [NU54VDK Arduino Storage API 설계](<03_펌웨어 설계/10_Arduino_Storage_API.md>)
 
 ## 리팩토링과 배경 자료
 
@@ -107,7 +79,7 @@ SDK 설치와 고정 입력은 [Host별 환경 설치](<02_빌드 설계/12_Host
 ## 문서 관리 원칙
 
 M32 완료 후 문서 정비·main 통합은 [295번 기록](<04_검증 기록/295_M32_문서_전수_정비와_main_Squash_통합.md>),
-검토 범위·방법과 hash는 [문서 감사 원장](document-review.json)에 기록합니다.
+검토 범위·방법과 hash는 [문서 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에 기록합니다.
 이전 공개·통합 결정은 [검증 기록 목차](<04_검증 기록/README.md>)에서 찾습니다.
 
 - 진행 상태는 해당 현행 TODO와 인계에서 갱신합니다. 완료 TODO에는 다른 마일스톤의 진행률을 동기화하지 않고, README·설계 문서에도 시각별 실기 보고를 반복하지 않습니다.
@@ -132,4 +104,4 @@ M32 완료 후 문서 정비·main 통합은 [295번 기록](<04_검증 기록/2
 과거 기록의 당시 수치는 현재 진행률에 다시 더하지 않습니다. 명령·핀표는 해당 fixture의 계약이며
 현재 결선을 바꾸라는 지시가 아닙니다. 고정 원본을 참고할 때는 문서에 적힌 source와 날짜를 함께 확인합니다.
 
-HOST-W07의 대상 OS 다섯 행과 단계별 명령은 [RC1 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>)를 따른다. C5 Windows 11 완료를 보존한다. C10 Ubuntu24.04/WSL2 실적과 이후 호환성 순서는330번 기록과 Host 계약을 따른다.
+v0.6.0 HOST-W07의 다섯 OS 환경에서 실제 수행한 항목은 [지원표](05_릴리스/v0.6.0/SUPPORT_MATRIX.md)에서 확인합니다.

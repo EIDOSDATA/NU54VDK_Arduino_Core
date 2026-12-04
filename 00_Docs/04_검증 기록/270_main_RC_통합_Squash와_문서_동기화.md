@@ -1,9 +1,6 @@
 # 270. main RC 통합 Squash와 문서 동기화
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 작성: 2026-09-27. [269번 RC branch 정리](269_공개_RC_이력_Squash와_문서_전수_정비.md) 뒤 사용자가
 main에도 같은 정리를 요청했다. 완료한 RC source와 사용자 문서를 main에 반영하고, v0.4.1 공개
@@ -49,7 +46,7 @@ main 원격 갱신은 변경 전 SHA `4b6afa7a...`를 명시한 `--force-with-le
 이력 기록 속 당시 branch/source는 일괄 치환하지 않는다. 기존 번호 기록·생성 문서와 board·
 third-party 원본을 유지하며 추가 삭제·폴더 이동은 하지 않는다.
 
-전체 문서 inventory·UTF-8·상대 링크·hash는 [문서 감사 원장](../document-review.json)에서 다시 확인한다.
+전체 문서 inventory·UTF-8·상대 링크·hash는 [문서 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)에서 다시 확인한다.
 변하지 않은 본문은 269번 검토를 승계하고 이번 변경 본문을 대조한다. 모든 과거 실기를 다시
 시험했다고 표현하지 않는다.
 

@@ -1,5 +1,7 @@
 # v0.5.0 Testing
 
+> 이 문서는 v0.5.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
 ## 릴리스 판정 범위
 
 - M31 W01~W08 8/8과 채택 기능의 Host·build·HIL 증거
@@ -20,7 +22,7 @@ RC2의 M12 9/9 job, Full RC 11/11 job, 113/113 예제와 실제 sector upload/UA
 
 공개 후 main `ed5fb745`의 6개 대표 build 단계는 PASS했지만 cache 저장 중 25분 제한으로 job은
 취소됐습니다. 제한을 45분으로 보정한 `7a343b4f`의
-[M12 실행](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36313276335)은
+[M12 실행](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36313276335)은
 8개 job 성공·대표 build 1개 생략으로 전체 성공했습니다. 같은 실행에서 9개 모두 성공하거나
 6개 대표 build를 다시 수행한 것으로 집계하지 않습니다.
 

@@ -96,7 +96,7 @@ Host 전체 회귀:
 
 exact RC ZIP의 pyOCD 1회 flash와 UART `NUCODE_M8_UPLOAD_READY` 확인:
 
-이 gate가 호출하는 현행 NU54DK HIL 실행기 경로는 `tests/hil/nu54dk/m8_upload.py`다.
+이 gate가 호출하는 현행 NU54VDK HIL 실행기 경로는 `tests/hil/nu54dk/m8_upload.py`다.
 
 ```powershell
 & $Python tools/release/nu54_release.py run-gate `
@@ -147,7 +147,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
 
 원격 실행기는 `StrictHostKeyChecking=yes`, `IdentitiesOnly=yes`와 고정 private key를 사용하고,
 `known_hosts`에 대상 key가 없으면 연결 전에 실패한다. plan의 전체 artifact byte를 로컬과
-원격에서 각각 검증하고, 공개 `EIDOSDATA/NU54DK_Arduino_Core`의 exact detached commit만
+원격에서 각각 검증하고, 공개 `EIDOSDATA/NU54VDK_Arduino_Core`의 exact detached commit만
 checkout한다. 이 clone은 system/global Git config, credential helper와 대화형 인증을
 비활성화하므로 공개 저장소 접근에 저장된 자격 증명을 사용하지 않는다. 대상의
 `%LOCALAPPDATA%` 아래 M10 `ready.json`과 Toolchain bundle

@@ -10,7 +10,7 @@
 공개 AoA CTE RX API의 반환값을 분리 확인한다. Arduino 사용자 예제가 아니다.
 수신 콜백은 IQ report가 실제 도착했을 때만 `M31_RX|1|IQ`를 출력한다.
 
-고정 NCS `v3.4.0`에서 NU54DK board root와 `bt-ll-sw-split` snippet을 지정해
+고정 NCS `v3.4.0`에서 NU54VDK board root와 `bt-ll-sw-split` snippet을 지정해
 `west build --no-sysbuild`로 빌드한다. 테스트 중 한 번의 sync 실패를 반복 생성하지
 않으며, timeout 뒤 연결 객체를 삭제하지 않는다. 그러나 CTE-only sync 옵션과
 정상 timeout 단위를 사용한 반복 실기에서도 `sys_dlist_remove`/

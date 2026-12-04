@@ -19,7 +19,7 @@
 실행기는 30 분 이내 확인서에 exact core/board revision·두 UID SHA-256·각 HEX SHA-256·catalog revision 3을
 결합했다. [확인서](evidence/t12-fixture405-9fc12bf/confirmation.json)와 [USB inventory](evidence/t12-fixture405-9fc12bf/usb-inventory.json)를 보존했다.
 
-[원본 회로도](<../../board_package/NU54DK_Zephyr_DTS/NU54-DK Schematic.pdf>) 1·3쪽에서
+[원본 회로도](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/NU54-DK%20Schematic.pdf) 1·3쪽에서
 **P1.11→SB1→PMIC_INT→BQ25186 /INT pin 9**, R3 10kΩ→VDD_MOD를 확인했다. 이전 활성 문서의
 “DAP 전원 감지” 설명은 교정했다. 별도 DAP MCU의 IF_VMOD_SENSE와 구별한다. /INT는 오픈드레인
 출력이며 짧은 interrupt LOW가 가능하므로 B는 **S0D1·내부 pull-up의 LOW/해제만** 사용한다.

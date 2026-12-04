@@ -1,8 +1,6 @@
 # v0.3.0-rc.1 public clean-room 검증 중단 기록
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.3.0-rc.1` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.3.0-rc.1 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 2026-09-08 공개 공급 종료와 원본 보관 경로는 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 | 항목 | 내용 |
@@ -39,7 +37,7 @@ RC1을 `public-rc1-validated`로 선언하지 않습니다.
 | Annotated tag | `v0.3.0-rc.1` |
 | Tag object | `4657f2a267e3ef045571ff2a8b5f6fed60d61e69` |
 | Release 공개 시각 | `2026-09-01T14:44:23Z` |
-| Release URL | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.3.0-rc.1> |
+| Release URL | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.3.0-rc.1> |
 | Plan SHA-256 | `a99c0998c61ad0fe2ffb43b7093626e5ad57760650a422b4bf3949ec219b1217` |
 
 RC1 실패와 원본 자산은 보존합니다. 이후 승인된 공개 공급 종료·archive 이관은 106번 기록의 별도 결정입니다.

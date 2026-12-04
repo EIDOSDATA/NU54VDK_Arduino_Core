@@ -23,6 +23,7 @@ from .environment import tool_environment
 from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
 from .paths import adapter_paths, paths_from_context
+from .probe_guard import canonical_serial
 from .owned_process import finite_timeout, OwnedExecutionError, OwnedInterrupted, OwnedTimeout, run_owned
 
 
@@ -174,7 +175,7 @@ def discover_pyocd_probe_ids() -> list[str]:
     )
 
 
-## @brief Boards Manager의 초기 runtime 대신 고정 SDK에서 upload 의존성을 사용합니다.
+## @brief 고정 SDK의 Python으로 업로드 설정과 연결된 프로브를 확인합니다.
 def inspect_packaged_flash(
     tools: dict[str, Any], runner_builds: Sequence[Path], runner: str, environment: dict[str, str]
 ) -> list[str]:
@@ -528,13 +529,23 @@ def flash(args: argparse.Namespace) -> None:
         raise AdapterError(f"[NU54:E_FLASH_TIMEOUT_OPTION] {error}") from None
     if args.runner not in {"pyocd", "jlink"}:
         raise AdapterError(f"[NU54:E_RUNNER_UNAVAILABLE] 지원하지 않는 runner입니다: {args.runner}")
-    if getattr(args,"allow_jlink_backend",False) and (args.runner!="pyocd" or not (
-            getattr(args,"probe_sha256",None) or getattr(args,"probe_id",None) or os.environ.get("NUCODE_PROBE_UID"))):
-        raise AdapterError("[NU54:E_PROBE_BACKEND] J-Link backend는 pyOCD와 명시적인 probe identity가 필요합니다.")
+    require_jlink = getattr(args, "require_jlink_backend", False)
+    allow_jlink = require_jlink or getattr(args, "allow_jlink_backend", False)
+    requested = resolve_probe_request(getattr(args, "probe_id", None), runner=args.runner)
+    if require_jlink and requested:
+        try:
+            requested = canonical_serial(requested)
+        except ValueError as error:
+            raise AdapterError(str(error)) from error
+    if allow_jlink:
+        if args.runner != "pyocd" or not (getattr(args, "probe_sha256", None) or
+                                         validate_probe_id(requested, runner="pyocd")):
+            raise AdapterError("[NU54:E_PROBE_BACKEND] Nordic DK의 J-Link 일련번호를 NUCODE_PROBE_UID로 지정하십시오.")
     platform_root = canonical_path(args.platform_root)
     tools = tool_environment(platform_root)
     environment = flash_environment(tools, args.runner)
-    environment["NUCODE_ALLOW_JLINK_BACKEND"] = "1" if getattr(args,"allow_jlink_backend",False) else "0"
+    environment["NUCODE_ALLOW_JLINK_BACKEND"] = "1" if allow_jlink else "0"
+    environment["NUCODE_REQUIRE_JLINK_BACKEND"] = "1" if require_jlink else "0"
     session_paths = adapter_paths(args)
     with build_lock(session_paths["state_root"], operation="flash-session"):
         session_context = load_context(args, create=False)
@@ -548,7 +559,7 @@ def flash(args: argparse.Namespace) -> None:
                 )
             runner_builds = inputs.get("runner_builds", [inputs["zephyr_build"]])
             discovered_probes = None
-            if (platform_root / "release-manifest.json").is_file():
+            if require_jlink or (platform_root / "release-manifest.json").is_file():
                 discovered_probes = inspect_packaged_flash(tools, runner_builds, args.runner, environment)
             else:
                 for runner_build in runner_builds:
@@ -558,10 +569,9 @@ def flash(args: argparse.Namespace) -> None:
                 if args.runner != "pyocd" or not re.fullmatch(r"[0-9a-f]{64}", digest_request):
                     raise AdapterError("[NU54:E_PROBE_SHA256] pyOCD probe의 SHA-256이 필요합니다.")
                 probe_id = select_pyocd_probe_digest(digest_request, discovered_probes)
-                if os.environ.get("NUCODE_PROBE_UID") not in (None, "", probe_id):
+                if requested and requested != probe_id:
                     raise AdapterError("[NU54:E_PROBE_SHA256] 환경 UID와 명시한 hash가 다릅니다.")
             elif args.runner == "pyocd":
-                requested = resolve_probe_request(args.probe_id, runner=args.runner)
                 probe_id = select_pyocd_probe(requested, discovered_probes)
             else:
                 probe_id = validate_probe_id(

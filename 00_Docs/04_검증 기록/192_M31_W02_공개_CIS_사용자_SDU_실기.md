@@ -1,13 +1,10 @@
 # M31-W02 공개 CIS 사용자 SDU 두 역할 실기
 
-> **역사 기록 · 정식 공개 후 안내:** 본문의 버전·진행률·다음 작업은 해당 실행 당시 상태다.
-> 현재 설치·지원 버전은 [v0.5.0](<../05_릴리스/v0.5.0/README.md>)이며 개발 기준은 `main`이다.
-> 완료된 main 통합·RC 브랜치 정리와 공개 결과는 [274번](274_v0.5.0_정식_릴리스_승인과_공개.md),
-> 후속 작업은 [HANDOFF](../HANDOFF.md)를 따른다. 당시 source·수치·PASS/FAIL/HOLD/NOT RUN은 보존한다.
+> 이 문서는 v0.5.0 개발 당시의 기록입니다. [당시 정식 공개](274_v0.5.0_정식_릴리스_승인과_공개.md) · [현재 설치 안내](../../README.md)
 
 clean Core `1d058140dda468ba19dcfdf3b3b26b1202100efb`에서
-[`CISCentral`](../../libraries/NUCODE_BLE_ISO/examples/CISCentral/CISCentral.ino)과
-[`CISPeripheral`](../../libraries/NUCODE_BLE_ISO/examples/CISPeripheral/CISPeripheral.ino)을
+[`CISCentral`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_ISO/examples/CISCentral/CISCentral.ino)과
+[`CISPeripheral`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/NUCODE_BLE_ISO/examples/CISPeripheral/CISPeripheral.ino)을
 각각 NU54DK Zephyr / BLE로 빌드했다. 두 `.ino`는 공통 16-byte session ID로
 서로를 찾고, Central에서 사용자가 만든 8-byte SDU를 `RawCis::sendFrame()`으로 보내며,
 Peripheral에서 `RawCis::readFrame()`으로 받은 payload와 순서를 검사한다.

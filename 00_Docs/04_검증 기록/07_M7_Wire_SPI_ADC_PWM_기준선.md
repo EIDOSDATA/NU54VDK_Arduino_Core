@@ -14,6 +14,8 @@
 
 ---
 
+[보드 package와 물리 매핑](#3-보드-package와-물리-매핑) · [검증 행렬](#8-검증-행렬) · [M7 판정 조건](#9-m7-판정-조건)
+
 ## 1. 목적과 판정 원칙
 
 이 문서는 M7에서 추가하는 Arduino `Wire`, `SPI`, `analogRead()`와 `analogWrite()`의

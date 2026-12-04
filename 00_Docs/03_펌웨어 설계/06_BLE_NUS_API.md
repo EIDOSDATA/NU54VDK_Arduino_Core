@@ -73,7 +73,7 @@ Arduino IDE에서 다음 순서로 사용한다.
 1. `Tools → Feature set → BLE NUS`를 선택한다.
 2. `File → Examples → NUCODE BLE`에서 `NUSPeripheral` 또는 `NUSCentral`을 연다.
 3. 두 예제에서 사용하는 exact local name이 같은지 확인한다. 기본값은 `NU54-NUS`다.
-4. Peripheral과 Central을 서로 다른 NU54DK에 업로드한다.
+4. Peripheral과 Central을 서로 다른 NU54VDK에 업로드한다.
 
 Build Adapter는 Arduino source discovery에서 `<NUCODE_BLE.h>`를 찾고 feature manifest를
 검증한 뒤 `ble-nus.conf`를 병합한다. `ble` profile은 기존 GPIO, Serial, Wire, SPI, ADC와 PWM
@@ -102,7 +102,7 @@ module은 image 수명 동안 한 번만 초기화하며 `end()`는 radio 동작
 Zephyr Bluetooth stack 자체를 unload하지 않는다. `v0.3.0`의 `end()`는 scan callback이 만든
 `pending_connection`도 분리하여 disconnect를 요청하고 참조를 반환한다. Pending/active 연결이 있으면
 recycle/종료 처리가 끝날 때까지 facade 소유권을 유지한다. 호출 반환 자체가 모든 비동기 종료의 완료를 뜻하지는 않는다.
-이 동작은 고정 [v0.3.0 구현](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/v0.3.0/libraries/NUCODE_BLE/src/NUCODE_BLE.cpp)의 `NusSerial::end()` 기준이다.
+이 동작은 고정 [v0.3.0 구현](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.3.0/libraries/NUCODE_BLE/src/NUCODE_BLE.cpp)의 `NusSerial::end()` 기준이다.
 
 ### 4.2 상태와 event
 
@@ -171,7 +171,7 @@ characteristic write를 사용하고, notification은 RX queue로 전달한다.
 
 ## 8. 검증된 동작
 
-공개 API/profile/feature 계약, 두 Arduino 예제, production target build와 서로 다른 두 NU54DK의
+공개 API/profile/feature 계약, 두 Arduino 예제, production target build와 서로 다른 두 NU54VDK의
 Peripheral/Central 연결·양방향 data·명시적 disconnect 뒤 재연결을 검증했다. 사용자 event
 callback도 `poll()`을 호출한 Arduino 문맥에서 실행되는 것을 확인했다.
 

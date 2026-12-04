@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.2.0 릴리스 노트
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.2.0` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.2.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 2026-09-08 공개 공급 종료와 원본 보관 경로는 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 > **상태: 정식 릴리스.** RC2 Boards Manager 설치·`post_install`, 설치본 예제 14/14
@@ -21,7 +19,7 @@
 | Zephyr | `4.4.0` / `bf801e4e3d19e1ffa76164346480cb7734dd2800` |
 | Nordic Toolchain bundle | `dcbdc366a1` |
 | NU54DK board package | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
-| Core repository | `https://github.com/EIDOSDATA/NU54DK_Arduino_Core` |
+| Core repository | `https://github.com/EIDOSDATA/NU54VDK_Arduino_Core` |
 
 아래 값은 승격 근거인 공개 RC2의 불변 이력이다. RC2는 tag commit
 `1c5dcecfc0dba2ef25e06963dcba61c63f454db9`와 12개 asset을 가진다.
@@ -142,8 +140,8 @@ HIL은 위 M16의 frame boundary·disconnect/reconnect 전문 HIL을 재실행�
 `0.2.0`, `0.1.0`을 함께 제공하며 RC1·RC2 index와 자산은 검증 이력으로 보존한다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0
 ```
 
 정식 공개 산출물의 source commit, 크기와 SHA-256, 공개 시각 및 lifecycle 결과는

@@ -58,6 +58,7 @@ def cache_input_manifest(
     board_root = platform_root / "board_package" / "NU54DK_Zephyr_DTS"
     ncs_root = tools["ncs_root"]
     toolchain_root = tools["toolchain_root"]
+    sdk_lock = tools.get("sdk_lock")
     platform_inputs = (
         "release-manifest.json",
         "post_install.bat",
@@ -137,7 +138,7 @@ def cache_input_manifest(
             "content": tree_content_sha256(board_root, board_inputs),
         },
         "ncs": {
-            "declared_version": NCS_VERSION,
+            "declared_version": NCS_VERSION if sdk_lock is None else sdk_lock["ncs"]["tag"],
             "root": ncs_root.as_posix(),
             "nrf_revision": exact_git_revision(
                 nrf_root, **revision_arguments
@@ -146,7 +147,7 @@ def cache_input_manifest(
             "zephyr_revision": exact_git_revision(
                 zephyr_root, **revision_arguments
             ),
-            "zephyr_patchset_sha256": patchset_sha256(platform_root),
+            "zephyr_patchset_sha256": patchset_sha256(platform_root, sdk_lock),
             "zephyr_version_file": optional_file_sha256(zephyr_root / "VERSION"),
         },
         "toolchain": {
@@ -157,6 +158,8 @@ def cache_input_manifest(
             "compiler": compiler_version(tools["compiler"], tools["environment"]),
         },
     }
+    if sdk_lock is not None:
+        manifest["ncs"]["transition_lock_sha256"] = tools["sdk_lock_sha256"]
     if profile is not None:
         manifest["configuration"] = {
             "profile": {

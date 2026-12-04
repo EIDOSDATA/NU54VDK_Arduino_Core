@@ -2,7 +2,7 @@
 
 > **완료·동결 기록 — 2026-10-05:** 완료 결과와 증거를 보존하며 후속 진행 상태를 동기화하거나
 > 매 작업마다 전체를 다시 읽지 않습니다. 관련 과거 근거가 필요할 때만 참조합니다.
-> 현행 작업·지원 상태의 소유자는 [HANDOFF](HANDOFF.md)와 [제품 계획](TODO_v0.6.0.md)입니다.
+> 현재 작업은 [개발 인계](HANDOFF.md), 설치와 지원 범위는 [릴리스 안내](05_릴리스/README.md)에서 확인합니다.
 
 > **지원 종료:** 이 문서는 완료된 v0.4.0 개발·검증의 역사 기록입니다. 동결 당시 설치·지원 버전은
 > [v0.5.0](<05_릴리스/v0.5.0/README.md>) 하나입니다. v0.4.0·v0.4.1과 RC는 지원·catalog 공급을
@@ -49,7 +49,7 @@ PASS가 아닙니다.
 
 - **T01~T25: 25/25 완료(100%)**, R00~R14 완료. 합의한 범위의 수정 대기 확정 코어 결함은 없습니다.
 - 정식 source는 `ad829439e570c7510fce2f8cc7252e5b9ef32b04`, 공개 버전은
-  [`v0.4.0`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.4.0)입니다.
+  [`v0.4.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.4.0)입니다.
 - 공개 package는 library 9개·예제 30개입니다. 공개 URL 설치 후 **30/30 compile**, 대표 Blink Upload,
   `0.4.0 → 0.3.0 → 0.4.0` 전환·제거·재설치·prerequisite 보존을 확인했습니다.
 - 최종 마감 commit `5a3fcbf3`의 원격 Software Gates 7/7, Reproducible Builds 8/8이 성공했습니다.
@@ -67,7 +67,7 @@ README·문서 진입점·현행 안내의 가독성과 경로를 정리했습�
 후속 M28~M45의 지원 경계·선행 작업은 [127번 계획 정비 기록](<04_검증 기록/127_후속_마일스톤_지원_경계와_착수_계획_정비.md>)과
 [v0.5.0 착수 계획](TODO_v0.5.0.md)으로 분리했습니다. 127번 기록 당시에는 후속 마일스톤이
 모두 계획·구현 미착수였습니다. 이후 완료는 [v0.5.0 기록](TODO_v0.5.0.md),
-현재 후속 제품선은 [v0.6.0 계획](TODO_v0.6.0.md)에서 관리하며,
+당시 후속 제품선 배정은 [v0.6.0 계획](TODO_v0.6.0.md)에 기록했으며,
 이 역사 기록은 v0.4.0의 완료 상태·지원 범위·공개 패키지를 바꾸지 않습니다.
 
 ### 공개 후 설치 도구 유지보수
@@ -75,7 +75,7 @@ README·문서 진입점·현행 안내의 가독성과 경로를 정리했습�
 초기 prerequisite 재사용 검사 오류가 최종 PASS 뒤에 표시되는 로그 문제는 **해결 완료**했습니다.
 범위·원인·검사 결과는 [128번 기록](<04_검증 기록/128_Nordic_설치_복구_검증_로그_교정.md>)에 남깁니다.
 128번 작업 당시 설치본·SDK·보드와 공개 v0.4.0 자산은 변경하지 않았습니다. 이 수정은 이후
-[v0.4.1 유지보수 릴리스](TODO_v0.4.1.md)에 포함됐고 현재 v0.5.0에도 유지됩니다.
+[v0.4.1 유지보수 릴리스](TODO_v0.4.1.md)에 포함됐고 이후 v0.5.0에도 반영했습니다.
 
 ### T13 완료 수
 
@@ -132,7 +132,7 @@ T13 peer 제어 추가 결합 2조건의 제외와 구분합니다.
 ### 후속 작업 원칙
 
 완료된 실기·제외 항목은 자동 재예약하지 않습니다. 현재 물리 결선이나 마지막 image도 과거 문서로 추정하지 않습니다.
-새 보드 작업의 연결성 검사·오류 진단·STOP/lease 규칙은 [AGENTS.md](../AGENTS.md),
+새 보드 작업의 연결성 검사·오류 진단·STOP/lease 규칙은 [AGENTS.md](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/AGENTS.md),
 새 PC 준비는 [인계 문서](HANDOFF.md)를 따릅니다.
 구현·Host·build·실기 결과를 구분하고, 매 보고에 해당 작업의 완료 범위와 진행률을 함께 적습니다.
 
@@ -144,7 +144,7 @@ T13 peer 제어 추가 결합 2조건의 제외와 구분합니다.
 | 리팩토링 안정화·선행 구조 작업 | [리팩토링 문서 안내](<./01_아두이노 코어 설계/14_리팩토링/README.md>), [통합 실행계획](<./01_아두이노 코어 설계/14_리팩토링/02_리팩토링_통합_실행계획.md>), [진행 체크리스트](<./01_아두이노 코어 설계/14_리팩토링/05_리팩토링_진행_체크리스트.md>) |
 | 인스턴스·공유 자원·DMA | [inventory JSON](../variants/nu54dk/peripheral-manifest.json), [생성 matrix](<./01_아두이노 코어 설계/09_M23_Peripheral_인스턴스_매트릭스.md>), [serial 계약 JSON](../variants/nu54dk/serial-fabric-contract.json) |
 | 통신·analog·stream API | [SerialFabric](../cores/arduino/nucode/SerialFabric.h), [AnalogFabric](../cores/arduino/nucode/AnalogFabric.h), [StreamFabric](../cores/arduino/nucode/StreamFabric.h), [Kconfig](../zephyr/Kconfig), [M24 계약](<./01_아두이노 코어 설계/10_M24_Serial_Fabric_경로와_API_계약.md>) |
-| HIL·결선·환경 | [HIL README](../tests/hil/nu54dk/README.md), [Windows 개발환경](<./02_빌드 설계/09_Windows_개발환경_설정.md>), [보드 회로도](<../board_package/NU54DK_Zephyr_DTS/NU54-DK Schematic.pdf>)와 해당 board source |
+| HIL·결선·환경 | [HIL README](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md), [Windows 개발환경](<./02_빌드 설계/09_Windows_개발환경_설정.md>), [보드 회로도](https://github.com/Nucode01/NU54DK_Zephyr_DTS/blob/fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3/NU54-DK%20Schematic.pdf)와 해당 board source |
 | M25·M26 구현 이력 | [37번 M25](<./04_검증 기록/37_M25_Analog_Event_Stream_Fabric과_온보드_HIL_준비.md>), [M26 지원 경계](<./01_아두이노 코어 설계/11_M26_System_Peripheral_지원_경계.md>), 41번의 최신 기본 실기 증거 |
 | RC·공개 | [M27 도구 안내](../tools/release/M27_README.md), [RC 준비 문서](<./05_릴리스/v0.4.0-rc.1/README.md>), [readiness](../variants/nu54dk/v0.4.0-release-readiness.json) |
 
@@ -346,6 +346,6 @@ T01~T25의 결정·완료 순서와 원본 증거를 연결하는 역사 문서�
 1. T01~T25 전체 완료와 정식 공개 URL 검증이 끝났고, 재개할 작업·미해결 문제·사용자 요청이 없다.
 2. 결정·제한·최종 지원 matrix·명령·실제 증거·공개 identity가 영구 문서에 옮겨져 TODO가 유일한 근거가 아니다.
 3. 삭제/이동 대상은 **이 TODO 파일**로 특정한다. 검증 기록·readiness 참조·공개 asset·SDK·사용자 파일은 포함하지 않는다.
-4. [루트 작업 지침](../AGENTS.md), README, 문서 안내, 로드맵, RC·도구 안내 등 들어오는 링크를
+4. [루트 작업 지침](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/AGENTS.md), README, 문서 안내, 로드맵, RC·도구 안내 등 들어오는 링크를
    같은 변경에서 최종 기록 또는 보관 위치로 바꾸고 문서 검사를 통과한다.
 5. 정리 결과와 Git 복구 가능 여부를 남기고 commit/push한다. 미완료 체크를 지워 완료처럼 보이게 하지 않는다.

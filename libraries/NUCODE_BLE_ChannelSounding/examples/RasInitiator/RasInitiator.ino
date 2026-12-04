@@ -3,7 +3,7 @@
  * @par 목적
  * 보안 연결의 Ranging Service를 찾아 CS raw step을 수집합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: Adaptive capabilities (experimental) (adaptive, 실험적 대안)
@@ -14,11 +14,11 @@
  * @par 필수 sidecar
  * nucode-build.json, prj.conf
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * Reflector를 먼저 켜고 두 보드의 보안 peer 상태를 맞춥니다.
  * @par 준비물
- * - NU54DK 보드 2대 — 1) RasInitiator (initiator); 2) RasReflector (reflector)
+ * - NU54VDK 타깃을 실행할 보드 2대
  * - Reflector를 먼저 켜고 두 보드의 보안 peer 상태를 맞춥니다.
  * @par 설정
  * - Tools → Feature set에서 `ble` profile을 선택합니다.
@@ -26,18 +26,18 @@
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial 문구 `CS initiator connected; securing`를 포함한 정상 상태 전이를 확인합니다.
  * - Serial 문구 `CS initiator disconnected`를 포함한 정상 상태 전이를 확인합니다.
- * - Serial 문구 `CS procedures requested`를 포함한 정상 상태 전이를 확인합니다.
+ * - Serial 문구 `CS quiesce requested role=initiator`를 포함한 정상 상태 전이를 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `CS scan stop failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `CS initiator begin failed:` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
- * - `CS initiator scan failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
+ * - `CS quiesce stop failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * @par 다음 예제
  * - `NUCODE_BLE_ChannelSounding/RasReflector`
  * @par 종료와 재시작
@@ -55,10 +55,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `ble_channel_sounding`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_BLE_ChannelSounding/RasInitiator`, sha256 `e6961f7016384f8ddbd4cf9117e7283a29273cb307dcd5c565903e637d976610`
+ * identity `NUCODE_BLE_ChannelSounding/RasInitiator`, sha256 `652e8e5aee235847030d0983d9858e92df312d3dc9793885a535f2b5f25ed7c8`
  * @nucode_example_setup_end */
 
 /**

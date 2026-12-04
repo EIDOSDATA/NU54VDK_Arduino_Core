@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.1.0-rc.1 릴리스 노트
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.1.0-rc.1` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.1.0-rc.1 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 초기 RC 배포 철회는 [철회 기록](WITHDRAWAL.md), 이후 원본 보관은 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 > **회수된 Release Candidate:** 공개 뒤 Arduino IDE 2.3.10에서 `post_install` 출력이 gRPC
@@ -19,7 +17,7 @@
 `ready-for-human-approval`이다. 검증 source는
 `4a4b1ece622b155ff7300a46bca304df9adfc797`이며, 세부 identity와 evidence checksum은
 [M11 릴리스 후보 기준선](<../../04_검증 기록/11_M11_v0.1.0_rc1_릴리스_후보_기준선.md>)에 고정했다.
-승인 후 [`v0.1.0-rc.1` GitHub Prerelease](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.1.0-rc.1)를
+승인 후 [`v0.1.0-rc.1` GitHub Prerelease](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.1.0-rc.1)를
 게시하고 9개 asset의 GitHub digest와 재다운로드 SHA-256을 검증했다.
 
 ## 주요 기능

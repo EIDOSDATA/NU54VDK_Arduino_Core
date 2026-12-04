@@ -6,7 +6,7 @@ Exact H8 source는 `80e11169b19e0d634fbec447cbd4233fbf50523e`이다.
 
 ## 실제 결과
 
-[Native package CI42778400841](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42778400841)의
+[Native package CI42778400841](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42778400841)의
 producer는 Ubuntu 단위30개와 package·sidecar 및 초기 runtime 파생 archive의 독립 재현 검사를 통과했다.
 H7의 exact-source guard 실패는 H8에서 재현되지 않았다. H7의 세부 원인을 확정하거나 원형 FAIL을 지우지 않는다.
 

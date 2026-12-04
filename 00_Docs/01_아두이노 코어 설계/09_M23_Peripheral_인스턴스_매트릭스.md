@@ -1,4 +1,4 @@
-# M23 — nRF54L15/NU54DK Peripheral 인스턴스 매트릭스
+# M23 — nRF54L15/NU54VDK Peripheral 인스턴스 매트릭스
 
 > 이 파일은 `variants/nu54dk/peripheral-manifest.json`에서 자동 생성합니다. 직접 수정하지 마세요.
 > 표의 `candidate`, `absent`, `not-run`은 현재 지원 선언이 아닙니다.
@@ -17,7 +17,7 @@
 
 ## 판정 읽는 법
 
-- `source`는 NU54DK Core 자체 구현 수준이며 upstream driver 존재 여부와 다릅니다.
+- `source`는 NU54VDK Core 자체 구현 수준이며 upstream driver 존재 여부와 다릅니다.
 - DMA의 `driver`/`direct`는 제어 방식입니다. 구현·공개·검증 여부는 별도 상태 열로 확인합니다.
 - `public`은 Arduino 사용자가 선택할 surface가 있다는 뜻이지 전 기능 완료를 뜻하지 않습니다.
 - `build`, `semantic`, `HIL`, `concurrent`는 서로 독립이며 앞 단계 PASS가 뒤 단계 PASS를 대신하지 않습니다.

@@ -6,7 +6,7 @@
 아래 준비·명령 분모를 현재 미완료 목록이나 보드 자동 재시험 지시로 해석하지 않는다.
 
 T14 PWM 지연 시작 취소와 관련 T12 준비용 SWD mailbox 프로그램이다. 보드 간 결선 없이
-각 NU54DK의 P1.14 한 핀만 PWM 출력으로 사용한다. UART 콘솔·외부 입력은 사용하지 않는다.
+각 NU54VDK의 P1.14 한 핀만 PWM 출력으로 사용한다. UART 콘솔·외부 입력은 사용하지 않는다.
 부팅 후에는 mailbox 요청을 기다리며 스스로 시험을 시작하지 않는다.
 
 Canonical build scenario는 `nucode.m25.nojumper_hil`이다. Host의

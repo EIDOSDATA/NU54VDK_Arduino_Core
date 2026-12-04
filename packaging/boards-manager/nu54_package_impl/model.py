@@ -97,7 +97,9 @@ MAINTAINER = "NUCODE / Quantum"
 CONTACT_EMAIL = "EIDOSDATA@users.noreply.github.com"
 
 
+## @note 공개 archive의 provenance에 기록된 URL은 고정합니다.
 REPOSITORY_URL = "https://github.com/EIDOSDATA/NU54DK_Arduino_Core"
+CATALOG_REPOSITORY_URL = "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core"
 
 
 BOARD_REPOSITORY_URL = "https://github.com/Nucode01/NU54DK_Zephyr_DTS"

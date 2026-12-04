@@ -1,6 +1,6 @@
 # M33 개발 인계
 
-v0.6.0을 공개했고 macOS 27에서 공개 설치를 확인했습니다. 배포 기록 브랜치는 `Release-0.6.0`입니다. [340번 기록](<04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
+이 문서는 v0.6.0 M33의 실행과 인계 기록입니다. 최신 제품의 작업 순서는 [개발 인계](HANDOFF.md)에서 확인하세요. v0.6.0은 게시 후 macOS 27에서 공개 설치를 확인했습니다. 배포 기록 브랜치는 `Release-0.6.0`입니다. [340번 기록](<04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
 W06은 실제 PASS 46개와 사용자 승인 3개(#29·40·44)를 구분하여 수락 마감했다.
 원형 strict 기술 완료는 미충족이며 #29 원인 분석은 유예했다.
@@ -10,16 +10,16 @@ W06은 실제 PASS 46개와 사용자 승인 3개(#29·40·44)를 구분하여 �
 HOST-W07의 배정 검증을 완료했다. C11 software는 331번, macOS26·27 실기는 336·337번, C6~C10 원형 PASS·FAIL은 330번에 보존한다. 최종 후보와 공개 설치 근거는 [340번 기록](<04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)에 있다.
 HOST-W06 마감 근거는 [322번](<04_검증 기록/322_HOST_W06_H12_native_전체_검증_마감과_W07_준비.md>), W07 초기 통합은 [323번](<04_검증 기록/323_HOST_W07_도구_통합과_RC1_검증_착수.md>), C1 START FAIL·C2 교정은 [324번](<04_검증 기록/324_HOST_W07_C1_Windows_진입점_FAIL과_C2_교정.md>)과 [Host 원장](../variants/nu54dk/host-readiness.json)을 따른다.
 W06 명시 수락 정정은 [311번 기록](<04_검증 기록/311_M33_W06_명시_수락_정정과_HOST_W04_착수.md>)에 보존한다.
-이 문서는 실제 재개 입력과 과거 증거의 위치를 안내한다.
+이 문서의 경로와 절차는 v0.6.0의 M33 및 HOST 시험을 재현할 때 사용한다. `Dev-0.7.0` 작업은 [개발 인계](HANDOFF.md)를 따른다.
 
-## 현재 기준선
+## M33 재현 기준선
 
 | 항목 | 확인 위치 |
 | --- | --- |
 | 저장소·개발 브랜치 | Windows 보존본 `D:/w06/a/user/hardware/nucode/zephyr`; v0.6.0 배포 기록 `Release-0.6.0` |
 | 실제 작업본·source·단일 writer | Windows는 `D:/w06/control/continuation.json`; Mac은 최신 writer 해제 기록과 checkout을 대조한 뒤 새 control 원장과 claim |
 | 진행 항목·source별 결과·native 종료 | 해당 Host control 원장·원본 terminal·receipt; Mac 전달 자료는 manifest의 상대 경로로 조회 |
-| 현행 실행 순서·완료 분모 | [v0.6.0 TODO](TODO_v0.6.0.md)와 [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>) |
+| M33 당시 실행 순서·완료 분모 | [v0.6.0 TODO](TODO_v0.6.0.md)와 [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>) |
 | 자동점검 | w06 PAUSED 유지·재활성화 금지 |
 
 현재 source와 프로세스·보드 상태를 과거 인계에서 추정하지 않는다.
@@ -35,6 +35,10 @@ STOP은 링크·대기 작업·스캔·광고·watchdog 종료 확인이며 bond
 실패 원본과 같은-source 유효 PASS는 보존한다. 이 cleanup은 campaign 실적에 더하지 않으며,
 이를 위해 완료된 standard20을 반복하지 않는다. 새 attempt는 fresh passkey를 포함한 원형 분모와 조건으로 판정한다.
 진단 trace 추가나 미재현을 인증 실패 원인 교정으로 기록하지 않는다.
+
+<a id="다음-작업-17"></a>
+
+M33-W06 당시의 1~7번 실행 순서는 [307번 기록](<04_검증 기록/307_M33_W06_연속검증_판단_정정과_마감_계획.md#7-현재-17-작업-순서>)에 보존했다.
 
 ## 판단 정정과 증거 경계
 
@@ -64,7 +68,7 @@ DAP/J-Link firmware 작업, Defender 보호 해제·예외·우회, mass erase·
 공개 tag/Release/main 변경과 외부 제품 interop PASS 승격은 이 작업 범위가 아니다.
 
 현행 인계에서 삭제한 날짜별 중복 지시와 긴 source 일지는
-[정리 전 고정 Git 버전](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/93fc19f14ea54d8002b61fba81366d964a4071d7/00_Docs/M33_HANDOFF.md)에 남아 있다.
+[정리 전 고정 Git 버전](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/93fc19f14ea54d8002b61fba81366d964a4071d7/00_Docs/M33_HANDOFF.md)에 남아 있다.
 원본 실행·FAIL/PASS/HOLD/NOT_RUN·완료 TODO는 삭제하지 않는다. 과거 source와 경로는 현재 상태로 간주하지 않는다.
 
 ## M33 원본 이력 보관 — 2026-10-07 squash

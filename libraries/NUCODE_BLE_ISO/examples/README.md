@@ -3,12 +3,12 @@
 이 11개 역할 예제는 정식 `v0.5.0`에 포함된다. 채택한 검증 증거에서 격리 설치본 build와 실제 보드
 실행을 완료했다.
 
-v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>) 각 실행의 source·설치본 범위와 exact 증거는
+v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>) 각 실행의 source·설치본 범위와 exact 증거는
 [검증 기록 목차](<../../../00_Docs/04_검증 기록/README.md>)에서 확인한다.
 
 `CISCentral`과 `CISPeripheral`은 `RawCis` 공개 API로 `.ino`에서 8-byte payload를
 만들고 검사하는 예제다. 두 보드의 16-byte `sessionId`를 같게 두고 각각 보드
-**NU54DK (nRF54L15, Zephyr)**와 **BLE NUS** feature set으로 빌드한다.
+**NU54VDK (nRF54L15, Zephyr)**와 **BLE NUS** feature set으로 빌드한다.
 Central은 100 frame을 전송하고 Peripheral은 받은 내용과 순서를
 검사한다. 각 예제는 종료 뒤 다음 세션을 시작한다.
 

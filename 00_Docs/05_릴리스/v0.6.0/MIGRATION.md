@@ -1,6 +1,8 @@
 # v0.6.0 설치와 버전 전환
 
-Boards Manager에서 공개 stable v0.6.0을 설치할 수 있습니다. 이전 비공개 후보를 사용했다면 후보 URL을 제거하고 공개 인덱스를 등록하세요. 이전 검증 패키지 C11과 C12의 표시 버전은 `0.6.0-rc.1`이고 C11과 C12의 `coreVersion()`은 `0.5.0`입니다. 최종 검증용 소스의 식별자와 패키지 버전은 `0.6.0`입니다. 정확한 설치본은 `release-manifest.json`의 `core_revision`으로 확인합니다. [후보별 소스](TESTING.md)
+> 이 문서는 v0.6.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
+
+v0.6.0 공개 당시에는 후보 URL을 제거하고 stable 인덱스를 등록해 갱신했습니다. 이전 검증 패키지 C11과 C12의 표시 버전은 `0.6.0-rc.1`이고 C11과 C12의 `coreVersion()`은 `0.5.0`입니다. 최종 검증용 소스의 식별자와 패키지 버전은 `0.6.0`입니다. 정확한 설치본은 `release-manifest.json`의 `core_revision`으로 확인합니다. [후보별 소스](TESTING.md)
 
 ## 검증한 설치 경로
 
@@ -16,7 +18,7 @@ Boards Manager에서 공개 stable v0.6.0을 설치할 수 있습니다. 이전 
 
 ## 예제 설정
 
-각 `.ino` 첫 주석과 [예제 메타데이터](../../../libraries/example-metadata.json)에 권장 Feature set, 보드 수, 필요한 설정 파일이 나옵니다. 기본은 `standard`입니다. `nucode-build.json`, `prj.conf`, `app.overlay`가 딸린 예제는 해당 파일을 함께 사용하세요. Peripheral Fabric과 외장 오디오 구성은 DAP UART 핀의 공유 조건을 확인하세요. `adaptive`는 실험적 선택입니다. 외부 서비스 예제는 해당 서비스의 자격 증명과 실제 상대 장치를 준비해야 합니다. [Arduino API 범위](<../../01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>), [예제 실행 계약](<../../01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md>)
+각 `.ino` 첫 주석과 [예제 메타데이터](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/example-metadata.json)에 권장 Feature set, 보드 수, 필요한 설정 파일이 나옵니다. 기본은 `standard`입니다. `nucode-build.json`, `prj.conf`, `app.overlay`가 딸린 예제는 해당 파일을 함께 사용하세요. Peripheral Fabric과 외장 오디오 구성은 DAP UART 핀의 공유 조건을 확인하세요. `adaptive`는 실험적 선택입니다. 외부 서비스 예제는 해당 서비스의 자격 증명과 실제 상대 장치를 준비해야 합니다. [Arduino API 범위](<../../01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>), [예제 실행 계약](<../../01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md>)
 
 ## 작업 공간과 복귀
 

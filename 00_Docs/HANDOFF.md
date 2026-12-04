@@ -1,54 +1,31 @@
 # 개발 인계
 
-**v0.6.0을 공개했습니다.** GitHub 릴리스, 공개 인덱스와 설치 검증은 [340번 기록](<04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)에 있습니다. C11 실기와 C12의 Arduino IDE Upload 결과는 [소스별 검증 근거](<05_릴리스/v0.6.0/TESTING.md>)에서 확인할 수 있습니다.
-
-W06은 실제 PASS 46개와 사용자 승인 3개(#29·40·44)를 구분하여 수락 마감했다.
-원형 strict 기술 완료는 미충족이며 #29 원인 분석은 유예했다.
-[310번 수락 마감](<04_검증 기록/310_M33_W06_사용자_수락_마감_완료.md>), [311번 명시 수락 정정](<04_검증 기록/311_M33_W06_명시_수락_정정과_HOST_W04_착수.md>)과
-[공개 hash 참조](<04_검증 기록/evidence/m33-w06-b46ce570/closure-reference.json>)가 최종 결과다. 현행 범위는
-[M33 TODO의 W06 절](TODO_M33.md#m33-w06--자원회귀상호운용)이 소유한다.
-실제 작업본·source·진행 항목·종료 증거와 과거 자료의 위치는 [M33 인계](M33_HANDOFF.md)에서 찾는다.
-
-공개 후 사용자 문서에는 [Arduino IDE의 Feature set 선택](05_릴리스/v0.6.0/FEATURE_SETS.md)과 [첫 예제 실행 안내](05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)가 있습니다.
+공개 stable은 **v0.7.0**입니다. `main`에는 `Dev-0.7.0`의 제품 소스와 개발 이력, 공개 Boards Manager 인덱스가 함께 있습니다. NCS 3.4.2와 보드별 업로드 설정은 설치 안내에서 확인하세요. [정식 설치 안내](05_릴리스/v0.7.0/README.md)
 
 ## 현재 상태
 
-| 범위 | 상태·정본 |
-| --- | --- |
-| 현재 제품 | [stable v0.6.0](<05_릴리스/v0.6.0/README.md>) |
-| v0.6.0 개발 | M32 12/12, M33 W07 최종 후보와 W08 공개 설치 완료. W06 수락 예외 보존 — [계획](TODO_v0.6.0.md) |
-| Host | **8/8**, 지원 목표 검증 **5/5**. HOST-W08 최종 패키지와 공개 설치 확인 완료 |
-| HOST-W06 마감 검증 | H12 `6364a1d9955f79fef0ac1f3219883a9d77e24f32`: 세 OS 각204예제·거부9개, 204개 실제 image 비교 PASS. native30/30·software9/9·prerequisite3/3·build-only6/6 — [322번](<04_검증 기록/322_HOST_W06_H12_native_전체_검증_마감과_W07_준비.md>). 실제 OS USB gate는 NOT_RUN |
-| HOST-W07 배정 검증 | 다섯 목표 행 완료. [v0.6.0 지원표](<05_릴리스/v0.6.0/SUPPORT_MATRIX.md>), [소스별 실행 근거](<05_릴리스/v0.6.0/TESTING.md>) |
-| 저장소·브랜치 | Windows 보존본 `D:/w06/a/user/hardware/nucode/zephyr`; v0.6.0 배포 기록 브랜치는 `Release-0.6.0` |
-| 실제 작업본·source | Windows는 `D:/w06/control/continuation.json`의 `active_workflow`; Mac은 최신 writer 해제 기록과 현재 checkout 대조 후 새 control 원장 |
-| 현재 이력 | 사용자 요청으로 M33의 main 이후 87 commit을 하나로 정리; [원본 bundle·복구](M33_HANDOFF.md#m33-원본-이력-보관--2026-10-07-squash) |
-| 개발 검증 방식 | [W06 재설계](<02_빌드 설계/11_M33_W06_검증_파이프라인_재설계.md>) — 실패별 수정과 최종 동일 source gate를 분리 |
-| 현행 실행 순서 | [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>) · [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>) · [M33 TODO](TODO_M33.md) |
-| 검증 결과·종료 증거 | 해당 Host control 원장과 전달 manifest에서 source·attempt 원본 확인. 과거 PASS를 현재 source 실적으로 합성하지 않음 |
-| 실제 재개 절차·보존 자료 | [M33 인계](M33_HANDOFF.md) |
+| 단계 | 확인한 결과 | 남은 작업 |
+| --- | --- | --- |
+| SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
+| SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/00_Docs/04_%EA%B2%80%EC%A6%9D%20%EA%B8%B0%EB%A1%9D/evidence/sdk-w04-nrf54l15dk-evidence.zip) | 완료 |
+| SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11·Ubuntu 26.04.1·macOS 27.2.1 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) | 실물 호스트 3/3 완료 |
+| SDK-W06 | 지원표와 릴리스 문서, 정식 후보 소스와 배포 자산 검증 및 세 OS 설치·Blink 빌드 통과. [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) | 정식 공개 및 Mac 설치 완료 |
 
-## 먼저 읽기
+## 다음 개발 작업
 
-1. [AGENTS](../AGENTS.md)와 [M33 인계](M33_HANDOFF.md).
-2. [M33 TODO](TODO_M33.md)의 W07·W08, [다중 Host 계약](<02_빌드 설계/10_v0.5.0_다중_Host_지원_착수_계약.md>), [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>).
-3. HOST-W07의 OS별 소스, 빌드, 장치 검증과 C12의 IDE Upload 결과는 [검증 근거](<05_릴리스/v0.6.0/TESTING.md>)에서 확인한다.
-4. 과거 실패 원인이 필요할 때 [302번](<04_검증 기록/302_M33_W06_빌드_통과와_runtime_중단_인계.md>)·
-   [303번](<04_검증 기록/303_M33_W06_재실행_최소화와_checkpoint_개선_계획.md>)의 해당 절만 참조.
-5. 과거 개발49 완료와 판단 정정은 [306번](<04_검증 기록/306_M33_W06_개발_49개_완료와_최종_빌드_중단_인계.md>)·[307번](<04_검증 기록/307_M33_W06_연속검증_판단_정정과_마감_계획.md>)의 역사 기록이다. W06 증거 해석이 필요할 때만 [W06 절](TODO_M33.md#m33-w06--자원회귀상호운용)과 [재설계](<02_빌드 설계/11_M33_W06_검증_파이프라인_재설계.md>)를 참조하며 #29 분석은 유예한다.
+v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. 다음 작업은 v0.8.0 M34의 저장소와 키 관리 범위 확정입니다. [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
 
-완료 TODO 6개와 과거 실기·릴리스 기록은 현행 지시가 아니다. [읽기·보존 범위](README.md#todo-읽기갱신-범위)를 따른다.
-이전 인계의 긴 source별 일지는 Git 이력과 번호별 검증 기록에 보존하며 이 진입점에 반복하지 않는다.
+v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 
-## 실행 경계
+## 개발 환경과 결과 기록
 
-- 실기 writer와 로컬 무거운 build/HIL은 하나. 이번에 허용된 병렬 문서/파일 검토는 같은 범위만 다룬다.
-- 실패를 다시 확인할 때는 원본을 보존하고 실제 변경의 영향 범위만 검증한다.
-- Windows 새 작업·cache·임시는 D 아래이며 C의 NCS/toolchain은 입력으로만 사용한다. Mac은 새 로컬 work root와 고정 `/opt/nordic/ncs`를 사용한다.
-- NCS 3.4.0과 board/toolchain pin 유지. 3.4.1 전체 전환은 [v0.7.0](TODO_v0.7.0.md)이다.
-- 현재 장치·symlink·firmware·STOP은 재개 시 실제 확인한다. 삭제된 파일이나 옛 hash로 PASS를 합성하지 않는다.
-- Host 단위 검사, 빌드와 실제 장치 결과는 각 소스에 연결한다. Apple/Google 서비스 및 외부 장치는 사용자 후속 `NOT_RUN`이다.
-- v0.6.0 공개와 설치 검증은 [릴리스 체크리스트](<05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)에 기록했다. 후속 SDK 전환은 [v0.7.0 계획](TODO_v0.7.0.md)의 범위에서 시작한다.
+macOS에서는 SEGGER 라이브러리가 없거나 작업 폴더에서만 로드했을 때 Arduino CLI 업로드가 프로브 선택에서 중단됐다. 서명 확인을 마친 SEGGER 9.98 arm64 라이브러리를 `/Applications/SEGGER/JLink_V998`에 배치한 뒤 같은 공개 RC1과 Blink HEX로 업로드했다. 설치본의 보호 코드를 유지한 SDK `GDBServer` API로 중단점과 실행 재개를 확인했고, 같은 DK에서 SerialEcho 6/6을 통과했다. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>)
+
+Ubuntu의 공개 RC1은 pyOCD `gdbserver` CLI와 프로브 보호 코드가 충돌했다. 같은 설치본의 보호 코드를 유지한 채 SDK `GDBServer` API로 중단점과 재개를 확인했다. 첫 UART 시험은 응답 앞에 두 바이트가 섞였으며, 같은 HEX를 다시 올리고 줄을 동기화한 뒤 6/6을 통과했다. [Linux 검증 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>)
+
+Windows 개발 검증에는 `NUCODE_NCS_ROOT=D:/n54v070/sdk/v3.4.2`와 `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`를 사용했다. 이전 환경에서 이어갈 때는 해당 경로와 실제 SDK 및 보드 리비전을 대조한다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [기여 안내](../CONTRIBUTING.md)
+
+실기 장치와 무거운 로컬 빌드는 한 작업씩 사용한다. 실패한 시도와 재실행 기록을 각각 보존하고, 물리 시험에는 실제로 사용한 이미지와 장비를 적는다. [HIL 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)
 
 ## 과거 결과 찾기
 
@@ -60,10 +37,6 @@ W06은 실제 PASS 46개와 사용자 승인 3개(#29·40·44)를 구분하여 �
 | M32 완료 | [M32 완료 TODO](TODO_M32.md) · [287번](<04_검증 기록/287_M32_W12_정합성_감사와_후속_인계.md>) |
 | M33 W01-W05 완료 | [M33 TODO](TODO_M33.md)와 연결된 296·298-301번 기록 |
 | M32 통합·이력 보관 | [295번](<04_검증 기록/295_M32_문서_전수_정비와_main_Squash_통합.md>) · [이력 보관](M33_HANDOFF.md#m32-원본-이력-보관) |
-| 전체 문서 감사 | [문서 안내](README.md) · [감사 원장](document-review.json) |
+| 전체 문서 감사 | [문서 안내](README.md) · [감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json) |
 
-공개 tag·Release·asset, 최초 FAIL/HOLD/NOT_RUN 원본은 보존한다. 2026-10-11 문서 정리·push와
-이후 사용자가 승인한 실패별 수정·로컬 실기는 구분한다. main 통합·추가 squash·공개 게시 권한은
-추정하지 않으며 현행 실행 순서는 [RC1 실기 절차](<02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>)와 [M33 TODO](TODO_M33.md)를 따른다.
-
-HOST-W04 완료 source·설치3OS 원문과 HOST-W05 착수 범위는 [313번](<04_검증 기록/313_HOST_W04_설치_마감과_HOST_W05_경로_cache_lock_착수.md>)을 따른다.
+v0.6.0의 M33-W06은 실기 PASS 46개와 사용자 수락 3개(#29, #40, #44)로 마감했고 #29 분석은 유예했다. HOST-W07의 다섯 환경 및 W08 공개 설치 결과, Ubuntu 26.04.1 native에서 프로브 인식과 잠금 획득까지 확인한 범위는 버전별 기록을 따른다. 이전 Windows 경로 `D:/w06`과 Mac 전달 자료는 당시 실행을 재현할 때 사용한다. [M33 인계](M33_HANDOFF.md), [Mac 인계](MAC_HANDOFF.md), [v0.6.0 검증 기록](05_릴리스/v0.6.0/TESTING.md)

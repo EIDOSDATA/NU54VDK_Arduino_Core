@@ -1,6 +1,6 @@
 # 릴리스 자동화 안내
 
-v0.6.0은 공개 stable입니다. 당시 C11/C12 검증에는 `host_rc_kit.py`와 `host_rc_entry.py`를 사용했습니다. 공개 자산 및 설치 결과는 [릴리스 체크리스트](<../../00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>), 후보별 소스는 [검증 근거](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)에서 확인하세요.
+현재 stable은 [v0.7.0](../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)입니다. 다음은 v0.6.0 재현 자료입니다. 당시 C11/C12 검증에는 `host_rc_kit.py`와 `host_rc_entry.py`를 사용했습니다. 공개 자산 및 설치 결과는 [릴리스 체크리스트](<../../00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>), 후보별 소스는 [검증 근거](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)에서 확인하세요.
 
 공개 v0.5.0의 도구는 `v050_release.py`입니다. 당시 정식 공개 자산과 재현 근거는 [274번 기록](<../../00_Docs/04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>)에서 확인할 수 있습니다.
 
@@ -40,12 +40,12 @@ identity와 역사 version 생성 allowlist는 재현·감사용이며 현재 �
 
 비공개 v0.6.0 Host RC1 준비는 `host_rc_kit.py`·`host_rc_entry.py`·`host_native_lifecycle.py`와 [Host RC1 절차](<../../00_Docs/02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>)를 사용합니다. 게시 명령은 제공하지 않으며 exact source의 새 실제 검증이 필요합니다.
 
-NU54DK CMSIS-DAP의 `ble-pair`는 C9부터 `--assert-dtr`로 VCOM 수신 준비를 명시한다.
+NU54VDK CMSIS-DAP의 `ble-pair`는 C9부터 `--assert-dtr`로 VCOM 수신 준비를 명시한다.
 기본 DTR=false·RTS=false 조건과 nonce 판정은 유지하며, 이 옵션은 DTR만 켠다.
 
 ### C10 SerialEcho 첫 입력 줄 동기화
 
-NU54DK CMSIS-DAP/WSL2의 재연결 UART는 `serial` 명령에 `--synchronize-line`을 추가한다.
+NU54VDK CMSIS-DAP/WSL2의 재연결 UART는 `serial` 명령에 `--synchronize-line`을 추가한다.
 각 open의 LF1회·완성된 setup echo를 별도 기록하고, 그 뒤 기존2open×3fresh nonce·정확 비교·
 각5초 제한을 적용한다. setup는 PASS nonce에 포함하지 않으며 DTR/RTS=false와 재시도 금지를
 유지한다. 옵션 기본값은 false다. setup 오류·timeout도 FAIL로 보존한다. USB attach 후에는

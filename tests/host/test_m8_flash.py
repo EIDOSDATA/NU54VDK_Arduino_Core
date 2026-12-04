@@ -291,6 +291,33 @@ class M8FlashContractTests(unittest.TestCase):
             with self.assertRaisesRegex(MODULE.AdapterError, "E_RUNNER_UNAVAILABLE"):
                 upload.inspect_packaged_flash(tools, builds, "openocd", dict(os.environ))
 
+    def test_development_dk_upload_uses_sdk_probe_discovery(self) -> None:
+        """! @brief 개발 체크아웃의 DK 메뉴가 SDK에서 찾은 프로브를 업로드에 전달하는지 확인합니다. """
+
+        upload = MODULE.implementation.upload
+        serial = "123456789"
+        self.args.require_jlink_backend = True
+        self.assertFalse((self.platform / "release-manifest.json").exists())
+        tools = {"toolchain_root": self.root / "sdk", "ncs_root": self.root,
+                 "west": self.root / "west", "zephyr_base": self.root / "zephyr"}
+        with (
+            mock.patch.dict(os.environ, {"NUCODE_PROBE_UID": "000" + serial}),
+            mock.patch.object(upload, "tool_environment", return_value=tools),
+            mock.patch.object(upload, "flash_environment", return_value={}),
+            mock.patch.object(upload, "load_context", return_value=self.manifest["context"]),
+            mock.patch.object(upload, "validate_flash_tool_identity"),
+            mock.patch.object(upload, "inspect_packaged_flash", return_value=["123456788", serial]) as sdk,
+            mock.patch.object(upload, "discover_pyocd_probe_ids", side_effect=AssertionError("host pyOCD discovery")),
+            mock.patch.object(upload, "probe_lock"),
+            mock.patch.object(upload, "run_flash_process") as flash_process,
+        ):
+            upload.flash(self.args)
+
+        sdk.assert_called_once_with(tools, [self.zephyr_build], "pyocd", mock.ANY)
+        self.assertEqual(sdk.call_args.args[3]["NUCODE_REQUIRE_JLINK_BACKEND"], "1")
+        flash_process.assert_called_once()
+        self.assertEqual(flash_process.call_args.kwargs["probe_id"], serial)
+
     def test_rejects_destructive_runner_metadata(self) -> None:
         """! @brief runners.yaml에 숨은 erase/recover option도 일반 upload에서 거부합니다. """
 

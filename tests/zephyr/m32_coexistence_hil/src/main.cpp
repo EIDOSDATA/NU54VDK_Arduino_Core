@@ -15,6 +15,9 @@
 #endif
 #if defined(NUCODE_M32_COEX_154) && !defined(NUCODE_M32_COEX_BLE_PEER)
 #include <NUCODE_Radio_IEEE802154.h>
+#if defined(NUCODE_M32_COEX_RADIO_PEER)
+#include <nrf_802154_types.h>
+#endif
 #elif defined(NUCODE_M32_COEX_ESB) && !defined(NUCODE_M32_COEX_BLE_PEER)
 #include <NUCODE_Radio_ESB.h>
 #elif !defined(NUCODE_M32_COEX_BLE_PEER)
@@ -54,11 +57,15 @@ namespace
     constexpr std::uint32_t allowed_loss = 80U;
     constexpr std::uint32_t service_gap_limit_ms = 500U;
     constexpr std::int64_t esb_send_interval_ms = 10;
+    constexpr std::int64_t radio154_send_interval_ms = 10;
+    constexpr std::int64_t radio154_retry_delay_ms = 17;
+    constexpr std::uint32_t radio154_retry_limit = 3U;
     constexpr std::uint32_t mesh_configuration_retry_limit = 3U;
     constexpr std::int64_t mesh_configuration_retry_delay_ms = 500;
     constexpr std::int64_t mesh_configuration_settle_ms = 1500;
     constexpr std::uint32_t mesh_acknowledgment_retry_limit = 3U;
-    constexpr std::int64_t mesh_acknowledgment_timeout_ms = 300;
+    /** @brief 같은 TID를 두 번 재전송한 뒤에도 500 ms 안에 다음 Set을 처리할 시간을 남깁니다. */
+    constexpr std::int64_t mesh_acknowledgment_timeout_ms = 180;
     constexpr std::int64_t mesh_ble_payload_delay_ms = 30000;
     constexpr std::uint32_t ble_reconnect_discovery_miss_limit = 2U;
     constexpr std::int64_t session_timeout_ms = 600000;
@@ -86,6 +93,10 @@ namespace
     std::uint32_t first_radio_gap_expected = UINT32_MAX;
     std::uint32_t first_radio_gap_observed = UINT32_MAX;
     std::uint32_t radio_restart_sequence = UINT32_MAX;
+#if defined(NUCODE_M32_COEX_154)
+    std::uint32_t radio_duplicates = 0U;
+    nucode::radio154::Statistics radio154_before_restart_rx{};
+#endif
 #endif
     bool ble_ready_seen = false;
     bool ble_disconnect_seen = false;
@@ -100,6 +111,8 @@ namespace
 #if defined(NUCODE_M32_COEX_MESH)
     std::uint8_t last_mesh_tid = 0U;
     bool mesh_tid_valid = false;
+    std::uint32_t mesh_maximum_gap_ms = 0U;
+    std::uint32_t mesh_maximum_gap_packet = 0U;
 #endif
 #elif defined(NUCODE_M32_COEX_BLE_PEER)
     bool ble_started = false;
@@ -115,7 +128,7 @@ namespace
     bool invalid_length_rejected = false;
     bool double_owner_rejected = false;
     bool radio_restarted = false;
-    std::uint32_t submitted_packets = 0U;
+    bool radio_send_pending = false;
     std::uint32_t completed_packets = 0U;
     std::uint32_t acknowledged_packets = 0U;
     std::uint32_t failed_packets = 0U;
@@ -124,7 +137,11 @@ namespace
     std::uint32_t first_failed_sequence = UINT32_MAX;
     int first_failed_driver_error = 0;
 #if defined(NUCODE_M32_COEX_154)
-    std::uint32_t first_failed_retried = 0U;
+    std::uint32_t radio154_submissions = 0U;
+    std::uint32_t radio154_retries = 0U;
+    std::uint32_t radio154_packet_retries = 0U;
+    std::uint32_t radio154_max_packet_retries = 0U;
+    std::uint32_t radio154_before_restart_driver_retries = 0U;
 #endif
     bool first_failed_after_restart = false;
     std::int64_t next_send_ms = 0;
@@ -141,6 +158,7 @@ namespace
     std::uint32_t mesh_configuration_retries = 0U;
     std::uint32_t mesh_acknowledgment_retries = 0U;
     std::uint32_t mesh_current_retries = 0U;
+    std::uint16_t mesh_retry_packets[allowed_loss] = {};
     std::uint8_t mesh_transaction_id = 0U;
     std::int64_t mesh_configuration_not_before_ms = 0;
     std::int64_t next_mesh_configuration_attempt_ms = 0;
@@ -363,6 +381,12 @@ namespace
             NUCODECoexistence.recordRequested(Protocol::mesh);
             NUCODECoexistence.recordDelivered(Protocol::mesh, radio_received - 1U,
                                               (radio_received - 1U) ^ 0x4D455348U, valid);
+            const auto mesh = NUCODECoexistence.statistics(Protocol::mesh);
+            if (mesh.maximum_service_gap_ms > mesh_maximum_gap_ms)
+            {
+                mesh_maximum_gap_ms = mesh.maximum_service_gap_ms;
+                mesh_maximum_gap_packet = radio_received;
+            }
             if (radio_received == packet_target / 2U)
             {
                 NUCODECoexistence.setActive(Protocol::mesh, false);
@@ -470,6 +494,10 @@ namespace
         first_radio_gap_expected = UINT32_MAX;
         first_radio_gap_observed = UINT32_MAX;
         radio_restart_sequence = UINT32_MAX;
+#if defined(NUCODE_M32_COEX_154)
+        radio_duplicates = 0U;
+        radio154_before_restart_rx = {};
+#endif
 #endif
         ble_restarts = 0U;
         radio_restarts = 0U;
@@ -480,6 +508,8 @@ namespace
         radio_corrupt = 0U;
 #if defined(NUCODE_M32_COEX_MESH)
         mesh_tid_valid = false;
+        mesh_maximum_gap_ms = 0U;
+        mesh_maximum_gap_packet = 0U;
 #endif
 #elif defined(NUCODE_M32_COEX_BLE_PEER)
         disconnect_requested = false;
@@ -493,7 +523,7 @@ namespace
         invalid_length_rejected = false;
         double_owner_rejected = false;
         radio_restarted = false;
-        submitted_packets = 0U;
+        radio_send_pending = false;
         completed_packets = 0U;
         acknowledged_packets = 0U;
         failed_packets = 0U;
@@ -502,7 +532,11 @@ namespace
         first_failed_sequence = UINT32_MAX;
         first_failed_driver_error = 0;
 #if defined(NUCODE_M32_COEX_154)
-        first_failed_retried = 0U;
+        radio154_submissions = 0U;
+        radio154_retries = 0U;
+        radio154_packet_retries = 0U;
+        radio154_max_packet_retries = 0U;
+        radio154_before_restart_driver_retries = 0U;
 #endif
         first_failed_after_restart = false;
         next_send_ms = 0;
@@ -690,50 +724,41 @@ namespace
     }
 
 #if defined(NUCODE_M32_COEX_154)
-    /** @brief driver 재시작 경계의 최종 ACK payload 재수신을 한 번만 제외합니다. */
-    bool isDuplicateRadioSequence(std::uint32_t sequence, bool driver_duplicate)
-    {
-        if (driver_duplicate ||
-            (radio_sequence_valid && sequence == last_radio_sequence))
-        {
-            return true;
-        }
-        if (radio_sequence_valid && sequence != last_radio_sequence + 1U &&
-            first_radio_gap_expected == UINT32_MAX)
-        {
-            first_radio_gap_expected = last_radio_sequence + 1U;
-            first_radio_gap_observed = sequence;
-        }
-        last_radio_sequence = sequence;
-        radio_sequence_valid = true;
-        return false;
-    }
-
     /** @brief IEEE 802.15.4 수신 payload와 중간 restart를 판정합니다. */
     void driveSecondRadioReceiver()
     {
         nucode::radio154::Packet packet{};
         while (NUCODERadio154.read(packet))
         {
-            if (isDuplicateRadioSequence(packet.sequence, packet.duplicate))
-            {
-                continue;
-            }
             std::uint8_t expected[12] = {};
             encodeRadioPayload(packet.sequence, expected, sizeof(expected));
             const bool valid = packet.hash_valid && packet.length == sizeof(expected) &&
                                ::memcmp(packet.payload, expected, sizeof(expected)) == 0;
-            NUCODECoexistence.recordRequested(Protocol::ieee802154);
-            NUCODECoexistence.recordDelivered(Protocol::ieee802154, packet.sequence,
-                                              packet.sequence ^ 0x00001540U, valid);
-            ++radio_received;
             if (!valid)
             {
                 ++radio_corrupt;
             }
+            if (radio_sequence_valid && packet.sequence == last_radio_sequence)
+            {
+                ++radio_duplicates;
+                continue;
+            }
+            if (radio_sequence_valid && packet.sequence != last_radio_sequence + 1U &&
+                first_radio_gap_expected == UINT32_MAX)
+            {
+                first_radio_gap_expected = last_radio_sequence + 1U;
+                first_radio_gap_observed = packet.sequence;
+            }
+            last_radio_sequence = packet.sequence;
+            radio_sequence_valid = true;
+            NUCODECoexistence.recordRequested(Protocol::ieee802154);
+            NUCODECoexistence.recordDelivered(Protocol::ieee802154, packet.sequence,
+                                              packet.sequence ^ 0x00001540U, valid);
+            ++radio_received;
             if (radio_received == packet_target / 2U)
             {
                 radio_restart_sequence = packet.sequence;
+                radio154_before_restart_rx = NUCODERadio154.statistics();
                 if (!stopSecondRadio() || !beginSecondRadio(false))
                 {
                     fail("radio_restart", NUCODERadio154.lastDriverError());
@@ -801,6 +826,24 @@ namespace
     }
 #endif
 
+#if defined(NUCODE_M32_COEX_154)
+    /** @brief 중간 재시작 양쪽의 driver 수신과 검증한 논리 frame 수를 대조할 계수를 출력합니다. */
+    void printRadio154Reception()
+    {
+        const auto rx = NUCODERadio154.statistics();
+        Serial.print("|radio_duplicates=");
+        Serial.print(radio_duplicates);
+        Serial.print("|radio_last_sequence=");
+        Serial.print(last_radio_sequence);
+        Serial.print("|driver_rx_frames=");
+        Serial.print(radio154_before_restart_rx.rx_received + rx.rx_received);
+        Serial.print("|driver_rx_dropped=");
+        Serial.print(radio154_before_restart_rx.rx_dropped + rx.rx_dropped);
+        Serial.print("|driver_rx_hash_errors=");
+        Serial.print(radio154_before_restart_rx.rx_hash_failures + rx.rx_hash_failures);
+    }
+#endif
+
     /** @brief 공존 DUT의 두 protocol 결과를 출력합니다. */
     void finishDut()
     {
@@ -860,6 +903,13 @@ namespace
             Serial.print(ble.maximum_service_gap_ms);
             Serial.print("|radio_gap_ms=");
             Serial.print(radio.maximum_service_gap_ms);
+#if defined(NUCODE_M32_COEX_154)
+            printRadio154Reception();
+#endif
+#if defined(NUCODE_M32_COEX_MESH)
+            Serial.print("|radio_gap_packet=");
+            Serial.print(mesh_maximum_gap_packet);
+#endif
 #if defined(NUCODE_M32_COEX_154) || defined(NUCODE_M32_COEX_ESB)
             Serial.print("|first_radio_gap_expected=");
             Serial.print(first_radio_gap_expected);
@@ -890,6 +940,13 @@ namespace
         Serial.print(ble.maximum_service_gap_ms);
         Serial.print("|radio_gap_ms=");
         Serial.print(radio.maximum_service_gap_ms);
+#if defined(NUCODE_M32_COEX_154)
+        printRadio154Reception();
+#endif
+#if defined(NUCODE_M32_COEX_MESH)
+        Serial.print("|radio_gap_packet=");
+        Serial.print(mesh_maximum_gap_packet);
+#endif
         Serial.print("|starvation=");
         Serial.print(ble.starvation_events + radio.starvation_events);
 #if defined(NUCODE_M32_COEX_154) || defined(NUCODE_M32_COEX_ESB)
@@ -990,6 +1047,46 @@ namespace
 #endif
     }
 
+#if defined(NUCODE_M32_COEX_154)
+    /** @brief CCA, 무응답, timeslot 경합이 끝난 뒤 같은 논리 frame을 한도 안에서 다시 보냅니다. */
+    void retryRadio154Packet()
+    {
+        const int error = NUCODERadio154.lastDriverError();
+        if (error != NRF_802154_TX_ERROR_BUSY_CHANNEL && error != NRF_802154_TX_ERROR_NO_ACK &&
+            error != NRF_802154_TX_ERROR_TIMESLOT_ENDED && error != NRF_802154_TX_ERROR_TIMESLOT_DENIED)
+        {
+            fail("radio154_transmit", error);
+            return;
+        }
+        if (radio154_retries == 0U)
+        {
+            first_failed_sequence = completed_packets;
+            first_failed_driver_error = error;
+        }
+        if (radio154_packet_retries >= radio154_retry_limit || radio154_retries >= allowed_loss)
+        {
+            Serial.print(protocol);
+            Serial.print("|DIAG|role=radio_peer|stage=retry_limit|sequence=");
+            Serial.print(completed_packets);
+            Serial.print("|packet_retries=");
+            Serial.print(radio154_packet_retries);
+            Serial.print("|total_retries=");
+            Serial.print(radio154_retries);
+            printSuffix();
+            Serial.println();
+            fail("radio154_retry_limit", error);
+            return;
+        }
+        ++radio154_retries;
+        ++radio154_packet_retries;
+        if (radio154_packet_retries > radio154_max_packet_retries)
+        {
+            radio154_max_packet_retries = radio154_packet_retries;
+        }
+        next_send_ms = k_uptime_get() + radio154_retry_delay_ms;
+    }
+#endif
+
     /** @brief second-radio 4,000 packet과 중간 stop/restart를 실행합니다. */
     void driveRadioPeer()
     {
@@ -1002,28 +1099,33 @@ namespace
         {
             return;
         }
-        if (submitted_packets != completed_packets)
+        if (radio_send_pending)
         {
+            radio_send_pending = false;
             const std::uint32_t acknowledged = radioAcknowledged();
             const std::uint32_t transmission_failed = radioFailed();
             if (acknowledged > observed_acknowledged)
             {
                 ++acknowledged_packets;
+#if defined(NUCODE_M32_COEX_154)
+                radio154_packet_retries = 0U;
+#endif
             }
             else if (transmission_failed > observed_failed)
             {
+#if defined(NUCODE_M32_COEX_154)
+                observed_failed = transmission_failed;
+                retryRadio154Packet();
+                return;
+#else
                 if (failed_packets == 0U)
                 {
-                    first_failed_sequence = submitted_packets - 1U;
+                    first_failed_sequence = completed_packets;
                     first_failed_after_restart = radio_restarted;
-#if defined(NUCODE_M32_COEX_154)
-                    first_failed_driver_error = NUCODERadio154.lastDriverError();
-                    first_failed_retried = NUCODERadio154.statistics().tx_retried;
-#else
                     first_failed_driver_error = NUCODEEsb.lastDriverError();
-#endif
                 }
                 ++failed_packets;
+#endif
             }
             else
             {
@@ -1036,6 +1138,9 @@ namespace
         }
         if (completed_packets == packet_target / 2U && !radio_restarted)
         {
+#if defined(NUCODE_M32_COEX_154)
+            radio154_before_restart_driver_retries = NUCODERadio154.statistics().tx_retried;
+#endif
             if (!stopSecondRadio() || !beginSecondRadio(true))
             {
                 fail("radio_restart");
@@ -1057,10 +1162,6 @@ namespace
                 Serial.print(first_failed_sequence);
                 Serial.print("|driver_error=");
                 Serial.print(first_failed_driver_error);
-#if defined(NUCODE_M32_COEX_154)
-                Serial.print("|phase_retried_at_failure=");
-                Serial.print(first_failed_retried);
-#endif
                 Serial.print("|after_restart=");
                 Serial.print(first_failed_after_restart ? 1 : 0);
                 printSuffix();
@@ -1080,6 +1181,23 @@ namespace
                 Serial.print(acknowledged_packets);
                 Serial.print("|failures=");
                 Serial.print(failed_packets);
+#if defined(NUCODE_M32_COEX_154)
+                Serial.print("|facade_submissions=");
+                Serial.print(radio154_submissions);
+                Serial.print("|facade_retries=");
+                Serial.print(radio154_retries);
+                Serial.print("|max_packet_retries=");
+                Serial.print(radio154_max_packet_retries);
+                Serial.print("|driver_retries=");
+                Serial.print(radio154_before_restart_driver_retries + NUCODERadio154.statistics().tx_retried);
+                if (radio154_retries != 0U)
+                {
+                    Serial.print("|first_retry_sequence=");
+                    Serial.print(first_failed_sequence);
+                    Serial.print("|first_retry_error=");
+                    Serial.print(first_failed_driver_error);
+                }
+#endif
                 Serial.print("|restarts=1|invalid_configuration_rejected=1");
                 Serial.print("|invalid_length_rejected=1|double_owner_rejected=1");
                 printSuffix();
@@ -1101,21 +1219,33 @@ namespace
 #else
         std::uint8_t payload[8] = {};
 #endif
-        encodeRadioPayload(submitted_packets, payload, sizeof(payload));
+        encodeRadioPayload(completed_packets, payload, sizeof(payload));
 #if defined(NUCODE_M32_COEX_154)
-        const bool sent = NUCODERadio154.send(submitted_packets, payload, sizeof(payload));
+        ++radio154_submissions;
+        if (!NUCODERadio154.send(completed_packets, payload, sizeof(payload)))
+        {
+            const std::uint32_t transmission_failed = radioFailed();
+            if (transmission_failed == observed_failed + 1U)
+            {
+                observed_failed = transmission_failed;
+                retryRadio154Packet();
+            }
+            else
+            {
+                fail("radio_send", NUCODERadio154.lastDriverError());
+            }
+            return;
+        }
+        next_send_ms = k_uptime_get() + radio154_send_interval_ms;
 #else
-        const bool sent = NUCODEEsb.send(submitted_packets, payload, sizeof(payload));
-#endif
-        if (!sent)
+        if (!NUCODEEsb.send(completed_packets, payload, sizeof(payload)))
         {
             fail("radio_send");
             return;
         }
-        ++submitted_packets;
-#if defined(NUCODE_M32_COEX_ESB)
         next_send_ms = k_uptime_get() + esb_send_interval_ms;
 #endif
+        radio_send_pending = true;
     }
 #else
     /** @brief 손실된 Mesh Configuration 응답을 유한 횟수만 다시 요청합니다. */
@@ -1205,6 +1335,11 @@ namespace
                 return;
             }
             ++mesh_current_retries;
+            if (mesh_acknowledgment_retries < allowed_loss)
+            {
+                mesh_retry_packets[mesh_acknowledgment_retries] =
+                    static_cast<std::uint16_t>(mesh_sent);
+            }
             ++mesh_acknowledgment_retries;
             mesh_acknowledgment_deadline_ms =
                 k_uptime_get() + mesh_acknowledgment_timeout_ms;
@@ -1232,6 +1367,15 @@ namespace
                 Serial.print(mesh_configuration_retries);
                 Serial.print("|acknowledgment_retries=");
                 Serial.print(mesh_acknowledgment_retries);
+                Serial.print("|retry_packets=");
+                for (std::uint32_t i = 0U; i < mesh_acknowledgment_retries && i < allowed_loss; ++i)
+                {
+                    if (i != 0U)
+                    {
+                        Serial.print(',');
+                    }
+                    Serial.print(mesh_retry_packets[i]);
+                }
                 printSuffix();
                 Serial.println();
                 Serial.print(protocol);
@@ -1338,6 +1482,10 @@ namespace
             Serial.print(roleName());
             Serial.print("|core=");
             Serial.print(M32_COEX_CORE_REVISION);
+#if defined(M32_COEX_FIXTURE_SHA256)
+            Serial.print("|fixture_sha256=");
+            Serial.print(M32_COEX_FIXTURE_SHA256);
+#endif
             Serial.print("|scenario=");
             Serial.println(scenarioName());
             return;

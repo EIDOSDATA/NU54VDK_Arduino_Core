@@ -1,0 +1,1589 @@
+{
+  "schema_version": 1,
+  "scope": "windows_same_source_and_feature_set",
+  "source": "f02810ff317ca54009e97fb5e5a4fb1fd815dbda",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "3.4.0": {
+    "nrf_revision": "99553055607b2e9885fbc80ccd11fa9da81c2df0",
+    "zephyr_revision": "bf801e4e3d19e1ffa76164346480cb7734dd2800",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "lock_sha256": "ef453e4961f84ae58577974816e25aef2e60515e187283935254a4c283f8544e",
+    "evidence_sha256": "049b869e4728d4a8d07c29b5f68c15130ff646e91f962807e161fcddb64cc474"
+  },
+  "3.4.2": {
+    "nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "evidence_sha256": [
+      "6f29b8b402d3cfdefc06fdd197006652c72466fbc3a9d0b000167f695a07a3ff",
+      "4dfeef35c92275c453cb1ae11b47c10c5ef90663432ee77f62d6f18ab29a2fe1"
+    ]
+  },
+  "cases": [
+    {
+      "identity": "NUCODE_BLE_DFU/SecureDfuPeripheral",
+      "profile": "secure_ble_dfu",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 401928,
+          "region_bytes": 712554,
+          "headroom_bytes": 310626,
+          "used_percent": 56.4067
+        },
+        "ram": {
+          "used_bytes": 177732,
+          "region_bytes": 262144,
+          "headroom_bytes": 84412,
+          "used_percent": 67.7994
+        },
+        "profile": "secure_ble_dfu",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 778090,
+            "origin": 65536,
+            "size": 712554
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512",
+          "CONFIG_MCUMGR_TRANSPORT_WORKQUEUE_STACK_SIZE": "4096"
+        },
+        "manifest_sha256": "f4a05651f07f55ba3e08201c682dd3351ca9070945e472458b568c56f7e239ba",
+        "config_sha256": "68520fbd5346cb087a24aed5555302c8c906b7a9aa9f7df270eec900ee2cd19a"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 402808,
+          "region_bytes": 712554,
+          "headroom_bytes": 309746,
+          "used_percent": 56.5302
+        },
+        "ram": {
+          "used_bytes": 177755,
+          "region_bytes": 262144,
+          "headroom_bytes": 84389,
+          "used_percent": 67.8082
+        },
+        "profile": "secure_ble_dfu",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 778090,
+            "origin": 65536,
+            "size": 712554
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512",
+          "CONFIG_MCUMGR_TRANSPORT_WORKQUEUE_STACK_SIZE": "4096"
+        },
+        "manifest_sha256": "50e3c83fd60f4914ee010f803eed6b2ba3ac5aed58d60b8788bd5f17aad24790",
+        "config_sha256": "bca42ee36854c4260bb13c336eeac8797d0a5eac24ef2e9b26e93f4d52b36342"
+      },
+      "delta_bytes": {
+        "flash": 880,
+        "ram": 23
+      }
+    },
+    {
+      "identity": "NUCODE_BLE/PawrScanner",
+      "profile": "ble",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 367696,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1123248,
+          "used_percent": 24.662
+        },
+        "ram": {
+          "used_bytes": 162981,
+          "region_bytes": 262144,
+          "headroom_bytes": 99163,
+          "used_percent": 62.1723
+        },
+        "profile": "ble",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "6cc79a2907df6ecbb88d9de004c2520d11745620bcf495b8baeb8e88e28d156d",
+        "config_sha256": "6f7b154f26e3cd7079f817b72eab9ba8ae82cdac91b7367fcceb6c8c4a3e606c"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 368556,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1122388,
+          "used_percent": 24.7196
+        },
+        "ram": {
+          "used_bytes": 163004,
+          "region_bytes": 262144,
+          "headroom_bytes": 99140,
+          "used_percent": 62.1811
+        },
+        "profile": "ble",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "38d7a5a3a246d439cbe175d9bbd4e1747f8004b22d6defd555ee9e89eb2f25ef",
+        "config_sha256": "2340029c02f7da1ba8e3ce5c9eb8389ff3dad359da60ddffde0e6798e7aee2d7"
+      },
+      "delta_bytes": {
+        "flash": 860,
+        "ram": 23
+      }
+    },
+    {
+      "identity": "NUCODE_NU54DK/Blink",
+      "profile": "standard",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 81572,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1409372,
+          "used_percent": 5.4712
+        },
+        "ram": {
+          "used_bytes": 29439,
+          "region_bytes": 262144,
+          "headroom_bytes": 232705,
+          "used_percent": 11.2301
+        },
+        "profile": "standard",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "973a28d3524de99c6b1e39c5e295aeb7cf1de888361b7807d77934c61b5fb787",
+        "config_sha256": "0697cad872655b6399538cd05f75808362dddd1806c1537c9c3c5b46ae5751e4"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 81868,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1409076,
+          "used_percent": 5.491
+        },
+        "ram": {
+          "used_bytes": 29443,
+          "region_bytes": 262144,
+          "headroom_bytes": 232701,
+          "used_percent": 11.2316
+        },
+        "profile": "standard",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "d6f3600ed39490a529d290c7fdcfd0a1fb59b466a828ba467d1f087bf321767f",
+        "config_sha256": "87c7198d77543dab7c21ebf75c557df9e5d14e692af22e680450f5162175d7c7"
+      },
+      "delta_bytes": {
+        "flash": 296,
+        "ram": 4
+      }
+    },
+    {
+      "identity": "NUCODE_Radio_Coexistence/BleMeshCoexistence",
+      "profile": "coexistence_ble_mesh",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 422964,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1067980,
+          "used_percent": 28.3689
+        },
+        "ram": {
+          "used_bytes": 170371,
+          "region_bytes": 262144,
+          "headroom_bytes": 91773,
+          "used_percent": 64.9914
+        },
+        "profile": "coexistence_ble_mesh",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "8",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "20",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2600",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "9",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "8",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_BT_MESH_SETTINGS_WORKQ_STACK_SIZE": "1400",
+          "CONFIG_BT_MESH_ADV_STACK_SIZE": "2048",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "58",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "25f6559c6ddf96bcb78b8ad86a234b67d0bce18b8c70e12ca6508ebbd975daf9",
+        "config_sha256": "b49515bf2a2c9c45380e9ac0779b882778da1e7379341b9c98375a8f25194ea8"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 424316,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1066628,
+          "used_percent": 28.4596
+        },
+        "ram": {
+          "used_bytes": 170442,
+          "region_bytes": 262144,
+          "headroom_bytes": 91702,
+          "used_percent": 65.0185
+        },
+        "profile": "coexistence_ble_mesh",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "8",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "20",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2600",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "9",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "8",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_BT_MESH_SETTINGS_WORKQ_STACK_SIZE": "1400",
+          "CONFIG_BT_MESH_ADV_STACK_SIZE": "2048",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "58",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "cffb0987776aee28db526c4aa318777e46b12c99959836bfdde7e913193aa123",
+        "config_sha256": "b5ac1dc05cff039b15b45ef47e1e0d2b1d4a02bfa77c8638a0ace861996bf910"
+      },
+      "delta_bytes": {
+        "flash": 1352,
+        "ram": 71
+      }
+    },
+    {
+      "identity": "NUCODE_NU54DK/Blink",
+      "profile": "adaptive",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 37684,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1453260,
+          "used_percent": 2.5275
+        },
+        "ram": {
+          "used_bytes": 17286,
+          "region_bytes": 262144,
+          "headroom_bytes": 244858,
+          "used_percent": 6.5941
+        },
+        "profile": "adaptive",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": true,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "a7d406f51962418fe03028f5e17803d16e3335d82c6157ce811eda9a5e309c13",
+        "config_sha256": "165291640f430dd1552d770d5f107c60da27177f641e764780261ef7f391ec26"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 37868,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1453076,
+          "used_percent": 2.5399
+        },
+        "ram": {
+          "used_bytes": 17290,
+          "region_bytes": 262144,
+          "headroom_bytes": 244854,
+          "used_percent": 6.5956
+        },
+        "profile": "adaptive",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": true,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "08f86c46cfc34dde0a5e37acbe881d6d5a453a325758e9481c1f67e005bd7226",
+        "config_sha256": "40003705c029e599f6ea911a10c5ddd5205d8a90934bd7f199eeed18c7dc59e6"
+      },
+      "delta_bytes": {
+        "flash": 184,
+        "ram": 4
+      }
+    },
+    {
+      "identity": "NUCODE_Peripheral_Fabric/AdcContinuousDma",
+      "profile": "fabric",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 132132,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1358812,
+          "used_percent": 8.8623
+        },
+        "ram": {
+          "used_bytes": 97007,
+          "region_bytes": 262144,
+          "headroom_bytes": 165137,
+          "used_percent": 37.0052
+        },
+        "profile": "fabric",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "8192",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "230d345ce6a9cbda4d7dad4c2050c7edfd695bd3abdb1b7b4a6f63aaa9502873",
+        "config_sha256": "b612177adf71f8654862928600b6950e67bba12040122100881e552517890c4d"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 132312,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1358632,
+          "used_percent": 8.8744
+        },
+        "ram": {
+          "used_bytes": 97011,
+          "region_bytes": 262144,
+          "headroom_bytes": 165133,
+          "used_percent": 37.0068
+        },
+        "profile": "fabric",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "8192",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "a55c45c16825e40bed70784163a6eba51b2d233a42788e083a17933ba67f262a",
+        "config_sha256": "4977860a09be03682ad0b6b79c5cb32fa772531f0075427cad299d26b5804849"
+      },
+      "delta_bytes": {
+        "flash": 180,
+        "ram": 4
+      }
+    },
+    {
+      "identity": "NUCODE_BLE_Audio/ExternalI2sSpeakerSink",
+      "profile": "ble_audio_io",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 446808,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1044136,
+          "used_percent": 29.9681
+        },
+        "ram": {
+          "used_bytes": 185758,
+          "region_bytes": 262144,
+          "headroom_bytes": 76386,
+          "used_percent": 70.8611
+        },
+        "profile": "ble_audio_io",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "8192",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "4096",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "3200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "3200",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "3",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_ISO_RX_PDU_BUFFER_PER_STREAM_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_ISO_TX_HCI_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_ISO_TX_PDU_BUFFER_PER_STREAM_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "c2f622511c72533f77cd63e0a30b6b8702902e6444b82d92ffe0be0b746f536e",
+        "config_sha256": "a8a7587e97080cc43af433526b393001a578e9d58da9c53cabe2ad45cd6bf752"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 447656,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1043288,
+          "used_percent": 30.025
+        },
+        "ram": {
+          "used_bytes": 185805,
+          "region_bytes": 262144,
+          "headroom_bytes": 76339,
+          "used_percent": 70.879
+        },
+        "profile": "ble_audio_io",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "8192",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "4096",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "3200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "3200",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "3",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_ISO_RX_PDU_BUFFER_PER_STREAM_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_ISO_TX_HCI_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_ISO_TX_PDU_BUFFER_PER_STREAM_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "e05a5954e92e7c40d5efa341c17187ff81b040514e1a60ccf97b4b5f9fea0b9c",
+        "config_sha256": "00058b8176519567f554f90089f2bdd6ba7900d2291317e3e76bc9f75fd4ebdc"
+      },
+      "delta_bytes": {
+        "flash": 848,
+        "ram": 47
+      }
+    },
+    {
+      "identity": "NUCODE_Radio_IEEE802154/Radio154Transmitter",
+      "profile": "radio_ieee802154",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 97166,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1393778,
+          "used_percent": 6.5171
+        },
+        "ram": {
+          "used_bytes": 38748,
+          "region_bytes": 262144,
+          "headroom_bytes": 223396,
+          "used_percent": 14.7812
+        },
+        "profile": "radio_ieee802154",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "4096",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "8117f49f8f3df7459599ecf27303e4f8b9c45ec55f1f84495cbe50480f7508d6",
+        "config_sha256": "c7aa6c12fa748922dec274c023eea6c57ac96f43b441a94152b5329f8f554902"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 97462,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1393482,
+          "used_percent": 6.5369
+        },
+        "ram": {
+          "used_bytes": 38752,
+          "region_bytes": 262144,
+          "headroom_bytes": 223392,
+          "used_percent": 14.7827
+        },
+        "profile": "radio_ieee802154",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "4096",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "b24ce28ea56f94d24fcb088636249dbc8a116ed31fda8d356ba2cfda10426f5d",
+        "config_sha256": "cb14c9eca931abc720daffe0e72aceb7c9eddcbcba029df96c10cded800181f9"
+      },
+      "delta_bytes": {
+        "flash": 296,
+        "ram": 4
+      }
+    },
+    {
+      "identity": "NUCODE_Radio_ESB/EsbPtx",
+      "profile": "radio_esb",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 66632,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1424312,
+          "used_percent": 4.4691
+        },
+        "ram": {
+          "used_bytes": 27876,
+          "region_bytes": 262144,
+          "headroom_bytes": 234268,
+          "used_percent": 10.6339
+        },
+        "profile": "radio_esb",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "4096",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "95f048b7e80a85ef0a1eb14cd6464ff9a2c37c4f2254add8db2691cd29840872",
+        "config_sha256": "c44c2d9c91c4fd2196c4eb8ba97b3c9f720c9a3a908e0a18bad792b19cd66112"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 66920,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1424024,
+          "used_percent": 4.4884
+        },
+        "ram": {
+          "used_bytes": 27880,
+          "region_bytes": 262144,
+          "headroom_bytes": 234264,
+          "used_percent": 10.6354
+        },
+        "profile": "radio_esb",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "4096",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "1024",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "0",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200"
+        },
+        "manifest_sha256": "99bd5d4798c8060591e9582e3072b1f1465f27e606395363bf419fa162e049b9",
+        "config_sha256": "e04fe6d6cadea67cc382013d1d58801feb1fc5b31bd134614f77ce19b33f2116"
+      },
+      "delta_bytes": {
+        "flash": 288,
+        "ram": 4
+      }
+    },
+    {
+      "identity": "NUCODE_Radio_Coexistence/Ble154Coexistence",
+      "profile": "coexistence_ble_154",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 357615,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1133329,
+          "used_percent": 23.9858
+        },
+        "ram": {
+          "used_bytes": 143582,
+          "region_bytes": 262144,
+          "headroom_bytes": 118562,
+          "used_percent": 54.7722
+        },
+        "profile": "coexistence_ble_154",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "e9155c584b4bbbd24bd2ca22ba1b1fe68ecd797f6b9606c67f52a47ad40aebd8",
+        "config_sha256": "f06a615b090b03acda4819b602a769b8121f5b95b4662403201ae123a2047bae"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 358455,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1132489,
+          "used_percent": 24.0422
+        },
+        "ram": {
+          "used_bytes": 143605,
+          "region_bytes": 262144,
+          "headroom_bytes": 118539,
+          "used_percent": 54.781
+        },
+        "profile": "coexistence_ble_154",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "9a37a57e33bd294de3311b6017275c15313c90cbb838217d8f7fa799d0773a4a",
+        "config_sha256": "5476efde51d4dd2d8b17493eeaecc5eea11e601a6e66e856e61f08d2e4c8a022"
+      },
+      "delta_bytes": {
+        "flash": 840,
+        "ram": 23
+      }
+    },
+    {
+      "identity": "NUCODE_Radio_Coexistence/BleEsbCoexistence",
+      "profile": "coexistence_ble_esb",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 336756,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1154188,
+          "used_percent": 22.5868
+        },
+        "ram": {
+          "used_bytes": 135833,
+          "region_bytes": 262144,
+          "headroom_bytes": 126311,
+          "used_percent": 51.8162
+        },
+        "profile": "coexistence_ble_esb",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "17ff577b6768f39dc2746811696474c4a65ddd417c2603ac1f6885f772501132",
+        "config_sha256": "b8d7b3633283030d342866b8d58fbe8a36bbdf02e6bcc052c9d089a8d25cc738"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 337600,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1153344,
+          "used_percent": 22.6434
+        },
+        "ram": {
+          "used_bytes": 135856,
+          "region_bytes": 262144,
+          "headroom_bytes": 126288,
+          "used_percent": 51.825
+        },
+        "profile": "coexistence_ble_esb",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "85c02ad6e35480df4fb58bc96f1ef1eca3c0b92ff481e2c87c54876b1674d680",
+        "config_sha256": "b35d6826acf072e2d532a3c4f51fded1683fcb3600fc2a78afcff7bd7d7c365d"
+      },
+      "delta_bytes": {
+        "flash": 844,
+        "ram": 23
+      }
+    },
+    {
+      "identity": "NUCODE_Radio_Coexistence/RadioCoexistenceOneWire",
+      "profile": "external_coexistence",
+      "3.4.0": {
+        "flash": {
+          "used_bytes": 327040,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1163904,
+          "used_percent": 21.9351
+        },
+        "ram": {
+          "used_bytes": 134014,
+          "region_bytes": 262144,
+          "headroom_bytes": 128130,
+          "used_percent": 51.1223
+        },
+        "profile": "external_coexistence",
+        "bundle_id": "dcbdc366a1",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "8253f5edeb9ccf7cc41abd35c03c97c907de181a57391448dd7dbfe43df2cd0b",
+        "config_sha256": "6e60f29b6a1bf66ed021fddffa84a7ef77615f30dbf21ae644102544af33af6b"
+      },
+      "3.4.2": {
+        "flash": {
+          "used_bytes": 327888,
+          "region_bytes": 1490944,
+          "headroom_bytes": 1163056,
+          "used_percent": 21.992
+        },
+        "ram": {
+          "used_bytes": 134037,
+          "region_bytes": 262144,
+          "headroom_bytes": 128107,
+          "used_percent": 51.1311
+        },
+        "profile": "external_coexistence",
+        "bundle_id": "5f5ef0cea0",
+        "resource_budget": {
+          "enforced": false,
+          "failure_percent": 85.0,
+          "status": "pass",
+          "warning_percent": 75.0
+        },
+        "memory_region_layout": {
+          "flash": {
+            "end": 1490944,
+            "origin": 0,
+            "size": 1490944
+          },
+          "ram": {
+            "end": 537133056,
+            "origin": 536870912,
+            "size": 262144
+          }
+        },
+        "stack_heap_and_controller_buffers": {
+          "CONFIG_MAIN_STACK_SIZE": "2048",
+          "CONFIG_BT_BUF_ACL_TX_COUNT": "3",
+          "CONFIG_BT_BUF_EVT_RX_COUNT": "10",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_COUNT": "3",
+          "CONFIG_SYSTEM_WORKQUEUE_STACK_SIZE": "2048",
+          "CONFIG_BT_LONG_WQ_STACK_SIZE": "2100",
+          "CONFIG_BT_RX_STACK_SIZE": "2200",
+          "CONFIG_IDLE_STACK_SIZE": "320",
+          "CONFIG_ISR_STACK_SIZE": "2048",
+          "CONFIG_BT_TX_PROCESSOR_STACK_SIZE": "900",
+          "CONFIG_BT_BUF_CMD_TX_COUNT": "4",
+          "CONFIG_BT_BUF_CMD_TX_SIZE": "255",
+          "CONFIG_BT_BUF_EVT_RX_SIZE": "255",
+          "CONFIG_BT_BUF_ACL_TX_SIZE": "251",
+          "CONFIG_BT_BUF_ACL_RX_SIZE": "251",
+          "CONFIG_MPSL_WORK_STACK_SIZE": "1024",
+          "CONFIG_BT_HCI_TX_STACK_SIZE": "1536",
+          "CONFIG_BT_CTLR_SDC_PERIPHERAL_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_TX_PACKET_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_RX_PACKET_COUNT": "2",
+          "CONFIG_BT_CTLR_SDC_SCAN_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_BUFFER_COUNT": "3",
+          "CONFIG_BT_CTLR_SDC_PAWR_ADV_COUNT": "1",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_TX_MAX_DATA_SIZE": "249",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_ADV_RSP_RX_BUFFER_COUNT": "4",
+          "CONFIG_BT_CTLR_SDC_PERIODIC_SYNC_RSP_TX_BUFFER_COUNT": "4",
+          "CONFIG_BT_GATT_DM_WORKQ_STACK_SIZE": "1300",
+          "CONFIG_HEAP_MEM_POOL_SIZE": "4096",
+          "CONFIG_BT_BUF_EVT_DISCARDABLE_SIZE": "255",
+          "CONFIG_BT_BUF_SYNC_EVT_POOL_COUNT": "1",
+          "CONFIG_WFA_QT_THREAD_STACK_SIZE": "5200",
+          "CONFIG_BT_DRV_TX_STACK_SIZE": "256",
+          "CONFIG_BT_DRV_RX_STACK_SIZE": "512"
+        },
+        "manifest_sha256": "25078983cf2e16544d6323c1c27605ecba689176382ba96dfc4daf383feee96a",
+        "config_sha256": "a9f6cb1f19a343ec8d16ae50c726305e1ebeff8e8668e87c81ad41aa245a8a4e"
+      },
+      "delta_bytes": {
+        "flash": 848,
+        "ram": 23
+      }
+    }
+  ]
+}

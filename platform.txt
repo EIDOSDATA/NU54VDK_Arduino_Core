@@ -1,5 +1,5 @@
-name=NUCODE NU54DK Zephyr Boards
-version=0.6.0
+name=NUCODE NU54VDK Zephyr Boards
+version=0.7.0
 
 # M5에서는 Arduino compiler recipe를 source graph 수집기로 사용한다.
 compiler.warning_flags=-Wall
@@ -57,6 +57,10 @@ recipe.output.save_file={build.project_name}.nu54dk.hex
 tools.nu54_pyocd.upload.params.verbose=--verbose
 tools.nu54_pyocd.upload.params.quiet=
 tools.nu54_pyocd.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd --probe-id auto-single {upload.verbose}
+
+tools.nu54_dk_jlink.upload.params.verbose=--verbose
+tools.nu54_dk_jlink.upload.params.quiet=
+tools.nu54_dk_jlink.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd --require-jlink-backend {upload.verbose}
 
 tools.nu54_jlink.upload.params.verbose=--verbose
 tools.nu54_jlink.upload.params.quiet=

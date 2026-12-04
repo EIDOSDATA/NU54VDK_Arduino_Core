@@ -157,9 +157,9 @@ Connected·disconnected·received·sent·reconfigured event는 고정 queue를 �
 channel을 종료한다. Late callback과 disconnect 뒤 stale handle은 새 session이나 재사용 slot을
 수정하지 않는다.
 
-`M29-COC-01`과 `M29-NEG-01`은 exact `767bb4af…`에서 두 실제 NU54DK로 2채널·512-byte SDU를
+`M29-COC-01`과 `M29-NEG-01`은 exact `767bb4af…`에서 두 실제 NU54VDK로 2채널·512-byte SDU를
 방향별 channel당 1,000회, malformed·offset·execute·PSM·credit 각 20회와 disconnect/reconnect를
-검증했다. 이 결과는 NU54DK 간 LE CoC 범위이며 cross-vendor peer, Signed Write와 EATT 지원을
+검증했다. 이 결과는 NU54VDK 간 LE CoC 범위이며 cross-vendor peer, Signed Write와 EATT 지원을
 의미하지 않는다. 상세 근거는
 [146번 기록](<../04_검증 기록/146_M29_W06_LE_CoC_credit_buffers.md>)에 있다.
 

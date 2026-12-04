@@ -1,8 +1,6 @@
 # v0.5.0-rc.1 Migration
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.5.0-rc.1` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.5.0-rc.1 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 ## v0.4.1에서 RC 시험으로 이동
 
@@ -27,7 +25,7 @@ Arduino IDE에서는 RC core를 제거한 뒤 stable URL을 사용해 `0.4.1`을
 CLI에서는 다음과 같이 전환합니다.
 
 ```powershell
-$StableIndex = "https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json"
+$StableIndex = "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json"
 arduino-cli core uninstall nucode:zephyr
 arduino-cli core update-index --additional-urls $StableIndex
 arduino-cli core install nucode:zephyr@0.4.1 --additional-urls $StableIndex --run-post-install

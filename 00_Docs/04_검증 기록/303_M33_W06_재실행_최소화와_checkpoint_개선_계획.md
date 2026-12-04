@@ -10,6 +10,8 @@
 별도 source의 증거를 이 문서에 소급하지 않고, 최종 exact source·run·attempt·로컬 evidence root를
 확정한 뒤 후속 절에 추가한다.
 
+[현재 판정과 문제 정의](#1-현재-판정과-문제-정의) · [구현·감사 gate](#3-구현감사-gate) · [후속 사용자 수락 마감](#후속-사용자-수락-마감)
+
 ## 1. 현재 판정과 문제 정의
 
 감사 시작 기준 Core는 `a9c306be2d6d3db96e447cb0f4fb17ad8ebafcbc`, board gitlink는
@@ -214,7 +216,7 @@ SHA-256을 기존 값과 다시 대조했다.
 ### 6.3 e76 실제 준비 통과와 최종 결합부의 사전 교정
 
 `e76bbcff439553a37c0a5ecfd1cc8cfacc5650cb`의 Actions
-[37518444542 attempt 1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/37518444542)은
+[37518444542 attempt 1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/37518444542)은
 plan·4 shard·aggregate 6 job 모두 SUCCESS다. 6개 ZIP을 같은 source/run/attempt의 권한·가용성·
 서버 SHA-256과 대조해 `D:\w06\artifacts\e2`에 별도로 풀었다. 다운로드 receipt도 각각 보존했다.
 이전 37516735316 실행은 최종 cancelled로 확인했으며 새 source 결과에 섞지 않았다.

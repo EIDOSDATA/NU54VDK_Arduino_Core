@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.4.0
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.4.0` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.4.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 `v0.4.0`은 nRF54L15 주변장치의 직접 instance·DMA 제어를 `Peripheral Fabric` profile로
 추가하면서 기존 Arduino singleton API와 BLE·Storage profile을 유지하는 릴리스입니다.
@@ -14,7 +12,7 @@
 | SDK | nRF Connect SDK v3.4.0 |
 | 당시 설치 channel | Stable Boards Manager index |
 | 배포 상태 | 2026-09-11 정식 공개 완료 |
-| GitHub Release | [`v0.4.0`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.4.0) |
+| GitHub Release | [`v0.4.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.4.0) |
 
 `v0.4.0`은 GitHub Release와 stable Boards Manager index에 공개됐습니다. 공개 archive의 크기·
 SHA-256과 설치 검증 결과는 [125번 기록](<../../04_검증 기록/125_v0.4.0_정식_릴리스_공개와_T24_T25_마감.md>)에서
@@ -31,12 +29,12 @@ SHA-256과 설치 검증 결과는 [125번 기록](<../../04_검증 기록/125_v
 ## 당시 설치 절차
 
 아래는 v0.4.0 공개 당시의 절차입니다. 현재 index에서는 `0.4.0`을 선택할 수 없으며,
-새 설치에는 [v0.5.0 설치 안내](../v0.5.0/README.md)를 사용합니다.
+새 설치에는 [현재 설치 안내](../README.md)를 사용합니다.
 
 Arduino IDE의 Additional Boards Manager URLs에 stable index를 추가합니다.
 
 ```text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
 Boards Manager에서 `NUCODE NU54DK Zephyr Boards`의 `0.4.0`을 선택합니다. 설치 후

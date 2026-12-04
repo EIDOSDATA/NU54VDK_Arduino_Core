@@ -89,7 +89,7 @@ profile 정책이 함께 성립해야 한다. 화면 없는 `no_input_output` �
 | `keyboard_display` | 화면 + 숫자 입력 + 확인 | display + entry + confirm |
 
 호환성을 위해 구조체 기본값은 `keyboard_display`지만, 제품 Sketch는 기본값에 의존하지 않고 실제
-하드웨어 값을 명시해야 한다. NU54DK `SecureKeyboard`는 화면과 숫자 키패드가 없으므로
+하드웨어 값을 명시해야 한다. NU54VDK `SecureKeyboard`는 화면과 숫자 키패드가 없으므로
 `no_input_output`을 사용한다. 이 설정은 L2 암호화와 bonding을 제공하지만 Numeric Comparison을
 통한 MITM 인증은 제공하지 않는다.
 

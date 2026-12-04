@@ -2447,7 +2447,7 @@ def test_m33_beacon_examples(
 
 ## @brief platform library 예제가 Arduino IDE용 목록에 나타나는지 검증합니다.
 def test_example_discovery(cli: Path, config: Path, root: Path, repository: Path) -> None:
-    del root, repository
+    del repository
     _, output = run(
         (cli, "lib", "examples", "--fqbn", FQBN, "--config-file", config, "--json")
     )
@@ -2456,8 +2456,16 @@ def test_example_discovery(cli: Path, config: Path, root: Path, repository: Path
     if not isinstance(records, list):
         raise SmokeFailure("Arduino CLI example listing has no examples array")
 
+    properties = (root / "user" / "hardware" / "nucode" / "zephyr" /
+                  "libraries" / "NUCODE_NU54DK" / "library.properties")
+    core_library_name = re.search(
+        r"^name=(NUCODE NU54V?DK)$", properties.read_text(encoding="utf-8"), re.MULTILINE
+    )
+    if core_library_name is None:
+        raise SmokeFailure("NUCODE_NU54DK library.properties has an invalid display name")
+
     expected = {
-        "NUCODE NU54DK": {
+        core_library_name[1]: {
             "Blink",
             "InterruptButton",
             "AnalogReadA0",

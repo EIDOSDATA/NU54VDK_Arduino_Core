@@ -1,0 +1,508 @@
+{
+  "status": "PASS",
+  "schema_version": 1,
+  "checked_local_date": "2026-12-04",
+  "source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
+  "development_branch": "Dev-0.7.0",
+  "development_parent": "d5f893abf8e26636de5ba17243fbb9b8826af9f4",
+  "public_index": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json",
+  "public_index_sha256": "2c2a9458d91ff2f804e7837fae85ab8842ce8515f1b185948c437e5f04bd049b",
+  "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS",
+    "ubuntu_version_id": "26.04",
+    "architecture": "x86_64",
+    "kernel": "7.0.0-44-generic",
+    "native": true
+  },
+  "installation": {
+    "status": "PASS",
+    "entry": "Arduino IDE Boards Manager > Update",
+    "profile": "default Arduino IDE profile",
+    "from": "0.6.0",
+    "to": "0.7.0-rc.1",
+    "platform_path": "/home/eidos/.arduino15/packages/nucode/hardware/zephyr/0.7.0-rc.1",
+    "cli_config": "/home/eidos/.arduinoIDE/arduino-cli.yaml",
+    "installed_archive_files_byte_matched": 963,
+    "installed_manifest_sha256": "e9685d00cfa7d1080922b668e04a8c2c3eecc9a3352cc73913739a5575a1efad",
+    "sdk_path": "/home/eidos/ncs/v3.4.2",
+    "ncs_version": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "toolchain_bundle_id": "197d1ad490",
+    "toolchain_path": "/home/eidos/ncs/toolchains/197d1ad490",
+    "ready_path": "/home/eidos/.local/share/NUCODE/NU54DK_Arduino_Core/prerequisites/v3.4.2/ready.json",
+    "ready_sha256": "5e05580146ac0c9020e28cd4c11ee1a3fb59e58db3662cd9fa7ab8c2307aef01",
+    "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "sdk_install_route": "PINNED_ARCHIVE_EXTRACT_EXPLICIT_VERSION_BUNDLE_ROOT_REGISTER",
+    "sdk_archive_extracted": false,
+    "sdk_archive_sha256": "ee35cab127c9a2bc592254df40c4be3f885d424a7afed6aaa2860894f430e397",
+    "sdk_archive_cache": "기존 SDK 아카이브의 크기와 SHA-256을 대조한 뒤 공개 설치기가 같은 바이트를 사용했다.",
+    "linux_toolchain_archive_sha256": "d7d92a96f8ad63e9ebd5c16fa4c4824c719fd2d1b0ec8c952c5c893cf6f49bdd",
+    "started_local": "2026-12-04T16:26:04+09:00",
+    "ready_utc": "2026-12-04T07:30:26.214929+00:00"
+  },
+  "ide": {
+    "status": "PASS",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "observed_utc": "2026-12-04T07:33:35+00:00",
+    "verification": "actual Arduino IDE 2 GUI and native menus",
+    "package_installed": "NUCODE NU54VDK Zephyr Boards 0.7.0-rc.1 installed",
+    "tool_board": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_set": "Standard peripherals",
+    "upload_probe_menu": "Nordic DK onboard J-Link (exact serial)",
+    "examples_menu": "NUCODE NU54VDK",
+    "examples_visible": [
+      "Blink",
+      "SerialEcho"
+    ],
+    "port": "/dev/ttyACM5",
+    "probe_uid_inherited_from_launch_shell": true
+  },
+  "physical": {
+    "board": "Nordic nRF54L15 DK",
+    "usb_vid_pid": "1366:1069",
+    "probe_backend": "onboard J-Link via SDK pyOCD",
+    "probe_sha256": "bfc180be1a471b5d463a8b5a74504d68f15118a4d543df3c1ba0165eacce3771",
+    "probe_sha256_input": "decimal serial normalized as used by pyOCD",
+    "selection": "initially three J-Link probes enumerated; user left one connected before IDE startup",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "blink": {
+      "status": "PASS",
+      "frontend": "Arduino CLI 1.6.0 bundled with Arduino IDE 2.3.11",
+      "started_utc": "2026-12-04T07:32:23+00:00",
+      "example": "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
+      "ino_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "c836829b2be9d9b86d242be023723115a75f9f96693cde549730864d3f89dd74",
+      "upload": {
+        "status": "PASS",
+        "started_utc": "2026-12-04T07:33:45+00:00",
+        "finished_utc": "2026-12-04T07:34:01+00:00",
+        "runner": "west flash / SDK pyOCD",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "sector_erase": {
+          "bytes": 81920,
+          "sectors": 20
+        },
+        "programmed": {
+          "bytes": 81920,
+          "pages": 20
+        },
+        "jlink_library_sha256": "dbda2c0ef36865c904bc3760ec6cdc9cd0cb4fedb827a33a343a5061a3b57670",
+        "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+        "auto_unlock": false
+      },
+      "led_before_debug": {
+        "status": "PASS",
+        "observed_utc": "2026-12-04T07:34:02.570811+00:00",
+        "pin": "LED0 P2.09",
+        "sampling_method": "read-only SWD GPIO OUT register, confirmed GPIO direction and target state",
+        "states": [
+          "SLEEPING",
+          "SLEEPING"
+        ],
+        "samples": 250,
+        "direction_output": true,
+        "interval_ms": [
+          249.838,
+          253.581,
+          254.975,
+          239.481,
+          252.793,
+          249.558,
+          251.285,
+          251.6,
+          254.2,
+          242.311,
+          258.673
+        ],
+        "median_interval_ms": 251.6,
+        "transition_count": 12,
+        "register_writes": 0,
+        "probe_closed": true,
+        "user_visual_confirmed_utc": "2026-12-04T07:34:29+00:00"
+      },
+      "hardware_debug": {
+        "status": "PASS",
+        "symbol": "writeBuiltinLed(bool)",
+        "hardware_breakpoint": true,
+        "hit_count": 1,
+        "pc": "0x0000be32",
+        "elf_symbol_address": "0x0000be32",
+        "pc_matches_symbol": true,
+        "instruction": "mov r1, r0",
+        "target_bytes_hex": "01460020",
+        "elf_bytes_hex": "01460020",
+        "instruction_bytes_match_elf": true,
+        "breakpoint_removed": true,
+        "detached": true,
+        "elf_sha256": "c836829b2be9d9b86d242be023723115a75f9f96693cde549730864d3f89dd74",
+        "started_utc": "2026-12-04T07:35:05+00:00",
+        "finished_utc": "2026-12-04T07:35:11+00:00",
+        "frontend": "GNU GDB 16.2 (Zephyr SDK 1.0.1), manual hardware breakpoint command sequence",
+        "server": "pyOCD 0.42.0 SDK GDBServer API on loopback with the unmodified installed public RC1 probe guard",
+        "jlink_guard": {
+          "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+          "SDK_files_modified": false,
+          "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+          "backend": "J-Link-via-pyOCD",
+          "dll_sha256": "dbda2c0ef36865c904bc3760ec6cdc9cd0cb4fedb827a33a343a5061a3b57670",
+          "probe_sha256": "bfc180be1a471b5d463a8b5a74504d68f15118a4d543df3c1ba0165eacce3771",
+          "unlock_recover": "DENIED"
+        },
+        "program_operations": 0,
+        "reset_operations": 0,
+        "resumed": true
+      },
+      "led_after_debug": {
+        "status": "PASS",
+        "observed_utc": "2026-12-04T07:35:08.826245+00:00",
+        "pin": "LED0 P2.09",
+        "sampling_method": "read-only SWD GPIO OUT register, confirmed GPIO direction and target state",
+        "states": [
+          "SLEEPING",
+          "SLEEPING"
+        ],
+        "samples": 250,
+        "direction_output": true,
+        "interval_ms": [
+          250.258,
+          252.248,
+          249.361,
+          250.027,
+          251.271,
+          253.847,
+          254.409,
+          242.759,
+          252.569,
+          251.48,
+          244.156
+        ],
+        "median_interval_ms": 251.271,
+        "transition_count": 12,
+        "register_writes": 0,
+        "probe_closed": true,
+        "user_visual_confirmed_utc": "2026-12-04T07:35:42+00:00"
+      }
+    },
+    "serial_echo": {
+      "status": "PASS",
+      "frontend": "Arduino CLI 1.6.0 bundled with Arduino IDE 2.3.11",
+      "started_utc": "2026-12-04T07:35:42+00:00",
+      "example": "libraries/NUCODE_NU54DK/examples/SerialEcho/SerialEcho.ino",
+      "ino_sha256": "2b2b2cbeaccce308ef324ee0fb4327d1b85afff21bafd58960d6b5f6c6a59eba",
+      "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+      "elf_sha256": "a5b7ce38605d8d61dde40048a13a7dd0b6e57707ed088cb2be8dcd383d714a9a",
+      "upload": {
+        "status": "PASS",
+        "started_utc": "2026-12-04T07:37:51+00:00",
+        "finished_utc": "2026-12-04T07:38:06+00:00",
+        "runner": "west flash / SDK pyOCD",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "sector_erase": {
+          "bytes": 81920,
+          "sectors": 20
+        },
+        "programmed": {
+          "bytes": 81920,
+          "pages": 20
+        },
+        "jlink_library_sha256": "dbda2c0ef36865c904bc3760ec6cdc9cd0cb4fedb827a33a343a5061a3b57670",
+        "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+        "auto_unlock": false
+      },
+      "initial_upload": {
+        "status": "PASS",
+        "started_utc": "2026-12-04T07:36:43+00:00",
+        "finished_utc": "2026-12-04T07:36:59+00:00",
+        "runner": "west flash / SDK pyOCD",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "sector_erase": {
+          "bytes": 81920,
+          "sectors": 20
+        },
+        "programmed": {
+          "bytes": 81920,
+          "pages": 20
+        },
+        "jlink_library_sha256": "dbda2c0ef36865c904bc3760ec6cdc9cd0cb4fedb827a33a343a5061a3b57670",
+        "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+        "auto_unlock": false
+      },
+      "uart": {
+        "status": "PASS",
+        "port": "ttyACM5",
+        "by_id_sha256": "2f3d813729e5d7163aafea432fef2fab65373985bfd729aa24f913d0514bb96c",
+        "usb_interface": "02",
+        "target_interface": "UART20 / VCOM1",
+        "same_probe_usb_identity": true,
+        "baudrate": 115200,
+        "framing": "8N1",
+        "newline": "LF",
+        "hardware_flow_control": false,
+        "dtr": true,
+        "line_sync_requested": true,
+        "sessions": [
+          {
+            "session": 1,
+            "opened_utc": "2026-12-04T07:38:06.540314+00:00",
+            "records": [
+              {
+                "sent": "linux-rc1-1-1-60f7453b7c",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-1-60f7453b7c",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d312d363066373435336237630d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-1-2-328698a206",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-2-328698a206",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d322d333238363938613230360d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-1-3-29730359f4",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-3-29730359f4",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d332d323937333033353966340d0a",
+                "exact_match": true
+              }
+            ],
+            "closed": true,
+            "startup_rx_hex": "67206e524620436f6e6e6563742053444b2076332e342e322d663062386164346337333737202a2a2a0d0a2a2a2a205573696e67205a6570687972204f532076342e342e322d393133336461623662303636202a2a2a0d0a4e55434f44455f4d365f53455249414c5f52454144590d0a",
+            "line_sync": {
+              "sent_hex": "0a",
+              "received_hex": "4e55434f44455f4d365f4543484f3a0d0a",
+              "counted": false
+            },
+            "closed_utc": "2026-12-04T07:38:06.901860+00:00"
+          },
+          {
+            "session": 2,
+            "opened_utc": "2026-12-04T07:38:07.302131+00:00",
+            "records": [
+              {
+                "sent": "linux-rc1-2-1-d05ce7cf27",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-1-d05ce7cf27",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d312d643035636537636632370d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-2-2-03791eec8e",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-2-03791eec8e",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d322d303337393165656338650d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-2-3-25f8dd1af3",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-3-25f8dd1af3",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d332d323566386464316166330d0a",
+                "exact_match": true
+              }
+            ],
+            "closed": true,
+            "startup_rx_hex": "",
+            "line_sync": {
+              "sent_hex": "0a",
+              "received_hex": "4e55434f44455f4d365f4543484f3a0d0a",
+              "counted": false
+            },
+            "closed_utc": "2026-12-04T07:38:07.665922+00:00"
+          }
+        ],
+        "match_count": 6
+      },
+      "settled_confirmation_without_line_sync": {
+        "status": "PASS",
+        "port": "ttyACM5",
+        "by_id_sha256": "2f3d813729e5d7163aafea432fef2fab65373985bfd729aa24f913d0514bb96c",
+        "usb_interface": "02",
+        "target_interface": "UART20 / VCOM1",
+        "same_probe_usb_identity": true,
+        "baudrate": 115200,
+        "framing": "8N1",
+        "newline": "LF",
+        "hardware_flow_control": false,
+        "dtr": true,
+        "line_sync_requested": false,
+        "sessions": [
+          {
+            "session": 1,
+            "opened_utc": "2026-12-04T07:39:14.051029+00:00",
+            "records": [
+              {
+                "sent": "linux-rc1-1-1-3cb601d09e",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-1-3cb601d09e",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d312d336362363031643039650d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-1-2-ccffa1dfe4",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-2-ccffa1dfe4",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d322d636366666131646665340d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-1-3-1e48e5d60a",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-3-1e48e5d60a",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d332d316534386535643630610d0a",
+                "exact_match": true
+              }
+            ],
+            "closed": true,
+            "startup_rx_hex": "",
+            "closed_utc": "2026-12-04T07:39:14.408425+00:00"
+          },
+          {
+            "session": 2,
+            "opened_utc": "2026-12-04T07:39:14.808633+00:00",
+            "records": [
+              {
+                "sent": "linux-rc1-2-1-8dc1ae76eb",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-1-8dc1ae76eb",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d312d386463316165373665620d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-2-2-6459e8f87f",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-2-6459e8f87f",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d322d363435396538663837660d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-2-3-6d9720df3f",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-3-6d9720df3f",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d332d366439373230646633660d0a",
+                "exact_match": true
+              }
+            ],
+            "closed": true,
+            "startup_rx_hex": "",
+            "closed_utc": "2026-12-04T07:39:15.167326+00:00"
+          }
+        ],
+        "match_count": 6
+      }
+    }
+  },
+  "failures_and_retries": [
+    {
+      "stage": "IDE GUI automation setup",
+      "first_status": "FAIL",
+      "first_error": "Initial background launch stopped responding on the local GUI control channel.",
+      "recovery": "Relaunched IDE as a user-session service with the exact NUCODE_PROBE_UID exported by the launch shell.",
+      "retry_status": "PASS"
+    },
+    {
+      "stage": "manual debug SDK Python preflight",
+      "first_status": "FAIL",
+      "first_error": "opt/bin/python3: No such file or directory",
+      "additional_preflight_error": "usr/local/bin/python3 without the bundle library path: libpython3.12.so.1.0: cannot open shared object file",
+      "recovery": "Used the Python in the fixed 197d1ad490 bundle at usr/local/bin/python3 and applied the bundle library directories.",
+      "retry_status": "PASS"
+    },
+    {
+      "stage": "manual debug initial public RC1 invocation",
+      "first_status": "FAIL",
+      "started_utc": "2026-12-04T07:34:29+00:00",
+      "first_entry": "SDK pyOCD 0.42.0 gdbserver CLI, exact UID, attach, installed probe guard, auto_unlock=false",
+      "first_error": "[NU54:E_PROBE_BACKEND] 기본 경로는 CMSIS-DAP입니다. J-Link backend는 exact identity와 명시적 선택이 필요합니다.",
+      "cause": "The CLI passes SharedDebugProbeProxy to the RC1 guard, which requires the concrete JLinkProbe backend and stops before probe open.",
+      "recovery": "Used the pinned SDK GDBServer API with a concrete exact-probe attach session and the unchanged published RC1 guard.",
+      "scope": "The CLI/guard combination remains a public RC1 compatibility defect. The hardware method passed on the same unmodified installed files.",
+      "patched_package_run": false,
+      "retry_status": "PASS"
+    },
+    {
+      "stage": "SerialEcho cold first open immediately after upload",
+      "first_status": "FAIL",
+      "first_result": {
+        "status": "FAIL",
+        "port": "ttyACM5",
+        "by_id_sha256": "2f3d813729e5d7163aafea432fef2fab65373985bfd729aa24f913d0514bb96c",
+        "usb_interface": "02",
+        "target_interface": "UART20 / VCOM1",
+        "same_probe_usb_identity": true,
+        "baudrate": 115200,
+        "framing": "8N1",
+        "newline": "LF",
+        "hardware_flow_control": false,
+        "dtr": true,
+        "sessions": [
+          {
+            "session": 1,
+            "opened_utc": "2026-12-04T07:36:59.254673+00:00",
+            "records": [
+              {
+                "sent": "linux-rc1-1-1-4bf95d214f",
+                "received": "NUCODE_M6_ECHO:\\xb2\\xb2linux-rc1-1-1-4bf95d214f",
+                "received_hex": "4e55434f44455f4d365f4543484f3ab2b26c696e75782d7263312d312d312d346266393564323134660d0a",
+                "exact_match": false
+              },
+              {
+                "sent": "linux-rc1-1-2-6d760c4e32",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-2-6d760c4e32",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d322d366437363063346533320d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-1-3-84e8a3d29a",
+                "received": "NUCODE_M6_ECHO:linux-rc1-1-3-84e8a3d29a",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d312d332d383465386133643239610d0a",
+                "exact_match": true
+              }
+            ],
+            "closed": true,
+            "startup_rx_hex": "",
+            "closed_utc": "2026-12-04T07:36:59.614697+00:00"
+          },
+          {
+            "session": 2,
+            "opened_utc": "2026-12-04T07:37:00.014904+00:00",
+            "records": [
+              {
+                "sent": "linux-rc1-2-1-dcf1a84ac5",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-1-dcf1a84ac5",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d312d646366316138346163350d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-2-2-c8f5fe2127",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-2-c8f5fe2127",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d322d633866356665323132370d0a",
+                "exact_match": true
+              },
+              {
+                "sent": "linux-rc1-2-3-e851a096d7",
+                "received": "NUCODE_M6_ECHO:linux-rc1-2-3-e851a096d7",
+                "received_hex": "4e55434f44455f4d365f4543484f3a6c696e75782d7263312d322d332d653835316130393664370d0a",
+                "exact_match": true
+              }
+            ],
+            "closed": true,
+            "startup_rx_hex": "",
+            "closed_utc": "2026-12-04T07:37:00.375946+00:00"
+          }
+        ],
+        "match_count": 5
+      },
+      "first_error": "The first echoed line contained the prefix bytes b2 b2 before the first test payload. The other five responses matched.",
+      "cause": "The first firmware echo included two preceding receive bytes in its line buffer. The source of those two bytes was undetermined.",
+      "recovery": "Reuploaded the identical SerialEcho HEX. Sent one setup LF and received its echo before starting the three scored payloads in each port session.",
+      "retry_status": "PASS"
+    }
+  ],
+  "monitoring": [
+    {
+      "checked_local": "2026-12-04T16:36:43+09:00",
+      "stage": "SerialEcho build/upload",
+      "observed": "compile completed (322/322) and upload log creation confirmed"
+    }
+  ],
+  "remaining_physical_hosts": [
+    "macOS"
+  ]
+}

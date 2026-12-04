@@ -1,4 +1,4 @@
-NU54DK Arduino Core v0.6.0은 공개됐고 macOS 27 공개 설치를 확인했다.
+이 문서는 v0.6.0의 Mac 검증 자료를 재현할 때 사용한다. v0.7.0 개발은 Dev-0.7.0 브랜치의 00_Docs/HANDOFF.md와 00_Docs/TODO_v0.7.0.md에서 시작한다.
 
 1. AGENTS.md, 00_Docs/HANDOFF.md와 해당 작업의 TODO를 읽는다. v0.6.0의 게시 및 설치 결과는 00_Docs/05_릴리스/v0.6.0/RELEASE_CHECKLIST.md에서 확인한다.
 2. 실제 checkout, HEAD, 원격 브랜치, 미커밋 변경, board submodule을 확인한다. v0.6.0 유지보수 브랜치는 Release-0.6.0이다. 제품 재현의 기준은 v0.6.0 태그다.

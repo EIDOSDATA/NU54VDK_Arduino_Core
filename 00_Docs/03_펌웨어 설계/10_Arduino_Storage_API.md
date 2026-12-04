@@ -1,4 +1,4 @@
-# NU54DK Arduino Storage API 설계
+# NU54VDK Arduino Storage API 설계
 
 | 항목 | 내용 |
 | --- | --- |
@@ -12,7 +12,7 @@
 
 ## 1. 목적과 지원 경계
 
-AC-03은 NU54DK의 내부 RRAM을 Arduino 사용자가 익숙한 `EEPROM`과 `LittleFS` API로 사용하게
+AC-03은 NU54VDK의 내부 RRAM을 Arduino 사용자가 익숙한 `EEPROM`과 `LittleFS` API로 사용하게
 한다. Loader나 별도 저장 daemon은 없으며 Sketch와 facade가 하나의 Zephyr image에 정적으로
 링크된다.
 
@@ -80,8 +80,7 @@ signed update·BLE update·rollback 기반을 구현했다. Boot/update 영역�
 [161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
 [v0.5.0 착수 계획](../TODO_v0.5.0.md)을 따른다.
 
-선행 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.1 전체 SDK 전환 전용이다. 기존 Storage API·데이터
-보존·오류 경로의 회귀만 검증하며 새 storage 기능이나 M36의 고급 layout·transport를 추가하지 않는다.
+[v0.7.0](../TODO_v0.7.0.md)의 Storage 검증은 NCS 3.4.2에서 기존 API, 데이터 보존과 오류 경로를 확인하는 범위다. 고급 layout과 transport는 M36에서 다룬다.
 
 ## 3. EEPROM 계약
 
@@ -181,7 +180,7 @@ Sketch에서 `<EEPROM.h>` 또는 `<LittleFS.h>`를 include하면 Build Adapter�
 AC-03은 다음 결과를 서로 구분한다.
 
 1. Host contract: 고정 partition, feature resolver, API·오류·예제 metadata 검사
-2. Target contract: 실제 NU54DK target용 EEPROM/LittleFS build와 negative semantic
+2. Target contract: 실제 NU54VDK target용 EEPROM/LittleFS build와 negative semantic
 3. Arduino package: `standard`와 `ble` profile에서 두 예제 compile
 4. 두 보드 HIL: 각 보드에서 seed → reset 영속성 → EEPROM 손상 거부 → 명시적 복구 → 최종 정리
 5. M22 clean-room: stable index로 설치한 package의 29개 예제 compile과 실제 upload

@@ -1,8 +1,6 @@
 # GitHub v0.3.0-rc.3 설치와 시험
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.3.0-rc.3` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.3.0-rc.3 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 2026-09-08 공개 공급 종료와 원본 보관 경로는 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 > `v0.3.0-rc.3`는 production stable이 아닌 공개 Release Candidate입니다. 아래 불변
@@ -12,9 +10,9 @@
 
 | 목적 | URL |
 | --- | --- |
-| Release 페이지 | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.3.0-rc.3> |
-| Boards Manager RC index | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.3/package_nucode_nu54dk_rc_index.json> |
-| Core archive | <https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.3/nucode-nu54dk-zephyr-0.3.0-rc.3.zip> |
+| Release 페이지 | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.3.0-rc.3> |
+| Boards Manager RC index | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.3/package_nucode_nu54dk_rc_index.json> |
+| Core archive | <https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.3/nucode-nu54dk-zephyr-0.3.0-rc.3.zip> |
 
 Release 페이지가 `Pre-release`로 표시되고 다음 7개 자산이 있는지 확인합니다.
 
@@ -43,7 +41,7 @@ Get-Content .\nucode-nu54dk-zephyr-0.3.0-rc.3.CHECKSUMS.sha256
 4. 다음 RC3 URL을 추가합니다.
 
 ```text
-https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/v0.3.0-rc.3/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.3.0-rc.3/package_nucode_nu54dk_rc_index.json
 ```
 
 5. `Tools → Board → Boards Manager`에서 `NUCODE NU54DK Zephyr Boards`를 검색합니다.
@@ -139,5 +137,5 @@ sensor를 검증하지 않습니다.
 - Storage이면 reset 횟수와 데이터 삭제 승인 여부
 - BLE이면 board 수, 역할과 pairing 상태
 
-문제는 [GitHub Issues](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/issues)에 보고할 수
+문제는 [GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)에 보고할 수
 있습니다. Stable로 복귀하려면 [Migration](./MIGRATION.md)을 따릅니다.

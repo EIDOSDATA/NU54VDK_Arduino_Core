@@ -1,8 +1,6 @@
 # v0.5.0-rc.2 검증과 Arduino GUI 확인 목록
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.5.0-rc.2` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.5.0-rc.2 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 ## 완료한 자동·실물 검증
 
@@ -11,8 +9,8 @@
 
 | 검사 | 결과·범위 |
 | --- | --- |
-| [M12 CI](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36287748591) | attempt 2, 9/9 job 성공; 대표 job 24분 20초, 시간 목표 FAIL |
-| [Full RC CI](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/36287748550) | attempt 2, 11/11 job 성공; 동일 package 설치 예제 113/113, 누락/중복/최종 실패 0 |
+| [M12 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36287748591) | attempt 2, 9/9 job 성공; 대표 job 24분 20초, 시간 목표 FAIL |
+| [Full RC CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/36287748550) | attempt 2, 11/11 job 성공; 동일 package 설치 예제 113/113, 누락/중복/최종 실패 0 |
 | Package 재현 | 두 독립 생성의 archive·manifest·SBOM·license/notices·checksum 일치 |
 | 설치 수명주기 | RC1→RC2 upgrade·uninstall·reinstall PASS, SDK/cache 경계 유지 |
 | 대표 실제 HIL | 최종 package의 M8 sector upload 1회·UART ready PASS, auto_unlock=false |

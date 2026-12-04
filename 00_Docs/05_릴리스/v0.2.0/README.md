@@ -1,8 +1,6 @@
 # NU54DK Arduino Core v0.2.0 릴리스 문서
 
-> **보존 문서·지원 종료:** 현재 정식 설치·지원 버전은 [v0.5.0](../v0.5.0/README.md) 하나입니다.
-> 아래 지원 범위·설치 명령·검증 결과·예정 작업은 `v0.2.0` 작성 당시의 기록이며 현행 설치 안내가 아닙니다.
-> 이 버전은 지원·stable catalog 공급 대상이 아니며, 당시 판정·source·자산 식별값은 보존합니다.
+> 이 문서는 v0.2.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 > 2026-09-08 공개 공급 종료와 원본 보관 경로는 [106번 기록](<../../04_검증 기록/106_Git_이력_정리와_구버전_패키지_공급_종료.md>)을 따릅니다.
 
 
@@ -37,9 +35,9 @@ license inventory와 index를 별도로 가진다.
 | Nordic Toolchain bundle | `dcbdc366a1` |
 | NU54DK board package | `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3` |
 | Board repository | `https://github.com/Nucode01/NU54DK_Zephyr_DTS` |
-| Core repository | `https://github.com/EIDOSDATA/NU54DK_Arduino_Core` |
+| Core repository | `https://github.com/EIDOSDATA/NU54VDK_Arduino_Core` |
 | Stable source/tag | `41fc44e452d2b6eef4b46307af6c277499f8d2d5` / `v0.2.0` |
-| Stable Release | `https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0` |
+| Stable Release | `https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0` |
 | Release ID / 공개 시각 | `379370208` / `2026-08-30T18:45:46Z` (`2026-08-31 03:45:46 KST`) |
 | RC2 tag/commit | `v0.2.0-rc.2` / `1c5dcecfc0dba2ef25e06963dcba61c63f454db9` — 역사적 검증 원본 |
 | RC index SHA-256 | `fa73f3ba34ecfc84984aa836f423cb0d31a2ce56518fac6c56b99ec8dd70f89b` |
@@ -82,9 +80,9 @@ Draft와 staged ZIP 절차는 공개 전 검증 경계의 역사로 보존한다
 ## 4. 공개 경계
 
 - `v0.1.0` tag, Release와 index 항목은 이전 stable의 불변 기록으로 유지한다.
-- [`v0.2.0`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0)은 정식
+- [`v0.2.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0)은 정식
   tag와 별도 asset을 가진 당시 stable이다.
-- [`v0.2.0-rc.2`](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/tag/v0.2.0-rc.2)는
+- [`v0.2.0-rc.2`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.2.0-rc.2)는
   실제 Git tag와 12개 asset을 가진 Public Prerelease다.
 - `v0.2.0-rc.2`는 candidate 역사이며 latest로 승격하거나 자산을 교체하지 않는다.
 - RC는 별도 `package_nucode_nu54dk_rc_index.json`을 사용한다.

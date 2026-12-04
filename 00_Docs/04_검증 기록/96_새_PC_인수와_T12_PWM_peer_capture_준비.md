@@ -15,8 +15,8 @@ T12 전체·T13 이후·R14·RC·정식 공개와 readiness 미해결 8 개는 �
   `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`이며 미커밋 변경이 없다. reset/clean은 하지 않았다.
 - AGENTS, TODO 전체 373줄, 다른 PC 인계, 94·95번, 41·42번, 기능 시험표와 HIL/환경 안내를
   읽었다. R00~R13과 source별 T11 완료, PWM 미시작 STOP 수정, 두 보드 무점퍼 결과를 보존한다.
-- f42bda5의 [Software Gates](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34096227435) 7/7과
-  [Reproducible Builds](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/34096227297) 8/8을 이번 PC에서 SUCCESS로 확인했다.
+- f42bda5의 [Software Gates](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34096227435) 7/7과
+  [Reproducible Builds](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/34096227297) 8/8을 이번 PC에서 SUCCESS로 확인했다.
   이는 8281661의 기존 15 개 SUCCESS와 별도 push의 결과다.
 - 초기 USB 열거는 probe 0 개·COM 0 개였다. 이후 사용자 연결 보고에 따라 08:14:24Z 다시 열거해
   정확한 A/B hash의 probe 2 개·COM 4 개를 확인했다. A는 COM12/13, B는 COM14/15다.

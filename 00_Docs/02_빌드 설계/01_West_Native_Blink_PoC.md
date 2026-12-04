@@ -18,10 +18,10 @@ Manager 사용자 절차나 Build Adapter의 상세 구현 설명이 아니다. 
 PoC는 다음 항목을 Arduino recipe와 분리해 검증했다.
 
 - 이 저장소를 Zephyr module로 인식할 수 있다.
-- NU54DK 보드 서브모듈의 board target을 사용할 수 있다.
+- NU54VDK 보드 서브모듈의 board target을 사용할 수 있다.
 - Core runtime, Variant와 Blink가 하나의 정적 Zephyr 이미지에 링크된다.
 - `setup()`은 한 번, `loop()`는 반복 실행된다.
-- `LED_BUILTIN`은 NU54DK Devicetree의 `led0` alias를 따른다.
+- `LED_BUILTIN`은 NU54VDK Devicetree의 `led0` alias를 따른다.
 - 기본 pyOCD runner로 전체 이미지를 일반 플래시할 수 있다.
 - 최초 구성 뒤에는 같은 build tree에서 Ninja 증분 빌드가 동작한다.
 

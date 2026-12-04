@@ -6,7 +6,7 @@ Exact H10은 `26da68230a9b0a2ad19dc0b5697bb5d46c89e5c3`이다.
 
 ## H10 실제 결과
 
-[Package CI42787963999](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42787963999)는
+[Package CI42787963999](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42787963999)는
 producer·Ubuntu smoke·macOS smoke 성공, Windows smoke 실패로 종료했다. 같은 H10 source의 실제
 ELF·HEX·manifest·원형 compile log를 다시 대조했다(`72b75d/exit0`). 세 OS 전체 gate는 아직 FAIL이다.
 

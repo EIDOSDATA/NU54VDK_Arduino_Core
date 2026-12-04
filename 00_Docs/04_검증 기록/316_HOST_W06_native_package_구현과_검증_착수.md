@@ -3,7 +3,7 @@
 기록일: 2026-11-10. Host 완료5/8, 현재 HOST-W06 진행 중이다.
 W05의 exact H5 source `2dd1455e771afdeab5a599874bf634659bf3b643`는
 [315번](315_HOST_W05_native_마감과_HOST_W06_package_착수.md)에서 마감했다.
-추가 관찰한 H5 [build-only CI42759627539](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42759627539)도
+추가 관찰한 H5 [build-only CI42759627539](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42759627539)도
 실제6/6 성공·SKIP0으로 끝났다. H5 native3/3·software9/9와 별도로 기록하며 W06 HIL에 합산하지 않는다.
 
 ## 구현과 로컬 검증

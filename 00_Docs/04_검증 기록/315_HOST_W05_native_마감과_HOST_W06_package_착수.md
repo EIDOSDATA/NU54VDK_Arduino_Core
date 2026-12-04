@@ -3,7 +3,7 @@
 기록일: 2026-11-10. Host 완료5/8, 현재 HOST-W06 진행 중.
 
 W05 완료 source는 H5 `2dd1455e771afdeab5a599874bf634659bf3b643`이다.
-[native CI42759627688](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42759627688)는
+[native CI42759627688](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42759627688)는
 세 OS 모두 실제 SDK 설치·저장 상태 재검증을 통과했다. 공식 asset·SDK/Zephyr revision·bundle과
 실제 도구 실행 결과, 원문 로그와 artifact ZIP 세 개의 SHA-256·크기·source binding을 대조했다.
 
@@ -18,10 +18,10 @@ macOS는 case만 다른 두 파일을 분리하지 않는 filesystem의 해당1�
 공백·한글·260자 초과 경로, Unicode alias·symlink, 다른 TMP의 두 process 배타성·timeout·종료 후 회수와
 캐시 소유권·권한의 OS별 실제 의미를 검사했다. SKIP을 PASS로 올리지 않았다.
 
-같은 H5의 [공통 software CI42759630820](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42759630820)도
+같은 H5의 [공통 software CI42759630820](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42759630820)도
 실제9/9 성공·SKIP0으로 종료했다. 전체 Host·PowerShell 계약, core semantic runtime, package 재현성,
 문서·CI 계약·예제 발견과 6개 feature profile 대표 target build를 포함한다. H2/H4 실적을 H5로 옮기지 않았다.
-H5의 자동 [build-only CI42759627539](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42759627539)는
+H5의 자동 [build-only CI42759627539](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42759627539)는
 이 마감 시점에 별도 실행 중이며 성공을 미리 기록하지 않는다. 이 실행도 S19 HIL 실적에 합산하지 않는다.
 
 비공개 native audit와 완료 receipt는 `D:/w06/control/host-w05-h5-native-audit-20261110.json`,

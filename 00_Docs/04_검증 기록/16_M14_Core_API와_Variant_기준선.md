@@ -12,6 +12,8 @@
 
 ---
 
+[공개 Diagnostics 기준선](#3-공개-diagnostics-기준선) · [Variant/DTS 경계와 실기 HIL 결과](#5-variantdts-경계와-실기-hil-결과) · [판정](#7-판정)
+
 ## 1. 목적과 완료 경계
 
 M14는 v0.2.0의 Core API 부채와 Variant 기준선을 다룬다. 이 기록은 보드 없이
@@ -312,11 +314,11 @@ M14 HIL 대상 Core `dabcc81198742b28f650eedd9902d8996cf9bd2f`를 GitHub-hosted 
 
 | Gate | 결과 | 증적 |
 | --- | --- | --- |
-| Software Gates | package, CI contract, M14 native semantic, 문서, Windows host, 예제 discovery 6/6 PASS | [run 33206143770](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33206143770) |
-| Linux / Nordic container | NU54DK target 7/7 build-only, 실패·오류·경고 0건; QEMU actual-runtime 3/3 PASS | [job 98967561334](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33206143704/job/98967561334) |
-| Windows 2025 | `blink`, `m6`, `m7`, `examples` PASS | [job 98967561575](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33206143704/job/98967561575) |
+| Software Gates | package, CI contract, M14 native semantic, 문서, Windows host, 예제 discovery 6/6 PASS | [run 33206143770](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33206143770) |
+| Linux / Nordic container | NU54DK target 7/7 build-only, 실패·오류·경고 0건; QEMU actual-runtime 3/3 PASS | [job 98967561334](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33206143704/job/98967561334) |
+| Windows 2025 | `blink`, `m6`, `m7`, `examples` PASS | [job 98967561575](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33206143704/job/98967561575) |
 
-재현 workflow [run 33206143704](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/33206143704)은
+재현 workflow [run 33206143704](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/33206143704)은
 Linux와 Windows 2/2 job을 모두 통과했다. Linux log는 `M12_ZEPHYR_BUILD_PASS=7`과
 `M14_QEMU_RUNTIME_PASS=3`을, Windows log는 네 Arduino gate의 `PASS`를 출력했다.
 

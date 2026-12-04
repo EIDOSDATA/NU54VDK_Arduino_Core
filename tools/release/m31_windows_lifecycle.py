@@ -48,7 +48,7 @@ POST_RC2_EXAMPLES = {
     "NUCODE_BLE/SleepClockAccuracyUpdate",
 }
 PREVIOUS_RC_INDEX_URL = (
-    "https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/"
+    "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/"
     "v0.5.0-rc.1/package_nucode_nu54dk_rc_index.json"
 )
 
@@ -92,7 +92,7 @@ def write_config(path: Path, data: Path, downloads: Path, user: Path, index_url:
     path.write_text(
         "board_manager:\n"
         "  additional_urls:\n"
-        "    - https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_index.json\n"
+        "    - https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json\n"
         f"    - {PREVIOUS_RC_INDEX_URL}\n"
         f"    - {index_url}\n"
         "directories:\n"

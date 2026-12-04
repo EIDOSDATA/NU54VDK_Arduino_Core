@@ -18,7 +18,7 @@ import하다가 probe 선택 전에 종료됐다. C12는 package의 runner YAML 
 | 회귀 | M8 upload 21개, M9 flash lock/도구 identity 2개, host upload process 7개 PASS. M9 Windows file sharing fixture의 Mac 실패는 수정 전 source에서도 동일하게 재현됐다. |
 | 정리 | IDE 정상 종료, 보유 프로세스·포트 없음, w06 PAUSED. C11과 C12의 source별 기록은 독립으로 보존한다. |
 
-C12 exact CI는 [M12 45207890683](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/45207890683)에서 추적한다.
+C12 exact CI는 [M12 45207890683](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/45207890683)에서 추적한다.
 사용자 지시에 따라 macOS26과 Ubuntu24.04는 다시 시험하지 않았다. 이 검증은 C12의 해당 업로드 경로를 확인했으며 [최종 배포 후보 심사](<../05_릴리스/v0.6.0/RELEASE_CHECKLIST.md>)는 계속한다.
 
 ## 로컬 증거 SHA-256

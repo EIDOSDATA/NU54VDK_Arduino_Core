@@ -6,7 +6,7 @@
 
 ## 준비물과 결선
 
-NU54DK 1대. P2.02(`PIN_P2_02`, 27) MOSI와 P2.04(`PIN_P2_04`, 29) MISO를 연결한다. P2.01(`PIN_P2_01`, 26) SCK는 scope 입력 외 다른 출력과 연결하지 않는다. 이 단순 loopback에는 CS/외부 SPI device가 필요 없다.
+NU54VDK 1대. P2.02(`PIN_P2_02`, 27) MOSI와 P2.04(`PIN_P2_04`, 29) MISO를 연결한다. P2.01(`PIN_P2_01`, 26) SCK는 scope 입력 외 다른 출력과 연결하지 않는다. 이 단순 loopback에는 CS/외부 SPI device가 필요 없다.
 
 공통으로 Tools → Feature set에서 **Peripheral Fabric (DAP UART disconnected)** (`fabric`)를 선택한다.
 `Serial`/`Wire`/`SPI` singleton, analogRead/analogWrite와 동시에 쓰지 않는다. DAP UART 분리 여부와

@@ -17,7 +17,7 @@
 
 ## 1. 결정
 
-NU54DK Arduino Core는 Full Zephyr build의 자유도를 유지하되 일반 사용자가 `prj.conf`나
+NU54VDK Arduino Core는 Full Zephyr build의 자유도를 유지하되 일반 사용자가 `prj.conf`나
 Devicetree overlay를 직접 작성하지 않아도 되게 한다.
 
 표준 사용자 경로는 다음 두 입력으로 구성한다.
@@ -106,7 +106,7 @@ Tools 메뉴에는 임의 byte 입력보다 시험한 preset만 제공하며, �
 [161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
 [v0.5.0 착수 계획](../TODO_v0.5.0.md)에서 관리한다.
 
-2026-10-01 결정에 따라 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.0→3.4.1 전체 SDK 전환과 기존
+[현행 v0.7.0 계획](../TODO_v0.7.0.md)은 NCS 3.4.0에서 3.4.2로의 전체 SDK 전환과 기존
 기능 회귀만 수행한다. 이 전환에 새 layout·storage API·update transport를 추가하지 않으며,
 기존 profile·layout 계약과 M36 번호·미착수 상태를 유지한다.
 

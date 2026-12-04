@@ -6,12 +6,15 @@ import re
 import zipfile
 from typing import Any, Iterable
 
-from .model import NCS_REVISION, NCS_VERSION, PackageError, TOOLCHAIN_BUNDLE_ID, ZEPHYR_REVISION
+from .model import CATALOG_REPOSITORY_URL, NCS_REVISION, NCS_VERSION, PackageError, REPOSITORY_URL, TOOLCHAIN_BUNDLE_ID, ZEPHYR_REVISION, ZEPHYR_VERSION
 from . import bootstrap_archive
 
 
 BOOTSTRAP_PATH = 'tools/nu54-prerequisites/bootstrap-pins.json'
 PLATFORM_PINS_PATH = 'tools/nu54-prerequisites/platform-pins.json'
+TRANSITION_PINS_PATH = 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
+TRANSITION_LOCK_PATH = 'tools/ci/ncs-3.4.2.lock.json'
+TRANSITION_PACKAGE_FILES = (TRANSITION_LOCK_PATH, 'tools/ci/verify_ci_lock.py')
 NATIVE_SOURCE_POLICY = 'exact-commit-plus-declared-native-bootstrap-recipes-and-windows-crlf-rewrites'
 PLATFORMS = {
     'windows-x86_64': ('x86_64-mingw32', 'x86_64-pc-windows-msvc', 'python.exe'),
@@ -24,6 +27,29 @@ def is_native_version(version: str) -> bool:
     """! @brief 승인된 version 목록과 별개로 v0.6.0 이후의 package 형식을 선택합니다. """
     match = re.fullmatch(r'(\d+)\.(\d+)\.(\d+)(?:-[0-9A-Za-z.-]+)?', version)
     return match is not None and tuple(map(int, match.groups())) >= (0, 6, 0)
+
+
+def platform_pins_path(version: str | None) -> str:
+    """! @brief v0.7.0 패키지의 설치 입력을 선택합니다."""
+    if version is not None and re.fullmatch(r'0\.7\.0(?:-[0-9A-Za-z.-]+)?', version):
+        return TRANSITION_PINS_PATH
+    return PLATFORM_PINS_PATH
+
+
+def sdk_identity(version: str | None) -> dict[str, str]:
+    """! @brief 패키지 버전에 대응하는 고정 SDK 정보를 반환합니다."""
+    if platform_pins_path(version) == TRANSITION_PINS_PATH:
+        return {
+            'ncs_version': 'v3.4.2',
+            'ncs_revision': 'f0b8ad4c737745efc407b294d99fbc2279ea09a1',
+            'zephyr_version': '4.4.2',
+            'zephyr_revision': '9133dab6b066f9d43a04aa6f645473f499d97522',
+            'toolchain_bundle_id': '5f5ef0cea0',
+        }
+    return {
+        'ncs_version': NCS_VERSION, 'ncs_revision': NCS_REVISION, 'zephyr_version': ZEPHYR_VERSION,
+        'zephyr_revision': ZEPHYR_REVISION, 'toolchain_bundle_id': TOOLCHAIN_BUNDLE_ID,
+    }
 
 
 def load_bootstrap(data: bytes, payload: dict[str, bytes] | None = None) -> dict[str, Any]:
@@ -58,9 +84,9 @@ def load_bootstrap(data: bytes, payload: dict[str, bytes] | None = None) -> dict
             raise PackageError('초기 Python 공식 archive URL·size·SHA-256이 유효하지 않습니다: ' + key)
         compatible = item.get('arduino_archive')
         filename = f"nu54-python-{runtime['tool_version']}-{key}.tar.bz2"
-        url = ('https://github.com/EIDOSDATA/NU54DK_Arduino_Core/releases/download/tools-nu54-python-'
-            + runtime['tool_version'] + '/' + filename)
-        if (not isinstance(compatible, dict) or compatible.get('filename') != filename or compatible.get('url') != url
+        suffix = f"/releases/download/tools-nu54-python-{runtime['tool_version']}/{filename}"
+        if (not isinstance(compatible, dict) or compatible.get('filename') != filename
+                or compatible.get('url') not in (CATALOG_REPOSITORY_URL + suffix, REPOSITORY_URL + suffix)
                 or type(compatible.get('size')) is not int or compatible['size'] <= 0
                 or not isinstance(compatible.get('sha256'), str) or not re.fullmatch(r'[0-9a-f]{64}', compatible['sha256'])):
             raise PackageError('실제 생성한 Arduino용 runtime archive의 pin이 유효하지 않습니다: ' + key)
@@ -98,15 +124,16 @@ def bootstrap_from_files(files: Iterable[Any]) -> dict[str, Any]:
     return load_bootstrap(payload[BOOTSTRAP_PATH], payload)
 
 
-def load_platform_pins(data: bytes) -> dict[str, Any]:
+def load_platform_pins(data: bytes, version: str | None = None) -> dict[str, Any]:
     """! @brief native package의 SDK·board와 세 bundle 선언을 기존 고정 계약에 결합합니다. """
     from .serialization import strict_json_loads
-    pins = strict_json_loads(data, source=PLATFORM_PINS_PATH)
+    pins = strict_json_loads(data, source=platform_pins_path(version))
+    sdk = sdk_identity(version)
     try:
         valid = (isinstance(pins, dict) and pins.get('schema_version') == 1
-            and pins['ncs']['version'] == NCS_VERSION and pins['ncs']['revision'] == NCS_REVISION
-            and pins['zephyr']['revision'] == ZEPHYR_REVISION and set(pins['platforms']) == set(PLATFORMS)
-            and pins['platforms']['windows-x86_64']['toolchain']['bundle_id'] == TOOLCHAIN_BUNDLE_ID)
+            and pins['ncs']['version'] == sdk['ncs_version'] and pins['ncs']['revision'] == sdk['ncs_revision']
+            and pins['zephyr']['revision'] == sdk['zephyr_revision'] and set(pins['platforms']) == set(PLATFORMS)
+            and pins['platforms']['windows-x86_64']['toolchain']['bundle_id'] == sdk['toolchain_bundle_id'])
         for key in PLATFORMS:
             item = pins['platforms'][key]
             valid = valid and item['nrfutil']['version'] == '8.2.1' and item['sdk_manager']['version'] == '1.16.1'
@@ -118,17 +145,53 @@ def load_platform_pins(data: bytes) -> dict[str, Any]:
     return pins
 
 
+def transition_lock_sha256(payload: dict[str, bytes], pins: dict[str, Any]) -> str:
+    """! @brief 전환 lock과 패키지가 요구하는 세 Host 아카이브를 대조합니다."""
+    from .serialization import sha256_bytes, strict_json_loads
+    try:
+        lock_bytes = payload[TRANSITION_LOCK_PATH]
+        lock = strict_json_loads(lock_bytes, source=TRANSITION_LOCK_PATH)
+        if (lock['schema_version'] != 2 or lock['ncs']['tag'] != pins['ncs']['version']
+                or lock['ncs']['revision'] != pins['ncs']['revision']
+                or lock['ncs']['archive_sha512'] != pins['ncs']['archive']['sha512']
+                or lock['zephyr']['revision'] != pins['zephyr']['revision']
+                or lock['board']['revision'] != pins['board_revision']
+                or lock['zephyr']['patches'] != [] or not payload[TRANSITION_PACKAGE_FILES[1]]
+                or set(lock['toolchain_archives']) != {'windows-x86_64', 'linux-x86_64', 'macos-aarch64'}):
+            raise PackageError('패키지와 전환 SDK lock이 다릅니다.')
+        for key, expected in lock['toolchain_archives'].items():
+            host = 'macos-arm64' if key == 'macos-aarch64' else key
+            tool = pins['platforms'][host]['toolchain']
+            archive = tool['archive']
+            if (tool['bundle_id'] != expected['bundle_id']
+                    or archive['sha512'] != expected['sha512']
+                    or not archive['url'].endswith('/' + expected['filename'])):
+                raise PackageError('패키지와 전환 toolchain lock이 다릅니다: ' + host)
+    except (KeyError, TypeError) as error:
+        raise PackageError('패키지에 온전한 전환 SDK lock과 검증기가 필요합니다.') from error
+    return sha256_bytes(lock_bytes)
+
+
 def tool_dependency(pins: dict[str, Any]) -> list[dict[str, str]]:
     """! @brief Nordic SDK 재배포 없이 고정 초기 Python 하나만 의존성으로 선언합니다. """
     return [{'packager': 'nucode', 'name': pins['runtime']['name'], 'version': pins['runtime']['tool_version']}]
 
 
-def tool_definition(pins: dict[str, Any]) -> dict[str, Any]:
-    """! @brief upstream byte를 보존한 실제 파생 archive 세 개의 private download record를 생성합니다. """
-    return {'name': pins['runtime']['name'], 'version': pins['runtime']['tool_version'], 'systems': [
-        {'host': item['arduino_host'], 'url': item['arduino_archive']['url'], 'archiveFileName': item['arduino_archive']['filename'],
-         'size': str(item['arduino_archive']['size']), 'checksum': 'SHA-256:' + item['arduino_archive']['sha256']}
-        for _, item in sorted(pins['platforms'].items())]}
+def tool_definition(pins: dict[str, Any], *, repository_url: str = CATALOG_REPOSITORY_URL) -> dict[str, Any]:
+    """! @brief 검증한 초기 Python 자산의 다운로드 경로를 카탈로그 주소로 제공합니다. """
+    version = pins['runtime']['tool_version']
+    systems = []
+    for _, item in sorted(pins['platforms'].items()):
+        archive = item['arduino_archive']
+        filename = archive['filename']
+        systems.append({
+            'host': item['arduino_host'],
+            'url': f'{repository_url}/releases/download/tools-nu54-python-{version}/{filename}',
+            'archiveFileName': filename,
+            'size': str(archive['size']),
+            'checksum': 'SHA-256:' + archive['sha256'],
+        })
+    return {'name': pins['runtime']['name'], 'version': version, 'systems': systems}
 
 
 def bootstrap_from_archive(archive: Any, version: str) -> dict[str, Any]:

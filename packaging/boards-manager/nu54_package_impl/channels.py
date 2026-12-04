@@ -58,5 +58,5 @@ def release_tag(version: str) -> str:
 
 
 ## @brief 공개 GitHub Release asset URL을 만듭니다.
-def release_asset_url(version: str, filename: str) -> str:
-    return f"{REPOSITORY_URL}/releases/download/{release_tag(version)}/{filename}"
+def release_asset_url(version: str, filename: str, *, repository_url: str = REPOSITORY_URL) -> str:
+    return f"{repository_url}/releases/download/{release_tag(version)}/{filename}"

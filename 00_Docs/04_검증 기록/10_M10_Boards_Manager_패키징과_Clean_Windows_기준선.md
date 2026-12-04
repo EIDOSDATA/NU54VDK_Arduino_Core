@@ -49,7 +49,7 @@ Git clone, 서브모듈 명령 또는 nRF Connect for VS Code의 기존 설치 �
 공식 검증 index는 다음 URL이다.
 
 ~~~text
-https://raw.githubusercontent.com/EIDOSDATA/NU54DK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json
+https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_preview_index.json
 ~~~
 
 | 항목 | 값 |

@@ -1,6 +1,6 @@
 # HOST-W07 C11 — macOS 26 설치와 대표 빌드
 
-2026-11-23, 실제 macOS 26.7.3 (25G342) Apple Silicon ARM64의 `mac26-a002`에서 제품 `d304f369c0d3ebbac35c3bf0ef3b7b2887f40dfa`를 사용했다. 인수 후 문서 checkout은 `1936d494571b89250c2efb69aed008b3679dddde`이고 [exact 문서 CI 45179753406/1](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/45179753406)은 8 PASS·범위 SKIP 1이다. kit는 [334번](334_HOST_W07_C11_macOS_26_실기_시작과_Gatekeeper_차단.md)의 원본과 동일하다.
+2026-11-23, 실제 macOS 26.7.3 (25G342) Apple Silicon ARM64의 `mac26-a002`에서 제품 `d304f369c0d3ebbac35c3bf0ef3b7b2887f40dfa`를 사용했다. 인수 후 문서 checkout은 `1936d494571b89250c2efb69aed008b3679dddde`이고 [exact 문서 CI 45179753406/1](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/45179753406)은 8 PASS·범위 SKIP 1이다. kit는 [334번](334_HOST_W07_C11_macOS_26_실기_시작과_Gatekeeper_차단.md)의 원본과 동일하다.
 
 ## 실행 결과
 

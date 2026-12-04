@@ -1,4 +1,4 @@
-# NU54DK Build Adapter 설계 — v0.5.0
+# NU54VDK Build Adapter 설계 — v0.5.0
 
 | 항목 | 내용 |
 | --- | --- |
@@ -14,11 +14,9 @@ Build Adapter는 Arduino의 전처리·library discovery lifecycle을 보존하�
 링크를 Zephyr CMake/Ninja에 맡기는 중계 도구다. 현재 구현의 단일 원본은 다음 파일이다.
 
 본문의 기본 계약은 stable v0.5.0이며 §4.1·§4.2의 확장을 포함한다.
-패키지별 현재 상태와 설치 경로는 [v0.6.0 설치 안내](../05_릴리스/v0.6.0/README.md)를 따른다.
+패키지별 상태와 설치 방법은 [릴리스 문서](../05_릴리스/README.md)에서 확인한다.
 
-후속 [v0.7.0](../TODO_v0.7.0.md)은 NCS 3.4.1 전체 SDK 전환 전용이다. 기존 recipe·profile·예제의
-호환성과 build/cache/package 정합화를 검증하며 신규 기능이나 M36의 layout·transport 확장은 포함하지 않는다.
-현재 NCS v3.4.0 pin과 제품 기능 경계는 실제 전환 작업 전까지 유지한다.
+공개 v0.6.0 빌더는 NCS 3.4.0을 사용한다. 개발 소스와 공개 RC1은 NCS 3.4.2에서 기존 레시피, 프로필, 캐시와 패키지를 검증한다. 두 지원 보드의 FQBN은 같고, Nordic DK는 전용 온보드 J-Link 업로드 옵션을 사용한다. [고정 환경과 검증 계획](../TODO_v0.7.0.md)
 
 - `platform.txt`
 - `tools/nu54-builder/nu54-builder.cmd`
@@ -42,7 +40,7 @@ Adapter는 다음 경계를 유지한다.
 - 최초 cache identity만 pristine configure하고 이후에는 Ninja 증분 build를 사용한다.
 - 일반 Upload는 manifest를 검증하고 mass erase/recover 없이 실행한다.
 
-최종 firmware에는 Zephyr kernel, 선택 subsystem, NU54DK board 설정, Core, Variant, Sketch와
+최종 firmware에는 Zephyr kernel, 선택 subsystem, NU54VDK board 설정, Core, Variant, Sketch와
 선택 library가 하나의 ELF로 정적 링크된다.
 
 ## 2. 현재 처리 흐름

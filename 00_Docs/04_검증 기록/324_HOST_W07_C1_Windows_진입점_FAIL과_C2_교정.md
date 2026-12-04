@@ -36,12 +36,12 @@ PowerShell 모듈 검색이나 시스템 Python/Git을 요구하지 않는다. �
 native workflow는 RC tooling 변경도 추적하고 이 검사를 세 OS suite에 포함한다. Windows 실제
 CMD 검사를 실행할 수 없는 POSIX의 조건부 skip은 skip으로 남긴다.
 
-C1 prerequisite [42841115864](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42841115864)는
-같은 C1 source의3OS 성공이다. C1 native package [42841116172](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42841116172)는
+C1 prerequisite [42841115864](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42841115864)는
+같은 C1 source의3OS 성공이다. C1 native package [42841116172](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42841116172)는
 producer·smoke3OS·smoke 비교까지 성공했으나 전체 gate 미완료다. 교정 후보로 넘어가며 이 run과
 build-only42841116200의 남은 실행을 취소했다(`aa5be6/exit0`). C1 부분 PASS·취소·파생 aggregate
 거부와 software42841699604의 결과는 source별로 보존하고 C2 실적에 합치지 않는다.
-이후 C1 software [42841699604](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42841699604)는
+이후 C1 software [42841699604](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42841699604)는
 9/9 성공·skip0으로 종료했다(`c4b176/exit0`). native package는 성공5·취소25이며 전체 PASS가 아니다.
 
 ## Windows 입력 준비와 다음 순서

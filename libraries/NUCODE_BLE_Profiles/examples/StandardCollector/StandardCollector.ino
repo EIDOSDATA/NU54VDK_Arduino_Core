@@ -3,7 +3,7 @@
  * @par 목적
  * 표준 characteristic을 발견하고 측정값을 엄격히 해석합니다.
  * @par Board
- * NU54DK (nRF54L15, Zephyr)
+ * NU54VDK (nRF54L15, Zephyr)
  * @par Feature set
  * 기본 권장: BLE NUS (`ble`)
  * 호환 대안: 없음
@@ -14,18 +14,18 @@
  * @par 필수 sidecar
  * 없음
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * sensorKind와 server를 맞춥니다. CGMS는 양쪽 표시 숫자를 비교해 각각 y로 승인하는 L3 인증이 필요하며 185초 실행합니다.
  * @par 준비물
- * - NU54DK 보드 2대 — 1) 표준 GATT collector; 2) StandardSensor/AlertSensor/GlucoseSensor 중 선택한 server
+ * - NU54VDK 타깃을 실행할 보드 2대
  * - sensorKind와 server를 맞춥니다. CGMS는 양쪽 표시 숫자를 비교해 각각 y로 승인하는 L3 인증이 필요하며 185초 실행합니다.
  * @par 설정
  * - Tools → Feature set에서 `ble` profile을 선택합니다.
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial 문구 `decoded measurement:`를 포함한 정상 상태 전이를 확인합니다.
@@ -33,7 +33,7 @@
  * - Serial 문구 `crank revolutions`를 포함한 정상 상태 전이를 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `invalid measurement rejected` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `connect failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `discovery failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
@@ -55,10 +55,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `ble_profiles_and_ecosystems`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_BLE_Profiles/StandardCollector`, sha256 `e50757ec90703231398dbbea669ef7fc3aec6270d73c5ba4767383b99721c401`
+ * identity `NUCODE_BLE_Profiles/StandardCollector`, sha256 `d295623630f1faa86f957ff738f54be975596e7644ffe39cda015671d08ccfaf`
  * @nucode_example_setup_end */
 
 /**
@@ -67,7 +67,7 @@
  * @par 목적
  * HTS·CTS·CSC·RSCS·ETS·ANS·CGMS 값을 같은 발견·구독 흐름으로 수신합니다.
  * @par 준비물
- * NU54DK 2대: 이 client와 선택한 sensorKind의 server 예제.
+ * NU54VDK 2대: 이 client와 선택한 sensorKind의 server 예제.
  * @par 설정
  * Feature set BLE NUS, 115200 baud, sensorKind를 server와 맞춥니다.
  * @par 실행 순서

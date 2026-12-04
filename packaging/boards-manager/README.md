@@ -1,8 +1,8 @@
-# NU54DK Boards Manager 패키징
+# NU54VDK Boards Manager 패키징
 
-공개 stable 인덱스는 **v0.6.0**을 제공합니다. 설치본의 `release-manifest.json`에서 제품 소스를, 공개 기록에서 ZIP 및 초기 Python 자산의 SHA-256을 확인할 수 있습니다. [설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>), [340번 공개 기록](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
+공개 stable 인덱스는 [v0.7.0](../../00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)을 제공합니다. 다음은 v0.6.0 패키지의 재현 자료입니다. 설치본의 `release-manifest.json`에서 제품 소스를, 공개 기록에서 ZIP 및 초기 Python 자산의 SHA-256을 확인할 수 있습니다. [설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>), [340번 공개 기록](<../../00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
-NCS 3.4.0을 사용합니다. C11과 C12는 시험용 패키지 `0.6.0-rc.1`입니다. 아래 버전별 재현 도구와 해시는 해당 릴리스 당시의 입력을 가리킵니다. [후보별 검증](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)
+v0.6.0은 NCS 3.4.0을 사용합니다. C11과 C12는 시험용 패키지 `0.6.0-rc.1`입니다. 아래 버전별 재현 도구와 해시는 해당 릴리스 당시의 입력을 가리킵니다. [후보별 검증](<../../00_Docs/05_릴리스/v0.6.0/TESTING.md>)
 
 이 디렉터리의 도구는 지정한 Git commit과 board submodule을 입력으로 사용해 Arduino
 Boards Manager ZIP, index, checksum, release manifest, SPDX SBOM, license inventory와

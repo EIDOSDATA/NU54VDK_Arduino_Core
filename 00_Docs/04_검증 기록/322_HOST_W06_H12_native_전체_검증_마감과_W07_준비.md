@@ -8,10 +8,10 @@ Exact 기술 source는 `6364a1d9955f79fef0ac1f3219883a9d77e24f32`(H12)다.
 
 | gate | run | 실제 결과 |
 | --- | --- | --- |
-| native Boards Manager | [42797342852](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42797342852) | 30성공·0skip, producer·smoke3OS·전체24worker·최종 비교 |
-| native prerequisite | [42797342944](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42797342944) | 3OS 성공·0OS skip, unit222 reported·216PASS·조건부6skip |
-| software | [42797950721](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42797950721) | 9성공·0skip |
-| build-only | [42797342920](https://github.com/EIDOSDATA/NU54DK_Arduino_Core/actions/runs/42797342920) | 6성공·0skip |
+| native Boards Manager | [42797342852](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42797342852) | 30성공·0skip, producer·smoke3OS·전체24worker·최종 비교 |
+| native prerequisite | [42797342944](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42797342944) | 3OS 성공·0OS skip, unit222 reported·216PASS·조건부6skip |
+| software | [42797950721](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42797950721) | 9성공·0skip |
+| build-only | [42797342920](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/42797342920) | 6성공·0skip |
 
 Windows x86-64·Ubuntu AMD64·macOS Apple Silicon 각각 실제 고정 SDK 설치, package 설치,
 955개 Core 파일·24개 library·204예제 발견, **204개 positive compile·9개 잘못된 profile 거부**를
