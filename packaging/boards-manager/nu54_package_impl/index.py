@@ -34,11 +34,11 @@ from .validation import (
 )
 
 
-LEGACY_DISPLAY_NAMES = ("NUCODE NU54DK Zephyr Boards", "NU54DK (nRF54L15, Zephyr)")
-DISPLAY_NAMES = ("NUCODE NU54VDK Zephyr Boards", "NU54VDK (nRF54L15, Zephyr)")
+LEGACY_DISPLAY_NAMES = ("NUCODE NU54DK Zephyr Boards", ("NU54DK (nRF54L15, Zephyr)",))
+DISPLAY_NAMES = ("NUCODE NU54VDK Zephyr Boards", ("NU54VDK (nRF54L15, Zephyr)", "Nordic nRF54L15 DK"))
 
 ## @brief v0.7.0부터 Boards Manager의 플랫폼 및 보드 표시명을 전환합니다.
-def _display_names(version: str) -> tuple[str, str]:
+def _display_names(version: str) -> tuple[str, tuple[str, ...]]:
     if version_sort_key(version)[:3] >= (0, 7, 0):
         return DISPLAY_NAMES
     return LEGACY_DISPLAY_NAMES
@@ -59,7 +59,7 @@ def generate_index(output_dir: Path, versions: list[str], destination: Path | No
         archive_path = output_dir / archive_filename(version)
         validate_index_archive(archive_path, version)
         dependencies = []
-        platform_name, board_name = _display_names(version)
+        platform_name, board_names = _display_names(version)
         if native.is_native_version(version):
             bootstrap = native.bootstrap_from_archive(archive_path, version)
             dependencies = native.tool_dependency(bootstrap)
@@ -78,7 +78,7 @@ def generate_index(output_dir: Path, versions: list[str], destination: Path | No
                 "archiveFileName": archive_path.name,
                 "checksum": f"SHA-256:{sha256_bytes(archive_path.read_bytes())}",
                 "size": str(archive_path.stat().st_size),
-                "boards": [{"name": board_name}],
+                "boards": [{"name": name} for name in board_names],
                 "help": {"online": f"{CATALOG_REPOSITORY_URL}/tree/{release_tag(version)}"},
                 "toolsDependencies": dependencies,
             }
@@ -142,8 +142,8 @@ def validate_index(index_path: Path, *, artifact_dir: Path | None = None) -> dic
             raise PackageError(f"package index version이 유효하지 않습니다: {version}")
         versions.append(version)
         filename = archive_filename(version)
-        platform_name, board_name = _display_names(version)
-        if platform.get("name") != platform_name or platform.get("boards") != [{"name": board_name}]:
+        platform_name, board_names = _display_names(version)
+        if platform.get("name") != platform_name or platform.get("boards") != [{"name": name} for name in board_names]:
             raise PackageError("package index의 플랫폼 및 보드 표시명이 고정값과 다릅니다.")
         fixed = {
             "architecture": ARCHITECTURE,

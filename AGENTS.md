@@ -1,6 +1,6 @@
 # 저장소 작업 안내
 
-공개 stable은 v0.7.0입니다. main은 Boards Manager 인덱스와 사용자 안내를 제공합니다. 정식 제품 소스는 v0.7.0 태그를 사용합니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)와 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md>)에서 남은 범위를 확인합니다.
+공개 stable은 v0.7.0입니다. main에는 v0.7.0 코어 소스, Boards Manager 인덱스와 사용자 안내가 함께 있습니다. 정식 제품 소스는 v0.7.0 태그를 사용합니다. 작업 전 [현행 인계](00_Docs/HANDOFF.md)와 [릴리스 체크리스트](<00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md>)에서 남은 범위를 확인합니다.
 
 ## 시작 전에
 
@@ -100,7 +100,7 @@
   동등 조건 Nordic native FLASH/RAM 비용 비교. W06도 독립 image 자원·수명주기와 M19~M30
   영향 회귀를 완료했고 W07도 설치 예제와 3보드 역할 HIL을 완료했다. 세부 근거는
   [M31 TODO](00_Docs/TODO_M31.md#p2-완료--세-축)를 따른다.
-- **NCS v3.4.0·제품 SDC를 유지한다.** nRF54L15 제품 DF IQ RX·AoD는 공식 고정 SDK 근거로
+- **v0.6.0의 검증 기준은 NCS v3.4.0과 제품 SDC다.** nRF54L15 제품 DF IQ RX·AoD는 공식 고정 SDK 근거로
   `UNSUPPORTED`이며 IQ RX를 P2 필수 gate로 되살리지 않는다. [259번](<00_Docs/04_검증 기록/259_M31_P2_DF_고정_SDK_지원_경계.md>)을
   따른다. Zephyr LL 연결형 내부 IQ 성공과 connectionless 실패·fault는 역사 증거로 보존하며
   제품 수신 PASS나 SDK/controller 변경 허가로 확대하지 않는다.

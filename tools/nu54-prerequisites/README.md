@@ -1,6 +1,7 @@
 # Nordic prerequisite 설치 계약
 
-정식 v0.7.0은 [NCS 3.4.2 설치 안내](../../00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. 이 checkout에 들어 있는 v0.6.0 도구의 SDK는 NCS 3.4.0입니다. OS별 도구와 체크섬은 [고정 설치 안내](<../../00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>)와 [설치 입력](platform-pins.json)에서 확인합니다. Mac은 ARM64 bundle `ccc010f809`와 `/opt/nordic/ncs`를 사용합니다. [v0.6.0 지원표](<../../00_Docs/05_릴리스/v0.6.0/SUPPORT_MATRIX.md>)
+정식 v0.7.0은 [NCS 3.4.2 설치 안내](../../00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](<../../00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [설치 입력](platform-pins-3.4.2.json)
+
 새 공통 설치기는 SDK archive를 안전하게 추출하고 원형 VERSION을 바꾸지 않은 채 명시 version으로 등록한다.
 읽기 전용 `host-doctor.py`는 시스템 의존 패키지와 비식별 serial·선택적 CMSIS-DAP 열거 결과를 기록한다.
 처음 실패·원인·교정 검증은 [312번](<../../00_Docs/04_검증 기록/312_HOST_W04_최초_CI_실패와_교정_검증.md>)을 따른다.
@@ -13,7 +14,11 @@
 
 Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 `nordic.py install`을 실행합니다. 기본 SDK 경로는 `%USERPROFILE%\ncs`입니다. 설치기가 SDK와 도구 검증을 끝내면 현재 계정의 `%LOCALAPPDATA%\NUCODE\NU54DK_Arduino_Core\prerequisites\ready.json`에 결과를 기록합니다. 파일이 없을 때 실행할 PowerShell 명령은 [Windows SDK 설치 복구](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/TROUBLESHOOTING.md#windows-sdk-설치-복구)에 있습니다.
 
-## 소스 checkout의 Windows PowerShell 설치기
+## 정식 v0.7.0 및 공개 RC1 설치본
+
+Boards Manager에서 `0.7.0` 또는 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 설치 확인](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+
+## 소스 checkout의 Windows PowerShell 설치기 (3.4.0)
 
 저장소 루트의 `post_install.bat`은 `install-nordic.ps1`을 호출합니다. 다음 경로는 새 소스 설치 기준입니다. 기존 `NU54DK_Arduino_Core` 폴더만 있으면 설치기와 빌더가 해당 폴더를 재사용합니다.
 
@@ -29,12 +34,6 @@ Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 
 marker, NCS/Zephyr revision 또는 Toolchain bundle이 다르면 Build Adapter는 package
 build를 시작하지 않는다.
 
-NCS v3.4.2가 공개돼도 현재 설치기의 v3.4.0 pin을 자동 갱신하지 않는다.
-[v0.7.0 계획](../../00_Docs/TODO_v0.7.0.md)은 신기능 없이 3.4.2 전체 SDK 전환만 수행하며,
-설치기·빌더·CI·package 전환은 SDK-W05에서 검증한다. 현재는 **0/6 미착수**로 기존 pin을 유지한다.
-[변경·개발 영향 검토](<../../00_Docs/00_사전 리서치/05_NCS_3.4.2_전환과_회귀_검토.md>)와 exact
-재검증이 필요하며, 다른 SDK의 수동 설치나 이 계획 문서만으로 지원 기준선이 변경되지는 않는다.
-
 공식 nRF Util 실행 파일은 버전과 빌드 식별자가 포함된 URL로 고정한다.
 후속 Host 구현에서는 `platform-pins.json`의 공식 core8.2.1 archive도 SHA-256 검증 후
 bootstrap 입력으로 지정한다. launcher와 core의 별도 고정을 Windows 설치 경로에도 적용한다.
@@ -49,7 +48,7 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
 [native package 설계](<../../00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md>)를 따른다.
 시스템 Python/Git fallback을 허용하지 않으며 공개 allowlist는 변경하지 않는다.
 
-## 설치 출력과 실패 판정
+## Windows PowerShell 설치기의 출력과 실패 판정
 
 - 기존 `ready.json` 재사용 검증이 실패하면 **복구 안내는 stdout**에 표시하고 고정 환경의
   설치·복구를 계속한다. 이 사전 검증의 stderr는 console로 흘리지 않으며, 단계(phase),
@@ -59,10 +58,10 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
   검증하지 않은 환경을 `ready`로 승인하지 않는다.
 - 아래 수동 `verify-nordic.ps1` 검증은 실패 시 기존대로 stderr와 실패 종료 code를 반환한다.
 
-이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. v0.6.0 재현 절차는 [당시 설치 안내](<../../00_Docs/05_릴리스/v0.6.0/README.md>)에서 확인한다. 지원 종료된 이전 package와
+이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [릴리스 안내](<../../00_Docs/05_릴리스/README.md>)에서 확인한다. 지원 종료된 이전 package와
 사용자 설치본을 교체하지 않으며, 이전 설치에 변경이 자동 적용됐다고 보지 않는다.
 
-## 수동 검증
+## Windows 소스 설치 수동 검증
 
 수동 검증은 다음처럼 실행한다.
 

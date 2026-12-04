@@ -21,6 +21,7 @@ def load(name, path):
 BUILDER = load('r05_builder', 'tools/nu54-builder/src/nu54_builder.py')
 PACKAGE = load('r05_package', 'packaging/boards-manager/nu54_package.py')
 DRIFT = load('r05_drift', 'tools/ci/verify_product_identity.py')
+EXPECTED_RELEASE_VERSION = '0.7.0'
 
 
 class ProductIdentityTests(unittest.TestCase):
@@ -33,8 +34,10 @@ class ProductIdentityTests(unittest.TestCase):
                 (header_path, source, 0o644),
                 ('platform.txt', PACKAGE.rewrite_platform_version(platform, version), 0o644)])
         self.assertEqual(digest('0.0.90', header), digest('0.4.0-rc.1', header))
-        self.assertNotEqual(digest('0.0.90', header),
-                            digest('0.0.90', header.replace(b'0.6.0', b'0.6.1-dev')))
+        version = EXPECTED_RELEASE_VERSION.encode('ascii')
+        self.assertIn(b'"' + version + b'"', header)
+        changed_header = header.replace(b'"' + version + b'"', b'"' + version + b'-test"')
+        self.assertNotEqual(digest('0.0.90', header), digest('0.0.90', changed_header))
 
     def test_checkout_drift_is_detected_and_regenerated(self):
         with tempfile.TemporaryDirectory(prefix='NU54 drift ') as folder:
@@ -45,9 +48,9 @@ class ProductIdentityTests(unittest.TestCase):
             (root / 'platform.txt').write_text('name=N\nversion=0.3.0\nrecipe=unchanged\n', encoding='utf-8')
             with self.assertRaises(DRIFT.BUILDER.AdapterError):
                 DRIFT.verify(root)
-            self.assertEqual(DRIFT.verify(root, True)['package_version'], '0.6.0')
+            self.assertEqual(DRIFT.verify(root, True)['package_version'], EXPECTED_RELEASE_VERSION)
             self.assertEqual((root / 'platform.txt').read_text(),
-                             'name=N\nversion=0.6.0\nrecipe=unchanged\n')
+                             f'name=N\nversion={EXPECTED_RELEASE_VERSION}\nrecipe=unchanged\n')
 
     def test_live_build_record_carries_both_versions(self):
         with tempfile.TemporaryDirectory(prefix='NU54 record ') as folder:
@@ -63,12 +66,12 @@ class ProductIdentityTests(unittest.TestCase):
                                       '-P', str(ROOT / 'zephyr/cmake/write_build_record.cmake')],
                                      capture_output=True, timeout=15)
             self.assertEqual(process.returncode, 0, process.stderr.decode(errors='replace'))
-            self.assertIn("source_version: '0.6.0'", output.read_text())
+            self.assertIn(f"source_version: '{EXPECTED_RELEASE_VERSION}'", output.read_text())
             self.assertIn("package_version: '0.0.90'", output.read_text())
 
     def test_checkout_identity_and_schema_independence(self):
         identity = BUILDER.load_product_identity(ROOT)
-        self.assertEqual(identity, {'source_version': '0.6.0', 'package_version': '0.6.0'})
+        self.assertEqual(identity, {'source_version': EXPECTED_RELEASE_VERSION, 'package_version': EXPECTED_RELEASE_VERSION})
         self.assertEqual(BUILDER.ADAPTER_VERSION, '0.1.0-dev.m10')
         self.assertEqual((BUILDER.CACHE_SCHEMA_VERSION, BUILDER.ARTIFACT_MANIFEST_SCHEMA_VERSION,
                           BUILDER.SESSION_CONTEXT_SCHEMA_VERSION, BUILDER.SOURCE_RECORD_SCHEMA_VERSION),
@@ -83,10 +86,11 @@ class ProductIdentityTests(unittest.TestCase):
             (platform / 'platform.txt').write_bytes(PACKAGE.rewrite_platform_version(
                 (ROOT / 'platform.txt').read_bytes(), '0.0.90'))
             self.assertEqual(BUILDER.load_product_identity(platform),
-                             {'source_version': '0.6.0', 'package_version': '0.0.90'})
+                             {'source_version': EXPECTED_RELEASE_VERSION, 'package_version': '0.0.90'})
             (platform / 'platform.txt').write_bytes(PACKAGE.rewrite_platform_version(
                 (platform / 'platform.txt').read_bytes(), '0.4.0-rc.1'))
-            self.assertEqual(BUILDER.load_product_identity(platform)['source_version'], '0.6.0')
+            self.assertEqual(BUILDER.load_product_identity(platform)['source_version'],
+                             EXPECTED_RELEASE_VERSION)
             self.assertEqual(BUILDER.load_product_identity(platform)['package_version'], '0.4.0-rc.1')
 
     def test_cmake_matches_builder_and_rejects_invalid_identity(self):

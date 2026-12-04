@@ -305,8 +305,10 @@ def checked_close(session, probe, row):
         return invoke
 
     with ExitStack() as stack:
-        for owner, name in ((session, "_trace_stop"), (session.board, "uninit"),
-                            (probe, "disconnect"), (probe, "close")):
+        operations = [(session.board, "uninit"), (probe, "disconnect"), (probe, "close")]
+        if hasattr(session, "_trace_stop"):
+            operations.insert(0, (session, "_trace_stop"))
+        for owner, name in operations:
             original = getattr(owner, name)
             setattr(owner, name, observe(name, original))
             stack.callback(setattr, owner, name, original)

@@ -10,13 +10,19 @@ on:
       - "v0.5.0-rc.*"
       - "v0.5.0"
   workflow_dispatch:
+    inputs:
+      sdk:
+        description: SDK lock for the Zephyr build-only matrix
+        type: choice
+        options: ['3.4.0', '3.4.2']
+        default: '3.4.0'
 
 permissions:
   contents: read
   packages: read
 
 concurrency:
-  group: m12-build-${{ github.workflow }}-${{ github.ref }}
+  group: m12-build-${{ github.workflow }}-${{ github.ref }}-${{ inputs.sdk == '3.4.2' && github.sha || '3.4.0' }}
   cancel-in-progress: true
 
 jobs:
@@ -28,12 +34,13 @@ jobs:
       matrix:
         group: [v0.1.0, v0.2.0, v0.3.0, v0.4.0, v0.5.0, v0.6.0]
     container:
-      image: ghcr.io/nrfconnect/sdk-nrf-toolchain@sha256:f1dca44678dae83e37404e33f369786f5b2ffe2ed497eec1815f66c3a868bace
+      image: ${{ inputs.sdk == '3.4.2' && 'ghcr.io/nrfconnect/sdk-nrf-toolchain@sha256:54d1b800cc92602b5206b21a447696982177ac89cdef8c8ca8ef5cab419e0046' || 'ghcr.io/nrfconnect/sdk-nrf-toolchain@sha256:f1dca44678dae83e37404e33f369786f5b2ffe2ed497eec1815f66c3a868bace' }}
     defaults:
       run:
         shell: bash
     env:
-      NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v3.4.0
+      NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v${{ inputs.sdk || '3.4.0' }}
+      NCS_CI_LOCK: tools/ci/ncs-${{ inputs.sdk || '3.4.0' }}.lock.json
       M12_EVIDENCE: ${{ github.workspace }}/m12-evidence/${{ matrix.group }}
     steps:
       - name: Checkout exact source and board package
@@ -43,7 +50,7 @@ jobs:
           submodules: recursive
       - name: Verify lock and derive cache key
         id: lock
-        run: python3 tools/ci/verify_ci_lock.py --github-output
+        run: python3 tools/ci/verify_ci_lock.py --lock "$NCS_CI_LOCK" --github-output
       - name: Restore exact west workspace
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
@@ -52,6 +59,7 @@ jobs:
       - name: Prepare exact NCS source workspace
         run: >-
           python3 tools/ci/prepare_ncs_workspace.py
+          --lock "$NCS_CI_LOCK"
           --workspace "$NCS_CI_WORKSPACE"
           --evidence "$M12_EVIDENCE/ncs-identity.json"
       - name: Verify M23 inventory against exact NCS Devicetree
@@ -68,19 +76,19 @@ jobs:
         if: matrix.group == 'v0.4.0'
         run: python3 tools/peripheral/verify_m26_system_contract.py
       - name: Verify M27 release-readiness HOLD contract
-        if: matrix.group == 'v0.4.0'
+        if: matrix.group == 'v0.4.0' && inputs.sdk != '3.4.2'
         run: python3 tools/release/m27_release.py contract
       - name: Verify M27 stable publication HOLD contract
-        if: matrix.group == 'v0.4.0'
+        if: matrix.group == 'v0.4.0' && inputs.sdk != '3.4.2'
         run: python3 tools/release/m27_stable_release.py contract
       - name: Verify v0.4.1 maintenance release contract
-        if: matrix.group == 'v0.4.0'
+        if: matrix.group == 'v0.4.0' && inputs.sdk != '3.4.2'
         run: python3 tools/release/v041_release.py contract
       - name: Verify v0.5.0 stable release contract
-        if: matrix.group == 'v0.4.0'
+        if: matrix.group == 'v0.4.0' && inputs.sdk != '3.4.2'
         run: python3 tools/release/v050_release.py contract
       - name: Verify M32 Bluetooth and radio readiness contract
-        if: matrix.group == 'v0.6.0'
+        if: matrix.group == 'v0.6.0' && inputs.sdk != '3.4.2'
         run: >-
           python3 tools/bluetooth/m32_contract.py
           --check
@@ -88,32 +96,51 @@ jobs:
       - name: Build ${{ matrix.group }} Zephyr suites
         run: >-
           python3 tools/ci/run_zephyr_build.py
+          --lock "$NCS_CI_LOCK"
           --workspace "$NCS_CI_WORKSPACE"
           --outdir "$M12_EVIDENCE/twister"
           --group "${{ matrix.group }}"
       - name: Record M17 NCS build feasibility
-        if: matrix.group == 'v0.2.0'
+        if: matrix.group == 'v0.2.0' && inputs.sdk != '3.4.2'
         run: >-
           python3 tools/ci/run_m17_feasibility.py
           --workspace "$NCS_CI_WORKSPACE"
           --outdir "$M12_EVIDENCE/m17-feasibility"
           --west west
       - name: Run M14 C++ policy on QEMU
-        if: matrix.group == 'v0.2.0'
+        if: matrix.group == 'v0.2.0' && inputs.sdk != '3.4.2'
         run: >-
           python3 tools/ci/run_m14_qemu.py
           --workspace "$NCS_CI_WORKSPACE"
           --outdir "$M12_EVIDENCE/m14-qemu"
       - name: Upload software build and runtime evidence
-        if: always()
+        if: always() && inputs.sdk != '3.4.2'
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
           name: m12-zephyr-${{ matrix.group }}-${{ github.sha }}
           path: ${{ env.M12_EVIDENCE }}
           if-no-files-found: warn
           retention-days: 14
+      - name: Archive transition build reports and firmware
+        if: always() && inputs.sdk == '3.4.2'
+        run: |
+          mkdir -p "$M12_EVIDENCE"
+          cd "$M12_EVIDENCE"
+          find . -type f \( -name '*.json' -o -name '*.xml' -o -name '*.log' -o -name '.config' \
+            -o -name 'domains.yaml' -o -name 'zephyr.dts' -o -name 'zephyr.map' \
+            -o -name '*.elf' -o -name '*.hex' -o -name 'zephyr.signed.bin' \) -print0 |
+            tar -czf "$M12_EVIDENCE/ncs-transition-evidence.tar.gz" --null -T -
+      - name: Upload transition build reports and firmware
+        if: always() && inputs.sdk == '3.4.2'
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: m12-zephyr-${{ matrix.group }}-${{ github.sha }}
+          path: ${{ env.M12_EVIDENCE }}/ncs-transition-evidence.tar.gz
+          if-no-files-found: warn
+          retention-days: 14
 
   arduino-build:
+    if: inputs.sdk != '3.4.2'
     name: Arduino ${{ matrix.group }} with pinned Windows prerequisites
     runs-on: windows-2025
     strategy:

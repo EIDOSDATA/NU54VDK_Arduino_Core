@@ -14,24 +14,24 @@
  * @par 필수 sidecar
  * 없음
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * 3.3 V USB-UART peer와 공통 GND를 사용하며 5 V 신호를 연결하지 않습니다.
  * @par 준비물
- * - NU54DK 보드 1대 — 1) UARTE20 async echo 보드
+ * - NU54VDK 타깃을 실행할 보드 1대
  * - 3.3 V USB-UART peer와 공통 GND를 사용하며 5 V 신호를 연결하지 않습니다.
  * @par 설정
  * - Tools → Feature set에서 `fabric` profile을 선택합니다.
  * - 이 예제는 Serial Monitor 출력을 필수 결과로 사용하지 않습니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - 목적에 적힌 LED·pin·peer 동작을 직접 확인합니다. Compile PASS만으로 runtime PASS로 처리하지 않습니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * @par 다음 예제
  * - `NUCODE_Peripheral_Fabric/AdcContinuousDma`
  * - `NUCODE_Peripheral_Fabric/FabricCapabilities`
@@ -50,10 +50,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `peripheral_fabric`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_Peripheral_Fabric/UarteAsyncEcho`, sha256 `3a5826c1d45da7a62669e904def5bd2b9a8ed5b836a6628eede67fa136fb75f2`
+ * identity `NUCODE_Peripheral_Fabric/UarteAsyncEcho`, sha256 `75188994e0f9e7dd4788ee414347e7de5c3d44e2fe6718d499bed9316d7dfeca`
  * @nucode_example_setup_end */
 
 /**

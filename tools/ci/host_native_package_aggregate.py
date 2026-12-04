@@ -173,7 +173,10 @@ def aggregate(producer_dir: Path, results_dir: Path, source: str, mode: str) -> 
     archive = producer_dir / 'package' / producer['archive']['filename']
     require(P.sha(archive) == producer['archive']['sha256'], 'producer archive byte가 다릅니다.')
     manifest = package.validate_archive(archive, expected_version=producer['version'], expected_commit=source)
-    pins = read_json(ROOT / 'tools/nu54-prerequisites/platform-pins.json')
+    native = package.implementation.inputs.native
+    pins_path = ROOT / native.platform_pins_path(producer['version'])
+    require(P.sha(pins_path) == manifest['platform_prerequisites_sha256'], '후보의 설치 pin이 검증 소스와 다릅니다.')
+    pins = native.load_platform_pins(pins_path.read_bytes(), producer['version'])
     catalog = C.EXAMPLES.load_catalog(ROOT)
     ordered = sorted(catalog, key=str.casefold)
     locations = {id(row): path.parent.parent for row, path in zip(records, paths, strict=True)}

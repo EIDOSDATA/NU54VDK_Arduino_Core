@@ -28,18 +28,18 @@ def _validate_platform_root(platform_root: Path) -> None:
         )
 
 
-def patchset_sha256(platform_root: Path) -> str:
+def patchset_sha256(platform_root: Path, lock: dict[str, Any] | None = None) -> str:
     """! @brief 설치 Core의 검증된 Zephyr patch 집합 SHA-256을 반환합니다. """
 
     _validate_platform_root(platform_root)
-    records = sdk_patches.approved_zephyr_patches(_lock())
+    records = sdk_patches.approved_zephyr_patches(_lock() if lock is None else lock)
     return str(sdk_patches.patchset_sha256(records))
 
 
-def patch_environment(platform_root: Path) -> dict[str, str]:
+def patch_environment(platform_root: Path, lock: dict[str, Any] | None = None) -> dict[str, str]:
     """! @brief CMake provenance에 전달할 SDK patch 환경을 반환합니다. """
 
-    return {"NUCODE_ZEPHYR_PATCHSET_SHA256": patchset_sha256(platform_root)}
+    return {"NUCODE_ZEPHYR_PATCHSET_SHA256": patchset_sha256(platform_root, lock)}
 
 
 @contextmanager
@@ -47,11 +47,12 @@ def applied_sdk_patches(
     platform_root: Path,
     zephyr_base: Path,
     environment: dict[str, str],
+    lock: dict[str, Any] | None = None,
 ) -> Iterator[tuple[dict[str, Any], ...]]:
     """! @brief 한 adapter build 명령 범위에서 SDK patch를 적용하고 복구합니다. """
 
     _validate_platform_root(platform_root)
-    lock = _lock()
+    lock = _lock() if lock is None else lock
     records = sdk_patches.approved_zephyr_patches(lock)
     expected = str(sdk_patches.patchset_sha256(records))
     if environment.get("NUCODE_ZEPHYR_PATCHSET_SHA256") != expected:

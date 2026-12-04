@@ -8,6 +8,7 @@ from typing import Any, Mapping
 import json
 import os
 import subprocess
+import sys
 from .common import (
     AdapterError,
     BUILD_ENVIRONMENT_OVERRIDE_KEYS,
@@ -57,7 +58,7 @@ def is_development_checkout(platform_root: Path) -> bool:
 
 
 ## @brief 고정 버전의 NCS root를 환경 또는 기본 설치 위치에서 찾습니다.
-def discover_ncs_root(*, prefer_user_profile: bool = False) -> Path:
+def discover_ncs_root(*, prefer_user_profile: bool = False, version: str = NCS_VERSION) -> Path:
     configured = os.environ.get("NUCODE_NCS_ROOT")
     if configured is not None:
         if not configured.strip():
@@ -68,23 +69,23 @@ def discover_ncs_root(*, prefer_user_profile: bool = False) -> Path:
         ).is_file():
             return canonical_path(candidate)
         raise AdapterError(
-            "명시한 NUCODE_NCS_ROOT에 nRF Connect SDK v3.4.0이 없습니다: "
+            f"명시한 NUCODE_NCS_ROOT에 nRF Connect SDK {version}이 없습니다: "
             f"{candidate}"
         )
     host_os = describe_host()['os']
     if host_os == 'windows':
-        default_candidates = (Path('C:/ncs/v3.4.0'), Path.home() / 'ncs/v3.4.0')
+        default_candidates = (Path('C:/ncs') / version, Path.home() / 'ncs' / version)
         if prefer_user_profile:
             default_candidates = tuple(reversed(default_candidates))
     elif host_os == 'linux':
-        default_candidates = (Path.home() / 'ncs/v3.4.0',)
+        default_candidates = (Path.home() / 'ncs' / version,)
     else:
-        default_candidates = (Path('/opt/nordic/ncs/v3.4.0'),)
+        default_candidates = (Path('/opt/nordic/ncs') / version,)
     for candidate in default_candidates:
         if (candidate / "zephyr" / "CMakeLists.txt").is_file() and (candidate / "nrf" / "west.yml").is_file():
             return canonical_path(candidate)
     raise AdapterError(
-        "nRF Connect SDK v3.4.0을 찾을 수 없습니다. NUCODE_NCS_ROOT를 설정하십시오."
+        f"nRF Connect SDK {version}을 찾을 수 없습니다. NUCODE_NCS_ROOT를 설정하십시오."
     )
 
 
@@ -108,11 +109,12 @@ def configured_bundle_id(ncs_root: Path) -> str | None:
 
 
 ## @brief 개발 환경 discovery 또는 배포 package의 exact Toolchain bundle을 찾습니다.
-def discover_toolchain_root(ncs_root: Path, *, exact_required: bool = False) -> Path:
+def discover_toolchain_root(ncs_root: Path, *, exact_required: bool = False,
+                            package_bundle: str | None = None) -> Path:
     toolchains_root = ncs_root.parent / "toolchains"
     host_os = canonical_host_os("windows" if os.name == "nt" else os.uname().sysname)
-    bundle_id = TOOLCHAIN_BUNDLE_ID
-    if host_os != "windows":
+    bundle_id = package_bundle or TOOLCHAIN_BUNDLE_ID
+    if package_bundle is None and host_os != "windows":
         _key, platform_pin = prerequisites.select_platform(prerequisites.load_manifest())
         bundle_id = platform_pin["toolchain"]["bundle_id"]
     if exact_required:
@@ -204,13 +206,14 @@ def apply_toolchain_environment(
 
 
 ## @brief M10 사용자별 prerequisite state directory를 계산합니다.
-def prerequisite_state_root() -> Path:
+def prerequisite_state_root(version: str = NCS_VERSION) -> Path:
     configured = os.environ.get("NUCODE_PREREQUISITE_STATE_ROOT")
     if configured is not None:
         return absolute_host_path(configured)
-    return canonical_path(
-        core_application_root() / "prerequisites"
-    )
+    state = core_application_root() / "prerequisites"
+    if version == prerequisites.TRANSITION_NCS_VERSION:
+        state /= version
+    return canonical_path(state)
 
 
 ## @brief 배포 package의 pin과 완료 marker를 현재 Nordic 설치와 대조합니다.
@@ -220,12 +223,15 @@ def validate_packaged_prerequisites(
     package_manifest = release_manifest(platform_root)
     pins_path = platform_root / "tools" / "nu54-prerequisites" / "pins.json"
     pins = load_json_object(pins_path, "E_PREREQUISITE_PINS")
-    state_root = prerequisite_state_root()
+    version = package_manifest.get("ncs_version", NCS_VERSION)
+    transition = version == prerequisites.TRANSITION_NCS_VERSION
+    state_root = prerequisite_state_root(version) if transition else prerequisite_state_root()
     ready_path = state_root / "ready.json"
     ready = load_json_object(ready_path, "E_PREREQUISITE_READY")
     host_os = canonical_host_os("windows" if os.name == "nt" else os.uname().sysname)
-    if ready.get("schema_version") == 2 or host_os != "windows":
-        platform_pins_path = platform_root / "tools/nu54-prerequisites/platform-pins.json"
+    if transition or ready.get("schema_version") == 2 or host_os != "windows":
+        platform_pins_path = (prerequisites.transition_package_pins(package_manifest) if transition
+                              else platform_root / "tools/nu54-prerequisites/platform-pins.json")
         document = prerequisites.load_manifest(platform_pins_path)
         key, pin = prerequisites.select_platform(document)
         if package_manifest.get("platform_prerequisites_sha256") != file_sha256(platform_pins_path):
@@ -338,13 +344,77 @@ def validate_packaged_prerequisites(
         raise AdapterError("[NU54:E_PREREQUISITE_ZEPHYR] Zephyr revision이 고정 pin과 다릅니다.")
 
 
+## @brief 개발 checkout이 명시적으로 선택한 전환 SDK와 toolchain을 검증합니다.
+def development_sdk_lock(
+    platform_root: Path, ncs_root: Path, toolchain_root: Path, git: Path,
+    environment: dict[str, str],
+    *,
+    package: dict[str, Any] | None = None,
+) -> tuple[dict[str, Any], str] | None:
+    lock_path = platform_root / "tools/ci/ncs-3.4.2.lock.json"
+    if package is None and ("NUCODE_NCS_ROOT" not in os.environ or not lock_path.is_file()):
+        return None
+    digest = file_sha256(lock_path)
+    lock = load_json_object(lock_path, "E_SDK_LOCK")
+    ncs = lock.get("ncs")
+    if lock.get("schema_version") != 2 or not isinstance(ncs, dict):
+        raise AdapterError("[NU54:E_SDK_LOCK] 개발 전환 lock 형식이 잘못됐습니다.")
+    if ncs_root.name != ncs.get("tag") and (
+        exact_git_revision(ncs_root / "nrf", git_executable=git) != ncs.get("revision")
+    ):
+        if package is not None:
+            raise AdapterError("[NU54:E_SDK_LOCK] 설치본과 선택한 SDK 버전이 다릅니다.")
+        return None
+
+    try:
+        command = [sys.executable, "-I", "-B", str(lock_path.with_name("verify_ci_lock.py")),
+                   "--lock", str(lock_path), "--workspace", str(ncs_root)]
+        if package is not None:
+            command.append("--installed-core")
+        result = subprocess.run(
+            command,
+            env=environment, capture_output=True, text=True, encoding="utf-8", errors="replace",
+            check=False,
+        )
+        if result.returncode != 0:
+            raise AdapterError(f"[NU54:E_SDK_LOCK] {result.stderr.strip() or result.stdout.strip()}")
+        verified = json.loads(result.stdout)
+    except (OSError, ValueError) as error:
+        raise AdapterError(f"[NU54:E_SDK_LOCK] 전환 SDK 검증 실패: {error}") from error
+
+    if (
+        not isinstance(verified, dict) or verified.get("lock_sha256") != digest
+        or file_sha256(lock_path) != digest
+    ):
+        raise AdapterError("[NU54:E_SDK_LOCK] 검증 중 전환 lock이 변경됐습니다.")
+    host_key, host_archive = prerequisites.select_platform(
+        {"platforms": prerequisites.transition_toolchain_archives(lock)}
+    )
+    bundle = host_archive["bundle_id"]
+    toolchain_manifest = load_json_object(toolchain_root / "manifest.json", "E_SDK_LOCK")
+    if toolchain_root.name != bundle or toolchain_manifest.get("bundle_id") != bundle:
+        raise AdapterError(f"[NU54:E_SDK_LOCK] 전환 SDK에는 {host_key} bundle {bundle}이 필요합니다.")
+    board = platform_root / "board_package/NU54DK_Zephyr_DTS"
+    board_revision = (package.get("board_revision") if package is not None
+                      else exact_git_revision(board, git_executable=git))
+    if board_revision != lock["board"]["revision"]:
+        raise AdapterError("[NU54:E_SDK_LOCK] checkout된 보드가 전환 lock과 다릅니다.")
+    return lock, digest
+
+
 ## @brief west와 compiler에 필요한 실행 환경 및 절대 경로를 구성합니다.
 def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
     packaged = platform_root is not None and not is_development_checkout(platform_root)
-    if packaged:
-        release_manifest(platform_root)
-    ncs_root = discover_ncs_root(prefer_user_profile=packaged)
-    toolchain_root = discover_toolchain_root(ncs_root, exact_required=packaged)
+    package = release_manifest(platform_root) if packaged else None
+    transition = package is not None and package.get("ncs_version") == prerequisites.TRANSITION_NCS_VERSION
+    if transition:
+        pin_path = prerequisites.transition_package_pins(package)
+        _, pin = prerequisites.select_platform(prerequisites.load_manifest(pin_path))
+        ncs_root = discover_ncs_root(prefer_user_profile=True, version=prerequisites.TRANSITION_NCS_VERSION)
+        toolchain_root = discover_toolchain_root(ncs_root, exact_required=True, package_bundle=pin['toolchain']['bundle_id'])
+    else:
+        ncs_root = discover_ncs_root(prefer_user_profile=packaged)
+        toolchain_root = discover_toolchain_root(ncs_root, exact_required=packaged)
     if packaged and platform_root is not None:
         validate_packaged_prerequisites(platform_root, ncs_root, toolchain_root)
     environment = apply_toolchain_environment(toolchain_root)
@@ -360,6 +430,12 @@ def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
     assert compiler is not None
     assert size_tool is not None
     environment['NUCODE_SDK_GIT'] = str(git)
+    sdk_lock = (
+        development_sdk_lock(platform_root, ncs_root, toolchain_root, git, environment)
+        if platform_root is not None and not packaged else None
+    )
+    if transition:
+        sdk_lock = development_sdk_lock(platform_root, ncs_root, toolchain_root, git, environment, package=package)
     ccache_root = build_cache_root() / "compiler-cache"
     if ccache is not None:
         ensure_writable_cache_root(build_cache_root())
@@ -369,7 +445,7 @@ def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
             "NUCODE_CCACHE_MAX_SIZE", DEFAULT_CCACHE_MAX_SIZE
         )
         environment["CCACHE_COMPILERCHECK"] = "content"
-    return {
+    tools: ToolEnvironment = {
         "ncs_root": ncs_root,
         "toolchain_root": toolchain_root,
         "zephyr_base": zephyr_base,
@@ -381,6 +457,9 @@ def tool_environment(platform_root: Path | None = None) -> ToolEnvironment:
         "ccache": ccache,
         "ccache_root": ccache_root,
     }
+    if sdk_lock is not None:
+        tools["sdk_lock"], tools["sdk_lock_sha256"] = sdk_lock
+    return tools
 
 
 ## @brief compiler의 version 첫 줄을 build identity로 읽습니다.

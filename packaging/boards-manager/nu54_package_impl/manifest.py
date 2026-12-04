@@ -12,15 +12,10 @@ from .model import (
     ARCHITECTURE,
     BOARD_REPOSITORY_URL,
     METADATA_FILES,
-    NCS_REVISION,
-    NCS_VERSION,
     PackageError,
     REPOSITORY_URL,
     SourceFile,
-    TOOLCHAIN_BUNDLE_ID,
     VENDOR,
-    ZEPHYR_REVISION,
-    ZEPHYR_VERSION,
 )
 from .serialization import (
     runtime_payload_sha256,
@@ -56,7 +51,8 @@ def build_release_manifest(
         raise PackageError("prerequisite pin 파일이 패키지 입력에 없습니다.")
     manifest = {
         "schema_version": 1,
-        "package_name": "NUCODE NU54DK Zephyr Boards",
+        "package_name": ("NUCODE NU54VDK Zephyr Boards" if native.platform_pins_path(version)
+                         == native.TRANSITION_PINS_PATH else "NUCODE NU54DK Zephyr Boards"),
         "vendor": VENDOR,
         "architecture": ARCHITECTURE,
         "version": version,
@@ -68,11 +64,7 @@ def build_release_manifest(
         "core_revision": commit,
         "board_repository": BOARD_REPOSITORY_URL,
         "board_revision": board_revision,
-        "ncs_version": NCS_VERSION,
-        "ncs_revision": NCS_REVISION,
-        "zephyr_version": ZEPHYR_VERSION,
-        "zephyr_revision": ZEPHYR_REVISION,
-        "toolchain_bundle_id": TOOLCHAIN_BUNDLE_ID,
+        **native.sdk_identity(version),
         "prerequisites_pins_sha256": sha256_bytes(pins.data),
         "source_policy": (
             "exact-commit-plus-declared-platform-version-and-windows-crlf-rewrites"
@@ -91,10 +83,14 @@ def build_release_manifest(
         )
     if native.is_native_version(version):
         bootstrap = native.bootstrap_from_files(files)
-        platform = next((item for item in files if item.path == native.PLATFORM_PINS_PATH), None)
+        pins_path = native.platform_pins_path(version)
+        platform = next((item for item in files if item.path == pins_path), None)
         if platform is None:
             raise PackageError('native package에 OS별 Nordic pin이 없습니다.')
-        platform_pins = native.load_platform_pins(platform.data)
+        platform_pins = native.load_platform_pins(platform.data, version)
+        if pins_path == native.TRANSITION_PINS_PATH:
+            manifest['sdk_lock_sha256'] = native.transition_lock_sha256(
+                {item.path: item.data for item in files}, platform_pins)
         manifest.update(source_policy=native.NATIVE_SOURCE_POLICY,
             platform_prerequisites_sha256=sha256_bytes(platform.data),
             bootstrap_pins_sha256=file_hashes[native.BOOTSTRAP_PATH],

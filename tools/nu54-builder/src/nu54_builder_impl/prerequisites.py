@@ -19,14 +19,23 @@ import urllib.request
 
 from .common import (
     AdapterError, NCS_REVISION, NCS_VERSION, ZEPHYR_REVISION,
-    atomic_write_json, canonical_path, exact_git_revision, file_sha256, strict_json_object,
+    atomic_write_json, canonical_path, exact_git_revision, file_sha256, release_manifest, strict_json_object,
 )
 from .host import HostDescriptor, core_application_root, describe_host, require_supported_host, resolve_toolchain_executable
 from .locking import build_lock
 
 ROOT = Path(__file__).resolve().parents[4]
 MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins.json'
+TRANSITION_MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
+TRANSITION_LOCK_PATH = ROOT / 'tools/ci/ncs-3.4.2.lock.json'
+TRANSITION_NCS_VERSION = 'v3.4.2'
 BUNDLES = {'windows-x86_64': 'dcbdc366a1', 'linux-x86_64': 'fbf7391cab', 'macos-arm64': 'ccc010f809'}
+
+
+def transition_toolchain_archives(lock: dict[str, Any]) -> dict[str, Any]:
+    """! @brief Nordic의 macOS aarch64 이름을 설치 Host의 arm64 키로 맞춥니다."""
+    return {key.replace('macos-aarch64', 'macos-arm64'): value
+            for key, value in lock['toolchain_archives'].items()}
 
 
 def require(condition: bool, code: str, message: str) -> None:
@@ -59,26 +68,50 @@ def validate_asset(asset: dict[str, Any]) -> None:
 
 
 def load_manifest(path: Path = MANIFEST_PATH) -> dict[str, Any]:
-    """! @brief 기존 Windows pin을 바꾸지 않고 세 Host의 동일 SDK 계약을 확인합니다. """
+    """! @brief OS별 아카이브와 지원하는 고정 SDK 계약을 확인합니다. """
     document = read_object(path)
-    require(document.get('schema_version') == 1 and document.get('work_package') == 'HOST-W04',
+    transition = document.get('work_package') == 'SDK-W05'
+    require(document.get('schema_version') == 1 and (transition or document.get('work_package') == 'HOST-W04'),
             'E_HOST_PINS', '지원하지 않는 platform pin schema입니다.')
-    require(document.get('ncs', {}).get('version') == NCS_VERSION
-            and document['ncs'].get('revision') == NCS_REVISION
-            and document.get('zephyr', {}).get('revision') == ZEPHYR_REVISION,
-            'E_HOST_SDK_PIN', 'NCS/Zephyr exact revision이 기존 SDK 계약과 다릅니다.')
-    require(set(document.get('platforms', {})) == set(BUNDLES), 'E_HOST_PINS', '세 Host의 pin이 모두 필요합니다.')
+    bundles = BUNDLES
+    expected = (NCS_VERSION, NCS_REVISION, ZEPHYR_REVISION)
+    if transition:
+        lock = read_object(TRANSITION_LOCK_PATH)
+        expected = (TRANSITION_NCS_VERSION, lock['ncs']['revision'], lock['zephyr']['revision'])
+        archives = transition_toolchain_archives(lock)
+        bundles = {key: value['bundle_id'] for key, value in archives.items()}
+        require(document['ncs']['archive'].get('sha512') == lock['ncs']['archive_sha512']
+                and document.get('board_revision') == lock['board']['revision'],
+                'E_HOST_SDK_PIN', 'SDK archive 또는 board가 전환 lock과 다릅니다.')
+    actual = (document.get('ncs', {}).get('version'), document.get('ncs', {}).get('revision'),
+              document.get('zephyr', {}).get('revision'))
+    require(actual == expected, 'E_HOST_SDK_PIN', 'NCS와 Zephyr revision이 고정 SDK 계약과 다릅니다.')
+    require(set(document.get('platforms', {})) == set(bundles), 'E_HOST_PINS', '세 Host의 pin이 모두 필요합니다.')
     validate_asset(document['ncs']['archive'])
     for key, pin in document['platforms'].items():
         require(key == pin['os'] + '-' + pin['architecture']
-                and pin['toolchain']['bundle_id'] == BUNDLES[key]
+                and pin['toolchain']['bundle_id'] == bundles[key]
                 and pin['nrfutil']['version'] == '8.2.1'
                 and pin['sdk_manager']['version'] == '1.16.1'
                 and pin['arduino_cli']['version'] == '1.5.1', 'E_HOST_TOOL_PIN', 'Host 도구의 고정 version/bundle이 다릅니다.')
         for asset in (pin['nrfutil']['executable'], pin['nrfutil']['core'],
                       pin['sdk_manager']['archive'], pin['toolchain']['archive'], pin['arduino_cli']['archive']):
             validate_asset(asset)
+        if transition:
+            artifact = pin['toolchain']['archive']
+            require(artifact.get('sha512') == archives[key]['sha512']
+                    and artifact['url'].endswith('/' + archives[key]['filename']),
+                    'E_HOST_TOOL_PIN', 'Toolchain archive가 전환 lock과 다릅니다.')
     return document
+
+
+def transition_package_pins(package: dict[str, Any]) -> Path:
+    """! @brief 배포 manifest와 3.4.2 설치 pin 및 SDK lock의 byte를 대조합니다."""
+    require(package.get('ncs_version') == TRANSITION_NCS_VERSION
+            and package.get('platform_prerequisites_sha256') == file_sha256(TRANSITION_MANIFEST_PATH)
+            and package.get('sdk_lock_sha256') == file_sha256(TRANSITION_LOCK_PATH),
+            'E_PACKAGE_MANIFEST', '패키지의 설치 pin 또는 SDK lock hash가 다릅니다.')
+    return TRANSITION_MANIFEST_PATH
 
 
 def select_platform(document: dict[str, Any], descriptor: HostDescriptor | None = None) -> tuple[str, dict[str, Any]]:
@@ -97,11 +130,14 @@ def absolute_root(value: str | Path) -> Path:
     return canonical_path(text)
 
 
-def roots(pin: dict[str, Any], state_root: Path | None = None, install_root: Path | None = None) -> tuple[Path, Path]:
+def roots(pin: dict[str, Any], state_root: Path | None = None, install_root: Path | None = None,
+          *, ncs_version: str = NCS_VERSION) -> tuple[Path, Path]:
     """! @brief OS별 사용자 상태와 SDK 설치 경로를 계산하고 macOS 고정 경로를 지킵니다. """
     configured_state = state_root if state_root is not None else os.environ.get('NUCODE_PREREQUISITE_STATE_ROOT')
-    state = absolute_root(configured_state if configured_state is not None
-        else core_application_root() / 'prerequisites')
+    default_state = core_application_root() / 'prerequisites'
+    if ncs_version == TRANSITION_NCS_VERSION:
+        default_state /= ncs_version
+    state = absolute_root(configured_state if configured_state is not None else default_state)
     default = Path('/opt/nordic/ncs') if pin['os'] == 'macos' else Path.home() / 'ncs'
     install = absolute_root(install_root or default)
     if pin['os'] == 'macos':
@@ -300,30 +336,38 @@ def main(arguments: Sequence[str] | None = None) -> int:
     """! @brief 계획·bootstrap·설치·저장 marker 검사를 서로 다른 실행 범위로 제공합니다. """
     parser = argparse.ArgumentParser()
     parser.add_argument('operation', choices=('plan', 'bootstrap', 'install', 'verify'))
-    parser.add_argument('--manifest', type=Path, default=MANIFEST_PATH)
+    parser.add_argument('--manifest', type=Path)
     parser.add_argument('--state-root', type=Path)
     parser.add_argument('--install-root', type=Path)
     parser.add_argument('--cache-root', type=Path)
     parser.add_argument('--evidence', type=Path)
     args = parser.parse_args(arguments)
     require(sys.version_info >= (3, 12), 'E_HOST_PYTHON', '초기 설치 backend에는 Python 3.12 이상이 필요합니다.')
-    document = load_manifest(args.manifest)
+    manifest_path = args.manifest or MANIFEST_PATH
+    if (ROOT / 'release-manifest.json').is_file():
+        package = release_manifest(ROOT)
+        if package.get('ncs_version') == TRANSITION_NCS_VERSION:
+            expected = transition_package_pins(package)
+            require(args.manifest is None or args.manifest.resolve() == expected.resolve(),
+                    'E_HOST_PINS', '설치본에 포함된 고정 SDK pin을 지정해야 합니다.')
+            manifest_path = expected
+    document = load_manifest(manifest_path)
     key, pin = select_platform(document)
-    state, install = roots(pin, args.state_root, args.install_root)
+    state, install = roots(pin, args.state_root, args.install_root, ncs_version=document['ncs']['version'])
     cache = absolute_root(args.cache_root or state / 'downloads')
     result = {'schema_version': 1, 'status': 'planned', 'platform_key': key,
-        'platform_pins_sha256': file_sha256(args.manifest), 'state_root': str(state),
+        'platform_pins_sha256': file_sha256(manifest_path), 'state_root': str(state),
         'install_root': str(install), 'cache_root': str(cache), 'hardware_operations': 0}
     if args.operation != 'plan':
         with build_lock(state, operation='host-prerequisites', timeout_seconds=30):
             if args.operation == 'bootstrap':
                 result = bootstrap(document, key, state, cache)[2]
             elif args.operation == 'install':
-                result = install_all(document, key, state, install, cache, args.manifest)
+                result = install_all(document, key, state, install, cache, manifest_path)
             else:
-                result = verify_ready(document, key, state, install, args.manifest)
+                result = verify_ready(document, key, state, install, manifest_path)
     result.update(operation=args.operation, host_descriptor=describe_host(), hardware_operations=0,
-        platform_pins_sha256=file_sha256(args.manifest), backend_sha256=file_sha256(Path(__file__)),
+        platform_pins_sha256=file_sha256(manifest_path), backend_sha256=file_sha256(Path(__file__)),
         source_revision=os.environ.get('GITHUB_SHA'),
         implementation_scope='exact_CI_checkout' if os.environ.get('GITHUB_SHA') else 'local_development_worktree')
     if args.evidence is not None:

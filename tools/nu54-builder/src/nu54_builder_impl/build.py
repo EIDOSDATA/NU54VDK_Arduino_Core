@@ -97,10 +97,11 @@ def run_patched_progress_command(
     log_path: Path,
     stage: str,
     worker_count: int,
+    sdk_lock: dict[str, Any] | None = None,
 ) -> Any:
     """! @brief 한 Zephyr 명령에 고정 SDK patch를 적용하고 종료 시 복구합니다. """
 
-    with applied_sdk_patches(platform_root, zephyr_base, environment):
+    with applied_sdk_patches(platform_root, zephyr_base, environment, sdk_lock):
         return run_progress_command(
             command,
             cwd=cwd,
@@ -365,6 +366,7 @@ def prepare(args: argparse.Namespace) -> BuildContext:
     product_identity = load_product_identity(platform_root)
     ensure_writable_cache_root(cache_root)
     tools = tool_environment(platform_root)
+    sdk_lock = tools.get("sdk_lock")
     input_manifest = cache_input_manifest(session_paths, args, tools)
     target_manifest = input_manifest.get("target")
     sysbuild = bool(
@@ -377,7 +379,7 @@ def prepare(args: argparse.Namespace) -> BuildContext:
     paths["state_root"].mkdir(parents=True, exist_ok=True)
     worker_count = build_worker_count()
     child_environment = build_environment(tools["environment"], worker_count)
-    child_environment.update(patch_environment(platform_root))
+    child_environment.update(patch_environment(platform_root, sdk_lock))
     configure_log = paths["state_root"] / "logs" / "configure.log"
 
     with build_lock(paths["state_root"], operation="prepare-session"):
@@ -472,6 +474,7 @@ def prepare(args: argparse.Namespace) -> BuildContext:
                         log_path=configure_log,
                         stage="Zephyr 구성",
                         worker_count=worker_count,
+                        sdk_lock=sdk_lock,
                     )
                 except Exception as error:
                     transition_cache_state(
@@ -513,8 +516,8 @@ def prepare(args: argparse.Namespace) -> BuildContext:
                 "board": args.board,
                 "profile": getattr(args, "profile", DEFAULT_PROFILE),
                 "sysbuild": sysbuild,
-                "ncs_version": NCS_VERSION,
-                "zephyr_version": "4.4.0",
+                "ncs_version": NCS_VERSION if sdk_lock is None else sdk_lock["ncs"]["tag"],
+                "zephyr_version": "4.4.0" if sdk_lock is None else sdk_lock["zephyr"]["version"],
                 "platform_root": platform_root.as_posix(),
                 "platform_build_root": platform_build_root(paths).as_posix(),
                 "board_root": board_root.resolve().as_posix(),
@@ -546,6 +549,8 @@ def prepare(args: argparse.Namespace) -> BuildContext:
                 "recovery_count": recovery_count,
                 "updated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
             }
+            if sdk_lock is not None:
+                context["sdk_lock_sha256"] = tools["sdk_lock_sha256"]
             atomic_write_json(paths["context"], context)
             return context
 
@@ -637,8 +642,9 @@ def migrate_feature_workspace(
         configure_seconds = 0.0
         if not reusable:
             child_environment = build_environment(tools["environment"], worker_count)
+            sdk_lock = tools.get("sdk_lock")
             child_environment.update(
-                patch_environment(session_paths["platform_root"])
+                patch_environment(session_paths["platform_root"], sdk_lock)
             )
             progress_message(
                 f"[NU54 2/5] Zephyr 구성 준비: selected-features, "
@@ -655,6 +661,7 @@ def migrate_feature_workspace(
                     log_path=configure_log,
                     stage="Feature 구성",
                     worker_count=worker_count,
+                    sdk_lock=sdk_lock,
                 )
             except Exception as error:
                 transition_cache_state(workspace, cache_key, "failed", first_configure_complete=False, last_build_result="configure-failed", failure=str(error))
@@ -700,14 +707,22 @@ def migrate_feature_workspace(
 def link(args: argparse.Namespace) -> None:
     session_paths = adapter_paths(args)
     tools = tool_environment(canonical_path(args.platform_root))
+    sdk_lock = tools.get("sdk_lock")
     output_manifest = session_paths["build_path"] / f"{args.project_name}.nu54-build.json"
     worker_count = build_worker_count()
     child_environment = build_environment(tools["environment"], worker_count)
-    child_environment.update(patch_environment(session_paths["platform_root"]))
+    child_environment.update(patch_environment(session_paths["platform_root"], sdk_lock))
     build_log = session_paths["state_root"] / "logs" / "build.log"
 
     with build_lock(session_paths["state_root"], operation="link-session"):
         context = load_context(args, create=False)
+        if context.get("sdk_lock_sha256") != tools.get("sdk_lock_sha256") or (
+            sdk_lock is not None and (
+                context.get("ncs_root") != tools["ncs_root"].as_posix()
+                or context.get("toolchain_root") != tools["toolchain_root"].as_posix()
+            )
+        ):
+            raise AdapterError("[NU54:E_SDK_LOCK] 구성 후 SDK가 변경됐습니다. 스케치를 다시 빌드하십시오.")
         rollback_context: dict[str, Any] | None = None
         if output_manifest.is_file():
             try:
@@ -822,6 +837,7 @@ def link(args: argparse.Namespace) -> None:
                         log_path=build_log,
                         stage="source graph 재구성",
                         worker_count=worker_count,
+                        sdk_lock=sdk_lock,
                     )
                     configure_seconds = configure_result.duration_seconds
                     configure_targets = configure_result.total_targets
@@ -846,6 +862,7 @@ def link(args: argparse.Namespace) -> None:
                     log_path=build_log,
                     stage="컴파일과 링크",
                     worker_count=worker_count,
+                    sdk_lock=sdk_lock,
                 )
                 build_targets = build_result.total_targets
                 progress_message("[NU54 4/5] 링크와 firmware 생성")

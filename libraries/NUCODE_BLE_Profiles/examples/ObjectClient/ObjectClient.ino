@@ -14,11 +14,11 @@
  * @par 필수 sidecar
  * prj.conf
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * 단일 암호화 연결에서 Serial 명령으로 metadata/read/write/create/name/delete를 하나씩 요청합니다. checksum·execute·append/truncate는 지원 범위가 아닙니다.
  * @par 준비물
- * - NU54DK 보드 2대 — 1) OTC object client; 2) ObjectServer
+ * - NU54VDK 타깃을 실행할 보드 2대
  * - 단일 암호화 연결에서 Serial 명령으로 metadata/read/write/create/name/delete를 하나씩 요청합니다. checksum·execute·append/truncate는 지원 범위가 아닙니다.
  * @par 설정
  * - Tools → Feature set에서 `ble` profile을 선택합니다.
@@ -26,7 +26,7 @@
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial 문구 `object client ready: f/n/m/r/w/c/t/d/s`를 포함한 정상 상태 전이를 확인합니다.
@@ -34,7 +34,7 @@
  * - Serial 문구 `bytes=`를 포함한 정상 상태 전이를 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `object connect failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `security request failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `object discovery failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
@@ -56,10 +56,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `ble_profiles_and_ecosystems`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_BLE_Profiles/ObjectClient`, sha256 `039fe6bc791c09998f24f00e873bce08a6d2ff900e55ca49381b37fa5f23505e`
+ * identity `NUCODE_BLE_Profiles/ObjectClient`, sha256 `1eafdfa55cbf0aa3bdf309014cfcccbcba187c22384d6ad96d013c4ca6fe4346`
  * @nucode_example_setup_end */
 
 /**
@@ -68,7 +68,7 @@
  * @par 목적
  * 표준 OTC 동작을 Serial 명령으로 시작하고 사용자 payload를 .ino에서 수정합니다.
  * @par 준비물
- * NU54DK 2대: ObjectServer와 이 client.
+ * NU54VDK 2대: ObjectServer와 이 client.
  * @par 설정
  * Feature set BLE NUS, 동봉 prj.conf, 115200 baud, 단일 link 구성입니다.
  * @par 실행 순서

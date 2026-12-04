@@ -4,11 +4,13 @@
 from __future__ import annotations
 
 import importlib.util
+import hashlib
 import json
 from pathlib import Path
 import re
 import tempfile
 import unittest
+from unittest import mock
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
@@ -29,6 +31,46 @@ class M12CiContractTests(unittest.TestCase):
     ## @brief 기존 package·prerequisite·gitlink와 lock이 같은지 검증합니다.
     def test_lock_matches_repository_contract(self) -> None:
         LOCK_MODULE.validate_lock(self.lock)
+
+    ## @brief 전환 lock에서 활성 모듈의 commit 고정을 강제합니다.
+    def test_transition_lock_requires_exact_active_modules(self) -> None:
+        lock = LOCK_MODULE.strict_json_object(LOCK_SCRIPT.with_name("ncs-3.4.2.lock.json"))
+        LOCK_MODULE.validate_lock(lock)
+        self.assertFalse(lock["west_projects"]["find-my"]["active"])
+        original_keys = LOCK_MODULE.cache_keys(lock)
+        lock["west_projects"]["nrfxlib"]["revision"] = "0" * 40
+        for name, key in LOCK_MODULE.cache_keys(lock).items():
+            self.assertNotEqual(original_keys[name], key)
+        del lock["west_projects"]["nrfxlib"]["revision"]
+        with self.assertRaisesRegex(LOCK_MODULE.LockFailure, "nrfxlib"):
+            LOCK_MODULE.validate_lock(lock)
+
+    ## @brief 설치본은 Git 저장소 없이 고정 lock과 배포 manifest를 검증합니다.
+    def test_installed_transition_lock_requires_matching_manifest(self) -> None:
+        data = LOCK_SCRIPT.with_name("ncs-3.4.2.lock.json").read_bytes()
+        lock = json.loads(data)
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            lock_path = root / "tools/ci/ncs-3.4.2.lock.json"
+            lock_path.parent.mkdir(parents=True)
+            lock_path.write_bytes(data)
+            manifest = root / "release-manifest.json"
+            package = {
+                "schema_version": 1,
+                "sdk_lock_sha256": hashlib.sha256(data).hexdigest(),
+                "board_revision": lock["board"]["revision"],
+                "ncs_version": lock["ncs"]["tag"],
+                "ncs_revision": lock["ncs"]["revision"],
+                "zephyr_revision": lock["zephyr"]["revision"],
+            }
+            manifest.write_text(json.dumps(package), encoding="utf-8")
+            with mock.patch.object(LOCK_MODULE, "REPOSITORY", root), mock.patch.object(LOCK_MODULE.subprocess, "run") as git:
+                LOCK_MODULE.validate_lock(lock, installed_lock_path=lock_path)
+                package["board_revision"] = "0" * 40
+                manifest.write_text(json.dumps(package), encoding="utf-8")
+                with self.assertRaisesRegex(LOCK_MODULE.LockFailure, "manifest"):
+                    LOCK_MODULE.validate_lock(lock, installed_lock_path=lock_path)
+                git.assert_not_called()
 
     ## @brief cache key가 exact revision·toolchain·digest를 모두 포함하는지 검증합니다.
     def test_cache_keys_include_exact_identity(self) -> None:
@@ -318,7 +360,10 @@ class M12CiContractTests(unittest.TestCase):
         path = REPOSITORY / ".github" / "workflows" / "m12-reproducible-build.yml"
         text = path.read_text(encoding="utf-8")
         linux_job, windows_job = text.split("\n  arduino-build:\n", 1)
-        self.assertIn("NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v3.4.0", linux_job)
+        self.assertIn("options: ['3.4.0', '3.4.2']", linux_job)
+        self.assertIn("NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v${{ inputs.sdk || '3.4.0' }}", linux_job)
+        self.assertIn("NCS_CI_LOCK: tools/ci/ncs-${{ inputs.sdk || '3.4.0' }}.lock.json", linux_job)
+        self.assertEqual(linux_job.count('--lock "$NCS_CI_LOCK"'), 3)
         self.assertNotIn("/../", linux_job)
         self.assertIn("NUCODE_NCS_INSTALL_ROOT: D:\\ncs", windows_job)
         self.assertIn('-NcsRoot "$env:NUCODE_NCS_INSTALL_ROOT"', windows_job)

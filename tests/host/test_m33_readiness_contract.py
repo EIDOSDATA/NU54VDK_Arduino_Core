@@ -470,7 +470,7 @@ class M33ReadinessContractTests(unittest.TestCase):
             discovery["runtime_role_contract"],
             {
                 "example_total": 204,
-                "documented_role_slot_total": 372,
+                "documented_role_slot_total": 376,
                 "procedure_status": "documented_not_physical_pass",
                 "physical_result_source": "installed_example_catalog.stages.functional_hil",
             },

@@ -14,11 +14,11 @@
  * @par 필수 sidecar
  * prj.conf
  * @par Upload probe
- * probe 1대는 CMSIS-DAP 자동 선택, 여러 대는 Arduino CLI 실행 전에 `NUCODE_PROBE_UID`로 명시 선택합니다.
+ * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.
  * @par 추가 조건
  * 전원을 끈 상태에서 P1.10(P4-8) output을 P1.14(P4-12) grant input에 연결하고 g/d 명령으로 허용/거부를 확인합니다.
  * @par 준비물
- * - NU54DK 보드 1대 — 1) 1-wire grant simulator와 BLE advertiser
+ * - NU54VDK 타깃을 실행할 보드 1대
  * - 전원을 끈 상태에서 P1.10(P4-8) output을 P1.14(P4-12) grant input에 연결하고 g/d 명령으로 허용/거부를 확인합니다.
  * @par 설정
  * - Tools → Feature set에서 `external_coexistence` profile을 선택합니다.
@@ -26,7 +26,7 @@
  * - Serial Monitor는 115200 baud로 엽니다.
  * @par 실행 순서
  * - 권장 profile로 현재 Sketch와 metadata에 적힌 각 peer 역할 Sketch를 빌드합니다.
- * - probe가 여러 대이면 `NUCODE_PROBE_UID`를 지정하고 Arduino Upload로 역할별 보드를 구분합니다.
+ * - J-Link를 사용하거나 CMSIS-DAP이 여러 대이면 `NUCODE_PROBE_UID`에 대상 일련번호를 지정한 환경에서 IDE 또는 CLI를 실행합니다.
  * - peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다.
  * @par 성공 출력
  * - Serial 문구 `P1.10을 P1.14에 연결했습니다. g=grant, d=deny`를 포함한 정상 상태 전이를 확인합니다.
@@ -34,7 +34,7 @@
  * - Serial 문구 `delta=`를 포함한 정상 상태 전이를 확인합니다.
  * @par 흔한 오류
  * - 권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.
- * - 여러 probe가 연결된 상태에서 UID를 생략하면 다른 보드에 upload될 수 있습니다.
+ * - CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.
  * - `1-wire coexistence start failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * - `BLE start failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.
  * @par 다음 예제
@@ -55,10 +55,10 @@
  * - startup_or_runtime_error_reported
  * @par Traceability
  * Recipe `radio_coexistence`; 내부 증거 ID는 metadata에서 관리합니다.
- * 직접 upstream 복사 아님; NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`
+ * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `99553055607b2e9885fbc80ccd11fa9da81c2df0`, Zephyr `bf801e4e3d19e1ffa76164346480cb7734dd2800`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_Radio_Coexistence/RadioCoexistenceOneWire`, sha256 `c89b2b5d56018e2b2bc86380923db5ad7f8fe15ba24ba542b2e560524e2e59a8`
+ * identity `NUCODE_Radio_Coexistence/RadioCoexistenceOneWire`, sha256 `9d3291a585d40b634829ff7c2d4621b5cd263cb560ba880f0a0d00c1c8b06793`
  * @nucode_example_setup_end */
 
 /**
