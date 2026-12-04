@@ -17,6 +17,7 @@ on:
       - 'tests/host/test_host_sdk_patch_environment.py'
       - 'tests/host/test_host_installed_platform.py'
       - 'tests/host/test_host_artifact_semantics.py'
+      - 'tests/host/test_r05_identity.py'
       - 'platform.txt'
       - 'post_install.sh'
       - '!**/*.md'
