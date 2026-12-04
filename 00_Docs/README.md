@@ -16,7 +16,7 @@
 | 찾는 내용 | 문서 |
 | --- | --- |
 | 브랜치 준비와 검사 | [기여 안내](../CONTRIBUTING.md), [고정 Nordic 환경 설치](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>) |
-| v0.7.0 공개 RC1 실기 현황 | [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [다음 macOS 검증](HANDOFF.md#v070-재개-순서) |
+| v0.7.0 공개 RC1 실기 현황 | [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) |
 | Nordic nRF54L15 DK로 검증할 기능과 장비 수 | [SDK-W04의 보드별 역할과 NU54VDK 기존 근거](TODO_v0.7.0.md#sdk-w04-fixture), [SDK-W05의 IDE 메뉴와 설치본 확인](TODO_v0.7.0.md#sdk-w05-package) |
 | M33-W06 수락 범위와 원형 증거 | [M33 인계](M33_HANDOFF.md#판단-정정과-증거-경계) |
 | 소스별 CI와 실기 | [검증 근거](<05_릴리스/v0.6.0/TESTING.md>), [번호별 검증 기록](<04_검증 기록/README.md>) |

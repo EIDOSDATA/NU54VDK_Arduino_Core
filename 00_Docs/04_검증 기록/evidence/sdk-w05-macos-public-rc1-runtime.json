@@ -1,0 +1,218 @@
+{
+  "status": "FAIL",
+  "schema_version": 1,
+  "checked_local_date": "2026-12-04",
+  "source_revision": "35877169a6cffdd77def244695b525c2281a13c3",
+  "development_branch": "Dev-0.7.0",
+  "development_parent": "09d6b207993394227d99e125b659855d573aa62f",
+  "development_board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "public_index": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json",
+  "public_index_sha256": "2c2a9458d91ff2f804e7837fae85ab8842ce8515f1b185948c437e5f04bd049b",
+  "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+  "host": {
+    "os": "macOS",
+    "version": "27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "native": true
+  },
+  "installation": {
+    "status": "PASS",
+    "entry": "Arduino IDE Boards Manager > Update",
+    "profile": "기본 Arduino IDE 설정. 기존 stable 인덱스를 유지하고 공개 RC 인덱스를 추가했다.",
+    "from": "0.6.0",
+    "to": "0.7.0-rc.1",
+    "package_name": "NUCODE NU54VDK Zephyr Boards",
+    "arduino15_data_path": "/Users/eidos/Library/Arduino15",
+    "platform_path": "/Users/eidos/Library/Arduino15/packages/nucode/hardware/zephyr/0.7.0-rc.1",
+    "cli_config": "/Users/eidos/.arduinoIDE/arduino-cli.yaml",
+    "staged_archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+    "installed_manifest_sha256": "e9685d00cfa7d1080922b668e04a8c2c3eecc9a3352cc73913739a5575a1efad",
+    "installed_archive_files_byte_matched": 963,
+    "installed_guard_sha256": "5fe801bca994fb370eeda86d8bbf73b62ed4f28d11c64d28af130be80cbb27ec",
+    "sdk_path": "/opt/nordic/ncs/v3.4.2",
+    "ncs_version": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "toolchain_bundle_id": "fa36dcc52a",
+    "toolchain_path": "/opt/nordic/ncs/toolchains/fa36dcc52a",
+    "toolchain_archive_sha256": "2a37ac758529542491e9ac2860d930db122c9f56a97c136f7bf651d538ec1455",
+    "ready_path": "/Users/eidos/Library/Application Support/NUCODE/NU54DK_Arduino_Core/prerequisites/v3.4.2/ready.json",
+    "ready_sha256": "49e99784448325e5fe76918a1c25b0e5e0b08105eda84981de5dae55c9085080",
+    "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "sdk_install_route": "PINNED_ARCHIVE_EXTRACT_EXPLICIT_VERSION_BUNDLE_ROOT_REGISTER",
+    "sdk_archive_extracted": true,
+    "sdk_archive_sha256": "ee35cab127c9a2bc592254df40c4be3f885d424a7afed6aaa2860894f430e397",
+    "sdk_manager_version": "1.16.1",
+    "nrfutil_version": "8.2.1",
+    "started_utc": "2026-12-04T14:12:00.783Z",
+    "finished_utc": "2026-12-04T14:20:37.104Z"
+  },
+  "ide": {
+    "status": "PASS",
+    "verification": "실제 Arduino IDE 창 및 macOS 네이티브 메뉴에서 확인",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z",
+    "arduino_cli_path": "/Applications/Arduino IDE.app/Contents/Resources/app/lib/backend/resources/arduino-cli",
+    "package_installed": "NUCODE NU54VDK Zephyr Boards 0.7.0-rc.1 installed",
+    "tool_board": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_set": "Standard peripherals",
+    "upload_probe_menu": "Nordic DK onboard J-Link (exact serial)",
+    "examples_menu": "NUCODE NU54VDK",
+    "examples_visible_and_opened": [
+      "Blink",
+      "SerialEcho"
+    ],
+    "probe_uid_inherited_from_launch_shell": true,
+    "execution_boundary": "메뉴와 예제 화면은 IDE에서 확인했고 빌드와 업로드 명령은 IDE 내장 CLI로 실행했다."
+  },
+  "physical": {
+    "board": "Nordic nRF54L15 DK",
+    "usb_vid_pid": "1366:1069",
+    "usb_planes": [
+      "IOUSB",
+      "IOService"
+    ],
+    "jlink_usb_device_count": 1,
+    "same_usb_location_and_serial_in_both_planes": true,
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "probe_sha256_input": "J-Link decimal serial normalized as used by pyOCD",
+    "vcom0": {
+      "cdc_data_interface": 1,
+      "port_sha256": "e3228896720b7c5dd660715afd66cde1d45a65757cd398f3329d7a510dce8629"
+    },
+    "vcom1": {
+      "cdc_data_interface": 3,
+      "uart": "UART20",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43"
+    },
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "frontend": "Arduino IDE 2.3.11의 내장 Arduino CLI 1.6.0, IDE 설정 파일 사용",
+    "debug_tools": {
+      "sdk_python_path": "/opt/nordic/ncs/toolchains/fa36dcc52a/Cellar/python@3.12/3.12.4/Frameworks/Python.framework/Versions/3.12/bin/python3.12",
+      "sdk_python_version": "Python 3.12.4",
+      "pyocd": "0.42.0",
+      "pylink_square": "1.7.0",
+      "gdb_version": "GNU gdb (Zephyr SDK 1.0.1) 16.2",
+      "gdb_path": "/opt/nordic/ncs/toolchains/fa36dcc52a/opt/zephyr-sdk/gnu/arm-zephyr-eabi/bin/arm-zephyr-eabi-gdb",
+      "segger_initial_preflight": {
+        "pinned_pyocd": "0.42.0",
+        "pinned_pylink_square": "1.7.0",
+        "segger_library_found": false,
+        "segger_library_path": null,
+        "exact_jlink_enumerated_by_sdk": false,
+        "target_sessions_opened": 0
+      },
+      "intended_debug_auto_unlock": false
+    },
+    "blink": {
+      "status": "FAIL",
+      "build": {
+        "status": "PASS",
+        "example": "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
+        "ino_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "build_started_utc": "2026-12-04T14:21:09Z",
+        "build_finished_utc": "2026-12-04T14:22:15Z",
+        "elf_sha256": "b20b6041a35f54298ac5d8d2a97a506cd0f7b1c477cd62c5ffab0e1f33151fe2",
+        "elf_file": "Blink/Blink.ino.elf",
+        "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "hex_file": "Blink/Blink.ino.hex",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "hex_matches_recorded_linux_build": true
+      },
+      "upload": {
+        "status": "FAIL",
+        "started_utc": "2026-12-04T14:23:14Z",
+        "finished_utc": "2026-12-04T14:23:16Z",
+        "arduino_cli_exit_code": 1,
+        "adapter_exit_code": 2,
+        "runner_requested": "west flash / SDK pyOCD (--require-jlink-backend)",
+        "upload_probe": "Nordic DK onboard J-Link (exact serial)",
+        "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+        "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "first_error": "nu54-builder: error: [NU54:E_PROBE_NOT_FOUND] Requested CMSIS-DAP UID is not connected. requested=[J-Link SHA-256은 physical.probe_sha256 참조]; detected=none. USB/전원과 UID·COM·보드 역할 매핑을 다시 확인하십시오.",
+        "cause": "같은 USB 장치가 IOUSB와 IOService에 표시됐지만, SEGGER dylib가 없어 고정 SDK의 pyOCD가 exact J-Link를 열거할 수 없었다.",
+        "stage_reached": "공개 RC1 어댑터의 프로브 열거와 exact 선택",
+        "guarded_probe_open_observed": false,
+        "program_operations": 0
+      },
+      "led_before_debug": {
+        "status": "NOT RUN",
+        "reason": "Blink 펌웨어를 업로드하지 못했다."
+      },
+      "hardware_debug": {
+        "status": "NOT RUN",
+        "reason": "같은 빌드의 Blink 펌웨어를 업로드한 뒤 실행해야 한다.",
+        "symbol": "writeBuiltinLed(bool)",
+        "elf_sha256": "b20b6041a35f54298ac5d8d2a97a506cd0f7b1c477cd62c5ffab0e1f33151fe2",
+        "pc": null,
+        "target_bytes_hex": null,
+        "elf_bytes_hex": null,
+        "resumed": null,
+        "planned_server": "고정 SDK pyOCD GDBServer API와 공개 RC1 guard, auto_unlock=false"
+      },
+      "led_after_debug": {
+        "status": "NOT RUN",
+        "reason": "GDB 세션을 열지 않았다."
+      }
+    },
+    "serial_echo": {
+      "status": "NOT RUN",
+      "build": {
+        "status": "PASS",
+        "example": "libraries/NUCODE_NU54DK/examples/SerialEcho/SerialEcho.ino",
+        "ino_sha256": "2b2b2cbeaccce308ef324ee0fb4327d1b85afff21bafd58960d6b5f6c6a59eba",
+        "build_started_utc": "2026-12-04T14:22:22Z",
+        "build_finished_utc": "2026-12-04T14:23:14Z",
+        "elf_sha256": "7f93d8f5d015f683a7a1f7805702cbc3d3e1dd553ea1afd1a11adba418ccf563",
+        "elf_file": "SerialEcho/SerialEcho.ino.elf",
+        "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+        "hex_file": "SerialEcho/SerialEcho.ino.hex",
+        "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "hex_matches_recorded_linux_build": true
+      },
+      "upload": {
+        "status": "NOT RUN"
+      },
+      "settings": {
+        "interface": "UART20 (VCOM1)",
+        "baud": 115200,
+        "frame": "8N1",
+        "terminator": "LF",
+        "dtr": true
+      },
+      "requested_inputs": 6,
+      "matched_responses": 0,
+      "sessions": [],
+      "reason": "같은 보드에서 Blink 업로드와 하드웨어 중단점·재개를 마친 뒤 실행한다."
+    }
+  },
+  "failures_and_retries": [
+    {
+      "phase": "Blink 업로드",
+      "first_error": "nu54-builder: error: [NU54:E_PROBE_NOT_FOUND] Requested CMSIS-DAP UID is not connected. requested=[J-Link SHA-256은 physical.probe_sha256 참조]; detected=none. USB/전원과 UID·COM·보드 역할 매핑을 다시 확인하십시오.",
+      "cause": "같은 USB 장치가 IOUSB와 IOService에 표시됐지만, SEGGER dylib가 없어 고정 SDK의 pyOCD가 exact J-Link를 열거할 수 없었다.",
+      "diagnostic": "IOUSB/IOService의 같은 J-Link와 VCOM1이 존재한다. SDK의 J-Link 라이브러리 탐색과 exact USB 열거는 둘 다 실패했고 타깃 세션은 열리지 않았다.",
+      "recovery_status": "PENDING",
+      "retry": "NOT RUN",
+      "recovery": "공식 SEGGER Apple Silicon 패키지의 이용약관 동의를 요청했다. 라이브러리 확인 후 같은 RC1과 같은 Blink HEX로 재시험한다.",
+      "segger_download_page": "https://www.segger.com/downloads/jlink/JLink_MacOSX_V998_arm64.pkg"
+    }
+  ],
+  "document_status": "FAIL",
+  "document_summary": "설치, IDE 메뉴, Blink·SerialEcho 빌드에 통과했다. Blink 업로드는 SEGGER 라이브러리 부재로 프로브 선택에서 실패했다. LED0, GDB 중단점과 재개, SerialEcho 송수신은 NOT RUN이다.",
+  "document_next": "macOS에 공식 SEGGER J-Link arm64 라이브러리를 준비한 뒤 공개 RC1의 Blink 업로드부터 재시험한다.",
+  "artifact_bundle": {
+    "name": "sdk-w05-macos-public-rc1-elf-hex.zip",
+    "sha256": "942f2b869aad2e132d4a210940f462f2fb68bb19b024d81d62a8047793a2a2e5"
+  },
+  "device_operation_counts": {
+    "program_operations": 0,
+    "hardware_debug_sessions": 0,
+    "uart_open_operations": 0,
+    "mass_erase": 0,
+    "recover": 0,
+    "unlock": 0,
+    "probe_firmware_updates": 0
+  }
+}

@@ -5,7 +5,7 @@
 | 단계 | 장비와 시험 범위 |
 | --- | --- |
 | SDK-W04 완료 | Nordic nRF54L15 DK 3대로 NCS 3.4.2 공통 MCU, 무선, 서명 업데이트 실기 23개를 통과했다. [보드별 역할과 결과](../../../00_Docs/TODO_v0.7.0.md#sdk-w04-fixture) |
-| SDK-W05 진행 | 호스트마다 Nordic DK 한 대로 공개 RC1의 Blink, SerialEcho, 수동 디버그를 확인한다. Windows 11 완료, 다음은 실제 Linux PC다. [Linux 실기 절차](<../../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
+| SDK-W05 진행 | 호스트마다 Nordic DK 한 대로 공개 RC1의 Blink, SerialEcho, 수동 디버그를 확인한다. 실물 호스트 2/3. [macOS 실기 기록](<../../../00_Docs/04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>), [Linux 실기 절차](<../../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
 
 USB 재연결 후에는 온보드 J-Link 일련번호와 해당 보드의 UART20(VCOM1) 포트를 다시 확인한다.
 

@@ -4,6 +4,73 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "sdk-w05-macos-public-rc1-runtime",
+      "date": "2026-12-04",
+      "reviewed_parent": "09d6b207993394227d99e125b659855d573aa62f",
+      "scope": "macOS 27.2.1 Apple Silicon의 공개 RC1 설치·IDE·장치 시험 결과와 실기 근거를 기록하고 검증 목차, 현재 계획과 개발 인계를 동기화했다.",
+      "checks": {
+        "markdown_utf8_and_local_links": 563,
+        "local_markdown_links": 6373,
+        "edited_markdown_documents": 8,
+        "markdown_fragment_references_touching_edited_documents": 74,
+        "unresolved_fragments_touching_edited_documents": 0,
+        "receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json",
+        "receipt_sha256_utf8_lf": "ad479b7e225d765dbd11ffd57eaa401ff0658a1d198960fcd74ea39a77ff6723",
+        "public_rc1_source": "35877169a6cffdd77def244695b525c2281a13c3",
+        "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+        "result_json_and_runtime_invariants": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "2aff4d218278c452ef4a35e3363693006c9d41cc84c999c7f356e2a4e728b4c5",
+          "bytes_utf8_lf": 52673
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "4da0aebda57002b3074cfebee5b068936c4a907700c375153c12268f2a75bd46",
+          "bytes_utf8_lf": 53335
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "bb92ca5951834da73bbbc2b382ddc7a91ec7d73dd0b3f1bcfd6a35c0c634618b",
+          "bytes_utf8_lf": 3962
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "12577495cee215def1c7bfbe0d9ced5e5112e608f33aac09bbd3fe1879e5a420",
+          "bytes_utf8_lf": 5072
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "001ae88c6a08b4fc927ff1b17f093e11fe9f143427b92b77e209fd09d4666aad",
+          "bytes_utf8_lf": 12272
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "9d76392185045ce94aabd09b917ae7d7d568bc5136592896974aef47414bdccb",
+          "bytes_utf8_lf": 44634
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "c94fa694ec6cef7f6bc25e661e7b1a096ac2c7ce872b2806f1bc85ea19517898",
+          "bytes_utf8_lf": 6172
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "99c073ba17c0a2985703e32368bca4cabe941893724b9c1713ceb5e4e445f06f",
+          "bytes_utf8_lf": 91115
+        }
+      ],
+      "physical_hosts": {
+        "windows_x86_64": "PASS",
+        "linux_x86_64": "PASS",
+        "macos_arm64": "FAIL"
+      },
+      "next": "00_Docs/TODO_v0.7.0.md#sdk-w05-package"
+    },
+    {
       "id": "sdk-w05-linux-public-rc1-runtime",
       "date": "2026-12-04",
       "reviewed_parent": "d5f893abf8e26636de5ba17243fbb9b8826af9f4",
