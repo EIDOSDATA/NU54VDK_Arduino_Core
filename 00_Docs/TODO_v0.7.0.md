@@ -6,8 +6,8 @@
 | --- | --- |
 | 완료 | **SDK-W01~W04, 4/6**. 기존 빌드 회귀와 Nordic DK 3대의 실기 23개 통과 |
 | 실기 장비 | Nordic nRF54L15 DK 3대. 온보드 J-Link로 이미지를 기록하고 MCU에서 읽어 대조했다. 시험별 결과는 [실기 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>)에서 확인한다. |
-| 설치 후보 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개 통과. 공개 RC1의 Windows 11 설치와 Nordic DK 실기 통과. [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>) |
-| 다음 작업 | 실제 Linux PC에서 공개 RC1 검증, 이어서 macOS 실기. [Linux 검증 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>), [W05 완료 기준](#sdk-w05-package) |
+| 설치 후보 | 초기 비공개 후보 `48df0b25`로 세 OS 각각 예제 204개 통과. 공개 RC1의 Windows 11 및 Ubuntu 26.04.1 설치와 Nordic DK 실기 통과. [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>) |
+| 다음 작업 | 실제 macOS 26 이상 Apple Silicon에서 공개 RC1 검증. [macOS 고정 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [W05 완료 기준](#sdk-w05-package) |
 
 ## 1. 제품선과 범위
 
@@ -40,7 +40,7 @@ Matter, 그 밖의 보드와 추가 호스트 OS 지원은 **v0.7.0 범위 밖**
 | SDK-W02 | 기존 코드·Kconfig 호환 수정 | 완료 | 개발 checkout의 SDK lock 연동, 대표 Feature set 12/12 빌드 및 잘못된 조합 9/9 거부 |
 | SDK-W03 | 기존 전체 예제·역할 build와 자원 | 완료 | 공개 예제 204/204, 추가 8/8, Zephyr 210/210 및 대표 자원 비교 |
 | SDK-W04 | 기존 기능 영향 HIL 회귀 | 완료 | Nordic DK 3대, 실기 23/23 및 Arduino CLI 업로드와 SerialEcho 복귀. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) |
-| SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | 공개 RC1 실물 호스트 1/3 | Windows 11 통과. 다음은 Linux, 이후 macOS |
+| SDK-W05 | 설치기, 빌더, CI 및 패키지 전환 | 공개 RC1 실물 호스트 2/3 | Windows 11과 Ubuntu 26.04.1 통과. 다음은 macOS |
 | SDK-W06 | 문서, 원장, 마감 및 공개 승인 | W05 결과 대기 | 지원표와 정식 릴리스 소스 및 자산별 공개 승인 |
 
 ### SDK-W01 — 비교 가능한 전환 기준선
@@ -349,13 +349,13 @@ Mesh 시험 소스 `f95300c2`와 최종 소스 `794d69ee`를 같은 컴파일러
 시험 대상은 GitHub에 게시된 `0.7.0-rc.1`과 NCS 3.4.2다. 태그의 소스는 `35877169a6cffdd77def244695b525c2281a13c3`이다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json)
 <!-- sdk-w04-candidate-end -->
 
-**실물 호스트 1/3 완료.** 각 호스트에 공개 패키지를 설치하고 Nordic nRF54L15 DK 한 대를 USB로 연결한다. 같은 FQBN `nucode:zephyr:nu54dk`로 빌드한다.
+**실물 호스트 2/3 완료.** 각 호스트에 공개 패키지를 설치하고 Nordic nRF54L15 DK 한 대를 USB로 연결한다. 같은 FQBN `nucode:zephyr:nu54dk`로 빌드한다.
 
 | 실물 호스트 | 상태 | 근거 또는 다음 작업 |
 | --- | --- | --- |
 | Windows 11 x64 | PASS | 기본 Arduino 프로필에서 0.6.0을 갱신. IDE 2.3.11 메뉴 확인, 내장 CLI로 Blink와 SerialEcho 업로드, LED와 UART, 하드웨어 중단점 및 재개 확인. [실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>) |
-| Ubuntu x86_64 | NOT RUN, 다음 작업 | [Linux 설치부터 결과 기록까지](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
-| macOS 26 이상 Apple Silicon | NOT RUN, Linux 다음 | 같은 공개 인덱스로 설치 후 아래 항목을 확인한다. [고정 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>) |
+| Ubuntu 26.04.1 LTS x86_64 | PASS | Boards Manager로 0.6.0 갱신. IDE 메뉴, CLI의 J-Link 업로드, LED, GDB 하드웨어 중단점과 재개, UART 6/6 확인. GDB 서버와 최초 UART 시험의 오류 및 복구를 기록했다. [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>) |
+| macOS 26 이상 Apple Silicon | NOT RUN, 다음 작업 | 같은 공개 인덱스로 설치 후 아래 항목을 확인한다. [고정 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>) |
 
 #### 호스트별 완료 기준
 

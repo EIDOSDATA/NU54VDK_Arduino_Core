@@ -8,7 +8,8 @@
 | 실기 준비 | [Nordic nRF54L15 DK 3대의 J-Link와 UART 열거](evidence/sdk-w04-nrf54l15dk-preflight.json). 타깃 접속 0회, 펌웨어 쓰기 0회. [실기 범위와 기존 보드 시험 결과](../TODO_v0.7.0.md#sdk-w04-fixture) |
 | 공개 RC1 | [배포 자산, 세 OS 설치 CI와 Windows 격리 CLI](evidence/sdk-w05-public-rc1.json), [Boards Manager RC 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0-rc.1/package_nucode_nu54dk_rc_index.json) |
 | 공개 RC1의 Windows 11 실기 | [기본 Arduino 프로필 설치, IDE 메뉴, J-Link, UART, 하드웨어 중단점](evidence/sdk-w05-windows-public-rc1-runtime.json) |
-| 공개 RC1의 Linux 및 macOS 실기 | NOT RUN. 다음은 [실제 Linux PC의 검증 절차](<../02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>), 이후 macOS. |
+| 공개 RC1의 Ubuntu 26.04.1 LTS x86_64 실기 | PASS. [Boards Manager 갱신, IDE 메뉴, Blink LED, 하드웨어 중단점과 재개, SerialEcho 6/6 및 재시도](evidence/sdk-w05-linux-public-rc1-runtime.json), [Linux 검증 절차](<../02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>) |
+| 공개 RC1의 macOS 실기 | NOT RUN. 다음은 [macOS 26 이상 Apple Silicon에서 검증](../TODO_v0.7.0.md#sdk-w05-package). |
 | 초기 비공개 설치 후보 | [세 OS의 예제 빌드와 이미지 비교](evidence/sdk-w05-ncs-3.4.2-installed-examples-ci.json), [Windows 갱신과 재설치](evidence/sdk-w05-windows-candidate-lifecycle.json) |
 
 <!-- sdk-w04-index-begin -->

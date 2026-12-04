@@ -4,6 +4,74 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "sdk-w05-linux-public-rc1-runtime",
+      "date": "2026-12-04",
+      "reviewed_parent": "d5f893abf8e26636de5ba17243fbb9b8826af9f4",
+      "scope": "Ubuntu 26.04.1 LTS x86_64의 공개 RC1 실기를 기록했다. SDK GDBServer API를 사용하는 재현 절차와 UART 첫 오류 및 재시험을 반영하고, 현재 진행 현황과 다음 macOS 검증을 연결했다.",
+      "checks": {
+        "receipt": "00_Docs/04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json",
+        "receipt_sha256_utf8_lf": "554cafe4706a234b95c9bb8a184974bceea976c2f07fb6ccf2d7e61272dbffc8",
+        "public_rc1_source": "35877169a6cffdd77def244695b525c2281a13c3",
+        "archive_sha256": "98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a",
+        "markdown_utf8_and_local_links": 563,
+        "local_markdown_links": 6367,
+        "edited_markdown_documents": 8,
+        "markdown_fragment_references_touching_edited_documents": 51,
+        "unresolved_fragments_touching_edited_documents": 0,
+        "bash_syntax_blocks": 4,
+        "result_json_and_runtime_invariants": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "3ffd375bf3df1bb307e3bf3195db9326edb7fe153fa34b9b8f557af393e07fba",
+          "bytes_utf8_lf": 52509
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md",
+          "sha256_utf8_lf": "136d5fa02364fa02113ed844e8b59f4e14f090de11390daf2eac3cbcfa432b1d",
+          "bytes_utf8_lf": 9517
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "7ec527299f0a5d50031c4d1301bcfe3e4e4aa1451cc6fa7b94b0eda62d0971a8",
+          "bytes_utf8_lf": 53131
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "8e20de39cce96f0bd2b83bc4aca63fc2d3e5e3f20ff84bc162e5f45341ae5040",
+          "bytes_utf8_lf": 3817
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "1b3effbb2b66083d21b2cf38fad7c45e57488065b7794cdd51cbd7600145eece",
+          "bytes_utf8_lf": 4835
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "02949b23fd04793436153549e4bb3f1691e26c1b697947b88df67a1984868201",
+          "bytes_utf8_lf": 12236
+        },
+        {
+          "path": "00_Docs/TODO_v0.7.0.md",
+          "sha256_utf8_lf": "eb0b3029b41b88647d0d07da8bcb9fa0106ed0e20ab9fa35e8c63466a7bffffa",
+          "bytes_utf8_lf": 44334
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "ac2fb271629230ac1e601896cdedc8fc80869c5401f45c00ae0d880aee76390a",
+          "bytes_utf8_lf": 6003
+        }
+      ],
+      "physical_hosts": {
+        "windows_x86_64": "PASS",
+        "linux_x86_64": "PASS",
+        "macos_arm64": "NOT RUN"
+      },
+      "next": "00_Docs/TODO_v0.7.0.md#sdk-w05-package"
+    },
+    {
       "id": "sdk-w05-windows-public-rc1-runtime",
       "date": "2026-12-04",
       "reviewed_parent": "8e8fac3396f92a368e93a9594cbe33aba3324ae5",

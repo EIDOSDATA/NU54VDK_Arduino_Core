@@ -12,7 +12,7 @@ nRF54L15 애플리케이션 코어(CPUAPP)에서 Arduino 스케치를 빌드하�
 **RC1은 NU54VDK와 Nordic nRF54L15 DK를 같은 보드 이름으로 지원합니다.** 보드 한 대를 USB로 연결하고 `Tools > Upload probe`에서 NU54VDK는 CMSIS-DAP, Nordic DK는 `Nordic DK onboard J-Link (exact serial)`을 선택하세요. Nordic DK는 IDE나 CLI를 시작하기 전에 `NUCODE_PROBE_UID`에 해당 J-Link의 전체 일련번호를 지정합니다. BQ25186과 배터리 전압 측정은 NU54VDK 전용입니다. [보드별 검증 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)
 
 <!-- sdk-w04-release-begin -->
-Nordic DK 3대로 SDK-W04 실기 23개를 통과했습니다. 공개 RC1은 Windows 11에서 설치, IDE 메뉴, Blink 업로드와 LED, SerialEcho, 수동 중단점과 재개를 확인했습니다. 다음 검증 환경은 실제 Linux PC이고, 그다음은 macOS입니다. [Windows 실기 기록](<00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 검증 절차](<00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+Nordic DK 3대로 SDK-W04 실기 23개를 통과했습니다. 공개 RC1은 Windows 11과 Ubuntu 26.04.1에서 설치, IDE 메뉴, Blink 업로드와 LED, SerialEcho, 수동 중단점과 재개를 확인했습니다. 다음 검증 환경은 실제 macOS Apple Silicon입니다. [Windows 실기 기록](<00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<00_Docs/04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>)
 <!-- sdk-w04-release-end -->
 
 ## 빠른 시작

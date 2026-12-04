@@ -1,6 +1,6 @@
 # SDK-W05 공개 RC1 Linux 실기 검증
 
-**다음 검증 대상은 실제 Ubuntu 24.04 이상 x86_64 PC와 Nordic nRF54L15 DK 한 대다.** 데이터 통신용 USB 케이블로 DK의 온보드 J-Link에 연결한다. 이번 시험은 Linux 설치본에서 IDE 메뉴, LED, UART와 하드웨어 중단점이 동작하는지 확인한다. Linux 결과는 현재 **NOT RUN**이다. [W05 호스트별 현황](../TODO_v0.7.0.md#sdk-w05-package), [Windows 11 비교 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
+**검증 대상은 실제 Ubuntu 24.04 이상 x86_64 PC와 Nordic nRF54L15 DK 한 대다.** 데이터 통신용 USB 케이블로 DK의 온보드 J-Link에 연결한다. Linux 설치본에서 IDE 메뉴, LED, UART와 하드웨어 중단점을 확인한다. [W05 호스트별 현황](../TODO_v0.7.0.md#sdk-w05-package), [Ubuntu 26.04.1 실기 기록](<../04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [Windows 11 비교 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
 
 ## 1. 호스트와 USB 확인
 
@@ -51,18 +51,49 @@ realpath "$work/blink/Blink.ino.elf"
 
 **하드웨어 중단점**은 SerialEcho를 올리기 전에 확인한다. Blink 업로드에 사용한 빌드의 ELF와 해당 보드를 사용한다.
 
-1. 고정 Linux 툴체인 환경에서 SDK pyOCD를 사용한다. 아래는 Bash의 GDB 서버 실행 예다. J-Link 일련번호는 pyOCD의 표기대로 선행 0을 제거해 해시한다. 설치된 보호 스크립트가 프로브의 일련번호와 실제 로드한 J-Link 공유 라이브러리를 확인한다. [패키지의 프로브 보호 코드](../../tools/nu54-builder/src/nu54_builder_impl/probe_guard.py)
+1. 고정 Linux 툴체인의 SDK pyOCD로 GDB 서버를 연다. pyOCD 0.42.0의 `gdbserver` CLI는 프로브를 `SharedDebugProbeProxy`로 감싸며, 공개 RC1의 보호 스크립트는 래퍼를 `NU54:E_PROBE_BACKEND`로 거부한다. 아래 절차는 SDK의 `GDBServer` API에 해당 J-Link 세션을 전달하고 공개 RC1의 보호 스크립트를 그대로 실행한다. J-Link 일련번호는 선행 0을 제거해 해시한다. [패키지의 프로브 보호 코드](../../tools/nu54-builder/src/nu54_builder_impl/probe_guard.py)
 
    ```bash
    probe=$(printf '%d' "$((10#$NUCODE_PROBE_UID))")
    export NUCODE_SELECTED_PROBE_SHA256=$(printf '%s' "$probe" | sha256sum | cut -d' ' -f1)
    export NUCODE_ALLOW_JLINK_BACKEND=1 NUCODE_REQUIRE_JLINK_BACKEND=1
-   sdk_python="$HOME/ncs/toolchains/197d1ad490/opt/bin/python3"
+   sdk_bundle="$HOME/ncs/toolchains/197d1ad490"
+   sdk_python="$sdk_bundle/usr/local/bin/python3"
+   sdk_libraries="$sdk_bundle/lib:$sdk_bundle/lib/x86_64-linux-gnu:$sdk_bundle/usr/local/lib"
+   jlink_libraries=/opt/SEGGER/JLink
+   export LD_LIBRARY_PATH="$sdk_libraries:$jlink_libraries${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
    guard="$platform/tools/nu54-builder/src/nu54_pyocd_guard.py"
-   test -r "$guard" && "$sdk_python" -I -m pyocd gdbserver --uid "$probe" --target nrf54l --core 0 --port 3333 \
-     --connect attach --no-config --script "$guard" \
-     -O auto_unlock=false -O resume_on_disconnect=true -O cache.read_code_from_elf=false \
-     -O jlink.non_interactive=false -O jlink.power=false
+   test -r "$guard" &&
+     "$sdk_python" -I - "$guard" <<'PYTHON'
+   import os
+   import sys
+
+   from pyocd.core.helpers import ConnectHelper
+   from pyocd.gdbserver.gdbserver import GDBServer
+
+   uid = str(int(os.environ['NUCODE_PROBE_UID']))
+   guard = sys.argv[1]
+   options = {
+       'target_override': 'nrf54l', 'connect_mode': 'attach', 'auto_unlock': False,
+       'resume_on_disconnect': True, 'serve_local_only': True, 'gdbserver_port': 3333,
+       'persist': False, 'no_config': True, 'user_script': guard,
+       'cache.read_code_from_elf': False, 'cache.enable_memory': False, 'cache.enable_register': False,
+       'jlink.non_interactive': False, 'jlink.power': False,
+   }
+   session = ConnectHelper.session_with_chosen_probe(
+       unique_id=uid, blocking=False, return_first=False, options=options
+   )
+   if session is None:
+       raise SystemExit('Exact J-Link not found')
+   with session:
+       server = GDBServer(session, core=0)
+       session.gdbservers[0] = server
+       server.start()
+       try:
+           server.join()
+       finally:
+           server.stop()
+   PYTHON
    ```
 
    서버의 `NU54_PROBE_GUARD`와 `NU54_PROBE_OPEN_GUARDED` 출력에서 `J-Link-via-pyOCD`와 선택한 프로브의 해시를 확인한다.
@@ -93,7 +124,7 @@ realpath "$work/blink/Blink.ino.elf"
 ## 4. SerialEcho와 결과 기록
 
 1. 디버그 세션을 닫고 같은 설정으로 설치본의 SerialEcho를 업로드한다. 위 CLI를 사용하면 두 명령의 스케치를 `"$examples/SerialEcho"`, 빌드 디렉터리를 `"$work/echo"`로 바꾼다.
-2. 해당 DK의 VCOM1을 **115200 8N1, Newline**으로 연다. 서로 다른 문자열 3개를 보내고 각 줄의 `NUCODE_M6_ECHO:<보낸 문자열>` 응답을 대조한다. 포트를 닫았다 다시 열고 새로운 문자열 3개로 반복한다.
+2. 해당 DK의 VCOM1을 **115200 8N1, Newline**으로 연다. 서로 다른 문자열 3개를 보내고 각 줄의 `NUCODE_M6_ECHO:<보낸 문자열>` 응답을 대조한다. 포트를 닫았다 다시 열고 새로운 문자열 3개로 반복한다. 업로드 직후 첫 응답에 예상 밖 바이트가 섞이면 첫 송수신 원문과 실행 조건을 보존한다. 같은 이미지를 다시 올리고 각 포트를 연 뒤 LF 한 번과 그 응답으로 줄을 동기화한다. 동기화 뒤 세 입력을 별도로 시험하고, 동기화에 사용한 프레임은 여섯 응답 집계에서 제외한다.
 3. 결과에 Ubuntu, IDE 및 CLI 버전, 패키지 버전과 소스, SDK와 툴체인, IDE 메뉴, 실제 업로드 경로와 프로브 SHA-256을 남긴다. 각 스케치의 HEX와 ELF 해시, Blink의 LED 및 중단점 적중과 재개, SerialEcho 두 세션의 여섯 입력 및 응답 일치 여부를 각각 기록한다. MCU에서 이미지를 읽어 대조했다면 주소 구간별 예상 및 실측 해시를 첨부한다. 실패한 시도와 복구 후 결과를 함께 보존하고 미실행 항목은 `NOT RUN`으로 둔다. [검증 기록 목차](<../04_검증 기록/README.md>)
 
-비교 대상은 RC1 소스 `35877169a6cffdd77def244695b525c2281a13c3`, 코어 ZIP SHA-256 `98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a`다. Linux 결과를 W05에 기록한 뒤 실제 macOS Apple Silicon에서 같은 장치 시험을 진행한다. [공개 자산 검증 기록](<../04_검증 기록/evidence/sdk-w05-public-rc1.json>)
+비교 대상은 RC1 소스 `35877169a6cffdd77def244695b525c2281a13c3`, 코어 ZIP SHA-256 `98417326883dd9dd80ac042f388f3dbddb07c4d8581a51e45057e66be86f0c1a`다. 실제 macOS Apple Silicon에서도 같은 공개 RC1으로 장치 시험을 진행한다. [공개 자산 검증 기록](<../04_검증 기록/evidence/sdk-w05-public-rc1.json>)

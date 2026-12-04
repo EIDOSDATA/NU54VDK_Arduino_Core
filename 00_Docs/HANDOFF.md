@@ -8,16 +8,17 @@
 | --- | --- | --- |
 | SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
 | SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-evidence.zip>) | 완료 |
-| SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>) | 실물 호스트 1/3. 다음은 Linux, 이후 macOS |
+| SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11·Ubuntu 26.04.1 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>) | 실물 호스트 2/3. 다음은 macOS |
 | SDK-W06 | W05 결과 대기 | 지원표와 릴리스 문서 마감, 정식 배포 승인 |
 
 ## v0.7.0 재개 순서
 
-1. 실제 Ubuntu x86_64 PC에 공개 `0.7.0-rc.1`을 설치한다. Nordic nRF54L15 DK 한 대로 IDE 메뉴, Blink와 LED, SerialEcho, 수동 하드웨어 중단점과 재개를 확인하고 결과를 기록한다. [Linux 검증 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
-2. 실제 macOS 26 이상 Apple Silicon에서 같은 RC 인덱스와 장치 시험을 진행한다. 호스트마다 패키지 소스, IDE에서 본 이름, 사용한 업로드 경로와 장치 결과를 남긴다. [W05 완료 기준](TODO_v0.7.0.md#sdk-w05-package)
-3. 두 호스트 결과를 반영한 뒤 SDK-W06에서 지원표, 정식 소스와 배포 자산을 확정한다. 현재 완료한 단계는 6개 중 4개다.
+1. 실제 macOS 26 이상 Apple Silicon에서 같은 RC 인덱스로 설치하고 Nordic nRF54L15 DK 한 대로 IDE 메뉴, Blink와 LED, SerialEcho, 수동 하드웨어 중단점과 재개를 확인한다. 패키지 소스, IDE 표시값, 업로드 경로, 장치 결과를 기록한다. [macOS 고정 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [W05 완료 기준](TODO_v0.7.0.md#sdk-w05-package)
+2. macOS 결과를 반영한 뒤 SDK-W06에서 지원표, 정식 소스와 배포 자산을 확정한다. 현재 완료한 단계는 6개 중 4개다.
 
 ## 개발 환경과 결과 기록
+
+Ubuntu의 공개 RC1은 pyOCD `gdbserver` CLI와 프로브 보호 코드가 충돌했다. 같은 설치본의 보호 코드를 유지한 채 SDK `GDBServer` API로 중단점과 재개를 확인했다. 첫 UART 시험은 응답 앞에 두 바이트가 섞였으며, 같은 HEX를 다시 올리고 줄을 동기화한 뒤 6/6을 통과했다. [Linux 검증 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>)
 
 Windows 개발 검증에는 `NUCODE_NCS_ROOT=D:/n54v070/sdk/v3.4.2`와 `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`를 사용했다. 이전 환경에서 이어갈 때는 해당 경로와 실제 SDK 및 보드 리비전을 대조한다. [3.4.2 lock](../tools/ci/ncs-3.4.2.lock.json), [기여 안내](../CONTRIBUTING.md)
 
