@@ -13,3 +13,9 @@
 ## 정식 공개 후 설치
 
 공개 다운로드 9개와 stable 인덱스의 해시를 확인했습니다. 실제 Mac에서 IDE 내장 CLI로 공개 패키지를 설치하고 Boards Manager에서 **0.7.0 installed**를 확인했습니다. [공개 설치 원장](<../../04_검증 기록/evidence/sdk-w06-v0.7.0-publication.json>)
+
+### main 게시 후 CI 이력
+
+공개 인덱스를 갱신한 첫 실행에서 M10·M18이 v0.6.0 해시를 기대해 실패했습니다. v0.7.0 공개 인덱스의 실제 크기와 해시를 검사하도록 교정했고 M22의 이전 배포용 허용 목록에도 새 해시를 추가했습니다. M10·M18·M22의 패키지 및 배포 검사 51개가 통과했습니다. [최초 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47367898469) · [검사 교정](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/204929752273886e4f8b0bb21d51a1c2a1c43c7c)
+
+문서를 main에 반영하면서 M24 생성 문서의 링크 세 개를 바꿔 생성기 출력과 차이가 났습니다. 링크를 생성기 원본대로 복원한 커밋에서 문서·생성물·패키지 검사가 통과했습니다. 그 실행에서 Windows의 M11 호스트 시험은 시간 초과 후 자식 프로세스가 파일을 남겨 실패했습니다. 해당 시험은 CI 프로세스 종료를 확인하는 시험이며, 공개 설치와 USB 실기 근거는 위 표에 있습니다. [생성 문서 복원 후 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47370220812)
