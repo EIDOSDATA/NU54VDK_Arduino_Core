@@ -6,6 +6,8 @@ Nordic DK용 MCUboot 후보 빌드, DTS의 저장소 비중첩, 고정 imgtool�
 
 같은 DK에서 TF-M 결합 서명 이미지의 부팅, 기존 Settings/ZMS 36 KiB의 Secure 스테이징, EEPROM·본딩 설정 레코드 보존과 확정 전 롤백을 확인했다. [결합 이미지 실기와 ELF·HEX 해시](evidence/m36-nrf54l15dk-combined-runtime.json)
 
+후속 실기에서 기준판, 시험판과 롤백 뒤 기준판의 LittleFS 파일·볼륨 해시가 일치했다. 세 부팅에서 기존 M34 본딩의 L4 암호화 재연결과 GATT 읽기를 확인했다. [LittleFS·본딩 실기와 ELF·HEX 해시](evidence/m36-nrf54l15dk-littlefs-bond-runtime.json)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)

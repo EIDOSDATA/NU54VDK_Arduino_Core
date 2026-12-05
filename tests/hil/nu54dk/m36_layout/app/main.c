@@ -18,6 +18,10 @@
 
 static uint8_t eeprom[EEPROM_HEADER_BYTES + EEPROM_PAYLOAD_BYTES];
 
+#if defined(CONFIG_BT) && defined(CONFIG_FILE_SYSTEM_LITTLEFS)
+int m36_verify_fs_and_start_ble(void);
+#endif
+
 static int read_eeprom(const char *name, size_t size, settings_read_cb read,
                        void *arg, void *context)
 {
@@ -79,5 +83,12 @@ int main(void)
         return 0;
     }
     printk("M36 NS READY bond_records=%u psa_rng=%u\n", bonds, (unsigned int)sizeof(rng));
+#if defined(CONFIG_BT) && defined(CONFIG_FILE_SYSTEM_LITTLEFS)
+    status = m36_verify_fs_and_start_ble();
+    if (status != 0)
+    {
+        printk("M36 NS FAIL fs_ble=%d\n", status);
+    }
+#endif
     return 0;
 }

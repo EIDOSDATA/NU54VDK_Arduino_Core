@@ -151,3 +151,28 @@ for role in baseline trial; do
 done
 )
 ```
+
+## LittleFS와 기존 L4 본딩의 롤백 시험
+
+파일 보존에는 LittleFS의 Nordic DK 기본 블록 구성으로 만든 32 KiB 볼륨을 사용한다. `seed_littlefs.c`가 만든 4,321바이트 `retained.bin`을 빈 시험 파티션에 먼저 배치한다. 기준판·시험판·롤백 후 기준판은 `READ_ONLY | NO_FORMAT`으로 마운트하고 파일 길이와 SHA-256을 UART에 출력한다. 각 부팅에서 이미지 바깥에 있는 32 KiB 파티션 전체의 해시도 대조한다. 시험 종료 후 시험 전 파티션의 바이트를 복원한다. [파일 생성기](../../tests/hil/nu54dk/m36_layout/seed_littlefs.c) · [시험용 저장소·BLE 앱](../../tests/hil/nu54dk/m36_layout/app/fs_ble.c)
+
+같은 SDK의 LittleFS를 사용해 호스트에서 시험 볼륨을 만든다. 위 빌드에서 `west`의 CMake 인자에 `"-DEXTRA_CONF_FILE=$fixture/app/fs_ble.conf"`를 추가하고, `sign_combined.py`에 `--fs-ble`을 지정하면 기준판 `2.1.0+0`과 시험판 `2.1.1+0`이 생성된다.
+
+```sh
+lfs="$PWD/modules/fs/littlefs"
+cc -std=c11 -DLFS_NO_ASSERT -I "$lfs" "$fixture/seed_littlefs.c" \
+  "$lfs/lfs.c" "$lfs/lfs_util.c" "$lfs/bd/lfs_rambd.c" -o "$scratch/seed-lfs"
+"$scratch/seed-lfs" > "$scratch/littlefs.img"
+```
+
+BLE 시험에서는 M34에서 이미 본딩한 같은 Mac과 Nordic DK를 사용한다. 앱이 기존 Settings/ZMS에서 본딩을 불러온 뒤 새 페어링을 거부한다. Mac은 이미 알고 있는 장치 식별자로 연결해 `fc93a761-cafd-480f-b6a7-8e4843156802` 특성을 읽는다. DK가 기존 peer의 해시와 16바이트 키의 보안 레벨 L4를 함께 확인해야 읽기가 성공한다. 읽기 값인 `m36-baseline` 또는 `m36-trial`을 실행 중인 서명 이미지와 대조한다. 각 부팅에서 연결을 별도로 열고 닫는다. [시험 Kconfig](../../tests/hil/nu54dk/m36_layout/app/fs_ble.conf)
+
+Zephyr는 `BT_SMP_SC_PAIR_ONLY`, `BT_SIGNING`, `BT_KEYS_OVERWRITE_OLDEST`를 본딩 레코드의 형식에 기록한다. 시험 이미지의 해당 옵션을 M34와 같게 유지하고 서명 전에 확인한다. 연결 보안은 GATT와 연결 콜백에서 L4로 요구한다. 시험 앱은 Settings 쓰기 대상을 읽기 전용으로 두어 본딩 처리와 GATT 캐시가 원본을 수정하지 못하게 한다. [고정 Zephyr 본딩 저장 구현](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/subsys/bluetooth/host/keys.c)
+
+| Nordic DK 부팅 | MCUboot `image_ok` | LittleFS 파일·볼륨 | 같은 본딩의 L4 GATT 값 |
+| --- | --- | --- | --- |
+| 기준판 `2.1.0+0` | `0x01` | SHA-256 일치 | `m36-baseline` |
+| 시험판 `2.1.1+0` | `0xff` | SHA-256 일치 | `m36-trial` |
+| 리셋으로 롤백한 `2.1.0+0` | `0x01` | SHA-256 일치 | `m36-baseline` |
+
+첫 이미지의 본딩 형식 옵션이 M34와 달라 Zephyr가 시험 본딩을 삭제했다. 보드 안에서 그 레코드를 복원하고 M34의 기존 L4 연결로 확인했다. 다음 시도에서는 SWD 해시 읽기 뒤 Mac이 광고를 찾지 못했다. 최종 시험은 각 부팅의 GATT 검증과 연결 종료를 먼저 수행하고, 그 뒤 SWD로 전체 LittleFS 구간과 실행 이미지를 읽었다. 세 단계의 연결에서 사용한 암호화 키는 16바이트였고 새 페어링은 0건이었다. 최종 복원 후 원래 M34 펌웨어·EEPROM과 같은 본딩의 L4 재연결을 확인했다. [실기 원장과 ELF·HEX 해시](<../04_검증 기록/evidence/m36-nrf54l15dk-littlefs-bond-runtime.json>)

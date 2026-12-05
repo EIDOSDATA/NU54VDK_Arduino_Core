@@ -36,10 +36,16 @@ def signed_length(data):
     return tlv_start + tlv_size
 
 
-def sign(sdk, build, key, result, trial):
+def sign(sdk, build, key, result, trial, fs_ble=False):
     result.mkdir(parents=True, exist_ok=True)
     config = (build / 'zephyr/.config').read_text().splitlines()
     require('CONFIG_SETTINGS_ZMS=y' in config, 'Non-secure fixture must read the existing ZMS format')
+    if fs_ble:
+        for option in ('CONFIG_FILE_SYSTEM_LITTLEFS=y', 'CONFIG_BT_SETTINGS=y',
+                       '# CONFIG_BT_SMP_SC_PAIR_ONLY is not set',
+                       '# CONFIG_BT_SIGNING is not set', '# CONFIG_BT_KEYS_OVERWRITE_OLDEST is not set',
+                       'CONFIG_BT_SMP_APP_PAIRING_ACCEPT=y'):
+            require(option in config, f'LittleFS/BLE fixture is missing {option}')
     secure, secure_info = read_image(build / 'tfm/bin/tfm_s.hex', 'secure', (0x20000000, 0x20020000))
     nonsecure, ns_info = read_image(build / 'zephyr/zephyr.hex', 'nonsecure', (0x20020000, 0x20040000))
     role = 'trial' if trial else 'baseline'
@@ -52,7 +58,7 @@ def sign(sdk, build, key, result, trial):
     payload = result / 'combined-payload.bin'
     payload.write_bytes(bytes(secure.tobinarray(start=PRIMARY['secure'][0], end=nonsecure.maxaddr())))
     tool = [sys.executable, str(sdk / 'bootloader/mcuboot/scripts/imgtool.py')]
-    version = '2.0.1+0' if trial else '2.0.0+0'
+    version = f'2.{int(fs_ble)}.{int(trial)}+0'
     signed = result / 'combined.signed.bin'
     slot_bytes = size(REGIONS['slot0_partition'])
     command = tool + ['sign', '--key', str(key), '--version', version, '--security-counter', '1',
@@ -94,9 +100,10 @@ def main():
     for name in ('sdk', 'build', 'key', 'result'):
         parser.add_argument(f'--{name}', type=Path, required=True)
     parser.add_argument('--trial', action='store_true')
+    parser.add_argument('--fs-ble', action='store_true')
     args = parser.parse_args()
     try:
-        sign(args.sdk, args.build, args.key, args.result, args.trial)
+        sign(args.sdk, args.build, args.key, args.result, args.trial, args.fs_ble)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'M36 signing failed: {error}\n')
 
