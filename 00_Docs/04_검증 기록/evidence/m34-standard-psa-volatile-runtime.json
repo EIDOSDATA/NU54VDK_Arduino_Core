@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "scope": "M34 standard profile PSA random and volatile HMAC-SHA-256 key lifecycle",
+  "recorded_at_utc": "2026-12-05T04:32:49.152142+00:00",
+  "tested_firmware_source": "6e380c261519da789bdade443813c2380c20d931",
+  "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": {
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "1.6.0",
+    "ncs": "3.4.2",
+    "zephyr": "4.4.2",
+    "toolchain_bundle_id": "fa36dcc52a",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9"
+  },
+  "serial": {
+    "baud": 115200,
+    "framing": "8N1",
+    "terminator": "LF",
+    "dtr": true
+  },
+  "test_protocol": {
+    "live": "RUN verifies two 32-byte requests, key generation, same and changed HMAC input, key deletion, invalid-handle rejection and unchanged output. A second tested key remains live.",
+    "cold": "Remove all power, observe the same onboard USB probe disappear and return, then issue CHECK with the former live handle before any key creation. The expected result is invalid handle, with unchanged output.",
+    "redactions": [
+      "physical probe identifiers",
+      "host serial port paths",
+      "transient key handles"
+    ],
+    "rng_claim": "Request success and distinct samples, with no statistical or entropy-source qualification."
+  },
+  "board_results": [
+    {
+      "board": "Nordic nRF54L15 DK",
+      "build_status": "PASS",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "generated_kconfig_sha256": "8c87c2cbd18cfc6bd115606fad2ff1d4d20bbc7cf04651eeaa34f5d456e1dc5c",
+      "generated_kconfig": [
+        "CONFIG_PSA_CRYPTO=y",
+        "CONFIG_PSA_WANT_GENERATE_RANDOM=y",
+        "CONFIG_PSA_WANT_ALG_HMAC=y",
+        "CONFIG_PSA_WANT_KEY_TYPE_HMAC=y",
+        "CONFIG_PSA_CRYPTO_DRIVER_CRACEN=y",
+        "# CONFIG_MBEDTLS_PSA_CRYPTO_STORAGE_C is not set"
+      ],
+      "image": {
+        "hex_sha256": "b322c71310cea1940e531013e886585ceaef469c82f5c0cb8463fe02923bf473",
+        "elf_sha256": "fd0ad2ed4ca958573c734dcdf1c9b7f8a35b350246d22d4fec1b8fb22a4fe2e7"
+      },
+      "status": "LIVE_PASS",
+      "usb": {
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+        "vid_pid": "1366:1069",
+        "same_usb_device_across_planes": true,
+        "uart": "VCOM1/UART20"
+      },
+      "start_utc": "2026-12-05T04:27:14.324469+00:00",
+      "upload": {
+        "hex_sha256": "b322c71310cea1940e531013e886585ceaef469c82f5c0cb8463fe02923bf473",
+        "elf_sha256": "fd0ad2ed4ca958573c734dcdf1c9b7f8a35b350246d22d4fec1b8fb22a4fe2e7",
+        "status": "PASS"
+      },
+      "live_uart": [
+        {
+          "command": "READY",
+          "response": "M34 PASS PSA_FRESH\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 PASS RANDOM\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 PASS GENERATE\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 PASS USE\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 PASS DESTROY\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 PASS DELETED_REJECTED\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 PASS LIVE_BEFORE_POWER_CYCLE\r\n"
+        },
+        {
+          "command": "RUN",
+          "response": "M34 LIVE_ID <previous-handle>"
+        }
+      ],
+      "cold_power": "NOT_RUN",
+      "blocking_condition": "No completed USB power-off and reconnect observation for this board."
+    },
+    {
+      "board": "NU54VDK",
+      "build_status": "PASS",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=pyocd",
+      "generated_kconfig_sha256": "8c87c2cbd18cfc6bd115606fad2ff1d4d20bbc7cf04651eeaa34f5d456e1dc5c",
+      "generated_kconfig": [
+        "CONFIG_PSA_CRYPTO=y",
+        "CONFIG_PSA_WANT_GENERATE_RANDOM=y",
+        "CONFIG_PSA_WANT_ALG_HMAC=y",
+        "CONFIG_PSA_WANT_KEY_TYPE_HMAC=y",
+        "CONFIG_PSA_CRYPTO_DRIVER_CRACEN=y",
+        "# CONFIG_MBEDTLS_PSA_CRYPTO_STORAGE_C is not set"
+      ],
+      "image": {
+        "hex_sha256": "b322c71310cea1940e531013e886585ceaef469c82f5c0cb8463fe02923bf473",
+        "elf_sha256": "db30fcf6826c0ac57c9830f68374eb261f0be455683e90c6845b1877b2f4f6a4"
+      },
+      "status": "NOT_RUN",
+      "cold_power": "NOT_RUN",
+      "blocking_condition": "The board was not available to the Mac as a matched USB probe and data port."
+    }
+  ],
+  "physical_pass_count": 0,
+  "public_example": {
+    "name": "VolatileHmac",
+    "status": "BUILD_PASS",
+    "image": {
+      "hex_sha256": "c03e159545544016dbc05c09df9c7f515cc6840cf3b7de04f520ed7b67b13515",
+      "elf_sha256": "4c677d43eeadc18e723209520a61b5caf2cdabefba1c3c20db3d4a16cf712326"
+    }
+  },
+  "unsupported_profile": {
+    "feature_set": "ble",
+    "status": "REJECTED_AS_EXPECTED",
+    "error": "NU54:E_FEATURE_PROFILE"
+  },
+  "build_attempts": [
+    {
+      "status": "FAIL",
+      "error": "psa/crypto.h missing during Arduino library discovery",
+      "recovery": "Compile the PSA implementation after library discovery adds the opt-in feature configuration."
+    },
+    {
+      "status": "FAIL",
+      "error": "array not found under Zephyr minimal C++ runtime",
+      "recovery": "Use fixed-size byte arrays and the available C headers."
+    },
+    {
+      "status": "PASS",
+      "builds": [
+        "standard/dk_jlink",
+        "standard/pyocd",
+        "VolatileHmac"
+      ]
+    }
+  ]
+}

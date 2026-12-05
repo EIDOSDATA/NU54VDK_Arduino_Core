@@ -13,7 +13,7 @@
 
 ## 다음 개발 작업
 
-v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. `Dev-0.8.0`에 두 보드와 12개 Feature set의 M34 지원 범위와 합격 기준을 기록했습니다. 다음 구현은 `standard`의 PSA 난수와 임시 키부터 시작합니다. [M34 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [v0.8.0 작업 계획](TODO_v0.8.0.md) · [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
+v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. `Dev-0.8.0`에는 두 보드와 12개 Feature set의 M34 기준과 `standard`의 첫 PSA 난수·임시 HMAC 키 구현이 있습니다. 현재 구성의 보드별 실기 결과를 확인한 뒤 M34의 다음 범위를 진행합니다. [M34 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [실기 원장](<04_검증 기록/evidence/m34-standard-psa-volatile-runtime.json>) · [v0.8.0 작업 계획](TODO_v0.8.0.md) · [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
 
 v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 

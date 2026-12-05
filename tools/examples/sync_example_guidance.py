@@ -143,6 +143,7 @@ def _recipe_group(library: str, sketch: str) -> str:
             return "serial"
         return "board_system_power"
     direct_groups = {
+        "NUCODE_Crypto": "crypto",
         "NUCODE_Radio_IEEE802154": "radio_802154",
         "NUCODE_Radio_ESB": "radio_esb",
         "NUCODE_Radio_Coexistence": "radio_coexistence",
@@ -187,6 +188,11 @@ def _recipe_group(library: str, sketch: str) -> str:
 def _security_guidance(identity: str) -> dict[str, str]:
     """! @brief 예제가 주장하는 보안 범위를 과장하지 않는 분류를 만듭니다. """
 
+    if identity.startswith("NUCODE_Crypto/"):
+        return {
+            "classification": "volatile_key_demo",
+            "guidance": "임시 키를 삭제하고 키 원본과 난수는 출력하지 않습니다.",
+        }
     sensitive_tokens = ("Security", "Dfu", "Mesh_Update", "Companion", "LegacySigning")
     if any(token in identity for token in sensitive_tokens):
         return {
@@ -255,7 +261,8 @@ def _materialized_record(
         ordered_candidates[(candidate_position + offset) % len(ordered_candidates)]
         for offset in range(1, min(3, len(ordered_candidates)))
     ]
-    lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    lock_path = LOCK_PATH.with_name("ncs-3.4.2.lock.json") if library == "NUCODE_Crypto" else LOCK_PATH
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
     result.update({
         "recipe_group": _recipe_group(library, example),
         "purpose": _first_brief(source, identity),
@@ -666,7 +673,7 @@ def render_example_guide(
     for identity, record in records.items():
         groups.setdefault(record["recipe_group"], []).append((identity, record))
     lines.extend((
-        "## Functional Recipe — 29개 기능군",
+        f"## Functional Recipe — {len(groups)}개 기능군",
         "",
         "한 기능군 안에서도 central/peripheral, advertiser/observer처럼 역할과 상태 전이가 다르면 별도 Sketch로 유지합니다.",
         "",
@@ -681,7 +688,7 @@ def render_example_guide(
         ))
         lines.append("")
     lines.extend((
-        "## Reference — 전체 204개",
+        f"## Reference — 전체 {len(records)}개",
         "",
         "권장 profile은 IDE의 Feature set에 대응하는 CLI 값입니다. 보드 수와 역할은 각 예제의 실행 조건입니다.",
         "전체 표의 runtime 분류는 `procedure_documented_not_physical_pass`입니다. "

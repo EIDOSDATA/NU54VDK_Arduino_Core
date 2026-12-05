@@ -69,7 +69,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 - [NUCODE_BLE_DFU/SecureDfuPeripheral](<NUCODE_BLE_DFU/examples/SecureDfuPeripheral/SecureDfuPeripheral.ino>): 인증된 BLE SMP DFU와 MCUboot image 확인 절차를 실행합니다.
 
-## Functional Recipe — 29개 기능군
+## Functional Recipe — 30개 기능군
 
 한 기능군 안에서도 central/peripheral, advertiser/observer처럼 역할과 상태 전이가 다르면 별도 Sketch로 유지합니다.
 
@@ -149,6 +149,10 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 [NUCODE_NU54DK/BoardInfo](<NUCODE_NU54DK/examples/BoardInfo/BoardInfo.ino>), [NUCODE_NU54DK/CounterAlarm](<NUCODE_NU54DK/examples/CounterAlarm/CounterAlarm.ino>), [NUCODE_NU54DK/SystemOffWake](<NUCODE_NU54DK/examples/SystemOffWake/SystemOffWake.ino>), [NUCODE_NU54DK/WatchdogBasic](<NUCODE_NU54DK/examples/WatchdogBasic/WatchdogBasic.ino>)
 
+### `crypto` (1개)
+
+[NUCODE_Crypto/VolatileHmac](<NUCODE_Crypto/examples/VolatileHmac/VolatileHmac.ino>)
+
 ### `gpio_interrupt` (2개)
 
 [NUCODE_NU54DK/Blink](<NUCODE_NU54DK/examples/Blink/Blink.ino>), [NUCODE_NU54DK/InterruptButton](<NUCODE_NU54DK/examples/InterruptButton/InterruptButton.ino>)
@@ -189,7 +193,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 [EEPROM/EEPROMPersistence](<EEPROM/examples/EEPROMPersistence/EEPROMPersistence.ino>), [LittleFS/LittleFSPersistence](<LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino>), [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>)
 
-## Reference — 전체 204개
+## Reference — 전체 205개
 
 권장 profile은 IDE의 Feature set에 대응하는 CLI 값입니다. 보드 수와 역할은 각 예제의 실행 조건입니다.
 전체 표의 runtime 분류는 `procedure_documented_not_physical_pass`입니다. 실제 보드에서 확인한 결과는 버전별 검증 기록에서 찾을 수 있습니다.
@@ -365,6 +369,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 | [NUCODE_BLE_Security/SecureConsumerControl](<NUCODE_BLE_Security/examples/SecureConsumerControl/SecureConsumerControl.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureConsumerControl 실행 보드 |
 | [NUCODE_BLE_Security/SecureKeyboard](<NUCODE_BLE_Security/examples/SecureKeyboard/SecureKeyboard.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureKeyboard 실행 보드 |
 | [NUCODE_BLE_Security/SecureMouse](<NUCODE_BLE_Security/examples/SecureMouse/SecureMouse.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureMouse 실행 보드 |
+| [NUCODE_Crypto/VolatileHmac](<NUCODE_Crypto/examples/VolatileHmac/VolatileHmac.ino>) | `crypto` | `standard` | 1대 — VolatileHmac 실행 보드 |
 | [NUCODE_NU54DK/AnalogChannels](<NUCODE_NU54DK/examples/AnalogChannels/AnalogChannels.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogChannels 실행 보드 |
 | [NUCODE_NU54DK/AnalogReadA0](<NUCODE_NU54DK/examples/AnalogReadA0/AnalogReadA0.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogReadA0 실행 보드 |
 | [NUCODE_NU54DK/AnalogResolution](<NUCODE_NU54DK/examples/AnalogResolution/AnalogResolution.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogResolution 실행 보드 |

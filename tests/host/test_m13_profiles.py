@@ -125,6 +125,7 @@ class M13ProfileContractTests(unittest.TestCase):
                 "Sweep",
                 "EEPROMPersistence",
                 "LittleFSPersistence",
+                "VolatileHmac",
                 "NUSCentral",
                 "NUSPeripheral",
                 "GAPCentral",
