@@ -13,9 +13,9 @@
 
 ## 다음 개발 작업
 
-v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. `Dev-0.8.0`의 M34에서 `standard`의 PSA 난수와 임시 HMAC 키 수명을 Nordic nRF54L15 DK 한 대로 검증했습니다. 키 삭제 뒤와 전원 재인가 뒤 모두 이전 키 사용을 거부했습니다. 이어지는 M34 후보는 지원표의 PSA 연산 확대와 KMU 영속 키입니다. [M34 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [실기 원장](<04_검증 기록/evidence/m34-standard-psa-volatile-runtime.json>) · [v0.8.0 작업 계획](TODO_v0.8.0.md) · [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
+v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. `Dev-0.8.0`의 M34에서 `standard`의 PSA 난수와 임시 HMAC 키 수명을 Nordic nRF54L15 DK 한 대로 검증했습니다. 키 삭제 뒤와 전원 재인가 뒤 모두 이전 키 사용을 거부했습니다. [M34 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [실기 원장](<04_검증 기록/evidence/m34-standard-psa-volatile-runtime.json>) · [v0.8.0 작업 계획](TODO_v0.8.0.md) · [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
 
-같은 DK의 `standard`에서 AES-128-GCM과 ECDSA P-256의 정상 동작과 변조 거부를 30/30 확인했습니다. `ble`의 암호 연산과 KMU 영속 키는 지원표의 후속 후보입니다. [AES-GCM·ECDSA 실기 원장](<04_검증 기록/evidence/m34-standard-aes-gcm-ecdsa-runtime.json>)
+같은 DK의 `standard`에서 AES-128-GCM과 ECDSA P-256은 30/30, KMU 영속 AES-128-GCM은 19/19 통과했습니다. KMU 키는 전원 재인가 뒤 기존 암호문을 복호화했고, 키 원본 내보내기와 삭제 후 사용을 거부했습니다. 시험 슬롯 128의 재사용과 정리도 마쳤습니다. `ble`의 암호 연산과 KMU 영속 키는 지원표의 후속 후보입니다. [AES-GCM·ECDSA 실기 원장](<04_검증 기록/evidence/m34-standard-aes-gcm-ecdsa-runtime.json>) · [KMU 실기 원장](<04_검증 기록/evidence/m34-standard-kmu-aes-128-runtime.json>)
 
 v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 

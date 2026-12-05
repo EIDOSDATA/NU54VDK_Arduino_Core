@@ -27,3 +27,5 @@ M36은 M30의 고정 레이아웃·서명 BLE DFU·롤백과 M32의 Mesh DFU 근
 착수 시 Mac의 NCS workspace를 3.4.2 lock과 대조했고, 기존 AC-03 호스트 저장소 계약 시험 6개가 모두 통과했다. [호스트 저장소 계약 시험](../tests/host/test_ac03_storage_contract.py)
 
 `standard`의 AES-128-GCM과 ECDSA P-256을 구현했다. Nordic nRF54L15 DK에서 공개 벡터, 생성 키의 정상 사용 및 변조된 암호문·태그·AAD·nonce·메시지·서명 거부까지 **30/30 PASS**했다. 첫 시도의 CRACEN 공개키 내보내기 설정 오류도 원장에 기록했다. [AES-GCM·ECDSA 실기 원장](<04_검증 기록/evidence/m34-standard-aes-gcm-ecdsa-runtime.json>)
+
+`standard`의 KMU 영속 AES-128-GCM은 Nordic nRF54L15 DK 한 대에서 **19/19 PASS**했다. 전원 재인가 뒤 기존 암호문을 복호화했고, 키 원본 내보내기와 삭제 후 조회·복호화를 거부했다. 슬롯 128의 재사용과 시험 키 정리까지 확인했다. [KMU 실기 원장](<04_검증 기록/evidence/m34-standard-kmu-aes-128-runtime.json>)
