@@ -33,3 +33,5 @@ M36은 M30의 고정 레이아웃·서명 BLE DFU·롤백과 M32의 Mesh DFU 근
 `standard`의 앱 영속 데이터 저장소는 Nordic nRF54L15 DK 한 대에서 **23/23 PASS**했다. 쓰기·읽기와 256바이트 값 교체, 전원 재인가 뒤 값 유지, 삭제 후 `Error::not_found`, 다른 키의 유지와 시험 키 정리를 확인했다. `SettingsStorage` 예제는 `standard`와 `ble`에서 빌드했다. 기존 데이터의 업데이트 회귀는 후속 지원 검증으로 남겨 둔다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
 
 `ble`의 앱 영속 데이터와 BLE 본딩 공존은 Nordic nRF54L15 DK 한 대와 Mac에서 PASS했다. 전원 재인가 후 앱 값이 유지됐고 Mac이 기존 본딩으로 재연결했다. 앱 값을 삭제한 후에도 같은 본딩으로 다시 연결해 암호화 GATT 특성을 읽었다. 두 재연결의 새 페어링은 0건이었다. [BLE 저장소·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-storage-bond-runtime.json>)
+
+`ble`의 PSA Crypto는 같은 Nordic DK와 Mac의 기존 본딩 연결에서 **25/25 PASS**했다. AES-128-GCM의 왕복 암호화와 암호문·태그·AAD 변조 거부, ECDSA P-256 서명·공개키 검증과 메시지·서명 변조 거부를 확인했다. CRACEN 드라이버의 반환값을 측정했고, 연산 뒤에도 새 페어링 없이 같은 본딩으로 암호화 GATT 읽기를 마쳤다. [BLE PSA·CRACEN 실기 원장](<04_검증 기록/evidence/m34-ble-psa-cracen-runtime.json>)

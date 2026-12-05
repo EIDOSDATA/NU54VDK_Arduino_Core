@@ -19,7 +19,9 @@ v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. 
 
 같은 DK의 `standard`에서 Settings/ZMS 앱 영속 데이터 시험도 **23/23 통과**했습니다. 전원을 모두 차단했다가 연결한 뒤 같은 값을 읽었고, 삭제한 값의 읽기는 `Error::not_found`로 거부됐습니다. 두 시험 키는 모두 정리했습니다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
 
-`ble`의 앱 영속 데이터와 본딩 공존 실기도 Nordic DK 한 대에서 완료했습니다. 전원 재인가 뒤 같은 값을 읽었고 Mac이 새 페어링 없이 암호화 연결을 복원했습니다. 앱 값은 삭제됐으며 같은 본딩은 재연결 뒤에도 유지됐습니다. `ble`에서의 PSA·CRACEN·KMU 연산은 후속 검증 대상입니다. [BLE 저장소·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-storage-bond-runtime.json>)
+`ble`의 앱 영속 데이터와 본딩 공존 실기도 Nordic DK 한 대에서 완료했습니다. 전원 재인가 뒤 같은 값을 읽었고 Mac이 새 페어링 없이 암호화 연결을 복원했습니다. 앱 값은 삭제됐으며 같은 본딩은 재연결 뒤에도 유지됐습니다. [BLE 저장소·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-storage-bond-runtime.json>)
+
+같은 Nordic DK와 Mac의 기존 본딩으로 `ble`의 AES-128-GCM·ECDSA P-256 정상·변조 검사와 CRACEN 호출을 **25/25 통과**했습니다. Mac은 연산 전후 같은 연결과 다음 재연결에서 모두 암호화 GATT를 읽었습니다. 다음 `ble` 실기 후보는 KMU 영속 키 수명과 본딩의 공존입니다. [BLE PSA·CRACEN 실기 원장](<04_검증 기록/evidence/m34-ble-psa-cracen-runtime.json>)
 
 v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 

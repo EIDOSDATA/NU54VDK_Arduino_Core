@@ -6,6 +6,7 @@
 | --- | --- |
 | 앱 데이터의 쓰기·읽기·전원 재인가·삭제 | [Settings/ZMS 23/23](evidence/m34-standard-storage-runtime.json) |
 | `ble` 앱 데이터와 BLE 본딩 공존 | [전원 재인가 후 값 유지와 본딩 재연결, 앱 삭제 후 본딩 유지](evidence/m34-ble-storage-bond-runtime.json) |
+| `ble` 본딩 중 AES-128-GCM·ECDSA P-256 | [정상·변조 거부, CRACEN 호출과 기존 본딩 재연결 25/25](evidence/m34-ble-psa-cracen-runtime.json) |
 | PSA 난수와 임시 HMAC 키 수명 | [임시 키 생성·삭제·전원 재인가](evidence/m34-standard-psa-volatile-runtime.json) |
 | AES-128-GCM과 ECDSA P-256 | [정상 벡터와 변조 거부 30/30](evidence/m34-standard-aes-gcm-ecdsa-runtime.json) |
 | KMU 영속 AES-128-GCM 키 | [전원 재인가·삭제·슬롯 정리 19/19](evidence/m34-standard-kmu-aes-128-runtime.json) |
