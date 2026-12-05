@@ -1,6 +1,6 @@
 /**
  * @file m34_ble_crypto_bond.ino
- * @brief 저장된 BLE 본딩으로 연결한 동안의 PSA 정상·오류 경로를 검증합니다.
+ * @brief 저장된 BLE 본딩으로 연결한 동안 PSA 연산과 KMU 키 수명을 검증합니다.
  * SPDX-License-Identifier: MIT
  */
 
@@ -10,6 +10,7 @@
 #if !defined(ARDUINO_LIBRARY_DISCOVERY_PHASE)
 
 #include "CracenTrace.h"
+#include "../m34_psa_kmu/KmuLifecycle.h"
 #include <string.h>
 #include <zephyr/bluetooth/gatt.h>
 
@@ -17,6 +18,7 @@ namespace
 {
     using namespace nucode::ble;
     using namespace nucode::crypto;
+    namespace kmu = m34::kmu;
 
     // 직전 본딩 시험에서 Mac이 발견한 서비스와 특성 UUID를 유지합니다.
     constexpr char device_name[] = "NU54-M34-Storage";
@@ -29,6 +31,9 @@ namespace
         BT_UUID_128_ENCODE(0xe0aa5a9b, 0xf412, 0x41a5, 0x8e71, 0x6b34a4497202ULL));
     bool ready = false;
     BLEConnectionHandle verified_link{};
+    char command[2 + kmu::frameSize * 2 + 1]{};
+    size_t command_length = 0U;
+    bool command_overflow = false;
 
     ssize_t readMarker(struct bt_conn *conn, const struct bt_gatt_attr *attr, void *output,
                        uint16_t length, uint16_t offset)
@@ -175,6 +180,31 @@ namespace
         reportTrace(counts);
     }
 
+    void runKmu(const char *line, size_t length)
+    {
+        const auto handle = verified_link;
+        if (!check("BONDED_BEFORE_KMU", encryptedBond(handle)) ||
+            !check("KMU_CRYPTO_INIT", nucode::crypto::begin() == Status::ok))
+        {
+            return;
+        }
+        if (line[0] == 'S')
+        {
+            kmu::seed();
+        }
+        else if (line[0] == 'V')
+        {
+            kmu::verifyAfterPower(line + 2, length - 2U);
+        }
+        else
+        {
+            KeyId key = invalidKey;
+            check("KMU_SLOT_EMPTY_AFTER_RECONNECT",
+                  openKmuAes128GcmKey(key) == Status::invalidKey && key == invalidKey);
+        }
+        check("SAME_BONDED_LINK_AFTER_KMU", encryptedBond(handle));
+    }
+
     void onSecurity(const SecurityEventRecord &event, void *)
     {
         if (event.event == SecurityEvent::bond_verified)
@@ -222,6 +252,40 @@ namespace
             check("LINK_DISCONNECTED", true);
         }
     }
+
+    void processCommand()
+    {
+        if (strcmp(command, "R") == 0)
+        {
+            check("READY", ready);
+            Serial.print("M34 BONDS ");
+            Serial.println(BLESecurity.bondCount());
+        }
+        else if (strcmp(command, "A") == 0)
+        {
+            check("ADVERTISE_EXISTING_BOND", ready && BLEAdvertising.start());
+        }
+        else if (strcmp(command, "T") == 0)
+        {
+            runCrypto();
+        }
+        else if (strcmp(command, "S") == 0 || strcmp(command, "E") == 0 ||
+                 strncmp(command, "V ", 2U) == 0)
+        {
+            runKmu(command, command_length);
+        }
+        else if (strcmp(command, "X") == 0)
+        {
+            BLEDevice.end();
+            ready = false;
+            check("STOP", true);
+        }
+        else
+        {
+            check("COMMAND", false);
+        }
+        Serial.println("M34 END");
+    }
 }
 
 void setup()
@@ -239,30 +303,31 @@ void loop()
 {
     BLEDevice.poll();
     BLESecurity.poll();
-    const int command = Serial.read();
-    switch (command)
+    for (int value; (value = Serial.read()) >= 0;)
     {
-    case 'R':
-        check("READY", ready);
-        Serial.print("M34 BONDS ");
-        Serial.println(BLESecurity.bondCount());
-        break;
-    case 'A':
-        check("ADVERTISE_EXISTING_BOND", ready && BLEAdvertising.start());
-        break;
-    case 'T':
-        runCrypto();
-        break;
-    case 'X':
-        BLEDevice.end();
-        ready = false;
-        check("STOP", true);
-        break;
-    default:
-        delay(5);
-        return;
+        if (value == '\n')
+        {
+            if (!command_overflow && command_length > 0U)
+            {
+                command[command_length] = '\0';
+                processCommand();
+            }
+            command_length = 0U;
+            command_overflow = false;
+        }
+        else if (value != '\r' && !command_overflow)
+        {
+            if (command_length < sizeof(command) - 1U)
+            {
+                command[command_length++] = static_cast<char>(value);
+            }
+            else
+            {
+                command_overflow = true;
+            }
+        }
     }
-    Serial.println("M34 END");
+    delay(5);
 }
 
 #endif
