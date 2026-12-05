@@ -62,15 +62,17 @@ class M13ProfileContractTests(unittest.TestCase):
         resolved = MODULE.resolve_library_features(ROOT, profile, ["Wire", "SPI", "ThirdParty"])
         self.assertEqual([item["id"] for item in resolved], ["nucode.spi", "nucode.wire"])
 
-    def test_crypto_is_opt_in_and_limited_to_standard(self) -> None:
-        """! @brief PSA 설정은 표준 profile에서 라이브러리를 선택했을 때만 추가합니다. """
-        standard = MODULE.load_configuration_profile(ROOT, "standard")
-        self.assertEqual(MODULE.resolve_library_features(ROOT, standard, []), [])
-        selected = MODULE.resolve_library_features(ROOT, standard, ["NUCODE_Crypto"])
-        self.assertEqual([item["conf"] for item in selected], [["psa-crypto.conf"]])
-        ble = MODULE.load_configuration_profile(ROOT, "ble")
+    def test_crypto_is_opt_in_for_standard_and_ble(self) -> None:
+        """! @brief 표준과 BLE profile에서 라이브러리를 선택하면 PSA 설정을 추가합니다. """
+        for profile_id in ("standard", "ble"):
+            with self.subTest(profile=profile_id):
+                profile = MODULE.load_configuration_profile(ROOT, profile_id)
+                self.assertEqual(MODULE.resolve_library_features(ROOT, profile, []), [])
+                selected = MODULE.resolve_library_features(ROOT, profile, ["NUCODE_Crypto"])
+                self.assertEqual([item["active_conf"] for item in selected], [["psa-crypto.conf"]])
+        adaptive = MODULE.load_configuration_profile(ROOT, "adaptive")
         with self.assertRaisesRegex(MODULE.AdapterError, "E_FEATURE_PROFILE"):
-            MODULE.resolve_library_features(ROOT, ble, ["NUCODE_Crypto"])
+            MODULE.resolve_library_features(ROOT, adaptive, ["NUCODE_Crypto"])
 
     def test_profile_rejects_wrong_fqbn_and_zephyr_board(self) -> None:
         """! @brief profile이 실제 Arduino 및 Zephyr target과 다르면 중단합니다. """

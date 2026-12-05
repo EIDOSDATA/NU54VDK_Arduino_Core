@@ -8,5 +8,5 @@
   "resolved_conf": [],
   "resolved_overlays": [],
   "conflicts": [],
-  "compatible_profiles": ["standard"]
+  "compatible_profiles": ["standard", "ble"]
 }

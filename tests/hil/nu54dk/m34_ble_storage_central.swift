@@ -9,14 +9,17 @@ final class StorageCentral: NSObject, CBCentralManagerDelegate, CBPeripheralDele
     private let serviceID = CBUUID(string: "E0AA5A9B-F412-41A5-8E71-6B34A4497201")
     private let markerID = CBUUID(string: "E0AA5A9B-F412-41A5-8E71-6B34A4497202")
     private let expectedPeer: String?
+    private let holdForSecondRead: Bool
     private var manager: CBCentralManager!
     private var target: CBPeripheral?
     private var peerHash = ""
+    private var holdStarted = false
     private var readComplete = false
     private var readRetries = 0
 
-    init(expectedPeer: String?) {
+    init(expectedPeer: String?, holdForSecondRead: Bool) {
         self.expectedPeer = expectedPeer
+        self.holdForSecondRead = holdForSecondRead
     }
 
     func start() {
@@ -110,17 +113,35 @@ final class StorageCentral: NSObject, CBCentralManagerDelegate, CBPeripheralDele
         guard characteristic.value == Data("m34-link-ok".utf8) else {
             fail("marker_mismatch")
         }
-        readComplete = true
         print("BLE PASS ENCRYPTED_READ peer_sha256=\(peerHash) att_retries=\(readRetries)")
+        fflush(stdout)
+        if holdForSecondRead && !holdStarted {
+            holdStarted = true
+            DispatchQueue.global().async {
+                let command = readLine()
+                DispatchQueue.main.async {
+                    guard command == "READ" else { self.fail("expected_read_command") }
+                    self.readRetries = 0
+                    peripheral.readValue(for: characteristic)
+                }
+            }
+            return
+        }
+        readComplete = true
         manager.cancelPeripheralConnection(peripheral)
     }
 }
 
-let expectedPeer = CommandLine.arguments.dropFirst().first
+let arguments = Array(CommandLine.arguments.dropFirst())
+let expectedPeer = arguments.first
 if let expectedPeer, expectedPeer.range(of: "^[0-9a-f]{64}$", options: .regularExpression) == nil {
     print("BLE FAIL invalid_expected_peer")
     exit(2)
 }
-let central = StorageCentral(expectedPeer: expectedPeer)
+if arguments.count > 2 || (arguments.count == 2 && arguments[1] != "--hold") {
+    print("BLE FAIL invalid_arguments")
+    exit(2)
+}
+let central = StorageCentral(expectedPeer: expectedPeer, holdForSecondRead: arguments.count == 2)
 central.start()
 RunLoop.main.run()
