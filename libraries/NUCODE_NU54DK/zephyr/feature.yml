@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "nucode.board",
   "requires": ["gpio", "serial", "wire", "adc", "pwm"],
-  "capabilities": ["arduino.gpio", "arduino.time", "arduino.wire", "nucode.storage"],
+  "capabilities": ["arduino.gpio", "arduino.time", "arduino.wire", "nucode.storage.settings"],
   "conf": ["board-system.conf"],
   "overlays": ["board-system.overlay"],
   "resolved_conf": ["board-system.conf"],

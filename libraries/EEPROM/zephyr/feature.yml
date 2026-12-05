@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "nucode.eeprom",
   "requires": ["storage"],
-  "capabilities": ["nucode.storage"],
+  "capabilities": ["nucode.storage.settings"],
   "conf": ["eeprom.conf"],
   "overlays": [],
   "resolved_conf": ["eeprom.conf"],

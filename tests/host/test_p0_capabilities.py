@@ -50,6 +50,22 @@ class P0CapabilityContractTests(unittest.TestCase):
             ["arduino.pwm", "arduino.spi", "arduino.wire"],
         )
 
+    def test_adaptive_storage_keeps_the_selected_backend_enabled(self) -> None:
+        """! @brief Adaptive의 저장소 선택이 공유 Kconfig를 끄지 않도록 확인합니다. """
+        profile = MODULE.load_configuration_profile(ROOT, "adaptive")
+        for library in ("EEPROM", "LittleFS", "NUCODE_NU54DK"):
+            with self.subTest(library=library):
+                features = MODULE.resolve_library_features(ROOT, profile, [library])
+                result = MODULE.resolve_capabilities(self.registry, [], features, self.empty_declaration)
+                generated = result["generated"]
+                self.assertIn("CONFIG_FLASH=y", generated["conf"])
+                self.assertIn("CONFIG_FLASH_MAP=y", generated["conf"])
+                self.assertIn("dts/nucode/nu54dk-arduino-storage.dtsi", generated["overlays"])
+                if library == "LittleFS":
+                    self.assertIn("CONFIG_SETTINGS=n", generated["disabled_conf"])
+                else:
+                    self.assertIn("CONFIG_SETTINGS_ZMS=y", generated["conf"])
+
     def test_resource_audit_parses_static_memory_and_top_ram_symbols(self) -> None:
         """! @brief ELF size/map/nm 입력을 결정적인 정적 RAM 증거로 변환합니다. """
         summary = MODULE.parse_size_summary(

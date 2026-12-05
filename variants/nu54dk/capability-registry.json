@@ -156,6 +156,33 @@
       "source_gates": []
     },
     {
+      "id": "nucode.storage.settings",
+      "requires": ["nucode.storage"],
+      "requires_any_role": [],
+      "conflicts": [],
+      "conf": [
+        "CONFIG_FLASH=y",
+        "CONFIG_FLASH_MAP=y",
+        "CONFIG_SETTINGS=y",
+        "CONFIG_SETTINGS_ZMS=y",
+        "CONFIG_SETTINGS_ZMS_LOAD_SUBTREE_PATH=y",
+        "CONFIG_ZMS=y"
+      ],
+      "overlays": [],
+      "sources": [],
+      "source_gates": []
+    },
+    {
+      "id": "nucode.storage.littlefs",
+      "requires": ["nucode.storage"],
+      "requires_any_role": [],
+      "conflicts": [],
+      "conf": ["CONFIG_FLASH=y", "CONFIG_FLASH_MAP=y"],
+      "overlays": [],
+      "sources": [],
+      "source_gates": []
+    },
+    {
       "id": "nucode.peripheral-fabric",
       "requires": ["arduino.api", "arduino.time"],
       "requires_any_role": [],
