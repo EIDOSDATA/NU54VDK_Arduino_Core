@@ -19,7 +19,9 @@
 
 Arduino 개발 Feature set `tfm_minimal`은 같은 Nordic DK에서 빌드·업로드, PSA 난수·HMAC 정상 호출, 키 정책 위반 거부 및 Non-secure panic 후 PSA 복원을 확인했습니다. 이전 휘발성 키는 재부팅 직후 조회가 거부됐습니다. [Arduino 실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-ns-runtime.json>)
 
-다음은 앱 간 키 소유권과 적용할 보드·Feature set의 리소스 배정입니다. 새 레이아웃의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
+호출자 분리를 활성화한 Arduino `/ns`에서 두 사용자 스레드가 같은 PSA 키 ID를 제출했습니다. Nordic DK에서 소유자의 허용 연산과 타 호출자의 HMAC·삭제 거부를 확인했습니다. [호출자별 실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-key-owners-runtime.json>)
+
+다음은 적용할 보드·Feature set의 리소스 배정과 영속 키 정책입니다. 새 레이아웃의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
 
 ## 개발 환경과 결과 기록
 

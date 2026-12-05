@@ -32,5 +32,7 @@ NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 M34를 완료했�
 
 **Arduino 최소 구성** · Nordic DK의 `tfm_minimal`에서 Arduino CLI 빌드·J-Link 업로드, PSA 난수·HMAC, 정책 위반 거부, Non-secure panic 뒤 두 영역 재부팅과 PSA 복원을 확인했다. 이전 휘발성 키는 재부팅 직후 조회가 거부됐다. [Arduino 구성과 합격 기준](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md#arduino-tfm_minimal-개발-구성>) · [Arduino 실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-ns-runtime.json>)
 
-1. **TF-M 호출자별 휘발성 키 소유권을 검증한다.** Nordic DK의 Arduino `/ns`에서 Zephyr 사용자 스레드 두 개를 별도 PSA 호출자로 등록하고, 같은 키 ID의 정상 사용과 타 호출자의 거부를 실기로 확인한다. M34 KMU 슬롯 128의 이전, 기존 EEPROM·LittleFS·BLE Settings, GPIO·IRQ·DMA 배정은 제품 구성에서 후속 검증한다. Secure Peripheral의 SPI 핀 귀속 차이와 물리 버튼 IRQ는 적용할 보드 구성에서 확인한다.
+**호출자별 키 소유권** · Nordic DK의 Arduino `/ns`에서 두 사용자 스레드가 같은 키 ID를 제출했다. 소유자는 HMAC을 두 번 성공했고 다른 호출자는 그 키의 HMAC과 삭제가 거부됐다. 각 호출자가 자기 키를 삭제했고, 삭제한 소유자 키의 재사용도 거부됐다. [실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-key-owners-runtime.json>) · [동작과 합격 기준](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md#arduino-psa-호출자별-키-소유권>)
+
+1. **제품 구성의 리소스 배정을 확정한다.** M34 KMU 슬롯 128과 기존 EEPROM·LittleFS·BLE Settings의 처리 방식, GPIO·IRQ·DMA 배정을 확정한다. Secure Peripheral의 SPI 핀 귀속 차이와 물리 버튼 IRQ는 적용할 보드 설정에서 확인한다.
 2. **M36에 업데이트 경계를 넘긴다.** Secure·Non-secure 이미지의 서명·복구 정책과 기존 저장소 이전 조건을 전달한다. 새 레이아웃에서 이전, 전송별 롤백 및 전원 차단은 M36에서 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)

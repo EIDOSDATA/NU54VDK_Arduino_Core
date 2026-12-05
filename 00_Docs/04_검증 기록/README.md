@@ -6,6 +6,8 @@ Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 �
 
 Arduino `tfm_minimal`은 같은 DK에서 PSA 정상·권한 거부, Non-secure panic 뒤 재기동과 서비스 복원을 통과했다. [Arduino 실기 원장](evidence/m35-tfm-arduino-ns-runtime.json)
 
+동일 휘발성 키 ID의 소유자 HMAC과 다른 사용자 스레드의 HMAC·삭제 거부를 같은 DK에서 확인했다. [호출자별 키 소유권 실기](evidence/m35-tfm-arduino-key-owners-runtime.json)
+
 ## v0.8.0 M34 저장소와 암호화
 
 | 확인할 내용 | Nordic nRF54L15 DK 실기 기록 |
