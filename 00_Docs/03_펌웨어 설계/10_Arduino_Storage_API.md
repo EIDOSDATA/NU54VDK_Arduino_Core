@@ -111,6 +111,8 @@ if (EEPROM.begin(EEPROMClass::maximum_size))
 | 범위 오류 | 음수 또는 열린 길이 이상의 주소는 `out_of_bounds` |
 | 호출 문맥 | ISR에서 blocking 작업을 거부하고 `invalid_context` 반환 |
 
+NCS 3.4.2의 Settings/ZMS가 키 길이 조회에서 `0`을 반환하면 EEPROM은 저장 레코드가 없는 것으로 처리한다. 값이 있는 레코드는 길이와 CRC를 검증한다.
+
 `commit()` 전 reset·전원 차단이 발생하면 RAM mirror 변경은 영구 저장되지 않는다. `update()`는
 같은 byte를 RAM에서 다시 쓰지 않게 하지만, 실제 저장 장치 write 단위는 `commit()`의 전체
 record다. EEPROM은 물리 EEPROM이나 byte 단위 전원 차단 원자성을 가장하지 않는다.
