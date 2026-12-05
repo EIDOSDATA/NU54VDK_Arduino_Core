@@ -20,9 +20,13 @@ if(CONFIG_NUCODE_ARDUINO_CORE)
     "${NUCODE_ARDUINO_CORE_ROOT}/platform.txt"
   )
 
-  if(NOT CONFIG_BOARD_NRF54L15DK_NRF54L15_CPUAPP_NU54DK)
+  if(CONFIG_NUCODE_ARDUINO_TFM_NS)
+    # SDK /ns 보드에 기존 exact J-Link 보호 경로의 pyOCD runner를 연결한다.
+    board_runner_args(pyocd "--target=nrf54l")
+    include("${ZEPHYR_BASE}/boards/common/pyocd.board.cmake")
+  elseif(NOT CONFIG_BOARD_NRF54L15DK_NRF54L15_CPUAPP_NU54DK)
     message(FATAL_ERROR
-      "NUCODE Arduino Core currently requires the NU54DK board variant"
+      "NUCODE Arduino Core requires the NU54DK variant or the Nordic DK TF-M /ns profile"
     )
   endif()
 

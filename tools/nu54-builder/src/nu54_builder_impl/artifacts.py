@@ -20,6 +20,8 @@ from .common import (
     CACHE_SCHEMA_VERSION,
     CONTEXT_DIRECTORY,
     SESSION_CONTEXT_SCHEMA_VERSION,
+    TFM_BOARD,
+    TFM_PROFILE,
     atomic_write_bytes,
     atomic_write_json,
     canonical_path,
@@ -638,8 +640,8 @@ def validate_manifest_artifact(
     return artifact, actual_hash
 
 
-## @brief sysbuild domain과 flash 순서가 bootloader 다음 application인지 검증합니다.
-def validate_sysbuild_domains(zephyr_build: Path) -> tuple[Path, Path]:
+## @brief sysbuild domain과 flash 순서를 선택한 boot 구성과 대조합니다.
+def validate_sysbuild_domains(zephyr_build: Path, *, tfm: bool = False) -> tuple[Path, ...]:
     domains_path = zephyr_build / "domains.yaml"
     if not domains_path.is_file():
         raise AdapterError(
@@ -658,15 +660,16 @@ def validate_sysbuild_domains(zephyr_build: Path) -> tuple[Path, Path]:
     default_domain = document.get("default")
     domains = document.get("domains")
     flash_order = document.get("flash_order")
+    expected_order = [default_domain] if tfm else ["mcuboot", default_domain]
     if (
         not isinstance(default_domain, str)
         or default_domain == "mcuboot"
         or not isinstance(domains, list)
-        or len(domains) != 2
-        or flash_order != ["mcuboot", default_domain]
+        or len(domains) != len(expected_order)
+        or flash_order != expected_order
     ):
         raise AdapterError(
-            "[NU54:E_FLASH_SYSBUILD_DOMAINS] bootloader/application flash 순서가 고정 계약과 다릅니다."
+            "[NU54:E_FLASH_SYSBUILD_DOMAINS] domain flash 순서가 선택한 profile과 다릅니다."
         )
     domain_builds: dict[str, Path] = {}
     for entry in domains:
@@ -688,11 +691,66 @@ def validate_sysbuild_domains(zephyr_build: Path) -> tuple[Path, Path]:
                 "[NU54:E_FLASH_SYSBUILD_DOMAINS] domain build directory가 sysbuild root와 다릅니다."
             )
         domain_builds[name] = resolved
-    if set(domain_builds) != {"mcuboot", default_domain}:
+    if set(domain_builds) != set(expected_order):
         raise AdapterError(
-            "[NU54:E_FLASH_SYSBUILD_DOMAINS] MCUboot 또는 application domain이 없습니다."
+            "[NU54:E_FLASH_SYSBUILD_DOMAINS] 선택한 profile의 domain이 없습니다."
         )
-    return domain_builds["mcuboot"], domain_builds[default_domain]
+    return tuple(domain_builds[name] for name in expected_order)
+
+
+## @brief TF-M 최소 설정, Non-secure 링크 영역과 Secure/Non-secure 병합 HEX를 대조합니다.
+def validate_tfm_image(output: Path, memory_layout: dict[str, int | str]) -> None:
+    config = set((output / ".config").read_text(encoding="utf-8").splitlines())
+    required = {
+        "CONFIG_BUILD_WITH_TFM=y",
+        "CONFIG_TRUSTED_EXECUTION_NONSECURE=y",
+        "CONFIG_TFM_FLASH_MERGED_BINARY=y",
+        "CONFIG_TFM_ISOLATION_LEVEL=1",
+        "CONFIG_TFM_CRYPTO_RNG_MODULE_ENABLED=y",
+        "CONFIG_TFM_CRYPTO_KEY_MODULE_ENABLED=y",
+        "CONFIG_TFM_CRYPTO_MAC_MODULE_ENABLED=y",
+        "CONFIG_MBEDTLS_PSA_CRYPTO_CLIENT=y",
+        "CONFIG_NUCODE_ARDUINO_TFM_NS=y",
+        "CONFIG_RESET_ON_FATAL_ERROR=y",
+        "# CONFIG_BOOTLOADER_MCUBOOT is not set",
+        "# CONFIG_PARTITION_MANAGER_ENABLED is not set",
+    }
+    if not required <= config or {
+        "CONFIG_TFM_PARTITION_PROTECTED_STORAGE=y",
+        "CONFIG_TFM_PARTITION_INTERNAL_TRUSTED_STORAGE=y",
+    } & config:
+        raise AdapterError("[NU54:E_TFM_CONFIG] TF-M 최소 profile의 필수 최종 설정이 다릅니다.")
+    if (
+        memory_layout["code_partition"] != "slot0_ns_partition"
+        or (memory_layout["flash_origin"], memory_layout["flash_end"]) != (0x8A000, 0x175000)
+    ):
+        raise AdapterError("[NU54:E_TFM_HEX] Non-secure 링크 영역이 SDK /ns 파티션과 다릅니다.")
+
+    try:
+        from intelhex import IntelHex, IntelHexError
+    except ImportError as error:
+        raise AdapterError("[NU54:E_TFM_HEX] 고정 SDK Python의 IntelHex가 필요합니다.") from error
+    try:
+        secure = IntelHex(str(output.parent / "tfm" / "bin" / "tfm_s.hex"))
+        nonsecure = IntelHex(str(output / "zephyr.hex"))
+        merged = IntelHex(str(output / "tfm_merged.hex"))
+        for image, low, high in ((secure, 0, 0x80000), (nonsecure, 0x8A000, 0x175000)):
+            ranges = image.segments()
+            if not ranges or ranges[0][0] != low or any(
+                not low <= start < end <= high for start, end in ranges
+            ):
+                raise AdapterError("[NU54:E_TFM_HEX] HEX가 지정한 코드 파티션을 벗어납니다.")
+        # 각 ELF의 시작 주소는 코드 레코드가 아니며 SDK 병합기가 제거합니다.
+        secure.start_addr = None
+        nonsecure.start_addr = None
+        secure.merge(nonsecure)
+        if merged.start_addr is not None or secure.segments() != merged.segments() or any(
+            secure.tobinarray(start=start, end=end - 1) != merged.tobinarray(start=start, end=end - 1)
+            for start, end in merged.segments()
+        ):
+            raise AdapterError("[NU54:E_TFM_HEX] 병합 HEX의 범위 또는 바이트가 두 이미지와 다릅니다.")
+    except (OSError, IntelHexError) as error:
+        raise AdapterError("[NU54:E_TFM_HEX] TF-M HEX를 읽거나 병합하지 못했습니다.") from error
 
 
 ## @brief M8 upload가 사용할 manifest와 native Zephyr artifact를 검증합니다.
@@ -780,7 +838,17 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
     if not (zephyr_build / "CMakeCache.txt").is_file() or not (zephyr_build / "build.ninja").is_file():
         raise AdapterError(f"[NU54:E_FLASH_CONTEXT] 유효한 Zephyr build directory가 아닙니다: {zephyr_build}")
     runner_builds = [zephyr_build]
-    if sysbuild:
+    if args.board == TFM_BOARD:
+        if not sysbuild or input_manifest.get("target", {}).get("profile") != TFM_PROFILE:
+            raise AdapterError("[NU54:E_FLASH_SYSBUILD] Nordic DK /ns에는 TF-M profile이 필요합니다.")
+        # Flash 시점에도 실제 링크 파티션과 두 이미지의 합성 결과를 대조합니다.
+        (application_build,) = validate_sysbuild_domains(zephyr_build, tfm=True)
+        layout = validate_linked_code_partition(application_build / "zephyr")
+        validate_tfm_image(application_build / "zephyr", layout)
+        runner_builds = [application_build]
+        native_hex = application_build / "zephyr" / "tfm_merged.hex"
+        native_elf = application_build / "zephyr" / "zephyr.elf"
+    elif sysbuild:
         boot_build, application_build = validate_sysbuild_domains(zephyr_build)
         runner_builds = [boot_build, application_build]
         exported_boot, boot_hash = validate_manifest_artifact(

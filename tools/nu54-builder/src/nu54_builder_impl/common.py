@@ -41,6 +41,9 @@ SDK_MANAGER_VERSION = "1.16.1"
 
 
 DEFAULT_BOARD = "nrf54l15dk/nrf54l15/cpuapp/nu54dk"
+TFM_PROFILE = "tfm_minimal"
+TFM_BOARD = "nrf54l15dk/nrf54l15/cpuapp/ns"
+TFM_NCS_VERSION = "v3.4.2"
 
 
 DEFAULT_PROFILE = "standard"

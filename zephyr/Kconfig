@@ -23,6 +23,10 @@ config NUCODE_M30_POWER_HIL_MCUBOOT
 	  유한 전원 차단 창을 보고합니다. 일반 Arduino Core image에서는
 	  사용하지 않으며 전원 시험용 sysbuild 설정만 활성화합니다.
 
+config NUCODE_ARDUINO_TFM_NS
+	bool "Arduino TF-M Non-secure configuration"
+	depends on NUCODE_ARDUINO_CORE && BOARD_NRF54L15DK_NRF54L15_CPUAPP_NS && BUILD_WITH_TFM
+
 if NUCODE_ARDUINO_CORE
 
 rsource "config/core.Kconfig"

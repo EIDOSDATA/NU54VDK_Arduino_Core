@@ -17,6 +17,8 @@ from .artifacts import (
     collect_resource_audit,
     publish_artifact_generation,
     validate_linked_code_partition,
+    validate_sysbuild_domains,
+    validate_tfm_image,
 )
 from .capabilities import (
     load_capability_declaration,
@@ -41,6 +43,7 @@ from .common import (
     CACHE_SCHEMA_VERSION,
     DEFAULT_PROFILE,
     NCS_VERSION,
+    TFM_PROFILE,
     SESSION_CONTEXT_SCHEMA_VERSION,
     atomic_write_bytes,
     atomic_write_bytes_if_changed,
@@ -167,7 +170,7 @@ def configure_command(
     overlay = paths["app"] / "app.overlay"
     if overlay.is_file():
         command.append(f"-DDTC_OVERLAY_FILE={overlay.as_posix()}")
-    if profile["sysbuild"]:
+    if profile["signing_key_env"] is not None:
         command.append(
             f"-DSB_EXTRA_CONF_FILE={(paths['app'] / 'sysbuild' / 'signing-key.conf').as_posix()}"
         )
@@ -248,7 +251,9 @@ def materialize_application(
     atomic_write_text(app_root / "prj.conf", base_config)
 
     generated_overlay = app_root / "app.overlay"
-    base_overlay = (template / "app.overlay").read_text(encoding="utf-8").rstrip() + "\n"
+    base_overlay = ""
+    if profile["id"] != TFM_PROFILE:
+        base_overlay = (template / "app.overlay").read_text(encoding="utf-8").rstrip() + "\n"
     base_overlay += "\n/** @brief 선택한 구성 profile의 overlay입니다. */\n" + profile["overlay_path"].read_text(encoding="utf-8").rstrip() + "\n"
     if capability_resolution is not None:
         generated = capability_resolution["generated"]
@@ -286,12 +291,13 @@ def materialize_application(
         for source in profile["sysbuild_paths"]:
             relative = source.relative_to(profile["root"])
             atomic_write_bytes_if_changed(app_root / relative, source.read_bytes())
-        signing_conf = app_root / "sysbuild" / "signing-key.conf"
-        atomic_write_text(
-            signing_conf,
-            "# Build Adapter가 저장소 외부 private key를 현재 cache에만 연결합니다.\n"
-            f'SB_CONFIG_BOOT_SIGNATURE_KEY_FILE="{signing_key.as_posix()}"\n',
-        )
+        if signing_key is not None:
+            signing_conf = app_root / "sysbuild" / "signing-key.conf"
+            atomic_write_text(
+                signing_conf,
+                "# Build Adapter가 저장소 외부 private key를 현재 cache에만 연결합니다.\n"
+                f'SB_CONFIG_BOOT_SIGNATURE_KEY_FILE="{signing_key.as_posix()}"\n',
+            )
 
 
 ## @brief 최종 Kconfig가 resolved capability의 필수 enable/disable과 같은지 검증합니다.
@@ -880,6 +886,10 @@ def link(args: argparse.Namespace) -> None:
                 memory_layout = validate_linked_code_partition(
                     zephyr_output, loaderless=not profile["sysbuild"]
                 )
+                if profile["id"] == TFM_PROFILE:
+                    if validate_sysbuild_domains(paths["zephyr_build"], tfm=True) != (zephyr_output.parent,):
+                        raise AdapterError("[NU54:E_TFM_CONFIG] TF-M flash domain이 Arduino app과 다릅니다.")
+                    validate_tfm_image(zephyr_output, memory_layout)
                 resource_audit = collect_resource_audit(
                     zephyr_output,
                     tools["size"],
@@ -904,7 +914,17 @@ def link(args: argparse.Namespace) -> None:
             build_seconds = time.perf_counter() - build_started
             try:
                 ccache_after = read_ccache_stats(tools)
-                if profile["sysbuild"]:
+                if profile["id"] == TFM_PROFILE:
+                    artifacts = {
+                        "elf": zephyr_output / "zephyr.elf",
+                        "hex": zephyr_output / "tfm_merged.hex",
+                        "bin": zephyr_output / "zephyr.bin",
+                        "map": zephyr_output / "zephyr.map",
+                        "secure.elf": zephyr_output.parent / "tfm" / "bin" / "tfm_s.axf",
+                        "secure.hex": zephyr_output.parent / "tfm" / "bin" / "tfm_s.hex",
+                        "nonsecure.hex": zephyr_output / "zephyr.hex",
+                    }
+                elif profile["sysbuild"]:
                     artifacts = {
                         "elf": zephyr_output / "zephyr.elf",
                         "hex": zephyr_output / "zephyr.signed.hex",

@@ -1,0 +1,17 @@
+{
+  "schema_version": 3,
+  "capability_mode": "compatibility",
+  "id": "tfm_minimal",
+  "display_name": "TF-M /ns (Nordic DK development)",
+  "board": "nucode:zephyr:nu54dk",
+  "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/ns",
+  "ncs_version": "v3.4.2",
+  "conf": "prj.conf",
+  "overlay": "app.overlay",
+  "sysbuild": true,
+  "sysbuild_files": ["sysbuild.conf"],
+  "signing_key_env": null,
+  "features": ["gpio", "serial"],
+  "conflicts": [],
+  "requires_hil": ["gpio", "serial"]
+}

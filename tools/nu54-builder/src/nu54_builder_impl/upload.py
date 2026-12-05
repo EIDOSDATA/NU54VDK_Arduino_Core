@@ -18,7 +18,7 @@ import subprocess
 import sys
 from .artifacts import validate_flash_manifest
 from .build import load_context
-from .common import AdapterError, CONTEXT_DIRECTORY, ChildCommandError, canonical_path, path_key
+from .common import AdapterError, CONTEXT_DIRECTORY, ChildCommandError, TFM_BOARD, canonical_path, path_key
 from .environment import tool_environment
 from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
@@ -531,6 +531,8 @@ def flash(args: argparse.Namespace) -> None:
         raise AdapterError(f"[NU54:E_RUNNER_UNAVAILABLE] 지원하지 않는 runner입니다: {args.runner}")
     require_jlink = getattr(args, "require_jlink_backend", False)
     allow_jlink = require_jlink or getattr(args, "allow_jlink_backend", False)
+    if args.board == TFM_BOARD and not require_jlink:
+        raise AdapterError("[NU54:E_TFM_PROBE] Nordic DK onboard J-Link (exact serial)을 선택하십시오.")
     requested = resolve_probe_request(getattr(args, "probe_id", None), runner=args.runner)
     if require_jlink and requested:
         try:
@@ -591,6 +593,9 @@ def flash(args: argparse.Namespace) -> None:
                 swd_frequency=args.swd_frequency,
                 connect_mode=args.connect_mode,
             )
+            if args.board == TFM_BOARD:
+                # /ns app의 기본 ELF·BIN 대신 검증된 Secure+Non-secure HEX만 전달합니다.
+                command += ["--hex-file", inputs["hex"]]
             print(
                 "NU54_UPLOAD_START "
                 f"runner={args.runner} probe={mask_probe_id(probe_id)} board={args.board} "

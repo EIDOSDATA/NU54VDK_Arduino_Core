@@ -103,6 +103,35 @@ class M30McubootContractTests(unittest.TestCase):
         self.assertIn("--no-sysbuild", standard_text)
         self.assertNotIn("--sysbuild", standard_text)
 
+    def test_tfm_sysbuild_uses_nordic_ns_without_dfu_signing(self) -> None:
+        """! @brief TF-M /ns 구성은 Nordic DK 타깃에 고정하고 MCUboot 입력을 전달하지 않습니다."""
+
+        board = "nrf54l15dk/nrf54l15/cpuapp/ns"
+        fqbn = "nucode:zephyr:nu54dk:feature_set=tfm_minimal,upload_probe=dk_jlink"
+        profile = MODULE.load_configuration_profile(
+            REPOSITORY, "tfm_minimal", fqbn=fqbn, zephyr_board=board
+        )
+        self.assertEqual(profile["ncs_version"], "v3.4.2")
+        self.assertTrue(profile["sysbuild"])
+        self.assertIsNone(MODULE.resolve_profile_signing_key(REPOSITORY, profile))
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_PROFILE_TARGET"):
+            self.profile("tfm_minimal")
+        paths = {
+            "platform_root": REPOSITORY,
+            "app": Path("C:/cache/app"),
+            "zephyr_build": Path("C:/cache/build"),
+        }
+        command = MODULE.configure_command(
+            paths,
+            argparse.Namespace(fqbn=fqbn, board=board, profile="tfm_minimal"),
+            {"west": Path("C:/tools/west.exe"), "zephyr_base": Path("C:/ncs/zephyr")},
+            REPOSITORY / "board_package" / "NU54DK_Zephyr_DTS",
+            pristine=True,
+        )
+        self.assertIn("--sysbuild", command)
+        self.assertIn(board, command)
+        self.assertFalse(any("SB_EXTRA_CONF_FILE" in str(value) for value in command))
+
     def test_configure_command_disables_zephyr_ccache_wrapper(self) -> None:
         """! @brief 명시적 compiler launcher 사용 시 Zephyr의 중복 ccache wrapper를 끕니다. """
 
