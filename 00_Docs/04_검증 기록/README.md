@@ -1,5 +1,14 @@
 # 검증 기록
 
+## v0.8.0 M34 저장소와 암호화
+
+| 확인할 내용 | Nordic nRF54L15 DK의 `standard` 실기 기록 |
+| --- | --- |
+| 앱 데이터의 쓰기·읽기·전원 재인가·삭제 | [Settings/ZMS 23/23](evidence/m34-standard-storage-runtime.json) |
+| PSA 난수와 임시 HMAC 키 수명 | [임시 키 생성·삭제·전원 재인가](evidence/m34-standard-psa-volatile-runtime.json) |
+| AES-128-GCM과 ECDSA P-256 | [정상 벡터와 변조 거부 30/30](evidence/m34-standard-aes-gcm-ecdsa-runtime.json) |
+| KMU 영속 AES-128-GCM 키 | [전원 재인가·삭제·슬롯 정리 19/19](evidence/m34-standard-kmu-aes-128-runtime.json) |
+
 ## v0.7.0 SDK 전환
 
 | 확인할 내용 | 기록 |

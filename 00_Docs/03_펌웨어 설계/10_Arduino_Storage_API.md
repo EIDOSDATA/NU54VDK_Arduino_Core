@@ -10,6 +10,8 @@
 | 검증 상태 | AC-03 host/target/package와 exact 두 보드 영속성·복구 HIL PASS |
 | 최종 갱신일 | 2026-10-01 |
 
+v0.8.0 개발 브랜치의 앱 키-값 API는 [M34 영속 데이터 저장소](#9-m34-영속-데이터-저장소)에 설명한다.
+
 ## 1. 목적과 지원 경계
 
 AC-03은 NU54VDK의 내부 RRAM을 Arduino 사용자가 익숙한 `EEPROM`과 `LittleFS` API로 사용하게
@@ -202,3 +204,16 @@ exact image·commit·board identity가 없으면 실행하지 않는다. 실제 
 - v0.5.0 `secure_ble_dfu`의 MCUboot/DFU dual-slot과 update/rollback — Storage API가 아닌
   별도 M30 profile 범위이며 M36의 다중 layout·transport 확장도 위 2.2절의 별도 범위
 - 제품 수명 기준의 wear/endurance 보증
+
+## 9. M34 영속 데이터 저장소
+
+`<NUCODE_NU54DK.h>`의 `NU54DK.storage*` API는 앱의 작은 바이너리 값을 Settings/ZMS에 저장한다. `standard`에서 기존 36 KiB 내부 RRAM 파티션을 사용한다. 앱 키는 `nucode/`, EEPROM은 `arduino/eeprom`을 사용하며 LittleFS는 별도 파티션을 사용한다. 앱 값은 일반 데이터로 다루고, 삭제는 키의 논리 삭제로 처리한다. [고정 Zephyr의 Settings API](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/include/zephyr/settings/settings.h)
+
+| 호출 | 동작 |
+| --- | --- |
+| `storageBegin()` | 스레드에서 기존 저장소를 초기화한다. 성공 후 다시 호출해도 된다. |
+| `storagePut(key, data, length)` | 1~256바이트를 저장한다. 같은 키에 다시 쓰면 값을 교체한다. 영문자·숫자·`_`·`-`·`.`로 구성된 1~48자 키를 받는다. |
+| `storageGet(key, data, capacity, actual_length)` | 값 전체를 읽고 길이를 반환한다. 키가 없으면 `Error::not_found`와 길이 0을 반환한다. 버퍼가 작으면 `Error::buffer_too_small`과 필요한 길이를 반환한다. 읽기 오류에서 출력 버퍼는 유지된다. |
+| `storageRemove(key)` | 한 키를 삭제한다. 이미 없는 키도 삭제 성공으로 처리한다. 이후 읽기는 `Error::not_found`를 반환한다. |
+
+Arduino IDE에서 **NUCODE NU54DK → SettingsStorage**를 열고 `standard`로 업로드한다. 부팅할 때마다 예제가 저장된 횟수를 읽어 1을 더한다. 115200 baud Serial Monitor에서 `r`로 현재 값을 읽고, `d`로 지운 뒤 `r`로 삭제를 확인한다. [SettingsStorage 예제](../../libraries/NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino) · [M34 지원표](<../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>)

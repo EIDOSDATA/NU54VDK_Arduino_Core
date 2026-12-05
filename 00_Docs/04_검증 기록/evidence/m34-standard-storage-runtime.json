@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "M34 NCS 3.4.2 standard application key-value storage on one Nordic nRF54L15 DK",
+  "recorded_at_utc": "2026-12-05T13:25:05.690537+00:00",
+  "physical_required_count": 1,
+  "physical_pass_count": 1,
+  "tested_firmware_source": "bd523466cbce4ee5cb6c85dcd8f30fd3701a1f42",
+  "sketch": "tests/hil/nu54dk/m34_standard_storage/m34_standard_storage.ino",
+  "target": {
+    "physical_board": "Nordic nRF54L15 DK",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+    "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "sdk": {
+    "ncs": "3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "4.4.2",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "toolchain_id": "fa36dcc52a"
+  },
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z"
+  },
+  "generated_config": {
+    "kconfig": [
+      "CONFIG_FLASH=y",
+      "CONFIG_FLASH_MAP=y",
+      "CONFIG_SETTINGS=y",
+      "CONFIG_ZMS=y",
+      "CONFIG_SETTINGS_ZMS=y",
+      "# CONFIG_SETTINGS_ZMS_FORCE_MOUNT is not set"
+    ],
+    "config_sha256": "b02c392cdc1b4c4f8777fac8b28e74c165ab05f5d2bbaefc93dd4553514b7070",
+    "dts_sha256": "28351be5c98ea6a63c7ff36020fee8e0a1c13c57d7b78f5a0846c3a1feeb421b",
+    "partitions": {
+      "slot0_partition": {
+        "start": "0x0",
+        "end_exclusive": "0x16c000",
+        "size_bytes": 1490944
+      },
+      "arduino_fs_partition": {
+        "start": "0x16c000",
+        "end_exclusive": "0x174000",
+        "size_bytes": 32768
+      },
+      "storage_partition": {
+        "start": "0x174000",
+        "end_exclusive": "0x17d000",
+        "size_bytes": 36864
+      }
+    },
+    "linked_symbols": [
+      "BoardSystem::storagePut",
+      "BoardSystem::storageGet",
+      "BoardSystem::storageRemove",
+      "settings_zms_load_one",
+      "settings_zms_save"
+    ],
+    "hex_ranges": [
+      {
+        "start": "0x0",
+        "end_exclusive": "0x15f10"
+      }
+    ]
+  },
+  "image": {
+    "elf_sha256": "391a1a690cc805f81c825ee0ae17415224818b84291e1d5b5630b098a4b1c7f0",
+    "hex_sha256": "cffea2d6f66432e7b3285ba766c08314ab7c395d60e93e016b96ea160d1409ba"
+  },
+  "upload": {
+    "status": "PASS",
+    "backend": "J-Link-via-pyOCD",
+    "erased_sectors": 22,
+    "programmed_bytes": 90112,
+    "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+    "sector_programming": true,
+    "auto_unlock": false
+  },
+  "serial": {
+    "before_usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "baud": 115200,
+    "framing": "8N1",
+    "line_ending": "LF",
+    "dtr": true
+  },
+  "power_cycle": {
+    "usb_offline_utc": "2026-12-05T13:24:58.015303+00:00",
+    "usb_reconnected_utc": "2026-12-05T13:25:03.080489+00:00",
+    "usb_offline_seconds_observed": 5.07,
+    "same_probe": true,
+    "after_usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "reflashed_or_reset_by_host": false,
+    "operator_confirmed_all_power_removed": true,
+    "operator_confirmation": "모든 전원을 끈 뒤 다시 연결했어요",
+    "duration_scope": "Observed USB enumeration gap"
+  },
+  "test_data": {
+    "tag_sha256": "3e121cb1f8d746e4a3e629f91cd91f46892180750a37864af5122506d012cc56",
+    "tag_length_bytes": 32,
+    "payload_sha256": "7aea4f5fd92af81a606d1ce828714212073d1ec5e96e8670ee83c2a7fd733839",
+    "payload_length_bytes": 256,
+    "application_namespace": "nucode/",
+    "application_test_keys": [
+      "hil.m34-storage.value",
+      "hil.m34-storage.neighbor-01234567890123456789012"
+    ],
+    "same_tag_used_for_seed_and_verify": true
+  },
+  "result": {
+    "before_power": {
+      "started_utc": "2026-12-05T13:23:45.728321+00:00",
+      "completed_utc": "2026-12-05T13:24:04.171634+00:00",
+      "passed_count": 14,
+      "ready_uart": [
+        "M34 PASS STORAGE_READY",
+        "M34 END"
+      ],
+      "command": "SEED <tag>",
+      "uart": [
+        "M34 PASS STORAGE_PRE_INIT_REJECTED",
+        "M34 PASS STORAGE_REPEAT_INIT",
+        "M34 PASS STORAGE_VALUE_ABSENT",
+        "M34 PASS STORAGE_NEIGHBOR_ABSENT",
+        "M34 PASS STORAGE_INVALID_KEY",
+        "M34 PASS STORAGE_EMPTY_WRITE_REJECTED",
+        "M34 PASS STORAGE_OVERSIZE_WRITE_REJECTED",
+        "M34 PASS STORAGE_WRITE",
+        "M34 PASS STORAGE_READ",
+        "M34 PASS STORAGE_OVERWRITE",
+        "M34 PASS STORAGE_READ_OVERWRITTEN",
+        "M34 PASS STORAGE_SHORT_BUFFER",
+        "M34 PASS STORAGE_NEIGHBOR_WRITE",
+        "M34 PASS STORAGE_NEIGHBOR_READ",
+        "M34 END"
+      ]
+    },
+    "after_power": {
+      "started_utc": "2026-12-05T13:24:06.960149+00:00",
+      "completed_utc": "2026-12-05T13:25:05.690537+00:00",
+      "passed_count": 9,
+      "ready_uart": [
+        "M34 PASS STORAGE_READY",
+        "M34 END"
+      ],
+      "command": "VERIFY <same-tag>",
+      "uart": [
+        "M34 PASS STORAGE_FRESH_BOOT",
+        "M34 PASS STORAGE_READ_AFTER_POWER",
+        "M34 PASS STORAGE_NEIGHBOR_AFTER_POWER",
+        "M34 PASS STORAGE_DELETE",
+        "M34 PASS STORAGE_DELETED_READ_REJECTED",
+        "M34 PASS STORAGE_DELETE_IDEMPOTENT",
+        "M34 PASS STORAGE_NEIGHBOR_UNCHANGED",
+        "M34 PASS STORAGE_NEIGHBOR_DELETE",
+        "M34 PASS STORAGE_CLEANUP",
+        "M34 END"
+      ]
+    },
+    "required_check_count": 23,
+    "passed_count": 23,
+    "not_found_after_delete": true,
+    "deleted_read_length": 0,
+    "deleted_read_buffer_unchanged": true,
+    "neighbor_verified_after_first_delete": true,
+    "both_test_keys_absent_after_cleanup": true
+  },
+  "regression_builds": [
+    {
+      "profile": "standard",
+      "status": "PASS",
+      "hex_sha256": "50f70f44996ab1bf909463479e2b7fa6bd194505dc33ac2dc8408e942554d42f",
+      "elf_sha256": "535233fb8451e9d1118b17857ff4c250a51c0309cb35b4c292ff106754486e33"
+    },
+    {
+      "profile": "ble",
+      "status": "PASS",
+      "hex_sha256": "802f78a4d641edddd6b5e82db6c2451c01c3a467072fa47452e42250825d624b",
+      "elf_sha256": "1d56d5f5733ec0265d6358fed54ac6661bcea5708c514383b46d0501275f9a86"
+    }
+  ],
+  "host_contract_checks": {
+    "ac03_storage": 6,
+    "m15_board_system": 10,
+    "example_audit_issues": 0
+  },
+  "hardware_failures_or_retries": []
+}
