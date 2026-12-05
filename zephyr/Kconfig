@@ -32,6 +32,7 @@ config NUCODE_ARDUINO_TFM_KEY_CLIENTS
 	depends on NUCODE_ARDUINO_TFM_NS && USERSPACE
 	depends on TFM_SFN && !SMP && NUM_METAIRQ_PRIORITIES = 0
 	depends on !ARM_NONSECURE_PREEMPTIBLE_SECURE_CALLS
+	select ZERO_LATENCY_IRQS
 	help
 	  Opt in with USERSPACE=y on the Nordic DK TF-M profile. The kernel
 	  assigns two user threads distinct TF-M identities for volatile HMAC.

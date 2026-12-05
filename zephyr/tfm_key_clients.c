@@ -21,7 +21,6 @@ enum
     DEFAULT_NSID = -1,
     FIRST_CLIENT_NSID = -2,
     CONTEXT_IRQ = DT_IRQN(DT_NODELABEL(egu10)),
-    CONTEXT_IRQ_PRIORITY = DT_IRQ(DT_NODELABEL(egu10), priority),
 };
 
 static struct k_thread clients[CLIENT_COUNT];
@@ -39,15 +38,15 @@ BUILD_ASSERT(!DT_NODE_HAS_STATUS_OKAY(DT_NODELABEL(egu10)),
 static volatile int32_t pending_nsid;
 static volatile bool context_loaded;
 
-static void context_irq(const void *unused)
+ISR_DIRECT_DECLARE(context_irq)
 {
-    ARG_UNUSED(unused);
     if (context_token == TFM_NS_CLIENT_INVALID_TOKEN && tfm_nsce_init(1) == 1)
     {
         context_token = tfm_nsce_acquire_ctx(0, 0);
     }
     context_loaded = context_token != TFM_NS_CLIENT_INVALID_TOKEN &&
                      tfm_nsce_load_ctx(context_token, pending_nsid) == TFM_NS_CLIENT_ERR_SUCCESS;
+    return 0;
 }
 
 static void load_context(int32_t nsid)
@@ -66,13 +65,14 @@ static void load_context(int32_t nsid)
 
 static int init_key_clients(void)
 {
-    IRQ_CONNECT(CONTEXT_IRQ, CONTEXT_IRQ_PRIORITY, context_irq, NULL, 0);
+    /* Nordic의 PRE_KERNEL_1 Platform 서비스보다 앞서 기본 호출자를 설정합니다. */
+    IRQ_DIRECT_CONNECT(CONTEXT_IRQ, 0, context_irq, IRQ_ZERO_LATENCY);
     irq_enable(CONTEXT_IRQ);
     load_context(DEFAULT_NSID);
     return 0;
 }
 
-SYS_INIT(init_key_clients, POST_KERNEL, 0);
+SYS_INIT(init_key_clients, EARLY, 0);
 
 int nucode_tfm_start_key_client(enum nucode_tfm_key_client client, k_thread_entry_t entry,
                               void *argument)
@@ -148,6 +148,8 @@ static psa_status_t run_request(enum operation operation, psa_key_id_t *key_id,
     /* dispatcher mutex를 미리 소유해 NSID가 활성인 상태의 대기를 막습니다. */
     k_mutex_lock(&tfm_mutex, K_FOREVER);
     k_sched_lock();
+    /* 전용 직접 IRQ만 허용하고 일반 NS 인터럽트가 활성 NSID를 공유하지 않게 합니다. */
+    const unsigned int irq_key = irq_lock();
     load_context(nsid);
     psa_status_t status;
     size_t tag_length = 0;
@@ -172,6 +174,7 @@ static psa_status_t run_request(enum operation operation, psa_key_id_t *key_id,
             break;
     }
     load_context(DEFAULT_NSID);
+    irq_unlock(irq_key);
     k_sched_unlock();
     k_mutex_unlock(&tfm_mutex);
     return status;
