@@ -65,6 +65,13 @@ if(CONFIG_NUCODE_ARDUINO_CORE)
   include("${CMAKE_CURRENT_LIST_DIR}/cmake/source_selection.cmake")
 
   zephyr_library_named(nucode_arduino_core)
+  if(CONFIG_NUCODE_ARDUINO_TFM_KEY_CLIENTS)
+    set_property(TARGET zephyr_property_target APPEND PROPERTY TFM_CMAKE_OPTIONS
+      -DTFM_NS_MANAGE_NSID=ON
+    )
+    zephyr_syscall_header("${NUCODE_ARDUINO_CORE_ROOT}/cores/arduino/NUCODE_TfmKeyClients.h")
+    zephyr_library_sources(tfm_key_clients.c)
+  endif()
   zephyr_library_sources(${NUCODE_ARDUINO_CORE_SOURCES})
   zephyr_include_directories(
     "${NUCODE_ARDUINO_CORE_ROOT}/cores/arduino"
