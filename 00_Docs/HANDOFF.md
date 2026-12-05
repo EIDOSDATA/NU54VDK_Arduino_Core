@@ -25,7 +25,7 @@ v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. 
 
 `ble`의 KMU 영속 AES-128-GCM 키와 BLE 본딩 공존 검사도 **29/29 통과**했습니다. 전원 재인가 뒤 기존 본딩으로 재연결해 같은 키로 기존 암호문을 복호화했습니다. 키 내보내기와 삭제 후 사용이 거부됐고, 슬롯 128을 비운 뒤에도 같은 본딩으로 암호화 읽기를 확인했습니다. [BLE KMU·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-kmu-bond-runtime.json>)
 
-`secure_ble_dfu`의 기준 이미지 `1.0.0+1`과 업데이트 `1.0.1+1`의 서명을 검증했습니다. DK에는 EEPROM 시험값이 기록된 기준 이미지가 실행 중입니다. Mac의 숫자 비교를 완료하고 L4 본딩의 재부팅 복원을 확인한 뒤 서명된 BLE SMP 전송과 업데이트 후 보존 검사를 이어갑니다. [서명 업데이트 실기 원장](<04_검증 기록/evidence/m34-secure-ble-dfu-storage-bond-runtime.json>)
+`secure_ble_dfu`의 서명 업데이트와 EEPROM·본딩 보존은 Nordic DK 한 대에서 **1/1 통과**했습니다. 같은 서명 이미지와 EEPROM 시험값으로 `1.0.0+1`에서 `1.0.1+1`로 BLE SMP 업데이트했습니다. 시험 부팅과 확정 후 재부팅에서 EEPROM 값과 전체 CRC-32가 같았고 Mac의 기존 L4 본딩은 새 페어링 없이 재연결했습니다. [서명 업데이트 실기 원장](<04_검증 기록/evidence/m34-secure-ble-dfu-storage-bond-runtime.json>)
 
 v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 
