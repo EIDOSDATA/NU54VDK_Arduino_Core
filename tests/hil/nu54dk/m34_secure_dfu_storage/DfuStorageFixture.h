@@ -45,8 +45,8 @@ namespace m34::dfu
 
     BT_GATT_SERVICE_DEFINE(m34_dfu_marker, BT_GATT_PRIMARY_SERVICE(&marker_service_uuid.uuid),
                            BT_GATT_CHARACTERISTIC(&marker_value_uuid.uuid, BT_GATT_CHRC_READ,
-                                                  BT_GATT_PERM_READ_LESC, readMarker, nullptr,
-                                                  nullptr));
+                                                  BT_GATT_PERM_READ_AUTHEN | BT_GATT_PERM_READ_LESC,
+                                                  readMarker, nullptr, nullptr));
 
     inline bool check(const char *name, bool passed)
     {
@@ -159,11 +159,6 @@ namespace m34::dfu
         if (event.event == BLEEvent::connected)
         {
             check("CONNECTED", true);
-            if (!BLESecurity.requestSecurity(event.connection))
-            {
-                Serial.print("M34 SECURITY_REQUEST driver=");
-                Serial.println(BLESecurity.lastDriverError());
-            }
         }
         else if (event.event == BLEEvent::disconnected)
         {
