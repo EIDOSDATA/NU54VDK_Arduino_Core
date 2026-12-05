@@ -7,6 +7,7 @@
 
 #if !defined(ARDUINO_LIBRARY_DISCOVERY_PHASE)
 
+#include <cracen_psa_kmu.h>
 #include <psa/crypto.h>
 #include <string.h>
 
@@ -18,16 +19,34 @@ namespace nucode::crypto
         constexpr psa_algorithm_t ecdsaAlgorithm = PSA_ALG_ECDSA(PSA_ALG_SHA_256);
         constexpr auto p256Family = PSA_ECC_FAMILY_SECP_R1;
 
+        // NCS 3.4.2의 앱 슬롯 0–179에서 이 라이브러리용 슬롯 하나를 지정합니다.
+        constexpr unsigned int kmuAppSlot = 128;
+        constexpr KeyId kmuGcmId =
+            PSA_KEY_ID_FROM_CRACEN_KMU_SLOT(CRACEN_KMU_KEY_USAGE_SCHEME_PROTECTED, kmuAppSlot);
+
         struct KeyPolicy
         {
             psa_key_type_t type;
             size_t bits;
             psa_algorithm_t algorithm;
             psa_key_usage_t usage;
+            psa_key_lifetime_t lifetime = PSA_KEY_LIFETIME_VOLATILE;
+            KeyId id = invalidKey;
+            psa_algorithm_t readbackAlgorithm = 0;
         };
 
         constexpr KeyPolicy hmacKey{PSA_KEY_TYPE_HMAC, 256, hmacAlgorithm, PSA_KEY_USAGE_SIGN_MESSAGE};
         constexpr KeyPolicy gcmKey{PSA_KEY_TYPE_AES, 128, PSA_ALG_GCM, PSA_KEY_USAGE_ENCRYPT | PSA_KEY_USAGE_DECRYPT};
+        constexpr KeyPolicy kmuGcmKey{
+            PSA_KEY_TYPE_AES,
+            128,
+            PSA_ALG_GCM,
+            PSA_KEY_USAGE_ENCRYPT | PSA_KEY_USAGE_DECRYPT,
+            PSA_KEY_LIFETIME_FROM_PERSISTENCE_AND_LOCATION(PSA_KEY_PERSISTENCE_DEFAULT, PSA_KEY_LOCATION_CRACEN_KMU),
+            kmuGcmId,
+            // SDK는 KMU에서 GCM 메타데이터를 다시 읽을 때 태그 길이 범위를 구성합니다.
+            PSA_ALG_AEAD_WITH_AT_LEAST_THIS_LENGTH_TAG(PSA_ALG_GCM, 4),
+        };
         constexpr KeyPolicy ecdsaKeyPair{PSA_KEY_TYPE_ECC_KEY_PAIR(p256Family), 256, ecdsaAlgorithm,
                                          PSA_KEY_USAGE_SIGN_MESSAGE | PSA_KEY_USAGE_VERIFY_MESSAGE};
         constexpr KeyPolicy ecdsaPublicKey{PSA_KEY_TYPE_ECC_PUBLIC_KEY(p256Family), 256, ecdsaAlgorithm,
@@ -48,6 +67,7 @@ namespace nucode::crypto
                 case PSA_ERROR_INSUFFICIENT_ENTROPY: return Status::insufficientEntropy;
                 case PSA_ERROR_INVALID_SIGNATURE: return Status::authenticationFailed;
                 case PSA_ERROR_BUFFER_TOO_SMALL: return Status::bufferTooSmall;
+                case PSA_ERROR_ALREADY_EXISTS: return Status::keyAlreadyExists;
                 default: return Status::backendError;
             }
         }
@@ -60,17 +80,21 @@ namespace nucode::crypto
         /** @brief 보존 기간, 알고리즘과 내보내기 권한이 일치하는 키만 허용합니다. */
         bool matchesPolicy(const psa_key_attributes_t &attributes, const KeyPolicy &policy)
         {
-            return psa_get_key_lifetime(&attributes) == PSA_KEY_LIFETIME_VOLATILE &&
+            const auto algorithm = psa_get_key_algorithm(&attributes);
+            return psa_get_key_lifetime(&attributes) == policy.lifetime &&
+                   (policy.id == invalidKey || psa_get_key_id(&attributes) == policy.id) &&
                    psa_get_key_type(&attributes) == policy.type &&
                    psa_get_key_bits(&attributes) == policy.bits &&
-                   psa_get_key_algorithm(&attributes) == policy.algorithm &&
-                   (psa_get_key_usage_flags(&attributes) & (policy.usage | PSA_KEY_USAGE_EXPORT)) == policy.usage;
+                   (algorithm == policy.algorithm || (policy.readbackAlgorithm != 0 && algorithm == policy.readbackAlgorithm)) &&
+                   (psa_get_key_usage_flags(&attributes) & (policy.usage | PSA_KEY_USAGE_EXPORT)) == policy.usage &&
+                   (policy.id == invalidKey || (psa_get_key_usage_flags(&attributes) & PSA_KEY_USAGE_COPY) == 0);
         }
 
         bool matchesManagedPolicy(const psa_key_attributes_t &attributes)
         {
             return matchesPolicy(attributes, hmacKey) || matchesPolicy(attributes, gcmKey) ||
-                   matchesPolicy(attributes, ecdsaKeyPair) || matchesPolicy(attributes, ecdsaPublicKey);
+                   matchesPolicy(attributes, ecdsaKeyPair) || matchesPolicy(attributes, ecdsaPublicKey) ||
+                   matchesPolicy(attributes, kmuGcmKey);
         }
 
         /** @brief 사용할 키 종류를 확인합니다. 삭제에는 관리 범위의 모든 키 종류를 허용합니다. */
@@ -107,7 +131,11 @@ namespace nucode::crypto
             psa_set_key_type(&attributes, policy.type);
             psa_set_key_bits(&attributes, policy.bits);
             psa_set_key_algorithm(&attributes, policy.algorithm);
-            psa_set_key_lifetime(&attributes, PSA_KEY_LIFETIME_VOLATILE);
+            psa_set_key_lifetime(&attributes, policy.lifetime);
+            if (policy.id != invalidKey)
+            {
+                psa_set_key_id(&attributes, policy.id);
+            }
             psa_set_key_usage_flags(&attributes, policy.usage);
 
             KeyId created = invalidKey;
@@ -180,6 +208,25 @@ namespace nucode::crypto
         return createKey(key, gcmKey, {material, sizeof(material)});
     }
 
+    Status generateKmuAes128GcmKey(KeyId &key)
+    {
+        return createKey(key, kmuGcmKey);
+    }
+
+    Status openKmuAes128GcmKey(KeyId &key)
+    {
+        if (key != invalidKey)
+        {
+            return Status::invalidArgument;
+        }
+        const auto status = checkKey(kmuGcmId, &kmuGcmKey);
+        if (status == Status::ok)
+        {
+            key = kmuGcmId;
+        }
+        return status;
+    }
+
     Status aes128GcmEncrypt(KeyId key, const AesGcmNonce &nonce, Bytes aad, Bytes plaintext,
                             uint8_t *ciphertext, size_t capacity, size_t &written)
     {
@@ -194,7 +241,7 @@ namespace nucode::crypto
         {
             return Status::bufferTooSmall;
         }
-        const auto keyStatus = checkKey(key, &gcmKey);
+        const auto keyStatus = checkKey(key, &gcmKey, &kmuGcmKey);
         if (keyStatus != Status::ok)
         {
             return keyStatus;
@@ -228,7 +275,7 @@ namespace nucode::crypto
         {
             return Status::bufferTooSmall;
         }
-        const auto keyStatus = checkKey(key, &gcmKey);
+        const auto keyStatus = checkKey(key, &gcmKey, &kmuGcmKey);
         if (keyStatus != Status::ok)
         {
             return keyStatus;

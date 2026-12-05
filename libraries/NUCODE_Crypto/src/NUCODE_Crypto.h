@@ -1,6 +1,6 @@
 /**
  * @file NUCODE_Crypto.h
- * @brief PSA 난수와 임시 HMAC, AES-GCM, ECDSA 키를 사용하는 Arduino API입니다.
+ * @brief PSA 난수와 HMAC, AES-GCM, ECDSA 키를 사용하는 Arduino API입니다.
  * SPDX-License-Identifier: MIT
  */
 #pragma once
@@ -24,9 +24,10 @@ namespace nucode::crypto
         backendError,
         authenticationFailed,
         bufferTooSmall,
+        keyAlreadyExists,
     };
 
-    /** @brief 현재 실행에서만 유효한 임시 키 식별자입니다. 호출자가 사용과 삭제를 직렬화합니다. */
+    /** @brief 키 식별자입니다. 호출자가 같은 키의 사용과 삭제를 직렬화합니다. */
     using KeyId = uint32_t;
     inline constexpr KeyId invalidKey = 0;
     using HmacSha256Tag = uint8_t[32];
@@ -61,9 +62,15 @@ namespace nucode::crypto
     /** @brief 앱이 소유하는 16바이트 AES 키를 임시 키로 가져옵니다. */
     Status importAes128GcmKey(const Aes128Key &material, KeyId &key);
 
+    /** @brief 앱 전용 KMU 슬롯에 내보내기 불가 AES-128 키를 생성합니다. 기존 키는 보존합니다. */
+    Status generateKmuAes128GcmKey(KeyId &key);
+
+    /** @brief 재부팅 뒤 앱 전용 KMU 슬롯의 영속 키 식별자를 다시 얻습니다. */
+    Status openKmuAes128GcmKey(KeyId &key);
+
     /**
      * @brief 암호문과 16바이트 태그를 순서대로 기록합니다.
-     * @details 같은 키로 암호화할 때 12바이트 nonce를 재사용하면 안 됩니다.
+     * @details 같은 키로 암호화할 때 재부팅 전후를 포함하여 12바이트 nonce를 재사용하면 안 됩니다.
      *          출력 버퍼는 입력과 겹치지 않아야 하며, 실패하면 written은 0입니다.
      */
     Status aes128GcmEncrypt(KeyId key, const AesGcmNonce &nonce, Bytes aad, Bytes plaintext,
@@ -92,6 +99,6 @@ namespace nucode::crypto
     /** @brief 키 쌍 또는 가져온 공개 키로 메시지와 r || s 서명을 검증합니다. */
     Status ecdsaP256Verify(KeyId key, Bytes message, const EcdsaP256Signature &signature);
 
-    /** @brief 임시 키를 삭제하고 성공하면 전달받은 식별자를 invalidKey로 지웁니다. */
+    /** @brief 관리 대상 키를 삭제하고 성공하면 전달받은 식별자를 invalidKey로 지웁니다. */
     Status destroyKey(KeyId &key);
 }
