@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "status": "LIVE_PASS",
+  "scope": "M34 standard profile AES-128-GCM protected rotating KMU persistent key on one Nordic nRF54L15 DK",
+  "recorded_at_utc": "2026-12-05T08:47:32.046413+00:00",
+  "physical_required_count": 1,
+  "physical_pass_count": 0,
+  "tested_firmware_source": "1e575fe37c4516a2e3fccc7354a86b318cf92b2f",
+  "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "sdk": {
+    "ncs_version": "v3.4.2",
+    "zephyr_version": "4.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "toolchain_bundle_id": "fa36dcc52a"
+  },
+  "host": {
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "1.6.0",
+    "segger": "9.98 arm64"
+  },
+  "generated_config": {
+    "sha256": "af673afd5c5c5356486d4e3d06dcbb1b498c0b905a2f10a3db32c4f5bff1cf8b",
+    "values": [
+      "CONFIG_PSA_CRYPTO_DRIVER_CRACEN=y",
+      "CONFIG_CRACEN_LIB_KMU=y",
+      "CONFIG_PSA_NEED_CRACEN_GCM_AES=y",
+      "# CONFIG_MBEDTLS_PSA_CRYPTO_STORAGE_C is not set"
+    ],
+    "linked_symbols": [
+      "cracen_kmu_destroy_key",
+      "cracen_kmu_get_builtin_key",
+      "cracen_kmu_provision",
+      "lib_kmu_push_slot",
+      "lib_kmu_revoke_slot"
+    ]
+  },
+  "kmu_key_policy": {
+    "application_slot": 128,
+    "scheme": "PROTECTED",
+    "revocation": "ROTATING",
+    "bits": 128,
+    "operation": "AES-GCM",
+    "export_allowed": false,
+    "copy_allowed": false,
+    "plaintext_check": "Before power cycle: ciphertext authenticated and decrypted."
+  },
+  "serial": {
+    "port": "VCOM1/UART20",
+    "baud": 115200,
+    "framing": "8N1",
+    "terminator": "LF",
+    "dtr": true
+  },
+  "result": {
+    "status": "LIVE_PASS",
+    "started_utc": "2026-12-05T08:36:46.414747+00:00",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "source": "1e575fe37c4516a2e3fccc7354a86b318cf92b2f",
+    "build": "kmu-first",
+    "image": {
+      "elf_sha256": "dfafc0b605eeb834e35a2a224ae2976136becc639a5253f23cfb4810ec1aa9cb",
+      "hex_sha256": "f3a143341d9d06ded6dc35c20da658c51d08f3fc85de0da3acf0ca3442d2d6ee"
+    },
+    "upload": {
+      "status": "PASS",
+      "backend": "J-Link-via-pyOCD",
+      "erased_sectors": 25,
+      "automatic_firmware_update": "DISABLED_BEFORE_OPEN"
+    },
+    "ready_uart": [
+      "M34 PASS KMU_READY",
+      "M34 END"
+    ],
+    "seed_uart": [
+      "M34 PASS KMU_EMPTY_BEFORE_CREATE",
+      "M34 PASS KMU_GENERATE",
+      "M34 PASS KMU_POLICY_BEFORE_POWER",
+      "M34 PASS KMU_DUPLICATE_REJECTED",
+      "M34 PASS KMU_EXPORT_REJECTED_BEFORE_POWER",
+      "M34 PASS KMU_ENCRYPT",
+      "M34 PASS KMU_DECRYPT_BEFORE_POWER",
+      "M34 END"
+    ],
+    "frame_sha256": "5d87c2515c96cf77138ef40415997e9cd6c1295e3e5f21a91d9c8a4622790b89",
+    "cold_power_status": "NOT_RUN",
+    "cleanup_status": "PENDING"
+  },
+  "regression_builds": {
+    "AEAD and ECDSA HIL sketch": "BUILD_PASS",
+    "VolatileHmac public sketch": "BUILD_PASS"
+  }
+}
