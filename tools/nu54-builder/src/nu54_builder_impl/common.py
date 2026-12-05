@@ -77,6 +77,7 @@ FEATURE_ALLOWLIST = {
     "NUCODE_BLE_Mesh_Management": "nucode.ble.mesh-management",
     "NUCODE_BLE_Mesh_Update": "nucode.ble.mesh-update",
     "NUCODE_BLE_Security": "nucode.ble.security",
+    "NUCODE_Crypto": "nucode.crypto",
     "NUCODE_NU54DK": "nucode.board",
     "NUCODE_Peripheral_Fabric": "nucode.peripheral.fabric",
     "NUCODE_Radio_IEEE802154": "nucode.radio.ieee802154",
