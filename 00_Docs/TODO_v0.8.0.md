@@ -28,7 +28,8 @@ NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 M34를 완료했�
 
 ## M35에서 할 일
 
-1. **고정 SDK의 TF-M 기준 빌드부터 재현한다.** NCS 3.4.2에서 Nordic의 `nrf54l15dk/nrf54l15/cpuapp/ns`로 TF-M Hello World와 secure peripheral sysbuild를 확인한다. Secure·non-secure 이미지의 영역, 부트 순서, 메모리 예산과 설정을 기록하고 Arduino용 별도 빌드 구성이 필요한지 판정한다. [고정 SDK의 Hello World](https://raw.githubusercontent.com/nrfconnect/sdk-nrf/f0b8ad4c737745efc407b294d99fbc2279ea09a1/samples/tfm/tfm_hello_world/sample.yaml) · [고정 SDK의 Secure Peripheral](https://raw.githubusercontent.com/nrfconnect/sdk-nrf/f0b8ad4c737745efc407b294d99fbc2279ea09a1/samples/tfm/tfm_secure_peripheral/sample.yaml)
-2. **서비스와 리소스 소유자를 먼저 정한다.** Secure 측이 키 생성·사용·폐기와 보호 저장소를 맡는다. Non-secure Arduino 스케치는 승인된 PSA 호출과 키 식별자를 사용한다. KMU 슬롯 128과 부트 서명 키의 소유권, EEPROM·LittleFS·BLE Settings의 저장 위치, 주변장치·IRQ·DMA 권한을 설계표에 기록한다. 기존 loaderless 형식의 이전은 개별 정책이 승인될 때까지 현행 레이아웃을 기준으로 삼는다.
-3. **격리와 복구를 실기에서 판정한다.** 같은 Nordic DK에서 허용된 보안 서비스 호출, 잘못된 길이·권한·키 식별자 거부, non-secure 시험 장애 후 재기동과 보안 서비스 복원을 확인한다. 정상 경로, 거부 응답, 보안 상태 복원, 기존 데이터에 대한 영향과 사용한 이미지 해시를 남긴다.
-4. **M36에 업데이트 경계를 넘긴다.** Secure/non-secure 이미지와 서명·복구 정책, 스토리지 레이아웃 간 이전 조건을 전달한다. 새 레이아웃으로의 이전과 전송별 롤백·전원 차단은 M36에서 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)
+**착수 기준선** · NCS 3.4.2의 Nordic nRF54L15 DK `/ns`용 TF-M Hello World와 Secure Peripheral을 SDK 기본 설정으로 sysbuild하고 같은 DK에서 2/2 통과했다. Hello World는 CPUID와 PSA 난수, Secure Peripheral은 전송 및 TIMER IRQ를 확인했다. [영역·리소스 소유권과 합격 기준](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>) · [실기 원장](<04_검증 기록/evidence/m35-tfm-ns-nrf54l15dk-runtime.json>)
+
+1. **Arduino용 구성에서 서비스와 리소스 소유권을 확정한다.** 키 생성·사용·삭제와 보호 저장소는 Secure 측에 두고, Non-secure에는 승인된 PSA 호출과 키 식별자를 제공한다. M34의 KMU 슬롯 128, 서명 키, EEPROM·LittleFS·BLE Settings와 GPIO·IRQ·DMA 소유권은 위 설계의 후속 계약을 따른다.
+2. **격리와 복구를 실기에서 판정한다.** 같은 DK에서 허용된 서비스 호출, 잘못된 길이·권한·키 식별자 거부, 제어된 Non-secure 장애 뒤 재기동과 Secure 서비스 복원을 확인한다. Secure Peripheral의 SPI 핀 귀속 차이와 버튼 IRQ도 적용할 보드 구성에서 확인한다.
+3. **M36에 업데이트 경계를 넘긴다.** Secure·Non-secure 이미지의 서명·복구 정책과 기존 저장소 이전 조건을 전달한다. 새 레이아웃에서 이전, 전송별 롤백 및 전원 차단은 M36에서 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)

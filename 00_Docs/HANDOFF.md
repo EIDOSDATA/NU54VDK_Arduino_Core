@@ -15,11 +15,9 @@
 
 `Dev-0.8.0`의 M34는 NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 완료했습니다. `standard`의 EEPROM·LittleFS 갱신 보존, 앱 저장소와 PSA·KMU, `ble`의 본딩과 저장소·PSA·KMU 공존, `secure_ble_dfu`의 서명 OTA 후 EEPROM·L4 본딩 보존을 확인했습니다. 두 보드의 구성 매핑과 물리 시험 범위는 지원표에서 확인할 수 있습니다. [M34 최종 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md#m34-마감-판정>) · [마감 원장](<04_검증 기록/evidence/m34-closure.json>)
 
-다음 작업은 **M35 TF-M**입니다.
+**M35 TF-M을 착수했습니다.** NCS 3.4.2의 Nordic DK `/ns` Hello World와 Secure Peripheral이 각각 sysbuild 및 실기에 통과했습니다. Hello World는 리셋 2회, Secure Peripheral은 전송 2회와 TIMER IRQ·신호 처리 4회를 확인했습니다. Secure와 Non-secure 이미지, 메모리·주변장치·IRQ 소유권 및 실기 기준은 설계 문서와 원장에 있습니다. [M35 설계](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>) · [실기 원장](<04_검증 기록/evidence/m35-tfm-ns-nrf54l15dk-runtime.json>)
 
-1. 고정 NCS에서 Nordic DK의 `/ns` Hello World와 Secure Peripheral을 각각 sysbuild하고, Secure·non-secure 도메인과 메모리·주변장치 소유자를 대조합니다.
-2. Arduino에서 사용할 최소 PSA 서비스와 호출 정책을 정합니다. M34의 KMU 슬롯 128, 키 식별자, 기존 저장소 형식과 부트 서명 키의 소유권을 명시합니다.
-3. 같은 DK에서 허용된 호출, 권한 거부, non-secure 장애 뒤 재기동과 보안 서비스 복원을 확인합니다. 새 레이아웃에서의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
+다음은 Arduino용 최소 PSA 서비스와 키·주변장치 소유권 확정, 호출 거부와 제어된 Non-secure 장애 뒤 복구 검증입니다. 샘플의 SPI 핀 불일치와 버튼 IRQ는 해당 보드 설정에서 다시 확인합니다. 새 레이아웃의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
 
 ## 개발 환경과 결과 기록
 
