@@ -17,7 +17,9 @@ v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. 
 
 같은 DK의 `standard`에서 AES-128-GCM과 ECDSA P-256은 30/30, KMU 영속 AES-128-GCM은 19/19 통과했습니다. KMU 키는 전원 재인가 뒤 기존 암호문을 복호화했고, 키 원본 내보내기와 삭제 후 사용을 거부했습니다. 시험 슬롯 128의 재사용과 정리도 마쳤습니다. `ble`의 암호 연산과 KMU 영속 키는 지원표의 후속 후보입니다. [AES-GCM·ECDSA 실기 원장](<04_검증 기록/evidence/m34-standard-aes-gcm-ecdsa-runtime.json>) · [KMU 실기 원장](<04_검증 기록/evidence/m34-standard-kmu-aes-128-runtime.json>)
 
-같은 DK의 `standard`에서 Settings/ZMS 앱 영속 데이터 시험도 **23/23 통과**했습니다. 전원을 모두 차단했다가 연결한 뒤 같은 값을 읽었고, 삭제한 값의 읽기는 `Error::not_found`로 거부됐습니다. 두 시험 키는 모두 정리했습니다. 다음 저장소 실기 후보는 `ble`의 앱 데이터와 bonding 공존입니다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
+같은 DK의 `standard`에서 Settings/ZMS 앱 영속 데이터 시험도 **23/23 통과**했습니다. 전원을 모두 차단했다가 연결한 뒤 같은 값을 읽었고, 삭제한 값의 읽기는 `Error::not_found`로 거부됐습니다. 두 시험 키는 모두 정리했습니다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
+
+`ble`의 앱 영속 데이터와 본딩 공존 실기도 Nordic DK 한 대에서 완료했습니다. 전원 재인가 뒤 같은 값을 읽었고 Mac이 새 페어링 없이 암호화 연결을 복원했습니다. 앱 값은 삭제됐으며 같은 본딩은 재연결 뒤에도 유지됐습니다. `ble`에서의 PSA·CRACEN·KMU 연산은 후속 검증 대상입니다. [BLE 저장소·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-storage-bond-runtime.json>)
 
 v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
 

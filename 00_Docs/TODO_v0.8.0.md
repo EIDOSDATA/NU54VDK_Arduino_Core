@@ -30,4 +30,6 @@ M36은 M30의 고정 레이아웃·서명 BLE DFU·롤백과 M32의 Mesh DFU 근
 
 `standard`의 KMU 영속 AES-128-GCM은 Nordic nRF54L15 DK 한 대에서 **19/19 PASS**했다. 전원 재인가 뒤 기존 암호문을 복호화했고, 키 원본 내보내기와 삭제 후 조회·복호화를 거부했다. 슬롯 128의 재사용과 시험 키 정리까지 확인했다. [KMU 실기 원장](<04_검증 기록/evidence/m34-standard-kmu-aes-128-runtime.json>)
 
-`standard`의 앱 영속 데이터 저장소는 Nordic nRF54L15 DK 한 대에서 **23/23 PASS**했다. 쓰기·읽기와 256바이트 값 교체, 전원 재인가 뒤 값 유지, 삭제 후 `Error::not_found`, 다른 키의 유지와 시험 키 정리를 확인했다. `SettingsStorage` 예제는 `standard`와 `ble`에서 빌드했다. `ble`의 실기와 기존 데이터의 업데이트 회귀는 후속 지원 검증으로 남겨 둔다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
+`standard`의 앱 영속 데이터 저장소는 Nordic nRF54L15 DK 한 대에서 **23/23 PASS**했다. 쓰기·읽기와 256바이트 값 교체, 전원 재인가 뒤 값 유지, 삭제 후 `Error::not_found`, 다른 키의 유지와 시험 키 정리를 확인했다. `SettingsStorage` 예제는 `standard`와 `ble`에서 빌드했다. 기존 데이터의 업데이트 회귀는 후속 지원 검증으로 남겨 둔다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
+
+`ble`의 앱 영속 데이터와 BLE 본딩 공존은 Nordic nRF54L15 DK 한 대와 Mac에서 PASS했다. 전원 재인가 후 앱 값이 유지됐고 Mac이 기존 본딩으로 재연결했다. 앱 값을 삭제한 후에도 같은 본딩으로 다시 연결해 암호화 GATT 특성을 읽었다. 두 재연결의 새 페어링은 0건이었다. [BLE 저장소·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-storage-bond-runtime.json>)
