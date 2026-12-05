@@ -22,7 +22,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 ### 3. 설정과 파일 저장
 
-- [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>): NU54VDK 내부 storage_partition에 boot count를 저장합니다.
+- [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>): NU54VDK의 영속 저장소에 부팅 횟수를 기록하고 읽거나 삭제합니다.
 - [LittleFS/LittleFSPersistence](<LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino>): 비파괴 mount와 명시적 LittleFS 복구 사용법을 보여 줍니다.
 
 ### 4. 주변장치 직접 제어

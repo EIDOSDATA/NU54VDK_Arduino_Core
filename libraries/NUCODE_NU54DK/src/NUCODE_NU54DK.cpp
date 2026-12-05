@@ -128,7 +128,7 @@ namespace nucode::nu54dk
                 return recordError(Error::invalid_argument, -EINVAL);
             }
 
-            const std::size_t key_length = strlen(key);
+            const std::size_t key_length = strnlen(key, maximum_settings_key_length + 1U);
             if ((key_length == 0U) || (key_length > maximum_settings_key_length))
             {
                 return recordError(Error::invalid_argument, -EINVAL);
@@ -641,9 +641,10 @@ namespace nucode::nu54dk
             return recordError(Error::invalid_argument, -EINVAL);
         }
         char path[sizeof(settings_prefix) + maximum_settings_key_length] = {};
-        if (makeSettingsPath(key, path, sizeof(path)) != Error::none)
+        const Error path_error = makeSettingsPath(key, path, sizeof(path));
+        if (path_error != Error::none)
         {
-            return lastError();
+            return path_error;
         }
         static_cast<void>(k_mutex_lock(&storage_mutex, K_FOREVER));
         if (!storage_started)
@@ -669,9 +670,10 @@ namespace nucode::nu54dk
             return recordError(Error::invalid_argument, -EINVAL);
         }
         char path[sizeof(settings_prefix) + maximum_settings_key_length] = {};
-        if (makeSettingsPath(key, path, sizeof(path)) != Error::none)
+        const Error path_error = makeSettingsPath(key, path, sizeof(path));
+        if (path_error != Error::none)
         {
-            return lastError();
+            return path_error;
         }
         static_cast<void>(k_mutex_lock(&storage_mutex, K_FOREVER));
         if (!storage_started)
@@ -679,33 +681,29 @@ namespace nucode::nu54dk
             static_cast<void>(k_mutex_unlock(&storage_mutex));
             return recordError(Error::not_started, -EACCES);
         }
-        const ssize_t stored_length = settings_get_val_len(path);
-        if (stored_length < 0)
+        // 한 번의 조회로 읽고, 결과가 온전할 때만 호출자의 버퍼에 복사합니다.
+        std::uint8_t stored[maximum_settings_value_length] = {};
+        const ssize_t result = settings_load_one(path, stored, sizeof(stored));
+        static_cast<void>(k_mutex_unlock(&storage_mutex));
+        if ((result == 0) || (result == -ENOENT))
         {
-            static_cast<void>(k_mutex_unlock(&storage_mutex));
-            return recordDriverError(static_cast<int>(stored_length));
-        }
-        if (stored_length == 0)
-        {
-            static_cast<void>(k_mutex_unlock(&storage_mutex));
             return recordError(Error::not_found, -ENOENT);
         }
-        actual_length = static_cast<std::size_t>(stored_length);
-        if (actual_length > capacity)
-        {
-            static_cast<void>(k_mutex_unlock(&storage_mutex));
-            return recordError(Error::buffer_too_small, -ENOMEM);
-        }
-        const ssize_t result = settings_load_one(path, value, capacity);
-        static_cast<void>(k_mutex_unlock(&storage_mutex));
         if (result < 0)
         {
             return recordDriverError(static_cast<int>(result));
         }
-        if (static_cast<std::size_t>(result) != actual_length)
+        const auto stored_length = static_cast<std::size_t>(result);
+        if (stored_length > sizeof(stored))
         {
-            return recordError(Error::driver_error, -EIO);
+            return recordError(Error::driver_error, -EOVERFLOW);
         }
+        actual_length = stored_length;
+        if (stored_length > capacity)
+        {
+            return recordError(Error::buffer_too_small, -ENOMEM);
+        }
+        memcpy(value, stored, stored_length);
         return recordError(Error::none);
     }
 
@@ -716,9 +714,10 @@ namespace nucode::nu54dk
             return Error::invalid_context;
         }
         char path[sizeof(settings_prefix) + maximum_settings_key_length] = {};
-        if (makeSettingsPath(key, path, sizeof(path)) != Error::none)
+        const Error path_error = makeSettingsPath(key, path, sizeof(path));
+        if (path_error != Error::none)
         {
-            return lastError();
+            return path_error;
         }
         static_cast<void>(k_mutex_lock(&storage_mutex, K_FOREVER));
         if (!storage_started)

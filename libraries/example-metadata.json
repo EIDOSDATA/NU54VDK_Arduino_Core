@@ -13153,7 +13153,7 @@
       "sidecars": [],
       "conditions": [],
       "recipe_group": "storage",
-      "purpose": "NU54VDK 내부 storage_partition에 boot count를 저장합니다.",
+      "purpose": "NU54VDK의 영속 저장소에 부팅 횟수를 기록하고 읽거나 삭제합니다.",
       "requirements": [
         "NU54VDK 타깃을 실행할 보드 1대"
       ],
@@ -13167,12 +13167,14 @@
         "peer·외장 조건을 먼저 준비한 뒤 reset 또는 예제에 명시된 입력으로 실행합니다."
       ],
       "success_output": [
-        "Serial Monitor에서 오류 문구 없이 목적 기능의 상태 전이가 완료되는지 확인합니다."
+        "Serial 문구 `boot count not found`를 포함한 정상 상태 전이를 확인합니다.",
+        "Serial 문구 `boot count deleted`를 포함한 정상 상태 전이를 확인합니다."
       ],
       "common_errors": [
         "권장 profile과 sidecar가 다르면 기능·Kconfig가 빠질 수 있으므로 먼저 설정을 다시 확인합니다.",
         "CMSIS-DAP이 여러 대이거나 J-Link의 일련번호를 생략하면 업로드 대상을 선택할 수 없습니다.",
         "`storage init failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.",
+        "`storage read failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다.",
         "`storage write failed` 출력은 실패이며 원인을 확인한 뒤 재시작합니다."
       ],
       "next_examples": [
