@@ -1,0 +1,105 @@
+#!/usr/bin/env python3
+"""Link the resolved TF-M/Zephyr payloads into one MCUboot signing envelope."""
+
+import argparse
+from hashlib import sha256
+from pathlib import Path
+import json
+import struct
+import subprocess
+import sys
+
+from intelhex import IntelHex
+
+from validate_layout import ALIGN, MAX_SECTORS, PRIMARY, REGIONS, SECTOR, require, size
+
+
+def read_image(path, region, stack_range):
+    image = IntelHex(str(path))
+    start, end = PRIMARY[region]
+    require(image.segments() and image.minaddr() == start, f'{region} starts outside its link range')
+    require(image.maxaddr() < end, f'{region} image exceeds its link range')
+    stack, handler = struct.unpack('<II', bytes(image.tobinarray(start=start, size=8)))
+    require(stack_range[0] < stack <= stack_range[1] and handler & 1 and start <= handler & ~1 < end,
+            f'{region} vector table addresses invalid')
+    return image, {'sha256': sha256(path.read_bytes()).hexdigest(),
+                   'segments': [[hex(a), hex(b)] for a, b in image.segments()],
+                   'stack': hex(stack), 'reset': hex(handler)}
+
+
+def signed_length(data):
+    magic, _, header, protected, payload = struct.unpack_from('<IIHHI', data)
+    require(magic == 0x96f3b83d and header == size(PRIMARY['header']), 'Bad MCUboot header')
+    tlv_start = header + payload + protected
+    tlv_magic, tlv_size = struct.unpack_from('<HH', data, tlv_start)
+    require(tlv_magic == 0x6907 and tlv_size >= 4, 'Missing unprotected MCUboot TLVs')
+    return tlv_start + tlv_size
+
+
+def sign(sdk, build, key, result, trial):
+    result.mkdir(parents=True, exist_ok=True)
+    config = (build / 'zephyr/.config').read_text().splitlines()
+    require('CONFIG_SETTINGS_ZMS=y' in config, 'Non-secure fixture must read the existing ZMS format')
+    secure, secure_info = read_image(build / 'tfm/bin/tfm_s.hex', 'secure', (0x20000000, 0x20020000))
+    nonsecure, ns_info = read_image(build / 'zephyr/zephyr.hex', 'nonsecure', (0x20020000, 0x20040000))
+    role = 'trial' if trial else 'baseline'
+    for label, image in [('S', secure), ('NS', nonsecure)]:
+        require(f'M36 {label} image={role}'.encode() in bytes(image.tobinarray()),
+                f'{label} image was built for the wrong M36 boot role')
+    secure.start_addr = None
+    nonsecure.start_addr = None
+    secure.merge(nonsecure, overlap='error')
+    payload = result / 'combined-payload.bin'
+    payload.write_bytes(bytes(secure.tobinarray(start=PRIMARY['secure'][0], end=nonsecure.maxaddr())))
+    tool = [sys.executable, str(sdk / 'bootloader/mcuboot/scripts/imgtool.py')]
+    version = '2.0.1+0' if trial else '2.0.0+0'
+    signed = result / 'combined.signed.bin'
+    slot_bytes = size(REGIONS['slot0_partition'])
+    command = tool + ['sign', '--key', str(key), '--version', version, '--security-counter', '1',
+                      '--header-size', str(SECTOR), '--pad-header', '--align', str(ALIGN),
+                      '--max-align', str(ALIGN), '--max-sectors', str(MAX_SECTORS),
+                      '--slot-size', str(slot_bytes), '--pad']
+    if not trial:
+        command.append('--confirm')
+    subprocess.run(command + [str(payload), str(signed)], check=True)
+    subprocess.run(tool + ['verify', '--key', str(key), str(signed)], check=True)
+
+    data = signed.read_bytes()
+    used = signed_length(data)
+    trailer = size(PRIMARY['trailer'])
+    require(len(data) == slot_bytes and used <= slot_bytes - trailer, 'Signed image or trailer exceeds slot')
+    require(data[-2 * ALIGN] == (255 if trial else 1), 'Unexpected image confirmation byte')
+
+    image = IntelHex()
+    slot = REGIONS['slot1_partition'] if trial else REGIONS['slot0_partition']
+    address = slot[0] + SECTOR if trial else slot[0]
+    image.frombytes(data[:used], offset=address)
+    image.frombytes(data[-trailer:], offset=slot[1] - trailer)
+    if trial:
+        image.frombytes(b'\xff' * SECTOR, offset=slot[0])
+    flash = result / 'combined.slot.hex'
+    image.write_hex_file(flash)
+    info = {
+        'version': version, 'trial_unconfirmed': trial, 'secure': secure_info, 'nonsecure': ns_info,
+        'signed_file_sha256': sha256(data).hexdigest(), 'used_signed_bytes': used,
+        'signed_span_sha256': sha256(data[:used]).hexdigest(), 'offset': hex(address),
+        'programmed_hex_sha256': sha256(flash.read_bytes()).hexdigest(),
+        'programmed_segments': [[hex(a), hex(b)] for a, b in image.segments()],
+    }
+    (result / 'image.json').write_text(json.dumps(info, indent=2) + '\n')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    for name in ('sdk', 'build', 'key', 'result'):
+        parser.add_argument(f'--{name}', type=Path, required=True)
+    parser.add_argument('--trial', action='store_true')
+    args = parser.parse_args()
+    try:
+        sign(args.sdk, args.build, args.key, args.result, args.trial)
+    except (ValueError, OSError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f'M36 signing failed: {error}\n')
+
+
+if __name__ == '__main__':
+    main()

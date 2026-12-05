@@ -67,7 +67,7 @@ SDK의 TF-M Hello World에 MCUboot와 offset swap을 켠 기본 sysbuild는 CMak
 | 전원 차단 | 사본 기록 중, 유효 표식 확정 직후, swap 중, 새 버전 시험 중, 확정 직후에 전원을 끊는다. 전원 재인가 뒤 이전 버전의 읽을 수 있는 데이터와 정상 부팅, 또는 검증된 저널이 가리키는 재개 중 하나를 확인한다. 같은 단계를 재시도해도 데이터가 중복 이전되거나 원본이 조기에 삭제되지 않는다. |
 | 레이아웃 간 복구와 전송별 검증 | 처음 주소 체계를 바꾸다 실패해도 승인된 복원 경로가 원본 저장소와 기존 부팅을 회복한다. 이후 지원을 선언할 BLE·시리얼·외부 전송 경로별로 서명 거부, 범위 초과, 중단 재개와 롤백을 검증한다. |
 
-## 이번 단계에서 확인한 범위
+## 레이아웃 착수 때 확인한 범위
 
 - **주소와 부트 빌드 PASS.** 후보 overlay로 Nordic DK용 ECDSA P-256 MCUboot를 sysbuild 하위 이미지로 빌드했다. 생성 DTS를 기존 파티션과 대조했고, 부트 HEX는 `[0x000000, 0x00725C)`에 들었다.
 - **서명 크기 검사 PASS.** Secure·Non-secure 코드 예산을 채운 합성 payload를 고정 `imgtool`로 서명·검증했다. payload 1바이트 변조와 초과 크기는 거부됐다. [재현용 검사기](../../tests/hil/nu54dk/m36_layout/validate_layout.py) · [실행 근거](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
@@ -91,4 +91,63 @@ cmake --build "$scratch/candidate/mcuboot"
 python3 "$fixture/validate_layout.py" --sdk "$PWD" \
   --boot-build "$scratch/candidate/mcuboot" --stock-ns-build "$scratch/stock/tfm_hello_world" \
   --report "$scratch/candidate-layout.json"
+```
+
+## 결합 서명 시험 이미지
+
+검증용 포트는 NCS 3.4.2의 TF-M을 작업 폴더에 복사한다. 고정 소스의 SHA-256을 대조한 뒤 Secure·Non-secure 링크 주소와 SAU/MPC 범위를 적용한다. 외부 MCUboot가 Secure 벡터로 진입하며 TF-M은 자체 BL2 없이 Non-secure로 제어를 넘긴다. Secure 슬롯 trailer와 보조 슬롯, 스테이징은 Secure 영역으로 둔다. 기존 LittleFS·Settings 주소만 Non-secure 데이터 영역으로 열어 검사한다. [TF-M 준비 스크립트](../../tests/hil/nu54dk/m36_layout/prepare_tfm.py) · [시험 앱](../../tests/hil/nu54dk/m36_layout/app/main.c)
+
+`sign_combined.py`는 두 벡터와 HEX 기록 범위를 먼저 검사한다. Secure·Non-secure 사이의 빈 공간을 포함한 payload를 한 번 서명하며, 슬롯의 크기·trailer·확정 바이트를 확인한다. 기준 이미지 `2.0.0+0`은 slot 0에 확정 상태로 설치한다. 시험 이미지 `2.0.1+0`은 slot 1의 두 번째 섹터부터 기록하고 시험 부팅만 요청한다. 기기에서는 두 이미지의 Secure·Non-secure 표시, 기존 EEPROM의 전체 CRC와 시험 구간 CRC, 저장된 BLE 키 레코드의 수, PSA 난수를 확인할 수 있다. [서명 도구](../../tests/hil/nu54dk/m36_layout/sign_combined.py)
+
+시험 이미지의 Secure 초기화에서 기존 Settings/ZMS 36 KiB를 기기 내부 Secure 스테이징에 복사해 원본과 바이트 단위로 확인한다. 크기·CRC와 마지막에 기록한 유효 표식을 Secure 코드가 검증한다. 옛 이미지로 돌아오면 사본을 다시 확인한다. 시험 앱은 기존 ZMS 주소를 계속 사용하므로 형식 변환 없이 원본과 사본을 대조할 수 있다. [Secure 스테이징 계측](../../tests/hil/nu54dk/m36_layout/secure_stage.h)
+
+### Nordic DK 실기 결과
+
+| 단계 | 실기에서 확인한 내용 |
+| --- | --- |
+| 기준판 `2.0.0+0` | MCUboot가 사전 확정된 서명 이미지를 `0x01A000`에서 부팅했다. 두 콘솔에서 기준판을 확인했다. 기존 EEPROM 전체 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`, 본딩 설정 레코드 1개 및 PSA 난수 성공을 확인했다. |
+| 시험판 `2.0.1+0` | slot 1에 배치한 서명 이미지를 MCUboot가 offset swap으로 시험 부팅했다. Secure 코드가 Settings/ZMS 36 KiB를 스테이징으로 복사해 원본과 바이트 단위로 대조했다. 두 콘솔의 시험판 표시, EEPROM CRC 두 값, 본딩 레코드 수와 PSA 응답이 기준판 결과와 일치했다. |
+| 확정 전 롤백 | 리셋 요청 전에 활성 슬롯의 `image_ok`가 `0xff`임을 읽었다. 확정 호출 없이 소프트웨어 리셋하자 MCUboot가 `revert`를 수행했다. 두 콘솔이 기준판으로 돌아왔고, 부팅 이미지의 읽기 해시, EEPROM, 본딩 레코드 수 및 Secure 스테이징 사본이 일치했다. |
+
+첫 실기는 MCUboot가 기준판을 검증하고 넘긴 뒤 TF-M에서 SecureFault로 중단됐다. nRF54L15의 SAU는 네 영역을 지원한다. 재시험에서는 기존 저장소부터 FICR까지를 SAU 한 영역으로 처리하면서 MPC 설정은 별도로 유지했다. Secure 부팅 중 NS 실행·기존 저장소와 Secure trailer·slot 1·스테이징의 속성을 확인했다. 기존 ZMS 형식이 빌드에서 실제로 선택됐는지도 서명 전에 검사했다. [Nordic CPU 설정](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/cpu.html-reference_ns1_fkb_2r) · [실기 원장과 ELF·HEX 해시](<../04_검증 기록/evidence/m36-nrf54l15dk-combined-runtime.json>)
+
+호스트는 실행 이미지와 복원용 RRAM을 대조했으며, 기존 Settings/ZMS와 복사된 키 레코드는 기기 안에서만 비교했다. 이번 롤백은 같은 M36 레이아웃의 기준판으로 되돌아가는 경로다. 장비 반납에서는 4 KiB 섹터 104개를 복원했고, 확인한 RRAM 1,490,944바이트의 SHA-256과 시험 전 M34 `1.0.1+1`의 EEPROM 응답이 일치했다. 기존 M34 `secure_ble_dfu`에 있던 데이터는 EEPROM과 Settings/ZMS로 확인했다. LittleFS 데이터 이전, 실제 BLE 암호화 재연결, KMU 키 재배정 및 물리 전원 차단 시험은 후속 검증이다.
+
+### 결합 이미지 빌드 재현
+
+고정 SDK에서 시험 전용 키를 만들고 공개 검증 키를 MCUboot sysbuild에 지정한다. `scratch`와 `fixture`는 위 절과 동일하게 지정한다. 비밀 키는 별도의 로컬 작업 자료로 관리한다.
+
+```sh
+(
+set -e
+umask 077
+python3 bootloader/mcuboot/scripts/imgtool.py keygen --type ecdsa-p256 \
+  --key "$scratch/hil-signing.private.pem"
+openssl pkey -in "$scratch/hil-signing.private.pem" -pubout \
+  -out "$scratch/hil-verification.pem"
+
+west build --sysbuild --cmake-only -b nrf54l15dk/nrf54l15/cpuapp \
+  -d "$scratch/boot" zephyr/samples/hello_world -- \
+  -DSB_CONFIG_BOOTLOADER_MCUBOOT=y -DSB_CONFIG_MCUBOOT_MODE_SWAP_USING_OFFSET=y \
+  -DSB_CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y \
+  "-DSB_CONFIG_BOOT_SIGNATURE_KEY_FILE=\"$scratch/hil-verification.pem\"" \
+  "-Dmcuboot_EXTRA_CONF_FILE=$fixture/mcuboot.conf" \
+  "-Dmcuboot_DTC_OVERLAY_FILE=$fixture/mcuboot.overlay"
+cmake --build "$scratch/boot/mcuboot"
+
+for role in baseline trial; do
+  if test "$role" = trial; then
+    set -- --trial
+  else
+    set --
+  fi
+  python3 "$fixture/prepare_tfm.py" "$PWD" "$scratch/$role-src" "$@"
+  EXTRA_ZEPHYR_MODULES="$scratch/$role-src/trusted-firmware-m" \
+    west build --sysbuild -b nrf54l15dk/nrf54l15/cpuapp/ns \
+      -d "$scratch/$role" "$fixture/app" -- \
+      "-DEXTRA_DTC_OVERLAY_FILE=$scratch/$role-src/nonsecure.overlay"
+  python3 "$fixture/sign_combined.py" --sdk "$PWD" --build "$scratch/$role/app" \
+    --key "$scratch/hil-signing.private.pem" --result "$scratch/$role-signed" "$@"
+done
+)
 ```

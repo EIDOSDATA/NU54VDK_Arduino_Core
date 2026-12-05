@@ -1,0 +1,120 @@
+/** @file @brief Secure 시험 이미지 안에서 기존 Settings 사본을 계측합니다.
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <arm_cmse.h>
+#include <nrfx_rramc.h>
+#include <stdint.h>
+#include <string.h>
+#include "m36_addresses.h"
+#include "uart_stdout.h"
+
+struct m36_receipt
+{
+    uint32_t bytes;
+    uint32_t crc;
+    uint32_t magic;
+};
+
+#define M36_RECEIPT_MAGIC 0x4d333653U
+#define M36_LOG(line) stdio_output_string(line "\r\n", sizeof(line "\r\n") - 1U)
+
+static uint32_t m36_crc(const uint8_t *data, uint32_t count)
+{
+    uint32_t crc = UINT32_MAX;
+    for (uint32_t i = 0; i < count; ++i)
+    {
+        crc ^= data[i];
+        for (unsigned int bit = 0; bit < 8; ++bit)
+        {
+            crc = (crc >> 1) ^ (0xedb88320U & (0U - (crc & 1U)));
+        }
+    }
+    return ~crc;
+}
+
+static bool m36_stage_matches(uint32_t journal)
+{
+    const struct m36_receipt *entry = (const void *)journal;
+    const uint8_t *old = (const void *)M36_SETTINGS_START;
+    const uint8_t *copy = (const void *)M36_SETTINGS_COPY;
+
+    return entry->magic == M36_RECEIPT_MAGIC && entry->bytes == M36_SETTINGS_SIZE &&
+           entry->crc == m36_crc(copy, M36_SETTINGS_SIZE) &&
+           memcmp(old, copy, M36_SETTINGS_SIZE) == 0;
+}
+
+#if M36_TRIAL
+static void m36_write_words(uint32_t address, const void *data, uint32_t words)
+{
+    nrf_rramc_config_t saved;
+    nrf_rramc_config_get(NRF_RRAMC_S, &saved);
+    nrf_rramc_config_t direct = saved;
+    direct.write_buff_size = 0;
+    nrf_rramc_config_set(NRF_RRAMC_S, &direct);
+    nrfx_rramc_words_write(address, data, words);
+    nrf_rramc_config_set(NRF_RRAMC_S, &saved);
+}
+
+static bool m36_stage_copy(void)
+{
+    if (m36_stage_matches(M36_JOURNAL_A) || m36_stage_matches(M36_JOURNAL_B))
+    {
+        return true;
+    }
+    const struct m36_receipt *first = (const void *)M36_JOURNAL_A;
+    const uint32_t journal = first->magic == UINT32_MAX ? M36_JOURNAL_A : M36_JOURNAL_B;
+    const struct m36_receipt *entry = (const void *)journal;
+    const uint8_t *old = (const void *)M36_SETTINGS_START;
+    const uint8_t *copy = (const void *)M36_SETTINGS_COPY;
+    uint32_t metadata[] = {M36_SETTINGS_SIZE, m36_crc(old, M36_SETTINGS_SIZE)};
+    uint32_t magic = M36_RECEIPT_MAGIC;
+
+    if (entry->magic != UINT32_MAX)
+    {
+        return false;
+    }
+    m36_write_words(M36_SETTINGS_COPY, old, M36_SETTINGS_SIZE / 4U);
+    if (memcmp(old, copy, M36_SETTINGS_SIZE) != 0)
+    {
+        return false;
+    }
+    m36_write_words(journal, metadata, 2U);
+    m36_write_words(journal + 8U, &magic, 1U);
+    return m36_stage_matches(journal);
+}
+#endif
+
+static enum tfm_hal_status_t m36_observe_stage(void)
+{
+    if (cmse_TT((void *)M36_NS_START).flags.secure ||
+        cmse_TT((void *)M36_SETTINGS_START).flags.secure ||
+        !cmse_TT((void *)M36_PRIMARY_TRAILER).flags.secure ||
+        !cmse_TT((void *)M36_SLOT1_START).flags.secure ||
+        !cmse_TT((void *)M36_SETTINGS_COPY).flags.secure)
+    {
+        M36_LOG("M36 S FAIL sau_boundaries");
+        return TFM_HAL_ERROR_GENERIC;
+    }
+    M36_LOG("M36 S SAU_BOUNDARIES_OK");
+#if M36_TRIAL
+    M36_LOG("M36 S image=trial");
+    if (!m36_stage_copy())
+    {
+        M36_LOG("M36 S FAIL stage_copy");
+        return TFM_HAL_ERROR_GENERIC;
+    }
+    M36_LOG("M36 S STAGE_COPY_OK");
+#else
+    M36_LOG("M36 S image=baseline");
+    if (m36_stage_matches(M36_JOURNAL_A) || m36_stage_matches(M36_JOURNAL_B))
+    {
+        M36_LOG("M36 S STAGE_RETAINED");
+    }
+    else
+    {
+        M36_LOG("M36 S STAGE_EMPTY");
+    }
+#endif
+    return TFM_HAL_SUCCESS;
+}

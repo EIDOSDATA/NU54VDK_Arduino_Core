@@ -23,7 +23,9 @@ Arduino 개발 Feature set `tfm_minimal`은 같은 Nordic DK에서 빌드·업�
 
 Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secure SPIM21·EasyDMA 소유권과 64바이트 SPI 디지털 신호 3/3을 확인했습니다. P1.13 전기적 입력에서는 Secure 버튼 IRQ와 Non-secure 신호 처리 2/2를 확인했습니다. 물리 스위치 조작과 외부 파형 계측은 미실행입니다. [주변장치 실기 원장](<04_검증 기록/evidence/m35-tfm-peripheral-ownership-runtime.json>)
 
-**M36을 착수했습니다.** Nordic DK의 기존 LittleFS·Settings/ZMS 주소를 유지하면서 MCUboot 슬롯 632/636 KiB와 이전 스테이징 84 KiB를 배정했습니다. 후보 MCUboot 빌드, 주소·서명 크기 대조, 합성 이미지의 변조·초과 거부를 확인했습니다. 다음은 이 주소에 맞춘 TF-M 결합 이미지 구현과 Nordic DK의 이전·롤백 실기입니다. [M36 설계](<01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [실행 항목](TODO_v0.8.0.md#m36에서-할-일)
+**M36 결합 이미지와 미확정 롤백을 Nordic DK에서 검증했습니다.** 새 주소로 링크한 TF-M과 Non-secure 앱을 한 컨테이너로 서명했습니다. 기준판 `2.0.0+0`에서 시험판 `2.0.1+0`으로 올라간 뒤 확정 없이 리셋해 기준판으로 돌아왔습니다. 기존 Settings/ZMS 36 KiB의 Secure 스테이징 사본과 EEPROM·본딩 설정 레코드를 대조했습니다. [M36 설계](<01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-combined-runtime.json>)
+
+다음은 LittleFS, 실제 BLE 암호화 재연결, KMU 키와 함께 보존되는 범위의 실기입니다. 레이아웃을 처음 바꾸는 과정의 복구, 물리 전원 차단, 전송별 검증도 별도로 남아 있습니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록
 
