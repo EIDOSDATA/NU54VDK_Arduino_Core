@@ -23,7 +23,7 @@ Arduino 개발 Feature set `tfm_minimal`은 같은 Nordic DK에서 빌드·업�
 
 Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secure SPIM21·EasyDMA 소유권과 64바이트 SPI 디지털 신호 3/3을 확인했습니다. P1.13 전기적 입력에서는 Secure 버튼 IRQ와 Non-secure 신호 처리 2/2를 확인했습니다. 물리 스위치 조작과 외부 파형 계측은 미실행입니다. [주변장치 실기 원장](<04_검증 기록/evidence/m35-tfm-peripheral-ownership-runtime.json>)
 
-다음은 **M36의 메모리 레이아웃 설계**입니다. SDK 기본 `/ns` 코드 범위가 기존 LittleFS 전체 32 KiB와 Settings/ZMS 앞 4 KiB에 겹칩니다. 서명 이미지·슬롯·스테이징의 최대 범위를 먼저 정하고 KMU 키, EEPROM·LittleFS·BLE Settings의 이전, 시험 부팅과 롤백을 검증합니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
+**M36을 착수했습니다.** Nordic DK의 기존 LittleFS·Settings/ZMS 주소를 유지하면서 MCUboot 슬롯 632/636 KiB와 이전 스테이징 84 KiB를 배정했습니다. 후보 MCUboot 빌드, 주소·서명 크기 대조, 합성 이미지의 변조·초과 거부를 확인했습니다. 다음은 이 주소에 맞춘 TF-M 결합 이미지 구현과 Nordic DK의 이전·롤백 실기입니다. [M36 설계](<01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록
 

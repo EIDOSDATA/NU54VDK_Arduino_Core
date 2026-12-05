@@ -1,0 +1,94 @@
+# M36 Nordic DK 메모리 레이아웃과 롤백
+
+NCS 3.4.2의 Nordic nRF54L15 DK용 개발 레이아웃이다. 기존 LittleFS와 Settings/ZMS의 시작 주소와 크기를 보존한다. 신규 레이아웃의 업데이트 단위는 TF-M Secure와 Zephyr Non-secure를 함께 담은 **단일 ECDSA P-256 서명 이미지**다. 두 영역을 같은 버전으로 시험 부팅하고 함께 되돌린다. 이 단계에서는 주소, MCUboot 빌드, 서명 크기 한계를 검증했다. [M35 저장소 인계](24_M35_TF-M_보안_영역_및_리소스_소유권.md#kmu와-저장소-이전-정책) · [레이아웃 검증 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
+
+## RRAM 배치
+
+시작 주소를 포함하고 끝 주소를 제외한다. CPUAPP RRAM은 `[0x000000, 0x17D000)` 1,524 KiB다. Zephyr에서 지우기 블록은 4 KiB, 쓰기 블록은 16 B다. MCUboot는 DK의 62 KiB 보호 영역에 넣고, 나머지 2 KiB는 다음 4 KiB 경계까지 비운다. 기존 Loaderless의 LittleFS와 Settings 주소는 저장소 DTS와 대조했다. [검증용 DTS overlay](../../tests/hil/nu54dk/m36_layout/mcuboot.overlay) · [기존 Loaderless 저장소 DTS](../../dts/nucode/nu54dk-arduino-storage.dtsi)
+
+| 영역 | 반열린 주소 범위 | 크기 | 용도 |
+| --- | --- | ---: | --- |
+| MCUboot | `[0x000000, 0x00F800)` | 62 KiB | 부팅과 서명 검증 |
+| 부트 정렬 여유 | `[0x00F800, 0x010000)` | 2 KiB | 예약 |
+| TF-M PS | `[0x010000, 0x014000)` | 16 KiB | Secure Protected Storage |
+| TF-M ITS | `[0x014000, 0x018000)` | 16 KiB | Secure Internal Trusted Storage |
+| TF-M OTP/NV 예약 | `[0x018000, 0x01A000)` | 8 KiB | Secure 플랫폼 예약 RRAM |
+| MCUboot slot 0 | `[0x01A000, 0x0B8000)` | 632 KiB | 실행 중인 서명 이미지와 trailer |
+| MCUboot slot 1 | `[0x0B8000, 0x157000)` | 636 KiB | swap 작업 섹터, 서명 이미지, trailer |
+| 이전 스테이징 | `[0x157000, 0x16C000)` | 84 KiB | 이전 저널과 보존용 데이터 사본 |
+| 기존 LittleFS | `[0x16C000, 0x174000)` | 32 KiB | Loaderless에서 사용하던 파일시스템 범위 |
+| 기존 Settings/ZMS | `[0x174000, 0x17D000)` | 36 KiB | EEPROM, 앱 설정, BLE identity 및 본딩 |
+
+### 슬롯 내부와 서명 예산
+
+| 구성 | 주소 범위 | 예산 |
+| --- | --- | ---: |
+| slot 0 이미지 헤더와 시작 정렬 | `[0x01A000, 0x01B000)` | 4 KiB |
+| slot 0 Secure 실행·로드 이미지 | `[0x01B000, 0x03A000)` | 124 KiB |
+| slot 0 Non-secure 실행·로드 이미지 | `[0x03A000, 0x0B5000)` | 492 KiB |
+| slot 0 서명 TLV 여유 | `[0x0B5000, 0x0B6000)` | 4 KiB |
+| slot 0 trailer | `[0x0B6000, 0x0B8000)` | 8 KiB |
+| slot 1 swap 작업 섹터 | `[0x0B8000, 0x0B9000)` | 4 KiB |
+| slot 1 헤더·payload·TLV 저장 | `[0x0B9000, 0x155000)` | 624 KiB |
+| slot 1 trailer | `[0x155000, 0x157000)` | 8 KiB |
+
+Non-secure 실행 경계는 `0x03A000`이다. 두 실행 이미지는 slot 0 기준으로 링크하고, 서명 payload에서 Secure와 Non-secure 사이의 패딩까지 인증한다. TLV 표의 범위는 두 이미지가 링크 예산을 모두 사용하는 경우의 여유다. 실제 TLV는 이미지의 payload 끝에 이어지며, 헤더부터 마지막 TLV까지의 상한은 624 KiB다. 파일 전송 경로는 slot 1의 두 번째 섹터 `0x0B9000`부터 기록한다. slot 1은 slot 0보다 4 KiB 크게 잡아 MCUboot의 swap-using-offset에 필요한 작업 섹터를 둔다. [MCUboot swap-using-offset](https://docs.mcuboot.com/design.html#swap-using-offset-without-using-scratch) · [MCUboot imgtool](https://docs.mcuboot.com/imgtool.html)
+
+슬롯은 158/159섹터이고 설정 상한은 160섹터다. 16 B 정렬과 암호화 없는 서명 이미지에서 MCUboot의 offset trailer 예산은 5,216 B다. 고정 `imgtool`은 크기 검사에 섹터당 3개 상태 레코드를 적용해 7,760 B를 계산한다. 두 값 모두 슬롯별 8,192 B 안에 든다. 이미지 암호화나 정렬·키 형식을 바꾸면 이 경계를 다시 검사한다. [고정 MCUboot trailer 계산](https://github.com/nrfconnect/sdk-mcuboot/blob/5d8736c1fd98959f9a607f59fe1a2d82c7e37bde/boot/bootutil/src/bootutil_area.c) · [고정 imgtool 계산](https://github.com/nrfconnect/sdk-mcuboot/blob/5d8736c1fd98959f9a607f59fe1a2d82c7e37bde/scripts/imgtool/image.py)
+
+## TF-M과 MCUboot 통합 조건
+
+고정 SDK 기본 `/ns`는 TF-M을 주소 `0x0`에 링크하고 Non-secure 코드에 `[0x08A000, 0x175000)`을 배정한다. 그 범위가 기존 LittleFS 전체와 Settings 앞 4 KiB를 덮는다. Nordic nRF54L15용 TF-M의 `flash_layout.h`는 `BL2`를 명시적으로 거부한다. 공통 DTS만으로 Secure 링크 주소, Secure 저장소와 SAU/MPC 경계를 바꿀 수 없으므로, 다음 구현에서 이 보드에 한정한 TF-M 플랫폼 레이아웃과 서명 컨테이너 조립 경로를 연결한다. [고정 Zephyr `/ns` 파티션](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/dts/vendor/nordic/nrf54l15_cpuapp_ns_partition.dtsi) · [고정 TF-M 플랫폼 헤더](https://github.com/nrfconnect/sdk-trusted-firmware-m/blob/c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff/platform/ext/target/nordic_nrf/common/nrf54l15/partition/flash_layout.h)
+
+SDK의 TF-M Hello World에 MCUboot와 offset swap을 켠 기본 sysbuild는 CMake 구성을 마쳤지만 서명 단계에서 실패했다. 병합 주소 범위를 유지한 이미지 `0x90E18` B와 trailer `0x1850` B가 SDK 기본 슬롯 `0x80000` B를 넘었다. 기존 SDK `/ns`로 만든 PS·ITS 데이터의 물리 주소는 이번 후보와 다르므로 PS·ITS를 실제로 사용하던 구성에는 별도 이전 검증이 필요하다. [SDK 기본 빌드 결과](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
+
+- Secure·Non-secure ELF의 로드 주소와 벡터, TF-M NSC 경계, PS·ITS·OTP 주소를 생성 DTS·링커·HEX와 대조한다. SRAM의 128 KiB씩 분할하는 M35 경계를 사용하고 각 이미지의 실제 사용량을 확인한다.
+- MCUboot 보호 범위와 Secure 저장소·이전 스테이징의 접근 제한을 확인한다. Non-secure 실행 영역은 실행·읽기 경로를 제공하고 쓰기 보호를 시험한다. 전체 영역을 기본 `/ns`의 단일 Non-secure override로 열면 스테이징과 slot 0 trailer 보호가 깨지므로 SAU/MPC와 업데이트 호출 권한을 함께 검증한다.
+- 수신 전송은 slot 1의 허용 범위 안에만 쓸 수 있어야 한다. 확정은 실제 시험 부팅과 데이터 검증 후 통제된 경로에서 slot 0 trailer에 기록한다. 파티션 경계, 부팅 확인 레코드, 코드와 저장소 쓰기 권한을 각각 검사한다.
+
+## 저장소 이전과 롤백
+
+스테이징의 `[0x157000, 0x159000)`은 4 KiB 저널 두 장이다. `[0x159000, 0x161000)`은 LittleFS 32 KiB, `[0x161000, 0x16A000)`은 Settings/ZMS 36 KiB의 사본에 배정한다. `[0x16A000, 0x16C000)` 8 KiB에 레이아웃 ID, 백업 범위·크기·해시, 장치 내부 인증 정보와 포맷 메타데이터를 둔다. 저널은 기존 유효 레코드를 유지한 채 다음 레코드의 검증을 끝내고 유효 표식을 마지막에 쓴다. 복구는 유효한 레코드 중 가장 최근 것을 사용한다.
+
+1. **기존 레이아웃에서 준비.** 프로필과 실제 ELF·HEX 범위, MCUboot의 확정 상태, 대기 업데이트, 기존 저장소 형식을 확인한다. Loaderless의 코드 상한과 기존 `secure_ble_dfu`의 slot 1은 새 스테이징에 겹칠 수 있다. 해당 주소의 미사용과 이전 부팅 경로를 입증하기 전에는 스테이징을 쓰지 않는다. 처음 레이아웃을 바꾸는 복구 경로에는 정확히 일치하는 기존 펌웨어와 검증된 주소 제한 복원 절차가 필요하다.
+2. **원본과 사본 확인.** trial 동안 기존 앱 데이터 쓰기를 막고 원본 구간을 보존한다. 필요할 때 새 레이아웃의 Secure 스테이징에 사본을 저장하고, 길이와 해시·인증을 확인한 뒤 다음 상태를 기록한다. 키나 BLE 비밀값은 기기 밖으로 내보내지 않는다. 원본 보존과 기기 내 인증 사본을 확보할 수 없는 변경은 거부한다.
+3. **시험 부팅.** 같은 ZMS 파티션과 호환 형식이면 EEPROM·설정을 제자리에서 읽는다. LittleFS도 원래 볼륨을 포맷 없이 확인한다. `secure_ble_dfu`의 이전 slot 1 바이트는 LittleFS로 가져오지 않는다. 형식이 달라지는 경로는 이전 펌웨어가 해석한 논리 레코드를 기기 안에서 옮기고 검증한다. 새 저장 형식으로 기존 원본을 바꾸기 전에는 현재 롤백 펌웨어가 데이터를 읽을 수 있어야 한다.
+4. **서비스와 키 확인 후 확정.** 같은 peer와 보존된 identity·본딩으로 암호화 재연결을 확인한다. KMU 슬롯 128은 이전 암호문·nonce·AAD 인증이 성공해야 재사용이 입증된다. 재배정이 필요하면 기존 펌웨어가 키를 사용할 수 있을 때 기기 안에서 복호화 후 새 키·고유 nonce로 다시 암호화한다. 시험 통과와 확정 상태가 영속화되기 전에는 기존 슬롯과 원본을 유지한다.
+5. **실패 복구.** 같은 레이아웃의 시험 이미지가 확정 전 실패하면 MCUboot가 이전 서명 이미지를 복원한다. 처음 주소 체계를 바꾸는 도중의 실패는 검증된 유선 복원 경로로 같은 기기에서 기존 이미지를 회복한다. 시험 부팅 중에는 이전 서명 이미지가 수용되는 보안 카운터를 유지한다. 확정 후 카운터를 올리는 경로는 전원 차단 뒤의 재시도와 다운그레이드 거부를 별도로 확인한다.
+
+## 합격 기준
+
+| 확인 | 합격 조건 |
+| --- | --- |
+| 최대 크기와 주소 | Secure·Non-secure 최대 링크 범위, 서명 파일·slot 1 쓰기 범위, 양 슬롯 trailer와 스테이징이 각각 해당 파티션 안에 든다. 초과 이미지와 저장소·예약 영역에 걸치는 HEX 및 쓰기 요청을 거부한다. |
+| 서명과 시험 부팅 | 승인된 서명 이미지에서 Secure·Non-secure가 같은 버전으로 부팅한다. 잘못된 키·변조·낮은 보안 카운터를 거부한 뒤 기존 이미지가 계속 부팅한다. 부팅 확인 전 재시작하면 이전 이미지가 복원되고, 확인 후에는 새 이미지가 유지된다. |
+| 앱 데이터 | EEPROM 원본과 버전 1 레코드의 길이·CRC, `nucode/` 값, LittleFS 파일 목록·길이·해시가 보존된다. 이전 실패나 롤백 뒤에도 옛 코드가 같은 데이터를 읽고 변경된 파티션 범위를 기록한다. |
+| BLE 및 KMU | 기존 peer와 다시 페어링하지 않고 암호화 재연결한다. 슬롯 128로 기존 인증 암호문을 복호화하며 틀린 AAD·태그가 거부된다. 옮긴 키가 필요하면 새 암호문의 복호화와 기존 슬롯의 롤백 보존을 확인한다. |
+| 전원 차단 | 사본 기록 중, 유효 표식 확정 직후, swap 중, 새 버전 시험 중, 확정 직후에 전원을 끊는다. 전원 재인가 뒤 이전 버전의 읽을 수 있는 데이터와 정상 부팅, 또는 검증된 저널이 가리키는 재개 중 하나를 확인한다. 같은 단계를 재시도해도 데이터가 중복 이전되거나 원본이 조기에 삭제되지 않는다. |
+| 레이아웃 간 복구와 전송별 검증 | 처음 주소 체계를 바꾸다 실패해도 승인된 복원 경로가 원본 저장소와 기존 부팅을 회복한다. 이후 지원을 선언할 BLE·시리얼·외부 전송 경로별로 서명 거부, 범위 초과, 중단 재개와 롤백을 검증한다. |
+
+## 이번 단계에서 확인한 범위
+
+- **주소와 부트 빌드 PASS.** 후보 overlay로 Nordic DK용 ECDSA P-256 MCUboot를 sysbuild 하위 이미지로 빌드했다. 생성 DTS를 기존 파티션과 대조했고, 부트 HEX는 `[0x000000, 0x00725C)`에 들었다.
+- **서명 크기 검사 PASS.** Secure·Non-secure 코드 예산을 채운 합성 payload를 고정 `imgtool`로 서명·검증했다. payload 1바이트 변조와 초과 크기는 거부됐다. [재현용 검사기](../../tests/hil/nu54dk/m36_layout/validate_layout.py) · [실행 근거](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
+- **기기 실행 미실행.** 이 단계는 검증용 부트 빌드와 주소 계약까지다. 결합 TF-M 이미지의 설치, 데이터 이전과 롤백 실기는 다음 단계에서 수행한다.
+
+### 호스트 검사 재현
+
+고정 NCS 워크스페이스에서 SDK 3.4.2의 툴체인을 활성화한다. `fixture`는 저장소의 `tests/hil/nu54dk/m36_layout` 절대 경로, `scratch`는 SDK 밖의 작업 경로다. `stock`은 기본 `/ns`가 생성하는 DTS를 확인하는 빌드다. `candidate`의 일반 Hello World는 MCUboot 하위 이미지를 구성하는 용도로 사용한다.
+
+```sh
+west build --sysbuild --cmake-only -b nrf54l15dk/nrf54l15/cpuapp/ns \
+  -d "$scratch/stock" nrf/samples/tfm/tfm_hello_world -- \
+  -DSB_CONFIG_BOOTLOADER_MCUBOOT=y -DSB_CONFIG_MCUBOOT_MODE_SWAP_USING_OFFSET=y
+west build --sysbuild --cmake-only -b nrf54l15dk/nrf54l15/cpuapp \
+  -d "$scratch/candidate" zephyr/samples/hello_world -- \
+  -DSB_CONFIG_BOOTLOADER_MCUBOOT=y -DSB_CONFIG_MCUBOOT_MODE_SWAP_USING_OFFSET=y \
+  -DSB_CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y \
+  "-Dmcuboot_EXTRA_CONF_FILE=$fixture/mcuboot.conf" \
+  "-Dmcuboot_DTC_OVERLAY_FILE=$fixture/mcuboot.overlay"
+cmake --build "$scratch/candidate/mcuboot"
+python3 "$fixture/validate_layout.py" --sdk "$PWD" \
+  --boot-build "$scratch/candidate/mcuboot" --stock-ns-build "$scratch/stock/tfm_hello_world" \
+  --report "$scratch/candidate-layout.json"
+```

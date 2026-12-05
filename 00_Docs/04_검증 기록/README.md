@@ -1,5 +1,9 @@
 # 검증 기록
 
+## v0.8.0 M36 메모리 레이아웃과 롤백
+
+Nordic DK용 MCUboot 후보 빌드, DTS의 저장소 비중첩, 고정 imgtool의 최대 코드 예산·변조·크기 초과를 확인했다. TF-M 결합 이미지와 기기에서의 이전·롤백은 후속 실기 항목이다. [검증 원장](evidence/m36-nrf54l15dk-layout.json) · [주소와 합격 기준](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)
