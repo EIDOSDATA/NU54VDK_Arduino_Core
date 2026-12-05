@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "M34 standard profile AES-128-GCM and ECDSA P-256 on one Nordic nRF54L15 DK",
+  "recorded_at_utc": "2026-12-05T08:00:25.937302+00:00",
+  "physical_required_count": 1,
+  "physical_pass_count": 1,
+  "tested_firmware_source": "bce0c26e5d6fddcdff7039acff763047dbd1cac2",
+  "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "sdk": {
+    "ncs_version": "v3.4.2",
+    "zephyr_version": "4.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "toolchain_bundle_id": "fa36dcc52a"
+  },
+  "host": {
+    "macos_version": "27.2.1",
+    "macos_build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "1.6.0",
+    "segger": "9.98 arm64"
+  },
+  "serial": {
+    "port": "VCOM1/UART20",
+    "baud": 115200,
+    "framing": "8N1",
+    "terminator": "LF",
+    "dtr": true,
+    "input": "T"
+  },
+  "vectors": {
+    "aes128_gcm": "McGrew–Viega, The Galois/Counter Mode of Operation, Appendix B Test Case 2",
+    "ecdsa_p256_sha256": "RFC 6979 Appendix A.2.5, sample, public key and signature verification"
+  },
+  "generated_config": {
+    "sha256": "af673afd5c5c5356486d4e3d06dcbb1b498c0b905a2f10a3db32c4f5bff1cf8b",
+    "values": [
+      "CONFIG_PSA_CRYPTO=y",
+      "CONFIG_PSA_CRYPTO_DRIVER_CRACEN=y",
+      "CONFIG_PSA_NEED_CRACEN_GCM_AES=y",
+      "CONFIG_PSA_NEED_CRACEN_ECDSA_SECP_R1_256=y",
+      "CONFIG_PSA_WANT_KEY_TYPE_ECC_KEY_PAIR_EXPORT=y"
+    ],
+    "linked_symbols": [
+      "cracen_aead_encrypt",
+      "cracen_aead_decrypt",
+      "cracen_sign_message",
+      "cracen_verify_message",
+      "cracen_export_public_key"
+    ]
+  },
+  "failed_attempt": {
+    "status": "FAIL",
+    "started_utc": "2026-12-05T07:57:10.931643+00:00",
+    "board": "Nordic nRF54L15 DK",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "uart_response": [
+      "M34 PASS CRYPTO_INIT",
+      "M34 PASS AES_VECTOR_KEY_IMPORT",
+      "M34 PASS AES_VECTOR_ENCRYPT",
+      "M34 PASS AES_VECTOR_DECRYPT",
+      "M34 PASS AES_VECTOR_KEY_DESTROY",
+      "M34 PASS AES_KEY_GENERATE",
+      "M34 PASS AES_ROUND_TRIP",
+      "M34 PASS AES_CIPHERTEXT_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_TAG_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_AAD_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_NONCE_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_SHORT_OUTPUT_REJECTED",
+      "M34 PASS AES_EMPTY_PLAINTEXT",
+      "M34 PASS AES_KEY_DESTROY",
+      "M34 PASS AES_DELETED_KEY_REJECTED",
+      "M34 PASS ECDSA_VECTOR_KEY_IMPORT",
+      "M34 PASS ECDSA_VECTOR_VERIFY",
+      "M34 PASS ECDSA_VECTOR_KEY_DESTROY",
+      "M34 PASS ECDSA_KEY_GENERATE",
+      "M34 PASS ECDSA_SIGN",
+      "M34 PASS ECDSA_KEY_PAIR_VERIFY",
+      "M34 FAIL ECDSA_PUBLIC_KEY_EXPORT",
+      "M34 PASS ECDSA_PRIVATE_KEY_DESTROY",
+      "M34 PASS ECDSA_DELETED_KEY_REJECTED",
+      "M34 END"
+    ],
+    "upload": {
+      "status": "PASS",
+      "backend": "J-Link-via-pyOCD",
+      "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+      "erased_sectors": 26,
+      "programmed_bytes": 106496
+    },
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "source": "0818eabc4b25490ef5376765304747a8f9e1369a",
+    "image": {
+      "elf_sha256": "5d8c71c560a3f70f7b21c42cee88ec7fdbf4c0cef7b95117583d8f5f2a16719f",
+      "hex_sha256": "49998ed50a6a8014484b9f42ae12b7186515caf6b5b818cb15993375d3cd7bd0"
+    },
+    "passed_count": 23,
+    "build_condition": "CONFIG_PSA_WANT_KEY_TYPE_ECC_KEY_PAIR_EXPORT was unset; CRACEN could not derive the generated pair’s public key.",
+    "recovery": "Enabled the NCS 3.4.2 key-pair export Kconfig dependency of CRACEN public-key derivation, retained the key usage policy, rebuilt and reran the same test sketch."
+  },
+  "final_attempt": {
+    "status": "PASS",
+    "started_utc": "2026-12-05T07:58:41.224787+00:00",
+    "board": "Nordic nRF54L15 DK",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "expected_cases": [
+      "CRYPTO_INIT",
+      "AES_VECTOR_KEY_IMPORT",
+      "AES_VECTOR_ENCRYPT",
+      "AES_VECTOR_DECRYPT",
+      "AES_VECTOR_KEY_DESTROY",
+      "AES_KEY_GENERATE",
+      "AES_ROUND_TRIP",
+      "AES_CIPHERTEXT_REJECTED_NO_PLAINTEXT",
+      "AES_TAG_REJECTED_NO_PLAINTEXT",
+      "AES_AAD_REJECTED_NO_PLAINTEXT",
+      "AES_NONCE_REJECTED_NO_PLAINTEXT",
+      "AES_SHORT_OUTPUT_REJECTED",
+      "AES_EMPTY_PLAINTEXT",
+      "AES_KEY_DESTROY",
+      "AES_DELETED_KEY_REJECTED",
+      "ECDSA_VECTOR_KEY_IMPORT",
+      "ECDSA_VECTOR_VERIFY",
+      "ECDSA_VECTOR_KEY_DESTROY",
+      "ECDSA_KEY_GENERATE",
+      "ECDSA_SIGN",
+      "ECDSA_KEY_PAIR_VERIFY",
+      "ECDSA_PUBLIC_KEY_EXPORT",
+      "ECDSA_PUBLIC_KEY_IMPORT",
+      "ECDSA_VERIFY",
+      "ECDSA_MESSAGE_REJECTED",
+      "ECDSA_SIGNATURE_REJECTED",
+      "ECDSA_SIGN_WITH_PUBLIC_KEY_REJECTED",
+      "ECDSA_PUBLIC_KEY_DESTROY",
+      "ECDSA_PRIVATE_KEY_DESTROY",
+      "ECDSA_DELETED_KEY_REJECTED"
+    ],
+    "uart_response": [
+      "M34 PASS CRYPTO_INIT",
+      "M34 PASS AES_VECTOR_KEY_IMPORT",
+      "M34 PASS AES_VECTOR_ENCRYPT",
+      "M34 PASS AES_VECTOR_DECRYPT",
+      "M34 PASS AES_VECTOR_KEY_DESTROY",
+      "M34 PASS AES_KEY_GENERATE",
+      "M34 PASS AES_ROUND_TRIP",
+      "M34 PASS AES_CIPHERTEXT_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_TAG_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_AAD_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_NONCE_REJECTED_NO_PLAINTEXT",
+      "M34 PASS AES_SHORT_OUTPUT_REJECTED",
+      "M34 PASS AES_EMPTY_PLAINTEXT",
+      "M34 PASS AES_KEY_DESTROY",
+      "M34 PASS AES_DELETED_KEY_REJECTED",
+      "M34 PASS ECDSA_VECTOR_KEY_IMPORT",
+      "M34 PASS ECDSA_VECTOR_VERIFY",
+      "M34 PASS ECDSA_VECTOR_KEY_DESTROY",
+      "M34 PASS ECDSA_KEY_GENERATE",
+      "M34 PASS ECDSA_SIGN",
+      "M34 PASS ECDSA_KEY_PAIR_VERIFY",
+      "M34 PASS ECDSA_PUBLIC_KEY_EXPORT",
+      "M34 PASS ECDSA_PUBLIC_KEY_IMPORT",
+      "M34 PASS ECDSA_VERIFY",
+      "M34 PASS ECDSA_MESSAGE_REJECTED",
+      "M34 PASS ECDSA_SIGNATURE_REJECTED",
+      "M34 PASS ECDSA_SIGN_WITH_PUBLIC_KEY_REJECTED",
+      "M34 PASS ECDSA_PUBLIC_KEY_DESTROY",
+      "M34 PASS ECDSA_PRIVATE_KEY_DESTROY",
+      "M34 PASS ECDSA_DELETED_KEY_REJECTED",
+      "M34 END"
+    ],
+    "upload": {
+      "status": "PASS",
+      "backend": "J-Link-via-pyOCD",
+      "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+      "erased_sectors": 26,
+      "programmed_bytes": 106496
+    },
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "source": "bce0c26e5d6fddcdff7039acff763047dbd1cac2",
+    "image": {
+      "elf_sha256": "48e0201ebef2f309825b1091a5140eb7790c2ca5e4acc03829ede90df7d68610",
+      "hex_sha256": "d906910dd04acdc3067c196329da036fa11d7bd9138e2cc2965f1a1f6fdec8d3"
+    },
+    "passed_count": 30
+  },
+  "hmac_example_regression": {
+    "status": "BUILD_PASS",
+    "sketch": "VolatileHmac",
+    "feature_set": "standard"
+  }
+}

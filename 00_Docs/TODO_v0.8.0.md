@@ -25,3 +25,5 @@ M36은 M30의 고정 레이아웃·서명 BLE DFU·롤백과 M32의 Mesh DFU 근
 두 보드에 적용되는 12개 Feature set의 지원 범위와 합격 기준을 정리했다. 첫 구현은 `standard`에서 선택하는 `NUCODE Crypto`의 PSA 난수와 임시 HMAC-SHA-256 키다. 두 보드용 빌드의 HEX가 일치했다. 소유자가 정한 공통 MCU 실기 범위에서 Nordic nRF54L15 DK 한 대로 난수, 키 생성·사용·삭제, 삭제 후 거부와 전원 재인가 뒤 이전 키 거부를 모두 확인했다. 이 단계의 실기는 1/1 PASS다. `ble`은 후속 지원 후보이고 `adaptive`는 실험 검증 대상이다. [M34 지원표와 합격 기준](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [실기 원장](<04_검증 기록/evidence/m34-standard-psa-volatile-runtime.json>)
 
 착수 시 Mac의 NCS workspace를 3.4.2 lock과 대조했고, 기존 AC-03 호스트 저장소 계약 시험 6개가 모두 통과했다. [호스트 저장소 계약 시험](../tests/host/test_ac03_storage_contract.py)
+
+`standard`의 AES-128-GCM과 ECDSA P-256을 구현했다. Nordic nRF54L15 DK에서 공개 벡터, 생성 키의 정상 사용 및 변조된 암호문·태그·AAD·nonce·메시지·서명 거부까지 **30/30 PASS**했다. 첫 시도의 CRACEN 공개키 내보내기 설정 오류도 원장에 기록했다. [AES-GCM·ECDSA 실기 원장](<04_검증 기록/evidence/m34-standard-aes-gcm-ecdsa-runtime.json>)
