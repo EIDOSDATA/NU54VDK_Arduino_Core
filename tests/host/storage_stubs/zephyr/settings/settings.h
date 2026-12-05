@@ -32,7 +32,7 @@ inline ssize_t settings_get_val_len(const char *key)
         return mock_settings_load_error;
     }
     std::ifstream input(mock_settings_file, std::ios::binary | std::ios::ate);
-    return input ? static_cast<ssize_t>(input.tellg()) : -ENOENT;
+    return input ? static_cast<ssize_t>(input.tellg()) : 0;
 }
 inline ssize_t settings_load_one(const char *, void *output, std::size_t capacity)
 {

@@ -50,7 +50,8 @@ class EepromPersistenceTests(unittest.TestCase):
                     if scenario == 'save_failure':
                         self.assertEqual(path.read_bytes(), record(b'\x55' + payload[1:]))
             valid = record(payload)
-            corrupted = [b'', valid[:12], valid[:-1], valid + b'\0', b'\0' * 1037]
+            # Settings/ZMS에서 길이 0은 키가 없음을 뜻합니다.
+            corrupted = [valid[:12], valid[:-1], valid + b'\0', b'\0' * 1037]
             for offset in [0, 4, 6, 8, 12]:
                 altered = bytearray(valid)
                 altered[offset] ^= 0x7F

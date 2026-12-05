@@ -9,6 +9,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <zephyr/bluetooth/gatt.h>
+#include <zephyr/settings/settings.h>
 #include <zephyr/sys/crc.h>
 
 namespace m34::dfu
@@ -25,6 +26,7 @@ namespace m34::dfu
         BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156702ULL));
     inline bool baseline = false;
     inline bool ready = false;
+    inline ssize_t initial_eeprom_record_length = -1;
     inline bool retention_checked = false;
     inline bool allow_pairing = false;
     inline uint32_t pairing_deadline = 0U;
@@ -268,6 +270,8 @@ namespace m34::dfu
         if (strcmp(command, "READY") == 0)
         {
             check("READY", ready);
+            Serial.print("M34 EEPROM_STORED_LENGTH ");
+            Serial.println(static_cast<long>(initial_eeprom_record_length));
             status();
         }
         else if (ready && strcmp(command, "ARM") == 0)
@@ -329,8 +333,13 @@ namespace m34::dfu
         security.response_timeout_ms = 90000U;
         BLESecurity.onEvent(onSecurity);
         BLEDevice.onEventInfo(onGap);
-        ready = BLESecureDfu.begin() && EEPROM.begin(EEPROMClass::maximum_size) &&
-                BLESecurity.begin(security) && BLEDevice.begin(device_name) &&
+        const bool boot_ready = BLESecureDfu.begin();
+        const bool eeprom_ready = EEPROM.begin(EEPROMClass::maximum_size);
+        if (eeprom_ready)
+        {
+            initial_eeprom_record_length = settings_get_val_len("arduino/eeprom");
+        }
+        ready = boot_ready && eeprom_ready && BLESecurity.begin(security) && BLEDevice.begin(device_name) &&
                 BLEAdvertising.clear() && BLEAdvertising.setScanResponseName(true) &&
                 BLEAdvertising.addServiceUuid(BLESecureDfu.serviceUuid());
     }
