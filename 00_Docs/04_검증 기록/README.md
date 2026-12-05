@@ -4,6 +4,8 @@
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)
 
+Arduino `tfm_minimal`은 같은 DK에서 PSA 정상·권한 거부, Non-secure panic 뒤 재기동과 서비스 복원을 통과했다. [Arduino 실기 원장](evidence/m35-tfm-arduino-ns-runtime.json)
+
 ## v0.8.0 M34 저장소와 암호화
 
 | 확인할 내용 | Nordic nRF54L15 DK 실기 기록 |

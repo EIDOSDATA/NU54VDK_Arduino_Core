@@ -17,7 +17,9 @@
 
 **M35 TF-M을 착수했습니다.** NCS 3.4.2의 Nordic DK `/ns` Hello World와 Secure Peripheral이 각각 sysbuild 및 실기에 통과했습니다. Hello World는 리셋 2회, Secure Peripheral은 전송 2회와 TIMER IRQ·신호 처리 4회를 확인했습니다. Secure와 Non-secure 이미지, 메모리·주변장치·IRQ 소유권 및 실기 기준은 설계 문서와 원장에 있습니다. [M35 설계](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>) · [실기 원장](<04_검증 기록/evidence/m35-tfm-ns-nrf54l15dk-runtime.json>)
 
-다음은 Arduino용 최소 PSA 서비스와 키·주변장치 소유권 확정, 호출 거부와 제어된 Non-secure 장애 뒤 복구 검증입니다. 샘플의 SPI 핀 불일치와 버튼 IRQ는 해당 보드 설정에서 다시 확인합니다. 새 레이아웃의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
+Arduino 개발 Feature set `tfm_minimal`은 같은 Nordic DK에서 빌드·업로드, PSA 난수·HMAC 정상 호출, 키 정책 위반 거부 및 Non-secure panic 후 PSA 복원을 확인했습니다. 이전 휘발성 키는 재부팅 직후 조회가 거부됐습니다. [Arduino 실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-ns-runtime.json>)
+
+다음은 앱 간 키 소유권과 적용할 보드·Feature set의 리소스 배정입니다. 새 레이아웃의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
 
 ## 개발 환경과 결과 기록
 
