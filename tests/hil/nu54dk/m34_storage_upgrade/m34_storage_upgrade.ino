@@ -8,6 +8,8 @@
 
 #if !defined(ARDUINO_LIBRARY_DISCOVERY_PHASE)
 #include <string.h>
+#include <zephyr/fs/fs.h>
+#include <zephyr/storage/flash_map.h>
 #include <zephyr/sys/crc.h>
 
 namespace
@@ -55,6 +57,87 @@ namespace
                memcmp(actual, marker, sizeof(actual)) == 0;
     }
 
+    bool onlyTestFile()
+    {
+        if (!fileMatches())
+        {
+            return false;
+        }
+        struct fs_dir_t root;
+        fs_dir_t_init(&root);
+        if (fs_opendir(&root, "/littlefs") != 0)
+        {
+            return false;
+        }
+        struct fs_dirent entry{};
+        const bool matching = fs_readdir(&root, &entry) == 0 &&
+                              entry.type == FS_DIR_ENTRY_FILE && strcmp(entry.name, fileName + 1) == 0 &&
+                              fs_readdir(&root, &entry) == 0 && entry.name[0] == '\0';
+        return fs_closedir(&root) == 0 && matching;
+    }
+
+    /** @brief 파티션 전체가 지워진 상태인지 확인합니다. */
+    bool partitionErased(const struct flash_area *area)
+    {
+        uint8_t block[128];
+        for (size_t start = 0; start < area->fa_size; start += sizeof(block))
+        {
+            if (flash_area_read(area, start, block, sizeof(block)) != 0)
+            {
+                return false;
+            }
+            for (const uint8_t byte : block)
+            {
+                if (byte != 0xff)
+                {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /** @brief 초기화는 데이터가 없는 시험 파티션에만 허용합니다. */
+    void initializeEmptyPartition()
+    {
+        const struct flash_area *area = nullptr;
+        bool empty = false;
+        if (flash_area_open(FIXED_PARTITION_ID(arduino_fs_partition), &area) == 0)
+        {
+            empty = area->fa_size == 32768 && partitionErased(area);
+            flash_area_close(area);
+        }
+        if (!fileSystemReady && empty)
+        {
+            fileSystemReady = LittleFS.format();
+            report("LITTLEFS_INITIALIZED_FROM_BLANK", fileSystemReady);
+        }
+        else
+        {
+            report("LITTLEFS_INITIALIZED_FROM_BLANK", false);
+        }
+    }
+
+    /** @brief 유일한 파일이 시험값인 경우에만 원래 빈 파티션을 복원합니다. */
+    void restoreEmptyPartition()
+    {
+        if (!fileSystemReady || !onlyTestFile() || !LittleFS.end())
+        {
+            report("LITTLEFS_BLANK_RESTORED", false);
+            return;
+        }
+        fileSystemReady = false;
+        const struct flash_area *area = nullptr;
+        bool restored = false;
+        if (flash_area_open(FIXED_PARTITION_ID(arduino_fs_partition), &area) == 0)
+        {
+            restored = area->fa_size == 32768 &&
+                       flash_area_erase(area, 0, area->fa_size) == 0 && partitionErased(area);
+            flash_area_close(area);
+        }
+        report("LITTLEFS_BLANK_RESTORED", restored);
+    }
+
     void command(int input)
     {
         uint8_t erased[sizeof(marker)];
@@ -89,7 +172,7 @@ namespace
                 File file = LittleFS.open(fileName, FILE_WRITE);
                 const bool written = file && file.write(marker, sizeof(marker)) == sizeof(marker);
                 file.close();
-                report("LITTLEFS_TEST_WRITTEN", written && fileMatches());
+                report("LITTLEFS_TEST_WRITTEN", written && onlyTestFile());
                 break;
             }
             case 'V':
@@ -99,6 +182,15 @@ namespace
                     reportCrc();
                 }
                 report("LITTLEFS_TEST_PRESERVED", fileSystemReady && fileMatches());
+                break;
+            case 'I':
+                initializeEmptyPartition();
+                break;
+            case 'L':
+                report("LITTLEFS_TEST_PRESERVED", fileSystemReady && onlyTestFile());
+                break;
+            case 'Z':
+                restoreEmptyPartition();
                 break;
             case 'D':
                 if (eepromReady && eepromMatches(marker))
