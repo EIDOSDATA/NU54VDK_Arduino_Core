@@ -4,6 +4,7 @@
 
 | 확인할 내용 | Nordic nRF54L15 DK 실기 기록 |
 | --- | --- |
+| M34 합격 기준, 마감 빌드와 추가 실기 | [마감 원장](evidence/m34-closure.json) · [지원표와 판정](<../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md#m34-마감-판정>) |
 | 앱 데이터의 쓰기·읽기·전원 재인가·삭제 | [Settings/ZMS 23/23](evidence/m34-standard-storage-runtime.json) |
 | `ble` 앱 데이터와 BLE 본딩 공존 | [전원 재인가 후 값 유지와 본딩 재연결, 앱 삭제 후 본딩 유지](evidence/m34-ble-storage-bond-runtime.json) |
 | `ble` 본딩 중 AES-128-GCM·ECDSA P-256 | [정상·변조 거부, CRACEN 호출과 기존 본딩 재연결 25/25](evidence/m34-ble-psa-cracen-runtime.json) |

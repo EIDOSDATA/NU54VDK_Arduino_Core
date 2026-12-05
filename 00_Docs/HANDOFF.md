@@ -13,21 +13,13 @@
 
 ## 다음 개발 작업
 
-v0.7.0 태그는 `4c2400979576fc0d864fef2aabf47bb389c68e2a`를 가리킵니다. `Dev-0.8.0`의 M34에서 `standard`의 PSA 난수와 임시 HMAC 키 수명을 Nordic nRF54L15 DK 한 대로 검증했습니다. 키 삭제 뒤와 전원 재인가 뒤 모두 이전 키 사용을 거부했습니다. [M34 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [실기 원장](<04_검증 기록/evidence/m34-standard-psa-volatile-runtime.json>) · [v0.8.0 작업 계획](TODO_v0.8.0.md) · [v0.7.0 배포 체크리스트](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md)
+`Dev-0.8.0`의 M34는 NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 완료했습니다. `standard`의 EEPROM·LittleFS 갱신 보존, 앱 저장소와 PSA·KMU, `ble`의 본딩과 저장소·PSA·KMU 공존, `secure_ble_dfu`의 서명 OTA 후 EEPROM·L4 본딩 보존을 확인했습니다. 두 보드의 구성 매핑과 물리 시험 범위는 지원표에서 확인할 수 있습니다. [M34 최종 지원표](<01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md#m34-마감-판정>) · [마감 원장](<04_검증 기록/evidence/m34-closure.json>)
 
-같은 DK의 `standard`에서 AES-128-GCM과 ECDSA P-256은 30/30, KMU 영속 AES-128-GCM은 19/19 통과했습니다. KMU 키는 전원 재인가 뒤 기존 암호문을 복호화했고, 키 원본 내보내기와 삭제 후 사용을 거부했습니다. 시험 슬롯 128의 재사용과 정리도 마쳤습니다. [AES-GCM·ECDSA 실기 원장](<04_검증 기록/evidence/m34-standard-aes-gcm-ecdsa-runtime.json>) · [KMU 실기 원장](<04_검증 기록/evidence/m34-standard-kmu-aes-128-runtime.json>)
+다음 작업은 **M35 TF-M**입니다.
 
-같은 DK의 `standard`에서 Settings/ZMS 앱 영속 데이터 시험도 **23/23 통과**했습니다. 전원을 모두 차단했다가 연결한 뒤 같은 값을 읽었고, 삭제한 값의 읽기는 `Error::not_found`로 거부됐습니다. 두 시험 키는 모두 정리했습니다. [영속 데이터 실기 원장](<04_검증 기록/evidence/m34-standard-storage-runtime.json>)
-
-`ble`의 앱 영속 데이터와 본딩 공존 실기도 Nordic DK 한 대에서 완료했습니다. 전원 재인가 뒤 같은 값을 읽었고 Mac이 새 페어링 없이 암호화 연결을 복원했습니다. 앱 값은 삭제됐으며 같은 본딩은 재연결 뒤에도 유지됐습니다. [BLE 저장소·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-storage-bond-runtime.json>)
-
-같은 Nordic DK와 Mac의 기존 본딩으로 `ble`의 AES-128-GCM·ECDSA P-256 정상·변조 검사와 CRACEN 호출을 **25/25 통과**했습니다. Mac은 연산 전후 같은 연결과 다음 재연결에서 모두 암호화 GATT를 읽었습니다. [BLE PSA·CRACEN 실기 원장](<04_검증 기록/evidence/m34-ble-psa-cracen-runtime.json>)
-
-`ble`의 KMU 영속 AES-128-GCM 키와 BLE 본딩 공존 검사도 **29/29 통과**했습니다. 전원 재인가 뒤 기존 본딩으로 재연결해 같은 키로 기존 암호문을 복호화했습니다. 키 내보내기와 삭제 후 사용이 거부됐고, 슬롯 128을 비운 뒤에도 같은 본딩으로 암호화 읽기를 확인했습니다. [BLE KMU·본딩 실기 원장](<04_검증 기록/evidence/m34-ble-kmu-bond-runtime.json>)
-
-`secure_ble_dfu`의 서명 업데이트와 EEPROM·본딩 보존은 Nordic DK 한 대에서 **1/1 통과**했습니다. 같은 서명 이미지와 EEPROM 시험값으로 `1.0.0+1`에서 `1.0.1+1`로 BLE SMP 업데이트했습니다. 시험 부팅과 확정 후 재부팅에서 EEPROM 값과 전체 CRC-32가 같았고 Mac의 기존 L4 본딩은 새 페어링 없이 재연결했습니다. [서명 업데이트 실기 원장](<04_검증 기록/evidence/m34-secure-ble-dfu-storage-bond-runtime.json>)
-
-v0.8.0 초기 검토에서는 NCS 3.4.2 lock과 세 OS 툴체인, 동일 보드 gitlink 및 기존 Arduino API·Feature set·저장 형식의 전환 근거를 사용한다. 설치와 업데이트 회귀, 실기 판정의 소스별 범위, 남은 제한은 각각 검증 문서에서 이어간다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [검증 근거](05_릴리스/v0.7.0/TESTING.md), [알려진 문제](05_릴리스/v0.7.0/KNOWN_ISSUES.md)
+1. 고정 NCS에서 Nordic DK의 `/ns` Hello World와 Secure Peripheral을 각각 sysbuild하고, Secure·non-secure 도메인과 메모리·주변장치 소유자를 대조합니다.
+2. Arduino에서 사용할 최소 PSA 서비스와 호출 정책을 정합니다. M34의 KMU 슬롯 128, 키 식별자, 기존 저장소 형식과 부트 서명 키의 소유권을 명시합니다.
+3. 같은 DK에서 허용된 호출, 권한 거부, non-secure 장애 뒤 재기동과 보안 서비스 복원을 확인합니다. 새 레이아웃에서의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
 
 ## 개발 환경과 결과 기록
 
