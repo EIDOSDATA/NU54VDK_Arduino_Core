@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "scope": "M34 standard profile PSA random and volatile HMAC-SHA-256 key lifecycle",
-  "recorded_at_utc": "2026-12-05T04:32:49.152142+00:00",
+  "recorded_at_utc": "2026-12-05T07:49:22.343386+00:00",
   "tested_firmware_source": "6e380c261519da789bdade443813c2380c20d931",
   "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
   "host": {
@@ -50,7 +50,7 @@
         "hex_sha256": "b322c71310cea1940e531013e886585ceaef469c82f5c0cb8463fe02923bf473",
         "elf_sha256": "fd0ad2ed4ca958573c734dcdf1c9b7f8a35b350246d22d4fec1b8fb22a4fe2e7"
       },
-      "status": "LIVE_PASS",
+      "status": "PASS",
       "usb": {
         "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
         "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
@@ -58,7 +58,7 @@
         "same_usb_device_across_planes": true,
         "uart": "VCOM1/UART20"
       },
-      "start_utc": "2026-12-05T04:27:14.324469+00:00",
+      "start_utc": "2026-12-05T07:43:20.251775+00:00",
       "upload": {
         "hex_sha256": "b322c71310cea1940e531013e886585ceaef469c82f5c0cb8463fe02923bf473",
         "elf_sha256": "fd0ad2ed4ca958573c734dcdf1c9b7f8a35b350246d22d4fec1b8fb22a4fe2e7",
@@ -98,8 +98,33 @@
           "response": "M34 LIVE_ID <previous-handle>"
         }
       ],
-      "cold_power": "NOT_RUN",
-      "blocking_condition": "No completed USB power-off and reconnect observation for this board."
+      "power_cycle": {
+        "operator_confirmed_all_power_removed_and_usb_reconnected": true,
+        "operator_confirmed_off_seconds": 10,
+        "usb_disconnect_and_reconnect_observed": true,
+        "usb_off_seconds_observed": 5.56,
+        "host_watcher_initial_result": "Stopped before UART because observed USB downtime was shorter than its 7-second threshold.",
+        "post_reconnect_usb_verified_utc": "2026-12-05T07:48:46.342706+00:00",
+        "after_usb": {
+          "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+          "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+          "vid_pid": "1366:1069",
+          "same_usb_device_across_planes": true,
+          "uart": "VCOM1/UART20"
+        },
+        "same_probe": true
+      },
+      "after_uart": [
+        {
+          "command": "READY",
+          "response": "M34 PASS PSA_FRESH\r\n"
+        },
+        {
+          "command": "CHECK <previous-handle>",
+          "response": "M34 PASS POWER_CYCLE_REJECTED\r\n"
+        }
+      ],
+      "cold_power": "PASS"
     },
     {
       "board": "NU54VDK",
@@ -118,12 +143,27 @@
         "hex_sha256": "b322c71310cea1940e531013e886585ceaef469c82f5c0cb8463fe02923bf473",
         "elf_sha256": "db30fcf6826c0ac57c9830f68374eb261f0be455683e90c6845b1877b2f4f6a4"
       },
-      "status": "NOT_RUN",
-      "cold_power": "NOT_RUN",
-      "blocking_condition": "The board was not available to the Mac as a matched USB probe and data port."
+      "status": "OUT_OF_SCOPE",
+      "cold_power": "OUT_OF_SCOPE",
+      "reason": "User approved Nordic nRF54L15 DK as the sole physical fixture for this shared MCU test. The same CPUAPP target and identical HEX were confirmed for both upload-probe selections."
     }
   ],
-  "physical_pass_count": 0,
+  "physical_required_count": 1,
+  "physical_fixture": "Nordic nRF54L15 DK (user-approved shared nRF54L15 CPUAPP test)",
+  "power_cycle_attempts": [
+    {
+      "status": "NOT_RUN",
+      "pre_power_status": "LIVE_PASS",
+      "start_utc": "2026-12-05T04:27:14.324469+00:00",
+      "detail": "USB disconnect and reconnect did not occur in the first observation window."
+    },
+    {
+      "status": "PASS",
+      "pre_power_status": "LIVE_PASS",
+      "detail": "Reused the same HEX, repeated pre-power checks, then observed a manual power cycle."
+    }
+  ],
+  "physical_pass_count": 1,
   "public_example": {
     "name": "VolatileHmac",
     "status": "BUILD_PASS",
