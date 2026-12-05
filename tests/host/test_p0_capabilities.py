@@ -65,6 +65,10 @@ class P0CapabilityContractTests(unittest.TestCase):
                     self.assertIn("CONFIG_SETTINGS=n", generated["disabled_conf"])
                 else:
                     self.assertIn("CONFIG_SETTINGS_ZMS=y", generated["conf"])
+                if library == "NUCODE_NU54DK":
+                    self.assertIn("CONFIG_REBOOT=y", generated["conf"])
+                else:
+                    self.assertIn("CONFIG_REBOOT=n", generated["disabled_conf"])
 
     def test_resource_audit_parses_static_memory_and_top_ram_symbols(self) -> None:
         """! @brief ELF size/map/nm 입력을 결정적인 정적 RAM 증거로 변환합니다. """

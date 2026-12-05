@@ -183,6 +183,16 @@
       "source_gates": []
     },
     {
+      "id": "nucode.board.system",
+      "requires": ["arduino.api"],
+      "requires_any_role": [],
+      "conflicts": [],
+      "conf": ["CONFIG_REBOOT=y"],
+      "overlays": [],
+      "sources": [],
+      "source_gates": []
+    },
+    {
       "id": "nucode.peripheral-fabric",
       "requires": ["arduino.api", "arduino.time"],
       "requires_any_role": [],
