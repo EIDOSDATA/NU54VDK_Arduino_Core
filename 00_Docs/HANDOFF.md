@@ -21,7 +21,9 @@ Arduino 개발 Feature set `tfm_minimal`은 같은 Nordic DK에서 빌드·업�
 
 호출자 분리를 활성화한 Arduino `/ns`에서 두 사용자 스레드가 같은 PSA 키 ID를 제출했습니다. Nordic DK에서 소유자의 허용 연산과 타 호출자의 HMAC·삭제 거부를 확인했습니다. [호출자별 실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-key-owners-runtime.json>)
 
-다음은 적용할 보드·Feature set의 리소스 배정과 영속 키 정책입니다. 새 레이아웃의 서명 업데이트·롤백·데이터 이전은 M36에 이어집니다. [M35 실행 항목](TODO_v0.8.0.md#m35에서-할-일)
+Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secure SPIM21·EasyDMA 소유권과 64바이트 SPI 디지털 신호 3/3을 확인했습니다. P1.13 전기적 입력에서는 Secure 버튼 IRQ와 Non-secure 신호 처리 2/2를 확인했습니다. 물리 스위치 조작과 외부 파형 계측은 미실행입니다. [주변장치 실기 원장](<04_검증 기록/evidence/m35-tfm-peripheral-ownership-runtime.json>)
+
+다음은 **M36의 메모리 레이아웃 설계**입니다. SDK 기본 `/ns` 코드 범위가 기존 LittleFS 전체 32 KiB와 Settings/ZMS 앞 4 KiB에 겹칩니다. 서명 이미지·슬롯·스테이징의 최대 범위를 먼저 정하고 KMU 키, EEPROM·LittleFS·BLE Settings의 이전, 시험 부팅과 롤백을 검증합니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록
 

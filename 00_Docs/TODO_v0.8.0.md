@@ -34,5 +34,10 @@ NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 M34를 완료했�
 
 **호출자별 키 소유권** · Nordic DK의 Arduino `/ns`에서 두 사용자 스레드가 같은 키 ID를 제출했다. 소유자는 HMAC을 두 번 성공했고 다른 호출자는 그 키의 HMAC과 삭제가 거부됐다. 각 호출자가 자기 키를 삭제했고, 삭제한 소유자 키의 재사용도 거부됐다. [실기 원장](<04_검증 기록/evidence/m35-tfm-arduino-key-owners-runtime.json>) · [동작과 합격 기준](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md#arduino-psa-호출자별-키-소유권>)
 
-1. **제품 구성의 리소스 배정을 확정한다.** M34 KMU 슬롯 128과 기존 EEPROM·LittleFS·BLE Settings의 처리 방식, GPIO·IRQ·DMA 배정을 확정한다. Secure Peripheral의 SPI 핀 귀속 차이와 물리 버튼 IRQ는 적용할 보드 설정에서 확인한다.
-2. **M36에 업데이트 경계를 넘긴다.** Secure·Non-secure 이미지의 서명·복구 정책과 기존 저장소 이전 조건을 전달한다. 새 레이아웃에서 이전, 전송별 롤백 및 전원 차단은 M36에서 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)
+**리소스 배정** · Nordic DK의 Secure Peripheral에서 GPIO·SPU·EasyDMA 보정, SCK·MOSI 디지털 실기 3/3, P1.13 전기적 입력의 Secure IRQ와 Non-secure 신호 처리 2/2를 확인했다. 물리 스위치 조작과 외부 파형 계측은 미실행이다. Arduino `tfm_minimal`의 리소스 배정과 KMU 슬롯 128, EEPROM·LittleFS·BLE Settings의 이전 조건을 정리했다. [실기 원장](<04_검증 기록/evidence/m35-tfm-peripheral-ownership-runtime.json>) · [보존·이전 정책](<01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md#kmu와-저장소-이전-정책>)
+
+## M36에서 할 일
+
+1. 고정 SDK 기본 `/ns` 코드 구간이 덮는 기존 LittleFS 32 KiB와 Settings/ZMS 첫 4 KiB를 확인했다. 새 Secure·Non-secure 구성의 코드, MCUboot 슬롯·트레일러, 스테이징, 기존 저장소 주소를 먼저 확정하고 최대 이미지 크기에서 중첩을 검사한다.
+2. 저장소를 보존하는 서명 이미지로 시험 부팅한다. 기존 EEPROM·파일·BLE 본딩·KMU 암호문을 검증하고 보존과 롤백이 확인된 후 이전을 확정한다.
+3. 지원 대상 전송 경로별 서명 검증·롤백·전원 차단 복구를 실기로 판정한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)
