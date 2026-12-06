@@ -2,8 +2,8 @@
   "milestone": "M36",
   "board": "Nordic nRF54L15 DK, one DK",
   "attempt": "Settings/ZMS staging copy power interruption",
-  "started_utc": "2026-12-06T10:50:25.125722+00:00",
-  "completed_utc": "2026-12-06T11:16:07.548192+00:00",
+  "started_utc": "2026-12-06T11:29:41.412967+00:00",
+  "completed_utc": "2026-12-06T11:54:24.958115+00:00",
   "fixture": {
     "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
     "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
@@ -24,7 +24,7 @@
     "bleak": "3.1.0"
   },
   "revisions": {
-    "repo_base": "63498d7c6cc16a72d7bd4fb35d5b12b92b7f396c",
+    "repo_base": "7d0b6aa5ab33791c73a6e61669a19d010d864a25",
     "ncs": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
     "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
     "tf_m": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
@@ -260,12 +260,12 @@
   "local_harness_sha256": {
     "hil_common.py": "4b625f554e5f52860c5738c8914c86dfdf22f4f708621d86ec834ab430502b8a",
     "snapshot.py": "031abcd4a5310ba2428340a5bfa1f884c473902e111c290ecbda5921b3996af3",
-    "run_cut.py": "f43dc16c35c917f1b7da731cc9b0aa53565da246617cd96d00b555cccfd54e66"
+    "run_cut.py": "f8d2720eab1cc38fd37e9a98a9e82397cd12ca06c5a572843d6676c23874bf6f"
   },
   "original_snapshot": {
     "status": "PASS",
-    "started_utc": "2026-12-06T10:47:44.354433+00:00",
-    "completed_utc": "2026-12-06T10:50:22.975801+00:00",
+    "started_utc": "2026-12-06T11:26:51.648670+00:00",
+    "completed_utc": "2026-12-06T11:29:39.199492+00:00",
     "usb": {
       "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
       "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
@@ -292,13 +292,12 @@
     }
   },
   "power_cycle": {
-    "watch_armed_utc": "2026-12-06T10:54:25.561088+00:00",
+    "watch_armed_utc": "2026-12-06T11:33:46.568171+00:00",
     "watch_deadline_seconds": 900,
     "usb_and_uarts_disconnected": false,
     "observation": "Manual power interruption was not observed before the watcher deadline",
     "voltage_probe": "NOT_RUN",
-    "reported_error": "[NU54:E_PROBE_BUSY] probe lock 대기 시간이 초과되었습니다: [probe]",
-    "error_cause": "The probe lock wrapper translated the watcher TimeoutError after the restoration completed. The traceback preserves the original cause."
+    "reported_error": "Manual power interruption was not observed before the watcher deadline"
   },
   "trial_copy_checkpoint": {
     "source_start": "0x174000",
@@ -675,10 +674,18 @@
       "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
     }
   },
-  "preflight_retry": {
-    "initial_legacy_uart": "M34 FAIL READY with old image and one bond still reported",
-    "reason": "The preceding test closed BLE with STOP, which clears the legacy READY flag.",
-    "retest": "Guarded reset restored normal READY and verified EEPROM and the existing bond."
+  "preflight": {
+    "fresh_snapshot_matched_prior_restored_bytes": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
+    "legacy_uart": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ]
   },
   "flash_policy": {
     "auto_unlock": false,
@@ -698,5 +705,34 @@
     "original_eeprom_retained_after_power_cut": "NOT_RUN",
     "original_ble_bond_l4_reconnected_after_power_cut": "NOT_RUN",
     "legacy_fixture_restored": "PASS"
+  },
+  "attempt_before_final": {
+    "started_utc": "2026-12-06T10:50:25.125722+00:00",
+    "completed_utc": "2026-12-06T11:16:07.548192+00:00",
+    "power_cycle": {
+      "watch_armed_utc": "2026-12-06T10:54:25.561088+00:00",
+      "watch_deadline_seconds": 900,
+      "usb_and_uarts_disconnected": false,
+      "observation": "Manual power interruption was not observed before the watcher deadline",
+      "voltage_probe": "NOT_RUN",
+      "reported_error": "[NU54:E_PROBE_BUSY] probe lock 대기 시간이 초과되었습니다: [probe]",
+      "error_cause": "The probe lock wrapper translated the watcher TimeoutError after the restoration completed. The traceback preserves the original cause."
+    },
+    "preflight_retry": {
+      "initial_legacy_uart": "M34 FAIL READY with old image and one bond still reported",
+      "reason": "The preceding test closed BLE with STOP, which clears the legacy READY flag.",
+      "retest": "Guarded reset restored normal READY and verified EEPROM and the existing bond."
+    },
+    "status": {
+      "signed_baseline_eeprom_and_existing_ble_bond": "PASS",
+      "unconfirmed_trial_and_incomplete_copy_checkpoint": "PASS",
+      "physical_power_cut_between_copy_chunks": "NOT_RUN",
+      "incomplete_copy_rejected_after_power_cut": "NOT_RUN",
+      "automatic_rollback_to_confirmed_baseline": "NOT_RUN",
+      "original_eeprom_retained_after_power_cut": "NOT_RUN",
+      "original_ble_bond_l4_reconnected_after_power_cut": "NOT_RUN",
+      "legacy_fixture_restored": "PASS"
+    },
+    "restored_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157"
   }
 }

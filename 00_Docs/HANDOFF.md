@@ -31,7 +31,7 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 최초 레이아웃 전환의 전원 차단 복원을 확인했습니다.** 새 MCUboot와 새 이미지의 첫 두 섹터를 기록한 뒤 Nordic DK의 전원을 끊었습니다. 재인가 뒤 불완전한 이미지가 거부됐고, J-Link 복원 후 원래 M34 `1.0.1+1`의 확정 부팅, EEPROM과 기존 L4 본딩 재연결을 확인했습니다. [전원 차단과 복원 원장](<04_검증 기록/evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json>)
 
-**M36 Settings/ZMS 사본 기록 중 전원 차단 시험을 준비했습니다.** Nordic DK에서 미확정 시험판이 첫 4 KiB를 쓰고 유효 표식을 쓰기 전에 멈춘 것을 확인했습니다. USB 분리가 감지되지 않아 원래 상태로 복원했습니다. 다음 실기는 같은 지점에서 전원을 차단한 뒤 자동 롤백, 불완전 사본 거부, EEPROM 유지와 기존 L4 본딩 재연결을 확인하는 단계입니다. [사본 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
+**M36 Settings/ZMS 사본 기록 중 전원 차단 시험은 대기 중입니다.** Nordic DK에서 미확정 시험판이 첫 4 KiB를 쓰고 유효 표식을 쓰기 전에 멈춘 것을 두 번 확인했습니다. 두 감시 구간 모두 USB 분리가 감지되지 않아 원래 상태로 복원했습니다. 같은 지점에서 전원을 차단한 뒤 자동 롤백, 불완전 사본 거부, EEPROM 유지와 기존 L4 본딩 재연결을 확인해야 합니다. [사본 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
 
 이후에는 저장소 사본의 나머지 경계와 swap·확정 단계의 전원 차단, 전송별 검증을 진행합니다. 슬롯 재배정이 필요한 구성의 키 이전도 별도 시험으로 남아 있습니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 

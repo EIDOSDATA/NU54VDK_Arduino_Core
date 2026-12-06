@@ -207,4 +207,4 @@ Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기
 
 미확정 시험판의 Secure 코드가 36 KiB 원본의 길이와 CRC를 저널에 먼저 기록하고 사본의 첫 4 KiB를 쓴다. 다음 쓰기 전에 멈춘다. 대기 진입 전 Secure 안에서 첫 4 KiB가 원본과 같고, 나머지 32 KiB와 저널 유효 표식이 지워진 상태인지 확인했다. SWD에서는 시험판과 `image_ok=0xff`, 저널 길이와 유효 표식 값 `0xffffffff`만 확인했다. [Nordic RRAM 쓰기 동작](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/rramc.html-rram_write)
 
-시험판이 멈춘 뒤 15분 동안 USB와 두 UART의 연결을 감시했다. 분리가 관측되지 않아 재인가 후 롤백, 불완전 사본 거부, EEPROM 유지 및 기존 L4 본딩 재연결은 `NOT_RUN`이다. 원래 M34 이미지를 복원한 후 복원 범위의 해시, EEPROM, 기존 BLE 본딩을 재확인했다. [사본 기록 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
+두 번의 시도에서 같은 서명 이미지와 같은 시험 지점을 사용했다. 각 시도에서 USB와 두 UART를 15분 동안 감시했으며 분리는 관측되지 않았다. 재인가 후 롤백, 불완전 사본 거부, EEPROM 유지 및 기존 L4 본딩 재연결은 `NOT_RUN`이다. 두 시도 모두 원래 M34 이미지를 복원하고 복원 범위의 해시, EEPROM, 기존 BLE 본딩을 재확인했다. [사본 기록 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
