@@ -61,10 +61,12 @@ def region_overlay(trial):
 ''' + nodes + '    };\n};\n'
 
 
-def prepare(sdk, scratch, trial, stage_cut=False):
+def prepare(sdk, scratch, trial, stage_cut=False, stage_valid_cut=False):
     source = sdk / 'modules/tee/tf-m/trusted-firmware-m'
-    if stage_cut and not trial:
-        raise ValueError('the stage-cut checkpoint requires an unconfirmed trial image')
+    if (stage_cut or stage_valid_cut) and not trial:
+        raise ValueError('a Settings copy checkpoint requires an unconfirmed trial image')
+    if stage_cut and stage_valid_cut:
+        raise ValueError('select only one Settings copy checkpoint')
     if scratch.is_relative_to(sdk):
         raise ValueError('scratch must be outside the SDK')
     for file, digest in PINNED.items():
@@ -76,6 +78,7 @@ def prepare(sdk, scratch, trial, stage_cut=False):
     addresses = {
         'M36_TRIAL': int(trial),
         'M36_STAGE_CUT': int(stage_cut),
+        'M36_STAGE_VALID_CUT': int(stage_valid_cut),
         'M36_STAGE_PREFIX_BYTES': SECTOR,
         'M36_SETTINGS_START': REGIONS['storage_partition'][0],
         'M36_SETTINGS_SIZE': size(REGIONS['storage_partition']),
@@ -164,10 +167,12 @@ def main():
     parser.add_argument('sdk', type=Path)
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--trial', action='store_true')
-    parser.add_argument('--stage-cut', action='store_true')
+    checkpoint = parser.add_mutually_exclusive_group()
+    checkpoint.add_argument('--stage-cut', action='store_true')
+    checkpoint.add_argument('--stage-valid-cut', action='store_true')
     args = parser.parse_args()
     try:
-        prepare(args.sdk.resolve(), args.scratch.resolve(), args.trial, args.stage_cut)
+        prepare(args.sdk.resolve(), args.scratch.resolve(), args.trial, args.stage_cut, args.stage_valid_cut)
     except (ValueError, OSError) as error:
         parser.exit(1, f'M36 TF-M source preparation failed: {error}\n')
 

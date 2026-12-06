@@ -33,6 +33,8 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 Settings/ZMS 사본 기록 중 전원 차단 실기를 통과했습니다.** Nordic DK에서 첫 4 KiB를 쓴 뒤 전원을 끊었습니다. 재인가 후 MCUboot가 확정 기준판으로 자동 롤백했습니다. 유효 표식이 없는 부분 사본을 거부했고, 기존 EEPROM과 새 페어링 없는 L4 암호화 재연결을 확인했습니다. [사본 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
 
+**M36 Settings/ZMS 유효 표식 기록 직후 전원 차단 실기를 통과했습니다.** Nordic DK에서 전체 사본과 유효 표식을 쓴 뒤 전원을 끊었습니다. 재인가 후 기준판으로 자동 롤백해 완전한 사본을 인식했고, 기존 EEPROM과 같은 BLE L4 본딩을 확인했습니다. [유효 표식 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-validity-power-loss-runtime.json>)
+
 이후에는 저장소 사본의 나머지 경계와 swap·확정 단계의 전원 차단, 전송별 검증을 진행합니다. 슬롯 재배정이 필요한 구성의 키 이전도 별도 시험으로 남아 있습니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록

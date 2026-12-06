@@ -212,3 +212,13 @@ Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기
 전원 재인가 뒤 별도 리셋이나 플래시 쓰기 전에, MCUboot가 기준판 `2.3.0+0`으로 자동 롤백했음을 슬롯의 서명 범위와 `image_ok=0x1`로 확인했다. 저널 유효 표식은 `0xffffffff`였다. 이 물리 부팅의 Non-secure UART에서 기존 EEPROM의 1 KiB 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 일치했고, 같은 Mac 본딩으로 L4 암호화 GATT 읽기에 성공했다.
 
 이어 캡처한 진단 리셋에서 TF-M Secure가 원본 CRC와 부분 사본을 대조해 `STAGE_REJECTED_PARTIAL`을 출력했다. EEPROM CRC가 다시 일치했고 새 페어링 없이 L4로 재연결했다. 시험 후 원래 M34 이미지와 복원 범위의 해시, EEPROM, 기존 BLE 본딩을 재확인했다. [사본 기록 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
+
+## Settings/ZMS 유효 표식 기록 직후 전원 차단
+
+기준판 `2.4.0+0`과 시험판 `2.4.1+0`에 위의 `app/ble.conf`를 사용한다. 시험판에 `prepare_tfm.py --trial --stage-valid-cut`을 지정한다. 서명할 때는 두 이미지에 `sign_combined.py --settings-valid-cut`을 적용하고 시험판에만 `--trial`을 더한다.
+
+시험판의 Secure 코드가 사본 36 KiB 전체와 길이·CRC를 기록한 다음 마지막 32비트 유효 표식 `0x4d333653`을 쓴다. 원본과 사본이 바이트 단위로 일치하고 저널이 유효한지 확인한 뒤 `STAGE_VALID_CUT_READY`를 출력하고 멈춘다. 이 지점에서 Nordic DK의 모든 전원을 차단했다. SWD에서 확인한 시험판의 상태는 미확정 `image_ok=0xff`였다.
+
+재인가 후 별도 리셋이나 플래시 쓰기 전에 확정 기준판으로의 자동 롤백과 같은 저널 유효 표식을 확인했다. TF-M은 기준판 부팅 때마다 Secure RAM의 시험용 값 `m36_retained_receipt`을 초기화하고 완전한 사본을 검증했을 때만 유효 표식 값을 남긴다. 스테이징이 비어 있을 때 0이었던 값이 물리 재인가 후 `0x4d333653`이었고, 이어진 진단 리셋의 Secure UART에서 `STAGE_RETAINED`를 확인했다.
+
+앱은 기존 ZMS에서 EEPROM과 본딩을 읽었다. 물리 재부팅의 Non-secure UART에서 1 KiB EEPROM 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 전원 차단 전과 일치했다. 기존 Mac 본딩으로 새 페어링 없이 L4 암호화 GATT를 읽었다. 시험 후 원래 M34 펌웨어를 복원했고 복원 범위의 SHA-256과 EEPROM 및 기존 본딩을 다시 확인했다. [유효 표식 기록 후 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-validity-power-loss-runtime.json>)

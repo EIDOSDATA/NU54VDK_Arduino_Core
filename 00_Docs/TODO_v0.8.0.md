@@ -44,4 +44,5 @@ NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 M34를 완료했�
 4. **KMU 슬롯 128의 기존 키 재사용 실기 통과.** 기준판 `2.2.0+0`, 시험판 `2.2.1+0`, 확정 전 롤백 후 기준판이 같은 AES-128-GCM 암호문을 같은 슬롯의 보호형 키로 복호화했다. 세 부팅에서 변조 태그는 `PSA_ERROR_INVALID_SIGNATURE`와 길이 0으로 거부됐다. [KMU 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-kmu-rollback-runtime.json>)
 5. **최초 레이아웃 전환의 전원 차단 복원 실기 통과.** 새 MCUboot와 첫 두 섹터를 기록한 뒤 Nordic DK 전원을 차단했다. 재인가 뒤 MCUboot가 불완전한 이미지를 거부했고, J-Link 복원 후 기존 서명 펌웨어·EEPROM과 같은 BLE L4 본딩의 재연결을 확인했다. [전원 차단과 복원 원장](<04_검증 기록/evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json>)
 6. **Settings/ZMS 사본 기록 중 전원 차단 실기 통과.** 36 KiB 중 첫 4 KiB를 쓴 뒤 DK 전원을 모두 끊었다. 재인가 후 기준판으로 자동 롤백했고, 유효 표식이 없는 부분 사본 거부와 기존 EEPROM 및 BLE L4 본딩 유지를 확인했다. [사본 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
-7. **후속 실기.** 저장소 사본의 나머지 경계와 swap·부팅 확정 시점의 전원 차단, 키 재배정이 필요한 구성과 전송별 서명 거부·중단 복구를 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)
+7. **Settings/ZMS 유효 표식 기록 직후 전원 차단 실기 통과.** 36 KiB 사본 전체와 유효 표식을 쓴 뒤 Nordic DK의 전원을 끊었다. 재인가 후 기준판으로 자동 롤백했고, 완전한 사본 인식과 기존 EEPROM 및 BLE L4 본딩 유지를 확인했다. [유효 표식 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-validity-power-loss-runtime.json>)
+8. **후속 실기.** 저장소 사본의 나머지 경계와 swap·부팅 확정 시점의 전원 차단, 키 재배정이 필요한 구성과 전송별 서명 거부·중단 복구를 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)

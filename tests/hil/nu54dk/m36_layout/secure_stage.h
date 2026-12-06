@@ -19,6 +19,11 @@ struct m36_receipt
 #define M36_RECEIPT_MAGIC 0x4d333653U
 #define M36_LOG(line) stdio_output_string(line "\r\n", sizeof(line "\r\n") - 1U)
 
+#if !M36_TRIAL
+/* 현재 부팅에서 완전한 사본을 검증했음을 Secure RAM의 시험용 값으로 남깁니다. */
+static volatile uint32_t m36_retained_receipt;
+#endif
+
 static uint32_t m36_crc(const uint8_t *data, uint32_t count)
 {
     uint32_t crc = UINT32_MAX;
@@ -128,7 +133,19 @@ static bool m36_stage_copy(void)
     }
     m36_write_words(journal, metadata, 2U);
     m36_write_words(journal + 8U, &magic, 1U);
+#if M36_STAGE_VALID_CUT
+    if (!m36_stage_matches(journal))
+    {
+        return false;
+    }
+    M36_LOG("M36 S STAGE_VALID_CUT_READY full_match=1 magic_written=1");
+    for (;;)
+    {
+        __asm__ volatile("wfe");
+    }
+#else
     return m36_stage_matches(journal);
+#endif
 #endif
 }
 #endif
@@ -155,8 +172,10 @@ static enum tfm_hal_status_t m36_observe_stage(void)
     M36_LOG("M36 S STAGE_COPY_OK");
 #else
     M36_LOG("M36 S image=baseline");
+    m36_retained_receipt = 0U;
     if (m36_stage_matches(M36_JOURNAL_A) || m36_stage_matches(M36_JOURNAL_B))
     {
+        m36_retained_receipt = M36_RECEIPT_MAGIC;
         M36_LOG("M36 S STAGE_RETAINED");
     }
     else if (m36_stage_partial(M36_JOURNAL_A) || m36_stage_partial(M36_JOURNAL_B))
