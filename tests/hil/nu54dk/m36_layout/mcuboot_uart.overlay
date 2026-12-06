@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT */
+
+/ {
+	chosen {
+		zephyr,console = &uart30;
+		zephyr,uart-mcumgr = &uart20;
+	};
+};
+
+&uart30 {
+	status = "okay";
+};

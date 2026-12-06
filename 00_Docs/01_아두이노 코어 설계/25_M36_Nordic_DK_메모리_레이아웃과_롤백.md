@@ -250,3 +250,19 @@ NCS 3.4.2의 offset swap MCUboot를 사용했다. 기준판 `2.7.0+0`은 `prepar
 ECDSA 서명 TLV의 한 바이트만 바꾼 이미지를 BLE로 전송했다. 보조 슬롯에서 전송한 바이트의 SHA-256을 확인한 뒤 BLE로 재부팅을 요청했다. MCUboot가 보조 슬롯 이미지를 거부했고, 같은 확정 기준판이 부팅했다.
 
 정상 이미지의 첫 16 KiB를 전송한 뒤 Mac에서 BLE 연결을 끊었다. 보조 슬롯에 같은 앞부분과 지워진 시험 부팅 표식이 남았다. 같은 본딩으로 다시 연결해 오프셋 0부터 전송했고, 재부팅 후 서명 시험판의 기본 슬롯 SHA-256이 일치했다. EEPROM의 1 KiB 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 유지됐고, 새 페어링 없이 L4 암호화 GATT를 읽었다. 시험 뒤 원래 M34 펌웨어, EEPROM, 기존 BLE 본딩을 복원 확인했다. [BLE 서명 업데이트 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-ble-signed-update-runtime.json>)
+
+## 새 TF-M 레이아웃의 UART 서명 업데이트
+
+Nordic DK의 온보드 J-Link와 연결된 UART20/VCOM1을 115200 8N1로 열고 MCUboot의 콘솔 SMP 복구 기능을 사용했다. MCUboot 진단은 UART30/VCOM0에서 수집했다. 위 결합 이미지 빌드에서 MCUboot에 `mcuboot_uart.conf`와 `mcuboot_uart.overlay`를 추가한다. 앱은 기준판과 시험판 모두 `app/ble.conf`를 적용하고, `sign_combined.py --uart-update`로 서명한다. 기준판은 `2.8.0+0`, 시험판은 `--trial`을 추가한 `2.8.1+0`이다. [MCUboot UART 설정](../../tests/hil/nu54dk/m36_layout/mcuboot_uart.conf) · [UART 배정](../../tests/hil/nu54dk/m36_layout/mcuboot_uart.overlay) · [MCUboot 시리얼 복구](https://docs.mcuboot.com/serial_recovery.html)
+
+호스트 실기 클라이언트는 리셋 직후 MCUboot가 응답한 두 슬롯의 크기와 업로드 번호를 확인한다. 업로드 번호 2로 보조 슬롯의 둘째 섹터부터 서명 컨테이너를 전송하고, 각 블록의 응답 오프셋을 대조한다. 전체 이미지 수신 이후 검증된 이미지의 SHA-256으로 시험 부팅을 요청한다. [UART 실기 클라이언트](../../tests/hil/nu54dk/m36_layout/uart_update_client.py)
+
+| 단계 | Nordic DK 실기 결과 |
+| --- | --- |
+| 서명 변조본 | ECDSA 서명 TLV에서 1비트만 바꾼 파일을 전송했다. 보조 슬롯의 읽기 해시가 일치했지만 MCUboot의 검증된 이미지 목록에 후보가 나타나지 않았고, 해시를 지정한 시험 부팅 요청은 `rc=5`로 거부됐다. 리셋 후 확정 기준판이 부팅했다. |
+| 전송 중단 | 정상 이미지의 16 KiB 응답을 받은 뒤 Mac에서 UART를 닫았다. 보조 슬롯의 앞부분은 일치했고, 전송하지 않은 뒷부분은 직전 거부 이미지와 일치했다. 시험 부팅 표식은 비어 있었다. UART를 다시 열어 리셋했고 기준판이 부팅했다. |
+| 재전송과 보존 | 오프셋 0부터 정상 이미지를 다시 전송했다. MCUboot가 시험 부팅 요청을 수락하고 swap 후 `2.8.1+0`을 부팅했다. EEPROM의 두 CRC가 일치했고 새 페어링 없이 기존 L4 본딩으로 보호된 GATT를 읽었다. |
+
+첫 실행에서는 전송하지 않은 RRAM이 지워져 있어야 한다는 호스트 단언에서 검사가 멈췄다. NCS의 RRAM 드라이버는 명시적 지우기를 요구하지 않으므로, 같은 이미지로 재시험해 전송하지 않은 영역이 직전 거부 이미지와 일치하고 시험 부팅 요청이 걸리지 않은 것을 확인했다.
+
+시험 후 원래 M34 펌웨어를 복원했다. 복원 범위의 SHA-256과 EEPROM 응답, 기존 L4 본딩을 시험 전과 대조했다. 복원 점검의 마지막 `STOP` 명령은 M34 시험 앱을 중지한다. 다음 실기에서 M34 앱을 다시 확인할 때에는 소프트웨어 리셋으로 재개한다. [UART 서명 업데이트 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-uart-signed-update-runtime.json>)
