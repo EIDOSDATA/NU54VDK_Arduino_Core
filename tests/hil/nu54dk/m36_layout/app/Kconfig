@@ -4,4 +4,8 @@ mainmenu "M36 signed rollback fixture"
 config M36_KMU_HIL
 	bool "Exercise the existing M34 AES-GCM test key in slot 128"
 
+config M36_CONFIRM_HIL
+	bool "Request Secure confirmation after the M36 trial boots"
+	depends on TRUSTED_EXECUTION_NONSECURE && TFM_PARTITION_PLATFORM
+
 source "Kconfig.zephyr"

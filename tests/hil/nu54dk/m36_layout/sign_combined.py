@@ -37,13 +37,13 @@ def signed_length(data):
 
 
 def sign(sdk, build, key, result, trial, fs_ble=False, kmu=False,
-         settings_cut=False, settings_valid_cut=False, swap_cut=False):
+         settings_cut=False, settings_valid_cut=False, swap_cut=False, confirm_cut=False):
     result.mkdir(parents=True, exist_ok=True)
     config = (build / 'zephyr/.config').read_text().splitlines()
     require('CONFIG_SETTINGS_ZMS=y' in config, 'Non-secure fixture must read the existing ZMS format')
     if fs_ble:
         require('CONFIG_FILE_SYSTEM_LITTLEFS=y' in config, 'LittleFS fixture is missing its filesystem')
-    if fs_ble or settings_cut or settings_valid_cut or swap_cut:
+    if fs_ble or settings_cut or settings_valid_cut or swap_cut or confirm_cut:
         for option in ('CONFIG_BT_SETTINGS=y', '# CONFIG_BT_SMP_SC_PAIR_ONLY is not set',
                        '# CONFIG_BT_SIGNING is not set', '# CONFIG_BT_KEYS_OVERWRITE_OLDEST is not set',
                        'CONFIG_BT_SMP_APP_PAIRING_ACCEPT=y'):
@@ -65,13 +65,18 @@ def sign(sdk, build, key, result, trial, fs_ble=False, kmu=False,
                              (b'M36 S STAGE_VALID_CUT_READY', settings_valid_cut)):
         require((marker in secure_bytes) == (selected and trial),
                 f'Unexpected Settings copy checkpoint {marker.decode()}')
+    require((b'M36 S CONFIRM_WRITTEN' in secure_bytes) == (confirm_cut and trial),
+            'Unexpected Secure confirmation fixture')
+    require((b'M36 NS CONFIRM_WAIT' in bytes(nonsecure.tobinarray())) == (confirm_cut and trial),
+            'Unexpected Non-secure confirmation fixture')
     secure.start_addr = None
     nonsecure.start_addr = None
     secure.merge(nonsecure, overlap='error')
     payload = result / 'combined-payload.bin'
     payload.write_bytes(bytes(secure.tobinarray(start=PRIMARY['secure'][0], end=nonsecure.maxaddr())))
     tool = [sys.executable, str(sdk / 'bootloader/mcuboot/scripts/imgtool.py')]
-    minor = 5 if swap_cut else 4 if settings_valid_cut else 3 if settings_cut else 2 if kmu else int(fs_ble)
+    variants = (True, fs_ble, kmu, settings_cut, settings_valid_cut, swap_cut, confirm_cut)
+    minor = max(version for version, selected in enumerate(variants) if selected)
     version = f'2.{minor}.{int(trial)}+0'
     signed = result / 'combined.signed.bin'
     slot_bytes = size(REGIONS['slot0_partition'])
@@ -120,10 +125,12 @@ def main():
     variant.add_argument('--settings-cut', action='store_true')
     variant.add_argument('--settings-valid-cut', action='store_true')
     variant.add_argument('--swap-cut', action='store_true')
+    variant.add_argument('--confirm-cut', action='store_true')
     args = parser.parse_args()
     try:
         sign(args.sdk, args.build, args.key, args.result, args.trial,
-             args.fs_ble, args.kmu, args.settings_cut, args.settings_valid_cut, args.swap_cut)
+             args.fs_ble, args.kmu, args.settings_cut, args.settings_valid_cut,
+             args.swap_cut, args.confirm_cut)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'M36 signing failed: {error}\n')
 

@@ -37,7 +37,9 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 MCUboot offset swap 중 전원 차단 실기를 통과했습니다.** 섹터 8의 첫 복사와 상태 기록 뒤 전원을 끊었습니다. 재인가 후 MCUboot가 같은 섹터의 다음 단계에서 swap을 재개했고 서명 시험판을 정상 부팅했습니다. 기존 EEPROM과 BLE L4 본딩이 유지됐습니다. [MCUboot swap 전원 차단 원장](<04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-swap-power-loss-runtime.json>)
 
-이후에는 저장소 사본과 swap의 다른 경계, 부팅 확정 시점의 전원 차단 및 전송별 검증을 진행합니다. 슬롯 재배정이 필요한 구성의 키 이전도 별도 시험으로 남아 있습니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
+**M36 MCUboot 시험판 부팅 확정 직후 전원 차단을 통과했습니다.** Secure 시험 서비스가 기본 슬롯의 `image_ok=0x01`을 기록한 뒤 DK 전원을 끊었습니다. 재인가 후 같은 `2.6.1+0`이 롤백 없이 부팅했고, 기존 EEPROM과 BLE L4 본딩을 확인했습니다. [부팅 확정 전원 차단 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-confirm-power-loss-runtime.json>)
+
+이후에는 지원 구성에 필요한 저장소 사본과 swap의 다른 경계, 전송별 서명 거부와 중단 복구를 검증합니다. 슬롯 재배정이 필요한 구성의 키 이전도 별도 시험으로 남아 있습니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록
 

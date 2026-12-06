@@ -11,6 +11,11 @@
 #include <zephyr/sys/crc.h>
 #include <zephyr/sys/printk.h>
 
+#ifdef CONFIG_M36_CONFIRM_HIL
+#include <tfm_platform_api.h>
+#include "../confirm_request.h"
+#endif
+
 #define EEPROM_PAYLOAD_BYTES 1024U
 #define EEPROM_HEADER_BYTES 12U
 #define EEPROM_TEST_OFFSET 992U
@@ -49,11 +54,34 @@ static int count_records(const char *name, size_t size, settings_read_cb read,
     return 0;
 }
 
+#ifdef CONFIG_M36_CONFIRM_HIL
+static volatile uint32_t m36_confirmation_requested;
+
+/** @brief Non-secure RAM의 실기 제어값으로 현재 부팅의 확정 요청을 시작합니다. */
+static void m36_wait_for_confirmation(void)
+{
+    printk("M36 NS CONFIRM_WAIT\n");
+    while (m36_confirmation_requested != 1U)
+    {
+        k_sleep(K_MSEC(10));
+    }
+    m36_confirmation_requested = 0U;
+    printk("M36 NS CONFIRM_REQUEST\n");
+    const enum tfm_platform_err_t status =
+        tfm_platform_ioctl(M36_HIL_CONFIRM_REQUEST, NULL, NULL);
+    printk("M36 NS CONFIRM_RESULT status=%d\n", (int)status);
+}
+#endif
+
 int main(void)
 {
     bool found = false;
     unsigned int bonds = 0;
     uint8_t rng[16];
+#ifdef CONFIG_M36_CONFIRM_HIL
+    /* 전원 재인가 후 USB UART가 다시 나타날 시간을 둡니다. */
+    k_sleep(K_SECONDS(5));
+#endif
     int status = settings_subsys_init();
 
 #if DT_NODE_HAS_STATUS(DT_NODELABEL(m36_trial), okay)
@@ -94,7 +122,11 @@ int main(void)
     if (status != 0)
     {
         printk("M36 NS FAIL fs_ble=%d\n", status);
+        return 0;
     }
+#endif
+#ifdef CONFIG_M36_CONFIRM_HIL
+    m36_wait_for_confirmation();
 #endif
     return 0;
 }

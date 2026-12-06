@@ -9,6 +9,12 @@
 #include "m36_addresses.h"
 #include "uart_stdout.h"
 
+#if M36_CONFIRM_CUT
+#include "tfm_platform_api.h"
+#include "tfm_platform_hal_ioctl.h"
+#include "confirm_request.h"
+#endif
+
 struct m36_receipt
 {
     uint32_t bytes;
@@ -147,6 +153,55 @@ static bool m36_stage_copy(void)
     return m36_stage_matches(journal);
 #endif
 #endif
+}
+#endif
+
+#if M36_CONFIRM_CUT
+enum tfm_platform_err_t __real_tfm_platform_hal_ioctl(tfm_platform_ioctl_req_t request,
+                                                    psa_invec *in_vec, psa_outvec *out_vec);
+
+/** @brief HIL 시험판의 기본 슬롯에 한해 MCUboot 확정 표식을 기록합니다. */
+enum tfm_platform_err_t __wrap_tfm_platform_hal_ioctl(tfm_platform_ioctl_req_t request,
+                                                    psa_invec *in_vec, psa_outvec *out_vec)
+{
+    if (request != M36_HIL_CONFIRM_REQUEST)
+    {
+        return __real_tfm_platform_hal_ioctl(request, in_vec, out_vec);
+    }
+    M36_LOG("M36 S CONFIRM_ENTER");
+    if ((in_vec != NULL && in_vec->len != 0U) || (out_vec != NULL && out_vec->len != 0U))
+    {
+        return TFM_PLATFORM_ERR_INVALID_PARAM;
+    }
+
+    /* NCS 3.4.2의 고정 16바이트 정렬과 기본 슬롯 trailer를 사용합니다. */
+    const uint32_t swap_info = M36_PRIMARY_END - 64U;
+    const uint32_t copy_done = M36_PRIMARY_END - 48U;
+    const uint32_t image_ok = M36_PRIMARY_END - 32U;
+    if ((*(const volatile uint8_t *)swap_info & 0xfU) != 2U ||
+        *(const volatile uint8_t *)copy_done != 1U)
+    {
+        return TFM_PLATFORM_ERR_INVALID_PARAM;
+    }
+    const uint32_t words[] = {0xffffff01U, UINT32_MAX, UINT32_MAX, UINT32_MAX};
+    const volatile uint32_t *current = (const void *)image_ok;
+    for (unsigned int i = 0; i < sizeof(words) / sizeof(words[0]); ++i)
+    {
+        if (current[i] != UINT32_MAX)
+        {
+            return TFM_PLATFORM_ERR_INVALID_PARAM;
+        }
+    }
+    m36_write_words(image_ok, words, sizeof(words) / sizeof(words[0]));
+    for (unsigned int i = 0; i < sizeof(words) / sizeof(words[0]); ++i)
+    {
+        if (current[i] != words[i])
+        {
+            return TFM_PLATFORM_ERR_SYSTEM_ERROR;
+        }
+    }
+    M36_LOG("M36 S CONFIRM_WRITTEN image_ok=01");
+    return TFM_PLATFORM_ERR_SUCCESS;
 }
 #endif
 

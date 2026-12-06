@@ -1,0 +1,910 @@
+{
+  "milestone": "M36",
+  "board": "Nordic nRF54L15 DK, one DK",
+  "started_utc": "2026-12-06T15:33:04.632499+00:00",
+  "completed_utc": "2026-12-06T15:51:35.825391+00:00",
+  "fixture": {
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": "VCOM1/UART20",
+    "secure_uart_sha256": "e3228896720b7c5dd660715afd66cde1d45a65757cd398f3329d7a510dce8629"
+  },
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "ncs": "3.4.2",
+    "toolchain": "/opt/nordic/ncs/toolchains/fa36dcc52a",
+    "jlink": "9.98",
+    "pyocd": "0.42.0",
+    "ble_central": "macOS CoreBluetooth",
+    "bleak": "3.1.0"
+  },
+  "revisions": {
+    "repo_base": "b267fab338d5e614c59ee5ba57b962e03bed534d",
+    "ncs": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "tf_m": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+    "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "source_sha256": {
+    "tests/hil/nu54dk/m36_layout/app/CMakeLists.txt": "c810bb78009c009ba021344491ef62500693298ec829da21ecd4fafe43d9e5c6",
+    "tests/hil/nu54dk/m36_layout/app/Kconfig": "f62e80303c8e24b5d413eb6b5a54a5c5e9956694ea89db8b0da9735fde5ba937",
+    "tests/hil/nu54dk/m36_layout/app/ble.conf": "7258cc854daa5f0e8223445c6a3da8a028841d5bbcdeb2c74092dad208447213",
+    "tests/hil/nu54dk/m36_layout/app/confirm.conf": "2333ca10e35bec947fabf02c246e89a82f13f8b1327e20cc57f8fc25ac764d88",
+    "tests/hil/nu54dk/m36_layout/app/fs_ble.c": "0dfbc7293fb3336b205d573155b6ed05f53e8bab80ceb7423cfcdcc9730e61a7",
+    "tests/hil/nu54dk/m36_layout/app/fs_ble.conf": "2465000b0f106f8e5ddd754eb5ea2f40a5e9b5e1c0832ec64608dff2ade7c902",
+    "tests/hil/nu54dk/m36_layout/app/kmu.c": "87b09dd903d14e3a4337a6a061f4c0f886b5e869fd8c5912c5902d1902df74fc",
+    "tests/hil/nu54dk/m36_layout/app/kmu.conf": "42279c48f978fb8c4c4b1a2f2726ec40232156a630dba8e8b388ab25e5a89743",
+    "tests/hil/nu54dk/m36_layout/app/kmu_seed.conf": "ef06e0bfc03ab6a418f7c2928225dcd16e786b95164e9513a27542a4a735baea",
+    "tests/hil/nu54dk/m36_layout/app/kmu_tfm.conf": "fe8e7641dfa0317deeb0cd0858518fce5337da1e7b16028c937d1a60968b072f",
+    "tests/hil/nu54dk/m36_layout/app/main.c": "825de06dfb3983097b3b0859d64662d0435bf30bc69a08b3d18051f74d9f52d8",
+    "tests/hil/nu54dk/m36_layout/app/prj.conf": "5571394a0dcf556953c5ec7e7543cd9bf6c8b6c1f77bc0de02c75c71b35edbe6",
+    "tests/hil/nu54dk/m36_layout/confirm_request.h": "f576e1eb5890caa4f10934902ca411c09fb20131037a7bc0d245d4e62787a9a1",
+    "tests/hil/nu54dk/m36_layout/mcuboot.conf": "8b6734eb967f2309ee4884c5ec8cae7fe4e05a69137addb1251fa6cf13508196",
+    "tests/hil/nu54dk/m36_layout/mcuboot.overlay": "c7afd8f5ef4312aca7d4e9e2b7265fdfd270b0a1f0a1532005676371fb37fd29",
+    "tests/hil/nu54dk/m36_layout/prepare_mcuboot_swap_cut.py": "bb4bb5b256abd88e444e728208b36a143dea40bb4d1499313a01da42b6083e53",
+    "tests/hil/nu54dk/m36_layout/prepare_tfm.py": "e9363ed5908696bf0c3e6fe9ca88a653bf353b2faca6a2f01a0f94c651bbf515",
+    "tests/hil/nu54dk/m36_layout/secure_stage.h": "73bb463a7ebb4ebc089ad2daeb135d1324272195659f0d276f628b2304676bb6",
+    "tests/hil/nu54dk/m36_layout/seed_littlefs.c": "18fc2df9c3faca3d741b5581951a083eddc0886eeb49d37286dc33ad88c4efa2",
+    "tests/hil/nu54dk/m36_layout/sign_combined.py": "392132a768efd6c6f30b2b3cb385f61605b5d98997e727a2db8be95031ab43ab",
+    "tests/hil/nu54dk/m36_layout/validate_layout.py": "7b7afc5b6a40014ca69f806eb09a7f9a6e29913befc5e650eb2b2750794a830f"
+  },
+  "artifact_root": "/Users/eidos/Documents/Codex/2026-12-04/v/work/m36-confirm-cut-live",
+  "artifacts": {
+    "mcuboot": {
+      "hex": {
+        "path": "boot/mcuboot/zephyr/zephyr.hex",
+        "sha256": "b7dd5afb6792b60debb5dbe9a4a3485f6d6df3741f01a87d7e89eff772eefa25",
+        "bytes": 82454
+      },
+      "elf": {
+        "path": "boot/mcuboot/zephyr/zephyr.elf",
+        "sha256": "0083b47c70fb06146a22ca1b521d5eee591a5efe847e68110e6581eac8d20f4c",
+        "bytes": 1329388
+      },
+      "config": {
+        "path": "boot/mcuboot/zephyr/.config",
+        "sha256": "8ca5b06a90d89157b440ff55c60f8ab2c89dabf994f68bcd4ba1d1d325d14d51",
+        "bytes": 66549
+      }
+    },
+    "baseline": {
+      "secure_elf": {
+        "path": "base/app/tfm/bin/tfm_s.elf",
+        "sha256": "39b0fe48afced8c2844300dd1f8f57c79c9e36394ed1bc2b847db1bac90da947",
+        "bytes": 928680
+      },
+      "secure_hex": {
+        "path": "base/app/tfm/bin/tfm_s.hex",
+        "sha256": "c0b69137792877fc3df2d6931f82dd72dbd1d15d6b572a617323123560edff21",
+        "bytes": 88015
+      },
+      "nonsecure_elf": {
+        "path": "base/app/zephyr/zephyr.elf",
+        "sha256": "12080470aa30925be44b221655d11c8a540c09776fd818b3e00d6816d0cf7dd3",
+        "bytes": 2428608
+      },
+      "nonsecure_hex": {
+        "path": "base/app/zephyr/zephyr.hex",
+        "sha256": "08ae2945887f300b1d831a530cdec8843eb320b30805ec9b9f17ffdba0b447fa",
+        "bytes": 407346
+      },
+      "programming_hex": {
+        "path": "base-signed/combined.slot.hex",
+        "sha256": "e6b3393fefa21aec85552553b479dfc72d04e7f1c6056efff4ff42802f70f79a",
+        "bytes": 781632
+      },
+      "signed_bin": {
+        "path": "base-signed/combined.signed.bin",
+        "sha256": "c0fd83ab285bc5a8fe6e1056278528fc16e4eb96396297e559a3e34022db5714",
+        "bytes": 647168
+      },
+      "config": {
+        "path": "base/app/zephyr/.config",
+        "sha256": "e94ef53d27171868533e7bc4c2103bfaaa5646243e64fd449aef2e883f97cd2a",
+        "bytes": 87135
+      }
+    },
+    "trial": {
+      "secure_elf": {
+        "path": "trial/app/tfm/bin/tfm_s.elf",
+        "sha256": "9a39951d0840f653d00635b23b9815fa2147cf85c9061c444432bf6d48e64f98",
+        "bytes": 937464
+      },
+      "secure_hex": {
+        "path": "trial/app/tfm/bin/tfm_s.hex",
+        "sha256": "0c41d6837bf6646d3a73cd8350eb53a1d0124239c65c0e059ad1564db40f6bf7",
+        "bytes": 88870
+      },
+      "nonsecure_elf": {
+        "path": "trial/app/zephyr/zephyr.elf",
+        "sha256": "135c5aecf06b11e5ee5396ccd408e717098cf2bf08cac134f3376a803ce89f37",
+        "bytes": 2430392
+      },
+      "nonsecure_hex": {
+        "path": "trial/app/zephyr/zephyr.hex",
+        "sha256": "e86cc052be5204bf15f0ed4a7c7f9706e3a00ac07e2b65674f17a313da39c0a3",
+        "bytes": 407735
+      },
+      "programming_hex": {
+        "path": "trial-signed/combined.slot.hex",
+        "sha256": "853f426f6ac230892c3b06450188f1b269d6c449e3a1457618107ab7b1a2d5e9",
+        "bytes": 793278
+      },
+      "signed_bin": {
+        "path": "trial-signed/combined.signed.bin",
+        "sha256": "5450896ab42b8b3d1794ef2b638b318ba28e31a5faf0c68f2e8c79dbef24ab24",
+        "bytes": 647168
+      },
+      "config": {
+        "path": "trial/app/zephyr/.config",
+        "sha256": "afe95534d3f856b1d756fdde53dcb2c98db5d2653ab307e6546b3e0bca6d8b40",
+        "bytes": 87126
+      }
+    },
+    "test_signing_public_key": {
+      "path": "/Users/eidos/Documents/Codex/2026-12-04/v/work/m36-runtime/hil-verification.pem",
+      "sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+      "bytes": 178
+    }
+  },
+  "candidate_images": {
+    "baseline": {
+      "version": "2.6.0+0",
+      "trial_unconfirmed": false,
+      "secure": {
+        "sha256": "c0b69137792877fc3df2d6931f82dd72dbd1d15d6b572a617323123560edff21",
+        "segments": [
+          [
+            "0x1b000",
+            "0x1b478"
+          ],
+          [
+            "0x1b480",
+            "0x1f01a"
+          ],
+          [
+            "0x1f020",
+            "0x22a30"
+          ]
+        ],
+        "stack": "0x20000558",
+        "reset": "0x1bcc9"
+      },
+      "nonsecure": {
+        "sha256": "08ae2945887f300b1d831a530cdec8843eb320b30805ec9b9f17ffdba0b447fa",
+        "segments": [
+          [
+            "0x3a000",
+            "0x3a47c"
+          ],
+          [
+            "0x3a480",
+            "0x5d57c"
+          ]
+        ],
+        "stack": "0x20025fe8",
+        "reset": "0x48129"
+      },
+      "signed_file_sha256": "c0fd83ab285bc5a8fe6e1056278528fc16e4eb96396297e559a3e34022db5714",
+      "used_signed_bytes": 275998,
+      "signed_span_sha256": "a22b1f2029fe62490c154bba6479db18ff083799d0ccda8f2a87c3f158c4d95d",
+      "offset": "0x1a000",
+      "programmed_hex_sha256": "e6b3393fefa21aec85552553b479dfc72d04e7f1c6056efff4ff42802f70f79a",
+      "programmed_segments": [
+        [
+          "0x1a000",
+          "0x5d61e"
+        ],
+        [
+          "0xb6000",
+          "0xb8000"
+        ]
+      ]
+    },
+    "trial": {
+      "version": "2.6.1+0",
+      "trial_unconfirmed": true,
+      "secure": {
+        "sha256": "0c41d6837bf6646d3a73cd8350eb53a1d0124239c65c0e059ad1564db40f6bf7",
+        "segments": [
+          [
+            "0x1b000",
+            "0x1b478"
+          ],
+          [
+            "0x1b480",
+            "0x1f14a"
+          ],
+          [
+            "0x1f160",
+            "0x22b70"
+          ]
+        ],
+        "stack": "0x20000558",
+        "reset": "0x1bcc9"
+      },
+      "nonsecure": {
+        "sha256": "e86cc052be5204bf15f0ed4a7c7f9706e3a00ac07e2b65674f17a313da39c0a3",
+        "segments": [
+          [
+            "0x3a000",
+            "0x3a47c"
+          ],
+          [
+            "0x3a480",
+            "0x5d604"
+          ]
+        ],
+        "stack": "0x20025fe8",
+        "reset": "0x48169"
+      },
+      "signed_file_sha256": "5450896ab42b8b3d1794ef2b638b318ba28e31a5faf0c68f2e8c79dbef24ab24",
+      "used_signed_bytes": 276135,
+      "signed_span_sha256": "0738e708be4be0516546dc044a1c675097b5f1e6424a715266fdf66761044535",
+      "offset": "0xb9000",
+      "programmed_hex_sha256": "853f426f6ac230892c3b06450188f1b269d6c449e3a1457618107ab7b1a2d5e9",
+      "programmed_segments": [
+        [
+          "0xb8000",
+          "0xfc6a7"
+        ],
+        [
+          "0x155000",
+          "0x157000"
+        ]
+      ]
+    }
+  },
+  "local_harness_sha256": {
+    "hil_common.py": "4b625f554e5f52860c5738c8914c86dfdf22f4f708621d86ec834ab430502b8a",
+    "../m36-confirm-cut/snapshot.py": "031abcd4a5310ba2428340a5bfa1f884c473902e111c290ecbda5921b3996af3",
+    "run_cut.py": "82e133506e222d6f3da37739caa5dfabb7468136bbe9d8532491558d5b6476be"
+  },
+  "original_snapshot": {
+    "status": "PASS",
+    "started_utc": "2026-12-06T15:08:10.646203+00:00",
+    "completed_utc": "2026-12-06T15:10:56.736366+00:00",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "legacy_uart": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ],
+    "probe_read_path": "pyOCD AP",
+    "rram": {
+      "start": "0x0",
+      "end_exclusive": "0x174000",
+      "bytes": 1523712,
+      "sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157"
+    }
+  },
+  "power_cycle": {
+    "watch_armed_utc": "2026-12-06T15:37:21.468269+00:00",
+    "usb_and_both_uarts_absent_utc": "2026-12-06T15:45:21.940402+00:00",
+    "usb_reappeared_utc": "2026-12-06T15:45:28.252022+00:00",
+    "observed_usb_absence_seconds": 6.312,
+    "uarts_ready_utc": "2026-12-06T15:45:31.122389+00:00",
+    "same_probe_and_both_uarts": true,
+    "usb_after": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "operator_statement": {
+      "recorded_utc": "2026-12-06T15:45:35.617401+00:00",
+      "all_board_power_removed": true,
+      "same_usb_reconnected": true,
+      "statement": "모든 전원을 끈 뒤 같은 USB를 다시 연결했어요"
+    },
+    "voltage_probe": "NOT_RUN"
+  },
+  "first_build_retry": {
+    "error": "unknown type name 'tfm_platform_ioctl_req_t'",
+    "fix": "Include tfm_platform_api.h in the Secure trial fixture and rebuild.",
+    "retest": "Both combined images built and passed ECDSA verification."
+  },
+  "runtime_retries": [
+    {
+      "trial_signed_bin_sha256": "152a83979d7d094756194e52fc1dd939fbf87e61301854adaf90098f9a1f579c",
+      "unconfirmed_image_ok": "0xff",
+      "observation": "No confirmation UART response followed the host UART command. The restore ran before any USB watch.",
+      "restored_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157"
+    },
+    {
+      "trial_signed_bin_sha256": "5450896ab42b8b3d1794ef2b638b318ba28e31a5faf0c68f2e8c79dbef24ab24",
+      "after_request_image_ok": "0xff",
+      "observation": "No confirmation UART response followed the SRAM request with halted readback.",
+      "restored_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
+      "retest_control": "Reused the same signed images, kept the core running throughout readback and request, and verified encrypted GATT after readback."
+    }
+  ],
+  "runtime_confirmation": {
+    "image_ok_address": "0xb7fe0",
+    "trailer_alignment_bytes": 16,
+    "request_sram_symbol": "m36_confirmation_requested",
+    "request_sram_address": "0x20022400",
+    "secure_ioctl_request": "0x4d360001",
+    "pause": "The runtime confirmation has completed; the running trial is kept powered until the USB watch observes the manual cut.",
+    "uart": [
+      {
+        "uart": "NS",
+        "line": "M36 NS CONFIRM_REQUEST"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS CONFIRM_RESULT status=0"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S CONFIRM_ENTER"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S CONFIRM_WRITTEN image_ok=01"
+      }
+    ],
+    "source": "trial app via one Secure platform request",
+    "host_wrote_only_nonsecure_ram_trigger": true,
+    "read_path": "pyOCD AP",
+    "before_image_ok": "0xff",
+    "after_image_ok": "0x1",
+    "primary_trailer_changed_bytes": 1,
+    "trailer_before_sha256": "8b64f94bbdc9ada9013e7716ccbdc7ed5aa14919d8d2c233cec3907e4ffb5c5f",
+    "trailer_after_sha256": "cea39a2f681a893844ea090675eb20301a5d6a67cff331a39273abe957b4d243",
+    "request_word_after_uart_wait": 0,
+    "core_running_during_readback": true,
+    "power_cut_trigger": "Operator removed all DK power after the application requested Secure confirmation and the image_ok readback matched."
+  },
+  "baseline_before_trial": {
+    "uart": [
+      {
+        "uart": "NS",
+        "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Starting bootloader"
+      },
+      {
+        "uart": "NS",
+        "line": "I: LCS-awareness disabled, skipping LCS check"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x1"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Secondary image: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Boot source: primary slot"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Bootloader chainload address offset: 0x1a000"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image version: v2.6.0"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Jumping to the first image slot"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S SAU_BOUNDARIES_OK"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S image=baseline"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S STAGE_EMPTY"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pins have been configured as secure."
+      },
+      {
+        "uart": "S",
+        "line": "[INF] GPIO port: 0x00000000"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000000"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000001"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Built Sun 06 Dec 2026 15:19:51 UTC"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS image=baseline"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS EEPROM mirror=1c2cbc7b sample=5b7ae884"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS READY bond_records=1 psa_rng=16"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE ADV loaded_bonds=1 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26 pairing_disabled=1"
+      }
+    ],
+    "eeprom_sample_sha256": "fd953b4081c44c9e49c8e769ee9ba55d706fa25b99a7cc847170587a1ffee83c",
+    "ble_uart": [
+      {
+        "uart": "NS",
+        "line": "M36 BLE SECURITY level=4 key_bytes=16 bonded=1 err=0"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE READ_L4 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      }
+    ],
+    "ble": {
+      "gatt_payload": "m36-baseline",
+      "reconnections": 1,
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    },
+    "new_pairing_events": 0,
+    "signed_span_sha256": "a22b1f2029fe62490c154bba6479db18ff083799d0ccda8f2a87c3f158c4d95d",
+    "primary_image_ok": "0x1",
+    "read_path": "pyOCD AP",
+    "core_running_during_readback": true,
+    "primary_trailer_sha256": "baafc026e20daba97ea89a1645661dfe066bdefcf2082b7604a0e566872d4890"
+  },
+  "trial_before_confirmation": {
+    "uart": [
+      {
+        "uart": "NS",
+        "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Starting bootloader"
+      },
+      {
+        "uart": "NS",
+        "line": "I: LCS-awareness disabled, skipping LCS check"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: test"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Primary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x1"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Secondary image: magic=good, swap_type=0x1, copy_done=0x3, image_ok=0x3"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Boot source: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: test"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: test"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: test"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Starting swap using offset algorithm."
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: revert"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Bootloader chainload address offset: 0x1a000"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image version: v2.6.1"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Jumping to the first image slot"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S SAU_BOUNDARIES_OK"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S image=trial"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S STAGE_COPY_OK"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pins have been configured as secure."
+      },
+      {
+        "uart": "S",
+        "line": "[INF] GPIO port: 0x00000000"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000000"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000001"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Built Sun 06 Dec 2026 15:20:20 UTC"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS image=trial"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS EEPROM mirror=1c2cbc7b sample=5b7ae884"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS READY bond_records=1 psa_rng=16"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE ADV loaded_bonds=1 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26 pairing_disabled=1"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS CONFIRM_WAIT"
+      }
+    ],
+    "eeprom_sample_sha256": "fd953b4081c44c9e49c8e769ee9ba55d706fa25b99a7cc847170587a1ffee83c",
+    "signed_span_sha256": "0738e708be4be0516546dc044a1c675097b5f1e6424a715266fdf66761044535",
+    "primary_image_ok": "0xff",
+    "read_path": "pyOCD AP",
+    "core_running_during_readback": true,
+    "primary_copy_done": "0x1",
+    "primary_swap_type": 2,
+    "journal": {
+      "declared_bytes": 36864,
+      "receipt_magic": "0x4d333653"
+    },
+    "secondary_baseline_header_sha256": "52f9d2acd7b322a7aaa349cd2a306e4fe393c14bb736f29bc1b10eea3ba63823",
+    "primary_trailer_sha256": "8b64f94bbdc9ada9013e7716ccbdc7ed5aa14919d8d2c233cec3907e4ffb5c5f",
+    "ble_uart": [
+      {
+        "uart": "NS",
+        "line": "M36 BLE SECURITY level=4 key_bytes=16 bonded=1 err=0"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE READ_L4 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      }
+    ],
+    "ble": {
+      "gatt_payload": "m36-trial",
+      "reconnections": 1,
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    },
+    "new_pairing_events": 0
+  },
+  "physical_reboot": {
+    "uart": [
+      {
+        "uart": "NS",
+        "line": "M36 NS image=trial"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS EEPROM mirror=1c2cbc7b sample=5b7ae884"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS READY bond_records=1 psa_rng=16"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE ADV loaded_bonds=1 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26 pairing_disabled=1"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS CONFIRM_WAIT"
+      }
+    ],
+    "checked_before_additional_reset": true,
+    "additional_confirmation_requested": false,
+    "eeprom_sample_sha256": "fd953b4081c44c9e49c8e769ee9ba55d706fa25b99a7cc847170587a1ffee83c",
+    "ble_uart": [
+      {
+        "uart": "NS",
+        "line": "M36 BLE SECURITY level=4 key_bytes=16 bonded=1 err=0"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE READ_L4 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      }
+    ],
+    "ble": {
+      "gatt_payload": "m36-trial",
+      "reconnections": 1,
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    },
+    "new_pairing_events": 0,
+    "signed_span_sha256": "0738e708be4be0516546dc044a1c675097b5f1e6424a715266fdf66761044535",
+    "primary_image_ok": "0x1",
+    "read_path": "pyOCD AP",
+    "core_running_during_readback": true,
+    "primary_copy_done": "0x1",
+    "primary_swap_type": 2,
+    "journal": {
+      "declared_bytes": 36864,
+      "receipt_magic": "0x4d333653"
+    },
+    "secondary_baseline_header_sha256": "52f9d2acd7b322a7aaa349cd2a306e4fe393c14bb736f29bc1b10eea3ba63823",
+    "nonsecure_confirmation_trigger_after_boot": 0,
+    "primary_trailer_sha256": "cea39a2f681a893844ea090675eb20301a5d6a67cff331a39273abe957b4d243"
+  },
+  "legacy_restoration": {
+    "legacy_uart": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ],
+    "before_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
+    "after_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
+    "planned_pages_restored": 158,
+    "additional_pages_restored": 0,
+    "secure_pages_restored_without_reading": 11,
+    "ble_before": {
+      "ready_uart": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "image_states": [
+        {
+          "slot": 0,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "stop_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 PASS STOP",
+        "M34 END"
+      ],
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    },
+    "ble_after": {
+      "ready_uart": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "image_states": [
+        {
+          "slot": 0,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "stop_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 PASS STOP",
+        "M34 END"
+      ],
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    }
+  },
+  "preflight": {
+    "fresh_snapshot_matched_prior_restored_bytes": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
+    "legacy_uart": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ]
+  },
+  "flash_policy": {
+    "auto_unlock": false,
+    "mass_erase": false,
+    "recover": false,
+    "probe_firmware_update": false,
+    "settings_read_from_host": false,
+    "settings_written_by_host": false,
+    "populated_staging_copy_read_from_host": false
+  },
+  "status": {
+    "runtime_trial_confirmation": "PASS",
+    "physical_power_cut_after_image_confirmation": "PASS",
+    "confirmed_trial_booted_without_rollback": "PASS",
+    "original_eeprom_retained": "PASS",
+    "original_ble_bond_l4_reconnected": "PASS",
+    "legacy_fixture_restored": "PASS",
+    "power_cut_inside_confirmation_write": "NOT_RUN"
+  }
+}

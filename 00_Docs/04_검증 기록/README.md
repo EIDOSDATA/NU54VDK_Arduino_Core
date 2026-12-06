@@ -18,6 +18,8 @@ Settings/ZMS 36 KiB의 사본과 마지막 유효 표식을 쓴 뒤 DK 전원을
 
 MCUboot offset swap의 섹터 8에서 첫 복사와 상태 기록을 마친 뒤 DK의 전원을 차단했다. 재인가 후 기록된 다음 단계에서 swap을 재개해 서명 시험판을 부팅했고, EEPROM과 같은 BLE L4 본딩이 유지됐다. [MCUboot swap 중 전원 차단 실기](evidence/m36-nrf54l15dk-mcuboot-swap-power-loss-runtime.json)
 
+MCUboot 시험판이 기본 슬롯에 부팅 확정 표식을 기록한 뒤 DK의 전원을 차단했다. 재인가 후 같은 확정 이미지가 부팅했고, EEPROM과 기존 BLE L4 본딩이 유지됐다. [부팅 확정 전원 차단 실기](evidence/m36-nrf54l15dk-mcuboot-confirm-power-loss-runtime.json)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)

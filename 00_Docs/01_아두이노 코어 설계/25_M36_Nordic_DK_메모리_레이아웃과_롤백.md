@@ -232,3 +232,11 @@ NCS 3.4.2의 MCUboot를 `python3 "$fixture/prepare_mcuboot_swap_cut.py" "$PWD" "
 재인가 후 MCUboot UART에서 `SWAP_RESUMED sector=8 status_idx=9 phase=2`를 포착했다. USB 재열거 후 UART를 읽을 수 있도록 계측용 부트로더는 해당 재개 지점에서 5초간 기다린 뒤 실제 swap을 이어간다. 별도 리셋이나 플래시 쓰기 전에 시험판이 정상 부팅했고, 기본 슬롯 서명 범위의 SHA-256과 trailer의 `copy_done=0x01`, `image_ok=0xff`를 확인했다.
 
 시험판의 1 KiB EEPROM 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 차단 전과 같았다. 기존 Mac 본딩으로 새 페어링 없이 L4 암호화 GATT를 읽었다. 원래 M34 펌웨어를 복원한 뒤 복원 범위의 SHA-256, EEPROM과 기존 본딩을 확인했다. [MCUboot swap 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-swap-power-loss-runtime.json>)
+
+## MCUboot 시험판 부팅 확정 직후 전원 차단
+
+위 새 TF-M 레이아웃에 NCS 3.4.2의 offset swap MCUboot를 사용한다. 기준판과 시험판은 `app/ble.conf`를 사용한다. 시험판만 `prepare_tfm.py --trial --confirm-cut`으로 준비하고 `app/confirm.conf`를 추가한다. `sign_combined.py --confirm-cut`으로 기준판 `2.6.0+0`을 서명하고, `--trial`을 더해 미확정 시험판 `2.6.1+0`을 만든다. [시험판 설정](../../tests/hil/nu54dk/m36_layout/app/confirm.conf) · [Secure 시험 서비스](../../tests/hil/nu54dk/m36_layout/secure_stage.h)
+
+시험판이 부팅한 뒤 기존 EEPROM과 L4 본딩을 읽고, J-Link로 기본 슬롯 서명 범위와 `copy_done=0x01`, `image_ok=0xff`를 확인했다. UART 요청과 코어를 멈춘 상태에서 읽은 첫 RAM 요청에서는 확정 응답을 얻지 못해 각각 원상복원했다. 최종 재시험에서는 코어를 실행 상태로 유지하며 J-Link로 ELF에서 확인한 Non-secure RAM의 시험용 변수 한 워드만 설정했다. 그 값을 받은 시험판이 Secure 확정 서비스를 호출했다. Secure 서비스는 시험 swap의 완료 상태를 확인하고 기본 슬롯의 `image_ok`를 `0x01`로 기록한 뒤 다시 읽었다. SWD에서 8 KiB trailer를 확정 전후로 비교해 해당 1바이트만 바뀐 것을 확인하고 DK의 전원을 모두 차단했다. [MCUboot 이미지 trailer](https://docs.mcuboot.com/design.html#image-trailer)
+
+재인가 후 추가 리셋이나 확정 요청 전에 같은 `2.6.1+0` 시험판이 부팅했다. 기본 슬롯 서명 범위, 확정 trailer 전체, 보조 슬롯 기준판 헤더의 SHA-256이 차단 전과 일치했다. 기존 EEPROM의 1 KiB 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 같았고, 다시 페어링하지 않고 L4 암호화 GATT를 읽었다. 시험 후 원래 M34 펌웨어와 복원 범위의 SHA-256, EEPROM 및 기존 BLE 본딩을 재확인했다. [부팅 확정 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-confirm-power-loss-runtime.json>)
