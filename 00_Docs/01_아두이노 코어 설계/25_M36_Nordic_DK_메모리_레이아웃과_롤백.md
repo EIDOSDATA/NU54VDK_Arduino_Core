@@ -192,3 +192,11 @@ Zephyr는 `BT_SMP_SC_PAIR_ONLY`, `BT_SIGNING`, `BT_KEYS_OVERWRITE_OLDEST`를 본
 | 리셋으로 롤백한 `2.2.0+0` | `0x01` | 16바이트 일치 | `-149`, 출력 길이 0 |
 
 이 DK의 슬롯 128은 시작 시 비어 있었다. 기존 부팅 경로에서 시험 키 하나와 암호문 하나를 만들었다. 첫 UART 시도의 긴 명령은 응답이 없어 한 바이트씩 간격을 두고 전송했다. NCS가 ENCRYPT·DECRYPT 메타데이터에서 WRAP·UNWRAP 플래그도 반환하므로 기존 M34와 같은 권한 마스크를 적용했다. 키와 입력 프레임은 재시험과 세 부팅에서 그대로 사용했다. 모든 시험을 마친 뒤 시험 키를 삭제하고 리셋 후 슬롯이 비었음을 확인했다. 원래 M34 펌웨어와 EEPROM 응답도 복원했다. [KMU 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-kmu-rollback-runtime.json>)
+
+## 최초 레이아웃 전환 중 전원 차단과 유선 복원
+
+Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기 중인 업데이트가 없음을 SMP에서 확인했다. 기기에서 읽어 낸 활성 이미지의 ECDSA 서명을 기존 공개 키로 검증했다. 참조 파일과 기기의 서명 TLV 바이트가 달라, 서명으로 인증된 부분의 SHA-256과 SMP가 보고한 이미지 다이제스트를 대조했다. J-Link로 Settings/ZMS 직전까지의 RRAM `[0x000000, 0x174000)`을 복원용으로 보존했다. 기존 Settings/ZMS의 EEPROM과 BLE 본딩은 각각 앱 응답과 실제 암호화 연결로 확인했다.
+
+새 MCUboot와 결합 이미지 `2.2.0+0`의 맨 앞 두 섹터 `[0x01A000, 0x01C000)`를 기록하고 읽어 확인했다. 첫 섹터에는 헤더, 두 번째 섹터에는 Secure 이미지의 시작이 들어 있다. 나머지 서명 이미지와 slot 0 확정 trailer는 기록하지 않았다. 이 지점에서 USB와 다른 보드 전원을 모두 차단했다. 호스트는 J-Link USB 장치와 같은 VCOM1이 사라졌다가 다시 나타난 것을 관찰했다. 재인가 뒤 불완전한 배치를 읽어 확인했고, 진단 리셋에서 MCUboot가 `Unable to find bootable image`를 출력했다. [MCUboot 이미지 검증](https://docs.mcuboot.com/design.html)
+
+재연결한 동일 J-Link에서 시험 중 바뀐 섹터에 원본을 기록했다. 복원 범위 전체의 SHA-256이 시험 전과 일치했다. M34 `1.0.1+1`가 확정 상태로 다시 부팅했고, EEPROM의 기존 32바이트 시험값과 1 KiB 미러 CRC `1c2cbc7b`가 일치했다. 같은 Mac 본딩으로 다시 페어링하지 않고 L4 암호화 연결을 열어 SMP 읽기가 성공했다. 이 시험의 전원 차단 지점은 부트로더와 일부 이미지 기록을 마친 경계다. 저장소 사본 기록 중, 개별 섹터 기록 중, swap 중과 확정 시점의 전원 차단은 후속 범위다. [전원 차단과 복원 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json>)

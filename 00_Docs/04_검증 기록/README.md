@@ -10,6 +10,8 @@ Nordic DK용 MCUboot 후보 빌드, DTS의 저장소 비중첩, 고정 imgtool�
 
 KMU 슬롯 128의 같은 보호형 AES-128 키를 재사용해 기준판, 시험판과 확정 전 롤백 뒤 기준판에서 같은 암호문을 읽고 변조된 태그를 거부했다. [KMU 실기와 ELF·HEX 해시](evidence/m36-nrf54l15dk-kmu-rollback-runtime.json)
 
+최초 주소 전환 중 전원을 차단했다. 재인가 뒤 불완전한 이미지를 거부했고, 유선 복원 후 이전 펌웨어의 확정 부팅, EEPROM과 기존 BLE 암호화 재연결을 확인했다. [전원 차단과 복원 실기](evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)
