@@ -22,6 +22,7 @@ from .common import (
     SESSION_CONTEXT_SCHEMA_VERSION,
     TFM_BOARD,
     TFM_PROFILE,
+    SIGNED_UPDATE_PROFILES,
     atomic_write_bytes,
     atomic_write_json,
     canonical_path,
@@ -838,7 +839,27 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
     if not (zephyr_build / "CMakeCache.txt").is_file() or not (zephyr_build / "build.ninja").is_file():
         raise AdapterError(f"[NU54:E_FLASH_CONTEXT] 유효한 Zephyr build directory가 아닙니다: {zephyr_build}")
     runner_builds = [zephyr_build]
-    if args.board == TFM_BOARD:
+    profile = input_manifest.get("target", {}).get("profile")
+    flash_build = zephyr_build
+    if args.board == TFM_BOARD and profile in SIGNED_UPDATE_PROFILES:
+        from .signed_update import validate_install
+
+        if not sysbuild:
+            raise AdapterError("[NU54:E_FLASH_SYSBUILD] M36 signed update requires sysbuild")
+        boot_build, application_build = validate_sysbuild_domains(zephyr_build)
+        output = application_build / "zephyr"
+        paths = validate_install(
+            output, boot_build / "zephyr", SIGNED_UPDATE_PROFILES[profile],
+            validate_linked_code_partition(output),
+        )
+        for extension in ("boot.hex", "update.bin", "secure.elf", "secure.hex", "nonsecure.hex"):
+            _, exported_hash = validate_manifest_artifact(manifest, extension, build_path)
+            if exported_hash != file_sha256(paths[extension]):
+                raise AdapterError(f"[NU54:E_FLASH_ARTIFACT_HASH] Live signed profile differs: {extension}")
+        native_hex, native_elf = paths["hex"], paths["elf"]
+        runner_builds = [application_build]
+        flash_build = application_build
+    elif args.board == TFM_BOARD:
         if not sysbuild or input_manifest.get("target", {}).get("profile") != TFM_PROFILE:
             raise AdapterError("[NU54:E_FLASH_SYSBUILD] Nordic DK /ns에는 TF-M profile이 필요합니다.")
         # Flash 시점에도 실제 링크 파티션과 두 이미지의 합성 결과를 대조합니다.
@@ -884,6 +905,7 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
         "manifest_path": manifest_path,
         "build_path": build_path,
         "zephyr_build": zephyr_build,
+        "flash_build": flash_build,
         "hex": exported_hex,
         "elf": exported_elf,
         "hex_sha256": hex_hash,

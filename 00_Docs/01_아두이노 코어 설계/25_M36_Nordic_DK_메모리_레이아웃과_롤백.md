@@ -271,7 +271,7 @@ Nordic DK의 온보드 J-Link와 연결된 UART20/VCOM1을 115200 8N1로 열고 
 
 Nordic DK의 온보드 MX25R6435F에서 JEDEC ID `c22817`과 4 KiB 섹터를 확인했다. MCUboot 보조 슬롯은 칩의 오프셋 `[0x700000, 0x79F000)` 636 KiB에 배정했다. 이미지 시작은 둘째 섹터 `0x701000`이다. 내부 RRAM의 기본 슬롯, TF-M 실행 주소, 이전 스테이징, LittleFS, Settings/ZMS는 기존 주소를 사용한다. [외장 슬롯 DTS](../../tests/hil/nu54dk/m36_layout/mcuboot_external.overlay) · [Nordic DK 외장 메모리](https://docs.nordicsemi.com/r/bundle/ug_nrf54l15_dk/page/ug/nrf54l15_dk/hw_desription/external_memory.html)
 
-Mac은 가드가 적용된 온보드 J-Link로 서명 이미지를 MCUboot 실기용 SRAM 버퍼에 전송한다. DK는 SPIM00을 통해 외장 슬롯에 기록하고 읽어 준다. MCUboot는 외장 슬롯에서 이미지를 읽어 기존 ECDSA 검증과 offset swap을 수행한다. UART는 부팅 로그에 사용한다. MCUboot 빌드의 `mcuboot_EXTRA_CONF_FILE`과 `mcuboot_DTC_OVERLAY_FILE`에 각각 `mcuboot_external.conf`와 `mcuboot_external.overlay`를 추가한다. `mcuboot_EXTRA_ZEPHYR_MODULES`에는 `external_stage`의 절대 경로를 지정한다. 앱 두 개는 `app/ble.conf`를 적용해 만들고 `sign_combined.py --external-update`로 `2.9.0+0`과 `2.9.1+0`으로 서명한다. 시험판에는 `--trial`을 추가한다. [실기용 외장 플래시 모듈](../../tests/hil/nu54dk/m36_layout/external_stage/external_stage.c) · [호스트 전송 코드](../../tests/hil/nu54dk/m36_layout/external_stage_client.py)
+Mac은 가드가 적용된 온보드 J-Link로 서명 이미지를 MCUboot 실기용 SRAM 버퍼에 전송한다. DK는 SPIM00을 통해 외장 슬롯에 기록하고 읽어 준다. MCUboot는 외장 슬롯에서 이미지를 읽어 기존 ECDSA 검증과 offset swap을 수행한다. UART는 부팅 로그에 사용한다. MCUboot 빌드의 `mcuboot_EXTRA_CONF_FILE`과 `mcuboot_DTC_OVERLAY_FILE`에 각각 `mcuboot_external.conf`와 `mcuboot_external.overlay`를 추가한다. `mcuboot_EXTRA_ZEPHYR_MODULES`에는 `external_stage`의 절대 경로를 지정한다. 앱 두 개는 `app/ble.conf`를 적용해 만들고 `sign_combined.py --external-update`로 `2.9.0+0`과 `2.9.1+0`으로 서명한다. 시험판에는 `--trial`을 추가한다. [실기용 외장 플래시 모듈](../../variants/nu54dk/signed_update/external_stage.c) · [호스트 전송 코드](../../tests/hil/nu54dk/m36_layout/external_stage_client.py)
 
 | 단계 | Nordic DK 실기 결과 |
 | --- | --- |
@@ -281,3 +281,30 @@ Mac은 가드가 적용된 온보드 J-Link로 서명 이미지를 MCUboot 실�
 | 확정 전 롤백 | 시험판을 확정하기 전에 리셋하자 MCUboot가 외장 슬롯의 이전 이미지로 롤백했다. 확정판에서 기존 EEPROM의 두 CRC와 BLE L4 암호화 재연결을 확인했다. |
 
 시험 시작 전 외장 슬롯의 전체 시험 구간이 비어 있는 것을 확인했다. 시험 후 그 구간만 지우고 다시 비어 있는지 확인했다. 원래 M34 펌웨어는 내부 플래시 읽기 SHA-256, EEPROM 응답과 기존 본딩까지 대조했다. [외장 SPI NOR 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-external-signed-update-runtime.json>)
+
+## Arduino Feature set
+
+Nordic nRF54L15 DK와 NCS 3.4.2에서 아래 개발용 프로파일을 선택할 수 있다. Arduino의 기본값은 기존 loaderless `Standard peripherals`다. `TF-M /ns`와 `Secure BLE DFU`도 기존 메뉴에서 선택할 수 있다.
+
+| 선택 ID | Non-secure 앱에 추가되는 기능 | MCUboot에 추가되는 기능 | 보조 슬롯 |
+| --- | --- | --- | --- |
+| `tfm_dfu_ble` | 기존 L4 본딩을 사용하는 GATT 업데이트, Settings/ZMS | 공통 MCUboot | 내부 RRAM |
+| `tfm_dfu_uart` | 공통 TF-M 앱 설정 | UART20/VCOM1 직렬 복구 | 내부 RRAM |
+| `tfm_dfu_spi_nor` | 공통 TF-M 앱 설정 | SPIM00, SPI NOR, SWD 전송용 SRAM mailbox | DK의 MX25R6435F 예약 구간 |
+
+세 프로파일은 한 앱 설정과 레이아웃을 공유한다. Secure와 Non-secure를 한 ECDSA P-256 MCUboot 컨테이너로 서명한다. 앱의 링크 구간은 492 KiB Flash와 128 KiB RAM이다. MCUboot의 두 슬롯과 스테이징 주소는 위 레이아웃을 따르며 LittleFS·Settings 주소는 기존 보드와 같다. UART와 SPI NOR에서 Blink는 BLE와 Settings를 링크하지 않는다.
+
+CLI나 IDE 프로세스의 환경에 저장소 외부 ECDSA P-256 PEM 경로를 `NUCODE_DFU_SIGNING_KEY`로 지정한다. `Nordic DK onboard J-Link (exact serial)`과 `NUCODE_PROBE_UID`를 사용해 MCUboot 및 확정 기본 슬롯을 담은 설치용 HEX를 업로드한다. 별도의 `*.update.bin`은 해당 프로파일과 같은 키로 서명된 전송용 파일이다. BLE에는 미리 등록된 L4 본딩이 필요하다. UART는 리셋 후 3.5초 복구 창을 제공한다. SPI NOR는 리셋 후 4.5초 동안 예약된 보조 슬롯을 다루는 SWD mailbox를 제공한다.
+
+개발 보드의 첫 설치는 해당 레이아웃에 준비된 빈 보조 슬롯에서 한다. 시험 펌웨어의 부팅 확정은 시험 서비스의 별도 절차로 다룬다. Arduino Feature set 실기는 동일 Blink의 빌드·설치·부팅을 대상으로 한다. 변조 거부, 전송 중단·재시도와 기존 데이터 보존은 앞 절의 전송별 실기 원장에 기록했다. [Feature set 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-runtime.json>)
+
+동일 Blink를 빌드한 링커의 실사용량이다. 표의 모든 값은 바이트이며 각 셀은 Flash / RAM이다.
+
+| Feature set | Arduino 앱 | TF-M Secure | MCUboot |
+| --- | ---: | ---: | ---: |
+| Standard | 81,884 / 29,424 | — | — |
+| TF-M BLE | 155,116 / 49,300 | 62,452 / 30,140 | 29,276 / 16,984 |
+| TF-M UART | 42,968 / 21,648 | 57,972 / 30,132 | 37,864 / 20,600 |
+| TF-M 외장 SPI NOR | 42,968 / 21,648 | 57,972 / 30,132 | 37,220 / 25,480 |
+
+MCUboot의 RAM은 앱으로 넘긴 뒤 재사용된다. 표의 Flash는 링크된 이미지 크기이며 업데이트 슬롯·서명 패딩 예약량은 위 레이아웃에서 확인한다.

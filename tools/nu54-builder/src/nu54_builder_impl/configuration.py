@@ -20,6 +20,7 @@ from .common import (
     TFM_BOARD,
     TFM_NCS_VERSION,
     TFM_PROFILE,
+    SIGNED_UPDATE_PROFILES,
     canonical_path,
     is_within,
     strict_json_object,
@@ -104,7 +105,8 @@ def load_configuration_profile(
         )
     fqbn_parts = fqbn.split(":") if isinstance(fqbn, str) else []
     fqbn_board = ":".join(fqbn_parts[:3]) if len(fqbn_parts) >= 3 else ""
-    tfm = profile_id == TFM_PROFILE
+    signed_update = profile_id in SIGNED_UPDATE_PROFILES
+    tfm = profile_id == TFM_PROFILE or signed_update
     expected_ncs = TFM_NCS_VERSION if tfm else NCS_VERSION
     if (
         (tfm and zephyr_board != TFM_BOARD)
@@ -130,7 +132,7 @@ def load_configuration_profile(
         if (
             not document["sysbuild"]
             or document["sysbuild_files"] != ["sysbuild.conf"]
-            or signing_key_env is not None
+            or signing_key_env != ("NUCODE_DFU_SIGNING_KEY" if signed_update else None)
             or document["capability_mode"] != "compatibility"
         ):
             raise AdapterError("[NU54:E_PROFILE_SCHEMA] TF-M /ns sysbuild 계약이 올바르지 않습니다.")
@@ -144,6 +146,8 @@ def load_configuration_profile(
             raise AdapterError("[NU54:E_PROFILE_SCHEMA] sysbuild profile의 파일·서명 키 환경 계약이 없습니다.")
     elif document["sysbuild_files"] or signing_key_env is not None:
         raise AdapterError("[NU54:E_PROFILE_SCHEMA] loaderless profile에 sysbuild 입력이 선언되었습니다.")
+    if signed_update:
+        root = platform_root / "variants" / "nu54dk" / "signed_update"
     conf = declared_path(root, document["conf"], "E_PROFILE_PATH")
     overlay = declared_path(root, document["overlay"], "E_PROFILE_PATH")
     if not conf.is_file() or not overlay.is_file():

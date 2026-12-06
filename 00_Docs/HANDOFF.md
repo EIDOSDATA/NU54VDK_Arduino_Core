@@ -45,6 +45,8 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 새 TF-M 레이아웃의 외장 SPI NOR 서명 업데이트 실기를 통과했습니다.** Nordic DK의 MX25R6435F 보조 슬롯에서 서명 변조본을 거부하고, J-Link 전송을 16 KiB에서 중단한 뒤 오프셋 0부터 정상 이미지를 다시 보내 시험 부팅과 확정 전 롤백을 확인했습니다. 기존 EEPROM과 L4 본딩도 유지됐습니다. [외장 SPI NOR 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-external-signed-update-runtime.json>)
 
+**M36 Arduino Feature set 통합.** Standard 기본값과 별도로 BLE·UART·외장 SPI NOR 개발용 프로파일을 선택할 수 있습니다. 동일 Blink의 Flash·RAM과 DK 설치·부팅을 대조했습니다. [Feature set 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-runtime.json>)
+
 이후에는 지원 구성에 필요한 저장소 사본과 swap의 다른 전원 차단 경계, 슬롯 재배정이 필요한 구성의 키 이전을 검증합니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록

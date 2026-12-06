@@ -13,44 +13,11 @@ from tempfile import TemporaryDirectory
 from intelhex import IntelHex
 
 
-SECTOR = 0x1000
-ALIGN = 16
-MAX_SECTORS = 160
-RRAM_END = 0x17D000
-REGIONS = {
-    "boot_partition": (0x000000, 0x00F800),
-    "tfm_ps_partition": (0x010000, 0x014000),
-    "tfm_its_partition": (0x014000, 0x018000),
-    "tfm_otp_partition": (0x018000, 0x01A000),
-    "slot0_partition": (0x01A000, 0x0B8000),
-    "slot1_partition": (0x0B8000, 0x157000),
-    "migration_partition": (0x157000, 0x16C000),
-    "arduino_fs_partition": (0x16C000, 0x174000),
-    "storage_partition": (0x174000, RRAM_END),
-}
-PRIMARY = {
-    "header": (0x01A000, 0x01B000),
-    "secure": (0x01B000, 0x03A000),
-    "nonsecure": (0x03A000, 0x0B5000),
-    "tlv_budget": (0x0B5000, 0x0B6000),
-    "trailer": (0x0B6000, 0x0B8000),
-}
-STAGING = {
-    "journal_a": (0x157000, 0x158000),
-    "journal_b": (0x158000, 0x159000),
-    "littlefs_copy": (0x159000, 0x161000),
-    "settings_copy": (0x161000, 0x16A000),
-    "manifest_and_metadata": (0x16A000, 0x16C000),
-}
-
-
-def require(condition, message):
-    if not condition:
-        raise ValueError(message)
-
-
-def size(interval):
-    return interval[1] - interval[0]
+REPO = Path(__file__).resolve().parents[4]
+sys.path.insert(0, str(REPO / 'tools/nu54-builder/src'))
+from nu54_builder_impl.signed_update_layout import (
+    ALIGN, MAX_SECTORS, PRIMARY, REGIONS, RRAM_END, SECTOR, STAGING, require, size,
+)
 
 
 def ranges(items):

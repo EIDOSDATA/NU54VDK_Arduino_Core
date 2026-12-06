@@ -26,6 +26,8 @@ MCUboot 시험판이 기본 슬롯에 부팅 확정 표식을 기록한 뒤 DK�
 
 새 TF-M 레이아웃에서 DK의 온보드 SPI NOR를 보조 슬롯으로 사용했다. 서명 변조본 거부, 16 KiB 수신 뒤 J-Link 전송을 중단하고 정상 이미지를 처음부터 다시 보낸 시험 부팅, 확정 전 롤백과 EEPROM·BLE L4 본딩 유지를 확인했다. [외장 SPI NOR 서명 업데이트 실기](evidence/m36-nrf54l15dk-external-signed-update-runtime.json)
 
+Standard와 M36 서명 업데이트 프로파일 세 개를 동일 Blink로 빌드했다. Nordic DK의 업로드와 LED0 동작, 이미지별 Flash·RAM을 대조했다. [M36 Arduino Feature set 실기](evidence/m36-nrf54l15dk-feature-sets-runtime.json)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)

@@ -62,6 +62,28 @@ class M13ProfileContractTests(unittest.TestCase):
         resolved = MODULE.resolve_library_features(ROOT, profile, ["Wire", "SPI", "ThirdParty"])
         self.assertEqual([item["id"] for item in resolved], ["nucode.spi", "nucode.wire"])
 
+    def test_m36_selects_one_transport_and_keeps_standard_default(self) -> None:
+        boards = (ROOT / "boards.txt").read_text(encoding="utf-8").splitlines()
+        menu = [line for line in boards if line.startswith("nu54dk.menu.feature_set.")]
+        self.assertTrue(menu[0].startswith("nu54dk.menu.feature_set.standard="))
+        self.assertFalse(MODULE.load_configuration_profile(ROOT, "standard")["sysbuild"])
+
+        target = "nrf54l15dk/nrf54l15/cpuapp/ns"
+        support = ROOT / "variants" / "nu54dk" / "signed_update"
+        for transport in ("ble", "uart", "spi_nor"):
+            profile_id = f"tfm_dfu_{transport}"
+            with self.subTest(profile=profile_id):
+                profile = MODULE.load_configuration_profile(ROOT, profile_id, zephyr_board=target)
+                self.assertTrue(profile["sysbuild"])
+                self.assertEqual(profile["signing_key_env"], "NUCODE_DFU_SIGNING_KEY")
+                self.assertEqual(profile["overlay_path"], support / "app.overlay")
+                self.assertEqual(profile["sysbuild_paths"], [support / "sysbuild.conf"])
+                config = profile["conf_path"].read_text(encoding="utf-8")
+                self.assertEqual("CONFIG_BT=y" in config, transport == "ble")
+                self.assertNotIn("CONFIG_SPI_NOR=y", config)
+                with self.assertRaisesRegex(MODULE.AdapterError, "E_PROFILE_TARGET"):
+                    MODULE.load_configuration_profile(ROOT, profile_id)
+
     def test_crypto_is_opt_in_for_standard_and_ble(self) -> None:
         """! @brief 표준과 BLE profile에서 라이브러리를 선택하면 PSA 설정을 추가합니다. """
         for profile_id in ("standard", "ble"):

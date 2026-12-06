@@ -40,6 +40,14 @@ config NUCODE_ARDUINO_TFM_KEY_CLIENTS
 
 if NUCODE_ARDUINO_CORE
 
+config NUCODE_ARDUINO_TFM_DFU_BLE
+	bool "M36 TF-M signed update over bonded BLE"
+	depends on NUCODE_ARDUINO_TFM_NS && BT_PERIPHERAL && BT_SMP && BT_SETTINGS
+	depends on BT_SMP_APP_PAIRING_ACCEPT && REBOOT
+	help
+	  Use an existing authenticated BLE bond to stage a signed update for
+	  MCUboot. Provisioning new bonds is outside this development profile.
+
 rsource "config/core.Kconfig"
 
 rsource "config/serial.Kconfig"

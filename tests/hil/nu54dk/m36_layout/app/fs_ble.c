@@ -15,7 +15,7 @@
 #include <zephyr/kernel.h>
 #include <zephyr/sys/byteorder.h>
 #include <zephyr/sys/reboot.h>
-#include "../ble_update_request.h"
+#include "../../../../../variants/nu54dk/signed_update/ble_update_request.h"
 #endif
 #ifdef CONFIG_FILE_SYSTEM_LITTLEFS
 #include <zephyr/fs/fs.h>

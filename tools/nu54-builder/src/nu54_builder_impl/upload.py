@@ -587,7 +587,7 @@ def flash(args: argparse.Namespace) -> None:
                     )
             command = build_flash_command(
                 tools,
-                inputs["zephyr_build"],
+                inputs.get("flash_build", inputs["zephyr_build"]),
                 args.runner,
                 probe_id,
                 swd_frequency=args.swd_frequency,
