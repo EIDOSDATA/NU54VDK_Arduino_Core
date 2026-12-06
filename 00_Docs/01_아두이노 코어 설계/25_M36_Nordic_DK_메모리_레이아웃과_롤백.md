@@ -222,3 +222,13 @@ Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기
 재인가 후 별도 리셋이나 플래시 쓰기 전에 확정 기준판으로의 자동 롤백과 같은 저널 유효 표식을 확인했다. TF-M은 기준판 부팅 때마다 Secure RAM의 시험용 값 `m36_retained_receipt`을 초기화하고 완전한 사본을 검증했을 때만 유효 표식 값을 남긴다. 스테이징이 비어 있을 때 0이었던 값이 물리 재인가 후 `0x4d333653`이었고, 이어진 진단 리셋의 Secure UART에서 `STAGE_RETAINED`를 확인했다.
 
 앱은 기존 ZMS에서 EEPROM과 본딩을 읽었다. 물리 재부팅의 Non-secure UART에서 1 KiB EEPROM 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 전원 차단 전과 일치했다. 기존 Mac 본딩으로 새 페어링 없이 L4 암호화 GATT를 읽었다. 시험 후 원래 M34 펌웨어를 복원했고 복원 범위의 SHA-256과 EEPROM 및 기존 본딩을 다시 확인했다. [유효 표식 기록 후 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-validity-power-loss-runtime.json>)
+
+## MCUboot offset swap 중 전원 차단
+
+NCS 3.4.2의 MCUboot를 `python3 "$fixture/prepare_mcuboot_swap_cut.py" "$PWD" "$scratch/mcuboot"`로 복사하고, 위 MCUboot sysbuild 명령에서 `EXTRA_ZEPHYR_MODULES="$scratch/mcuboot"`를 설정한다. 기준판과 시험판은 `app/ble.conf`를 사용하고 `sign_combined.py --swap-cut`으로 각각 `2.5.0+0`, `2.5.1+0`을 서명한다. 시험판에만 TF-M 준비와 서명 명령의 `--trial`을 추가한다. [MCUboot 계측 준비](../../tests/hil/nu54dk/m36_layout/prepare_mcuboot_swap_cut.py)
+
+0부터 세는 섹터 8에서 현재 기본 슬롯의 섹터를 보조 슬롯에 백업하고, 기본 슬롯 trailer에 진행 상태 `0x01`을 기록한 뒤 멈췄다. SWD로 다음 단계의 상태가 지워져 있고, 이미 교환된 두 헤더와 아직 교환되지 않은 이미지 조각이 각 서명 이미지와 일치하는 것을 확인한 뒤 DK의 모든 전원을 차단했다. [MCUboot offset swap과 복구 설계](https://docs.mcuboot.com/design.html#swap-using-offset-without-using-scratch)
+
+재인가 후 MCUboot UART에서 `SWAP_RESUMED sector=8 status_idx=9 phase=2`를 포착했다. USB 재열거 후 UART를 읽을 수 있도록 계측용 부트로더는 해당 재개 지점에서 5초간 기다린 뒤 실제 swap을 이어간다. 별도 리셋이나 플래시 쓰기 전에 시험판이 정상 부팅했고, 기본 슬롯 서명 범위의 SHA-256과 trailer의 `copy_done=0x01`, `image_ok=0xff`를 확인했다.
+
+시험판의 1 KiB EEPROM 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 차단 전과 같았다. 기존 Mac 본딩으로 새 페어링 없이 L4 암호화 GATT를 읽었다. 원래 M34 펌웨어를 복원한 뒤 복원 범위의 SHA-256, EEPROM과 기존 본딩을 확인했다. [MCUboot swap 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-swap-power-loss-runtime.json>)
