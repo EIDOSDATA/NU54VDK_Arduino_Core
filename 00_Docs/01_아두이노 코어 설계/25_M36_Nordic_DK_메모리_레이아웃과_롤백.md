@@ -199,7 +199,7 @@ Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기
 
 새 MCUboot와 결합 이미지 `2.2.0+0`의 맨 앞 두 섹터 `[0x01A000, 0x01C000)`를 기록하고 읽어 확인했다. 첫 섹터에는 헤더, 두 번째 섹터에는 Secure 이미지의 시작이 들어 있다. 나머지 서명 이미지와 slot 0 확정 trailer는 기록하지 않았다. 이 지점에서 USB와 다른 보드 전원을 모두 차단했다. 호스트는 J-Link USB 장치와 같은 VCOM1이 사라졌다가 다시 나타난 것을 관찰했다. 재인가 뒤 불완전한 배치를 읽어 확인했고, 진단 리셋에서 MCUboot가 `Unable to find bootable image`를 출력했다. [MCUboot 이미지 검증](https://docs.mcuboot.com/design.html)
 
-재연결한 동일 J-Link에서 시험 중 바뀐 섹터에 원본을 기록했다. 복원 범위 전체의 SHA-256이 시험 전과 일치했다. M34 `1.0.1+1`가 확정 상태로 다시 부팅했고, EEPROM의 기존 32바이트 시험값과 1 KiB 미러 CRC `1c2cbc7b`가 일치했다. 같은 Mac 본딩으로 다시 페어링하지 않고 L4 암호화 연결을 열어 SMP 읽기가 성공했다. 이 시험의 전원 차단 지점은 부트로더와 일부 이미지 기록을 마친 경계다. 저장소 사본 기록 중, 개별 섹터 기록 중, swap 중과 확정 시점의 전원 차단은 후속 범위다. [전원 차단과 복원 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json>)
+재연결한 동일 J-Link에서 시험 중 바뀐 섹터에 원본을 기록했다. 복원 범위 전체의 SHA-256이 시험 전과 일치했다. M34 `1.0.1+1`가 확정 상태로 다시 부팅했고, EEPROM의 기존 32바이트 시험값과 1 KiB 미러 CRC `1c2cbc7b`가 일치했다. 같은 Mac 본딩으로 다시 페어링하지 않고 L4 암호화 연결을 열어 SMP 읽기가 성공했다. 이 시험의 전원 차단 지점은 부트로더와 일부 이미지 기록을 마친 경계다. 저장소 사본 기록 중 전원 차단은 아래 절에 기록했다. 개별 쓰기 연산 도중, swap 및 확정 시점의 전원 차단은 별도 검증 범위다. [전원 차단과 복원 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json>)
 
 ## Settings/ZMS 사본 기록 중 전원 차단
 
@@ -207,4 +207,8 @@ Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기
 
 미확정 시험판의 Secure 코드가 36 KiB 원본의 길이와 CRC를 저널에 먼저 기록하고 사본의 첫 4 KiB를 쓴다. 다음 쓰기 전에 멈춘다. 대기 진입 전 Secure 안에서 첫 4 KiB가 원본과 같고, 나머지 32 KiB와 저널 유효 표식이 지워진 상태인지 확인했다. SWD에서는 시험판과 `image_ok=0xff`, 저널 길이와 유효 표식 값 `0xffffffff`만 확인했다. [Nordic RRAM 쓰기 동작](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/rramc.html-rram_write)
 
-두 번의 시도에서 같은 서명 이미지와 같은 시험 지점을 사용했다. 각 시도에서 USB와 두 UART를 15분 동안 감시했으며 분리는 관측되지 않았다. 재인가 후 롤백, 불완전 사본 거부, EEPROM 유지 및 기존 L4 본딩 재연결은 `NOT_RUN`이다. 두 시도 모두 원래 M34 이미지를 복원하고 복원 범위의 해시, EEPROM, 기존 BLE 본딩을 재확인했다. [사본 기록 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)
+앞선 두 시도에서는 USB 분리를 감지하지 못해 각각 원상복원했다. 같은 서명 이미지로 재시험하면서 DK의 전원을 모두 끊었고, USB와 두 UART가 사라졌다가 같은 장치로 돌아오는 것을 확인했다.
+
+전원 재인가 뒤 별도 리셋이나 플래시 쓰기 전에, MCUboot가 기준판 `2.3.0+0`으로 자동 롤백했음을 슬롯의 서명 범위와 `image_ok=0x1`로 확인했다. 저널 유효 표식은 `0xffffffff`였다. 이 물리 부팅의 Non-secure UART에서 기존 EEPROM의 1 KiB 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 일치했고, 같은 Mac 본딩으로 L4 암호화 GATT 읽기에 성공했다.
+
+이어 캡처한 진단 리셋에서 TF-M Secure가 원본 CRC와 부분 사본을 대조해 `STAGE_REJECTED_PARTIAL`을 출력했다. EEPROM CRC가 다시 일치했고 새 페어링 없이 L4로 재연결했다. 시험 후 원래 M34 이미지와 복원 범위의 해시, EEPROM, 기존 BLE 본딩을 재확인했다. [사본 기록 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)

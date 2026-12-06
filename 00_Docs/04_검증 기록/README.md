@@ -12,7 +12,7 @@ KMU 슬롯 128의 같은 보호형 AES-128 키를 재사용해 기준판, 시험
 
 최초 주소 전환 중 전원을 차단했다. 재인가 뒤 불완전한 이미지를 거부했고, 유선 복원 후 이전 펌웨어의 확정 부팅, EEPROM과 기존 BLE 암호화 재연결을 확인했다. [전원 차단과 복원 실기](evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json)
 
-Settings/ZMS 36 KiB 중 첫 4 KiB가 기록되고 유효 표식이 비어 있는 지점을 두 번 확인했다. 두 감시 구간에서 USB 분리는 관측되지 않았다. 재인가 후 거부와 데이터·본딩 보존은 `NOT_RUN`이다. [사본 기록 중 전원 차단 실기](evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json)
+Settings/ZMS 36 KiB의 첫 4 KiB를 쓴 뒤 DK 전원을 차단했다. 재인가 후 기준판으로 자동 롤백했고, 유효 표식이 없는 사본의 거부, 기존 EEPROM 및 같은 BLE 본딩의 L4 암호화 재연결을 확인했다. [사본 기록 중 전원 차단 실기](evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json)
 
 ## v0.8.0 M35 TF-M
 

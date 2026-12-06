@@ -1,9 +1,8 @@
 {
   "milestone": "M36",
   "board": "Nordic nRF54L15 DK, one DK",
-  "attempt": "Settings/ZMS staging copy power interruption",
-  "started_utc": "2026-12-06T11:29:41.412967+00:00",
-  "completed_utc": "2026-12-06T11:54:24.958115+00:00",
+  "started_utc": "2026-12-06T13:30:43.276512+00:00",
+  "completed_utc": "2026-12-06T13:43:43.150484+00:00",
   "fixture": {
     "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
     "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
@@ -24,7 +23,7 @@
     "bleak": "3.1.0"
   },
   "revisions": {
-    "repo_base": "7d0b6aa5ab33791c73a6e61669a19d010d864a25",
+    "repo_base": "43b509ce79740ad6f521d69b1b43de98f1d9796e",
     "ncs": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
     "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
     "tf_m": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
@@ -260,12 +259,12 @@
   "local_harness_sha256": {
     "hil_common.py": "4b625f554e5f52860c5738c8914c86dfdf22f4f708621d86ec834ab430502b8a",
     "snapshot.py": "031abcd4a5310ba2428340a5bfa1f884c473902e111c290ecbda5921b3996af3",
-    "run_cut.py": "f8d2720eab1cc38fd37e9a98a9e82397cd12ca06c5a572843d6676c23874bf6f"
+    "run_cut.py": "f7cfc2d2e0f6e68d2fd77b2f88f0c82bdd99117efdc1df737e26bec5220310d8"
   },
   "original_snapshot": {
     "status": "PASS",
-    "started_utc": "2026-12-06T11:26:51.648670+00:00",
-    "completed_utc": "2026-12-06T11:29:39.199492+00:00",
+    "started_utc": "2026-12-06T13:27:53.152706+00:00",
+    "completed_utc": "2026-12-06T13:30:41.059895+00:00",
     "usb": {
       "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
       "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
@@ -292,12 +291,26 @@
     }
   },
   "power_cycle": {
-    "watch_armed_utc": "2026-12-06T11:33:46.568171+00:00",
-    "watch_deadline_seconds": 900,
-    "usb_and_uarts_disconnected": false,
-    "observation": "Manual power interruption was not observed before the watcher deadline",
-    "voltage_probe": "NOT_RUN",
-    "reported_error": "Manual power interruption was not observed before the watcher deadline"
+    "watch_armed_utc": "2026-12-06T13:34:46.492371+00:00",
+    "usb_and_both_uarts_absent_utc": "2026-12-06T13:37:26.383819+00:00",
+    "usb_reappeared_utc": "2026-12-06T13:37:32.646760+00:00",
+    "observed_usb_absence_seconds": 6.263,
+    "uarts_ready_utc": "2026-12-06T13:37:34.348516+00:00",
+    "same_probe_and_both_uarts": true,
+    "usb_after": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "operator_statement": {
+      "recorded_utc": "2026-12-06T13:37:40.665641+00:00",
+      "all_board_power_removed": true,
+      "same_usb_reconnected": true,
+      "statement": "모든 전원을 끈 뒤 같은 USB를 다시 연결했어요"
+    },
+    "voltage_probe": "NOT_RUN"
   },
   "trial_copy_checkpoint": {
     "source_start": "0x174000",
@@ -402,7 +415,9 @@
       "declared_bytes": 36864,
       "receipt_magic": "0xffffffff"
     },
-    "trial_confirmation_called": false
+    "trial_confirmation_called": false,
+    "power_cut_trigger": "Operator removed all power during the pause between write chunks.",
+    "initial_staging_preparation": "Host wrote erased bytes only, before any Secure Settings copy."
   },
   "baseline_before_trial": {
     "uart": [
@@ -559,6 +574,207 @@
     "primary_image_ok": "0x1",
     "read_path": "pyOCD AP"
   },
+  "physical_reboot": {
+    "uart_captured_on_usb_reconnect": [
+      {
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS image=baseline"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS EEPROM mirror=1c2cbc7b sample=5b7ae884"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS READY bond_records=1 psa_rng=16"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE ADV loaded_bonds=1 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26 pairing_disabled=1"
+      }
+    ],
+    "ble_uart": [
+      {
+        "uart": "NS",
+        "line": "M36 BLE SECURITY level=4 key_bytes=16 bonded=1 err=0"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE READ_L4 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      }
+    ],
+    "ble": {
+      "gatt_payload": "m36-baseline",
+      "reconnections": 1,
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    },
+    "new_pairing_events": 0,
+    "signed_span_sha256": "846ad2818c1578e5c1b5833cd1446aa64e86ce3dd5a1d1a1029f17aa1e84f19e",
+    "primary_image_ok": "0x1",
+    "read_path": "pyOCD AP",
+    "journal": {
+      "declared_bytes": 36864,
+      "receipt_magic": "0xffffffff"
+    },
+    "rejection_message_captured_in_cold_UART": false,
+    "existing_eeprom_crc_matched_in_cold_uart": true,
+    "checked_before_additional_reset": true
+  },
+  "diagnostic_reset": {
+    "uart": [
+      {
+        "uart": "NS",
+        "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Starting bootloader"
+      },
+      {
+        "uart": "NS",
+        "line": "I: LCS-awareness disabled, skipping LCS check"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Primary image: magic=good, swap_type=0x4, copy_done=0x1, image_ok=0x1"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Secondary image: magic=unset, swap_type=0x1, copy_done=0x3, image_ok=0x3"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Boot source: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Bootloader chainload address offset: 0x1a000"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image version: v2.3.0"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Jumping to the first image slot"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S SAU_BOUNDARIES_OK"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S image=baseline"
+      },
+      {
+        "uart": "S",
+        "line": "M36 S STAGE_REJECTED_PARTIAL prefix_match=1 tail_erased=1 magic_erased=1"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pins have been configured as secure."
+      },
+      {
+        "uart": "S",
+        "line": "[INF] GPIO port: 0x00000000"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000000"
+      },
+      {
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000001"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Built Sun 06 Dec 2026 10:46:55 UTC"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS image=baseline"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS EEPROM mirror=1c2cbc7b sample=5b7ae884"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 NS READY bond_records=1 psa_rng=16"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE ADV loaded_bonds=1 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26 pairing_disabled=1"
+      }
+    ],
+    "eeprom_sample_sha256": "fd953b4081c44c9e49c8e769ee9ba55d706fa25b99a7cc847170587a1ffee83c",
+    "ble_uart": [
+      {
+        "uart": "NS",
+        "line": "M36 BLE SECURITY level=4 key_bytes=16 bonded=1 err=0"
+      },
+      {
+        "uart": "NS",
+        "line": "M36 BLE READ_L4 peer_sha256=10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      }
+    ],
+    "ble": {
+      "gatt_payload": "m36-baseline",
+      "reconnections": 1,
+      "status": "PASS",
+      "bleak": "3.1.0",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    },
+    "new_pairing_events": 0
+  },
   "legacy_restoration": {
     "legacy_uart": [
       "M34 PASS READY",
@@ -572,7 +788,7 @@
     ],
     "before_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
     "after_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
-    "planned_pages_restored": 158,
+    "planned_pages_restored": 157,
     "additional_pages_restored": 0,
     "secure_pages_restored_without_reading": 11,
     "ble_before": {
@@ -697,42 +913,80 @@
     "populated_staging_copy_read_from_host": false
   },
   "status": {
-    "signed_baseline_eeprom_and_existing_ble_bond": "PASS",
-    "unconfirmed_trial_and_incomplete_copy_checkpoint": "PASS",
-    "physical_power_cut_between_copy_chunks": "NOT_RUN",
-    "incomplete_copy_rejected_after_power_cut": "NOT_RUN",
-    "automatic_rollback_to_confirmed_baseline": "NOT_RUN",
-    "original_eeprom_retained_after_power_cut": "NOT_RUN",
-    "original_ble_bond_l4_reconnected_after_power_cut": "NOT_RUN",
-    "legacy_fixture_restored": "PASS"
+    "physical_power_cut_between_copy_chunks": "PASS",
+    "incomplete_copy_invalid": "PASS",
+    "automatic_rollback_to_confirmed_baseline": "PASS",
+    "original_eeprom_retained": "PASS",
+    "original_ble_bond_l4_reconnected": "PASS",
+    "legacy_fixture_restored": "PASS",
+    "power_cut_inside_one_rram_write": "NOT_RUN",
+    "other_cut_points": "NOT_RUN"
   },
-  "attempt_before_final": {
-    "started_utc": "2026-12-06T10:50:25.125722+00:00",
-    "completed_utc": "2026-12-06T11:16:07.548192+00:00",
-    "power_cycle": {
-      "watch_armed_utc": "2026-12-06T10:54:25.561088+00:00",
-      "watch_deadline_seconds": 900,
-      "usb_and_uarts_disconnected": false,
-      "observation": "Manual power interruption was not observed before the watcher deadline",
-      "voltage_probe": "NOT_RUN",
-      "reported_error": "[NU54:E_PROBE_BUSY] probe lock 대기 시간이 초과되었습니다: [probe]",
-      "error_cause": "The probe lock wrapper translated the watcher TimeoutError after the restoration completed. The traceback preserves the original cause."
+  "prior_attempts": [
+    {
+      "started_utc": "2026-12-06T10:50:25.125722+00:00",
+      "completed_utc": "2026-12-06T11:16:07.548192+00:00",
+      "power_cycle": {
+        "watch_armed_utc": "2026-12-06T10:54:25.561088+00:00",
+        "watch_deadline_seconds": 900,
+        "usb_and_uarts_disconnected": false,
+        "observation": "Manual power interruption was not observed before the watcher deadline",
+        "voltage_probe": "NOT_RUN",
+        "reported_error": "[NU54:E_PROBE_BUSY] probe lock 대기 시간이 초과되었습니다: [probe]",
+        "error_cause": "The probe lock wrapper translated the watcher TimeoutError after the restoration completed. The traceback preserves the original cause."
+      },
+      "preflight_retry": {
+        "initial_legacy_uart": "M34 FAIL READY with old image and one bond still reported",
+        "reason": "The preceding test closed BLE with STOP, which clears the legacy READY flag.",
+        "retest": "Guarded reset restored normal READY and verified EEPROM and the existing bond."
+      },
+      "status": {
+        "signed_baseline_eeprom_and_existing_ble_bond": "PASS",
+        "unconfirmed_trial_and_incomplete_copy_checkpoint": "PASS",
+        "physical_power_cut_between_copy_chunks": "NOT_RUN",
+        "incomplete_copy_rejected_after_power_cut": "NOT_RUN",
+        "automatic_rollback_to_confirmed_baseline": "NOT_RUN",
+        "original_eeprom_retained_after_power_cut": "NOT_RUN",
+        "original_ble_bond_l4_reconnected_after_power_cut": "NOT_RUN",
+        "legacy_fixture_restored": "PASS"
+      },
+      "restored_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157"
     },
-    "preflight_retry": {
-      "initial_legacy_uart": "M34 FAIL READY with old image and one bond still reported",
-      "reason": "The preceding test closed BLE with STOP, which clears the legacy READY flag.",
-      "retest": "Guarded reset restored normal READY and verified EEPROM and the existing bond."
-    },
-    "status": {
-      "signed_baseline_eeprom_and_existing_ble_bond": "PASS",
-      "unconfirmed_trial_and_incomplete_copy_checkpoint": "PASS",
-      "physical_power_cut_between_copy_chunks": "NOT_RUN",
-      "incomplete_copy_rejected_after_power_cut": "NOT_RUN",
-      "automatic_rollback_to_confirmed_baseline": "NOT_RUN",
-      "original_eeprom_retained_after_power_cut": "NOT_RUN",
-      "original_ble_bond_l4_reconnected_after_power_cut": "NOT_RUN",
-      "legacy_fixture_restored": "PASS"
-    },
-    "restored_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157"
-  }
+    {
+      "started_utc": "2026-12-06T11:29:41.412967+00:00",
+      "completed_utc": "2026-12-06T11:54:24.958115+00:00",
+      "power_cycle": {
+        "watch_armed_utc": "2026-12-06T11:33:46.568171+00:00",
+        "watch_deadline_seconds": 900,
+        "usb_and_uarts_disconnected": false,
+        "observation": "Manual power interruption was not observed before the watcher deadline",
+        "voltage_probe": "NOT_RUN",
+        "reported_error": "Manual power interruption was not observed before the watcher deadline"
+      },
+      "preflight": {
+        "fresh_snapshot_matched_prior_restored_bytes": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157",
+        "legacy_uart": [
+          "M34 PASS READY",
+          "M34 EEPROM_STORED_LENGTH 1036",
+          "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+          "M34 END",
+          "M34 PASS EEPROM_FRAME_VALID",
+          "M34 PASS EEPROM_PRESERVED",
+          "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+          "M34 END"
+        ]
+      },
+      "status": {
+        "signed_baseline_eeprom_and_existing_ble_bond": "PASS",
+        "unconfirmed_trial_and_incomplete_copy_checkpoint": "PASS",
+        "physical_power_cut_between_copy_chunks": "NOT_RUN",
+        "incomplete_copy_rejected_after_power_cut": "NOT_RUN",
+        "automatic_rollback_to_confirmed_baseline": "NOT_RUN",
+        "original_eeprom_retained_after_power_cut": "NOT_RUN",
+        "original_ble_bond_l4_reconnected_after_power_cut": "NOT_RUN",
+        "legacy_fixture_restored": "PASS"
+      },
+      "restored_sha256": "4c84fe196de93b328908e9ae384ecc42c3b036c503616ff7e4656ca5dabb7157"
+    }
+  ]
 }
