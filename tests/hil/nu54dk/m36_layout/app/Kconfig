@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT
+mainmenu "M36 signed rollback fixture"
+
+config M36_KMU_HIL
+	bool "Exercise the existing M34 AES-GCM test key in slot 128"
+
+source "Kconfig.zephyr"

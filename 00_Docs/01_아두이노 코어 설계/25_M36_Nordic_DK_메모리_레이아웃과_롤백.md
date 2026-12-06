@@ -176,3 +176,19 @@ Zephyr는 `BT_SMP_SC_PAIR_ONLY`, `BT_SIGNING`, `BT_KEYS_OVERWRITE_OLDEST`를 본
 | 리셋으로 롤백한 `2.1.0+0` | `0x01` | SHA-256 일치 | `m36-baseline` |
 
 첫 이미지의 본딩 형식 옵션이 M34와 달라 Zephyr가 시험 본딩을 삭제했다. 보드 안에서 그 레코드를 복원하고 M34의 기존 L4 연결로 확인했다. 다음 시도에서는 SWD 해시 읽기 뒤 Mac이 광고를 찾지 못했다. 최종 시험은 각 부팅의 GATT 검증과 연결 종료를 먼저 수행하고, 그 뒤 SWD로 전체 LittleFS 구간과 실행 이미지를 읽었다. 세 단계의 연결에서 사용한 암호화 키는 16바이트였고 새 페어링은 0건이었다. 최종 복원 후 원래 M34 펌웨어·EEPROM과 같은 본딩의 L4 재연결을 확인했다. [실기 원장과 ELF·HEX 해시](<../04_검증 기록/evidence/m36-nrf54l15dk-littlefs-bond-runtime.json>)
+
+## KMU 슬롯 128의 기존 키로 롤백 확인
+
+기존 `/cpuapp` 경로에서 슬롯 128의 키 정책을 확인한다. 슬롯이 비어 있으면 M34와 같은 보호형 AES-128-GCM 키를 한 번 생성하고, 기기 난수에서 얻은 12바이트 nonce로 16바이트 시험 평문을 암호화한다. 이때 생성한 nonce, 암호문, 16바이트 태그를 새 레이아웃의 기준판과 시험판, 롤백 후 기준판에 같은 입력으로 전달한다. 기존 슬롯에 유효한 키가 있으면 시험용으로 확인할 수 있는 기존 암호문만 사용한다. [M34 슬롯 128 원장](<../04_검증 기록/evidence/m34-standard-kmu-aes-128-runtime.json>) · [Nordic KMU 명세](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/kmu.html)
+
+세 부팅에서 Non-secure 앱이 TF-M PSA를 호출한다. 키의 KMU 위치·영속성·AES 128비트·GCM 권한을 확인한 뒤, 같은 프레임에서 평문 16바이트가 일치해야 한다. 같은 nonce·AAD·암호문을 두고 태그 마지막 바이트의 한 비트만 뒤집었을 때 `PSA_ERROR_INVALID_SIGNATURE`가 반환되고 출력 길이는 0이어야 한다. Non-secure 시험 앱은 키를 만들거나 삭제하는 명령을 제공하지 않는다. [시험 앱](../../tests/hil/nu54dk/m36_layout/app/kmu.c) · [고정 NCS의 KMU 접근 정책](https://github.com/nrfconnect/sdk-nrf/blob/f0b8ad4c737745efc407b294d99fbc2279ea09a1/subsys/nrf_security/src/drivers/cracen/cracenpsa/src/cracen_psa_builtin_key_policy.c)
+
+위 결합 이미지 빌드의 CMake 인자에 `"-DEXTRA_CONF_FILE=$fixture/app/kmu.conf;$fixture/app/kmu_tfm.conf"`를 추가하고 서명 도구에 `--kmu`를 지정한다. `kmu_tfm.conf`는 키 관리와 AEAD Secure 서비스를 활성화한다. 기존 부팅 경로에서 시험 키를 준비하고 정리하는 이미지는 Nordic DK의 `/cpuapp` 대상으로 `kmu.conf`와 `kmu_seed.conf`를 `CONF_FILE`에 지정해 빌드한다. [Secure 서비스 구성](../../tests/hil/nu54dk/m36_layout/app/kmu_tfm.conf)
+
+| Nordic DK 부팅 | MCUboot `image_ok` | 정상 복호화 | 태그 변조 |
+| --- | --- | --- | --- |
+| 기준판 `2.2.0+0` | `0x01` | 16바이트 일치 | `-149`, 출력 길이 0 |
+| 시험판 `2.2.1+0` | `0xff` | 16바이트 일치 | `-149`, 출력 길이 0 |
+| 리셋으로 롤백한 `2.2.0+0` | `0x01` | 16바이트 일치 | `-149`, 출력 길이 0 |
+
+이 DK의 슬롯 128은 시작 시 비어 있었다. 기존 부팅 경로에서 시험 키 하나와 암호문 하나를 만들었다. 첫 UART 시도의 긴 명령은 응답이 없어 한 바이트씩 간격을 두고 전송했다. NCS가 ENCRYPT·DECRYPT 메타데이터에서 WRAP·UNWRAP 플래그도 반환하므로 기존 M34와 같은 권한 마스크를 적용했다. 키와 입력 프레임은 재시험과 세 부팅에서 그대로 사용했다. 모든 시험을 마친 뒤 시험 키를 삭제하고 리셋 후 슬롯이 비었음을 확인했다. 원래 M34 펌웨어와 EEPROM 응답도 복원했다. [KMU 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-kmu-rollback-runtime.json>)

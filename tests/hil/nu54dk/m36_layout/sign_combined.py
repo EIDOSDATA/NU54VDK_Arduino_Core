@@ -36,7 +36,7 @@ def signed_length(data):
     return tlv_start + tlv_size
 
 
-def sign(sdk, build, key, result, trial, fs_ble=False):
+def sign(sdk, build, key, result, trial, fs_ble=False, kmu=False):
     result.mkdir(parents=True, exist_ok=True)
     config = (build / 'zephyr/.config').read_text().splitlines()
     require('CONFIG_SETTINGS_ZMS=y' in config, 'Non-secure fixture must read the existing ZMS format')
@@ -46,6 +46,12 @@ def sign(sdk, build, key, result, trial, fs_ble=False):
                        '# CONFIG_BT_SIGNING is not set', '# CONFIG_BT_KEYS_OVERWRITE_OLDEST is not set',
                        'CONFIG_BT_SMP_APP_PAIRING_ACCEPT=y'):
             require(option in config, f'LittleFS/BLE fixture is missing {option}')
+    if kmu:
+        for option in ('CONFIG_M36_KMU_HIL=y', 'CONFIG_BUILD_WITH_TFM=y',
+                       'CONFIG_TFM_PARTITION_CRYPTO=y', 'CONFIG_PSA_NEED_CRACEN_KMU_DRIVER=y',
+                       'CONFIG_PSA_NEED_CRACEN_GCM_AES=y', 'CONFIG_TFM_CRYPTO_KEY_MODULE_ENABLED=y',
+                       'CONFIG_TFM_CRYPTO_AEAD_MODULE_ENABLED=y'):
+            require(option in config, f'KMU fixture is missing {option}')
     secure, secure_info = read_image(build / 'tfm/bin/tfm_s.hex', 'secure', (0x20000000, 0x20020000))
     nonsecure, ns_info = read_image(build / 'zephyr/zephyr.hex', 'nonsecure', (0x20020000, 0x20040000))
     role = 'trial' if trial else 'baseline'
@@ -58,7 +64,8 @@ def sign(sdk, build, key, result, trial, fs_ble=False):
     payload = result / 'combined-payload.bin'
     payload.write_bytes(bytes(secure.tobinarray(start=PRIMARY['secure'][0], end=nonsecure.maxaddr())))
     tool = [sys.executable, str(sdk / 'bootloader/mcuboot/scripts/imgtool.py')]
-    version = f'2.{int(fs_ble)}.{int(trial)}+0'
+    minor = 2 if kmu else int(fs_ble)
+    version = f'2.{minor}.{int(trial)}+0'
     signed = result / 'combined.signed.bin'
     slot_bytes = size(REGIONS['slot0_partition'])
     command = tool + ['sign', '--key', str(key), '--version', version, '--security-counter', '1',
@@ -100,10 +107,12 @@ def main():
     for name in ('sdk', 'build', 'key', 'result'):
         parser.add_argument(f'--{name}', type=Path, required=True)
     parser.add_argument('--trial', action='store_true')
-    parser.add_argument('--fs-ble', action='store_true')
+    variant = parser.add_mutually_exclusive_group()
+    variant.add_argument('--fs-ble', action='store_true')
+    variant.add_argument('--kmu', action='store_true')
     args = parser.parse_args()
     try:
-        sign(args.sdk, args.build, args.key, args.result, args.trial, args.fs_ble)
+        sign(args.sdk, args.build, args.key, args.result, args.trial, args.fs_ble, args.kmu)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'M36 signing failed: {error}\n')
 
