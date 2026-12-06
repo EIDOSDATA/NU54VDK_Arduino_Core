@@ -8,14 +8,17 @@
 #include <zephyr/bluetooth/conn.h>
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/devicetree.h>
+#include <zephyr/settings/settings.h>
+#include <zephyr/sys/printk.h>
+#ifdef CONFIG_FILE_SYSTEM_LITTLEFS
 #include <zephyr/fs/fs.h>
 #include <zephyr/fs/littlefs.h>
-#include <zephyr/settings/settings.h>
 #include <zephyr/storage/flash_map.h>
-#include <zephyr/sys/printk.h>
+#endif
 
 #define SERVICE_UUID BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156801)
 #define CHAR_UUID BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156802)
+#ifdef CONFIG_FILE_SYSTEM_LITTLEFS
 #define FIXTURE_PATH "/m36/retained.bin"
 #define FIXTURE_BYTES 4321U
 
@@ -27,6 +30,7 @@ static struct fs_mount_t fixture_mount = {
     .mnt_point = "/m36",
     .flags = FS_MOUNT_FLAG_NO_FORMAT | FS_MOUNT_FLAG_READ_ONLY,
 };
+#endif
 
 static struct bt_uuid_128 service_uuid = BT_UUID_INIT_128(SERVICE_UUID);
 static struct bt_uuid_128 char_uuid = BT_UUID_INIT_128(CHAR_UUID);
@@ -45,6 +49,7 @@ static void to_hex(const uint8_t digest[32], char hex[65])
     hex[64] = '\0';
 }
 
+#ifdef CONFIG_FILE_SYSTEM_LITTLEFS
 static int verify_file(void)
 {
     struct fs_file_t file;
@@ -98,6 +103,7 @@ static int verify_file(void)
     printk("M36 LFS bytes=%u sha256=%s readonly=1 no_format=1\n", (unsigned int)bytes, hex);
     return 0;
 }
+#endif
 
 static void remember_bond(const struct bt_bond_info *info, void *context)
 {
@@ -195,17 +201,20 @@ static int block_settings_write(struct settings_store *store, const char *name, 
 static const struct settings_store_itf read_only_settings = {.csi_save = block_settings_write};
 static struct settings_store settings_sink = {.cs_itf = &read_only_settings};
 
-int m36_verify_fs_and_start_ble(void)
+int m36_start_bond_check(void)
 {
     const struct bt_data ad[] = {
         BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
         BT_DATA_BYTES(BT_DATA_UUID128_ALL, SERVICE_UUID),
     };
-    int status = verify_file();
+    int status = 0;
+#ifdef CONFIG_FILE_SYSTEM_LITTLEFS
+    status = verify_file();
     if (status != 0)
     {
         return status;
     }
+#endif
     /* 본딩이나 GATT 캐시 처리 중에도 ZMS의 기존 키와 메타데이터를 그대로 둡니다. */
     settings_dst_register(&settings_sink);
     status = bt_enable(NULL);

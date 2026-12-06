@@ -156,7 +156,7 @@ done
 
 파일 보존에는 LittleFS의 Nordic DK 기본 블록 구성으로 만든 32 KiB 볼륨을 사용한다. `seed_littlefs.c`가 만든 4,321바이트 `retained.bin`을 빈 시험 파티션에 먼저 배치한다. 기준판·시험판·롤백 후 기준판은 `READ_ONLY | NO_FORMAT`으로 마운트하고 파일 길이와 SHA-256을 UART에 출력한다. 각 부팅에서 이미지 바깥에 있는 32 KiB 파티션 전체의 해시도 대조한다. 시험 종료 후 시험 전 파티션의 바이트를 복원한다. [파일 생성기](../../tests/hil/nu54dk/m36_layout/seed_littlefs.c) · [시험용 저장소·BLE 앱](../../tests/hil/nu54dk/m36_layout/app/fs_ble.c)
 
-같은 SDK의 LittleFS를 사용해 호스트에서 시험 볼륨을 만든다. 위 빌드에서 `west`의 CMake 인자에 `"-DEXTRA_CONF_FILE=$fixture/app/fs_ble.conf"`를 추가하고, `sign_combined.py`에 `--fs-ble`을 지정하면 기준판 `2.1.0+0`과 시험판 `2.1.1+0`이 생성된다.
+같은 SDK의 LittleFS를 사용해 호스트에서 시험 볼륨을 만든다. 위 빌드에서 `west`의 CMake 인자에 `"-DEXTRA_CONF_FILE=$fixture/app/ble.conf;$fixture/app/fs_ble.conf"`를 추가하고, `sign_combined.py`에 `--fs-ble`을 지정하면 기준판 `2.1.0+0`과 시험판 `2.1.1+0`이 생성된다.
 
 ```sh
 lfs="$PWD/modules/fs/littlefs"
@@ -165,7 +165,7 @@ cc -std=c11 -DLFS_NO_ASSERT -I "$lfs" "$fixture/seed_littlefs.c" \
 "$scratch/seed-lfs" > "$scratch/littlefs.img"
 ```
 
-BLE 시험에서는 M34에서 이미 본딩한 같은 Mac과 Nordic DK를 사용한다. 앱이 기존 Settings/ZMS에서 본딩을 불러온 뒤 새 페어링을 거부한다. Mac은 이미 알고 있는 장치 식별자로 연결해 `fc93a761-cafd-480f-b6a7-8e4843156802` 특성을 읽는다. DK가 기존 peer의 해시와 16바이트 키의 보안 레벨 L4를 함께 확인해야 읽기가 성공한다. 읽기 값인 `m36-baseline` 또는 `m36-trial`을 실행 중인 서명 이미지와 대조한다. 각 부팅에서 연결을 별도로 열고 닫는다. [시험 Kconfig](../../tests/hil/nu54dk/m36_layout/app/fs_ble.conf)
+BLE 시험에서는 M34에서 이미 본딩한 같은 Mac과 Nordic DK를 사용한다. 앱이 기존 Settings/ZMS에서 본딩을 불러온 뒤 새 페어링을 거부한다. Mac은 이미 알고 있는 장치 식별자로 연결해 `fc93a761-cafd-480f-b6a7-8e4843156802` 특성을 읽는다. DK가 기존 peer의 해시와 16바이트 키의 보안 레벨 L4를 함께 확인해야 읽기가 성공한다. 읽기 값인 `m36-baseline` 또는 `m36-trial`을 실행 중인 서명 이미지와 대조한다. 각 부팅에서 연결을 별도로 열고 닫는다. [BLE 시험 설정](../../tests/hil/nu54dk/m36_layout/app/ble.conf)
 
 Zephyr는 `BT_SMP_SC_PAIR_ONLY`, `BT_SIGNING`, `BT_KEYS_OVERWRITE_OLDEST`를 본딩 레코드의 형식에 기록한다. 시험 이미지의 해당 옵션을 M34와 같게 유지하고 서명 전에 확인한다. 연결 보안은 GATT와 연결 콜백에서 L4로 요구한다. 시험 앱은 Settings 쓰기 대상을 읽기 전용으로 두어 본딩 처리와 GATT 캐시가 원본을 수정하지 못하게 한다. [고정 Zephyr 본딩 저장 구현](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/subsys/bluetooth/host/keys.c)
 
@@ -200,3 +200,11 @@ Nordic DK의 기존 M34 `secure_ble_dfu` `1.0.1+1`이 확정 상태이고 대기
 새 MCUboot와 결합 이미지 `2.2.0+0`의 맨 앞 두 섹터 `[0x01A000, 0x01C000)`를 기록하고 읽어 확인했다. 첫 섹터에는 헤더, 두 번째 섹터에는 Secure 이미지의 시작이 들어 있다. 나머지 서명 이미지와 slot 0 확정 trailer는 기록하지 않았다. 이 지점에서 USB와 다른 보드 전원을 모두 차단했다. 호스트는 J-Link USB 장치와 같은 VCOM1이 사라졌다가 다시 나타난 것을 관찰했다. 재인가 뒤 불완전한 배치를 읽어 확인했고, 진단 리셋에서 MCUboot가 `Unable to find bootable image`를 출력했다. [MCUboot 이미지 검증](https://docs.mcuboot.com/design.html)
 
 재연결한 동일 J-Link에서 시험 중 바뀐 섹터에 원본을 기록했다. 복원 범위 전체의 SHA-256이 시험 전과 일치했다. M34 `1.0.1+1`가 확정 상태로 다시 부팅했고, EEPROM의 기존 32바이트 시험값과 1 KiB 미러 CRC `1c2cbc7b`가 일치했다. 같은 Mac 본딩으로 다시 페어링하지 않고 L4 암호화 연결을 열어 SMP 읽기가 성공했다. 이 시험의 전원 차단 지점은 부트로더와 일부 이미지 기록을 마친 경계다. 저장소 사본 기록 중, 개별 섹터 기록 중, swap 중과 확정 시점의 전원 차단은 후속 범위다. [전원 차단과 복원 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json>)
+
+## Settings/ZMS 사본 기록 중 전원 차단
+
+결합 이미지의 기준판 `2.3.0+0`과 시험판 `2.3.1+0`은 `app/ble.conf`로 기존 L4 본딩을 읽는다. 기준판의 TF-M은 기존 절차로 준비하고, 시험판만 `prepare_tfm.py --trial --stage-cut`으로 준비한다. 위 서명 절차에서 두 빌드에 `--settings-cut`을 적용하며 시험판에만 `--trial`을 추가한다. [시험 이미지 준비](../../tests/hil/nu54dk/m36_layout/prepare_tfm.py) · [Secure 계측 코드](../../tests/hil/nu54dk/m36_layout/secure_stage.h)
+
+미확정 시험판의 Secure 코드가 36 KiB 원본의 길이와 CRC를 저널에 먼저 기록하고 사본의 첫 4 KiB를 쓴다. 다음 쓰기 전에 멈춘다. 대기 진입 전 Secure 안에서 첫 4 KiB가 원본과 같고, 나머지 32 KiB와 저널 유효 표식이 지워진 상태인지 확인했다. SWD에서는 시험판과 `image_ok=0xff`, 저널 길이와 유효 표식 값 `0xffffffff`만 확인했다. [Nordic RRAM 쓰기 동작](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/rramc.html-rram_write)
+
+시험판이 멈춘 뒤 15분 동안 USB와 두 UART의 연결을 감시했다. 분리가 관측되지 않아 재인가 후 롤백, 불완전 사본 거부, EEPROM 유지 및 기존 L4 본딩 재연결은 `NOT_RUN`이다. 원래 M34 이미지를 복원한 후 복원 범위의 해시, EEPROM, 기존 BLE 본딩을 재확인했다. [사본 기록 중 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json>)

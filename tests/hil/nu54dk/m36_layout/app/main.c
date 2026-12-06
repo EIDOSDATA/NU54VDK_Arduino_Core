@@ -18,8 +18,8 @@
 
 static uint8_t eeprom[EEPROM_HEADER_BYTES + EEPROM_PAYLOAD_BYTES];
 
-#if defined(CONFIG_BT) && defined(CONFIG_FILE_SYSTEM_LITTLEFS)
-int m36_verify_fs_and_start_ble(void);
+#ifdef CONFIG_BT
+int m36_start_bond_check(void);
 #endif
 #ifdef CONFIG_M36_KMU_HIL
 void m36_kmu_console(void);
@@ -89,8 +89,8 @@ int main(void)
 #ifdef CONFIG_M36_KMU_HIL
     m36_kmu_console();
 #endif
-#if defined(CONFIG_BT) && defined(CONFIG_FILE_SYSTEM_LITTLEFS)
-    status = m36_verify_fs_and_start_ble();
+#ifdef CONFIG_BT
+    status = m36_start_bond_check();
     if (status != 0)
     {
         printk("M36 NS FAIL fs_ble=%d\n", status);

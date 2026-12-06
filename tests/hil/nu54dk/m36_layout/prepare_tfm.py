@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 import shutil
 
-from validate_layout import PRIMARY, REGIONS, STAGING, size
+from validate_layout import PRIMARY, REGIONS, SECTOR, STAGING, size
 
 
 PLATFORM = Path('platform/ext/target/nordic_nrf')
@@ -61,8 +61,10 @@ def region_overlay(trial):
 ''' + nodes + '    };\n};\n'
 
 
-def prepare(sdk, scratch, trial):
+def prepare(sdk, scratch, trial, stage_cut=False):
     source = sdk / 'modules/tee/tf-m/trusted-firmware-m'
+    if stage_cut and not trial:
+        raise ValueError('the stage-cut checkpoint requires an unconfirmed trial image')
     if scratch.is_relative_to(sdk):
         raise ValueError('scratch must be outside the SDK')
     for file, digest in PINNED.items():
@@ -73,6 +75,8 @@ def prepare(sdk, scratch, trial):
     shutil.copytree(source, module, ignore=shutil.ignore_patterns('.git'))
     addresses = {
         'M36_TRIAL': int(trial),
+        'M36_STAGE_CUT': int(stage_cut),
+        'M36_STAGE_PREFIX_BYTES': SECTOR,
         'M36_SETTINGS_START': REGIONS['storage_partition'][0],
         'M36_SETTINGS_SIZE': size(REGIONS['storage_partition']),
         'M36_SETTINGS_COPY': STAGING['settings_copy'][0],
@@ -160,9 +164,10 @@ def main():
     parser.add_argument('sdk', type=Path)
     parser.add_argument('scratch', type=Path)
     parser.add_argument('--trial', action='store_true')
+    parser.add_argument('--stage-cut', action='store_true')
     args = parser.parse_args()
     try:
-        prepare(args.sdk.resolve(), args.scratch.resolve(), args.trial)
+        prepare(args.sdk.resolve(), args.scratch.resolve(), args.trial, args.stage_cut)
     except (ValueError, OSError) as error:
         parser.exit(1, f'M36 TF-M source preparation failed: {error}\n')
 

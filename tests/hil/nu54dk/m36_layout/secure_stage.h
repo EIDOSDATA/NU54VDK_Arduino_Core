@@ -44,6 +44,35 @@ static bool m36_stage_matches(uint32_t journal)
            memcmp(old, copy, M36_SETTINGS_SIZE) == 0;
 }
 
+#if M36_STAGE_CUT || !M36_TRIAL
+static bool m36_erased(const uint8_t *data, uint32_t bytes)
+{
+    for (uint32_t i = 0; i < bytes; ++i)
+    {
+        if (data[i] != UINT8_MAX)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+/** @brief 유효 표식이 없는 스테이징에서 기록된 앞 구간과 빈 나머지를 확인합니다. */
+static bool m36_stage_partial(uint32_t journal)
+{
+    const struct m36_receipt *entry = (const void *)journal;
+    const uint8_t *old = (const void *)M36_SETTINGS_START;
+    const uint8_t *copy = (const void *)M36_SETTINGS_COPY;
+
+    return entry->magic == UINT32_MAX && entry->bytes == M36_SETTINGS_SIZE &&
+           entry->crc == m36_crc(old, M36_SETTINGS_SIZE) &&
+           !m36_erased(copy, M36_STAGE_PREFIX_BYTES) &&
+           memcmp(old, copy, M36_STAGE_PREFIX_BYTES) == 0 &&
+           m36_erased(copy + M36_STAGE_PREFIX_BYTES, M36_SETTINGS_SIZE - M36_STAGE_PREFIX_BYTES) &&
+           memcmp(old, copy, M36_SETTINGS_SIZE) != 0;
+}
+#endif
+
 #if M36_TRIAL
 static void m36_write_words(uint32_t address, const void *data, uint32_t words)
 {
@@ -68,12 +97,30 @@ static bool m36_stage_copy(void)
     const uint8_t *old = (const void *)M36_SETTINGS_START;
     const uint8_t *copy = (const void *)M36_SETTINGS_COPY;
     uint32_t metadata[] = {M36_SETTINGS_SIZE, m36_crc(old, M36_SETTINGS_SIZE)};
-    uint32_t magic = M36_RECEIPT_MAGIC;
 
     if (entry->magic != UINT32_MAX)
     {
         return false;
     }
+#if M36_STAGE_CUT
+    /* 사본 기록 사이에 전원을 차단할 수 있도록 유효 표식 전의 상태를 유지합니다. */
+    if (!m36_erased(copy, M36_SETTINGS_SIZE))
+    {
+        return false;
+    }
+    m36_write_words(journal, metadata, 2U);
+    m36_write_words(M36_SETTINGS_COPY, old, M36_STAGE_PREFIX_BYTES / 4U);
+    if (!m36_stage_partial(journal))
+    {
+        return false;
+    }
+    M36_LOG("M36 S STAGE_CUT_READY prefix_match=1 tail_erased=1 magic_erased=1");
+    for (;;)
+    {
+        __asm__ volatile("wfe");
+    }
+#else
+    uint32_t magic = M36_RECEIPT_MAGIC;
     m36_write_words(M36_SETTINGS_COPY, old, M36_SETTINGS_SIZE / 4U);
     if (memcmp(old, copy, M36_SETTINGS_SIZE) != 0)
     {
@@ -82,6 +129,7 @@ static bool m36_stage_copy(void)
     m36_write_words(journal, metadata, 2U);
     m36_write_words(journal + 8U, &magic, 1U);
     return m36_stage_matches(journal);
+#endif
 }
 #endif
 
@@ -110,6 +158,10 @@ static enum tfm_hal_status_t m36_observe_stage(void)
     if (m36_stage_matches(M36_JOURNAL_A) || m36_stage_matches(M36_JOURNAL_B))
     {
         M36_LOG("M36 S STAGE_RETAINED");
+    }
+    else if (m36_stage_partial(M36_JOURNAL_A) || m36_stage_partial(M36_JOURNAL_B))
+    {
+        M36_LOG("M36 S STAGE_REJECTED_PARTIAL prefix_match=1 tail_erased=1 magic_erased=1");
     }
     else
     {
