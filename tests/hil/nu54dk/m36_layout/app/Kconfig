@@ -8,4 +8,8 @@ config M36_CONFIRM_HIL
 	bool "Request Secure confirmation after the M36 trial boots"
 	depends on TRUSTED_EXECUTION_NONSECURE && TFM_PARTITION_PLATFORM
 
+config M36_BLE_UPDATE
+	bool "Exercise authenticated BLE staging for the M36 bootloader"
+	depends on BT && TRUSTED_EXECUTION_NONSECURE && TFM_PARTITION_PLATFORM
+
 source "Kconfig.zephyr"

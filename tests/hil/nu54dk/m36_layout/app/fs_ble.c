@@ -10,6 +10,13 @@
 #include <zephyr/devicetree.h>
 #include <zephyr/settings/settings.h>
 #include <zephyr/sys/printk.h>
+#ifdef CONFIG_M36_BLE_UPDATE
+#include <tfm_platform_api.h>
+#include <zephyr/kernel.h>
+#include <zephyr/sys/byteorder.h>
+#include <zephyr/sys/reboot.h>
+#include "../ble_update_request.h"
+#endif
 #ifdef CONFIG_FILE_SYSTEM_LITTLEFS
 #include <zephyr/fs/fs.h>
 #include <zephyr/fs/littlefs.h>
@@ -18,6 +25,10 @@
 
 #define SERVICE_UUID BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156801)
 #define CHAR_UUID BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156802)
+#ifdef CONFIG_M36_BLE_UPDATE
+#define UPDATE_SERVICE_UUID BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156811)
+#define UPDATE_CHAR_UUID BT_UUID_128_ENCODE(0xfc93a761, 0xcafd, 0x480f, 0xb6a7, 0x8e4843156812)
+#endif
 #ifdef CONFIG_FILE_SYSTEM_LITTLEFS
 #define FIXTURE_PATH "/m36/retained.bin"
 #define FIXTURE_BYTES 4321U
@@ -135,6 +146,12 @@ static bool bonded_peer(struct bt_conn *conn)
     return bt_addr_le_eq(peer, &saved_peer) && bt_le_bond_exists(BT_ID_DEFAULT, peer);
 }
 
+static bool bonded_l4(struct bt_conn *conn)
+{
+    return bt_conn_get_security(conn) == BT_SECURITY_L4 && bt_conn_enc_key_size(conn) == 16 &&
+           bonded_peer(conn);
+}
+
 static enum bt_security_err deny_pairing(struct bt_conn *conn,
                                          const struct bt_conn_pairing_feat *const features)
 {
@@ -145,6 +162,27 @@ static enum bt_security_err deny_pairing(struct bt_conn *conn,
 }
 
 static const struct bt_conn_auth_cb auth = {.pairing_accept = deny_pairing};
+
+static int start_advertising(void);
+
+#ifdef CONFIG_M36_BLE_UPDATE
+static void advertise_again(struct k_work *work)
+{
+    ARG_UNUSED(work);
+    const int status = start_advertising();
+    if (status != 0 && status != -EALREADY)
+    {
+        printk("M36 BLE UPDATE_ADV_RESTART status=%d\n", status);
+    }
+}
+
+K_WORK_DEFINE(advertise_again_work, advertise_again);
+
+static void recycled(void)
+{
+    k_work_submit(&advertise_again_work);
+}
+#endif
 
 static void connected(struct bt_conn *conn, uint8_t err)
 {
@@ -164,7 +202,13 @@ static void security_changed(struct bt_conn *conn, bt_security_t level, enum bt_
            bt_conn_enc_key_size(conn), bonded_peer(conn), (unsigned int)err);
 }
 
-BT_CONN_CB_DEFINE(bond_callbacks) = {.connected = connected, .security_changed = security_changed};
+BT_CONN_CB_DEFINE(bond_callbacks) = {
+    .connected = connected,
+    .security_changed = security_changed,
+#ifdef CONFIG_M36_BLE_UPDATE
+    .recycled = recycled,
+#endif
+};
 
 static ssize_t read_marker(struct bt_conn *conn, const struct bt_gatt_attr *attr, void *buf,
                            uint16_t len, uint16_t offset)
@@ -174,8 +218,7 @@ static ssize_t read_marker(struct bt_conn *conn, const struct bt_gatt_attr *attr
 #else
     const char marker[] = "m36-baseline";
 #endif
-    if (bt_conn_get_security(conn) != BT_SECURITY_L4 || bt_conn_enc_key_size(conn) != 16 ||
-        !bonded_peer(conn))
+    if (!bonded_l4(conn))
     {
         return BT_GATT_ERR(BT_ATT_ERR_AUTHENTICATION);
     }
@@ -187,6 +230,53 @@ BT_GATT_SERVICE_DEFINE(bond_service, BT_GATT_PRIMARY_SERVICE(&service_uuid.uuid)
                        BT_GATT_CHARACTERISTIC(&char_uuid.uuid, BT_GATT_CHRC_READ,
                                               BT_GATT_PERM_READ_AUTHEN | BT_GATT_PERM_READ_LESC,
                                               read_marker, NULL, NULL));
+
+#ifdef CONFIG_M36_BLE_UPDATE
+static struct bt_uuid_128 update_service_uuid = BT_UUID_INIT_128(UPDATE_SERVICE_UUID);
+static struct bt_uuid_128 update_char_uuid = BT_UUID_INIT_128(UPDATE_CHAR_UUID);
+
+static void update_reboot(struct k_work *work)
+{
+    ARG_UNUSED(work);
+    sys_reboot(SYS_REBOOT_COLD);
+}
+
+K_WORK_DELAYABLE_DEFINE(update_reboot_work, update_reboot);
+
+static ssize_t write_update(struct bt_conn *conn, const struct bt_gatt_attr *attr,
+                            const void *buf, uint16_t len, uint16_t offset, uint8_t flags)
+{
+    ARG_UNUSED(attr);
+    if (!bonded_l4(conn))
+    {
+        return BT_GATT_ERR(BT_ATT_ERR_AUTHENTICATION);
+    }
+    if (offset != 0U || flags != 0U || len < M36_BLE_UPDATE_HEADER_BYTES ||
+        len > M36_BLE_UPDATE_HEADER_BYTES + M36_BLE_UPDATE_CHUNK_BYTES)
+    {
+        return BT_GATT_ERR(BT_ATT_ERR_INVALID_ATTRIBUTE_LEN);
+    }
+    const uint8_t *packet = buf;
+    if (sys_get_le32(packet) == M36_BLE_UPDATE_REBOOT)
+    {
+        if (len != M36_BLE_UPDATE_HEADER_BYTES || sys_get_le32(packet + 4) != 0U)
+        {
+            return BT_GATT_ERR(BT_ATT_ERR_INVALID_ATTRIBUTE_LEN);
+        }
+        printk("M36 BLE UPDATE_REBOOT\n");
+        k_work_reschedule(&update_reboot_work, K_MSEC(500));
+        return len;
+    }
+    psa_invec data = {.base = packet, .len = len};
+    const enum tfm_platform_err_t status = tfm_platform_ioctl(M36_HIL_BLE_UPDATE_REQUEST, &data, NULL);
+    return status == TFM_PLATFORM_ERR_SUCCESS ? len : BT_GATT_ERR(BT_ATT_ERR_UNLIKELY);
+}
+
+BT_GATT_SERVICE_DEFINE(update_service, BT_GATT_PRIMARY_SERVICE(&update_service_uuid.uuid),
+                       BT_GATT_CHARACTERISTIC(&update_char_uuid.uuid, BT_GATT_CHRC_WRITE,
+                                              BT_GATT_PERM_WRITE_AUTHEN | BT_GATT_PERM_WRITE_LESC,
+                                              NULL, write_update, NULL));
+#endif
 
 static int block_settings_write(struct settings_store *store, const char *name, const char *value,
                                 size_t size)
@@ -201,12 +291,29 @@ static int block_settings_write(struct settings_store *store, const char *name, 
 static const struct settings_store_itf read_only_settings = {.csi_save = block_settings_write};
 static struct settings_store settings_sink = {.cs_itf = &read_only_settings};
 
-int m36_start_bond_check(void)
+static int start_advertising(void)
 {
     const struct bt_data ad[] = {
         BT_DATA_BYTES(BT_DATA_FLAGS, (BT_LE_AD_GENERAL | BT_LE_AD_NO_BREDR)),
+#ifdef CONFIG_M36_BLE_UPDATE
+        BT_DATA_BYTES(BT_DATA_UUID128_ALL, UPDATE_SERVICE_UUID),
+#else
         BT_DATA_BYTES(BT_DATA_UUID128_ALL, SERVICE_UUID),
+#endif
     };
+    const int status = bt_le_adv_start(BT_LE_ADV_CONN_FAST_1, ad, ARRAY_SIZE(ad), NULL, 0);
+    if (status == 0)
+    {
+#ifdef CONFIG_M36_BLE_UPDATE
+        printk("M36 BLE UPDATE_ADVERTISING\n");
+#endif
+        printk("M36 BLE ADV loaded_bonds=%u peer_sha256=%s pairing_disabled=1\n", saved_bonds, peer_hash);
+    }
+    return status;
+}
+
+int m36_start_bond_check(void)
+{
     int status = 0;
 #ifdef CONFIG_FILE_SYSTEM_LITTLEFS
     status = verify_file();
@@ -235,11 +342,7 @@ int m36_start_bond_check(void)
     status = bt_conn_auth_cb_register(&auth);
     if (status == 0)
     {
-        status = bt_le_adv_start(BT_LE_ADV_CONN_FAST_1, ad, ARRAY_SIZE(ad), NULL, 0);
-    }
-    if (status == 0)
-    {
-        printk("M36 BLE ADV loaded_bonds=%u peer_sha256=%s pairing_disabled=1\n", saved_bonds, peer_hash);
+        status = start_advertising();
     }
     return status;
 }

@@ -47,4 +47,5 @@ NCS 3.4.2와 Nordic nRF54L15 DK 한 대의 검증 범위에서 M34를 완료했�
 7. **Settings/ZMS 유효 표식 기록 직후 전원 차단 실기 통과.** 36 KiB 사본 전체와 유효 표식을 쓴 뒤 Nordic DK의 전원을 끊었다. 재인가 후 기준판으로 자동 롤백했고, 완전한 사본 인식과 기존 EEPROM 및 BLE L4 본딩 유지를 확인했다. [유효 표식 기록 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-settings-validity-power-loss-runtime.json>)
 8. **MCUboot offset swap 중 전원 차단 실기 통과.** 섹터 8의 첫 복사와 상태 기록을 마친 뒤 전원을 끊었다. MCUboot가 재인가 후 기록된 다음 단계부터 swap을 재개해 서명 시험판을 부팅했고, 기존 EEPROM과 BLE L4 본딩이 유지됐다. [MCUboot swap 전원 차단 원장](<04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-swap-power-loss-runtime.json>)
 9. **MCUboot 시험판 부팅 확정 직후 전원 차단 실기 통과.** 시험 부팅 중 Secure 시험 서비스가 기본 슬롯의 확정 표식을 기록한 뒤 전원을 끊었다. 재인가 후 같은 확정 이미지가 부팅했고 기존 EEPROM과 BLE L4 본딩이 유지됐다. [부팅 확정 전원 차단 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-confirm-power-loss-runtime.json>)
-10. **후속 실기.** 지원 구성에 필요한 저장소 사본·swap의 다른 경계와 전원 차단, 키 재배정이 필요한 구성과 전송별 서명 거부·중단 복구를 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)
+10. **새 TF-M 레이아웃의 BLE 서명 업데이트 실기 통과.** 기존 L4 본딩의 실기 GATT로 서명 변조본 거부, 16 KiB 수신 후 연결 중단, 오프셋 0부터 정상 이미지 재전송과 시험 부팅을 확인했다. EEPROM과 기존 BLE 본딩이 유지됐다. [BLE 서명 업데이트 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-ble-signed-update-runtime.json>)
+11. **후속 실기.** 지원 구성에 필요한 저장소 사본·swap의 다른 경계와 전원 차단, 키 재배정이 필요한 구성과 전송별 서명 거부·중단 복구를 검증한다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#11-v080-제품선--m34m37-securityupdate>)

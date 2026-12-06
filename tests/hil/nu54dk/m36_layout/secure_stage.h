@@ -9,9 +9,11 @@
 #include "m36_addresses.h"
 #include "uart_stdout.h"
 
-#if M36_CONFIRM_CUT
+#if M36_CONFIRM_CUT || M36_BLE_UPDATE
 #include "tfm_platform_api.h"
 #include "tfm_platform_hal_ioctl.h"
+#endif
+#if M36_CONFIRM_CUT
 #include "confirm_request.h"
 #endif
 
@@ -84,7 +86,7 @@ static bool m36_stage_partial(uint32_t journal)
 }
 #endif
 
-#if M36_TRIAL
+#if M36_TRIAL || M36_BLE_UPDATE
 static void m36_write_words(uint32_t address, const void *data, uint32_t words)
 {
     nrf_rramc_config_t saved;
@@ -95,7 +97,13 @@ static void m36_write_words(uint32_t address, const void *data, uint32_t words)
     nrfx_rramc_words_write(address, data, words);
     nrf_rramc_config_set(NRF_RRAMC_S, &saved);
 }
+#endif
 
+#if M36_BLE_UPDATE
+#include "secure_ble_update.h"
+#endif
+
+#if M36_TRIAL
 static bool m36_stage_copy(void)
 {
     if (m36_stage_matches(M36_JOURNAL_A) || m36_stage_matches(M36_JOURNAL_B))

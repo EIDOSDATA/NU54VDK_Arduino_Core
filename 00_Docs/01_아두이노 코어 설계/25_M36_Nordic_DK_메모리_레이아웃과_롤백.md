@@ -240,3 +240,13 @@ NCS 3.4.2의 MCUboot를 `python3 "$fixture/prepare_mcuboot_swap_cut.py" "$PWD" "
 시험판이 부팅한 뒤 기존 EEPROM과 L4 본딩을 읽고, J-Link로 기본 슬롯 서명 범위와 `copy_done=0x01`, `image_ok=0xff`를 확인했다. UART 요청과 코어를 멈춘 상태에서 읽은 첫 RAM 요청에서는 확정 응답을 얻지 못해 각각 원상복원했다. 최종 재시험에서는 코어를 실행 상태로 유지하며 J-Link로 ELF에서 확인한 Non-secure RAM의 시험용 변수 한 워드만 설정했다. 그 값을 받은 시험판이 Secure 확정 서비스를 호출했다. Secure 서비스는 시험 swap의 완료 상태를 확인하고 기본 슬롯의 `image_ok`를 `0x01`로 기록한 뒤 다시 읽었다. SWD에서 8 KiB trailer를 확정 전후로 비교해 해당 1바이트만 바뀐 것을 확인하고 DK의 전원을 모두 차단했다. [MCUboot 이미지 trailer](https://docs.mcuboot.com/design.html#image-trailer)
 
 재인가 후 추가 리셋이나 확정 요청 전에 같은 `2.6.1+0` 시험판이 부팅했다. 기본 슬롯 서명 범위, 확정 trailer 전체, 보조 슬롯 기준판 헤더의 SHA-256이 차단 전과 일치했다. 기존 EEPROM의 1 KiB 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 같았고, 다시 페어링하지 않고 L4 암호화 GATT를 읽었다. 시험 후 원래 M34 펌웨어와 복원 범위의 SHA-256, EEPROM 및 기존 BLE 본딩을 재확인했다. [부팅 확정 전원 차단 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-mcuboot-confirm-power-loss-runtime.json>)
+
+## 새 TF-M 레이아웃의 BLE 서명 업데이트
+
+NCS 3.4.2의 offset swap MCUboot를 사용했다. 기준판 `2.7.0+0`은 `prepare_tfm.py --ble-update`로 준비하고 `app/ble.conf`와 `app/ble_update.conf`를 적용한다. 시험판 `2.7.1+0`은 `prepare_tfm.py --trial`과 `app/ble.conf`를 사용한다. 두 이미지는 `sign_combined.py --ble-update`로 서명하고 시험판에 `--trial`을 추가한다. [BLE 실기 설정](../../tests/hil/nu54dk/m36_layout/app/ble_update.conf)
+
+기준판의 실기 GATT는 기존 Mac 본딩의 L4·16바이트 암호화 연결에서 업데이트를 받는다. Secure 서비스는 offset swap의 보조 슬롯 둘째 섹터부터 순서대로 기록하고, 선언된 데이터를 모두 받은 뒤에 시험 부팅 표식을 쓴다. 호스트 실기 클라이언트는 각 블록의 쓰기 응답을 기다린다. [실기 BLE 클라이언트](../../tests/hil/nu54dk/m36_layout/ble_update_client.py) · [MCUboot offset swap 배치](https://docs.mcuboot.com/design.html#swap-using-offset-without-using-scratch)
+
+ECDSA 서명 TLV의 한 바이트만 바꾼 이미지를 BLE로 전송했다. 보조 슬롯에서 전송한 바이트의 SHA-256을 확인한 뒤 BLE로 재부팅을 요청했다. MCUboot가 보조 슬롯 이미지를 거부했고, 같은 확정 기준판이 부팅했다.
+
+정상 이미지의 첫 16 KiB를 전송한 뒤 Mac에서 BLE 연결을 끊었다. 보조 슬롯에 같은 앞부분과 지워진 시험 부팅 표식이 남았다. 같은 본딩으로 다시 연결해 오프셋 0부터 전송했고, 재부팅 후 서명 시험판의 기본 슬롯 SHA-256이 일치했다. EEPROM의 1 KiB 미러 CRC `1c2cbc7b`와 32바이트 시험 구간 CRC `5b7ae884`가 유지됐고, 새 페어링 없이 L4 암호화 GATT를 읽었다. 시험 뒤 원래 M34 펌웨어, EEPROM, 기존 BLE 본딩을 복원 확인했다. [BLE 서명 업데이트 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-ble-signed-update-runtime.json>)
