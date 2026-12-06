@@ -38,13 +38,14 @@ def signed_length(data):
 
 def sign(sdk, build, key, result, trial, fs_ble=False, kmu=False,
          settings_cut=False, settings_valid_cut=False, swap_cut=False, confirm_cut=False,
-         ble_update=False, uart_update=False):
+         ble_update=False, uart_update=False, external_update=False):
     result.mkdir(parents=True, exist_ok=True)
     config = (build / 'zephyr/.config').read_text().splitlines()
     require('CONFIG_SETTINGS_ZMS=y' in config, 'Non-secure fixture must read the existing ZMS format')
     if fs_ble:
         require('CONFIG_FILE_SYSTEM_LITTLEFS=y' in config, 'LittleFS fixture is missing its filesystem')
-    if fs_ble or settings_cut or settings_valid_cut or swap_cut or confirm_cut or ble_update or uart_update:
+    if (fs_ble or settings_cut or settings_valid_cut or swap_cut or confirm_cut or
+            ble_update or uart_update or external_update):
         for option in ('CONFIG_BT_SETTINGS=y', '# CONFIG_BT_SMP_SC_PAIR_ONLY is not set',
                        '# CONFIG_BT_SIGNING is not set', '# CONFIG_BT_KEYS_OVERWRITE_OLDEST is not set',
                        'CONFIG_BT_SMP_APP_PAIRING_ACCEPT=y'):
@@ -80,7 +81,8 @@ def sign(sdk, build, key, result, trial, fs_ble=False, kmu=False,
     payload = result / 'combined-payload.bin'
     payload.write_bytes(bytes(secure.tobinarray(start=PRIMARY['secure'][0], end=nonsecure.maxaddr())))
     tool = [sys.executable, str(sdk / 'bootloader/mcuboot/scripts/imgtool.py')]
-    variants = (True, fs_ble, kmu, settings_cut, settings_valid_cut, swap_cut, confirm_cut, ble_update, uart_update)
+    variants = (True, fs_ble, kmu, settings_cut, settings_valid_cut, swap_cut, confirm_cut,
+                ble_update, uart_update, external_update)
     minor = max(version for version, selected in enumerate(variants) if selected)
     version = f'2.{minor}.{int(trial)}+0'
     signed = result / 'combined.signed.bin'
@@ -133,11 +135,12 @@ def main():
     variant.add_argument('--confirm-cut', action='store_true')
     variant.add_argument('--ble-update', action='store_true')
     variant.add_argument('--uart-update', action='store_true')
+    variant.add_argument('--external-update', action='store_true')
     args = parser.parse_args()
     try:
         sign(args.sdk, args.build, args.key, args.result, args.trial,
              args.fs_ble, args.kmu, args.settings_cut, args.settings_valid_cut,
-             args.swap_cut, args.confirm_cut, args.ble_update, args.uart_update)
+             args.swap_cut, args.confirm_cut, args.ble_update, args.uart_update, args.external_update)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f'M36 signing failed: {error}\n')
 

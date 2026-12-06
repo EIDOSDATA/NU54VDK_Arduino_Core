@@ -1,0 +1,20 @@
+/* SPDX-License-Identifier: MIT */
+
+&cpuapp_rram {
+	partitions {
+		/delete-node/ partition@b8000;
+	};
+};
+
+&mx25r64 {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		slot1_partition: partition@700000 {
+			label = "image-1";
+			reg = <0x700000 0x09f000>;
+		};
+	};
+};

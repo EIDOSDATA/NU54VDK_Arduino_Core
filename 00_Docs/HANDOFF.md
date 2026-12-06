@@ -43,7 +43,9 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 새 TF-M 레이아웃의 UART 서명 업데이트 실기를 통과했습니다.** UART20/VCOM1로 전송한 서명 변조본의 시험 부팅 요청을 MCUboot가 거부했습니다. 16 KiB 시점에 UART를 닫은 뒤 오프셋 0부터 정상 이미지를 다시 보내 시험 부팅, 기존 EEPROM과 새 페어링 없는 BLE L4 재연결을 확인했습니다. [UART 서명 업데이트 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-uart-signed-update-runtime.json>)
 
-이후에는 지원 구성에 필요한 저장소 사본과 swap의 다른 경계, 외부 전송 경로의 서명 거부와 중단 복구를 검증합니다. 슬롯 재배정이 필요한 구성의 키 이전도 별도 시험으로 남아 있습니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
+**M36 새 TF-M 레이아웃의 외장 SPI NOR 서명 업데이트 실기를 통과했습니다.** Nordic DK의 MX25R6435F 보조 슬롯에서 서명 변조본을 거부하고, J-Link 전송을 16 KiB에서 중단한 뒤 오프셋 0부터 정상 이미지를 다시 보내 시험 부팅과 확정 전 롤백을 확인했습니다. 기존 EEPROM과 L4 본딩도 유지됐습니다. [외장 SPI NOR 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-external-signed-update-runtime.json>)
+
+이후에는 지원 구성에 필요한 저장소 사본과 swap의 다른 전원 차단 경계, 슬롯 재배정이 필요한 구성의 키 이전을 검증합니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록
 

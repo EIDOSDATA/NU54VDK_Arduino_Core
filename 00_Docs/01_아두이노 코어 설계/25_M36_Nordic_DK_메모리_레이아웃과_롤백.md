@@ -266,3 +266,18 @@ Nordic DK의 온보드 J-Link와 연결된 UART20/VCOM1을 115200 8N1로 열고 
 첫 실행에서는 전송하지 않은 RRAM이 지워져 있어야 한다는 호스트 단언에서 검사가 멈췄다. NCS의 RRAM 드라이버는 명시적 지우기를 요구하지 않으므로, 같은 이미지로 재시험해 전송하지 않은 영역이 직전 거부 이미지와 일치하고 시험 부팅 요청이 걸리지 않은 것을 확인했다.
 
 시험 후 원래 M34 펌웨어를 복원했다. 복원 범위의 SHA-256과 EEPROM 응답, 기존 L4 본딩을 시험 전과 대조했다. 복원 점검의 마지막 `STOP` 명령은 M34 시험 앱을 중지한다. 다음 실기에서 M34 앱을 다시 확인할 때에는 소프트웨어 리셋으로 재개한다. [UART 서명 업데이트 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-uart-signed-update-runtime.json>)
+
+## 새 TF-M 레이아웃의 외장 SPI NOR 서명 업데이트
+
+Nordic DK의 온보드 MX25R6435F에서 JEDEC ID `c22817`과 4 KiB 섹터를 확인했다. MCUboot 보조 슬롯은 칩의 오프셋 `[0x700000, 0x79F000)` 636 KiB에 배정했다. 이미지 시작은 둘째 섹터 `0x701000`이다. 내부 RRAM의 기본 슬롯, TF-M 실행 주소, 이전 스테이징, LittleFS, Settings/ZMS는 기존 주소를 사용한다. [외장 슬롯 DTS](../../tests/hil/nu54dk/m36_layout/mcuboot_external.overlay) · [Nordic DK 외장 메모리](https://docs.nordicsemi.com/r/bundle/ug_nrf54l15_dk/page/ug/nrf54l15_dk/hw_desription/external_memory.html)
+
+Mac은 가드가 적용된 온보드 J-Link로 서명 이미지를 MCUboot 실기용 SRAM 버퍼에 전송한다. DK는 SPIM00을 통해 외장 슬롯에 기록하고 읽어 준다. MCUboot는 외장 슬롯에서 이미지를 읽어 기존 ECDSA 검증과 offset swap을 수행한다. UART는 부팅 로그에 사용한다. MCUboot 빌드의 `mcuboot_EXTRA_CONF_FILE`과 `mcuboot_DTC_OVERLAY_FILE`에 각각 `mcuboot_external.conf`와 `mcuboot_external.overlay`를 추가한다. `mcuboot_EXTRA_ZEPHYR_MODULES`에는 `external_stage`의 절대 경로를 지정한다. 앱 두 개는 `app/ble.conf`를 적용해 만들고 `sign_combined.py --external-update`로 `2.9.0+0`과 `2.9.1+0`으로 서명한다. 시험판에는 `--trial`을 추가한다. [실기용 외장 플래시 모듈](../../tests/hil/nu54dk/m36_layout/external_stage/external_stage.c) · [호스트 전송 코드](../../tests/hil/nu54dk/m36_layout/external_stage_client.py)
+
+| 단계 | Nordic DK 실기 결과 |
+| --- | --- |
+| 서명 변조본 | ECDSA 서명의 1비트를 바꾼 파일을 외장 슬롯에 전송했다. 읽기 해시가 일치했고, MCUboot는 외장 슬롯 이미지를 거부한 뒤 확정판 `2.9.0+0`을 부팅했다. |
+| 전송 중단 | 정상 이미지의 첫 16 KiB 기록 뒤 J-Link 전송 세션을 닫았다. 다시 연결해 그 앞부분이 일치하고 미전송 구간과 시험 부팅 표식이 비어 있음을 확인했다. 불완전 이미지의 시험 부팅 요청은 거부됐고 확정판이 부팅했다. |
+| 정상 재전송 | 오프셋 0부터 정상 이미지를 다시 보내고 외장 슬롯 읽기 SHA-256을 대조했다. MCUboot가 시험판 `2.9.1+0`을 부팅했다. 기존 EEPROM의 두 CRC가 일치했고 새 페어링 없이 기존 BLE L4 본딩으로 보호된 GATT를 읽었다. |
+| 확정 전 롤백 | 시험판을 확정하기 전에 리셋하자 MCUboot가 외장 슬롯의 이전 이미지로 롤백했다. 확정판에서 기존 EEPROM의 두 CRC와 BLE L4 암호화 재연결을 확인했다. |
+
+시험 시작 전 외장 슬롯의 전체 시험 구간이 비어 있는 것을 확인했다. 시험 후 그 구간만 지우고 다시 비어 있는지 확인했다. 원래 M34 펌웨어는 내부 플래시 읽기 SHA-256, EEPROM 응답과 기존 본딩까지 대조했다. [외장 SPI NOR 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-external-signed-update-runtime.json>)
