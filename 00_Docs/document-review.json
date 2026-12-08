@@ -4,6 +4,36 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v070-release-dev080-branch-routing-main",
+      "date": "2026-12-08",
+      "reviewed_parent": "31b0c6c177e2ee4782019958af4fa90b4d326190",
+      "scope": "정식 v0.7.0 배포 기준, 공개 인덱스의 main, Dev-0.8.0 개발 브랜치와 RC1 인계 보관 경로를 문서에 연결했다.",
+      "checks": {
+        "m12_markdown_files": 570,
+        "local_markdown_links": 6081,
+        "markdown_fragments_touching_edited_documents": 12,
+        "unresolved_fragments_touching_edited_documents": 0,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "ea3cae1c97f90706dda3facf40109810238ccd001c6e2fbde63bddd4b1922467",
+          "bytes_utf8_lf": 19947
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "7e0db0fea1aae22aa91624857664d89747c8035a56c1a8a76e65873312038af8",
+          "bytes_utf8_lf": 6650
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "433b5b36251eb06c171730079f6fef0b166ea375610f493df5b377581b82c6d7",
+          "bytes_utf8_lf": 5868
+        }
+      ]
+    },
+    {
       "id": "sdk-w06-v070-publication-and-document-review",
       "date": "2026-12-05",
       "reviewed_parent": "fd1562f4af09c611a97ef545c75674aacd988407",
