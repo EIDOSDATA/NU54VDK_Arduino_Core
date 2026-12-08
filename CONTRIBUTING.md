@@ -2,10 +2,12 @@
 
 ## 소스와 환경 준비
 
-배포판을 재현하려면 `v0.7.0` 태그를 사용하세요. 다음 명령은 기여용 `Dev-0.7.0` 브랜치와 보드 서브모듈을 함께 받습니다. [배포 소스와 검증 결과](00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md), [개발 인계](00_Docs/HANDOFF.md)
+기능 개발과 기여는 `Dev-0.8.0`에서 진행합니다. 배포판 재현에는 `v0.7.0` 태그를 사용하고, 0.7.0 배포 기록은 `Release-0.7.0`에서 확인하세요. `main`은 공개 Boards Manager 인덱스와 사용자 안내를 제공합니다. [배포 소스와 검증 결과](00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md), [개발 인계](00_Docs/HANDOFF.md)
+
+이전 `Dev-0.7.0`의 RC1 인계 이력은 `archive/Dev-0.7.0`에서 확인할 수 있습니다. 다음 명령은 현재 개발 브랜치와 보드 서브모듈을 함께 받습니다. [0.7.0 개발 인계 보관](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/archive/Dev-0.7.0)
 
 ```powershell
-git clone --branch Dev-0.7.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+git clone --branch Dev-0.8.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
 cd NU54VDK_Arduino_Core
 git status --short --branch
 git submodule status --recursive
