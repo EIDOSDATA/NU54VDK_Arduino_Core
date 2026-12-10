@@ -6,6 +6,8 @@ NCS 3.4.2와 Nordic DK에서 UART 보조 슬롯 쓰기 제한, Non-secure 코드
 
 공개 v0.7.0의 `ble`에서 TF-M 최초 설치를 시험했다. MCUboot가 불완전 설치를 거부했고, 유선 복구와 정상 전환에서 EEPROM·앱 데이터·기존 BLE 본딩이 유지됐다. [M37 전환·복구 원장](evidence/m37-nrf54l15dk-public-070-relayout-runtime.json)
 
+Nordic DK에서 TF-M 결합 이미지의 시험 키 교체, 미승인·이전 키 거부, 하한 미만 카운터 거부와 승인 유선 복구를 확인했다. [M37 서명·복구 실기 원장](evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json)
+
 ## v0.8.0 M36 메모리 레이아웃과 롤백
 
 Nordic DK용 MCUboot 후보 빌드, DTS의 저장소 비중첩, 고정 imgtool의 최대 코드 예산·변조·크기 초과를 확인했다. [레이아웃 원장](evidence/m36-nrf54l15dk-layout.json) · [주소와 합격 기준](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
