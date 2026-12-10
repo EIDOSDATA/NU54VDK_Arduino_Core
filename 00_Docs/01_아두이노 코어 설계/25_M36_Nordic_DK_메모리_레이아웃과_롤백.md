@@ -314,3 +314,9 @@ MCUboot의 RAM은 앱으로 넘긴 뒤 재사용된다. 표의 Flash는 링크�
 NCS 3.4.2와 Nordic DK 한 대에서 Feature set별 Arduino 시험 스케치의 기준판과 시험판을 빌드했다. 두 이미지의 버전은 `0.8.0+0`이며 앱 역할, SHA-256, 기본 슬롯 확정 표식으로 구분했다. 초기 기준판은 온보드 J-Link로 설치하고, 시험판의 `update.bin`은 선택한 전송으로 보조 슬롯에 보냈다. 세 경로에서 전송 바이트가 보조 슬롯과 일치했다. 시험 부팅에서는 실행 역할, 기본 슬롯의 시험판 바이트와 미확정 표식을 확인했다. 리셋 후에는 기준판 역할, 기준판 바이트와 확정 표식을 확인했다. MCUboot의 swap 로그를 수신한 경우에는 원장에 함께 남겼다.
 
 시험 스케치는 모든 프로파일에서 기존 EEPROM 프레임과 BLE 본딩 레코드를 읽었다. UART·외장 SPI NOR는 BLE를 추가하지 않고 본딩 레코드의 동일성을 확인했다. BLE는 기존 L4 연결의 보호된 GATT 값도 기준판·시험판·롤백 뒤에 각각 확인했다. 시험 뒤 기존 펌웨어·LittleFS·EEPROM을 대조하고 같은 BLE 본딩으로 재연결했다. [시험 스케치](../../tests/hil/nu54dk/m36_layout/arduino_transfer/README.md) · [전송·롤백 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-transfer-runtime.json>)
+
+### 통합 BLE Feature set의 두 번째 swap 상태 기록 직후 전원 차단
+
+NCS 3.4.2의 Nordic DK `tfm_dfu_ble` 기준판과 시험판을 다시 사용했다. 기존 L4 본딩으로 시험판을 보조 슬롯에 전송했다. Arduino가 빌드한 MCUboot에 하드웨어 중단점을 걸어, 0부터 세는 섹터 45의 두 번째 상태 기록 함수가 성공 반환한 직후 코어를 멈췄다. 기본 슬롯 trailer의 섹터 45 상태 `0x01`과 `0x02`, 그리고 다음 섹터의 지워진 상태를 확인했다. 앞선 실기의 중단 지점은 섹터 8의 첫 번째 상태 기록 직후였다.
+
+DK의 모든 전원을 차단했다가 재인가했다. 추가 리셋이나 프로그램 쓰기 전에 서명 시험판이 부팅했다. 섹터 45의 보조 슬롯 기준판 백업은 그대로였고, 차단 전 기본 슬롯에 기준판 데이터가 있던 섹터 46은 시험판과 일치했다. 기본 슬롯 서명 이미지 전체와 미확정 표식, 기존 EEPROM CRC와 같은 L4 본딩의 보호된 GATT 읽기를 확인했다. 초기 MCUboot UART 배너는 미수집으로 기록했다. 재개 판정은 차단 전후의 슬롯 바이트와 실행 이미지에 근거했다. 개별 플래시 쓰기 연산 중의 전원 차단은 별도 검증 항목이다. [MCUboot 재개 설계](https://docs.mcuboot.com/design.html#resumed-swaps) · [실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-set-swap-second-phase-power-loss-runtime.json>)

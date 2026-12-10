@@ -49,6 +49,8 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 통합 Feature set의 서명 전송 실기 3/3을 통과했습니다.** 같은 Nordic DK에서 BLE GATT, UART20 직렬 복구, 외장 SPI NOR를 통해 각 Feature set의 서명 시험판을 보냈습니다. 각 경로에서 MCUboot 시험 부팅과 미확정 롤백, 기존 EEPROM과 본딩 레코드 유지를 확인했습니다. BLE 프로파일은 세 부팅에서 기존 L4 본딩으로 보호된 GATT 읽기도 통과했습니다. [전송·롤백 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-transfer-runtime.json>)
 
+**통합 BLE Feature set의 MCUboot swap 전원 차단을 추가 검증했습니다.** Nordic DK에서 섹터 45의 두 번째 복사와 상태 기록 뒤 모든 전원을 끊었습니다. 재인가 뒤 섹터 45의 기준판 백업이 유지되고 섹터 46부터 교환이 진행돼 서명 시험판이 부팅했습니다. EEPROM과 같은 BLE L4 본딩을 확인했습니다. [추가 전원 차단 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-feature-set-swap-second-phase-power-loss-runtime.json>)
+
 이후에는 지원 구성에 필요한 저장소 사본과 swap의 다른 전원 차단 경계, 슬롯 재배정이 필요한 구성의 키 이전을 검증합니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록

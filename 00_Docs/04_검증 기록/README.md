@@ -30,6 +30,8 @@ Standard와 M36 서명 업데이트 프로파일 세 개를 동일 Blink로 빌�
 
 통합 BLE·UART·외장 SPI NOR 프로파일의 서명 시험판을 해당 경로로 전송했다. Nordic DK에서 시험 부팅, 미확정 롤백, EEPROM과 기존 BLE 본딩 보존을 확인했다. [통합 프로파일 서명 전송 실기](evidence/m36-nrf54l15dk-feature-sets-transfer-runtime.json)
 
+통합 BLE 프로파일에서 섹터 45의 두 번째 swap 상태 기록 후 Nordic DK 전원을 차단했다. 재인가 뒤 섹터 46부터 교환이 진행됐고 서명 시험판 부팅과 EEPROM·기존 L4 본딩 유지를 확인했다. [통합 BLE swap 전원 차단 실기](evidence/m36-nrf54l15dk-feature-set-swap-second-phase-power-loss-runtime.json)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)
