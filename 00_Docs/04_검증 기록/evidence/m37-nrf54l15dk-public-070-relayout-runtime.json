@@ -1,0 +1,473 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-10T13:36:59.679762+00:00",
+  "candidate_source": "8dabbfe23e3413d2fc4d444301ffbbc07ff086e9",
+  "sdk": "NCS v3.4.2",
+  "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+  "errors": [
+    {
+      "phase": "public baseline",
+      "type": "AssertionError",
+      "condition": "public-baseline"
+    }
+  ],
+  "build_retries": [
+    {
+      "phase": "public BLE fixture first build",
+      "condition": "fixture omitted explicit Bluetooth host/peripheral flags and the Bluetooth UUID header",
+      "first_error": "implicit declaration of function 'BT_UUID_128_ENCODE'",
+      "retry": "corrected the fixture configuration and includes, using the same installed v0.7.0 platform"
+    },
+    {
+      "phase": "public BLE fixture second build",
+      "first_error": "initializer element is not constant",
+      "condition": "BT_DATA_BYTES was used in a function-scope static initializer",
+      "retry": "used the automatic const data array also used by the core BLE transport"
+    }
+  ],
+  "builds": {
+    "public": {
+      "feature_set": "ble",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "sysbuild": false,
+      "artifacts": {
+        "elf": {
+          "file": "TransitionProbe.ino.elf",
+          "bytes": 3909380,
+          "sha256": "3990a0fa0787c0c2b0b79800963d3f9f5eeb1424f393b471c34049e0c8b0cac7"
+        },
+        "hex": {
+          "file": "TransitionProbe.ino.hex",
+          "bytes": 592415,
+          "sha256": "2eeabf051aa2a9d6a75ed6941f99151bba6057c97bccac3f1e6ac3f70c248c6e"
+        }
+      },
+      "build_manifest_sha256": "b75d1874b76bb88d98abd5099aef2f6de18a4a44ba5d5899936abccd9b46e27f",
+      "zephyr_dts_sha256": "794ff534fdd50129bbcdd755945064d922ddd78828d9448b782ad73dc950ed73",
+      "bond_record_format_options": {
+        "BT_SMP_SC_PAIR_ONLY": false,
+        "BT_SIGNING": false,
+        "BT_KEYS_OVERWRITE_OLDEST": false
+      },
+      "settings_zms_range": [
+        "0x174000",
+        "0x17d000"
+      ],
+      "littlefs_range": [
+        "0x16c000",
+        "0x174000"
+      ]
+    },
+    "candidate": {
+      "feature_set": "tfm_dfu_ble",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_ble,upload_probe=dk_jlink",
+      "sysbuild": true,
+      "artifacts": {
+        "elf": {
+          "file": "TransitionProbe.ino.elf",
+          "bytes": 2583928,
+          "sha256": "208b41eafd83bdba4d08b538921b0f205e0fb2a7e87ed6f9defc6bd227d59bf8"
+        },
+        "hex": {
+          "file": "TransitionProbe.ino.hex",
+          "bytes": 885672,
+          "sha256": "33828a4fdbd582e8c8e263318ba21bbc49b824b39ac4cb7109b54c5b4386aebe"
+        },
+        "secure.elf": {
+          "file": "TransitionProbe.ino.secure.elf",
+          "bytes": 1327952,
+          "sha256": "1b16b5b8c5d89d4ba7e0a024ed5a5f250f09a0575d1f049dfc28ce368d1cfb36"
+        },
+        "boot.hex": {
+          "file": "TransitionProbe.ino.boot.hex",
+          "bytes": 83595,
+          "sha256": "9af949fb36e68f202af0209303b5412eb5a60c7a1c7078c7b211deb1b143a1f4"
+        },
+        "update.bin": {
+          "file": "TransitionProbe.ino.update.bin",
+          "bytes": 284136,
+          "sha256": "c8bc10328039621c5d07b04d94c1cdf25efc57710678edf45da5a5cab3f55636"
+        }
+      },
+      "build_manifest_sha256": "c8199d4e27b64981b196558b8dd3a2263f7f23e02c16764c2447b94c0dd7b11a",
+      "zephyr_dts_sha256": "e3a1044a35b89e4b4ef04c9bed11ca7b4d391dd595fb4ee07290cf304d1be0aa",
+      "bond_record_format_options": {
+        "BT_SMP_SC_PAIR_ONLY": false,
+        "BT_SIGNING": false,
+        "BT_KEYS_OVERWRITE_OLDEST": false
+      },
+      "settings_zms_range": [
+        "0x174000",
+        "0x17d000"
+      ],
+      "littlefs_range": [
+        "0x16c000",
+        "0x174000"
+      ],
+      "signature": "ECDSA P-256 imgtool verify PASS"
+    }
+  },
+  "public_package": {
+    "version": "0.7.0",
+    "core_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "ncs_version": "v3.4.2",
+    "archive": "nucode-nu54dk-zephyr-0.7.0.zip",
+    "archive_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+    "archive_bytes": 13062054,
+    "installed_files_byte_equal": 963,
+    "manifest_sha256": "3ebf1e7d44732b0c9f2125ef5f5d7acfc7b3cc4c53b8ceae643852a6a12ec150",
+    "release": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0"
+  },
+  "preflight_retries": [
+    {
+      "first_error": "Earlier laboratory firmware READY line did not match with nonblocking readline",
+      "retry": "Used the earlier harness serial timeout for complete lines",
+      "firmware_programmed_during_failed_attempt": false
+    }
+  ],
+  "preflight": {
+    "earlier_lab_firmware_eeprom": "PASS",
+    "earlier_lab_existing_bond_gatt": {
+      "status": "PASS",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+      "new_pairing_events": 0
+    }
+  },
+  "fixture_bond_recovery": {
+    "status": "PASS",
+    "initial_error": "First public test sketch enabled BT_SMP_SC_PAIR_ONLY while the preflight bond used the dual-mode record format; the stack rejected the stored bond on load.",
+    "settings_history_restore_performed": true,
+    "method": "On-device recovery of the single historical record matching the pre-test SHA-256 followed by an authenticated L4 GATT read. No key bytes or storage addresses were exported.",
+    "fixed_fixture": "Explicit matching bond format and read-only Settings sink before invoking the public sketch Bluetooth loader.",
+    "EEPROM": {
+      "status": "PASS",
+      "bytes": 1024,
+      "mirror_crc32": "1c2cbc7b",
+      "tail_sample_crc32": "5b7ae884"
+    },
+    "pretest_bond_record_bytes_equal": true,
+    "same_peer_L4": {
+      "status": "PASS",
+      "marker": "m37-public",
+      "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "security_level": 4,
+      "encryption_key_bytes": 16,
+      "existing_bond_required": true,
+      "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+    },
+    "early_fixture_record_removed": true,
+    "temporary_fixture_hex_sha256": "9b4529293af10e3533ad71e2f68635cb88add6477ec49e6dd22a9edd2271fcf5"
+  },
+  "public_baseline": {
+    "status": "PASS",
+    "fresh_fixture_key_absence": {
+      "key": "nucode/m37-transition",
+      "bytes": 0,
+      "fixture_value_equal": false,
+      "expected_state": "absent"
+    },
+    "readback": {
+      "role": "public",
+      "EEPROM": {
+        "status": "PASS",
+        "bytes": 1024,
+        "mirror_crc32": "1c2cbc7b",
+        "tail_sample_crc32": "5b7ae884"
+      },
+      "app_record": {
+        "key": "nucode/m37-transition",
+        "bytes": 16,
+        "fixture_value_equal": true,
+        "expected_state": "present"
+      },
+      "original_bond_record_bytes_equal": true,
+      "bond_record_count": 1,
+      "existing_bond_gatt": {
+        "status": "PASS",
+        "marker": "m37-public",
+        "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "security_level": 4,
+        "encryption_key_bytes": 16,
+        "existing_bond_required": true,
+        "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+      }
+    },
+    "public_hex_records_equal": true,
+    "littlefs_sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+    "recovery_image": {
+      "file": "public-firmware.private.bin",
+      "sha256": "cb25010b06a7270410d15b4dacd4e8ed01e56f9a77d7a6d7d4c6276da42a55ab",
+      "bytes": 1404928,
+      "range": [
+        "0x0",
+        "0x157000"
+      ]
+    }
+  },
+  "incomplete_install": {
+    "status": "PASS",
+    "injection": "guarded J-Link installed MCUboot and the first 8192 signed bytes; erased a required payload page and the page containing the end of the signed span",
+    "reset": "SYSRESETREQ",
+    "physical_power_cut": false,
+    "installed_prefix_bytes": 8192,
+    "installed_prefix_sha256": "83a7e8ab010ae90f184985c4ed046a6e114af7f51debe0c44c290f1681e8041c",
+    "payload_gap_page": "0x1c000",
+    "signed_end_page": "0x5f000",
+    "programmed_and_erased_ranges_read_back": true,
+    "boot_uart": [
+      {
+        "uart": "NS",
+        "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "E: Image in the primary slot is not valid!"
+      },
+      {
+        "uart": "NS",
+        "line": "E: Unable to find bootable image"
+      }
+    ]
+  },
+  "wired_recovery": {
+    "status": "PASS",
+    "method": "onboard J-Link, guarded SWD, sector writes",
+    "restored_sectors": 18,
+    "unexpected_changed_sectors_restored": 0,
+    "full_firmware_window_bytes_equal": true,
+    "restored_firmware_sha256": "cb25010b06a7270410d15b4dacd4e8ed01e56f9a77d7a6d7d4c6276da42a55ab",
+    "public_hex_records_equal": true,
+    "readback": {
+      "role": "public",
+      "EEPROM": {
+        "status": "PASS",
+        "bytes": 1024,
+        "mirror_crc32": "1c2cbc7b",
+        "tail_sample_crc32": "5b7ae884"
+      },
+      "app_record": {
+        "key": "nucode/m37-transition",
+        "bytes": 16,
+        "fixture_value_equal": true,
+        "expected_state": "present"
+      },
+      "original_bond_record_bytes_equal": true,
+      "bond_record_count": 1,
+      "existing_bond_gatt": {
+        "status": "PASS",
+        "marker": "m37-public",
+        "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "security_level": 4,
+        "encryption_key_bytes": 16,
+        "existing_bond_required": true,
+        "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+      }
+    },
+    "littlefs_sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc"
+  },
+  "normal_transition": {
+    "status": "PASS",
+    "image": {
+      "signed_span_bytes": 284135,
+      "signed_span_sha256": "6d5358f10b6eb71fe671f3b3ee6a8b48b0fd8e0d049ff5895bc221d23d523103",
+      "primary_image_ok": "0x01",
+      "read_path": "pyOCD AP"
+    },
+    "bootloader_hex_records_equal": true,
+    "boot_uart": [
+      {
+        "uart": "NS",
+        "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image index: 0, Swap type: none"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Bootloader chainload address offset: 0x1a000"
+      },
+      {
+        "uart": "NS",
+        "line": "I: Image version: v0.8.0"
+      },
+      {
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      }
+    ],
+    "readback": {
+      "role": "candidate",
+      "EEPROM": {
+        "status": "PASS",
+        "bytes": 1024,
+        "mirror_crc32": "1c2cbc7b",
+        "tail_sample_crc32": "5b7ae884"
+      },
+      "app_record": {
+        "key": "nucode/m37-transition",
+        "bytes": 16,
+        "fixture_value_equal": true,
+        "expected_state": "present"
+      },
+      "original_bond_record_bytes_equal": true,
+      "bond_record_count": 1,
+      "existing_bond_gatt": {
+        "status": "PASS",
+        "marker": "m37-candidate",
+        "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "security_level": 4,
+        "encryption_key_bytes": 16,
+        "existing_bond_required": true,
+        "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+      }
+    },
+    "littlefs_sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc"
+  },
+  "final": {
+    "status": "PASS",
+    "active_feature_set": "tfm_dfu_ble",
+    "fixture_record_deleted": true,
+    "post_reset": {
+      "role": "candidate",
+      "EEPROM": {
+        "status": "PASS",
+        "bytes": 1024,
+        "mirror_crc32": "1c2cbc7b",
+        "tail_sample_crc32": "5b7ae884"
+      },
+      "app_record": {
+        "key": "nucode/m37-transition",
+        "bytes": 0,
+        "fixture_value_equal": false,
+        "expected_state": "absent"
+      },
+      "original_bond_record_bytes_equal": true,
+      "bond_record_count": 1,
+      "existing_bond_gatt": {
+        "status": "PASS",
+        "marker": "m37-candidate",
+        "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "security_level": 4,
+        "encryption_key_bytes": 16,
+        "existing_bond_required": true,
+        "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+      }
+    },
+    "image": {
+      "signed_span_bytes": 284135,
+      "signed_span_sha256": "6d5358f10b6eb71fe671f3b3ee6a8b48b0fd8e0d049ff5895bc221d23d523103",
+      "primary_image_ok": "0x01",
+      "read_path": "pyOCD AP"
+    }
+  },
+  "completed_utc": "2026-12-10T13:55:36.360266+00:00",
+  "board": "Nordic nRF54L15 DK",
+  "host": {
+    "macOS": "27.2.1",
+    "macOS_build": "26B131",
+    "architecture": "arm64",
+    "Arduino_CLI": "1.6.0 (50a0e80da)",
+    "J-Link": "SEGGER 9.98 arm64"
+  },
+  "scope": {
+    "legacy": "Boards Manager public v0.7.0 ble (no bootloader), rebuilt with the migration test sketch",
+    "candidate": "local developer tfm_dfu_ble, MCUboot and ECDSA-P256 signed Secure plus Non-secure",
+    "preservation": "same Settings/ZMS partition, in-place reads and one synthetic 16-byte app record",
+    "recovery": "guarded onboard J-Link sector programming with the verified pre-transition firmware snapshot",
+    "serial_lanes": [
+      "UART20/VCOM1 non-secure and bootloader",
+      "UART30/VCOM0 secure"
+    ],
+    "preexisting_data": "EEPROM and single L4 bond were already present from the earlier lab fixture and were read on the exact public platform build before transition",
+    "device_after_test": "confirmed candidate active, synthetic ZMS record deleted and absence verified after SYSRESETREQ"
+  },
+  "write_protections": {
+    "firmware_only_write_window": [
+      "0x0",
+      "0x157000"
+    ],
+    "settings_zms_window": [
+      "0x174000",
+      "0x17d000"
+    ],
+    "settings_partition_exported_by_debugger": false,
+    "littlefs_written_by_programmer": false,
+    "first_fixture_bond_repaired_via_on_device_settings_api": true,
+    "auto_unlock": false,
+    "mass_erase": false,
+    "probe_recover_command": false
+  },
+  "fixture_source": {
+    "path": "tests/hil/nu54dk/m37_release/TransitionProbe",
+    "files_sha256": {
+      "TransitionProbe.ino": "d4d3e5c51a0ecb0337cd02526348ac842401199822ca041bc210a408d0ababb0",
+      "bond_probe.c": "1a3a8cc6accb57a9bf2e32e2fc52694d5eb76a04336207157f9fbd9d6f006d3f",
+      "legacy_ble.c": "f70bc1bbfd73faa56e1ce533b9d3c082620f700524d69fc1f8d4dca06ff650c4",
+      "prj.conf": "abcc82adbe33e4009af952c55ab82da10d3892fffc9f3462819189e7108a5203",
+      "records.cpp": "00251dbe6623a6f90c398a2e78a3b1aba8f2988989af46b1d0908ef02a9b02ee",
+      "storage_probe.cpp": "487f0388fba7a7a411a6ba9b71da4f9ba9c9a2656d3a6c0a062e60a434c63878"
+    },
+    "role_header_sha256": {
+      "public": "0a5b71103239a2d75738a65bee30f1586f630694666507251d2eb45a6db1b2a9",
+      "candidate": "cc173556044f44afcc04119c6b749c4b3bd4f3ffa9807cbe86547040122fe5c9"
+    }
+  },
+  "retention": {
+    "local_artifacts": [
+      "public-build/",
+      "candidate-build/",
+      "public-firmware.private.bin"
+    ],
+    "private_logs": "Original logs and probe/bond inputs stay on the test Mac."
+  }
+}
