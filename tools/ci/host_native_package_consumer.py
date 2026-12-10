@@ -31,6 +31,10 @@ NEGATIVE_PROFILE_TIMEOUT_SECONDS = 300
 PUBLIC_V070 = {
     'version': '0.7.0',
     'source': '4c2400979576fc0d864fef2aabf47bb389c68e2a',
+    'index': {'url': 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/'
+                     '6f49c0ff302631635b57b0df318a317cb4bc2b67/package_nucode_nu54dk_index.json',
+              'size': 2982,
+              'sha256': 'bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b'},
     'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip',
               'size': 13_062_054,
               'sha256': 'd48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7'},
@@ -60,7 +64,7 @@ def write_json(path: Path, value):
 
 
 def download(asset: dict, directory: Path) -> Path:
-    """! @brief CI controller가 고정 CLI asset의 실제 SHA-256·크기를 먼저 검사합니다. """
+    """! @brief CI controller가 고정한 다운로드 파일의 SHA-256과 크기를 확인합니다. """
     directory.mkdir(parents=True)
     target = directory / Path(urllib.parse.urlparse(asset['url']).path).name
     digest = hashlib.sha256()
@@ -70,11 +74,11 @@ def download(asset: dict, directory: Path) -> Path:
         while block := response.read(1024 * 1024):
             size += len(block)
             if size > asset['size']:
-                raise ValueError('CLI archive 크기가 pin보다 큽니다.')
+                raise ValueError('다운로드한 파일이 지정한 크기보다 큽니다.')
             digest.update(block)
             stream.write(block)
     if size != asset['size'] or digest.hexdigest() != asset['sha256']:
-        raise ValueError('CLI archive의 고정 SHA-256·크기가 다릅니다.')
+        raise ValueError('다운로드한 파일의 SHA-256 또는 크기가 고정값과 다릅니다.')
     return target
 
 
@@ -273,7 +277,8 @@ def setup(args, base: Path) -> tuple:
     previous_archive = None
     if args.upgrade_from_v070:
         previous_archive = download(PUBLIC_V070['asset'], base / 'stable-download')
-        stable_index = json.loads((ROOT / 'package_nucode_nu54dk_index.json').read_text(encoding='utf-8'))
+        previous_index = download(PUBLIC_V070['index'], base / 'stable-index-download')
+        stable_index = json.loads(previous_index.read_bytes())
         stable = next(row for row in stable_index['packages'][0]['platforms'] if row['version'] == PUBLIC_V070['version'])
         asset = PUBLIC_V070['asset']
         if (stable['url'], int(stable['size']), stable['checksum']) != (asset['url'], asset['size'], 'SHA-256:' + asset['sha256']):
