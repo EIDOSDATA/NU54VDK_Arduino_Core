@@ -90,6 +90,10 @@ PUBLISHED_STABLE_ROOT_INDEX_IDENTITIES = {
         2982,
         "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
     ),
+    "0.8.0": (
+        2982,
+        "f9c4d963ed8f9b45276d9ef53c79c2ef3abf7a739eb55ad2581d0a53cf838a31",
+    ),
 }
 STABLE_SOURCE_PATHS = (
     EXPECTED_STABLE_INDEX_FILENAME,
