@@ -104,6 +104,7 @@ def validate_configuration(output, boot, transport, memory_layout):
     required_boot = {
         "CONFIG_BOOT_SWAP_USING_OFFSET=y", "CONFIG_BOOT_MAX_IMG_SECTORS=160",
         "CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y", "CONFIG_BOOT_VALIDATE_SLOT0=y",
+        "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION=y", "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION_SECURITY_COUNTER=y",
     }
     if (
         not required_ns <= ns or not required_boot <= boot

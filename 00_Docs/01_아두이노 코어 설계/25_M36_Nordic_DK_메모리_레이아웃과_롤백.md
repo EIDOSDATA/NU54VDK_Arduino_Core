@@ -328,3 +328,11 @@ Nordic DK용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`의 기본 구성�
 KMU의 키 데이터는 CPUAPP 이미지 영역 밖의 SICR에 있다. 설치 HEX의 기록 범위는 CPUAPP의 MCUboot와 기본 슬롯에 들어갔다. swap의 보조 슬롯은 BLE와 UART에서 CPUAPP RRAM에, 외장 SPI NOR 프로파일에서 DK의 SPI NOR에 있다. MCUboot는 ELF에 포함된 ECDSA P-256 공개키로 이미지 서명을 검증한다. [Nordic nRF54L15 KMU 명세](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/kmu.html) · [빌드·주소·정책 대조 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-kmu-slot-audit.json>)
 
 앞선 DK 실기에서는 TF-M 전환 전 펌웨어에서 슬롯 128 키를 한 번 생성했다. TF-M 기준판, 시험 부팅, 미확정 롤백 뒤 기준판에서 각각 같은 암호문을 복호화했고, 변조 태그를 거부했다. 이번에는 슬롯 재배정 조건이 성립하지 않아 DK에서 키 이전이나 복호화를 다시 실행하지 않았다. 호출자별 키 정책을 켜거나 다른 키 스킴·예약 범위를 적용하면 별도로 호환성을 확인한다. 번들 `NUCODE_Crypto`의 지원 범위는 `standard`와 `ble`이다. [기존 KMU 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-kmu-rollback-runtime.json>) · [라이브러리 지원 설정](../../libraries/NUCODE_Crypto/zephyr/feature.yml)
+
+## M36 마감 판정
+
+검증 범위는 NCS 3.4.2와 Nordic DK 한 대의 개발용 TF-M 프로파일이다. 합격 기준별 결과와 공개 전 확인할 범위는 마감 원장에서 확인한다. 기기 내 저장소 원본을 읽는 경로, 검증용 사본과 J-Link 복원에는 각각의 실기 근거를 연결했다. [M36 마감 원장](<../04_검증 기록/evidence/m36-closure.json>)
+
+통합 프로파일의 MCUboot에서 새 시험·영구 업데이트를 요청할 때 기본 슬롯과 보조 슬롯의 서명된 보안 카운터를 비교하도록 했다. 보조 슬롯의 값이 낮거나 누락된 경우 MCUboot가 업데이트를 거부한다. 미확정 시험판의 자동 롤백은 MCUboot의 별도 경로로 실행된다. 현재 Arduino 빌드는 서명 카운터 `1`을 사용한다. 릴리스별 카운터 증분과 현장 복구 이미지는 M37에서 검증한다. [MCUboot 공통 설정](../../variants/nu54dk/signed_update/mcuboot.conf)
+
+UART 개발 프로파일은 MCUboot의 슬롯 선택형 유선 복구 기능을 사용한다. 검증용 클라이언트는 보조 슬롯의 payload 한도를 검사한다. 보조 슬롯만 허용할 공개 업데이트의 기기 측 쓰기 정책과 저장소·trailer 보호는 후보에서 확인한다. [UART 설정](../../variants/nu54dk/signed_update/mcuboot_uart.conf) · [검증용 UART 클라이언트](../../tests/hil/nu54dk/m36_layout/uart_update_client.py)

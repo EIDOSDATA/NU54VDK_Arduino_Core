@@ -34,6 +34,8 @@ Standard와 M36 서명 업데이트 프로파일 세 개를 동일 Blink로 빌�
 
 통합 BLE·UART·외장 SPI NOR의 기본 Blink 빌드 3/3에서 기존 KMU 슬롯 128의 접근 정책과 SICR 비중첩을 확인했다. 슬롯 재배정이 필요 없어 DK에서는 키 이전을 다시 실행하지 않았다. [통합 프로파일 KMU 배정 원장](evidence/m36-nrf54l15dk-feature-sets-kmu-slot-audit.json) · [기존 슬롯 128 롤백 실기](evidence/m36-nrf54l15dk-kmu-rollback-runtime.json)
 
+Nordic DK의 개발용 프로파일을 M36 합격 기준과 대조했다. 기존 실기 근거, 마감 재시험 및 공개 전 검증 항목을 기록했다. [M36 마감 원장](evidence/m36-closure.json)
+
 ## v0.8.0 M35 TF-M
 
 Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)

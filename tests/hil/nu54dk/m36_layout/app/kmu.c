@@ -42,10 +42,11 @@ static psa_status_t slot_policy(void)
     return status == PSA_SUCCESS && !matches ? PSA_ERROR_NOT_PERMITTED : status;
 }
 
-static psa_status_t decrypt(const uint8_t frame[FRAME_BYTES], bool *matches, size_t *written)
+static psa_status_t decrypt(const uint8_t frame[FRAME_BYTES], const uint8_t associated_data[sizeof(aad)],
+                            bool *matches, size_t *written)
 {
     uint8_t output[MESSAGE_BYTES];
-    const psa_status_t status = psa_aead_decrypt(KEY_ID, PSA_ALG_GCM, frame, NONCE_BYTES, aad, sizeof(aad),
+    const psa_status_t status = psa_aead_decrypt(KEY_ID, PSA_ALG_GCM, frame, NONCE_BYTES, associated_data, sizeof(aad),
                                                frame + NONCE_BYTES, FRAME_BYTES - NONCE_BYTES,
                                                output, sizeof(output), written);
     *matches = status == PSA_SUCCESS && *written == sizeof(output) &&
@@ -81,11 +82,19 @@ static void verify(uint8_t frame[FRAME_BYTES])
 
     bool matches;
     size_t written = 0;
-    const psa_status_t authentic = decrypt(frame, &matches, &written);
+    const psa_status_t authentic = decrypt(frame, aad, &matches, &written);
     printk("M36 KMU DECRYPT status=%d bytes=%u matches=%u\n", authentic, (unsigned int)written, matches);
+
+    uint8_t altered_aad[sizeof(aad)];
+    memcpy(altered_aad, aad, sizeof(aad));
+    altered_aad[sizeof(aad) - 1] ^= 1U;
+    written = 0;
+    const psa_status_t wrong_aad = decrypt(frame, altered_aad, &matches, &written);
+    printk("M36 KMU AAD_TAMPER status=%d bytes=%u\n", wrong_aad, (unsigned int)written);
+
     frame[FRAME_BYTES - 1] ^= 1U;
     written = 0;
-    const psa_status_t tampered = decrypt(frame, &matches, &written);
+    const psa_status_t tampered = decrypt(frame, aad, &matches, &written);
     printk("M36 KMU TAG_TAMPER status=%d bytes=%u\n", tampered, (unsigned int)written);
 }
 
@@ -142,7 +151,7 @@ static void cleanup(const uint8_t frame[FRAME_BYTES])
 {
     bool matches;
     size_t written = 0;
-    if (slot_policy() != PSA_SUCCESS || decrypt(frame, &matches, &written) != PSA_SUCCESS || !matches)
+    if (slot_policy() != PSA_SUCCESS || decrypt(frame, aad, &matches, &written) != PSA_SUCCESS || !matches)
     {
         printk("M36 KMU CLEANUP_REFUSED\n");
         return;
