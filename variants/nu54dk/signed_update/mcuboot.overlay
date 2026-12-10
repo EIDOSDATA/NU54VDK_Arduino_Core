@@ -1,0 +1,72 @@
+/* SPDX-License-Identifier: MIT */
+
+/* Nordic nRF54L15 DK의 M36 주소 검증용 MCUboot 파티션입니다. */
+/ {
+	chosen {
+		zephyr,code-partition = &boot_partition;
+	};
+};
+
+&cpuapp_rram {
+	/delete-node/ partitions;
+
+	partitions {
+		#address-cells = <1>;
+		#size-cells = <1>;
+		ranges;
+
+		boot_partition: partition@0 {
+			compatible = "zephyr,mapped-partition";
+			label = "mcuboot";
+			reg = <0x000000 0x00f800>;
+		};
+
+		tfm_ps_partition: partition@10000 {
+			compatible = "zephyr,mapped-partition";
+			label = "tfm-ps";
+			reg = <0x010000 0x004000>;
+		};
+
+		tfm_its_partition: partition@14000 {
+			compatible = "zephyr,mapped-partition";
+			label = "tfm-its";
+			reg = <0x014000 0x004000>;
+		};
+
+		tfm_otp_partition: partition@18000 {
+			compatible = "zephyr,mapped-partition";
+			label = "tfm-otp";
+			reg = <0x018000 0x002000>;
+		};
+
+		slot0_partition: partition@1a000 {
+			compatible = "zephyr,mapped-partition";
+			label = "image-0";
+			reg = <0x01a000 0x09e000>;
+		};
+
+		slot1_partition: partition@b8000 {
+			compatible = "zephyr,mapped-partition";
+			label = "image-1";
+			reg = <0x0b8000 0x09f000>;
+		};
+
+		migration_partition: partition@157000 {
+			compatible = "zephyr,mapped-partition";
+			label = "migration";
+			reg = <0x157000 0x015000>;
+		};
+
+		arduino_fs_partition: partition@16c000 {
+			compatible = "zephyr,mapped-partition";
+			label = "arduino-fs";
+			reg = <0x16c000 0x008000>;
+		};
+
+		storage_partition: partition@174000 {
+			compatible = "zephyr,mapped-partition";
+			label = "storage";
+			reg = <0x174000 0x009000>;
+		};
+	};
+};

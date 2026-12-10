@@ -1,0 +1,22 @@
+/**
+ * @file app.overlay
+ * @brief Nordic DK의 Non-secure Arduino 핀과 콘솔을 지정합니다.
+ * SPDX-License-Identifier: MIT
+ */
+
+#include <nucode/nu54dk-arduino-pins.dtsi>
+
+/ {
+	chosen {
+		nucode,arduino-serial = &uart20;
+	};
+};
+
+/** @brief UART30은 TF-M 콘솔 전용입니다. */
+&arduino_p0_00 {
+	nucode,policy = <NUCODE_PIN_POLICY_SYSTEM_RESERVED>;
+};
+
+&arduino_p0_01 {
+	nucode,policy = <NUCODE_PIN_POLICY_SYSTEM_RESERVED>;
+};

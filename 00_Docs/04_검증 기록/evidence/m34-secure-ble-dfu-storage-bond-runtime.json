@@ -1,0 +1,864 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "M34 secure_ble_dfu authenticated signed BLE update preserves EEPROM and the existing BLE bond on one Nordic nRF54L15 DK",
+  "recorded_at_utc": "2026-12-05T15:31:45.006125+00:00",
+  "physical_required_count": 1,
+  "physical_pass_count": 1,
+  "tested_firmware_source": "13791cdb89ecdbb5fcb6cb48bb1604e324b51d3b",
+  "sketches": {
+    "baseline": "tests/hil/nu54dk/m34_secure_dfu_storage/m34_secure_dfu_storage.ino",
+    "candidate": "tests/hil/nu54dk/m34_secure_dfu_storage_update/m34_secure_dfu_storage_update.ino"
+  },
+  "target": {
+    "physical_board": "Nordic nRF54L15 DK",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=secure_ble_dfu,upload_probe=dk_jlink",
+    "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "sdk": {
+    "ncs": "3.4.2",
+    "zephyr": "4.4.2",
+    "revisions": {
+      "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+      "bootloader/mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde"
+    },
+    "toolchain_id": "fa36dcc52a"
+  },
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z",
+    "ota_dependencies": {
+      "bleak": "3.1.0",
+      "smpclient": "7.4.0",
+      "smp": "4.3.0"
+    }
+  },
+  "images": {
+    "baseline": {
+      "version": "1.0.0+1",
+      "verified_signature": true,
+      "sha256": {
+        "update.bin": "2fab2bb960d7cc6c3a54d79fd1ddc58d16e670be1c15edf15d52d716c46f430f",
+        "boot.hex": "8ec365f36123ff6eb993d7efdf161c3c0268f0aa3e9a4df9f025103593907c47",
+        "hex": "620caf7396132080752c280a34ba0c6d16ed1c26d8f3e85dae02302df4d13cb3",
+        "elf": "3641274ffc53e88ffca75470a0f44bf5cf4d132de1b42c0a45fa1f1a2a3abcd3"
+      },
+      "imgtool_digest": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+      "update_bytes": 407683,
+      "hex_ranges": {
+        "hex": [
+          [
+            "0x10000",
+            "0x73883"
+          ]
+        ],
+        "boot.hex": [
+          [
+            "0x0",
+            "0x78e4"
+          ],
+          [
+            "0x78f0",
+            "0x86c0"
+          ]
+        ]
+      },
+      "partitions": {
+        "slot0_partition": [
+          "0x10000",
+          "0xc2000"
+        ],
+        "slot1_partition": [
+          "0xc2000",
+          "0x174000"
+        ],
+        "storage_partition": [
+          "0x174000",
+          "0x17d000"
+        ]
+      }
+    },
+    "candidate": {
+      "version": "1.0.1+1",
+      "verified_signature": true,
+      "sha256": {
+        "update.bin": "3da786bbe1ea291ffd7f08f09e6a1114b218ce7e9538ce8012483cf69b00c3ca",
+        "boot.hex": "8ec365f36123ff6eb993d7efdf161c3c0268f0aa3e9a4df9f025103593907c47",
+        "hex": "d39e97c1726c89d6a261b472ac079f0d4fe8ce0838a1375f5b3393422efe0ed3",
+        "elf": "11b6ffa9e0899f0c2629a6b3537e6616e5576f59a54f62b7b7c403c524fa4aff"
+      },
+      "imgtool_digest": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+      "update_bytes": 407683,
+      "hex_ranges": {
+        "hex": [
+          [
+            "0x10000",
+            "0x73883"
+          ]
+        ],
+        "boot.hex": [
+          [
+            "0x0",
+            "0x78e4"
+          ],
+          [
+            "0x78f0",
+            "0x86c0"
+          ]
+        ]
+      },
+      "partitions": {
+        "slot0_partition": [
+          "0x10000",
+          "0xc2000"
+        ],
+        "slot1_partition": [
+          "0xc2000",
+          "0x174000"
+        ],
+        "storage_partition": [
+          "0x174000",
+          "0x17d000"
+        ]
+      }
+    },
+    "signature_algorithm": "ECDSA P-256",
+    "test_public_key_sha256_spki": "d547b3d2c510758da3f94ae428dfeb4307189b9eba1c3ae9ad39b80bcab8f915"
+  },
+  "baseline_upload": {
+    "backend": "J-Link-via-pyOCD",
+    "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+    "auto_unlock": false,
+    "programmed": [
+      {
+        "sectors": 9,
+        "bytes": 36864
+      },
+      {
+        "sectors": 100,
+        "bytes": 409600
+      }
+    ],
+    "status": "PASS"
+  },
+  "usb_uart": {
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": "VCOM1/UART20",
+    "baud": 115200,
+    "framing": "8N1",
+    "line_ending": "LF",
+    "dtr": true
+  },
+  "baseline_eeprom": {
+    "offset": 992,
+    "mirror_crc32": "1c2cbc7b",
+    "payload_length": 32,
+    "payload_sha256": "fd953b4081c44c9e49c8e769ee9ba55d706fa25b99a7cc847170587a1ffee83c",
+    "write_source": "f877d4fd41fd8b4ca887e63d82711408fa7d0dbd",
+    "commit_uart": [
+      "M34 PASS EEPROM_SEED_ALLOWED",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_COMMITTED",
+      "M34 PASS EEPROM_READBACK",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ],
+    "readback_in_final_baseline": [
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ],
+    "confirm_uart": [
+      "M34 PASS CONFIRMED",
+      "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=1",
+      "M34 END"
+    ]
+  },
+  "baseline_bond": {
+    "status": "PASS",
+    "started_utc": "2026-12-05T15:28:54.748026+00:00",
+    "software": {
+      "bleak": "3.1.0",
+      "smpclient": "7.4.0",
+      "smp": "4.3.0"
+    },
+    "arm_uart": [
+      "M34 PASS PAIRING_ARMED",
+      "M34 END"
+    ],
+    "adv_uart": [
+      "M34 PASS ADVERTISE",
+      "M34 END"
+    ],
+    "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+    "pair_uart": [
+      "M34 PASS CONNECTED",
+      "M34 SECURITY_LEVEL 2",
+      "M34 NUMERIC <redacted>",
+      "M34 PASS NUMERIC_MATCH",
+      "M34 PASS NUMERIC_ACCEPTED",
+      "M34 END",
+      "M34 SECURITY_LEVEL 4",
+      "M34 PASS BOND_VERIFIED_L4",
+      "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+      "M34 PASS NEW_PAIRING",
+      "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+    ],
+    "operator_confirmed_numeric_comparison": true,
+    "authenticated_marker": "m34-dfu-lesc",
+    "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+    "new_pairing_count": 1,
+    "disconnect_uart": [
+      "M34 DISCONNECT reason=19"
+    ],
+    "completed_utc": "2026-12-05T15:29:09.218890+00:00",
+    "numeric_confirmation_path": "Operator compared and approved the Mac dialog and DK test window on the same Mac."
+  },
+  "resumed_from_evidence_commit": "f1f4d9df1f9400ad3a0a2dafd2344f4d443c99ce",
+  "same_signed_images_and_eeprom_fixture_as_previous_run": true,
+  "updated": {
+    "status": "PASS",
+    "started_utc": "2026-12-05T15:29:32.080199+00:00",
+    "software": {
+      "bleak": "3.1.0",
+      "smpclient": "7.4.0",
+      "smp": "4.3.0"
+    },
+    "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+    "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+    "baseline_bond_reboot": {
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "smp_reset": "ACK",
+      "boot_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "M34 SECURITY_LEVEL 4",
+        "M34 DISCONNECT reason=19",
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=1",
+        "M34 END"
+      ]
+    },
+    "baseline": {
+      "ready_uart": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "read_uart": [
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ],
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "images_before_upload": [
+        {
+          "slot": 0,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "0.0.0",
+          "hash": "af833e22c94ab4809272da087562a040eb812fe47b00479f6aaa928147535899",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "upload_offsets": [
+        160,
+        33090,
+        66015,
+        98865,
+        131715,
+        164565,
+        197415,
+        230265,
+        263115,
+        295965,
+        328815,
+        361665,
+        394515,
+        407683
+      ],
+      "images_after_upload": [
+        {
+          "slot": 0,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "images_pending": [
+        {
+          "slot": 0,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": true,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "smp_reset": "ACK"
+    },
+    "candidate_before_confirm": {
+      "boot_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 DISCONNECT reason=19",
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=0 bonds=1",
+        "M34 END"
+      ],
+      "read_uart": [
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ],
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "images_before_confirm": [
+        {
+          "slot": 0,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "confirm_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 PASS CONFIRMED",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "images_after_confirm": [
+        {
+          "slot": 0,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "smp_reset": "ACK"
+    },
+    "confirmed_candidate_reboot": {
+      "boot_uart": [
+        "M34 DISCONNECT reason=19",
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "read_uart": [
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ],
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "images_after_reboot": [
+        {
+          "slot": 0,
+          "version": "1.0.1.1",
+          "hash": "f43e0cb373dd042606da21aecc47e7fe331107552a9bfb4e95fd9159f54f5dcf",
+          "bootable": true,
+          "pending": false,
+          "confirmed": true,
+          "active": true,
+          "permanent": false
+        },
+        {
+          "slot": 1,
+          "version": "1.0.0.1",
+          "hash": "bcbc206d91938d2d05791aadc0580d657a22ea1bef241f4fc2c9fd4d746fec1e",
+          "bootable": true,
+          "pending": false,
+          "confirmed": false,
+          "active": false,
+          "permanent": false
+        }
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "stop_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 PASS STOP",
+        "M34 END"
+      ]
+    },
+    "completed_utc": "2026-12-05T15:31:45.006125+00:00"
+  },
+  "result": {
+    "signed_candidate_uploaded_by_authenticated_ble_smp": "PASS",
+    "candidate_booted_as_test_image": "PASS",
+    "eeprom_preserved_before_confirmation": "PASS",
+    "existing_l4_bond_reconnected_before_confirmation": "PASS",
+    "candidate_confirmed_by_application": "PASS",
+    "confirmed_candidate_rebooted": "PASS",
+    "eeprom_and_existing_l4_bond_after_confirmed_reboot": "PASS"
+  },
+  "prior_attempts": [
+    {
+      "tested_source": "391f11309a7a3dd9dccb721aece7020d5486d6fd",
+      "initial_ready_uart": [
+        "M34 FAIL READY",
+        "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=0",
+        "M34 END"
+      ],
+      "elf_sha256": "dd77d8d26f1ee39fc9c4faf975159ac0241870c70409898aeb3837f6e6935563",
+      "swd_diagnosis": {
+        "last_error_value": 5,
+        "last_driver_error_value": -77,
+        "method": "read-only SWD of the exact ELF RAM diagnostics",
+        "auto_unlock": false,
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "target_state": "SLEEPING"
+      },
+      "failure": "EEPROM.begin treated the ZMS missing key length 0 as a corrupt record.",
+      "retry": "Accept length 0 for a missing key and retain CRC and malformed-record validation.",
+      "retry_source": "f877d4fd41fd8b4ca887e63d82711408fa7d0dbd",
+      "retry_ready_uart": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 0",
+        "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=1",
+        "M34 END"
+      ]
+    },
+    {
+      "tested_source": "f877d4fd41fd8b4ca887e63d82711408fa7d0dbd",
+      "attempts": [
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:00:07.250350+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [],
+          "error": "TimeoutError: ",
+          "completed_utc": "2026-12-05T15:00:24.687223+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:00:48.173679+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 FAIL SECURITY_EVENT 18 reason=1",
+            "M34 DISCONNECT reason=22",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "TimeoutError: ",
+          "completed_utc": "2026-12-05T15:01:07.342261+00:00"
+        }
+      ],
+      "failure": "Mac connection timed out after the BLE authentication failure while the former L2 bond was retained.",
+      "retry": "Trigger authentication through a GATT characteristic that requires both MITM and Secure Connections."
+    },
+    {
+      "tested_source": "13791cdb89ecdbb5fcb6cb48bb1604e324b51d3b",
+      "attempts": [
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:07:44.293221+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>"
+          ],
+          "error": "TimeoutError: ",
+          "completed_utc": "2026-12-05T15:08:07.050655+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:08:37.561517+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "RuntimeError: UART pairing failure: ['M34 PASS CONNECTED', 'M34 SECURITY_LEVEL 2', 'M34 NUMERIC <redacted>', 'M34 FAIL SECURITY_EVENT 18 reason=9']",
+          "completed_utc": "2026-12-05T15:09:12.206266+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:19:41.127422+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "RuntimeError: UART pairing failure: ['M34 PASS CONNECTED', 'M34 SECURITY_LEVEL 2', 'M34 NUMERIC <redacted>', 'M34 FAIL SECURITY_EVENT 18 reason=9']",
+          "completed_utc": "2026-12-05T15:20:13.679726+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:20:38.285523+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 FAIL ADVERTISE",
+            "M34 END"
+          ],
+          "error": "AssertionError: ['M34 FAIL ADVERTISE', 'M34 END']",
+          "completed_utc": "2026-12-05T15:20:39.273192+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:20:54.292030+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "RuntimeError: UART pairing failure: ['M34 PASS CONNECTED', 'M34 SECURITY_LEVEL 2', 'M34 NUMERIC <redacted>', 'M34 FAIL SECURITY_EVENT 18 reason=9']",
+          "completed_utc": "2026-12-05T15:21:26.861091+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:21:56.872077+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "RuntimeError: UART pairing failure: ['M34 PASS CONNECTED', 'M34 SECURITY_LEVEL 2', 'M34 NUMERIC <redacted>', 'M34 FAIL SECURITY_EVENT 18 reason=9']",
+          "completed_utc": "2026-12-05T15:22:29.593470+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:23:38.623465+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "RuntimeError: UART pairing failure: ['M34 PASS CONNECTED', 'M34 SECURITY_LEVEL 2', 'M34 NUMERIC <redacted>', 'M34 FAIL SECURITY_EVENT 18 reason=9']",
+          "completed_utc": "2026-12-05T15:24:11.490482+00:00"
+        },
+        {
+          "status": "FAIL",
+          "started_utc": "2026-12-05T15:24:36.725817+00:00",
+          "software": {
+            "bleak": "3.1.0",
+            "smpclient": "7.4.0",
+            "smp": "4.3.0"
+          },
+          "arm_uart": [
+            "M34 PASS PAIRING_ARMED",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "pair_uart": [
+            "M34 PASS CONNECTED",
+            "M34 SECURITY_LEVEL 2",
+            "M34 NUMERIC <redacted>",
+            "M34 FAIL SECURITY_EVENT 18 reason=9"
+          ],
+          "error": "RuntimeError: UART pairing failure: ['M34 PASS CONNECTED', 'M34 SECURITY_LEVEL 2', 'M34 NUMERIC <redacted>', 'M34 FAIL SECURITY_EVENT 18 reason=9']",
+          "completed_utc": "2026-12-05T15:25:09.082198+00:00"
+        }
+      ],
+      "failure": "Numeric comparison repeatedly ended before DK-side approval. The operator confirmed an earlier Mac dialog after the DK deadline.",
+      "retry": "The operator started and approved numeric comparison through a local DK test window, avoiding chat round-trip delays."
+    },
+    {
+      "tested_source": "13791cdb89ecdbb5fcb6cb48bb1604e324b51d3b",
+      "attempt": {
+        "status": "FAIL",
+        "started_utc": "2026-12-05T15:29:17.156368+00:00",
+        "software": {
+          "bleak": "3.1.0",
+          "smpclient": "7.4.0",
+          "smp": "4.3.0"
+        },
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "baseline_bond_reboot": {
+          "adv_uart": [
+            "M34 PASS ADVERTISE",
+            "M34 END"
+          ],
+          "smp_reset": "ACK",
+          "boot_uart": [
+            "M34 PASS CONNECTED",
+            "M34 PASS BOND_VERIFIED_L4",
+            "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+            "M34 SECURITY_LEVEL 4",
+            "M34 PASS READY",
+            "M34 EEPROM_STORED_LENGTH 1036",
+            "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=1",
+            "M34 END"
+          ]
+        },
+        "baseline": {
+          "ready_uart": [
+            "M34 DISCONNECT reason=19",
+            "M34 PASS READY",
+            "M34 EEPROM_STORED_LENGTH 1036",
+            "M34 IMAGE version=1.0.0+1 confirmed=1 bonds=1",
+            "M34 END"
+          ],
+          "read_uart": [
+            "M34 PASS EEPROM_FRAME_VALID",
+            "M34 PASS EEPROM_PRESERVED",
+            "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+            "M34 END"
+          ],
+          "adv_uart": [
+            "M34 FAIL ADVERTISE",
+            "M34 END"
+          ]
+        },
+        "error": "AssertionError: ['M34 FAIL ADVERTISE', 'M34 END']",
+        "completed_utc": "2026-12-05T15:29:20.071361+00:00"
+      },
+      "failure": "The host tried to restart advertising immediately after the SMP reboot acknowledgement.",
+      "retry": "Wait 1.5 seconds after the acknowledgement before polling and reconnecting. No image bytes were sent on the first attempt."
+    }
+  ],
+  "host_checks": {
+    "r12_eeprom_persistence": {
+      "pass": 1,
+      "fail": 0
+    },
+    "ac03_storage_contract": {
+      "pass": 6,
+      "fail": 0
+    },
+    "m21_ble_security_contract": {
+      "pass": 23,
+      "fail": 0
+    },
+    "m30_ble_dfu_legacy": {
+      "pass": 15,
+      "fail": 1,
+      "existing_failure": "test_relocated_mcuboot_key_path_binds_generated_public_key uses a Windows drive path with POSIX pathlib on macOS."
+    }
+  }
+}

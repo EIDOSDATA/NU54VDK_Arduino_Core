@@ -41,6 +41,14 @@ SDK_MANAGER_VERSION = "1.16.1"
 
 
 DEFAULT_BOARD = "nrf54l15dk/nrf54l15/cpuapp/nu54dk"
+TFM_PROFILE = "tfm_minimal"
+SIGNED_UPDATE_PROFILES = {
+    "tfm_dfu_ble": "ble",
+    "tfm_dfu_uart": "uart",
+    "tfm_dfu_spi_nor": "spi_nor",
+}
+TFM_BOARD = "nrf54l15dk/nrf54l15/cpuapp/ns"
+TFM_NCS_VERSION = "v3.4.2"
 
 
 DEFAULT_PROFILE = "standard"
@@ -77,6 +85,7 @@ FEATURE_ALLOWLIST = {
     "NUCODE_BLE_Mesh_Management": "nucode.ble.mesh-management",
     "NUCODE_BLE_Mesh_Update": "nucode.ble.mesh-update",
     "NUCODE_BLE_Security": "nucode.ble.security",
+    "NUCODE_Crypto": "nucode.crypto",
     "NUCODE_NU54DK": "nucode.board",
     "NUCODE_Peripheral_Fabric": "nucode.peripheral.fabric",
     "NUCODE_Radio_IEEE802154": "nucode.radio.ieee802154",

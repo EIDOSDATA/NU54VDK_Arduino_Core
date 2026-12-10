@@ -1,0 +1,924 @@
+{
+  "status": "PASS",
+  "started_utc": "2026-12-10T17:27:18.247021+00:00",
+  "sdk": "NCS v3.4.2",
+  "source": "d19fe42f3a7e745aeb85019198152f72e1a503a7",
+  "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+  "builds": {
+    "a": {
+      "artifacts": {
+        "hex": {
+          "name": "TransitionProbe.ino.hex",
+          "bytes": 885672,
+          "sha256": "8edc5a48b5c6bd3bfe1981ac7b01f6e0dd72ccef4c8d4be9788de82f7f4a84e8"
+        },
+        "boot.hex": {
+          "name": "TransitionProbe.ino.boot.hex",
+          "bytes": 83595,
+          "sha256": "9af949fb36e68f202af0209303b5412eb5a60c7a1c7078c7b211deb1b143a1f4"
+        },
+        "update.bin": {
+          "name": "TransitionProbe.ino.update.bin",
+          "bytes": 284136,
+          "sha256": "fd3f516a68dc6ec7a54acee1d6c79def22eb0cbdf9ddf0c065bf2d8e96aa4b05"
+        },
+        "elf": {
+          "name": "TransitionProbe.ino.elf",
+          "bytes": 2583708,
+          "sha256": "e87b5dc6405206be1ca7fbdaab4c3427bb7be261edc2f94127055c5abad66d42"
+        },
+        "secure.elf": {
+          "name": "TransitionProbe.ino.secure.elf",
+          "bytes": 1327096,
+          "sha256": "7179672bc0d4eb618a754e2291d0ed2a6915c3f329d994ea869be37e6773dc57"
+        }
+      },
+      "build_manifest_sha256": "4c9f8339b6e8c41fd5dd755405a584ba92293abdd27e510c67cacaed7407c960",
+      "cache_key": "3eb3471f4400f5e3b509ffe443d1c444621bbf835dd46689b97ba3fe77a0ca0f",
+      "sole_bootloader_verification_key": "a",
+      "compiled_verifier_sha256": "e788b0ce5da3accd26e95f0f1218578542e1034af52b50a70dd5a6ade2211526",
+      "mcuboot_kconfig": [
+        "# CONFIG_MCUBOOT_HW_DOWNGRADE_PREVENTION is not set",
+        "CONFIG_BOOT_MAX_IMG_SECTORS=160",
+        "CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y",
+        "CONFIG_BOOT_SWAP_USING_OFFSET=y",
+        "CONFIG_BOOT_VALIDATE_SLOT0=y",
+        "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION=y",
+        "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION_SECURITY_COUNTER=y"
+      ],
+      "image": {
+        "security_counter": 1,
+        "version": "0.8.0+0",
+        "payload_sha256": "6d28fc427a80eaa2726e8af1a18ae49bc47a25c6696be8db65db610ce06c5003",
+        "payload_range": [
+          4096,
+          283972
+        ],
+        "signed_span_bytes": 284135,
+        "image_hash": "0c235ace1b48c5932e10c8e901ed80267a63695cd3040bc48dc15cb444c7f95a"
+      }
+    },
+    "b": {
+      "artifacts": {
+        "hex": {
+          "name": "TransitionProbe.ino.hex",
+          "bytes": 885672,
+          "sha256": "cf7eb064e6e05a763db6d0312437bdd7f18f49aa3d375a92ec1b4bdd73dc9ee1"
+        },
+        "boot.hex": {
+          "name": "TransitionProbe.ino.boot.hex",
+          "bytes": 83595,
+          "sha256": "a4eb3e2febe77b334a41c1cf31a856a9687994df80d3c981cf9a77cbb2314220"
+        },
+        "update.bin": {
+          "name": "TransitionProbe.ino.update.bin",
+          "bytes": 284136,
+          "sha256": "f7a12ba0ac180801c2289c81a31d730f2dbd3a12897625ec78f3a53874ec54a1"
+        },
+        "elf": {
+          "name": "TransitionProbe.ino.elf",
+          "bytes": 2583708,
+          "sha256": "eae3f4b499c7585c1c54ef7069a9b0164cc56257008d444b36c42c17fa0ba783"
+        },
+        "secure.elf": {
+          "name": "TransitionProbe.ino.secure.elf",
+          "bytes": 1327096,
+          "sha256": "57952bd13b25647b99df93dac982b76fdadbe681a1702f212f1d5b53c9ddcfda"
+        }
+      },
+      "build_manifest_sha256": "c79cd820ae2ab7635ebd820e84a53ba60e532e52f0293ae08604711bd5ffee20",
+      "cache_key": "33ef0311a3570431b173934128b5ec7300d45bee757dd4fb3608eb414d39804f",
+      "sole_bootloader_verification_key": "b",
+      "compiled_verifier_sha256": "241c8c81d4eb18a4fa52c849fe6df46db175994f0a4503c8b48a73387841c54a",
+      "mcuboot_kconfig": [
+        "# CONFIG_MCUBOOT_HW_DOWNGRADE_PREVENTION is not set",
+        "CONFIG_BOOT_MAX_IMG_SECTORS=160",
+        "CONFIG_BOOT_SIGNATURE_TYPE_ECDSA_P256=y",
+        "CONFIG_BOOT_SWAP_USING_OFFSET=y",
+        "CONFIG_BOOT_VALIDATE_SLOT0=y",
+        "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION=y",
+        "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION_SECURITY_COUNTER=y"
+      ],
+      "image": {
+        "security_counter": 2,
+        "version": "0.8.0+0",
+        "payload_sha256": "a1eb867e39c8d0d38deda878283821f50bab43c5e8803604391fb06d0df6e03e",
+        "payload_range": [
+          4096,
+          283972
+        ],
+        "signed_span_bytes": 284134,
+        "image_hash": "6e8619f693858cd387b0a7d65cb43f68b07d39bc00ef00b82ab2b4d3173ae428"
+      }
+    }
+  },
+  "cases": {
+    "a_approved": {
+      "status": "PASS",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "verifier_hex_bytes_equal": true,
+      "confirmed_primary": {
+        "signed_span_bytes": 284135,
+        "signed_span_sha256": "1d28a3d67097d0de6ef9e2f28801945b049895c6069fe9274aa3a3e1ffd480f8",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1,
+        "existing_bond_gatt": {
+          "status": "PASS",
+          "marker": "m37-candidate",
+          "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "security_level": 4,
+          "encryption_key_bytes": 16,
+          "existing_bond_required": true,
+          "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+        }
+      }
+    },
+    "b_key_rotation": {
+      "status": "PASS",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "verifier_hex_bytes_equal": true,
+      "confirmed_primary": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1,
+        "existing_bond_gatt": {
+          "status": "PASS",
+          "marker": "m37-candidate",
+          "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "security_level": 4,
+          "encryption_key_bytes": 16,
+          "existing_bond_required": true,
+          "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+        }
+      }
+    },
+    "unauthorized_signer": {
+      "status": "PASS",
+      "staged": {
+        "signer": "c",
+        "file": "unauthorized_signer.signed.bin",
+        "file_sha256": "100319f2e66cd118811f2e24aa508b550a1e5a1dc57b1f4b58a6d4a878613d10",
+        "signed_span_sha256": "49bc3afaacf1b039a134979ba16f21cedc2f9950f7ed5c49b962c99c6f0b42d8",
+        "signature_verifies_against_B": false,
+        "security_counter": 2,
+        "version": "0.8.0+0",
+        "payload_sha256": "a1eb867e39c8d0d38deda878283821f50bab43c5e8803604391fb06d0df6e03e",
+        "payload_range": [
+          4096,
+          283972
+        ],
+        "signed_span_bytes": 284134,
+        "image_hash": "6e8619f693858cd387b0a7d65cb43f68b07d39bc00ef00b82ab2b4d3173ae428"
+      },
+      "stage_full_signed_bytes_read_back": true,
+      "stage_trailer_read_back": true,
+      "staged_sectors_written": 71,
+      "read_path": "pyOCD AP",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "E: Image in the secondary slot is not valid!"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "required_bootloader_diagnostic": "Image in the secondary slot is not valid",
+      "confirmed_primary_unchanged": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1
+      },
+      "secondary_trial_magic_cleared": true
+    },
+    "former_signer": {
+      "status": "PASS",
+      "staged": {
+        "signer": "a",
+        "file": "former_signer.signed.bin",
+        "file_sha256": "64f8b28c4cd32d377b75916406be91c498646d66ee7b652aca8a152747753926",
+        "signed_span_sha256": "18bf3a2fc99ea0f15fcdf3f96663ec4dc0270d403c3ac1c305359442b62e3340",
+        "signature_verifies_against_B": false,
+        "security_counter": 2,
+        "version": "0.8.0+0",
+        "payload_sha256": "a1eb867e39c8d0d38deda878283821f50bab43c5e8803604391fb06d0df6e03e",
+        "payload_range": [
+          4096,
+          283972
+        ],
+        "signed_span_bytes": 284134,
+        "image_hash": "6e8619f693858cd387b0a7d65cb43f68b07d39bc00ef00b82ab2b4d3173ae428"
+      },
+      "stage_full_signed_bytes_read_back": true,
+      "stage_trailer_read_back": true,
+      "staged_sectors_written": 56,
+      "read_path": "pyOCD AP",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "E: Image in the secondary slot is not valid!"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "required_bootloader_diagnostic": "Image in the secondary slot is not valid",
+      "confirmed_primary_unchanged": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1
+      },
+      "secondary_trial_magic_cleared": true
+    },
+    "approved_counter_lower": {
+      "status": "PASS",
+      "staged": {
+        "signer": "b",
+        "file": "approved_counter_lower.signed.bin",
+        "file_sha256": "339ee9ac0632c657e247b4ff3d97b9b577dc7498c2f7dcd5cd4b5d82b0cbdbf3",
+        "signed_span_sha256": "b02389d84e8e34946e7653d5974e620508e4e54fdaf85e1f609cbe7a9572b7ae",
+        "signature_verifies_against_B": true,
+        "security_counter": 1,
+        "version": "0.8.0+0",
+        "payload_sha256": "a1eb867e39c8d0d38deda878283821f50bab43c5e8803604391fb06d0df6e03e",
+        "payload_range": [
+          4096,
+          283972
+        ],
+        "signed_span_bytes": 284135,
+        "image_hash": "2700361f8cf46252afd7a68b1f537f03f0dc82dc77e563ada5036614b3bea440"
+      },
+      "stage_full_signed_bytes_read_back": true,
+      "stage_trailer_read_back": true,
+      "staged_sectors_written": 56,
+      "read_path": "pyOCD AP",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image 0 in slot 1 erased due to downgrade prevention"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "required_bootloader_diagnostic": "erased due to downgrade prevention",
+      "confirmed_primary_unchanged": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1
+      },
+      "secondary_trial_magic_cleared": true
+    },
+    "approved_counter_equal": {
+      "status": "PASS",
+      "staged": {
+        "signer": "b",
+        "file": "approved_counter_equal.signed.bin",
+        "file_sha256": "80ba04c0bd8bdc52ccaa33d8371bad257b33df4592f70f9c85addf374f0524f8",
+        "signed_span_sha256": "76ffae1b5177f67215e89705cc14b46c8e392254b30f7c601306543522a8a3dd",
+        "signature_verifies_against_B": true,
+        "security_counter": 2,
+        "version": "0.8.1+0",
+        "payload_sha256": "a1eb867e39c8d0d38deda878283821f50bab43c5e8803604391fb06d0df6e03e",
+        "payload_range": [
+          4096,
+          283972
+        ],
+        "signed_span_bytes": 284136,
+        "image_hash": "406d89491e0e31c995f7f4289c0dd68f494b9d133ffbd2029e36561b77653394"
+      },
+      "stage_full_signed_bytes_read_back": true,
+      "stage_trailer_read_back": true,
+      "staged_sectors_written": 56,
+      "read_path": "pyOCD AP",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: test"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: revert"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.1"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "trial_primary": {
+        "signed_span_bytes": 284136,
+        "signed_span_sha256": "76ffae1b5177f67215e89705cc14b46c8e392254b30f7c601306543522a8a3dd",
+        "primary_image_ok": "0xff",
+        "read_path": "pyOCD AP"
+      },
+      "trial_retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1
+      },
+      "revert_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: revert"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: revert"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: revert"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: revert"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "confirmed_primary_restored": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "revert_retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1
+      }
+    },
+    "approved_wired_recovery": {
+      "status": "PASS",
+      "omitted_page": "0x5f000",
+      "failure_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "E: Image in the primary slot is not valid!"
+        },
+        {
+          "uart": "NS",
+          "line": "E: Unable to find bootable image"
+        }
+      ],
+      "recovery_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "recovery_artifact_sha256": "cf7eb064e6e05a763db6d0312437bdd7f18f49aa3d375a92ec1b4bdd73dc9ee1",
+      "method": "onboard J-Link exact probe, repair the missing primary page, retain B bootloader",
+      "selected": {
+        "key": "b",
+        "security_counter": 2,
+        "feature_set": "tfm_dfu_ble"
+      },
+      "bootloader_unchanged": true,
+      "primary_confirmed": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1,
+        "existing_bond_gatt": {
+          "status": "PASS",
+          "marker": "m37-candidate",
+          "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "security_level": 4,
+          "encryption_key_bytes": 16,
+          "existing_bond_required": true,
+          "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+        }
+      }
+    }
+  },
+  "errors": [],
+  "key_fingerprints": {
+    "a": "620935414f7c45167edcbeb0f10226399e913c68c814ec85e6007d90f49abf1d",
+    "b": "fe1a7af17cf4dbe2f8bfc7b8d552ec6c9e79076437482c2342cd1543ccbc09f2",
+    "c": "3810002022fbc75320f563663e488fa2cda26652a8ff638425bca9e6fbc66644"
+  },
+  "prior_state": {
+    "primary": {
+      "signed_span_bytes": 284135,
+      "signed_span_sha256": "6d5358f10b6eb71fe671f3b3ee6a8b48b0fd8e0d049ff5895bc221d23d523103",
+      "primary_image_ok": "0x01",
+      "read_path": "pyOCD AP"
+    },
+    "retained": {
+      "role": "candidate",
+      "EEPROM": {
+        "status": "PASS",
+        "bytes": 1024,
+        "mirror_crc32": "1c2cbc7b",
+        "tail_sample_crc32": "5b7ae884"
+      },
+      "app_record": {
+        "key": "nucode/m37-transition",
+        "bytes": 0,
+        "fixture_value_equal": false,
+        "expected_state": "absent"
+      },
+      "original_bond_record_bytes_equal": true,
+      "bond_record_count": 1,
+      "existing_bond_gatt": {
+        "status": "PASS",
+        "marker": "m37-candidate",
+        "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "security_level": 4,
+        "encryption_key_bytes": 16,
+        "existing_bond_required": true,
+        "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+      }
+    }
+  },
+  "final": {
+    "status": "PASS",
+    "active_key": "b",
+    "security_counter": 2,
+    "confirmed": true,
+    "feature_set": "tfm_dfu_ble"
+  },
+  "completed_utc": "2026-12-10T17:41:00.353512+00:00",
+  "board": "Nordic nRF54L15 DK",
+  "host": {
+    "macOS": "27.2.1",
+    "macOS_build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "1.6.0 (50a0e80da)",
+    "jlink": "9.98 arm64"
+  },
+  "build_profile": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_ble,upload_probe=dk_jlink",
+  "mcuboot_sdk_revision": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+  "key_scope": {
+    "a": "previous approved laboratory key",
+    "b": "replacement approved laboratory key",
+    "c": "unapproved laboratory control key",
+    "production_credentials_used": false,
+    "fingerprint_digest": "SHA-256 of imgtool getpub raw output"
+  },
+  "counter_scope": {
+    "mode": "MCUboot software comparison with the confirmed active primary",
+    "hardware_rollback_protection": false,
+    "default_builder_counter": 1,
+    "minimum_authorized_wired_recovery_counter_for_test_device": 2
+  },
+  "probe_guard": {
+    "selected": "exact onboard J-Link",
+    "auto_unlock": false,
+    "mass_erase": false,
+    "probe_recover": false,
+    "resets": "software SYSRESETREQ",
+    "swd_writes_target_settings_or_littlefs": false
+  },
+  "procedure": "../../05_릴리스/v0.8.0/SIGNING_RECOVERY.md",
+  "retention": {
+    "artifact_directories": [
+      "build-a",
+      "build-b"
+    ],
+    "private_keys_omitted": true,
+    "negative_images_built_from_release_profile_payload_before_staging": true
+  }
+}

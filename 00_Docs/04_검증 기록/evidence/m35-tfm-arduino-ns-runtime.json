@@ -1,0 +1,615 @@
+{
+  "schema_version": 1,
+  "milestone": "M35",
+  "status": "PASS",
+  "scope": "Arduino /ns TF-M minimal development profile, one physical Nordic DK",
+  "started_utc": "2026-12-05T17:16:28.358341+00:00",
+  "completed_utc": "2026-12-05T17:18:24.030935+00:00",
+  "build": {
+    "status": "PASS",
+    "core_revision": "4a9ad040fd73651dddd7b53d1b4b9608b12cf32a",
+    "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "host": "macOS 27.2.1 26B131 arm64",
+    "arduino_cli": "1.6.0 (50a0e80da)",
+    "ncs": "v3.4.2",
+    "zephyr": "v4.4.2",
+    "tfm_revision": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "toolchain": "fa36dcc52a",
+    "sdk_module_revisions": {
+      "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+    },
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_minimal,upload_probe=dk_jlink",
+    "board_target": "nrf54l15dk/nrf54l15/cpuapp/ns",
+    "sysbuild": true,
+    "domains": [
+      "app"
+    ],
+    "mcuboot": false,
+    "protected_storage_and_its": false,
+    "ns_config_sha256": "18c17e388d69d9f366e949a8813e246bdc6fe124e5c780524e37bda1dad53a48",
+    "config": {
+      "use_tfm_client": "CONFIG_MBEDTLS_PSA_CRYPTO_CLIENT=y",
+      "sfn_service_model": "CONFIG_TFM_SFN=y",
+      "fatal_reset": "CONFIG_RESET_ON_FATAL_ERROR=y",
+      "volatile_rng": "CONFIG_TFM_CRYPTO_RNG_MODULE_ENABLED=y",
+      "volatile_key_management": "CONFIG_TFM_CRYPTO_KEY_MODULE_ENABLED=y",
+      "mac": "CONFIG_TFM_CRYPTO_MAC_MODULE_ENABLED=y",
+      "tfm_isolation_level": 1
+    },
+    "layout": {
+      "secure_rram": [
+        "0x0",
+        "0x80000"
+      ],
+      "nonsecure_rram": [
+        "0x8a000",
+        "0x175000"
+      ],
+      "secure_sram": [
+        "0x20000000",
+        "0x20020000"
+      ],
+      "nonsecure_sram": [
+        "0x20020000",
+        "0x20040000"
+      ],
+      "ranges_end_exclusive": true
+    },
+    "fixture_source_sha256": {
+      "TfmFixture.cpp": "a3fd815e3a0a0868040cf1bfea160c2fc5d9fc7d03781e78d41320212904142c",
+      "TfmFixture.h": "fdfc8e7bd4707bdc508a0d74df0f69b7980de2dda930203b13af607d8444e0e7",
+      "m35_tfm_ns.ino": "e23370830f9855f6bbdbda5a9ed1924f9cd51f8a21a24d49a364a3dae8054d11",
+      "prj.conf": "7434bcb27e75b41fa53f090a0b6842c1b980372f8e18c9549933efab309115ae"
+    },
+    "artifacts": {
+      "bin": {
+        "filename": "m35_tfm_ns.ino.bin",
+        "bytes": 47344,
+        "sha256": "e6b2642d5716c6f981159ec0b053bf5378f546e484b3bfbb0a2772da6397f3c5"
+      },
+      "elf": {
+        "filename": "m35_tfm_ns.ino.elf",
+        "bytes": 1380876,
+        "sha256": "e3136aa975dc1f21673c69517a7826f259aac353c31b1309f9d37090a91901ee"
+      },
+      "hex": {
+        "filename": "m35_tfm_ns.ino.hex",
+        "bytes": 289152,
+        "sha256": "9d4f8f771c06d53f41949bc1db0d919d36185b051bcae333db505482552903e5"
+      },
+      "map": {
+        "filename": "m35_tfm_ns.ino.map",
+        "bytes": 625665,
+        "sha256": "95caf61a86c8aec8c3f9fd9c1f32dc8d3d319071238eb3618809824c8873136e"
+      },
+      "nonsecure.hex": {
+        "filename": "m35_tfm_ns.ino.nonsecure.hex",
+        "bytes": 133277,
+        "sha256": "c0f367754dfd34d2fbb1919f97d601064bc81b0b40707bb22314b1dd6cc5c35a"
+      },
+      "secure.elf": {
+        "filename": "m35_tfm_ns.ino.secure.elf",
+        "bytes": 1206808,
+        "sha256": "33f08528fc18dbfa56fbea26b09d7372d40a1010e458433ea71f955f6ab1c4be"
+      },
+      "secure.hex": {
+        "filename": "m35_tfm_ns.ino.secure.hex",
+        "bytes": 162567,
+        "sha256": "faf47918024f0945f575f1f59f0b02f8fd7c1d6c9b903feab0eea8aa41d7afa8"
+      }
+    },
+    "input_cache_key": "dd530a255c4fec12d5b24750c66eaa80d159d53f72d08311a0ab3e2e96ff92c6"
+  },
+  "fixture": {
+    "board_count": 1,
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": {
+      "secure_vcom0_sha256": "e3228896720b7c5dd660715afd66cde1d45a65757cd398f3329d7a510dce8629",
+      "nonsecure_vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "baud": 115200,
+      "framing": "8N1",
+      "dtr": true
+    }
+  },
+  "upload": {
+    "exit_code": 0,
+    "guard": [
+      {
+        "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+        "SDK_files_modified": false,
+        "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+        "backend": "J-Link-via-pyOCD",
+        "dll_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "unlock_recover": "DENIED"
+      }
+    ],
+    "status": "PASS",
+    "method": "Arduino CLI upload, guarded onboard J-Link via SDK pyOCD",
+    "erase": "sector",
+    "auto_unlock": false,
+    "mass_erase": false,
+    "recover": false,
+    "merged_hex_sha256": "9d4f8f771c06d53f41949bc1db0d919d36185b051bcae333db505482552903e5",
+    "readback": "PASS",
+    "merged_hex_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x478"
+      ],
+      [
+        "0x480",
+        "0x47aa"
+      ],
+      [
+        "0x47c0",
+        "0xe1d4"
+      ],
+      [
+        "0x8a000",
+        "0x93df4"
+      ],
+      [
+        "0x93e00",
+        "0x958f0"
+      ]
+    ]
+  },
+  "psa_and_fault": {
+    "status": "PASS",
+    "boot_challenge_sha256": [
+      "d3f524789bc1c686030056d773be891de3224105d3630c1f1245e583b8c87142",
+      "c2be966f7ab9a99808684a40d4c569211140fef279e1b0c8899e342ee1e6aec2"
+    ],
+    "fault_origin": "Non-secure Arduino sketch k_panic()",
+    "reset": "NCS fatal handler, no host reset or power removal after FAULT",
+    "prior_volatile_handle_status": -136,
+    "allowed_and_denied_operations_rechecked_after_fault": true,
+    "before_and_after_panic": {
+      "psa_crypto_init": 0,
+      "psa_generate_random": 0,
+      "psa_generate_key": 0,
+      "psa_mac_compute": 0,
+      "psa_mac_verify": 0,
+      "psa_export_key_without_export": -133,
+      "psa_mac_compute_verify_only": -133
+    },
+    "uart": [
+      {
+        "s": 32.681,
+        "uart": "S",
+        "line": "[INF] Pins have been configured as secure."
+      },
+      {
+        "s": 32.681,
+        "uart": "S",
+        "line": "[INF] GPIO port: 0x00000000"
+      },
+      {
+        "s": 32.681,
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000000"
+      },
+      {
+        "s": 32.681,
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000001"
+      },
+      {
+        "s": 32.681,
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "s": 32.681,
+        "uart": "S",
+        "line": "[NOT] Built Sat 05 Dec 2026 17:16:05 UTC"
+      },
+      {
+        "s": 32.681,
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "s": 32.681,
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "s": 32.681,
+        "uart": "NS",
+        "line": "M35 PSA_INIT 0"
+      },
+      {
+        "s": 32.681,
+        "uart": "NS",
+        "line": "M35 PSA_RANDOM 0"
+      },
+      {
+        "s": 32.681,
+        "uart": "NS",
+        "line": "M35 BOOT_CHALLENGE [hashed]"
+      },
+      {
+        "s": 32.681,
+        "uart": "NS",
+        "line": "M35 READY"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 KEY_CREATE 0"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 HMAC_COMPUTE 0"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 HMAC_VERIFY 0"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 KEY_EXPORT -133"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 VERIFY_ONLY_CREATE 0"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 VERIFY_ONLY_SIGN -133"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 VERIFY_ONLY_DESTROY 0"
+      },
+      {
+        "s": 32.704,
+        "uart": "NS",
+        "line": "M35 ACTIVE_HANDLE 1073741824"
+      },
+      {
+        "s": 32.726,
+        "uart": "NS",
+        "line": "M35 NS_PANIC"
+      },
+      {
+        "s": 32.771,
+        "uart": "NS",
+        "line": "[00:00:53.226,923] <err> os: r0/a1:  0x00000004  r1/a2:  0x00000000  r2/a3:  0x0000704e"
+      },
+      {
+        "s": 32.771,
+        "uart": "NS",
+        "line": "[00:00:53.235,503] <err> os: r3/a4:  0x00000004 r12/ip:  0x00003509 r14/lr:  0x00092aad"
+      },
+      {
+        "s": 32.771,
+        "uart": "NS",
+        "line": "[00:00:53.244,136] <err> os:  xpsr:  0x81000000"
+      },
+      {
+        "s": 32.794,
+        "uart": "NS",
+        "line": "[00:00:53.249,324] <err> os: Faulting instruction address (r15/pc): 0x0008aaa8"
+      },
+      {
+        "s": 32.794,
+        "uart": "NS",
+        "line": "[00:00:53.257,188] <err> os: >>> ZEPHYR FATAL ERROR 4: Kernel panic on CPU 0"
+      },
+      {
+        "s": 32.794,
+        "uart": "NS",
+        "line": "[00:00:53.264,874] <err> os: Current thread: 0x20020af0 (unknown)"
+      },
+      {
+        "s": 32.817,
+        "uart": "S",
+        "line": "[INF] Pins have been configured as secure."
+      },
+      {
+        "s": 32.817,
+        "uart": "S",
+        "line": "[INF] GPIO port: 0x00000000"
+      },
+      {
+        "s": 32.817,
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000000"
+      },
+      {
+        "s": 32.817,
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000001"
+      },
+      {
+        "s": 32.817,
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "s": 32.839,
+        "uart": "S",
+        "line": "[NOT] Built Sat 05 Dec 2026 17:16:05 UTC"
+      },
+      {
+        "s": 32.839,
+        "uart": "NS",
+        "line": "[00:00:53.271,611] <err> fatal_error: Resetting system\r*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "s": 32.863,
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "s": 32.863,
+        "uart": "NS",
+        "line": "M35 PSA_INIT 0"
+      },
+      {
+        "s": 32.863,
+        "uart": "NS",
+        "line": "M35 PSA_RANDOM 0"
+      },
+      {
+        "s": 32.863,
+        "uart": "NS",
+        "line": "M35 BOOT_CHALLENGE [hashed]"
+      },
+      {
+        "s": 32.863,
+        "uart": "NS",
+        "line": "M35 READY"
+      },
+      {
+        "s": 32.886,
+        "uart": "NS",
+        "line": "M35 STALE_HANDLE -136"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 KEY_CREATE 0"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 HMAC_COMPUTE 0"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 HMAC_VERIFY 0"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 KEY_EXPORT -133"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 VERIFY_ONLY_CREATE 0"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 VERIFY_ONLY_SIGN -133"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 VERIFY_ONLY_DESTROY 0"
+      },
+      {
+        "s": 32.907,
+        "uart": "NS",
+        "line": "M35 ACTIVE_HANDLE 1073741824"
+      },
+      {
+        "s": 32.924,
+        "uart": "NS",
+        "line": "M35 ACTIVE_DESTROY 0"
+      }
+    ]
+  },
+  "restoration": {
+    "status": "PASS",
+    "snapshot_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0xf000"
+      ],
+      [
+        "0x80000",
+        "0x96000"
+      ],
+      [
+        "0x174000",
+        "0x17d000"
+      ]
+    ],
+    "restored_sector_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x1000"
+      ],
+      [
+        "0x1000",
+        "0x2000"
+      ],
+      [
+        "0x2000",
+        "0x3000"
+      ],
+      [
+        "0x3000",
+        "0x4000"
+      ],
+      [
+        "0x4000",
+        "0x5000"
+      ],
+      [
+        "0x5000",
+        "0x6000"
+      ],
+      [
+        "0x6000",
+        "0x7000"
+      ],
+      [
+        "0x7000",
+        "0x8000"
+      ],
+      [
+        "0x8000",
+        "0x9000"
+      ],
+      [
+        "0x9000",
+        "0xa000"
+      ],
+      [
+        "0xa000",
+        "0xb000"
+      ],
+      [
+        "0xb000",
+        "0xc000"
+      ],
+      [
+        "0xc000",
+        "0xd000"
+      ],
+      [
+        "0xd000",
+        "0xe000"
+      ],
+      [
+        "0xe000",
+        "0xf000"
+      ],
+      [
+        "0x8a000",
+        "0x8b000"
+      ],
+      [
+        "0x8b000",
+        "0x8c000"
+      ],
+      [
+        "0x8c000",
+        "0x8d000"
+      ],
+      [
+        "0x8d000",
+        "0x8e000"
+      ],
+      [
+        "0x8e000",
+        "0x8f000"
+      ],
+      [
+        "0x8f000",
+        "0x90000"
+      ],
+      [
+        "0x90000",
+        "0x91000"
+      ],
+      [
+        "0x91000",
+        "0x92000"
+      ],
+      [
+        "0x92000",
+        "0x93000"
+      ],
+      [
+        "0x93000",
+        "0x94000"
+      ],
+      [
+        "0x94000",
+        "0x95000"
+      ],
+      [
+        "0x95000",
+        "0x96000"
+      ]
+    ],
+    "compared_bytes": 188416,
+    "before_sha256": "3eeee661ce1eebe28f6d0669bc709808135923aa400bbf369a6adddcee5b4993",
+    "after_sha256": "3eeee661ce1eebe28f6d0669bc709808135923aa400bbf369a6adddcee5b4993",
+    "m34_signed_firmware_and_eeprom": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ]
+  },
+  "artifact_preflight_negative": [
+    "Changed byte rejected",
+    "Non-code range rejected",
+    "Unexpected start-address record rejected",
+    "Missing Secure image rejected"
+  ],
+  "development_retries": [
+    {
+      "failure": "TFM_NFCT_PINS_AS_GPIOS is not user-configurable.",
+      "resolution": "Inherit the pinned Nordic DK target setting."
+    },
+    {
+      "failure": "PSA header unavailable to Arduino library discovery.",
+      "resolution": "Moved SDK-specific fixture code to C++ and guarded it during discovery."
+    },
+    {
+      "failure": "Enabled TF-M key-derivation module had no selected derivation algorithm.",
+      "resolution": "Disabled unused TF-M key derivation in the minimal profile."
+    },
+    {
+      "failure": "cstdlib is unavailable in Zephyr minimal C++ runtime.",
+      "resolution": "Used the C standard library headers in the fixture."
+    },
+    {
+      "failure": "IntelHex interpreted the two ELF start-address records as a merge conflict.",
+      "resolution": "Validated data records separately and required merged HEX without a start-address record."
+    }
+  ],
+  "not_run": [
+    "Unrelated PSA clients or key owner namespaces, persistent KMU and provisioning",
+    "Production debug protection, signed update, cross-layout data migration",
+    "NU54VDK hardware and other feature sets with TF-M"
+  ],
+  "regression_checks": {
+    "standard_blink": {
+      "status": "PASS",
+      "scope": "Arduino CLI compile",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "board_target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+    },
+    "host_m13_and_m30_units": {
+      "passed": 26,
+      "skipped": 2
+    }
+  }
+}

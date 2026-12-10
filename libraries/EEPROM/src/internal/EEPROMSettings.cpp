@@ -98,7 +98,8 @@ namespace nucode::eeprom::internal
         }
 
         const ssize_t stored_size = settings_get_val_len(settings_key);
-        if (stored_size == -ENOENT)
+        // Settings/ZMS는 저장 키가 없을 때 길이 0을 반환합니다.
+        if (stored_size == 0 || stored_size == -ENOENT)
         {
             memset(state.mirror, 0xff, requested_size);
             state.length = requested_size;

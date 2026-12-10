@@ -198,17 +198,29 @@ namespace nucode::nu54dk
         /** @brief GRTC alarm이 대기 중인지 반환합니다. */
         [[nodiscard]] bool alarmPending() const noexcept;
 
-        /** @brief Settings/ZMS 저장소를 초기화합니다. */
+        /** @brief 스레드에서 Settings/ZMS 저장소를 초기화합니다. 성공 후 다시 호출해도 됩니다. */
         Error storageBegin() noexcept;
 
-        /** @brief `nucode/` namespace에 제한된 값을 저장합니다. */
+        /**
+         * @brief 스레드에서 `nucode/` 아래에 1~256바이트를 저장하거나 기존 값을 교체합니다.
+         * @param key 영문자, 숫자, 밑줄, 하이픈, 마침표로 구성된 1~48자 이름입니다.
+         * @note 초기화 후 호출합니다. 성공한 값은 전원을 다시 켜도 남습니다.
+         */
         Error storagePut(const char *key, const void *value, std::size_t length) noexcept;
 
-        /** @brief 저장된 값을 읽고 실제 길이를 반환합니다. */
+        /**
+         * @brief 초기화 후 스레드에서 저장된 값 전체를 읽습니다.
+         * @param actual_length 성공하거나 버퍼가 작으면 값의 길이, 그 밖의 오류에서는 0입니다.
+         * @return 키가 없으면 `Error::not_found`, 버퍼가 작으면 `Error::buffer_too_small`입니다.
+         * @note 오류 시 출력 버퍼는 그대로 유지합니다.
+         */
         Error storageGet(const char *key, void *value, std::size_t capacity,
                          std::size_t &actual_length) noexcept;
 
-        /** @brief `nucode/` namespace의 한 값을 삭제합니다. */
+        /**
+         * @brief 초기화 후 스레드에서 한 값을 삭제합니다. 이미 없는 키도 성공합니다.
+         * @note 이후 해당 키의 읽기는 `Error::not_found`를 반환합니다. 삭제는 논리 삭제입니다.
+         */
         Error storageRemove(const char *key) noexcept;
 
         /**

@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "date_local": "2026-12-10",
+  "milestone": "M37",
+  "activity": "Release support candidates and Nordic DK boundary HIL",
+  "source_parent": "3ddd8afc7ae62aebbc53925521115b1c53261c39",
+  "status": "PASS",
+  "release_qualification": "HOLD",
+  "sdk": {
+    "version": "v3.4.2",
+    "toolchain_bundle": "fa36dcc52a",
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+    "tfm": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "source_sha256": {
+    "tools/nu54-builder/src/nu54_builder_impl/signed_update.py": "8d84f5c7264d3ce373021e76d2156f9abae57bd312ff8bef518cb4e6fcc169b4",
+    "variants/nu54dk/signed_update/sysbuild.cmake": "95df0fde38a00544a343ea7ee55e1a26e3a489867fc15862d9d83cd4a98dc61c"
+  },
+  "support_matrix": {
+    "sha256": "704d77a2751f34b6a5809bd25ee58e6de7bbf66b275554ecb0786a94493c61c0",
+    "menu_checks": [
+      {
+        "profile": "standard",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "standard",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "adaptive",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "adaptive",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "ble",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "ble",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "secure_ble_dfu",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "secure_ble_dfu",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_minimal",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_minimal",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_dfu_ble",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_dfu_ble",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_dfu_uart",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_dfu_uart",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_dfu_spi_nor",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "tfm_dfu_spi_nor",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "fabric",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "fabric",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "ble_audio_io",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "ble_audio_io",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "radio_ieee802154",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "radio_ieee802154",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "radio_esb",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "radio_esb",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "coexistence_ble_mesh",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "coexistence_ble_mesh",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "coexistence_ble_154",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "coexistence_ble_154",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "coexistence_ble_esb",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "coexistence_ble_esb",
+        "probe": "pyocd",
+        "status": "PASS"
+      },
+      {
+        "profile": "external_coexistence",
+        "probe": "dk_jlink",
+        "status": "PASS"
+      },
+      {
+        "profile": "external_coexistence",
+        "probe": "pyocd",
+        "status": "PASS"
+      }
+    ],
+    "rows": [
+      {
+        "profile": "standard",
+        "nordic_dk": "기본 공개 후보",
+        "nu54vdk": "기본 공개 후보"
+      },
+      {
+        "profile": "adaptive",
+        "nordic_dk": "실험용",
+        "nu54vdk": "실험용"
+      },
+      {
+        "profile": "ble",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "secure_ble_dfu",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "tfm_minimal",
+        "nordic_dk": "개발용",
+        "nu54vdk": "지원 제외"
+      },
+      {
+        "profile": "tfm_dfu_ble",
+        "nordic_dk": "개발용",
+        "nu54vdk": "지원 제외"
+      },
+      {
+        "profile": "tfm_dfu_uart",
+        "nordic_dk": "개발용",
+        "nu54vdk": "지원 제외"
+      },
+      {
+        "profile": "tfm_dfu_spi_nor",
+        "nordic_dk": "개발용",
+        "nu54vdk": "지원 제외"
+      },
+      {
+        "profile": "fabric",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "ble_audio_io",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "radio_ieee802154",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "radio_esb",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "coexistence_ble_mesh",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "coexistence_ble_154",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      },
+      {
+        "profile": "coexistence_ble_esb",
+        "nordic_dk": "실험용",
+        "nu54vdk": "실험용"
+      },
+      {
+        "profile": "external_coexistence",
+        "nordic_dk": "기존 범위",
+        "nu54vdk": "기존 범위"
+      }
+    ]
+  },
+  "hardware": {
+    "board": "Nordic nRF54L15 DK",
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "transport": "onboard J-Link and UART20/VCOM1",
+    "nu54vdk_physical_test": "NOT_RUN",
+    "artifacts": {
+      "baseline": {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_uart,upload_probe=dk_jlink",
+        "manifest_sha256": "8bef42b00830a5d567603a74b1d2d512f2fac813f4156a2c6c7eceb394f4e0a7",
+        "artifacts": {
+          "hex": {
+            "sha256": "f2f05476b4ddc3e3972e57296265e62f0612fc27eae878b4a2f6558280d4d255",
+            "bytes": 615600,
+            "file": "M37Probe.ino.hex"
+          },
+          "elf": {
+            "sha256": "99ad9b4612be1f987bcad41f7bfb43a557820e133dc05d29809b7caddecc1142",
+            "bytes": 1356840,
+            "file": "M37Probe.ino.elf"
+          },
+          "secure.elf": {
+            "sha256": "8f9943944ddc2dc18f890892ce5dec1fbe0d5ae471afdb61e5b7dedb2a79a960",
+            "bytes": 1218656,
+            "file": "M37Probe.ino.secure.elf"
+          },
+          "boot.hex": {
+            "sha256": "2f621ddc745408b7168a37ad4a5f597d3c852451ba8fe03f9f327229d532f62b",
+            "bytes": 107543,
+            "file": "M37Probe.ino.boot.hex"
+          },
+          "update.bin": {
+            "sha256": "aa36f92c33401e50716a8b99bfb3604d736e47939dd691aa2fdb383e4fc14bce",
+            "bytes": 177420,
+            "file": "M37Probe.ino.update.bin"
+          }
+        },
+        "boot_serial_translation_unit_sha256": "1adfa7d71f5c3f2c6d15b15d7da383df1070521f59abbbcf4cb3b5eec73c8dac",
+        "mcuboot_kconfig": [
+          "CONFIG_MCUBOOT_SERIAL=y",
+          "CONFIG_MCUBOOT_SERIAL_DIRECT_IMAGE_UPLOAD=y",
+          "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION_SECURITY_COUNTER=y"
+        ]
+      },
+      "trial": {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_uart,upload_probe=dk_jlink",
+        "manifest_sha256": "22d8957dd2520aa160b4278231720cc3a578193081a70ff920a9d5329c9cebbe",
+        "artifacts": {
+          "hex": {
+            "sha256": "435a2d6872b10759d39afb271fb856f82a4f654205c9f7bbfb3b27772f6b325e",
+            "bytes": 615592,
+            "file": "M37Probe.ino.hex"
+          },
+          "elf": {
+            "sha256": "5e7284449f74ee6f4876444ba65b2aa0c231598f697f541509a5eb8576932655",
+            "bytes": 1356836,
+            "file": "M37Probe.ino.elf"
+          },
+          "secure.elf": {
+            "sha256": "8677abbb63253e31647607c7e7b84142f38f05849c125e501f9fa13dd65246dd",
+            "bytes": 1218656,
+            "file": "M37Probe.ino.secure.elf"
+          },
+          "boot.hex": {
+            "sha256": "2f621ddc745408b7168a37ad4a5f597d3c852451ba8fe03f9f327229d532f62b",
+            "bytes": 107543,
+            "file": "M37Probe.ino.boot.hex"
+          },
+          "update.bin": {
+            "sha256": "bd6ee40a48cf6eed2691e3c31571153001bdaa0f28ce92d58f3caa787c319981",
+            "bytes": 177416,
+            "file": "M37Probe.ino.update.bin"
+          }
+        },
+        "boot_serial_translation_unit_sha256": "1adfa7d71f5c3f2c6d15b15d7da383df1070521f59abbbcf4cb3b5eec73c8dac",
+        "mcuboot_kconfig": [
+          "CONFIG_MCUBOOT_SERIAL=y",
+          "CONFIG_MCUBOOT_SERIAL_DIRECT_IMAGE_UPLOAD=y",
+          "CONFIG_MCUBOOT_DOWNGRADE_PREVENTION_SECURITY_COUNTER=y"
+        ]
+      },
+      "legacy": {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "manifest_sha256": "1b0eaa752bc541d75db10008f5ffc43344c79abc87d8366bd07cb9f3273324be",
+        "artifacts": {
+          "hex": {
+            "sha256": "33810c9e151d6c47a1600e2d2a3b3bf9b078d38e35b2e366f6c2828e0036cbc5",
+            "bytes": 242146,
+            "file": "M37Probe.ino.hex"
+          },
+          "elf": {
+            "sha256": "eef22b64635b8fe41cc307201c652e59b4184dbdd578aa3cf4db490e7b1799d5",
+            "bytes": 2453852,
+            "file": "M37Probe.ino.elf"
+          }
+        }
+      }
+    },
+    "fixture_source_sha256": {
+      "M37Probe.ino": "df19fb5116ff78ddf13f3cf7b3c6eab68979a9c1f37b8a43d03dd6e59cb477f9",
+      "fixture.cpp": "f2b113d751a4ca83b3f0560cf6b54429b258544adb40e6446a8ac1cc917f5743",
+      "prj.conf": "524a6b1b4b9b3889f10b181800e047f3b5d3c9ef96c9f263a24cbae1766ecbf8"
+    }
+  },
+  "uart": {
+    "status": "PASS",
+    "slot_map": {
+      "images": [
+        {
+          "image": 0,
+          "slots": [
+            {
+              "slot": 0,
+              "size": 647168,
+              "upload_image_id": 1
+            },
+            {
+              "slot": 1,
+              "size": 651264,
+              "upload_image_id": 2
+            }
+          ],
+          "max_image_size": 638976
+        }
+      ]
+    },
+    "payload_max_bytes": 638976,
+    "rejections": {
+      "primary_selection": {
+        "rc": 3
+      },
+      "undeclared_selection": {
+        "rc": 3
+      },
+      "one_unit_past_payload_end": {
+        "rc": 3
+      },
+      "empty_first_chunk": {
+        "rc": 3
+      },
+      "primary_confirmation": {
+        "rc": 3
+      },
+      "unidentified_test_request": {
+        "rc": 3
+      },
+      "test_request_for_primary_hash": {
+        "rc": 3
+      }
+    },
+    "rejected_request_control_sha256": {
+      "0x1a000": "0c237f06cd9601f36aa599d378d85f8c956c4c28aa8b6e3e08e9a877950266aa",
+      "0xb6000": "baafc026e20daba97ea89a1645661dfe066bdefcf2082b7604a0e566872d4890",
+      "0xb8000": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "0x155000": "7d2c7ac4888bfd75cd5f56e8d61f69595121183afc81556c876732fd3782c62f",
+      "0x16bf00": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b"
+    },
+    "protected_samples_unchanged": true,
+    "allowed_transfer": {
+      "upload_image_id": 2,
+      "first_write_offset": 0,
+      "declared_bytes": 177416,
+      "acknowledged_bytes": 177416,
+      "acknowledged_sha256": "bd6ee40a48cf6eed2691e3c31571153001bdaa0f28ce92d58f3caa787c319981",
+      "chunk_bytes": 512,
+      "acknowledged_chunks": 347
+    },
+    "secondary_before_arming": {
+      "offset": "0xb9000",
+      "bytes": 177416,
+      "sha256": "bd6ee40a48cf6eed2691e3c31571153001bdaa0f28ce92d58f3caa787c319981",
+      "test_magic": "ffffffffffffffffffffffffffffffff",
+      "read_path": "pyOCD AP"
+    },
+    "armed_trial_image": true
+  },
+  "nonsecure_write_protection": {
+    "nonsecure_readonly_code": {
+      "address": "0x43e40",
+      "bytes": 16,
+      "read_path": "pyOCD AP",
+      "before_sha256": "72f0f6f59c3a57e3abed5b59f39345261c1ce86f3cc3c818f3405cd7e7dc0b65",
+      "after_sha256": "72f0f6f59c3a57e3abed5b59f39345261c1ce86f3cc3c818f3405cd7e7dc0b65",
+      "uart": [
+        {
+          "lane": "NS",
+          "line": "M37 WRITE_BEGIN baseline 0x00043e40"
+        },
+        {
+          "lane": "NS",
+          "line": "r0/a1:  0x00043e40  r1/a2:  0x00043e51  r2/a3:  0x00043e60"
+        },
+        {
+          "lane": "NS",
+          "line": "r3/a4:  0x00043e3f r12/ip:  0x00000000 r14/lr:  0x0003c0ef"
+        },
+        {
+          "lane": "NS",
+          "line": "xpsr:  0x81000000"
+        },
+        {
+          "lane": "NS",
+          "line": "Faulting instruction address (r15/pc): 0x00043030\r*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        },
+        {
+          "lane": "NS",
+          "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+        }
+      ],
+      "unchanged": true,
+      "status": "PASS",
+      "settings_after_reset": [
+        "M37 RECORD role=baseline length=16 match=1"
+      ],
+      "fault_at_elf_instruction": {
+        "pc": "0x43030",
+        "elf_sha256": "99ad9b4612be1f987bcad41f7bfb43a557820e133dc05d29809b7caddecc1142",
+        "decoded_instruction": "43030:\tf803 4f01 \tstrb.w\tr4, [r3, #1]!",
+        "destination_address_matches_canary": true
+      }
+    },
+    "secure_migration_staging": {
+      "address": "0x16bf00",
+      "bytes": 16,
+      "read_path": "pyOCD AP",
+      "before_sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b",
+      "after_sha256": "5ac6a5945f16500911219129984ba8b387a06f24fe383ce4e81a73294065461b",
+      "uart": [
+        {
+          "lane": "NS",
+          "line": "M37 WRITE_BEGIN baseline 0x0016bf00"
+        },
+        {
+          "lane": "NS",
+          "line": "r0/a1:  0x0016bf00  r1/a2:  0x00043e51  r2/a3:  0x00043e60"
+        },
+        {
+          "lane": "NS",
+          "line": "r3/a4:  0x0016beff r12/ip:  0x00000000 r14/lr:  0x0003c0ef"
+        },
+        {
+          "lane": "NS",
+          "line": "xpsr:  0x81000000"
+        },
+        {
+          "lane": "NS",
+          "line": "Faulting instruction address (r15/pc): 0x00043030\r*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        },
+        {
+          "lane": "NS",
+          "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+        }
+      ],
+      "unchanged": true,
+      "status": "PASS",
+      "settings_after_reset": [
+        "M37 RECORD role=baseline length=16 match=1"
+      ],
+      "fault_at_elf_instruction": {
+        "pc": "0x43030",
+        "elf_sha256": "99ad9b4612be1f987bcad41f7bfb43a557820e133dc05d29809b7caddecc1142",
+        "decoded_instruction": "43030:\tf803 4f01 \tstrb.w\tr4, [r3, #1]!",
+        "destination_address_matches_canary": true
+      }
+    }
+  },
+  "app_data": {
+    "empty_before_seed": [
+      "M37 RECORD role=legacy length=0 match=0"
+    ],
+    "seed": [
+      "M37 SEED 0",
+      "M37 RECORD role=legacy length=16 match=1"
+    ],
+    "first_tfm_boot": [
+      "M37 RECORD role=baseline length=16 match=1"
+    ],
+    "trial": [
+      "M37 RECORD role=trial length=16 match=1"
+    ],
+    "trial_primary": {
+      "signed_span_bytes": 177415,
+      "signed_span_sha256": "6610a5226b616f8b7b1695ea82528b1aa891c22413ff84e58d8ef806d2f2f75f",
+      "primary_image_ok": "0xff",
+      "read_path": "pyOCD AP"
+    },
+    "rollback": [
+      "M37 RECORD role=baseline length=16 match=1"
+    ],
+    "rollback_primary": {
+      "signed_span_bytes": 177418,
+      "signed_span_sha256": "855a7960a272b49f7d25db407b23fe1bb83180363c5f312872396231e5ace16e",
+      "primary_image_ok": "0x01",
+      "read_path": "pyOCD AP"
+    },
+    "legacy_after_return": [
+      "M37 RECORD role=legacy length=16 match=1"
+    ],
+    "record_cleanup": [
+      "M37 DELETE 0",
+      "M37 RECORD role=legacy length=0 match=0"
+    ],
+    "empty_after_cleanup_reset": [
+      "M37 RECORD role=legacy length=0 match=0"
+    ]
+  },
+  "app_data_scope": {
+    "record": "nucode/m37-fixture",
+    "bytes": 16,
+    "format": "Settings/ZMS retained in place",
+    "partition": [
+      "0x174000",
+      "0x17d000"
+    ],
+    "conversion_to_other_storage_layout": "NOT_RUN"
+  },
+  "restore": {
+    "status": "PASS",
+    "firmware_window": [
+      "0x0",
+      "0x157000"
+    ],
+    "firmware_sha256": "a58245b9640fe72a73e14217771d9e2564e8b937d311f64150c4668080066160",
+    "littlefs_sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+    "changed_sectors_restored_and_read_back": 112,
+    "secure_canary_sector_sha256": "f47a8ec3e9aff2318d896942282ad4fe37d6391c82914f54a5da8a37de1300c6",
+    "existing_bond_gatt": {
+      "status": "PASS",
+      "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+      "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+      "new_pairing_events": 0
+    }
+  },
+  "smoke_builds_other_update_profiles": {
+    "tfm_dfu_ble": {
+      "status": "PASS",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_ble,upload_probe=dk_jlink",
+      "artifacts": {
+        "hex": "d88f45401f960dfe9dfe4b4e017ec9bf21909dc6dd2e97c0c9ea20cc632bb130",
+        "elf": "1b504e19ed265b30e4982ed6167511c37172da6c37ac971716260b987157fe55",
+        "boot.hex": "9af949fb36e68f202af0209303b5412eb5a60c7a1c7078c7b211deb1b143a1f4",
+        "update.bin": "a456ab566e1a0d3f7aa3b2bcc3e2613b2b480ce3bd8bcf16c5cd8ebd859ef172"
+      }
+    },
+    "tfm_dfu_spi_nor": {
+      "status": "PASS",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_spi_nor,upload_probe=dk_jlink",
+      "artifacts": {
+        "hex": "6a0da610535cd62cf9039ce5fbb21796da443c0412802446a99a33612584f8de",
+        "elf": "4e3187cc975e2bf7ec1f3221ebff5808a94824b17ca060bc4912f1d44c693cf5",
+        "boot.hex": "47c432bd149ba3b2dbd688222a3f4c830a3ce24f908244eb605fe62a3938c3d0",
+        "update.bin": "de755d698e5976d7ed088f0ad9d2938e1198fe67ce80611a89ea144ae72f2e1b"
+      }
+    }
+  },
+  "previous_evidence": {
+    "m34-closure.json": "4361c89dd32dfe52f5fafc9d9c6cf58218480809efc3a2906b5f61e68f91d821",
+    "m36-closure.json": "7f33aa3ad1144ce3fbb75974755e7f8c69157ffbb2ce02d0c3b2a2c6c3fbd23b"
+  },
+  "started_utc": "2026-12-10T13:16:22.083580+00:00",
+  "completed_utc": "2026-12-10T13:24:23.743452+00:00",
+  "errors": [],
+  "build_retry": {
+    "first_error": "minimal C++ library does not provide <cerrno> to the test sketch",
+    "correction": "test fixture uses C compatibility headers provided by the Arduino build"
+  }
+}

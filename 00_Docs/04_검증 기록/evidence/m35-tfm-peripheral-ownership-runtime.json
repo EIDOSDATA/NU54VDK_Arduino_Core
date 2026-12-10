@@ -1,0 +1,786 @@
+{
+  "milestone": "M35",
+  "scope": "NCS 3.4.2 SDK TF-M Secure Peripheral on one Nordic nRF54L15 DK; proposed M36 layout and migration requirements",
+  "local_date": "2026-12-06",
+  "board": "nrf54l15dk/nrf54l15/cpuapp/ns",
+  "host_and_toolchain": {
+    "os_version": "macOS 27.2.1",
+    "os_build": "26B131",
+    "arch": "arm64",
+    "sdk_path": "/opt/nordic/ncs/v3.4.2",
+    "toolchain_path": "/opt/nordic/ncs/toolchains/fa36dcc52a",
+    "jlink_version": "9.98",
+    "sdk_python_version": "3.12.4",
+    "pyocd_version": "0.42.0",
+    "pylink_version": "1.7.0",
+    "pyserial_version": "3.5",
+    "flash": "guarded SDK pyOCD/J-Link; exact probe, sector writes with keep_unwritten, SYSRESETREQ and halted Thread mode",
+    "auto_unlock": false,
+    "mass_erase_recover_or_firmware_update": false
+  },
+  "sources": {
+    "ncs": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "tf_m": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "repo_baseline_before_test": "7c8119d9a2230e50919b873f227e13fdf3a04b80",
+    "upstream_partition_source_sha256": "78b4e97cb485c8f7d7445040d52efe9416ee1fa7f12877f348aefea465e43ecb",
+    "hil_sources_sha256_by_repo_path": {
+      "tests/hil/nu54dk/m35_secure_peripheral/nrf54l15dk_gpio_ownership.conf": "7435c46bf49457d9ef10469379471bc98789f42539590d4bf2fac926e6a4d420",
+      "tests/hil/nu54dk/m35_secure_peripheral/pad_observer.h": "b324a95b153dde3c5bacc9da6cdb42fafcb27157b20239ed651f7e8928455c93",
+      "tests/hil/nu54dk/m35_secure_peripheral/prepare_pad_observer.py": "8c2ad164f154312e25eb524cf206f6cdf962a2dadf383fed3d3414dd41b60ada"
+    }
+  },
+  "target": {
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": "VCOM1/UART20",
+    "secure_vcom0_sha256": "e3228896720b7c5dd660715afd66cde1d45a65757cd398f3329d7a510dce8629",
+    "segger_library_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd"
+  },
+  "artifact_root_local": "/Users/eidos/Documents/Codex/2026-12-04/v/work/m35-peripheral",
+  "results": {
+    "gpio_spu_and_spim21_easydma": "PASS",
+    "secure_timer_and_nonsecure_signal_processing": "PASS",
+    "uart20_transmit_and_pin_ownership": "PASS",
+    "uart20_receive_and_flow_control": "NOT_RUN",
+    "pad_sck_mosi_digital_edges": "PASS",
+    "external_analog_waveform": "NOT_RUN",
+    "button_secure_gpio_and_channel_configuration": "PASS",
+    "button_input_irq_with_internal_pull": "PASS",
+    "physical_button_irq": "NOT_RUN",
+    "nvic_itns_independent_register_read": "INCONCLUSIVE",
+    "other_board_or_feature_set_hil": "NOT_RUN",
+    "m36_migration_runtime": "NOT_RUN"
+  },
+  "initial_and_retry": [
+    {
+      "image": "gpio-mask-only",
+      "upload_and_service_results": "PASS",
+      "initial_host_audit": "FAIL",
+      "observed": "ITNS read through the debug context returned zeros for all five IRQs, including the known Non-secure IRQs.",
+      "handling": "Excluded the ambiguous debugger view as proof; kept the raw register bits and based IRQ functional results on UART evidence and pinned SDK routing. The pad-observer run scored SPU, PSEL, EasyDMA and UART separately."
+    },
+    {
+      "image": "first GPIOTE/DPPI observer",
+      "merged_hex_sha256": "dbfff3fbe1df55ca5ddd2a47389bb9375fe0b359dc43cb3f3fc7287f68408457",
+      "upload_readback": "PASS",
+      "status": "FAIL",
+      "secure_uart": [
+        {
+          "s": 38.496,
+          "uart": "S",
+          "line": "FATAL ERROR: BusFault"
+        }
+      ],
+      "cause_scope": "Fault occurred during startup of the added observer path; the precise failing register was not isolated.",
+      "recovery": "Restored the signed M34 firmware and RRAM snapshot. Rebuilt the observer using GPIO input reads and TIMER10 already owned by the Secure partition, with no extra SPU or DPPI writes.",
+      "board_restoration": {
+        "status": "PASS",
+        "rram_compared_ranges_end_exclusive": [
+          [
+            "0x0",
+            "0x15000"
+          ],
+          [
+            "0x80000",
+            "0x91000"
+          ],
+          [
+            "0x174000",
+            "0x17d000"
+          ]
+        ],
+        "rram_compared_bytes": 192512,
+        "restored_4kib_sectors": 32,
+        "snapshot_sha256": "03627a06a69ec435188d6e3a0577f1316239a4fc0574bc044333fb7e04ef8c06",
+        "after_sha256": "03627a06a69ec435188d6e3a0577f1316239a4fc0574bc044333fb7e04ef8c06",
+        "firmware_and_eeprom_replies_before_and_after": [
+          "M34 PASS READY",
+          "M34 EEPROM_STORED_LENGTH 1036",
+          "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+          "M34 END",
+          "M34 PASS EEPROM_FRAME_VALID",
+          "M34 PASS EEPROM_PRESERVED",
+          "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+          "M34 END"
+        ]
+      }
+    },
+    {
+      "image": "GPIO polling observer, initially hardcoded timer scale",
+      "merged_hex_sha256": "7e10f294eb5bc2504a4ec007ef69f0fd1b365cce49d4a939c5bac01e19ca5488",
+      "upload_readback": "PASS",
+      "status": "FAIL",
+      "failed_check": "Computed frequency was half the expected SPIM clock because the UART log assumed TIMER10 ticks at 1 MHz.",
+      "raw_pad_captures": [
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8053,
+          "timer_hz": 1000000,
+          "divisor": 126,
+          "sck_hz": 63455
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 1000000,
+          "divisor": 126,
+          "sck_hz": 63462
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 1000000,
+          "divisor": 126,
+          "sck_hz": 63462
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 1000000,
+          "divisor": 126,
+          "sck_hz": 63462
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 1000000,
+          "divisor": 126,
+          "sck_hz": 63462
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 1000000,
+          "divisor": 126,
+          "sck_hz": 63462
+        }
+      ],
+      "recovery": "Calculate the timer rate from its 32 MHz input clock and the live prescaler. Rebuild and remeasure the same SPI data path.",
+      "board_restoration": {
+        "status": "PASS",
+        "rram_compared_ranges_end_exclusive": [
+          [
+            "0x0",
+            "0x15000"
+          ],
+          [
+            "0x80000",
+            "0x91000"
+          ],
+          [
+            "0x174000",
+            "0x17d000"
+          ]
+        ],
+        "rram_compared_bytes": 192512,
+        "restored_4kib_sectors": 33,
+        "snapshot_sha256": "bfc87ba0c0affa4700aa40a3b4a249cb54cb2831e5fdb8ed72b0f7451e8fd058",
+        "after_sha256": "bfc87ba0c0affa4700aa40a3b4a249cb54cb2831e5fdb8ed72b0f7451e8fd058",
+        "firmware_and_eeprom_replies_before_and_after": [
+          "M34 PASS READY",
+          "M34 EEPROM_STORED_LENGTH 1036",
+          "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+          "M34 END",
+          "M34 PASS EEPROM_FRAME_VALID",
+          "M34 PASS EEPROM_PRESERVED",
+          "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+          "M34 END"
+        ]
+      }
+    }
+  ],
+  "gpio_mask_only": {
+    "started_utc": "2026-12-05T18:10:09.155149+00:00",
+    "ended_utc": "2026-12-05T18:14:42.489929+00:00",
+    "upload_readback": "PASS",
+    "programmed_image_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x478"
+      ],
+      [
+        "0x480",
+        "0x78c"
+      ],
+      [
+        "0x7a0",
+        "0x13fa4"
+      ],
+      [
+        "0x8a000",
+        "0x90004"
+      ],
+      [
+        "0x90010",
+        "0x908d4"
+      ]
+    ],
+    "runtime": {
+      "status": "PASS",
+      "counts": {
+        "send": 7,
+        "process": 25,
+        "timer": 25,
+        "button": 0
+      },
+      "button_status": "NOT_RUN",
+      "button_irqs_in_manual_window": 0,
+      "button_register_decoded": {
+        "mode": 1,
+        "pin": 13,
+        "port": 1,
+        "polarity": 2
+      }
+    },
+    "registers": {
+      "spu_p1": {
+        "4": 65536,
+        "5": 65536,
+        "6": 65536,
+        "7": 65536,
+        "11": 65552,
+        "12": 65552,
+        "13": 65552
+      },
+      "spu_peripheral_perm": {
+        "spim21": 2147549242,
+        "uarte20": 2147549194,
+        "timer10": 2147549234,
+        "egu10": 2147549218,
+        "gpiote20": 2147549235
+      },
+      "target_nonsecure": {
+        "uart20": 0,
+        "spim21": 0,
+        "timer10": 0,
+        "egu10": 0,
+        "gpiote20_1": 0
+      },
+      "spi": {
+        "prescaler": 16,
+        "config": 0,
+        "sck_psel": 44,
+        "mosi_psel": 43,
+        "miso_psel": 4294967295,
+        "tx_ptr": 536879480,
+        "maxcnt": 64,
+        "amount": 64
+      },
+      "gpiote20_ch1": 65552,
+      "gpiote20_config1": 131793
+    },
+    "uart_event_excerpt": [
+      {
+        "s": 37.663,
+        "uart": "S",
+        "line": "[INF] Pin: 0x0000000b"
+      },
+      {
+        "s": 37.663,
+        "uart": "S",
+        "line": "[INF] Pin: 0x0000000c"
+      },
+      {
+        "s": 37.663,
+        "uart": "S",
+        "line": "[INF] Pin: 0x0000000d"
+      },
+      {
+        "s": 37.663,
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "s": 37.936,
+        "uart": "NS",
+        "line": "SPP: sending message: Success"
+      },
+      {
+        "s": 42.837,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 1"
+      },
+      {
+        "s": 42.838,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 47.805,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 2"
+      },
+      {
+        "s": 47.805,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 52.788,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 3"
+      },
+      {
+        "s": 52.788,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 57.751,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 4"
+      },
+      {
+        "s": 57.751,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 57.941,
+        "uart": "NS",
+        "line": "SPP: sending message: Success"
+      }
+    ],
+    "board_restoration": {
+      "status": "PASS",
+      "rram_compared_ranges_end_exclusive": [
+        [
+          "0x0",
+          "0x14000"
+        ],
+        [
+          "0x80000",
+          "0x91000"
+        ],
+        [
+          "0x174000",
+          "0x17d000"
+        ]
+      ],
+      "rram_compared_bytes": 188416,
+      "restored_4kib_sectors": 32,
+      "snapshot_sha256": "7187b224918b59cc517ce0836af34f626a85286bc00ca873f679b944c3262dd7",
+      "after_sha256": "7187b224918b59cc517ce0836af34f626a85286bc00ca873f679b944c3262dd7",
+      "firmware_and_eeprom_replies_before_and_after": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END",
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ]
+    },
+    "artifacts": {
+      "secure_elf": {
+        "path_relative_to_local_artifact_root": "corrected/tfm_secure_peripheral/tfm/bin/tfm_s.elf",
+        "sha256": "4151886571521810f82a0b5673a2775b6b25295eb102b1bd0e6088016aa0011e",
+        "size_bytes": 1668464
+      },
+      "secure_hex": {
+        "path_relative_to_local_artifact_root": "corrected/tfm_secure_peripheral/tfm/bin/tfm_s.hex",
+        "sha256": "2584a074ab04da6e3948cfaac14160d0a76c0677a1625d8ba48d75c632ac994a",
+        "size_bytes": 230133
+      },
+      "nonsecure_elf": {
+        "path_relative_to_local_artifact_root": "corrected/tfm_secure_peripheral/zephyr/zephyr.elf",
+        "sha256": "2e4082bb3c2078aa47d3f2ea953050a6beac16fa6e9892b1c521fe7302da2596",
+        "size_bytes": 935552
+      },
+      "nonsecure_hex": {
+        "path_relative_to_local_artifact_root": "corrected/tfm_secure_peripheral/zephyr/zephyr.hex",
+        "sha256": "018f77f46b8c84ecb0e1d7fb7b36c12a6d96ad28b4c336d311f9cdcfd97d4cc4",
+        "size_bytes": 75608
+      },
+      "merged_hex": {
+        "path_relative_to_local_artifact_root": "corrected/tfm_secure_peripheral/zephyr/tfm_merged.hex",
+        "sha256": "0eed490985d8cbca571ec500c744f13dd7f3acdaabc4bc6fd4fc6982e90e84af",
+        "size_bytes": 298828
+      }
+    }
+  },
+  "pad_observer": {
+    "started_utc": "2026-12-05T18:25:57.922130+00:00",
+    "ended_utc": "2026-12-05T18:29:21.871936+00:00",
+    "upload_readback": "PASS",
+    "programmed_image_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x478"
+      ],
+      [
+        "0x480",
+        "0x78c"
+      ],
+      [
+        "0x7a0",
+        "0x14124"
+      ],
+      [
+        "0x8a000",
+        "0x90004"
+      ],
+      [
+        "0x90010",
+        "0x908d4"
+      ]
+    ],
+    "runtime": {
+      "status": "PASS",
+      "counts": {
+        "send": 3,
+        "process": 11,
+        "timer": 11,
+        "button": 0
+      },
+      "button_status": "NOT_RUN",
+      "button_irqs_in_manual_window": 0,
+      "pad_captures": [
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 2000000,
+          "divisor": 126,
+          "sck_hz": 126925
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 2000000,
+          "divisor": 126,
+          "sck_hz": 126925
+        },
+        {
+          "bytes": 64,
+          "sck_rise": 512,
+          "mosi_mismatch": 0,
+          "sck_ticks": 8052,
+          "timer_hz": 2000000,
+          "divisor": 126,
+          "sck_hz": 126925
+        }
+      ]
+    },
+    "registers": {
+      "spu_p1": {
+        "4": 65536,
+        "5": 65536,
+        "6": 65536,
+        "7": 65536,
+        "11": 65552,
+        "12": 65552,
+        "13": 65552
+      },
+      "spu_peripheral_perm": {
+        "spim21": 2147549242,
+        "uarte20": 2147549194,
+        "timer10": 2147549234,
+        "egu10": 2147549218,
+        "gpiote20": 2147549235
+      },
+      "debug_itns_raw_bits": {
+        "uart20": 0,
+        "spim21": 0,
+        "timer10": 0,
+        "egu10": 0,
+        "gpiote20_1": 0
+      },
+      "spi": {
+        "prescaler": 16,
+        "config": 0,
+        "sck_psel": 44,
+        "mosi_psel": 43,
+        "miso_psel": 4294967295,
+        "tx_ptr": 536879480,
+        "maxcnt": 64,
+        "amount": 64
+      },
+      "timer10_prescaler": 4,
+      "gpiote20_ch1": 65552,
+      "gpiote20_config1": 131793
+    },
+    "uart_event_excerpt": [
+      {
+        "s": 37.191,
+        "uart": "S",
+        "line": "[INF] Pin: 0x0000000b"
+      },
+      {
+        "s": 37.191,
+        "uart": "S",
+        "line": "[INF] Pin: 0x0000000c"
+      },
+      {
+        "s": 37.191,
+        "uart": "S",
+        "line": "[INF] Pin: 0x0000000d"
+      },
+      {
+        "s": 37.191,
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "s": 37.485,
+        "uart": "NS",
+        "line": "SPP: sending message: Success"
+      },
+      {
+        "s": 37.485,
+        "uart": "S",
+        "line": "[INF] M35 PAD bytes=64 sck_rise=512 mosi_mismatch=0 sck_ticks=8052 timer_hz=2000000 divisor=126"
+      },
+      {
+        "s": 42.381,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 1"
+      },
+      {
+        "s": 42.381,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 47.353,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 2"
+      },
+      {
+        "s": 47.353,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 52.306,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 3"
+      },
+      {
+        "s": 52.306,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 57.284,
+        "uart": "S",
+        "line": "[INF] IRQ: TIMER count: 4"
+      },
+      {
+        "s": 57.284,
+        "uart": "NS",
+        "line": "SPP: processing signals: Success"
+      },
+      {
+        "s": 57.49,
+        "uart": "NS",
+        "line": "SPP: sending message: Success"
+      },
+      {
+        "s": 57.49,
+        "uart": "S",
+        "line": "[INF] M35 PAD bytes=64 sck_rise=512 mosi_mismatch=0 sck_ticks=8052 timer_hz=2000000 divisor=126"
+      },
+      {
+        "s": 77.521,
+        "uart": "S",
+        "line": "[INF] M35 PAD bytes=64 sck_rise=512 mosi_mismatch=0 sck_ticks=8052 timer_hz=2000000 divisor=126"
+      },
+      {
+        "s": 94.563,
+        "uart": "S",
+        "line": "[INF] IRQ: GPIOTE0 count: 1"
+      },
+      {
+        "s": 94.68,
+        "uart": "S",
+        "line": "[INF] IRQ: GPIOTE0 count: 2"
+      }
+    ],
+    "board_restoration": {
+      "status": "PASS",
+      "rram_compared_ranges_end_exclusive": [
+        [
+          "0x0",
+          "0x15000"
+        ],
+        [
+          "0x80000",
+          "0x91000"
+        ],
+        [
+          "0x174000",
+          "0x17d000"
+        ]
+      ],
+      "rram_compared_bytes": 192512,
+      "restored_4kib_sectors": 33,
+      "snapshot_sha256": "0659e388c1116b086720f6d5ad0d0dd5b984b641cf73e50cc2b1d572e1bcc383",
+      "after_sha256": "0659e388c1116b086720f6d5ad0d0dd5b984b641cf73e50cc2b1d572e1bcc383",
+      "firmware_and_eeprom_replies_before_and_after": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END",
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ]
+    },
+    "artifacts": {
+      "secure_elf": {
+        "path_relative_to_local_artifact_root": "observer-calibrated/calibrated-pad-observer/tfm/bin/tfm_s.elf",
+        "sha256": "270a4c1470ee516f3b06356460ff8117d81200bdfaab86d1524f8c264c0b1c85",
+        "size_bytes": 1674760
+      },
+      "secure_hex": {
+        "path_relative_to_local_artifact_root": "observer-calibrated/calibrated-pad-observer/tfm/bin/tfm_s.hex",
+        "sha256": "c2aa03b8df1a7dcd37d7923bb51f0543257e4ebf31a7f2b8575b283da0bbbaa7",
+        "size_bytes": 231213
+      },
+      "nonsecure_elf": {
+        "path_relative_to_local_artifact_root": "observer-calibrated/calibrated-pad-observer/zephyr/zephyr.elf",
+        "sha256": "958ade8aa866fdbb049106c45f82742e34c716f84403fa7ac5d5ec0b7398bda8",
+        "size_bytes": 936096
+      },
+      "nonsecure_hex": {
+        "path_relative_to_local_artifact_root": "observer-calibrated/calibrated-pad-observer/zephyr/zephyr.hex",
+        "sha256": "018f77f46b8c84ecb0e1d7fb7b36c12a6d96ad28b4c336d311f9cdcfd97d4cc4",
+        "size_bytes": 75608
+      },
+      "merged_hex": {
+        "path_relative_to_local_artifact_root": "observer-calibrated/calibrated-pad-observer/zephyr/tfm_merged.hex",
+        "sha256": "118a19ecaa1dabc8d3df5653559c5170c5027195e76cffdf375247e15a74fb5a",
+        "size_bytes": 299884
+      }
+    },
+    "button_input_bias": {
+      "original_pin_cnf": 12,
+      "pulses": [
+        {
+          "p1_13_before": 1,
+          "p1_13_pulldown": 0,
+          "p1_13_restored": 1,
+          "cfg_restored": true,
+          "uart": [
+            {
+              "s": 94.563,
+              "uart": "S",
+              "line": "[INF] IRQ: GPIOTE0 count: 1"
+            },
+            {
+              "s": 94.563,
+              "uart": "NS",
+              "line": "SPP: processing signals: Success"
+            }
+          ]
+        },
+        {
+          "p1_13_before": 1,
+          "p1_13_pulldown": 0,
+          "p1_13_restored": 1,
+          "cfg_restored": true,
+          "uart": [
+            {
+              "s": 94.68,
+              "uart": "S",
+              "line": "[INF] IRQ: GPIOTE0 count: 2"
+            },
+            {
+              "s": 94.68,
+              "uart": "NS",
+              "line": "SPP: processing signals: Success"
+            }
+          ]
+        }
+      ],
+      "status": "PASS"
+    }
+  },
+  "method": {
+    "correction": "0x00002060 -> 0x00003800; SPI MOSI P1.11, SCK P1.12, BUTTON 0 P1.13; keep VCOM1 UART20 P1.04–P1.07 Non-secure",
+    "digital_pad_scope": "Secure GPIO input buffers monitor SCK and MOSI while SPIM21 drives the pads. The observer sets prescaler 126 only during its transfer. GPIO polling compares the MSB-first MOSI bit at each SCK rising edge against the transmit buffer. TIMER10 capture channel 1 measures the interval; no payload is logged.",
+    "timing_references": [
+      "https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/timer.html-topic?contentId=ZaG0bEpEddPYqyKYuoCFPg",
+      "https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/spim.html-topic?contentId=~j8eUGTw2MmIBzs7ZHvxpQ"
+    ],
+    "button_route": "P1.13 -> GPIOTE20 channel 1 / group 1 -> TF-M FLIH -> EGU10 -> Non-secure service call; the SDK log name GPIOTE0 is generic",
+    "button_bias": "Temporarily change only the pull setting of the idle Secure GPIO input from its weak pull-up to a weak pull-down, read both levels, see the actual GPIOTE IRQ and Non-secure response, then restore and read back the original pin configuration. This is an electrical input stimulus and is scored separately from a physical button press.",
+    "nvic_itns": "Read-only raw debug result shown for provenance; all-zero result cannot establish Non-secure target bits. Service/IRQ evidence and SPU ownership have separate checks."
+  },
+  "m36_migration_handoff": {
+    "layout_check": "PASS",
+    "address_ranges_end_exclusive": {
+      "current_loaderless_littlefs": [
+        "0x16c000",
+        "0x174000"
+      ],
+      "current_settings_zms": [
+        "0x174000",
+        "0x17d000"
+      ],
+      "current_dfu_slot_1": [
+        "0xc2000",
+        "0x174000"
+      ],
+      "sdk_ns_code": [
+        "0x8a000",
+        "0x175000"
+      ],
+      "sdk_ns_storage": [
+        "0x175000",
+        "0x17d000"
+      ],
+      "sdk_ps": [
+        "0x80000",
+        "0x84000"
+      ],
+      "sdk_its": [
+        "0x84000",
+        "0x88000"
+      ],
+      "sdk_otp_reserved": [
+        "0x88000",
+        "0x8a000"
+      ]
+    },
+    "intersections_bytes": {
+      "sdk_ns_code_with_littlefs": 32768,
+      "sdk_ns_code_with_settings_zms": 4096
+    },
+    "layout_sources": [
+      "generated corrected/zephyr/zephyr.dts from the pinned SDK",
+      "repo:dts/nucode/nu54dk-arduino-storage.dtsi",
+      "zephyr:dts/vendor/nordic/nrf54l15_cpuapp_partition.dtsi"
+    ],
+    "policy": [
+      "Preserve slot 128 on the same DK until migration and rollback are verified. Validate an existing AEAD vector before rebinding it; otherwise use on-device decrypt/re-encrypt with a fresh unique nonce and a destination key.",
+      "Preserve EEPROM schema 1/CRC and app Settings records in place only with the same physical extent/backend; otherwise validate a logical copy in independent staging.",
+      "Preserve LittleFS without auto-format and compare paths, lengths and hashes after any copy.",
+      "Preserve the BLE identity and bond together on the same device and verify encrypted reconnection to the same peer.",
+      "Reserve Secure PS/ITS and OTP; keep firmware signing private keys out of board storage and evidence.",
+      "Verify signed trial boot, data compatibility, rollback and power-loss recovery in the new layout before confirmation and source cleanup."
+    ]
+  }
+}

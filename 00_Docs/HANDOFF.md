@@ -1,40 +1,39 @@
 # 개발 인계
 
-공개 stable은 **v0.7.0**이며 현재 개발은 **`Dev-0.8.0`**에서 진행합니다. `main`은 공개 Boards Manager 인덱스와 사용자 안내를 제공하고, `Release-0.7.0`은 0.7.0 배포 기준을 보관합니다. NCS 3.4.2와 보드별 업로드 설정은 설치 안내에서 확인하세요. [정식 설치 안내](05_릴리스/v0.7.0/README.md)
+현재 공개판은 **v0.8.0**입니다. 정식 소스 `6b86f242`는 `v0.8.0` 태그에, 공개 인덱스와 설치 안내는 `main`에 있습니다. 배포 기준 브랜치는 `Release-0.8.0`입니다. [공개판 설치와 갱신](05_릴리스/v0.8.0/README.md) · [공개 해시·설치 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>)
 
 ## 현재 상태
 
-| 단계 | 확인한 결과 | 남은 작업 |
+| v0.8.0 단계 | 확인한 범위 | 근거 |
 | --- | --- | --- |
-| SDK-W01~W03 | SDK와 툴체인 고정, 공개 예제 204/204, 추가 빌드 8/8, Zephyr 시험 210/210, 대표 자원 비교. [빌드 기록](TODO_v0.7.0.md#sdk-w03--기존-전체-build자원-회귀) | 완료 |
-| SDK-W04 | Nordic nRF54L15 DK 3대에서 기본 4개, 무선 16개, 서명 업데이트 3개 통과. [실기 원장](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>), [시험별 UART 및 SWD 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/00_Docs/04_%EA%B2%80%EC%A6%9D%20%EA%B8%B0%EB%A1%9D/evidence/sdk-w04-nrf54l15dk-evidence.zip) | 완료 |
-| SDK-W05 | 공개 RC1의 세 OS 설치 CI 및 Windows 11·Ubuntu 26.04.1·macOS 27.2.1 실기 통과. [공개 자산과 CI](<04_검증 기록/evidence/sdk-w05-public-rc1.json>), [Windows 실기 기록](<04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>), [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) | 실물 호스트 3/3 완료 |
-| SDK-W06 | 지원표와 릴리스 문서, 정식 후보 소스와 배포 자산 검증 및 세 OS 설치·Blink 빌드 통과. [정식 후보 검증 원장](<04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) | 정식 공개 및 Mac 설치 완료 |
+| M34 저장소·암호화 | Nordic DK에서 전원 재인가 후 앱 데이터·영속 키와 BLE 본딩 보존, 임시 키 소멸, 변조 거부를 확인했습니다. | [M34 마감 원장](<04_검증 기록/evidence/m34-closure.json>) |
+| M35 TF-M | Nordic DK의 `tfm_minimal`에서 Non-secure 장애 후 PSA 서비스 복구를 확인했습니다. 호출자 분리 옵션을 켠 시험에서는 두 사용자 스레드의 임시 HMAC 키 접근을 검증했습니다. SDK 주변장치 예제에서 GPIO·IRQ·DMA의 소유권을 검증했습니다. | [M35 실기 기록](<04_검증 기록/README.md#v080-m35-tf-m>) |
+| M36 MCUboot | Nordic DK 개발용 프로파일에서 BLE·UART·외장 SPI NOR 서명 전송, 시험 부팅·롤백, 전원 차단 복구와 저장소·본딩 보존을 검증했습니다. | [M36 마감 원장](<04_검증 기록/evidence/m36-closure.json>) |
+| M37 패키징·공개 | 지원표를 확정하고 Windows·Ubuntu·macOS 러너와 실물 Mac에서 후보 설치·갱신·빌드를 확인했습니다. 승인된 소스로 태그와 Release를 게시하고 공개 해시와 stable 인덱스 설치를 확인했습니다. | [지원표](05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [정식 패키지 원장](<04_검증 기록/evidence/m37-v0.8.0-final-package.json>) · [공개 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>) |
+
+M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대에서 수행했습니다. 마지막으로 확인한 DK 이미지는 시험 키 B·보안 카운터 2를 사용한 확정판입니다. v0.8.0의 Windows·Linux 실물 USB 시험과 NU54VDK 재실기는 `NOT_RUN`입니다. [RC1 실기](05_릴리스/v0.8.0/RC1.md) · [시험 키와 유선 복구](05_릴리스/v0.8.0/SIGNING_RECOVERY.md)
 
 ## 다음 개발 작업
 
-0.8.0 작업을 이어갈 때는 `Dev-0.8.0`에서 현재 실기 결과와 남은 검증 항목을 확인하세요. [0.8.0 개발 인계](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.8.0/00_Docs/HANDOFF.md), [0.8.0 작업 계획](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.8.0/00_Docs/TODO_v0.8.0.md)
+다음 제품선은 **v0.9.0**이며 M38은 미착수입니다. M32에서 확인한 단독 IEEE 802.15.4·ESB 및 선택 BLE 공존 구성을 기준으로 NCS 무선 예제, RADIO·MPSL·클록·타임슬롯 요구사항과 적용할 빌드 조합을 먼저 대조합니다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [v0.8.0 마감 결과](TODO_v0.8.0.md)
 
 ## 개발 환경과 결과 기록
 
-macOS에서는 SEGGER 라이브러리가 없거나 작업 폴더에서만 로드했을 때 Arduino CLI 업로드가 프로브 선택에서 중단됐다. 서명 확인을 마친 SEGGER 9.98 arm64 라이브러리를 `/Applications/SEGGER/JLink_V998`에 배치한 뒤 같은 공개 RC1과 Blink HEX로 업로드했다. 설치본의 보호 코드를 유지한 SDK `GDBServer` API로 중단점과 실행 재개를 확인했고, 같은 DK에서 SerialEcho 6/6을 통과했다. [macOS 실기 기록](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>)
+NCS v3.4.2와 보드 서브모듈 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`이 기준입니다. 후속 실기는 실제 보드·프로브와 이미지 해시를 확인한 뒤 진행합니다. [SDK 고정 정보](../tools/ci/ncs-3.4.2.lock.json) · [HIL 안내](../tests/hil/nu54dk/README.md)
 
-Ubuntu의 공개 RC1은 pyOCD `gdbserver` CLI와 프로브 보호 코드가 충돌했다. 같은 설치본의 보호 코드를 유지한 채 SDK `GDBServer` API로 중단점과 재개를 확인했다. 첫 UART 시험은 응답 앞에 두 바이트가 섞였으며, 같은 HEX를 다시 올리고 줄을 동기화한 뒤 6/6을 통과했다. [Linux 검증 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>), [Linux 실기 기록](<04_검증 기록/evidence/sdk-w05-linux-public-rc1-runtime.json>)
-
-Windows 개발 검증에는 `NUCODE_NCS_ROOT=D:/n54v070/sdk/v3.4.2`와 `NUCODE_TOOLCHAIN_ROOT=D:/n54v070/sdk/toolchains/5f5ef0cea0`를 사용했다. 이전 환경에서 이어갈 때는 해당 경로와 실제 SDK 및 보드 리비전을 대조한다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [기여 안내](../CONTRIBUTING.md)
-
-실기 장치와 무거운 로컬 빌드는 한 작업씩 사용한다. 실패한 시도와 재실행 기록을 각각 보존하고, 물리 시험에는 실제로 사용한 이미지와 장비를 적는다. [HIL 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tests/hil/nu54dk/README.md)
+v0.7.0 공개 RC1의 USB 실기는 Windows 11, Ubuntu 26.04.1, macOS 27.2.1에서 확인했습니다. Mac·Linux의 SEGGER 라이브러리, SDK GDB 서버, UART 재시험 조건은 해당 버전의 절차를 참조하세요. [v0.7.0 검증 근거](05_릴리스/v0.7.0/TESTING.md) · [macOS 실기 원장](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) · [Linux 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 ## 과거 결과 찾기
 
 | 필요한 근거 | 문서 |
 | --- | --- |
+| v0.7.0 공개·설치와 보드별 지원 | [배포 기록](05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) · [SDK 전환 실기](TODO_v0.7.0.md) |
 | v0.5.0 공개·지원 경계 | [274번](<04_검증 기록/274_v0.5.0_정식_릴리스_승인과_공개.md>) · [v0.5.0 Testing](<05_릴리스/v0.5.0/TESTING.md>) |
 | M29-W01~W08 8/8 완료와 M30 인계 | [ATT/GATT·L2CAP 계약](<01_아두이노 코어 설계/16_M29_ATT_GATT_L2CAP_착수_계약.md>) · [고정 readiness 원장](../variants/nu54dk/m29-ble-readiness.json) |
 | M30-W01~W08 완료와 M30-POWER-01 원본 근거 | [Security·Profile·DFU 계약](<01_아두이노 코어 설계/17_M30_BLE_Security_Profile_DFU_착수_계약.md>) · [고정 readiness 원장](../variants/nu54dk/m30-ble-readiness.json) |
 | M32 완료 | [M32 완료 TODO](TODO_M32.md) · [287번](<04_검증 기록/287_M32_W12_정합성_감사와_후속_인계.md>) |
 | M33 W01-W05 완료 | [M33 TODO](TODO_M33.md)와 연결된 296·298-301번 기록 |
 | M32 통합·이력 보관 | [295번](<04_검증 기록/295_M32_문서_전수_정비와_main_Squash_통합.md>) · [이력 보관](M33_HANDOFF.md#m32-원본-이력-보관) |
-| 전체 문서 감사 | [문서 안내](README.md) · [감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json) |
+| 전체 문서 감사 | [문서 안내](README.md) · [감사 원장](document-review.json) |
 
 v0.6.0의 M33-W06은 실기 PASS 46개와 사용자 수락 3개(#29, #40, #44)로 마감했고 #29 분석은 유예했다. HOST-W07의 다섯 환경 및 W08 공개 설치 결과, Ubuntu 26.04.1 native에서 프로브 인식과 잠금 획득까지 확인한 범위는 버전별 기록을 따른다. 이전 Windows 경로 `D:/w06`과 Mac 전달 자료는 당시 실행을 재현할 때 사용한다. [M33 인계](M33_HANDOFF.md), [Mac 인계](MAC_HANDOFF.md), [v0.6.0 검증 기록](05_릴리스/v0.6.0/TESTING.md)

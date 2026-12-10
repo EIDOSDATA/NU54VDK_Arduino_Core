@@ -1,0 +1,633 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "NCS 3.4.2 on one physical Nordic nRF54L15 DK. Identical Blink sketch, normal Arduino CLI build and upload, GPIO and programmed HEX readback.",
+  "calendar_date_kst": "2026-12-07",
+  "base_revision": "b31b3306f3085e39226c504e45f7b4a0360fd5ac",
+  "board_package_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "sdk": {
+    "NCS": "v3.4.2",
+    "toolchain_bundle": "fa36dcc52a",
+    "nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522"
+  },
+  "host": {
+    "macOS": "27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z"
+  },
+  "sketch": {
+    "source": "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
+    "sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "delay_ms": 250
+  },
+  "default_feature_set": {
+    "id": "standard",
+    "checked_in_arduino_cli_board_details": true
+  },
+  "measurements": {
+    "linker_region_usage": "GNU linker Flash and RAM used bytes before signing. Bootloader RAM is reused after chainload. Secure and Non-secure RAM are separate.",
+    "arduino_cli_size": "Arduino CLI built-in sketch reported bytes. The CLI counts ELF sections in the Arduino application only."
+  },
+  "profiles": {
+    "standard": {
+      "configuration": {
+        "app_bluetooth": false,
+        "app_settings_zms": false,
+        "app_spi_nor": false,
+        "tfm": false,
+        "bootloader_uart_recovery": false,
+        "bootloader_spi_nor": false,
+        "mcuboot_validates_primary_ecdsa_p256": false
+      },
+      "configuration_evidence": "retained compilation database and build manifest",
+      "linker_region_usage": {
+        "arduino": {
+          "flash_bytes": 81884,
+          "ram_bytes": 29424,
+          "flash_region_bytes": 1490944,
+          "ram_region_bytes": 262144
+        }
+      },
+      "arduino_cli_size": {
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      },
+      "artifact_sha256": {
+        "elf": {
+          "filename": "Blink.ino.elf",
+          "sha256": "fa0fcffc4ec3ebac2f2fb08adacd28ee26a07736fe8c4830b2174d1703687e58",
+          "bytes": 2306764
+        },
+        "hex": {
+          "filename": "Blink.ino.hex",
+          "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+          "bytes": 230412
+        }
+      },
+      "physical": {
+        "profile": "standard",
+        "FQBN": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "started_utc": "2026-12-06T19:06:39.834920+00:00",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "cli_exit_code": 0,
+        "upload_pass": true,
+        "guarded_probe": true,
+        "led0": {
+          "status": "PASS",
+          "debug_read_path": "pyOCD AP",
+          "pin": "P2.09",
+          "method": "read-only SWD GPIO OUT and DIR",
+          "OUT": "0x50050400",
+          "DIR": "0x50050410",
+          "output_direction": true,
+          "initial_out": 1,
+          "transitions": 12,
+          "interval_ms": [
+            256.71,
+            250.48,
+            246.18,
+            248.1,
+            248.52,
+            251.87,
+            244.4,
+            263.19,
+            240.5,
+            246.01,
+            250.03
+          ],
+          "median_ms": 248.52
+        },
+        "readback": [
+          {
+            "start": "0x0",
+            "end_exclusive": "0x47c",
+            "sha256": "ec81c88229a6c5b1473a760e0835677285ea3f9e954095e95202884984c7645d"
+          },
+          {
+            "start": "0x480",
+            "end_exclusive": "0x11a44",
+            "sha256": "04a420650157d444d03c03c505e1f88ea90b7a9bf7d7f427bebbe7d526a2ccb0"
+          },
+          {
+            "start": "0x11a50",
+            "end_exclusive": "0x13fdc",
+            "sha256": "129c16abed4c43c621cd641f92db570e0d16193bcf4d2f55d99bc37bacf2fae4"
+          }
+        ],
+        "completed_utc": "2026-12-06T19:07:21.735588+00:00",
+        "status": "PASS"
+      }
+    },
+    "tfm_dfu_ble": {
+      "configuration": {
+        "app_bluetooth": true,
+        "app_settings_zms": true,
+        "app_spi_nor": false,
+        "tfm": true,
+        "bootloader_uart_recovery": false,
+        "bootloader_spi_nor": false,
+        "mcuboot_validates_primary_ecdsa_p256": true
+      },
+      "configuration_evidence": "final Kconfig",
+      "linker_region_usage": {
+        "tfm_secure": {
+          "flash_bytes": 62452,
+          "ram_bytes": 30140,
+          "flash_region_bytes": 126976,
+          "ram_region_bytes": 131072
+        },
+        "arduino_nonsecure": {
+          "flash_bytes": 155116,
+          "ram_bytes": 49300,
+          "flash_region_bytes": 503808,
+          "ram_region_bytes": 131072
+        },
+        "mcuboot": {
+          "flash_bytes": 29276,
+          "ram_bytes": 16984,
+          "flash_region_bytes": 63488,
+          "ram_region_bytes": 262144
+        }
+      },
+      "arduino_cli_size": {
+        "flash_bytes": 155104,
+        "ram_bytes": 49315
+      },
+      "artifact_sha256": {
+        "boot.hex": {
+          "filename": "Blink.ino.boot.hex",
+          "sha256": "b7dd5afb6792b60debb5dbe9a4a3485f6d6df3741f01a87d7e89eff772eefa25",
+          "bytes": 82454
+        },
+        "elf": {
+          "filename": "Blink.ino.elf",
+          "sha256": "1d65fd5e628947275b1b33ec6c5aeb93d20bd6586ce8fdd6676218d4ac112f37",
+          "bytes": 2693080
+        },
+        "hex": {
+          "filename": "Blink.ino.hex",
+          "sha256": "6a2192b06384f59847852e96739a5291362cff38235b99a8445809639381945b",
+          "bytes": 890632
+        },
+        "nonsecure.hex": {
+          "filename": "Blink.ino.nonsecure.hex",
+          "sha256": "78fc72f9be2d363dd551a3d90c0722fbf156bd180e76754649648fe994c1b0d6",
+          "bytes": 436419
+        },
+        "secure.elf": {
+          "filename": "Blink.ino.secure.elf",
+          "sha256": "e97560b5a6db26983223d314770e0303aeb37a394ccfcf31cc3284f0ea832c07",
+          "bytes": 1324808
+        },
+        "secure.hex": {
+          "filename": "Blink.ino.secure.hex",
+          "sha256": "32e7bb82d95817127e4929d982299fa437ae6a36fb19b1d381101e572ba952b6",
+          "bytes": 175651
+        },
+        "update.bin": {
+          "filename": "Blink.ino.update.bin",
+          "sha256": "4742f5936c764f7908cd977f2137d51dfeace009e6995d05547129210bc46d17",
+          "bytes": 286352
+        }
+      },
+      "physical": {
+        "profile": "tfm_dfu_ble",
+        "FQBN": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_ble,upload_probe=dk_jlink",
+        "started_utc": "2026-12-06T19:12:25.000881+00:00",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "cli_exit_code": 0,
+        "upload_pass": true,
+        "guarded_probe": true,
+        "boot_uart": [
+          "[NOT] Booting TF-M \u001b[1;34mv2.3.1**\u001b[0m"
+        ],
+        "led0": {
+          "status": "PASS",
+          "debug_read_path": "pyOCD AP",
+          "pin": "P2.09",
+          "method": "read-only SWD GPIO OUT and DIR",
+          "OUT": "0x50050400",
+          "DIR": "0x50050410",
+          "output_direction": true,
+          "initial_out": 0,
+          "transitions": 12,
+          "interval_ms": [
+            245.85,
+            246.99,
+            248.87,
+            257.76,
+            246.04,
+            246.86,
+            254.63,
+            247.35,
+            254.76,
+            241.76,
+            250.6
+          ],
+          "median_ms": 247.35
+        },
+        "readback": [
+          {
+            "start": "0x0",
+            "end_exclusive": "0x725c",
+            "sha256": "53240c113781211f21426a4891af253a58e6d024746a8c876e7ad85f5d858109"
+          },
+          {
+            "start": "0x1a000",
+            "end_exclusive": "0x5fe90",
+            "sha256": "4742f5936c764f7908cd977f2137d51dfeace009e6995d05547129210bc46d17"
+          },
+          {
+            "start": "0xb6000",
+            "end_exclusive": "0xb8000",
+            "sha256": "baafc026e20daba97ea89a1645661dfe066bdefcf2082b7604a0e566872d4890"
+          }
+        ],
+        "completed_utc": "2026-12-06T19:13:58.048316+00:00",
+        "status": "PASS"
+      },
+      "verification_key_sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+      "signed_image_version": "0.8.0+0"
+    },
+    "tfm_dfu_uart": {
+      "configuration": {
+        "app_bluetooth": false,
+        "app_settings_zms": false,
+        "app_spi_nor": false,
+        "tfm": true,
+        "bootloader_uart_recovery": true,
+        "bootloader_spi_nor": false,
+        "mcuboot_validates_primary_ecdsa_p256": true
+      },
+      "configuration_evidence": "final Kconfig",
+      "linker_region_usage": {
+        "tfm_secure": {
+          "flash_bytes": 57972,
+          "ram_bytes": 30132,
+          "flash_region_bytes": 126976,
+          "ram_region_bytes": 131072
+        },
+        "arduino_nonsecure": {
+          "flash_bytes": 42968,
+          "ram_bytes": 21648,
+          "flash_region_bytes": 503808,
+          "ram_region_bytes": 131072
+        },
+        "mcuboot": {
+          "flash_bytes": 37864,
+          "ram_bytes": 20600,
+          "flash_region_bytes": 63488,
+          "ram_region_bytes": 262144
+        }
+      },
+      "arduino_cli_size": {
+        "flash_bytes": 42968,
+        "ram_bytes": 21654
+      },
+      "artifact_sha256": {
+        "boot.hex": {
+          "filename": "Blink.ino.boot.hex",
+          "sha256": "b4c5afbf297be5fc0f62b03b27e54b5fff2731a050b7f6c01254bb4c540c2ded",
+          "bytes": 106590
+        },
+        "elf": {
+          "filename": "Blink.ino.elf",
+          "sha256": "a7c117d59a6867923755a5cefd501c4887172560beff72141634e53b06329e1a",
+          "bytes": 1325908
+        },
+        "hex": {
+          "filename": "Blink.ino.hex",
+          "sha256": "3d62c6d95185066fb7a9a1b79f73d22f411b611ee07b07a76c34f28e5906d1a5",
+          "bytes": 605824
+        },
+        "nonsecure.hex": {
+          "filename": "Blink.ino.nonsecure.hex",
+          "sha256": "776d4a54fa7ebaaaec477026f6775ebe016d761d74e446b765b15853c0355c41",
+          "bytes": 121013
+        },
+        "secure.elf": {
+          "filename": "Blink.ino.secure.elf",
+          "sha256": "8a5322f0deb05bb43bf2ab141c939a0e5a08c684c937c4f36ada1c448eac889e",
+          "bytes": 1216964
+        },
+        "secure.hex": {
+          "filename": "Blink.ino.secure.hex",
+          "sha256": "68daed8ca26057921d9ab8c51356c272138c804535ac22810ad109f68973fa8c",
+          "bytes": 163051
+        },
+        "update.bin": {
+          "filename": "Blink.ino.update.bin",
+          "sha256": "8cb61299de289ec2e5049b179ce9a62b3f175faea1a1031feb76cdb20599784e",
+          "bytes": 174204
+        }
+      },
+      "physical": {
+        "profile": "tfm_dfu_uart",
+        "FQBN": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_uart,upload_probe=dk_jlink",
+        "started_utc": "2026-12-06T19:07:55.603531+00:00",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "cli_exit_code": 0,
+        "upload_pass": true,
+        "guarded_probe": true,
+        "boot_uart": [
+          "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***",
+          "I: Image index: 0, Swap type: none",
+          "I: Image index: 0, Swap type: none",
+          "I: Image index: 0, Swap type: none",
+          "I: Image index: 0, Swap type: none",
+          "I: Image index: 0, Swap type: none",
+          "I: Image index: 0, Swap type: none",
+          "I: Bootloader chainload address offset: 0x1a000",
+          "I: Image version: v0.8.0",
+          "[NOT] Booting TF-M \u001b[1;34mv2.3.1**\u001b[0m"
+        ],
+        "led0": {
+          "status": "PASS",
+          "debug_read_path": "pyOCD AP",
+          "pin": "P2.09",
+          "method": "read-only SWD GPIO OUT and DIR",
+          "OUT": "0x50050400",
+          "DIR": "0x50050410",
+          "output_direction": true,
+          "initial_out": 1,
+          "transitions": 12,
+          "interval_ms": [
+            252.3,
+            253.51,
+            244.23,
+            259.91,
+            246.31,
+            248.09,
+            248.74,
+            254.71,
+            245.28,
+            250.42,
+            252.15
+          ],
+          "median_ms": 250.42
+        },
+        "readback": [
+          {
+            "start": "0x0",
+            "end_exclusive": "0x7c1c",
+            "sha256": "f814c13b51360f5153d9a87391ca20947d378216744f326f6d02cd94b9014f9d"
+          },
+          {
+            "start": "0x7c20",
+            "end_exclusive": "0x93e8",
+            "sha256": "cb5e31c98e0e2eb85c339a28087b6def95ae0bec22657d4b9f4375f817414cc3"
+          },
+          {
+            "start": "0x1a000",
+            "end_exclusive": "0x4487c",
+            "sha256": "8cb61299de289ec2e5049b179ce9a62b3f175faea1a1031feb76cdb20599784e"
+          },
+          {
+            "start": "0xb6000",
+            "end_exclusive": "0xb8000",
+            "sha256": "baafc026e20daba97ea89a1645661dfe066bdefcf2082b7604a0e566872d4890"
+          }
+        ],
+        "completed_utc": "2026-12-06T19:09:03.193885+00:00",
+        "status": "PASS"
+      },
+      "verification_key_sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+      "signed_image_version": "0.8.0+0"
+    },
+    "tfm_dfu_spi_nor": {
+      "configuration": {
+        "app_bluetooth": false,
+        "app_settings_zms": false,
+        "app_spi_nor": false,
+        "tfm": true,
+        "bootloader_uart_recovery": false,
+        "bootloader_spi_nor": true,
+        "mcuboot_validates_primary_ecdsa_p256": true
+      },
+      "configuration_evidence": "final Kconfig",
+      "linker_region_usage": {
+        "tfm_secure": {
+          "flash_bytes": 57972,
+          "ram_bytes": 30132,
+          "flash_region_bytes": 126976,
+          "ram_region_bytes": 131072
+        },
+        "mcuboot": {
+          "flash_bytes": 37220,
+          "ram_bytes": 25480,
+          "flash_region_bytes": 63488,
+          "ram_region_bytes": 262144
+        },
+        "arduino_nonsecure": {
+          "flash_bytes": 42968,
+          "ram_bytes": 21648,
+          "flash_region_bytes": 503808,
+          "ram_region_bytes": 131072
+        }
+      },
+      "arduino_cli_size": {
+        "flash_bytes": 42968,
+        "ram_bytes": 21654
+      },
+      "artifact_sha256": {
+        "boot.hex": {
+          "filename": "Blink.ino.boot.hex",
+          "sha256": "20197a4a4f6631ed479013ae1745bb399414abb70af4f63d22cea3a180d665dd",
+          "bytes": 104782
+        },
+        "elf": {
+          "filename": "Blink.ino.elf",
+          "sha256": "2c8d037f2e4dcfd543bf2dbc8d9972495752911c59ed7e0a7e98e864fc2e100f",
+          "bytes": 1325908
+        },
+        "hex": {
+          "filename": "Blink.ino.hex",
+          "sha256": "68292e2b7aa82bc7c60f03c810d524096c95153b518c0a67476cf7f97421e950",
+          "bytes": 604056
+        },
+        "nonsecure.hex": {
+          "filename": "Blink.ino.nonsecure.hex",
+          "sha256": "776d4a54fa7ebaaaec477026f6775ebe016d761d74e446b765b15853c0355c41",
+          "bytes": 121013
+        },
+        "secure.elf": {
+          "filename": "Blink.ino.secure.elf",
+          "sha256": "c60b1b934d69132f22c6e7c6586e72530636747d7c591e9eda6b0432b51c1a3c",
+          "bytes": 1216964
+        },
+        "secure.hex": {
+          "filename": "Blink.ino.secure.hex",
+          "sha256": "10d62340e4d1f806b20625b93f58682162ac676b12fcf1b73f11ade1b5829fc3",
+          "bytes": 163051
+        },
+        "update.bin": {
+          "filename": "Blink.ino.update.bin",
+          "sha256": "d59cb1315b5e59fe04f3fb9ac81bef88c64e685d8a3c6772f6920d69ad94eabb",
+          "bytes": 174204
+        }
+      },
+      "physical": {
+        "profile": "tfm_dfu_spi_nor",
+        "FQBN": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_spi_nor,upload_probe=dk_jlink",
+        "started_utc": "2026-12-06T19:09:03.229035+00:00",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "cli_exit_code": 0,
+        "upload_pass": true,
+        "guarded_probe": true,
+        "external_nor": {
+          "jedec": "c22817",
+          "slot_offset": "0x700000",
+          "slot_bytes": 651264,
+          "sector_bytes": 4096,
+          "write_alignment_bytes": 1,
+          "reserved_slot_blank": true
+        },
+        "boot_uart": [
+          "[NOT] Booting TF-M \u001b[1;34mv2.3.1**\u001b[0m"
+        ],
+        "led0": {
+          "status": "PASS",
+          "debug_read_path": "pyOCD AP",
+          "pin": "P2.09",
+          "method": "read-only SWD GPIO OUT and DIR",
+          "OUT": "0x50050400",
+          "DIR": "0x50050410",
+          "output_direction": true,
+          "initial_out": 0,
+          "transitions": 12,
+          "interval_ms": [
+            245.13,
+            246.02,
+            255.89,
+            250.79,
+            249.02,
+            248.15,
+            247.84,
+            250.01,
+            259.01,
+            245.2,
+            254.78
+          ],
+          "median_ms": 249.02
+        },
+        "readback": [
+          {
+            "start": "0x0",
+            "end_exclusive": "0x9124",
+            "sha256": "f15f79c920793ffc81788bad7f02259147e3749741ffd2851eae698479b32228"
+          },
+          {
+            "start": "0x9128",
+            "end_exclusive": "0x9164",
+            "sha256": "2f794c7ab07f2253ff664d6cd68c66d54c7a1a721c4b9b277b266386eb61d240"
+          },
+          {
+            "start": "0x1a000",
+            "end_exclusive": "0x4487c",
+            "sha256": "d59cb1315b5e59fe04f3fb9ac81bef88c64e685d8a3c6772f6920d69ad94eabb"
+          },
+          {
+            "start": "0xb6000",
+            "end_exclusive": "0xb8000",
+            "sha256": "baafc026e20daba97ea89a1645661dfe066bdefcf2082b7604a0e566872d4890"
+          }
+        ],
+        "completed_utc": "2026-12-06T19:10:07.145700+00:00",
+        "status": "PASS"
+      },
+      "verification_key_sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+      "signed_image_version": "0.8.0+0"
+    }
+  },
+  "failed_attempts": [
+    {
+      "stage": "initial UART build validation",
+      "first_error": "NU54:E_M36_CONFIG",
+      "cause": "ZMS was required globally without its backend selected. UART and SPI NOR Blink need no Settings backend.",
+      "resolution": "Move Settings/ZMS to BLE fragment. Install and boot retest passed."
+    },
+    {
+      "stage": "initial BLE application compile",
+      "first_error": "initializer element is not constant",
+      "cause": "BT_DATA_BYTES compound literal in a block-scope static initializer.",
+      "resolution": "Use automatic duration advertising data. Signed Blink was rebuilt."
+    },
+    {
+      "stage": "standard observation",
+      "first_error": "J-Link direct AP memory interface was not available",
+      "cause": "The optional direct interface was not exposed by this pyOCD session.",
+      "resolution": "Use the existing pyOCD target read path. LED0 and programmed HEX readback passed."
+    },
+    {
+      "stage": "BLE configuration audit",
+      "first_error": "SPI and SPI NOR enabled by DK defaults",
+      "cause": "The BLE Settings backend pulled in flash and board SPI NOR.",
+      "resolution": "Disable CONFIG_SPI_NOR for BLE. Setting CONFIG_SPI=n alone did not override SPI_NOR select. Final profiles passed the transport audit."
+    }
+  ],
+  "restore": {
+    "status": "PASS",
+    "utc": "2026-12-06T19:19:51.906157+00:00",
+    "method": "pyOCD AP",
+    "restored_sectors": 91,
+    "firmware_and_slots_end_exclusive": "0x157000",
+    "original_sha256": "a58245b9640fe72a73e14217771d9e2564e8b937d311f64150c4668080066160",
+    "restored_sha256": "a58245b9640fe72a73e14217771d9e2564e8b937d311f64150c4668080066160",
+    "littlefs_range": [
+      "0x16c000",
+      "0x174000"
+    ],
+    "littlefs_sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+    "legacy_uart": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ]
+  },
+  "local_checks": {
+    "arduino_profile_contract": "PASS (16 passed, 1 existing conditional skip)",
+    "upload_contract": "PASS (22 tests)",
+    "ci_contract": "PASS (48 tests)",
+    "m9_safety_host": {
+      "passed": 17,
+      "macOS_fixture_error": "The Windows file-sharing mock passes a Windows-style path to macOS os.replace.",
+      "same_failure_reproduced_on_base_revision": true
+    }
+  },
+  "probe_policy": {
+    "mass_erase": false,
+    "auto_unlock": false,
+    "recover": false,
+    "probe_firmware_update": false,
+    "settings_export": false
+  },
+  "scope_limits": {
+    "integrated_feature_set_signed_update_transfer": "NOT_RUN",
+    "visual_light_meter": "NOT_RUN",
+    "historical_transport_results": [
+      "m36-nrf54l15dk-ble-signed-update-runtime.json",
+      "m36-nrf54l15dk-uart-signed-update-runtime.json",
+      "m36-nrf54l15dk-external-signed-update-runtime.json"
+    ]
+  },
+  "ble_advertising": {
+    "status": "PASS",
+    "service_uuid": "fc93a761-cafd-480f-b6a7-8e4843156811",
+    "method": "CoreBluetooth passive scan against existing platform peer identity",
+    "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b"
+  },
+  "restored_legacy_bond": {
+    "status": "PASS",
+    "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+    "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+    "new_pairing_events": 0,
+    "active_image_confirmed": true
+  }
+}

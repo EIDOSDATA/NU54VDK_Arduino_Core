@@ -1,0 +1,554 @@
+{
+  "schema_version": 1,
+  "milestone": "M35",
+  "status": "PASS",
+  "scope": "Arduino Nordic DK /ns, TF-M PSA volatile HMAC key ownership for two Zephyr user callers",
+  "started_utc": "2026-12-05T17:39:23.146471+00:00",
+  "completed_utc": "2026-12-05T17:41:56.070424+00:00",
+  "source": {
+    "core_revision": "b26912228158634b69f36601a40eeee39e4b4780",
+    "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "fixture_and_backend_sha256": {
+      "zephyr/tfm_key_clients.c": "f427572edaa1db8586c9d162d810e6a717fd6cbaaa4bf6ae1ddcafa21d050e64",
+      "cores/arduino/NUCODE_TfmKeyClients.h": "b13eb7fbebab71ff9f42da40aacf794163d38988768c6c4ac747d8d309da35c7",
+      "tests/hil/nu54dk/m35_tfm_key_owners/KeyOwnerFixture.cpp": "fbcf9d9760782f32a100546004f3a8a9c5f8a18b123dfa133cc5f9027284c220",
+      "tests/hil/nu54dk/m35_tfm_key_owners/KeyOwnerFixture.h": "7c59224cb62d32bf60e04372f36fdaf7b271cc6753fd7dc5d6d9f4522173b08f",
+      "tests/hil/nu54dk/m35_tfm_key_owners/m35_tfm_key_owners.ino": "ebdf119f9fc0837adad842a0efbbb25f4255de9604fbb87bfb0aa9fa63d8e78d",
+      "tests/hil/nu54dk/m35_tfm_key_owners/prj.conf": "195fefc576dcc07e1a73ad57cefeb83f3e26f10372171009a25c6878c24e44d7"
+    }
+  },
+  "build": {
+    "status": "PASS",
+    "ncs": "v3.4.2",
+    "nrf_commit": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "4.4.2",
+    "zephyr_commit": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "tfm_commit": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "toolchain": "fa36dcc52a",
+    "host": "macOS 27.2.1 26B131 arm64",
+    "arduino_cli": "1.6.0 (50a0e80da)",
+    "board": "nrf54l15dk/nrf54l15/cpuapp/ns",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_minimal,upload_probe=dk_jlink",
+    "domains": [
+      "app"
+    ],
+    "sysbuild": true,
+    "nonsecure_kconfig": [
+      "CONFIG_USERSPACE=y",
+      "CONFIG_ARM_MPU=y",
+      "CONFIG_TFM_SFN=y",
+      "CONFIG_ZERO_LATENCY_IRQS=y",
+      "CONFIG_NUCODE_ARDUINO_TFM_KEY_CLIENTS=y",
+      "CONFIG_NUM_METAIRQ_PRIORITIES=0",
+      "# CONFIG_ARM_NONSECURE_PREEMPTIBLE_SECURE_CALLS is not set"
+    ],
+    "ns_kconfig_sha256": "5e2e66482e5c27286df2d0959ed7920bf3be978fd160f4a0e20b2fd6da3cceb4",
+    "secure_cmake_option": "TFM_NS_MANAGE_NSID:BOOL=ON",
+    "secure_veneer_symbol": "tfm_nsce_load_ctx",
+    "artifacts": {
+      "bin": {
+        "filename": "m35_tfm_key_owners.ino.bin",
+        "bytes": 92780,
+        "sha256": "bddf54783023b43f093c428f6bd98697e185eced6e868513582a5018dc5489b3"
+      },
+      "elf": {
+        "filename": "m35_tfm_key_owners.ino.elf",
+        "bytes": 2027396,
+        "sha256": "bd386dbb2ca21e538c0f0a0daae2f7d84ab59a0b6a54d8f2e792cc0561734881"
+      },
+      "hex": {
+        "filename": "m35_tfm_key_owners.ino.hex",
+        "bytes": 415896,
+        "sha256": "91e8ceb3de201e1b73f52bf10c2e13e53bba1128912ae3fa9a9e1ea2438f2992"
+      },
+      "map": {
+        "filename": "m35_tfm_key_owners.ino.map",
+        "bytes": 728469,
+        "sha256": "049509661998502cc05d25a6ed7b9cf5c3b97efd190386496f7d502356c5a767"
+      },
+      "nonsecure.hex": {
+        "filename": "m35_tfm_key_owners.ino.nonsecure.hex",
+        "bytes": 261107,
+        "sha256": "dc56287d1511edcc05f2aa68a6255f4382e81f7c3e338c26e8bd468cd901d80b"
+      },
+      "secure.elf": {
+        "filename": "m35_tfm_key_owners.ino.secure.elf",
+        "bytes": 1217388,
+        "sha256": "fc8323c632875b6f94a66eb135e1ab81bccf8219063f0b6aff4374b0948dc814"
+      },
+      "secure.hex": {
+        "filename": "m35_tfm_key_owners.ino.secure.hex",
+        "bytes": 164375,
+        "sha256": "6a5dd95b484d9b78d91d3b101c33ee605f30a3d7e996fdfcedee0d5c316fa28c"
+      }
+    },
+    "code_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x478"
+      ],
+      [
+        "0x480",
+        "0x490a"
+      ],
+      [
+        "0x4920",
+        "0xe458"
+      ],
+      [
+        "0x8a000",
+        "0x8a47c"
+      ],
+      [
+        "0x8a480",
+        "0x9ab9c"
+      ],
+      [
+        "0x9aba0",
+        "0xa0a6c"
+      ]
+    ]
+  },
+  "fixture": {
+    "board_count": 1,
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": "115200 8N1 with DTR",
+    "secure_uart30_vcom0_sha256": "e3228896720b7c5dd660715afd66cde1d45a65757cd398f3329d7a510dce8629",
+    "nonsecure_uart20_vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43"
+  },
+  "upload": {
+    "exit_code": 0,
+    "guard": [
+      {
+        "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+        "SDK_files_modified": false,
+        "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+        "backend": "J-Link-via-pyOCD",
+        "dll_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "unlock_recover": "DENIED"
+      }
+    ],
+    "status": "PASS",
+    "route": "Arduino CLI and guarded onboard J-Link via SDK pyOCD",
+    "merged_hex_sha256": "91e8ceb3de201e1b73f52bf10c2e13e53bba1128912ae3fa9a9e1ea2438f2992",
+    "image_readback": "PASS",
+    "erase": "sector",
+    "auto_unlock": false,
+    "mass_erase": false
+  },
+  "owner_policy": {
+    "caller_binding": "Zephyr kernel current thread, fixed client slots",
+    "owner_nsid_from_source": -2,
+    "peer_nsid_from_source": -3,
+    "restored_default_nsid": -1,
+    "owner_key_id_equals_peer_requested_key_id": true,
+    "denied_status": "PSA_ERROR_INVALID_HANDLE (-136)",
+    "measurements": {
+      "DOMAIN": 0,
+      "OWNER_START": 0,
+      "PEER_START": 0,
+      "OWNER_USER": 1,
+      "PEER_USER": 1,
+      "OWNER_KEY": 1073741824,
+      "PEER_REQUEST_KEY": 1073741824,
+      "PEER_OWN_KEY": 1073741825,
+      "OWNER_CREATE": 0,
+      "OWNER_FIRST_USE": 0,
+      "PEER_USE_OWNER": -136,
+      "PEER_OUTPUT_PRESERVED": 1,
+      "PEER_DELETE_OWNER": -136,
+      "PEER_CREATE": 0,
+      "PEER_USE_OWN": 0,
+      "PEER_DELETE_OWN": 0,
+      "OWNER_SECOND_USE": 0,
+      "OWNER_TAG_MATCHES": 1,
+      "OWNER_DELETE": 0,
+      "OWNER_USE_DELETED": -136
+    },
+    "secure_and_nonsecure_uart": [
+      {
+        "s": 46.618,
+        "uart": "S",
+        "line": "[INF] Pins have been configured as secure."
+      },
+      {
+        "s": 46.618,
+        "uart": "S",
+        "line": "[INF] GPIO port: 0x00000000"
+      },
+      {
+        "s": 46.618,
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000000"
+      },
+      {
+        "s": 46.618,
+        "uart": "S",
+        "line": "[INF] Pin: 0x00000001"
+      },
+      {
+        "s": 46.618,
+        "uart": "S",
+        "line": "[NOT] Booting TF-M v2.3.1**"
+      },
+      {
+        "s": 46.618,
+        "uart": "S",
+        "line": "[NOT] Built Sat 05 Dec 2026 17:38:57 UTC"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "*** Using Zephyr OS v4.4.2-9133dab6b066 ***"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER DOMAIN 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_START 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_START 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_USER 1"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_USER 1"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_KEY 1073741824"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_REQUEST_KEY 1073741824"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_OWN_KEY 1073741825"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_CREATE 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_FIRST_USE 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_USE_OWNER -136"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_OUTPUT_PRESERVED 1"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_DELETE_OWNER -136"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_CREATE 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_USE_OWN 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER PEER_DELETE_OWN 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_SECOND_USE 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_TAG_MATCHES 1"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_DELETE 0"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER OWNER_USE_DELETED -136"
+      },
+      {
+        "s": 46.618,
+        "uart": "NS",
+        "line": "M35_OWNER END"
+      }
+    ]
+  },
+  "fixture_restore": {
+    "status": "PASS",
+    "before_sha256": "17c685de5c6b74b31d954f29849d6d6ff25e940574d9671d0acbb04f61c2b54d",
+    "after_sha256": "17c685de5c6b74b31d954f29849d6d6ff25e940574d9671d0acbb04f61c2b54d",
+    "compared_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0xf000"
+      ],
+      [
+        "0x80000",
+        "0xa1000"
+      ],
+      [
+        "0x174000",
+        "0x17d000"
+      ]
+    ],
+    "bytes_compared": 233472,
+    "restored_sector_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x1000"
+      ],
+      [
+        "0x1000",
+        "0x2000"
+      ],
+      [
+        "0x2000",
+        "0x3000"
+      ],
+      [
+        "0x3000",
+        "0x4000"
+      ],
+      [
+        "0x4000",
+        "0x5000"
+      ],
+      [
+        "0x5000",
+        "0x6000"
+      ],
+      [
+        "0x6000",
+        "0x7000"
+      ],
+      [
+        "0x7000",
+        "0x8000"
+      ],
+      [
+        "0x8000",
+        "0x9000"
+      ],
+      [
+        "0x9000",
+        "0xa000"
+      ],
+      [
+        "0xa000",
+        "0xb000"
+      ],
+      [
+        "0xb000",
+        "0xc000"
+      ],
+      [
+        "0xc000",
+        "0xd000"
+      ],
+      [
+        "0xd000",
+        "0xe000"
+      ],
+      [
+        "0xe000",
+        "0xf000"
+      ],
+      [
+        "0x8a000",
+        "0x8b000"
+      ],
+      [
+        "0x8b000",
+        "0x8c000"
+      ],
+      [
+        "0x8c000",
+        "0x8d000"
+      ],
+      [
+        "0x8d000",
+        "0x8e000"
+      ],
+      [
+        "0x8e000",
+        "0x8f000"
+      ],
+      [
+        "0x8f000",
+        "0x90000"
+      ],
+      [
+        "0x90000",
+        "0x91000"
+      ],
+      [
+        "0x91000",
+        "0x92000"
+      ],
+      [
+        "0x92000",
+        "0x93000"
+      ],
+      [
+        "0x93000",
+        "0x94000"
+      ],
+      [
+        "0x94000",
+        "0x95000"
+      ],
+      [
+        "0x95000",
+        "0x96000"
+      ],
+      [
+        "0x96000",
+        "0x97000"
+      ],
+      [
+        "0x97000",
+        "0x98000"
+      ],
+      [
+        "0x98000",
+        "0x99000"
+      ],
+      [
+        "0x99000",
+        "0x9a000"
+      ],
+      [
+        "0x9a000",
+        "0x9b000"
+      ],
+      [
+        "0x9b000",
+        "0x9c000"
+      ],
+      [
+        "0x9c000",
+        "0x9d000"
+      ],
+      [
+        "0x9d000",
+        "0x9e000"
+      ],
+      [
+        "0x9e000",
+        "0x9f000"
+      ],
+      [
+        "0x9f000",
+        "0xa0000"
+      ],
+      [
+        "0xa0000",
+        "0xa1000"
+      ]
+    ],
+    "previous_signed_firmware_and_eeprom": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ]
+  },
+  "development_retries": [
+    {
+      "phase": "Kconfig",
+      "issue": "Pinned SDK allows preemptible Secure calls by default.",
+      "correction": "The opt-in requires disabling preemptible Secure calls for the serialized context window."
+    },
+    {
+      "phase": "Link",
+      "issue": "C++ anonymous namespace mangled the fixture memory partition linker symbols.",
+      "correction": "Declared the shared test memory partition with C linkage."
+    },
+    {
+      "phase": "Boot on the DK",
+      "issue": "First merged HEX readback passed, but TF-M rebooted before the owner fixture.",
+      "first_image_sha256": "30f913a4873441dc8e4459fc09c4b5bbda8cd5d5dac6330763e166265feb619f",
+      "first_source": "d3be8cccce21b71f09e8b7b9fcc0e1c313c86366",
+      "hardware_breakpoint": {
+        "symbol": "tfm_core_panic",
+        "pc": "0x42f4",
+        "lr": "0x435d",
+        "ipsr": 0,
+        "r0": "0x0",
+        "context_token": "0xffffffff",
+        "pending_nsid": "0x0",
+        "context_loaded": 0,
+        "ns_egu10_enabled": false,
+        "ns_egu10_pending": false
+      },
+      "addr2line_caller": "tfm_spm_get_client_id, secure_fw/spm/core/spm_ipc.c:387",
+      "first_fixture_restoration": "PASS",
+      "correction": "Registered the default NSID in Zephyr EARLY before NCS PRE_KERNEL_1 Platform calls. The EGU10 direct interrupt is available while normal IRQs are masked."
+    }
+  ],
+  "not_run": [
+    "Privileged Non-secure firmware outside the trusted kernel contract",
+    "Persistent or KMU key migration",
+    "NU54VDK hardware or other feature sets"
+  ],
+  "regression": {
+    "tfm_minimal_without_client_extension": {
+      "status": "PASS",
+      "scope": "Arduino CLI compile",
+      "fixture": "tests/hil/nu54dk/m35_tfm_ns/m35_tfm_ns.ino",
+      "merged_hex_sha256": "093cab1fa1a984484442aba8f71fb828d0e9973ff3dc6d85f26d207b512879cb"
+    },
+    "host_test_m13_m30": {
+      "passed": 26,
+      "skipped": 2
+    }
+  }
+}

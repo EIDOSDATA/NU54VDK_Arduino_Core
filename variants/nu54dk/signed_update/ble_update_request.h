@@ -1,0 +1,17 @@
+/* SPDX-License-Identifier: MIT */
+#ifndef M36_BLE_UPDATE_REQUEST_H
+#define M36_BLE_UPDATE_REQUEST_H
+
+#define M36_HIL_BLE_UPDATE_REQUEST 0x4d360002
+#define M36_BLE_UPDATE_HEADER_BYTES 8U
+#define M36_BLE_UPDATE_CHUNK_BYTES 232U
+
+enum m36_ble_update_command
+{
+    M36_BLE_UPDATE_BEGIN = 1,
+    M36_BLE_UPDATE_WRITE = 2,
+    M36_BLE_UPDATE_ARM = 3,
+    M36_BLE_UPDATE_REBOOT = 4,
+};
+
+#endif

@@ -1,9 +1,9 @@
 # NU54VDK 예제 안내
 
 Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러리와 스케치를 여세요.
-처음에는 [Blink와 SerialEcho 따라 하기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)를 읽고, 다른 기능을 사용할 때는 [Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.
+처음에는 [설치와 첫 업로드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/README.md#빠른-시작)에서 Blink와 SerialEcho를 실행하세요. 예제에 맞는 메뉴와 보드별 범위는 [v0.8.0 Feature set 지원표](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md)에서 확인하세요.
 
-v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 MCU와 무선 예제는 Nordic nRF54L15 DK에서도 온보드 J-Link로 실행할 수 있습니다. `WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다. [보드별 실기 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.7.0/00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)
+보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. NU54VDK는 CMSIS-DAP, Nordic nRF54L15 DK는 온보드 J-Link를 선택하세요. `WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다.
 
 아래에서 해 보고 싶은 작업을 고르세요. 기능별로 비교할 때는 Functional Recipe를, 이름으로 찾을 때는 Reference를 사용하세요.
 
@@ -22,7 +22,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 ### 3. 설정과 파일 저장
 
-- [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>): NU54VDK 내부 storage_partition에 boot count를 저장합니다.
+- [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>): NU54VDK의 영속 저장소에 부팅 횟수를 기록하고 읽거나 삭제합니다.
 - [LittleFS/LittleFSPersistence](<LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino>): 비파괴 mount와 명시적 LittleFS 복구 사용법을 보여 줍니다.
 
 ### 4. 주변장치 직접 제어
@@ -69,7 +69,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 - [NUCODE_BLE_DFU/SecureDfuPeripheral](<NUCODE_BLE_DFU/examples/SecureDfuPeripheral/SecureDfuPeripheral.ino>): 인증된 BLE SMP DFU와 MCUboot image 확인 절차를 실행합니다.
 
-## Functional Recipe — 29개 기능군
+## Functional Recipe — 30개 기능군
 
 한 기능군 안에서도 central/peripheral, advertiser/observer처럼 역할과 상태 전이가 다르면 별도 Sketch로 유지합니다.
 
@@ -149,6 +149,10 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 [NUCODE_NU54DK/BoardInfo](<NUCODE_NU54DK/examples/BoardInfo/BoardInfo.ino>), [NUCODE_NU54DK/CounterAlarm](<NUCODE_NU54DK/examples/CounterAlarm/CounterAlarm.ino>), [NUCODE_NU54DK/SystemOffWake](<NUCODE_NU54DK/examples/SystemOffWake/SystemOffWake.ino>), [NUCODE_NU54DK/WatchdogBasic](<NUCODE_NU54DK/examples/WatchdogBasic/WatchdogBasic.ino>)
 
+### `crypto` (1개)
+
+[NUCODE_Crypto/VolatileHmac](<NUCODE_Crypto/examples/VolatileHmac/VolatileHmac.ino>)
+
 ### `gpio_interrupt` (2개)
 
 [NUCODE_NU54DK/Blink](<NUCODE_NU54DK/examples/Blink/Blink.ino>), [NUCODE_NU54DK/InterruptButton](<NUCODE_NU54DK/examples/InterruptButton/InterruptButton.ino>)
@@ -189,7 +193,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 
 [EEPROM/EEPROMPersistence](<EEPROM/examples/EEPROMPersistence/EEPROMPersistence.ino>), [LittleFS/LittleFSPersistence](<LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino>), [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>)
 
-## Reference — 전체 204개
+## Reference — 전체 205개
 
 권장 profile은 IDE의 Feature set에 대응하는 CLI 값입니다. 보드 수와 역할은 각 예제의 실행 조건입니다.
 전체 표의 runtime 분류는 `procedure_documented_not_physical_pass`입니다. 실제 보드에서 확인한 결과는 버전별 검증 기록에서 찾을 수 있습니다.
@@ -365,6 +369,7 @@ v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. 공통 
 | [NUCODE_BLE_Security/SecureConsumerControl](<NUCODE_BLE_Security/examples/SecureConsumerControl/SecureConsumerControl.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureConsumerControl 실행 보드 |
 | [NUCODE_BLE_Security/SecureKeyboard](<NUCODE_BLE_Security/examples/SecureKeyboard/SecureKeyboard.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureKeyboard 실행 보드 |
 | [NUCODE_BLE_Security/SecureMouse](<NUCODE_BLE_Security/examples/SecureMouse/SecureMouse.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureMouse 실행 보드 |
+| [NUCODE_Crypto/VolatileHmac](<NUCODE_Crypto/examples/VolatileHmac/VolatileHmac.ino>) | `crypto` | `standard` | 1대 — VolatileHmac 실행 보드 |
 | [NUCODE_NU54DK/AnalogChannels](<NUCODE_NU54DK/examples/AnalogChannels/AnalogChannels.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogChannels 실행 보드 |
 | [NUCODE_NU54DK/AnalogReadA0](<NUCODE_NU54DK/examples/AnalogReadA0/AnalogReadA0.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogReadA0 실행 보드 |
 | [NUCODE_NU54DK/AnalogResolution](<NUCODE_NU54DK/examples/AnalogResolution/AnalogResolution.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogResolution 실행 보드 |

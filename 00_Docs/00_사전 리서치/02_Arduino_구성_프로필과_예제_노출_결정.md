@@ -97,18 +97,7 @@ slot 비용을 기본으로 부과하지 않는다.
 signed update·BLE update·rollback 경로를 구현·검증했고 정식 설치본에 포함했다. 기본 loaderless
 profile에는 boot 영역이나 update slot을 추가하지 않는다. 이전 `v0.4.1` 자산도 그대로 보존한다.
 
-`v0.8.0` M36은 M30의 최소 기반을 여러 layout·update transport와 검증된 고급 Memory layout
-선택으로 확장하는 후속 계획이다. Layout 선택은 단순 Devicetree 조각이 아니라 code partition,
-linker 최대 범위, Arduino maximum size, storage 주소와 migration 정책을 묶은 계약이다.
-Tools 메뉴에는 임의 byte 입력보다 시험한 preset만 제공하며, 전문가 `app.overlay`도 같은 충돌
-검사와 linker assertion을 통과할 때만 지원 조합으로 인정한다. M30은 W01~W08·10개 test ID와
-실제 전원 차단 12/12를 완료했고 M36은 미착수다. M30의 완료 근거와 후속 경계는
-[161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
-[v0.5.0 착수 계획](../TODO_v0.5.0.md)에서 관리한다.
-
-[현행 v0.7.0 계획](../TODO_v0.7.0.md)은 NCS 3.4.0에서 3.4.2로의 전체 SDK 전환과 기존
-기능 회귀만 수행한다. 이 전환에 새 layout·storage API·update transport를 추가하지 않으며,
-기존 profile·layout 계약과 M36 번호·미착수 상태를 유지한다.
+초기 설계에서는 고급 메모리 레이아웃을 별도 메뉴로 선택하는 방식을 검토했다. v0.8.0에서 사용하는 선택 단위는 **Feature set**이다. Nordic DK용 서명 업데이트 프로필이 전송 경로, 파티션, 링커 범위와 Arduino 최대 이미지 크기를 함께 지정한다. Standard는 기존 loaderless 레이아웃을 사용한다. [메뉴와 예제 배포](<../02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md>) · [M36 레이아웃 검증](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
 
 ---
 

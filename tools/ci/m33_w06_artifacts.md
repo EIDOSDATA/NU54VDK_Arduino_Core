@@ -2,7 +2,7 @@
 
 이 도구는 v0.6.0 M33-W06의 빌드와 보존 자료를 재현할 때 사용한다. 당시 실기 PASS는 46건이고 #29, #40, #44는 사용자 수락으로 마감했다. #29 분석은 유예했다. [M33 인계](../../00_Docs/M33_HANDOFF.md), [W06 검증 설계](<../../00_Docs/02_빌드 설계/11_M33_W06_검증_파이프라인_재설계.md>)
 
-현재 개발 장비와 실행 순서는 [v0.7.0 인계](../../00_Docs/HANDOFF.md)를 따른다.
+현재 개발 장비와 실행 순서는 [개발 인계](../../00_Docs/HANDOFF.md)를 따른다.
 
 > W06 당시 Windows checkout은 `C:\Users\eidos\GitHub\NU54DK_Arduino_Core`, 새 build·실행·cache·tmp는 `D:\w06`이다.
 > SDK/toolchain pin을 유지하고 실제 source·미커밋 변경·image·장치를 확인한다. 실기 writer와 무거운

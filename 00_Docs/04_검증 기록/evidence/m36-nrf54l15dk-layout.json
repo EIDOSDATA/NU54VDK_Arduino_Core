@@ -1,0 +1,217 @@
+{
+  "local_date": "2026-12-06",
+  "milestone": "M36",
+  "board": "nrf54l15dk/nrf54l15/cpuapp",
+  "ns_reference_board": "nrf54l15dk/nrf54l15/cpuapp/ns",
+  "ncs_version": "3.4.2",
+  "toolchain_path": "/opt/nordic/ncs/toolchains/fa36dcc52a",
+  "host": {
+    "os": "macOS 27.2.1",
+    "architecture": "arm64"
+  },
+  "sources": {
+    "repository_parent": "d9f09f08780a0d6bd52cc1d76dad7d39c542fda8",
+    "ncs": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "tf_m": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+    "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "fixture_files_sha256": {
+      "tests/hil/nu54dk/m36_layout/mcuboot.conf": "8b6734eb967f2309ee4884c5ec8cae7fe4e05a69137addb1251fa6cf13508196",
+      "tests/hil/nu54dk/m36_layout/mcuboot.overlay": "c7afd8f5ef4312aca7d4e9e2b7265fdfd270b0a1f0a1532005676371fb37fd29",
+      "tests/hil/nu54dk/m36_layout/validate_layout.py": "7b7afc5b6a40014ca69f806eb09a7f9a6e29913befc5e650eb2b2750794a830f"
+    },
+    "stock_tfm_platform_layout_sha256": "3a3429ced8916ea05bc79eacb89a802d10ca21c287a513de5704dfd82c988872"
+  },
+  "scope": "Nordic nRF54L15 DK M36 standalone MCUboot build and host checks",
+  "geometry": {
+    "rram_bytes": 1560576,
+    "erase_block_bytes": 4096,
+    "write_block_bytes": 16,
+    "partitions_end_exclusive": {
+      "boot_partition": [
+        "0x0",
+        "0xf800"
+      ],
+      "tfm_ps_partition": [
+        "0x10000",
+        "0x14000"
+      ],
+      "tfm_its_partition": [
+        "0x14000",
+        "0x18000"
+      ],
+      "tfm_otp_partition": [
+        "0x18000",
+        "0x1a000"
+      ],
+      "slot0_partition": [
+        "0x1a000",
+        "0xb8000"
+      ],
+      "slot1_partition": [
+        "0xb8000",
+        "0x157000"
+      ],
+      "migration_partition": [
+        "0x157000",
+        "0x16c000"
+      ],
+      "arduino_fs_partition": [
+        "0x16c000",
+        "0x174000"
+      ],
+      "storage_partition": [
+        "0x174000",
+        "0x17d000"
+      ]
+    },
+    "boot_gap_end_exclusive": [
+      "0xf800",
+      "0x10000"
+    ],
+    "primary_components_end_exclusive": {
+      "header": [
+        "0x1a000",
+        "0x1b000"
+      ],
+      "secure": [
+        "0x1b000",
+        "0x3a000"
+      ],
+      "nonsecure": [
+        "0x3a000",
+        "0xb5000"
+      ],
+      "tlv_budget": [
+        "0xb5000",
+        "0xb6000"
+      ],
+      "trailer": [
+        "0xb6000",
+        "0xb8000"
+      ]
+    },
+    "secondary_components_end_exclusive": {
+      "offset_swap_work_sector": [
+        "0xb8000",
+        "0xb9000"
+      ],
+      "signed_image": [
+        "0xb9000",
+        "0x155000"
+      ],
+      "trailer": [
+        "0x155000",
+        "0x157000"
+      ]
+    },
+    "staging_components_end_exclusive": {
+      "journal_a": [
+        "0x157000",
+        "0x158000"
+      ],
+      "journal_b": [
+        "0x158000",
+        "0x159000"
+      ],
+      "littlefs_copy": [
+        "0x159000",
+        "0x161000"
+      ],
+      "settings_copy": [
+        "0x161000",
+        "0x16a000"
+      ],
+      "manifest_and_metadata": [
+        "0x16a000",
+        "0x16c000"
+      ]
+    },
+    "max_signed_bytes_with_header_tlvs": 638976,
+    "runtime_trailer_bound_bytes": 5216,
+    "imgtool_trailer_bound_bytes": 7760,
+    "reserved_trailer_bytes_per_slot": 8192,
+    "stock_ns_overlap_bytes": {
+      "arduino_fs_partition": 32768,
+      "storage_partition": 4096
+    }
+  },
+  "mcuboot": {
+    "hex_sha256": "5effb4e83304779a036dac9846db90ec0a69184b1d8414d8a131be8276c2f9eb",
+    "hex_segments_end_exclusive": [
+      [
+        "0x0",
+        "0x725c"
+      ]
+    ],
+    "unused_bytes_after_last_hex_record": 34212
+  },
+  "imgtool": {
+    "synthetic_payload_bytes": 630784,
+    "signed_bytes": 635043,
+    "signed_sha256": "955dcfe1051ea0147a34a7ede213ee6c0d76cd22d97660b6e4e8379df9973da0",
+    "signature": "PASS",
+    "changed_payload": "REJECTED",
+    "oversize": "REJECTED"
+  },
+  "hardware_runtime": "NOT_RUN",
+  "boot_artifacts": {
+    "zephyr.dts": "2cb6d0689918dab13932368247a9699bb63de00a1118a18f22c66871edb06c6f",
+    ".config": "e9e0d499b89cdc1c8b94f46246923ffdbe15d8683f595de18a559eae20a7b176",
+    "zephyr.elf": "34fb0cb047357d59387a972d115fb2e2683b82c8a6e2dc159458898117928b6f",
+    "zephyr.hex": "5effb4e83304779a036dac9846db90ec0a69184b1d8414d8a131be8276c2f9eb"
+  },
+  "stock_ns_build": {
+    "configure": "PASS",
+    "build": "FAIL_AT_SIGNING",
+    "image_bytes": 593432,
+    "imgtool_trailer_bytes": 6224,
+    "default_slot_capacity_bytes": 524288,
+    "first_error": "Error: Image size (0x90e18) + trailer (0x1850) exceeds requested size 0x80000",
+    "stock_tfm_bl2_enabled": false,
+    "stock_tfm_platform_supports_bl2": false,
+    "generated_dts_sha256": "11348b828434bceb956f502a3d11b486ee156ffd5b6883dd5d7d6ab8083c68ab",
+    "unsigned_merged_hex_sha256": "704d62d4477d2f5d86862e95029aa712a4574831f10f0ceb296fa127d33daceb",
+    "signed_application_produced": false
+  },
+  "candidate_build_attempts": [
+    {
+      "result": "FAIL_AT_CONFIGURE",
+      "first_error": "Unknown CMake command \"build_info\" with standalone MCUboot entry",
+      "recovery": "Configure MCUboot through the NCS sysbuild parent and build its child only."
+    },
+    {
+      "result": "FAIL_AT_CONFIGURE",
+      "first_error": "BOOT_ENCRYPTION_SUPPORT has no user prompt",
+      "recovery": "Set the supported BOOT_ENCRYPT_IMAGE option to n."
+    },
+    {
+      "result": "PASS",
+      "artifact": "MCUboot child for candidate RRAM DTS, signed-test container verified separately"
+    }
+  ],
+  "measured_m35_image_fit_reference": {
+    "secure": {
+      "reserved_bytes": 126976,
+      "m35_key_owners_hex_span_bytes": 58456,
+      "m35_peripheral_hex_span_bytes": 81828,
+      "indication": "Previously linked addresses are used to measure span only; relocation has not been verified."
+    },
+    "nonsecure": {
+      "reserved_bytes": 503808,
+      "m35_key_owners_hex_span_bytes": 92780,
+      "m35_peripheral_hex_span_bytes": 26836,
+      "indication": "Previously linked addresses are used to measure span only; relocation has not been verified."
+    }
+  },
+  "statuses": {
+    "generated_layout_and_sector_bounds": "PASS",
+    "staging_overlap_negative_test": "REJECTED",
+    "candidate_mcuboot_build": "PASS",
+    "synthetic_image_signature_tamper_and_oversize": "PASS",
+    "relocated_tfm_combined_signed_image": "NOT_RUN",
+    "device_programming_and_boot": "NOT_RUN",
+    "data_migration_rollback_power_loss_and_transports": "NOT_RUN"
+  }
+}

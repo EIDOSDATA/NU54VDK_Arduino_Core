@@ -5,11 +5,17 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Sequence
 import argparse
+import subprocess
 import sys
 from .artifacts import verify_artifact
 from .build import clean_build, link, prepare, print_size
 from .cache import manage_cache
-from .common import AdapterError, ChildCommandError, DEFAULT_BOARD, DEFAULT_PROFILE
+from .common import (
+    AdapterError, ChildCommandError, DEFAULT_BOARD, DEFAULT_PROFILE,
+    SIGNED_UPDATE_PROFILES, TFM_PROFILE, canonical_path,
+)
+from .environment import tool_environment
+from .host import resolve_toolchain_executable
 from .frontend import create_archive, preprocess, record_source
 from .upload import flash
 from .owned_process import finite_timeout
@@ -134,9 +140,23 @@ def validate_passthrough(command: str, values: Sequence[str]) -> None:
 ## @brief subcommand를 실행하고 안정적인 종료 code를 반환합니다.
 def main(arguments: Sequence[str] | None = None) -> int:
     parser = create_parser()
-    args, passthrough = parser.parse_known_args(arguments)
+    argv = sys.argv[1:] if arguments is None else arguments
+    args, passthrough = parser.parse_known_args(argv)
     try:
         validate_passthrough(args.command, passthrough)
+        if args.command in {"prepare", "link", "flash"} and (
+            args.profile == TFM_PROFILE or args.profile in SIGNED_UPDATE_PROFILES
+        ):
+            # Installed recipes start with the dependency-free Arduino bootstrap Python.
+            tools = tool_environment(canonical_path(args.platform_root))
+            python = resolve_toolchain_executable(tools["toolchain_root"], "python")
+            if not python.samefile(sys.executable):
+                entry = Path(__file__).resolve().parents[1] / "nu54_builder.py"
+                return subprocess.run(
+                    [str(python), "-I", "-B", "-X", "utf8", str(entry), *argv],
+                    env=tools["environment"],
+                    check=False,
+                ).returncode
         if args.command == "prepare":
             prepare(args)
         elif args.command == "preprocess":

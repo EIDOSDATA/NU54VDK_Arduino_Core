@@ -20,9 +20,13 @@ if(CONFIG_NUCODE_ARDUINO_CORE)
     "${NUCODE_ARDUINO_CORE_ROOT}/platform.txt"
   )
 
-  if(NOT CONFIG_BOARD_NRF54L15DK_NRF54L15_CPUAPP_NU54DK)
+  if(CONFIG_NUCODE_ARDUINO_TFM_NS)
+    # SDK /ns 보드에 기존 exact J-Link 보호 경로의 pyOCD runner를 연결한다.
+    board_runner_args(pyocd "--target=nrf54l")
+    include("${ZEPHYR_BASE}/boards/common/pyocd.board.cmake")
+  elseif(NOT CONFIG_BOARD_NRF54L15DK_NRF54L15_CPUAPP_NU54DK)
     message(FATAL_ERROR
-      "NUCODE Arduino Core currently requires the NU54DK board variant"
+      "NUCODE Arduino Core requires the NU54DK variant or the Nordic DK TF-M /ns profile"
     )
   endif()
 
@@ -61,7 +65,15 @@ if(CONFIG_NUCODE_ARDUINO_CORE)
   include("${CMAKE_CURRENT_LIST_DIR}/cmake/source_selection.cmake")
 
   zephyr_library_named(nucode_arduino_core)
+  if(CONFIG_NUCODE_ARDUINO_TFM_KEY_CLIENTS)
+    set_property(TARGET zephyr_property_target APPEND PROPERTY TFM_CMAKE_OPTIONS
+      -DTFM_NS_MANAGE_NSID=ON
+    )
+    zephyr_syscall_header("${NUCODE_ARDUINO_CORE_ROOT}/cores/arduino/NUCODE_TfmKeyClients.h")
+    zephyr_library_sources(tfm_key_clients.c)
+  endif()
   zephyr_library_sources(${NUCODE_ARDUINO_CORE_SOURCES})
+  zephyr_library_sources_ifdef(CONFIG_NUCODE_ARDUINO_TFM_DFU_BLE tfm_dfu_ble.c)
   zephyr_include_directories(
     "${NUCODE_ARDUINO_CORE_ROOT}/cores/arduino"
     "${NUCODE_ARDUINO_CORE_ROOT}/dts"

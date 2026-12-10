@@ -788,6 +788,7 @@ class M30SecureBleDfuTests(unittest.TestCase):
                 path.write_bytes(b"fixture")
             expected = b"const unsigned char ecdsa_pub_key[] = { 1 };\n"
             public_key.write_bytes(expected)
+            previous_key = Path(directory) / "previous-build" / trust_key.name
             completed = mock.Mock(returncode=0, stdout=expected, stderr=b"")
             with mock.patch.object(
                     HIL_RUNNER, "imgtool_environment", return_value={}), \
@@ -796,7 +797,7 @@ class M30SecureBleDfuTests(unittest.TestCase):
                     ) as run:
                 digest = HIL_RUNNER.validate_mcuboot_public_key(
                     boot,
-                    "D:/ncs/v3.4.0/bootloader/mcuboot/root-ec-p256.pem",
+                    str(previous_key),
                     trust_key,
                 )
             self.assertEqual(HIL_RUNNER.file_sha256(public_key), digest)

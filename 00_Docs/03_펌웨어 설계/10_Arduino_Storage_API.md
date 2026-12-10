@@ -10,6 +10,8 @@
 | 검증 상태 | AC-03 host/target/package와 exact 두 보드 영속성·복구 HIL PASS |
 | 최종 갱신일 | 2026-10-01 |
 
+v0.8.0 개발 브랜치의 앱 키-값 API는 [M34 영속 데이터 저장소](#9-m34-영속-데이터-저장소)에 설명한다.
+
 ## 1. 목적과 지원 경계
 
 AC-03은 NU54VDK의 내부 RRAM을 Arduino 사용자가 익숙한 `EEPROM`과 `LittleFS` API로 사용하게
@@ -71,16 +73,7 @@ v0.4.0이 제공하는 layout은 RC3에서 도입한 위 loaderless 단일 appli
 signed update·BLE update·rollback 기반을 구현했다. Boot/update 영역과 기존 저장소의 보존 경계를
 함께 검증하며, 현재 EEPROM/LittleFS HIL 결과를 새 layout의 update·power-fail 보증으로 재사용하지 않는다.
 
-`v0.8.0` M36은 M30의 최소 기반을 여러 layout·update transport와 **고급 Memory layout 선택**으로
-확장하고 hardening한다. 기본 loaderless layout은 유지하며, MCUboot/DFU와 signed update·rollback이
-실제로 포함된 검증 경로에서만 boot 영역과 dual-slot layout을 노출한다. Arduino Tools에는 임의
-숫자 입력 대신 검증된 preset을 제공하고, 전문가 overlay는 같은 정적 검사와 linker assertion을
-통과할 때만 지원 대상으로 인정한다. M30은 W01~W08 8/8·test ID 10/10과 실제 전원 차단
-4지점 × 3회(12/12)를 완료했다. M36은 미착수다. M30의 완료 근거와 후속 인계는
-[161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
-[v0.5.0 착수 계획](../TODO_v0.5.0.md)을 따른다.
-
-[v0.7.0](../TODO_v0.7.0.md)의 Storage 검증은 NCS 3.4.2에서 기존 API, 데이터 보존과 오류 경로를 확인하는 범위다. 고급 layout과 transport는 M36에서 다룬다.
+v0.8.0의 Nordic DK 개발용 TF-M 서명 업데이트 프로필은 기존 loaderless 앱의 LittleFS와 Settings/ZMS 주소를 보존한다. 이전 출발점이 `secure_ble_dfu`이면 기존 보조 슬롯에 LittleFS 볼륨이 없으므로 보존 대상도 달라진다. 프로필별 파티션과 실제 전환·롤백 조합을 확인한 뒤 이미지를 선택한다. [M36 레이아웃과 롤백](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [M37 보드별 지원 범위](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
 
 ## 3. EEPROM 계약
 
@@ -108,6 +101,8 @@ if (EEPROM.begin(EEPROMClass::maximum_size))
 | 명시적 복구 | 사용자가 승인한 뒤 `reset()`으로 `0xFF` mirror를 새 record로 저장 |
 | 범위 오류 | 음수 또는 열린 길이 이상의 주소는 `out_of_bounds` |
 | 호출 문맥 | ISR에서 blocking 작업을 거부하고 `invalid_context` 반환 |
+
+NCS 3.4.2의 Settings/ZMS가 키 길이 조회에서 `0`을 반환하면 EEPROM은 저장 레코드가 없는 것으로 처리한다. 값이 있는 레코드는 길이와 CRC를 검증한다.
 
 `commit()` 전 reset·전원 차단이 발생하면 RAM mirror 변경은 영구 저장되지 않는다. `update()`는
 같은 byte를 RAM에서 다시 쓰지 않게 하지만, 실제 저장 장치 write 단위는 `commit()`의 전체
@@ -202,3 +197,16 @@ exact image·commit·board identity가 없으면 실행하지 않는다. 실제 
 - v0.5.0 `secure_ble_dfu`의 MCUboot/DFU dual-slot과 update/rollback — Storage API가 아닌
   별도 M30 profile 범위이며 M36의 다중 layout·transport 확장도 위 2.2절의 별도 범위
 - 제품 수명 기준의 wear/endurance 보증
+
+## 9. M34 영속 데이터 저장소
+
+`<NUCODE_NU54DK.h>`의 `NU54DK.storage*` API는 앱의 작은 바이너리 값을 Settings/ZMS에 저장한다. `standard`에서 기존 36 KiB 내부 RRAM 파티션을 사용한다. 앱 키는 `nucode/`, EEPROM은 `arduino/eeprom`을 사용하며 LittleFS는 별도 파티션을 사용한다. 앱 값은 일반 데이터로 다루고, 삭제는 키의 논리 삭제로 처리한다. [고정 Zephyr의 Settings API](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/include/zephyr/settings/settings.h)
+
+| 호출 | 동작 |
+| --- | --- |
+| `storageBegin()` | 스레드에서 기존 저장소를 초기화한다. 성공 후 다시 호출해도 된다. |
+| `storagePut(key, data, length)` | 1~256바이트를 저장한다. 같은 키에 다시 쓰면 값을 교체한다. 영문자·숫자·`_`·`-`·`.`로 구성된 1~48자 키를 받는다. |
+| `storageGet(key, data, capacity, actual_length)` | 값 전체를 읽고 길이를 반환한다. 키가 없으면 `Error::not_found`와 길이 0을 반환한다. 버퍼가 작으면 `Error::buffer_too_small`과 필요한 길이를 반환한다. 읽기 오류에서 출력 버퍼는 유지된다. |
+| `storageRemove(key)` | 한 키를 삭제한다. 이미 없는 키도 삭제 성공으로 처리한다. 이후 읽기는 `Error::not_found`를 반환한다. |
+
+Arduino IDE에서 **File → Examples → NUCODE NU54VDK → SettingsStorage**를 열고 `standard`로 업로드한다. 부팅할 때마다 예제가 저장된 횟수를 읽어 1을 더한다. 115200 baud Serial Monitor에서 `r`로 현재 값을 읽고, `d`로 지운 뒤 `r`로 삭제를 확인한다. [SettingsStorage 예제](../../libraries/NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino) · [M34 지원표](<../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>)
