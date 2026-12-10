@@ -47,6 +47,8 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **M36 Arduino Feature set 통합.** Standard 기본값과 별도로 BLE·UART·외장 SPI NOR 개발용 프로파일을 선택할 수 있습니다. 동일 Blink의 Flash·RAM과 DK 설치·부팅을 대조했습니다. [Feature set 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-runtime.json>)
 
+**M36 통합 Feature set의 서명 전송 실기 3/3을 통과했습니다.** 같은 Nordic DK에서 BLE GATT, UART20 직렬 복구, 외장 SPI NOR를 통해 각 Feature set의 서명 시험판을 보냈습니다. 각 경로에서 MCUboot 시험 부팅과 미확정 롤백, 기존 EEPROM과 본딩 레코드 유지를 확인했습니다. BLE 프로파일은 세 부팅에서 기존 L4 본딩으로 보호된 GATT 읽기도 통과했습니다. [전송·롤백 실기 원장](<04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-transfer-runtime.json>)
+
 이후에는 지원 구성에 필요한 저장소 사본과 swap의 다른 전원 차단 경계, 슬롯 재배정이 필요한 구성의 키 이전을 검증합니다. [M36 실행 항목](TODO_v0.8.0.md#m36에서-할-일)
 
 ## 개발 환경과 결과 기록

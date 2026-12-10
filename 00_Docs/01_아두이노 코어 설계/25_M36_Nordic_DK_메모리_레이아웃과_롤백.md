@@ -296,7 +296,7 @@ Nordic nRF54L15 DK와 NCS 3.4.2에서 아래 개발용 프로파일을 선택할
 
 CLI나 IDE 프로세스의 환경에 저장소 외부 ECDSA P-256 PEM 경로를 `NUCODE_DFU_SIGNING_KEY`로 지정한다. `Nordic DK onboard J-Link (exact serial)`과 `NUCODE_PROBE_UID`를 사용해 MCUboot 및 확정 기본 슬롯을 담은 설치용 HEX를 업로드한다. 별도의 `*.update.bin`은 해당 프로파일과 같은 키로 서명된 전송용 파일이다. BLE에는 미리 등록된 L4 본딩이 필요하다. UART는 리셋 후 3.5초 복구 창을 제공한다. SPI NOR는 리셋 후 4.5초 동안 예약된 보조 슬롯을 다루는 SWD mailbox를 제공한다.
 
-개발 보드의 첫 설치는 해당 레이아웃에 준비된 빈 보조 슬롯에서 한다. 시험 펌웨어의 부팅 확정은 시험 서비스의 별도 절차로 다룬다. Arduino Feature set 실기는 동일 Blink의 빌드·설치·부팅을 대상으로 한다. 변조 거부, 전송 중단·재시도와 기존 데이터 보존은 앞 절의 전송별 실기 원장에 기록했다. [Feature set 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-runtime.json>)
+개발 보드의 첫 설치는 해당 레이아웃에 준비된 빈 보조 슬롯에서 한다. 시험 펌웨어의 부팅 확정은 시험 서비스의 별도 절차로 다룬다. 초기 Arduino Feature set 실기에서는 동일 Blink의 빌드·설치·부팅을 확인했다. 변조 거부와 전송 중단 후 재시도는 앞 절의 전송별 실기에 기록했다. [Feature set 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-runtime.json>)
 
 동일 Blink를 빌드한 링커의 실사용량이다. 표의 모든 값은 바이트이며 각 셀은 Flash / RAM이다.
 
@@ -308,3 +308,9 @@ CLI나 IDE 프로세스의 환경에 저장소 외부 ECDSA P-256 PEM 경로를 
 | TF-M 외장 SPI NOR | 42,968 / 21,648 | 57,972 / 30,132 | 37,220 / 25,480 |
 
 MCUboot의 RAM은 앱으로 넘긴 뒤 재사용된다. 표의 Flash는 링크된 이미지 크기이며 업데이트 슬롯·서명 패딩 예약량은 위 레이아웃에서 확인한다.
+
+### 통합 Feature set 서명 전송
+
+NCS 3.4.2와 Nordic DK 한 대에서 Feature set별 Arduino 시험 스케치의 기준판과 시험판을 빌드했다. 두 이미지의 버전은 `0.8.0+0`이며 앱 역할, SHA-256, 기본 슬롯 확정 표식으로 구분했다. 초기 기준판은 온보드 J-Link로 설치하고, 시험판의 `update.bin`은 선택한 전송으로 보조 슬롯에 보냈다. 세 경로에서 전송 바이트가 보조 슬롯과 일치했다. 시험 부팅에서는 실행 역할, 기본 슬롯의 시험판 바이트와 미확정 표식을 확인했다. 리셋 후에는 기준판 역할, 기준판 바이트와 확정 표식을 확인했다. MCUboot의 swap 로그를 수신한 경우에는 원장에 함께 남겼다.
+
+시험 스케치는 모든 프로파일에서 기존 EEPROM 프레임과 BLE 본딩 레코드를 읽었다. UART·외장 SPI NOR는 BLE를 추가하지 않고 본딩 레코드의 동일성을 확인했다. BLE는 기존 L4 연결의 보호된 GATT 값도 기준판·시험판·롤백 뒤에 각각 확인했다. 시험 뒤 기존 펌웨어·LittleFS·EEPROM을 대조하고 같은 BLE 본딩으로 재연결했다. [시험 스케치](../../tests/hil/nu54dk/m36_layout/arduino_transfer/README.md) · [전송·롤백 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-transfer-runtime.json>)
