@@ -1,5 +1,6 @@
 """Configure and assemble the Nordic DK M36 Secure + Non-secure signed image."""
 
+from hashlib import sha256
 from pathlib import Path
 import shutil
 import struct
@@ -25,6 +26,51 @@ def imgtool(tools, *args):
         [python, sdk / "bootloader/mcuboot/scripts/imgtool.py", *args],
         cwd=sdk, environment=tools["environment"], capture=True,
     )
+
+
+def prepare_uart_mcuboot(app, sdk):
+    """Keep the UART upload policy in the build workspace for the pinned MCUboot."""
+    source = sdk / "bootloader/mcuboot"
+    relative = Path("boot/boot_serial/src/boot_serial.c")
+    original = (source / relative).read_bytes()
+    if sha256(original).hexdigest() != "a604d9b7163676eeff0284808c03329ba7f33033422fdb0acc2ca8234f7dce11":
+        raise AdapterError("[NU54:E_M37_UART] MCUboot serial source differs from the pinned NCS 3.4.2 source")
+    limit = size(REGIONS["slot1_partition"]) - SECTOR - size(PRIMARY["trailer"])
+    policy = f"""    /* Validate writes before direct upload can open or erase a partition. */
+    if (img_chunk_off == 0) {{
+        if (img_num_tmp != 2 || img_size_tmp < {SECTOR}U ||
+            img_size_tmp > {limit}U || img_chunk_len == 0 || img_chunk_len > img_size_tmp) {{
+            goto out_invalid_data;
+        }}
+    }} else if ((img_num_tmp != UINT_MAX && img_num_tmp != 2) || img_num != 2 ||
+               img_chunk_off > img_size || img_chunk_len == 0 || img_chunk_len > img_size - img_chunk_off) {{
+        goto out_invalid_data;
+    }}
+
+"""
+    marker = "    /* Use image number only from packet with offset == 0. */"
+    try:
+        guarded = replace_once(original.decode("utf-8"), marker, policy + marker)
+        guarded = replace_once(guarded, "    uint32_t slot;\n    uint8_t image_index = 0;",
+                               "    uint32_t slot = BOOT_NUM_SLOTS;\n    uint8_t image_index = 0;")
+        guarded = replace_once(guarded, "set_image_state:\n    rc = boot_set_pending_multi(image_index, confirm);", """set_image_state:
+    /* UART can request a test of the identified secondary image. */
+    if (confirm || slot != BOOT_SLOT_SECONDARY) {
+        rc = MGMT_ERR_EINVAL;
+        goto out;
+    }
+    rc = boot_set_pending_multi(image_index, false);""")
+        destination = app / "mcuboot-uart"
+        if not destination.is_dir():
+            with TemporaryDirectory(prefix="mcuboot-uart-", dir=app) as temporary:
+                prepared = Path(temporary) / "mcuboot"
+                shutil.copytree(source, prepared, ignore=shutil.ignore_patterns(".git"))
+                (prepared / relative).write_text(guarded, encoding="utf-8")
+                prepared.rename(destination)
+        atomic_write_text(destination / relative, guarded)
+    except (OSError, ValueError) as error:
+        raise AdapterError(f"[NU54:E_M37_UART] MCUboot UART workspace preparation: {error}") from error
+    return destination / "boot/zephyr"
 
 
 def configure(app, platform, transport, key, tools):
@@ -84,6 +130,9 @@ def configure(app, platform, transport, key, tools):
     ]
     if transport == "spi_nor":
         flags.append(f"-Dmcuboot_EXTRA_ZEPHYR_MODULES={(support / 'external_stage').as_posix()}")
+    if transport == "uart":
+        uart_boot = prepare_uart_mcuboot(app, tools["ncs_root"])
+        flags.append(f"-DNUCODE_UART_MCUBOOT_SOURCE={uart_boot.as_posix()}")
     return flags
 
 
@@ -114,6 +163,7 @@ def validate_configuration(output, boot, transport, memory_layout):
         or (transport == "ble" and "CONFIG_SETTINGS_ZMS=y" not in ns)
         or ("CONFIG_NUCODE_ARDUINO_TFM_DFU_BLE=y" in ns) != (transport == "ble")
         or ("CONFIG_MCUBOOT_SERIAL=y" in boot) != (transport == "uart")
+        or ("CONFIG_MCUBOOT_SERIAL_DIRECT_IMAGE_UPLOAD=y" in boot) != (transport == "uart")
         or "CONFIG_SPI_NOR=y" in ns
         or ("CONFIG_SPI_NOR=y" in boot) != (transport == "spi_nor")
         or ("CONFIG_BOOT_GO_HOOKS=y" in boot) != (transport == "spi_nor")

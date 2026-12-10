@@ -1,5 +1,9 @@
 # 검증 기록
 
+## v0.8.0 M37 공개 후보 검증
+
+NCS 3.4.2와 Nordic DK에서 UART 보조 슬롯 쓰기 제한, Non-secure 코드·Secure 스테이징 보호, 기존 `nucode/` 앱 레코드의 시험 부팅·롤백 보존을 확인했다. [M37 착수 원장](evidence/m37-nrf54l15dk-release-boundaries-runtime.json) · [두 보드의 공개 지원 후보표](<../05_릴리스/v0.8.0/SUPPORT_MATRIX.md>)
+
 ## v0.8.0 M36 메모리 레이아웃과 롤백
 
 Nordic DK용 MCUboot 후보 빌드, DTS의 저장소 비중첩, 고정 imgtool의 최대 코드 예산·변조·크기 초과를 확인했다. [레이아웃 원장](evidence/m36-nrf54l15dk-layout.json) · [주소와 합격 기준](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
