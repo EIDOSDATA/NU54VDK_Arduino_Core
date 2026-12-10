@@ -315,7 +315,10 @@ class M22PackageExamplesTests(unittest.TestCase):
         self.assertEqual(
             all_source_examples - locked_examples,
             later_ble_examples
-            | {("NUCODE_Peripheral_Fabric", "FabricCapabilities")},
+            | {
+                ("NUCODE_Peripheral_Fabric", "FabricCapabilities"),
+                ("NUCODE_Crypto", "VolatileHmac"),
+            },
         )
 
     def test_discovery_accepts_only_installed_platform_paths(self) -> None:

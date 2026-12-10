@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 from pathlib import Path
+import re
 import stat
 import sys
 import tempfile
@@ -73,11 +74,11 @@ class M30HostPortabilityTests(unittest.TestCase):
             REPOSITORY / "tools" / "nu54-builder" / "nu54-builder.sh",
         ]
         roots.extend(sorted((REPOSITORY / "tools" / "nu54-builder" / "src").rglob("*.py")))
-        tokens = (".exe", "LOCALAPPDATA", "USERPROFILE", "C:/", "Program Files", "PureWindowsPath")
+        windows_token = re.compile(r"\.exe\b|LOCALAPPDATA|USERPROFILE|C:/|Program Files|PureWindowsPath")
         discovered = {
             path.relative_to(REPOSITORY).as_posix()
             for path in roots
-            if any(token in path.read_text(encoding="utf-8") for token in tokens)
+            if windows_token.search(path.read_text(encoding="utf-8"))
         }
         self.assertEqual(discovered - owned, set())
 
