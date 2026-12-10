@@ -368,8 +368,8 @@ def discover(cli: Path, config: Path, platform: Path, catalog: dict, environment
             raise ValueError('CLI가 발견한 예제 분모가 metadata와 다릅니다: ' + directory)
         count, digest = EXAMPLES.tree_fingerprint(library)
         result.append({'directory': directory, 'example_count': len(found), 'file_count': count, 'tree_sha256': digest})
-    if sum(row['example_count'] for row in result) != 204:
-        raise ValueError('native 발견 예제 분모는204개여야 합니다.')
+    if sum(row['example_count'] for row in result) != len(catalog):
+        raise ValueError('native 발견 예제 분모가 검증된 카탈로그와 다릅니다.')
     return result
 
 
@@ -516,7 +516,8 @@ def main() -> int:
     try:
         cli, config, platform, environment, context, archive, builder, runtime = setup(args, base)
         result['context'] = context
-        catalog = EXAMPLES.load_catalog(platform)
+        expected_examples = 205 if args.version == P.NEXT_RC else EXAMPLES.EXPECTED_EXAMPLES
+        catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)
         if args.mode == 'smoke':
@@ -541,7 +542,7 @@ def main() -> int:
         negatives = [compile_negative(number, case, catalog, cli, config, environment, base) for number, case in negative_cases]
         result['negative_profiles'] = negatives
         result['installed_snapshot_after'] = check_installed(platform, archive, args.version, args.source)
-        result['summary'] = {'discovered': 204, 'assigned': len(selected),
+        result['summary'] = {'discovered': len(catalog), 'assigned': len(selected),
             'passed': sum(row['status'] == 'PASS' for row in rows), 'failed': sum(row['status'] != 'PASS' for row in rows),
             'negative_assigned': len(negative_cases), 'negative_passed': sum(row['status'] == 'PASS' for row in negatives)}
         if (len(rows) == len(selected) and all(row['status'] == 'PASS' for row in rows)
