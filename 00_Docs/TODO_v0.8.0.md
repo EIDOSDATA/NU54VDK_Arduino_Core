@@ -2,7 +2,7 @@
 
 2026년 12월 5일 `main`의 `31b0c6c177e2ee4782019958af4fa90b4d326190`에서 `Dev-0.8.0`을 만들었다. v0.7.0의 NCS 3.4.2와 Zephyr 4.4.2, 보드 서브모듈 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`을 개발 기준으로 삼는다. [현행 인계](HANDOFF.md) · [SDK 고정 정보](../tools/ci/ncs-3.4.2.lock.json) · [v0.7.0 검증 기록](05_릴리스/v0.7.0/TESTING.md)
 
-**현재 상태** · M34 저장소·암호화와 M35·M36의 Nordic DK 개발용 TF-M 검증을 마쳤다. M37 정식 배포 후보는 공개 승인 대기 중이다. [후보 자산과 검증](05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) · [남은 공개 절차](HANDOFF.md#다음-개발-작업)
+**마감 결과** · M34 저장소·암호화와 M35·M36의 Nordic DK 개발용 TF-M 검증을 마쳤다. M37에서 v0.8.0을 공개하고 공개 다운로드 해시와 stable 인덱스 설치를 확인했다. [정식판 안내](05_릴리스/v0.8.0/README.md) · [공개 검증 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>)
 
 ## v0.8.0 목표
 
@@ -57,7 +57,7 @@ Nordic DK 한 대에서 TF-M Secure·Non-secure 결합 서명 이미지와 MCUbo
 
 <a id="m37에서-할-일"></a>
 
-## M37 배포 후보와 남은 작업
+## M37 패키지 검증과 정식 공개
 
 **착수 검증 통과** · NCS 3.4.2 기준으로 메뉴의 16개 Feature set과 두 보드 구성을 대조했다. Nordic DK에서 UART 거부 7건과 정상 서명 이미지의 시험 부팅·롤백을 확인했다. 두 보호 시험 주소에서 쓰기 fault가 발생했고 바이트가 유지됐다. 같은 ZMS 주소의 앱 레코드를 다섯 단계에서 읽었고 시험값 삭제도 확인했다. [M37 착수 원장](<04_검증 기록/evidence/m37-nrf54l15dk-release-boundaries-runtime.json>)
 
@@ -71,4 +71,4 @@ Nordic DK 한 대에서 TF-M Secure·Non-secure 결합 서명 이미지와 MCUbo
 
 **정식 배포 후보 검증 통과** · 검증한 RC1 소스에서 v0.8.0 ZIP, 인덱스, 매니페스트와 부속 자산을 재현했다. Windows·Ubuntu·macOS 러너와 실물 Mac에서 Boards Manager 신규 설치, 공개 v0.7.0 갱신과 예제 빌드를 확인했다. [정식 배포 후보](<05_릴리스/v0.8.0/RELEASE_CANDIDATE.md>)
 
-**남은 작업** · 공개 승인 뒤 태그와 Release 게시, 다운로드 해시 검증, stable 인덱스 반영과 공개 설치 검증을 진행한다. 이어서 개발 브랜치를 통합하고 배포 기준을 보관한다. [공개와 브랜치 마감 순서](HANDOFF.md#다음-개발-작업)
+**정식 공개** · 검증한 소스 `6b86f242`에 `v0.8.0` 태그를 지정하고 동봉 고지 정정과 함께 배포 자산을 게시했다. 공개 다운로드의 크기·해시를 확인한 뒤 stable 인덱스로 Boards Manager 설치를 확인했다. 후속 마일스톤은 v0.9.0 M38이다. [공개 원장](<04_검증 기록/evidence/m37-v0.8.0-publication.json>) · [개발 인계](HANDOFF.md#다음-개발-작업)

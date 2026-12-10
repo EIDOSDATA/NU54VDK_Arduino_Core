@@ -1,6 +1,8 @@
 # v0.8.0 정식 배포 후보
 
-**공개 상태는 승인 대기이며 현재 Boards Manager의 stable 버전은 v0.7.0이다.** NCS v3.4.2와 플랫폼별 고정 툴체인을 사용해 RC1의 소스 `6b86f242e8bf54d7641d8fdaee75775c1732502f`와 보드 서브모듈 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`로 Boards Manager 배포 자산을 재현했다. 설치 검증 워크플로는 별도 커밋 `2a1699a5`에서 이 소스를 지정해 실행했다. [RC1 실기](RC1.md) · [공개 v0.7.0](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0)
+이 문서는 **정식 공개 승인 전** 후보를 검증한 기록이다. 당시 공개 stable은 v0.7.0이었다. 공개한 v0.8.0의 설치 방법과 결과는 정식판 안내에서 확인한다. [v0.8.0 정식판](README.md)
+
+NCS v3.4.2와 플랫폼별 고정 툴체인을 사용해 RC1의 소스 `6b86f242e8bf54d7641d8fdaee75775c1732502f`와 보드 서브모듈 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`로 Boards Manager 배포 자산을 재현했다. 설치 검증 워크플로는 별도 커밋 `2a1699a5`에서 이 소스를 지정해 실행했다. [RC1 실기](RC1.md) · [공개 v0.7.0](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0)
 
 ## v0.7.0에서 달라지는 점
 
@@ -41,7 +43,7 @@ ZIP과 매니페스트, 체크섬, SPDX SBOM, 라이선스 목록, 제3자 고�
 
 동봉 고지의 NCS 툴체인 번들 `5f5ef0cea0`은 Windows x64용이다. Ubuntu x64는 `197d1ad490`, macOS arm64는 `fa36dcc52a`를 사용한다. 세 값은 배포 매니페스트의 `toolchain_bundle_ids`에서 확인할 수 있다.
 
-### 승인 후 게시 순서
+### 후보 검증 당시 정한 게시 순서
 
 1. 승인된 소스 `6b86f242`에 `v0.8.0` 태그를 지정하고 GitHub Release에 검증한 자산을 올리고 본문에 위 동봉 고지 정정을 함께 싣는다.
 2. 공개 URL에서 ZIP과 부속 자산의 크기·SHA-256을 대조한 뒤 공개 stable 인덱스를 반영한다.

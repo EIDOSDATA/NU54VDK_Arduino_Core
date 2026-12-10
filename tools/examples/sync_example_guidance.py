@@ -640,16 +640,15 @@ def render_example_guide(
         "# NU54VDK 예제 안내",
         "",
         "Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러리와 스케치를 여세요.",
-        "처음에는 [Blink와 SerialEcho 따라 하기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
-        "00_Docs/05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)를 읽고, 다른 기능을 사용할 때는 "
-        "[Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
-        "00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.",
+        "처음에는 [설치와 첫 업로드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
+        "README.md#빠른-시작)에서 Blink와 SerialEcho를 실행하세요. "
+        "예제에 맞는 메뉴와 보드별 범위는 [v0.8.0 Feature set 지원표]"
+        "(https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
+        "00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md)에서 확인하세요.",
         "",
-        "v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
-        "공통 MCU와 무선 예제는 Nordic nRF54L15 DK에서도 온보드 J-Link로 실행할 수 있습니다. "
-        "`WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다. "
-        "[보드별 실기 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.7.0/"
-        "00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)",
+        "보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
+        "NU54VDK는 CMSIS-DAP, Nordic nRF54L15 DK는 온보드 J-Link를 선택하세요. "
+        "`WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다.",
         "",
         "아래에서 해 보고 싶은 작업을 고르세요. 기능별로 비교할 때는 Functional Recipe를, "
         "이름으로 찾을 때는 Reference를 사용하세요.",

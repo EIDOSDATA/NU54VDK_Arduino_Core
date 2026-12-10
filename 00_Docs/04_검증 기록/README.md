@@ -2,10 +2,13 @@
 
 <a id="v080-m37-공개-후보-검증"></a>
 
-## v0.8.0 M37 배포 후보 검증
+<a id="v080-m37-배포-후보-검증"></a>
+
+## v0.8.0 M37 패키지와 공개 검증
 
 | 검증 대상 | 결과와 증거 |
 | --- | --- |
+| 정식 공개 | 검증한 소스에 붙인 태그, 고지 정정과 함께 게시한 자산의 크기·SHA-256, 공개 stable 인덱스로 확인한 설치 결과를 기록했다. [공개 검증 원장](evidence/m37-v0.8.0-publication.json) · [정식판 안내](../05_릴리스/v0.8.0/README.md) |
 | 정식 배포 후보 | RC1과 같은 소스의 v0.8.0 ZIP·인덱스·매니페스트를 재현했다. 세 OS 러너와 실물 Mac에서 신규 설치·v0.7.0 갱신·예제 빌드를 확인했다. [정식 패키지 원장](evidence/m37-v0.8.0-final-package.json) · [자산 해시](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
 | 비공개 RC1 | Mac 설치·갱신과 Nordic DK의 Blink, SerialEcho, 저장소·PSA, 서명 전송·롤백·유선 복구를 확인했다. [RC1 패키지·실기 원장](evidence/m37-v0.8.0-rc1-package-and-runtime.json) |
 | TF-M 보호와 앱 데이터 이전 | Nordic DK에서 UART 보조 슬롯 쓰기 제한, Non-secure 쓰기 보호, 기존 `nucode/` 앱 레코드의 시험 부팅·롤백 후 보존을 확인했다. [보호·이전 실기](evidence/m37-nrf54l15dk-release-boundaries-runtime.json) |

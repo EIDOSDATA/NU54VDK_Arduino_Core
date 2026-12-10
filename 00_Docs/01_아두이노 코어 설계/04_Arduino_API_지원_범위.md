@@ -1,8 +1,8 @@
 # NU54VDK Arduino API 지원 범위
 
-이 문서는 GPIO, 직렬 통신, 저장소와 BLE 등 **기본 API의 동작과 핀 제약**을 설명합니다. v0.6.0에서 추가한 Bluetooth Mesh, 단독 무선과 공존 구성은 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)에서 메뉴별로 찾을 수 있습니다. 지원 호스트와 SDK 전환 후 실행한 시험은 [v0.7.0 지원표](../05_릴리스/v0.7.0/SUPPORT_MATRIX.md)를 확인하세요.
+이 문서는 GPIO, 직렬 통신, 저장소와 BLE 등 **기본 API의 동작과 핀 제약**을 설명합니다. v0.6.0에서 추가한 Bluetooth Mesh, 단독 무선과 공존 구성은 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)에서 메뉴별로 찾을 수 있습니다. v0.7.0의 SDK 전환 당시 호스트 실기는 [v0.7.0 지원표](../05_릴리스/v0.7.0/SUPPORT_MATRIX.md)를 확인하세요.
 
-v0.8.0 후보에서 앱 설정과 PSA·KMU 암호 기능을 사용할 수 있는 Feature set, Nordic DK 개발용 TF-M 구성은 후보 지원표에 정리했습니다. [v0.8.0 보드별 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [저장소·암호 API와 실기 범위](23_M34_저장소와_암호화_지원_및_검증.md)
+v0.8.0에서 앱 설정과 PSA·KMU 암호 기능을 사용할 수 있는 Feature set, Nordic DK 개발용 TF-M 구성은 정식 지원표에 정리했습니다. [v0.8.0 보드별 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [저장소·암호 API와 실기 범위](23_M34_저장소와_암호화_지원_및_검증.md)
 
 ## 판정 기준
 

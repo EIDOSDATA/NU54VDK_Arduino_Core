@@ -4,6 +4,172 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v080-stable-publication-and-installation",
+      "date": "2026-12-11",
+      "reviewed_parent": "4265153643cc8c03def1b5a623ae7e1fbddf9bec",
+      "scope": "v0.8.0 공개 자산·태그, 동봉 고지와 BoardInfo 표기 정정, 공개 stable 인덱스, 실제 설치·갱신, M37 마감 및 M38 인계에 맞춰 현행 안내를 대조했다.",
+      "checks": {
+        "publication_evidence": "00_Docs/04_검증 기록/evidence/m37-v0.8.0-publication.json",
+        "publication_evidence_sha256_utf8_lf": "bc439f4d4965ada7edea0987f6c01058fdd1f1be63213f6be9f75ca5171d7ee6",
+        "markdown_files": 582,
+        "local_references": 6381,
+        "heading_or_anchor_references": 242,
+        "broken_local_references": 0,
+        "m12_contract_tests": 48,
+        "peripheral_generated_contracts": 5,
+        "coverage_render": "PASS",
+        "examples_generated_reference": 205,
+        "public_release_assets_verified": 7,
+        "reused_bootstrap_tools_verified": 3,
+        "public_clean_install": "PASS",
+        "public_upgrade_v070": "PASS",
+        "ide_installed_version": "0.8.0",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/02_Arduino_구성_프로필과_예제_노출_결정.md",
+          "sha256_utf8_lf": "c8967d50f1cd682ceed695d7a67b5071f04d3bf399813155057dc48033a49d8b",
+          "bytes_utf8_lf": 11017
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "bbe00c0190ea1dce0a59e64c404857993c173aa2a35e4e69c8b05d76215f270d",
+          "bytes_utf8_lf": 52134
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md",
+          "sha256_utf8_lf": "c13ddda313de5590f4fc245b05bf86d31eec11e5384fd32d391bd8aef3d2d835",
+          "bytes_utf8_lf": 17047
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "32351f20127f16a8032bca63b6c4260bbb26580e7db740467f39c3c5d362bdee",
+          "bytes_utf8_lf": 22027
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "128a74fc9ae8db06e3a5c01d59ed3cd1a9b9310ab2273fc2a0c500744401d64e",
+          "bytes_utf8_lf": 71004
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/02_Build_Adapter_설계.md",
+          "sha256_utf8_lf": "9abfd8fbd576ca6084b84ce30033620e928f1189477329749b0c918160791290",
+          "bytes_utf8_lf": 19783
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/03_Arduino_CLI_통합.md",
+          "sha256_utf8_lf": "2e7f3b943b52545baffa00067df5c1c6a151c859bac3ca160a6a6b97bce90b02",
+          "bytes_utf8_lf": 14860
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "d6a566df23f270385dd098824ce8b94b76a1f1d8485d835eb873dfa59b2b0f0f",
+          "bytes_utf8_lf": 9811
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "1fe4beaf84d0cfcf6845801222fd31eb3d90076d382ff4239c11699cb58f41bb",
+          "bytes_utf8_lf": 27567
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md",
+          "sha256_utf8_lf": "42e9bfbfd3e56ea6bcd45c7ccdd551881e7030e613a7d982b4f9c01c144edc7f",
+          "bytes_utf8_lf": 11014
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/10_Arduino_Storage_API.md",
+          "sha256_utf8_lf": "e7e252d8adfccf1182438f9477331f4b9c0d8ca514e772b8a4c18e8f59f92001",
+          "bytes_utf8_lf": 13293
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "8344ca222ad360c5621887059b853ce2e6bd25052faaf20200859121c810f358",
+          "bytes_utf8_lf": 55220
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "9a0a682033c81b2e3964b4b16d4aca87d8bafdcd9259b5945c230a1e3aff600d",
+          "bytes_utf8_lf": 2997
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/README.md",
+          "sha256_utf8_lf": "e05d130a022cc1f9a27cbbcf2bd0edd62b1974f9e293e4464fc2cfbe0a712afe",
+          "bytes_utf8_lf": 4301
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md",
+          "sha256_utf8_lf": "2486ab0fcc39a85179f51831ec87724080340f66b10a2c632c1c485630503c09",
+          "bytes_utf8_lf": 6303
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/RELEASE_NOTES.md",
+          "sha256_utf8_lf": "234579d7005e0331c5bb4b3271f4768b19e403cf75de3a363655f413f758e43a",
+          "bytes_utf8_lf": 2711
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "2e3bc102e9a4815387a73d419a33fe31039ae5061fcdd025f7c93807b1528f4b",
+          "bytes_utf8_lf": 5304
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "db67e0d17a48221672a9f5e9c8fcd417dc32db5018541df37a70853ff759f370",
+          "bytes_utf8_lf": 10977
+        },
+        {
+          "path": "00_Docs/TODO_v0.8.0.md",
+          "sha256_utf8_lf": "3b8421cb920137758c21a3332d19ee1f60f62e992baf02ab2493cc77138e1893",
+          "bytes_utf8_lf": 11798
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "889cf01f5175e3d775a10f17332278a7dc62b6a1370462737f6f838771586492",
+          "bytes_utf8_lf": 19064
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "7342968a0f557951ac1558013643e77a2f1d328d6598f619f39f4df633f37261",
+          "bytes_utf8_lf": 7170
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "2259c6ff1687246d599f203607bc91807db28f80aa5546af2b1bc65e7203c714",
+          "bytes_utf8_lf": 4561
+        },
+        {
+          "path": "libraries/EXAMPLES.md",
+          "sha256_utf8_lf": "27a343b2f17ff6fff7dcddfcb2b08b7e09bce172b886e0e413b5e617c722754f",
+          "bytes_utf8_lf": 72727
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "5531ef84ce7e91492ad5b849fb4bf8f3dc112cba40505f1140ec35450d8a4058",
+          "bytes_utf8_lf": 9703
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "5bc3a4ee4fbda6e15c9ab1d244cf414e66d4991638a431cce051ae98171bdf3a",
+          "bytes_utf8_lf": 92017
+        },
+        {
+          "path": "tools/ci/m33_w06_artifacts.md",
+          "sha256_utf8_lf": "8f5229e4d87e16177da314206bd345e4cca870b139091b18395a86095441b508",
+          "bytes_utf8_lf": 36181
+        },
+        {
+          "path": "tools/peripheral/README.md",
+          "sha256_utf8_lf": "39c5b5e9a0d601afca083cf192ea93ed73abc03e5e3f45e8c314d77d33be7978",
+          "bytes_utf8_lf": 5320
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "2d8e26bae83c1cc5934a438ea5f4e97dcdec5d23de5e3f795c917eb2a176a279",
+          "bytes_utf8_lf": 4688
+        }
+      ]
+    },
+    {
       "id": "v080-prepublication-final-document-review",
       "date": "2026-12-11",
       "reviewed_parent": "f3e68ef8da183a01ff08770069656d0aa6aaa884",

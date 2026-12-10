@@ -73,7 +73,7 @@ v0.4.0이 제공하는 layout은 RC3에서 도입한 위 loaderless 단일 appli
 signed update·BLE update·rollback 기반을 구현했다. Boot/update 영역과 기존 저장소의 보존 경계를
 함께 검증하며, 현재 EEPROM/LittleFS HIL 결과를 새 layout의 update·power-fail 보증으로 재사용하지 않는다.
 
-v0.8.0 후보의 Nordic DK 개발용 TF-M 서명 업데이트 프로필은 기존 loaderless 앱의 LittleFS와 Settings/ZMS 주소를 보존한다. 이전 출발점이 `secure_ble_dfu`이면 기존 보조 슬롯에 LittleFS 볼륨이 없으므로 보존 대상도 달라진다. 프로필별 파티션과 실제 전환·롤백 조합을 확인한 뒤 이미지를 선택한다. [M36 레이아웃과 롤백](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [M37 보드별 지원 범위](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
+v0.8.0의 Nordic DK 개발용 TF-M 서명 업데이트 프로필은 기존 loaderless 앱의 LittleFS와 Settings/ZMS 주소를 보존한다. 이전 출발점이 `secure_ble_dfu`이면 기존 보조 슬롯에 LittleFS 볼륨이 없으므로 보존 대상도 달라진다. 프로필별 파티션과 실제 전환·롤백 조합을 확인한 뒤 이미지를 선택한다. [M36 레이아웃과 롤백](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [M37 보드별 지원 범위](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
 
 ## 3. EEPROM 계약
 

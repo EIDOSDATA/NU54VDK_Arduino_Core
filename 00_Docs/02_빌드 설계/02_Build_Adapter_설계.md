@@ -257,7 +257,7 @@ v0.3.0 RC3에서 도입해 v0.5.0에서도 유지하는 기본 메모리 계약�
 maximum size `729088` byte를 선택한다. 기본 loaderless 단일 image profile과 구분하며,
 image·layout·서명 정책을 식별하는 별도 manifest·cache·upload 검증을 적용한다.
 
-v0.8.0 후보는 Nordic DK 개발용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`를 별도 Feature set으로 제공한다. sysbuild가 MCUboot와 TF-M Secure·Non-secure 결합 이미지를 만든다. 빌더와 업로더는 프로필에 맞는 타깃, 서명과 산출물을 검사한다. [구성별 레이아웃과 실기](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [정식 후보 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
+v0.8.0은 Nordic DK 개발용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`를 별도 Feature set으로 제공한다. sysbuild가 MCUboot와 TF-M Secure·Non-secure 결합 이미지를 만든다. 빌더와 업로더는 프로필에 맞는 타깃, 서명과 산출물을 검사한다. [구성별 레이아웃과 실기](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [정식판 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
 
 ## 5. 경로와 상태
 

@@ -1,8 +1,8 @@
 # 구성 프로필과 Arduino 예제 배포 — 정식 지원과 개발 경로
 
-정식 v0.7.0의 예제는 라이브러리 24개에 나뉜 204개다. **File > Examples > NUCODE NU54VDK**에서 첫 Blink를 열고, 다른 예제는 예제별 안내에 지정된 Feature set과 준비물을 확인한다. [설치와 보드 선택](../05_릴리스/v0.7.0/README.md), [전체 예제 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)
+정식 v0.8.0은 예제 205개와 Feature set 16개를 제공한다. 기본값은 **Standard peripherals**다. **File → Examples → NUCODE NU54VDK**에서 Blink를 열고 다른 예제는 예제별 Feature set과 준비물을 확인한다. [설치와 보드 선택](../05_릴리스/v0.8.0/README.md) · [예제 목록](../../libraries/EXAMPLES.md) · [보드별 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
 
-v0.8.0 후보는 예제 205개와 Feature set 16개를 제공한다. 기본값은 Standard peripherals다. [후보 예제 목록](../../libraries/EXAMPLES.md) · [보드별 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
+이전 정식 v0.7.0의 라이브러리 24개와 예제 204개는 당시 소스에 고정되어 있다. [v0.7.0 예제 목록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)
 
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는
@@ -198,7 +198,7 @@ ELF·linker map·adaptive capability 결과 hash, FLASH/RAM 사용량과 headroo
 `secure_ble_dfu` profile을 제공한다. Tools 메뉴의 `Secure BLE DFU (MCUboot)`는
 sysbuild와 maximum size `729088` byte를 선택한다. 이전 v0.4.1의 세 profile에는 포함되지 않았다.
 
-v0.8.0 후보에서는 **Tools → Feature set**에서 Nordic DK용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`를 선택한다. 선택한 프로필이 공통 TF-M·MCUboot 설정에 해당 전송 옵션을 더하고, 보조 슬롯 위치와 최대 이미지 크기를 결정한다. [메뉴 정의](../../boards.txt) · [공통 설정](../../variants/nu54dk/signed_update/prj.conf) · [M36 레이아웃과 실기](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
+v0.8.0에서는 **Tools → Feature set**에서 Nordic DK용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`를 선택한다. 선택한 프로필이 공통 TF-M·MCUboot 설정에 해당 전송 옵션을 더하고, 보조 슬롯 위치와 최대 이미지 크기를 결정한다. [메뉴 정의](../../boards.txt) · [공통 설정](../../variants/nu54dk/signed_update/prj.conf) · [M36 레이아웃과 실기](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
 
 ---
 

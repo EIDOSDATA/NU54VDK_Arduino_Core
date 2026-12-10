@@ -1,6 +1,6 @@
 # 개발 인계
 
-현재 공개판은 **v0.7.0**이고 개발 브랜치는 **`Dev-0.8.0`**입니다. v0.8.0 정식 배포 후보는 설치·갱신 검증을 마쳤고 공개 승인을 기다리고 있습니다. [공개판 설치 안내](05_릴리스/v0.7.0/README.md) · [v0.8.0 배포 후보와 해시](05_릴리스/v0.8.0/RELEASE_CANDIDATE.md)
+현재 공개판은 **v0.8.0**입니다. 정식 소스 `6b86f242`는 `v0.8.0` 태그에, 공개 인덱스와 설치 안내는 `main`에 있습니다. 배포 기준 브랜치는 `Release-0.8.0`입니다. [공개판 설치와 갱신](05_릴리스/v0.8.0/README.md) · [공개 해시·설치 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>)
 
 ## 현재 상태
 
@@ -9,19 +9,13 @@
 | M34 저장소·암호화 | Nordic DK에서 전원 재인가 후 앱 데이터·영속 키와 BLE 본딩 보존, 임시 키 소멸, 변조 거부를 확인했습니다. | [M34 마감 원장](<04_검증 기록/evidence/m34-closure.json>) |
 | M35 TF-M | Nordic DK의 `tfm_minimal`에서 Non-secure 장애 후 PSA 서비스 복구를 확인했습니다. 호출자 분리 옵션을 켠 시험에서는 두 사용자 스레드의 임시 HMAC 키 접근을 검증했습니다. SDK 주변장치 예제에서 GPIO·IRQ·DMA의 소유권을 검증했습니다. | [M35 실기 기록](<04_검증 기록/README.md#v080-m35-tf-m>) |
 | M36 MCUboot | Nordic DK 개발용 프로파일에서 BLE·UART·외장 SPI NOR 서명 전송, 시험 부팅·롤백, 전원 차단 복구와 저장소·본딩 보존을 검증했습니다. | [M36 마감 원장](<04_검증 기록/evidence/m36-closure.json>) |
-| M37 패키징·공개 | 두 보드의 지원표를 확정했습니다. Windows·Ubuntu·macOS 러너와 실물 Mac에서 정식 후보 신규 설치, 공개 v0.7.0 갱신, 대표 예제 빌드를 통과했습니다. | [지원표](05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [정식 패키지 원장](<04_검증 기록/evidence/m37-v0.8.0-final-package.json>) |
+| M37 패키징·공개 | 지원표를 확정하고 Windows·Ubuntu·macOS 러너와 실물 Mac에서 후보 설치·갱신·빌드를 확인했습니다. 승인된 소스로 태그와 Release를 게시하고 공개 해시와 stable 인덱스 설치를 확인했습니다. | [지원표](05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [정식 패키지 원장](<04_검증 기록/evidence/m37-v0.8.0-final-package.json>) · [공개 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>) |
 
 M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대에서 수행했습니다. 마지막으로 확인한 DK 이미지는 시험 키 B·보안 카운터 2를 사용한 확정판입니다. v0.8.0의 Windows·Linux 실물 USB 시험과 NU54VDK 재실기는 `NOT_RUN`입니다. [RC1 실기](05_릴리스/v0.8.0/RC1.md) · [시험 키와 유선 복구](05_릴리스/v0.8.0/SIGNING_RECOVERY.md)
 
 ## 다음 개발 작업
 
-정식 공개 승인 후 다음 순서로 M37을 마감합니다.
-
-1. 검증한 제품 소스 `6b86f242e8bf54d7641d8fdaee75775c1732502f`에 `v0.8.0` 태그를 지정합니다. GitHub Release에 검증한 자산을 올리고 본문에 [동봉 고지 정정](05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#패키지-동봉-고지-정정)을 싣습니다.
-2. 공개 URL에서 파일의 크기·SHA-256을 대조하고 stable 인덱스를 반영합니다. 공개 인덱스로 Boards Manager 설치를 확인합니다.
-3. `Dev-0.8.0`의 제품 소스와 이력을 `main`에 병합하고 공개 인덱스와 설치 안내를 확인합니다. 원격 SHA와 CI 결과를 확인한 뒤 통합한 `main`에서 배포 기록 브랜치 `Release-0.8.0`을 만듭니다. [v0.7.0 통합 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/31b0c6c177e2ee4782019958af4fa90b4d326190)
-
-[정식 배포 후보](05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) · [마일스톤 계획과 결과](TODO_v0.8.0.md)
+다음 제품선은 **v0.9.0**이며 M38은 미착수입니다. M32에서 확인한 단독 IEEE 802.15.4·ESB 및 선택 BLE 공존 구성을 기준으로 NCS 무선 예제, RADIO·MPSL·클록·타임슬롯 요구사항과 적용할 빌드 조합을 먼저 대조합니다. [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [v0.8.0 마감 결과](TODO_v0.8.0.md)
 
 ## 개발 환경과 결과 기록
 

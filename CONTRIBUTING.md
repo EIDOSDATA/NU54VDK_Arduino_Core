@@ -4,15 +4,15 @@
 
 | 목적 | 브랜치 또는 태그 |
 | --- | --- |
-| v0.8.0 개발·문서 검토 | `Dev-0.8.0`. [현행 TODO](00_Docs/TODO_v0.8.0.md) · [개발 인계](00_Docs/HANDOFF.md) |
-| 검증한 v0.8.0 후보 재현 | 소스 `6b86f242`와 해당 커밋의 보드 서브모듈을 사용합니다. [전체 SHA와 자산 해시](00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
+| 공개 v0.8.0 재현 | 제품 소스는 `v0.8.0` 태그(`6b86f242`), 통합한 배포 기록은 `Release-0.8.0` 브랜치에 있습니다. [배포와 검증 기록](00_Docs/05_릴리스/v0.8.0/README.md) |
+| 후속 개발 | [개발 인계](00_Docs/HANDOFF.md)와 [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md>)에서 해당 마일스톤과 기준 브랜치를 확인합니다. |
 | 공개 v0.7.0 재현 | 제품 소스는 `v0.7.0` 태그, 배포 기록은 `Release-0.7.0` 브랜치에 있습니다. [공개 확인 기록](00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) |
 | 공개 버전 설치 | `main`의 Boards Manager 인덱스와 설치 안내를 사용합니다. [설치와 첫 업로드](README.md#빠른-시작) |
 
-다음 명령으로 현재 개발 브랜치와 보드 서브모듈을 함께 받습니다.
+다음 명령으로 공개 v0.8.0 태그와 해당 보드 서브모듈을 받습니다.
 
 ```powershell
-git clone --branch Dev-0.8.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+git clone --branch v0.8.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
 cd NU54VDK_Arduino_Core
 git status --short --branch
 git submodule status --recursive
@@ -20,7 +20,7 @@ git submodule status --recursive
 
 | 작업 | SDK와 보드 |
 | --- | --- |
-| v0.8.0 배포 후보 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
+| 정식 v0.8.0 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 정식 v0.7.0 및 SDK-W05 공개 RC1 | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [설치기 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 공개 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
 
