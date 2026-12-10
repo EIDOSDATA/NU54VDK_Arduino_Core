@@ -379,7 +379,9 @@ def validate_compiled(manifest: dict, build: Path, sketch: Path, fqbn: str, cont
     inputs = manifest.get('cache', {}).get('input_manifest', {})
     pins_path = P.load_package().implementation.inputs.native.platform_pins_path(context.get('version'))
     pins = json.loads((ROOT / pins_path).read_text(encoding='utf-8'))
-    if (manifest.get('fqbn') != fqbn or manifest.get('board') != EXAMPLES.TARGET_BOARD
+    profile = fqbn.rsplit('=', 1)[-1]
+    expected_board = common.TFM_BOARD if profile in common.SIGNED_UPDATE_PROFILES else EXAMPLES.TARGET_BOARD
+    if (manifest.get('fqbn') != fqbn or manifest.get('board') != expected_board
             or inputs.get('adapter', {}).get('embedded_core_revision') != context['source_revision']
             or inputs.get('board_package', {}).get('revision') != pins['board_revision']
             or inputs.get('ncs', {}).get('nrf_revision') != pins['ncs']['revision']
@@ -387,8 +389,8 @@ def validate_compiled(manifest: dict, build: Path, sketch: Path, fqbn: str, cont
             or inputs.get('toolchain', {}).get('bundle_id') != context['bundle_id']):
         raise ValueError('build manifest의 source·FQBN·고정 SDK·board·bundle이 다릅니다.')
     target = inputs.get('target', {})
-    if (target.get('fqbn') != fqbn or target.get('board') != EXAMPLES.TARGET_BOARD
-            or target.get('profile') != fqbn.rsplit('=', 1)[-1]
+    if (target.get('fqbn') != fqbn or target.get('board') != expected_board
+            or target.get('profile') != profile
             or not isinstance(manifest.get('sysbuild'), bool) or target.get('sysbuild') is not manifest['sysbuild']):
         raise ValueError('build manifest의 profile·sysbuild 선택이 실제 요청과 다릅니다.')
     host = inputs.get('host', {})
@@ -520,18 +522,22 @@ def main() -> int:
         catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)
+        build_catalog = dict(catalog)
         if args.mode == 'smoke':
-            selected = ['NUCODE_NU54DK/Blink']
+            blink = 'NUCODE_NU54DK/Blink'
+            selected = [blink]
             if args.version == P.NEXT_RC:
-                selected.append('NUCODE_NU54DK/SerialEcho')
+                tfm_blink = blink + ' [tfm_dfu_ble]'
+                build_catalog[tfm_blink] = {**catalog[blink], 'profile': 'tfm_dfu_ble'}
+                selected.extend(('NUCODE_NU54DK/SerialEcho', tfm_blink))
         else:
             selected = [identity for number, identity in enumerate(ordered) if number % SHARDS == args.shard_index]
-        if not selected or any(identity not in catalog for identity in selected):
+        if not selected or any(identity not in build_catalog for identity in selected):
             raise ValueError('smoke 또는 shard의 예제 배정이 유효하지 않습니다.')
         result['assigned_identities'] = selected
         rows = []
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            futures = [pool.submit(compile_one, number, identity, catalog[identity], cli, config, platform,
+            futures = [pool.submit(compile_one, number, identity, build_catalog[identity], cli, config, platform,
                 environment, context, builder, runtime, base, args.compile_timeout) for number, identity in enumerate(selected)]
             for future in as_completed(futures):
                 rows.append(future.result())
