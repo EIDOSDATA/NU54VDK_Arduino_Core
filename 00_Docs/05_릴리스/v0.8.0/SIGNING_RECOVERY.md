@@ -1,21 +1,23 @@
 # TF-M 출시 서명과 유선 복구
 
-Nordic DK 실기에서는 A/1·B/2의 확정 부팅, 미승인 키 C와 이전 키 A의 거부, B/1의 하한 미달 거부, B/2의 시험 부팅과 미확정 롤백을 확인했다. 기본 슬롯 손상 뒤 기존 B 검증 키를 유지한 채 B/2 이미지를 복원했다. EEPROM과 기존 BLE L4 본딩은 이어서 확인했다. [M37 서명·복구 실기 원장](<../../04_검증 기록/evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json>)
+이 절차는 NCS 3.4.2 기반 Nordic DK의 개발용 TF-M 업데이트 프로파일에 적용한다. `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`는 MCUboot 서명 구성과 Secure·Non-secure 결합 이미지 형식을 공유한다. 아래 키 교체와 유선 복구는 `tfm_dfu_ble`과 온보드 J-Link로 시험했다. [공개 지원표](SUPPORT_MATRIX.md)
 
-NCS 3.4.2 기반 Nordic nRF54L15 DK의 개발용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`가 MCUboot 서명 구성과 TF-M Secure·Non-secure 결합 이미지 형식을 공유한다. 이 문서의 실기 대상은 `tfm_dfu_ble`과 온보드 J-Link다. [공개 지원표](SUPPORT_MATRIX.md)
+Nordic DK에서 기존 시험 키 A(카운터 1)를 새 시험 키 B(카운터 2)로 교체하고 확정 부팅을 확인했다. 교체 후에는 이전 키 A, 미승인 키 C, 키 B로 서명했지만 카운터가 1인 이미지를 각각 거부했다. 키 B·카운터 2의 정상 이미지는 시험 부팅 및 미확정 롤백에 성공했다. 기본 슬롯 손상 뒤 같은 키·카운터의 이미지로 복구했고 EEPROM과 기존 BLE L4 본딩을 확인했다. [M37 서명·복구 실기 원장](<../../04_검증 기록/evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json>)
 
 ## 출시 이미지에 기록할 값
 
 | 항목 | 기록 기준 |
 | --- | --- |
 | 대상 | 보드와 Feature set, 소스 SHA, NCS·툴체인·보드 패키지 버전, 메모리 레이아웃 |
-| 검증 키 | MCUboot에 내장된 ECDSA P-256 공개키의 SHA-256 지문과 승인 상태 |
+| 검증 키 | MCUboot에 내장된 ECDSA P-256 공개키의 SHA-256 지문, 지문을 계산한 인코딩과 승인 상태. 실기 원장의 지문은 `imgtool getpub`의 raw 출력 기준 |
 | 이미지 | 설치 HEX, MCUboot HEX, 결합 서명 업데이트 BIN의 파일 SHA-256과 정확한 크기 |
 | 보안 카운터 | 서명된 protected TLV `0x50`의 값과 해당 값을 승인한 출시 결정 |
 
-빌드에서 읽을 수 있는 저장소 밖의 ECDSA P-256 PEM을 `NUCODE_DFU_SIGNING_KEY`로 지정한다. 세 TF-M 업데이트 프로파일은 `NUCODE_DFU_SECURITY_COUNTER`에 지정한 0~4294967295 범위의 십진수를 서명과 빌드 매니페스트에 사용한다. 생략할 때의 빌더 기본값은 `1`이다. 출시 작업에서는 승인한 값을 명시하고, 빌드 매니페스트의 `cache.input_manifest.configuration.profile.security_counter`와 실제 이미지 TLV의 값이 일치하는지 확인한다. 승인된 공개키로 서명 검증을 마친 패키지의 해시와 복구 이미지 목록을 함께 남긴다. 개인 키는 저장소, 배포 자산, 증거 원장에서 제외한다. [MCUboot imgtool 문서](https://docs.mcuboot.com/imgtool.html)
+1. 저장소 밖에 보관한 ECDSA P-256 개인 키 PEM의 경로를 `NUCODE_DFU_SIGNING_KEY`로 지정한다.
+2. `NUCODE_DFU_SECURITY_COUNTER`에 승인된 카운터(십진수 0~4294967295)를 명시한다. 빌더의 기본값은 `1`이다.
+3. 빌드 매니페스트의 `cache.input_manifest.configuration.profile.security_counter`와 서명 이미지의 protected TLV `0x50` 값을 대조한다. 승인된 공개키로 서명을 검증하고 펌웨어 이미지 해시와 복구 이미지 목록을 기록한다. [MCUboot imgtool 문서](https://docs.mcuboot.com/imgtool.html)
 
-현재 MCUboot는 보조 슬롯 업데이트의 보안 카운터를 기본 슬롯의 값과 비교한다. 키와 서명이 유효하더라도 후보의 카운터가 더 낮으면 거부하며, 정책상 호환되는 출시에 같은 값을 사용할 수 있다. 구버전 복귀를 막아야 하는 출시에는 이전 승인 값보다 큰 카운터를 배정한다. 새 카운터의 출시 이미지를 확정하기 전에 그 값 이상으로 검증된 복구 이미지를 확보한다. 이 구성의 하한은 현재 기본 슬롯에서 읽는 소프트웨어 정책이다. SWD 복구에서는 서명과 하한을 서비스 절차에서 별도로 확인한다. [NCS 3.4.2의 MCUboot 비교 구현](https://github.com/nrfconnect/sdk-mcuboot/blob/5d8736c1fd98959f9a607f59fe1a2d82c7e37bde/boot/bootutil/src/loader.c#L2418-L2445)
+이 구성에서 MCUboot는 보조 슬롯의 보안 카운터를 현재 기본 슬롯의 값과 비교한다. 같은 카운터의 이미지도 서명이 유효하면 허용된다. 구버전 복귀를 막는 출시에는 더 큰 값을 배정하며 확정 전에 그 값 이상의 복구 이미지를 확보한다. SWD 복구 시에는 장치의 출시·서비스 원장에서 카운터 하한과 서명을 확인한다. [NCS 3.4.2의 MCUboot 비교 구현](https://github.com/nrfconnect/sdk-mcuboot/blob/5d8736c1fd98959f9a607f59fe1a2d82c7e37bde/boot/bootutil/src/loader.c#L2418-L2445)
 
 ## 키 교체와 복구 이미지 선택
 

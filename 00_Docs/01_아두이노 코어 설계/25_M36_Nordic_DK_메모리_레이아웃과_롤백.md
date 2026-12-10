@@ -1,6 +1,6 @@
 # M36 Nordic DK 메모리 레이아웃과 롤백
 
-NCS 3.4.2의 Nordic nRF54L15 DK용 개발 레이아웃이다. 기존 LittleFS와 Settings/ZMS의 시작 주소와 크기를 보존한다. 신규 레이아웃의 업데이트 단위는 TF-M Secure와 Zephyr Non-secure를 함께 담은 **단일 ECDSA P-256 서명 이미지**다. 두 영역을 같은 버전으로 시험 부팅하고 함께 되돌린다. 이 단계에서는 주소, MCUboot 빌드, 서명 크기 한계를 검증했다. [M35 저장소 인계](24_M35_TF-M_보안_영역_및_리소스_소유권.md#kmu와-저장소-이전-정책) · [레이아웃 검증 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
+NCS 3.4.2의 Nordic nRF54L15 DK용 개발 레이아웃이다. 기존 LittleFS와 Settings/ZMS의 시작 주소와 크기를 보존한다. 신규 레이아웃의 업데이트 단위는 TF-M Secure와 Zephyr Non-secure를 함께 담은 **단일 ECDSA P-256 서명 이미지**다. 두 영역을 같은 버전으로 시험 부팅하고 함께 되돌린다. 주소와 서명 크기 한계를 확인한 뒤 Nordic DK에서 세 전송 경로의 시험 부팅·롤백, 저장소·본딩 보존과 전원 차단 복구를 검증했다. [M36 마감 판정](#m36-마감-판정) [M35 저장소 인계](24_M35_TF-M_보안_영역_및_리소스_소유권.md#kmu와-저장소-이전-정책) · [레이아웃 검증 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
 
 ## RRAM 배치
 
@@ -38,7 +38,7 @@ Non-secure 실행 경계는 `0x03A000`이다. 두 실행 이미지는 slot 0 기
 
 ## TF-M과 MCUboot 통합 조건
 
-고정 SDK 기본 `/ns`는 TF-M을 주소 `0x0`에 링크하고 Non-secure 코드에 `[0x08A000, 0x175000)`을 배정한다. 그 범위가 기존 LittleFS 전체와 Settings 앞 4 KiB를 덮는다. Nordic nRF54L15용 TF-M의 `flash_layout.h`는 `BL2`를 명시적으로 거부한다. 공통 DTS만으로 Secure 링크 주소, Secure 저장소와 SAU/MPC 경계를 바꿀 수 없으므로, 다음 구현에서 이 보드에 한정한 TF-M 플랫폼 레이아웃과 서명 컨테이너 조립 경로를 연결한다. [고정 Zephyr `/ns` 파티션](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/dts/vendor/nordic/nrf54l15_cpuapp_ns_partition.dtsi) · [고정 TF-M 플랫폼 헤더](https://github.com/nrfconnect/sdk-trusted-firmware-m/blob/c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff/platform/ext/target/nordic_nrf/common/nrf54l15/partition/flash_layout.h)
+고정 SDK 기본 `/ns`는 TF-M을 주소 `0x0`에 링크하고 Non-secure 코드에 `[0x08A000, 0x175000)`을 배정한다. 그 범위가 기존 LittleFS 전체와 Settings 앞 4 KiB를 덮는다. Nordic nRF54L15용 TF-M의 `flash_layout.h`는 `BL2`를 명시적으로 거부한다. 공통 DTS만으로 Secure 링크 주소, Secure 저장소와 SAU/MPC 경계를 바꿀 수 없으므로, 이 보드에 한정한 TF-M 플랫폼 레이아웃과 서명 컨테이너 조립 경로를 사용했다. [고정 Zephyr `/ns` 파티션](https://github.com/nrfconnect/sdk-zephyr/blob/9133dab6b066f9d43a04aa6f645473f499d97522/dts/vendor/nordic/nrf54l15_cpuapp_ns_partition.dtsi) · [고정 TF-M 플랫폼 헤더](https://github.com/nrfconnect/sdk-trusted-firmware-m/blob/c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff/platform/ext/target/nordic_nrf/common/nrf54l15/partition/flash_layout.h)
 
 SDK의 TF-M Hello World에 MCUboot와 offset swap을 켠 기본 sysbuild는 CMake 구성을 마쳤지만 서명 단계에서 실패했다. 병합 주소 범위를 유지한 이미지 `0x90E18` B와 trailer `0x1850` B가 SDK 기본 슬롯 `0x80000` B를 넘었다. 기존 SDK `/ns`로 만든 PS·ITS 데이터의 물리 주소는 이번 후보와 다르므로 PS·ITS를 실제로 사용하던 구성에는 별도 이전 검증이 필요하다. [SDK 기본 빌드 결과](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
 
@@ -71,7 +71,7 @@ SDK의 TF-M Hello World에 MCUboot와 offset swap을 켠 기본 sysbuild는 CMak
 
 - **주소와 부트 빌드 PASS.** 후보 overlay로 Nordic DK용 ECDSA P-256 MCUboot를 sysbuild 하위 이미지로 빌드했다. 생성 DTS를 기존 파티션과 대조했고, 부트 HEX는 `[0x000000, 0x00725C)`에 들었다.
 - **서명 크기 검사 PASS.** Secure·Non-secure 코드 예산을 채운 합성 payload를 고정 `imgtool`로 서명·검증했다. payload 1바이트 변조와 초과 크기는 거부됐다. [재현용 검사기](../../tests/hil/nu54dk/m36_layout/validate_layout.py) · [실행 근거](<../04_검증 기록/evidence/m36-nrf54l15dk-layout.json>)
-- **기기 실행 미실행.** 이 단계는 검증용 부트 빌드와 주소 계약까지다. 결합 TF-M 이미지의 설치, 데이터 이전과 롤백 실기는 다음 단계에서 수행한다.
+- **최초 호스트 검사 범위.** 이 검사에서는 주소와 부트 빌드를 확인했다. 이어진 Nordic DK 실기에서는 결합 이미지 설치, 저장 데이터 대조와 롤백을 확인했다. [결합 이미지 실기 결과](#nordic-dk-실기-결과)
 
 ### 호스트 검사 재현
 
@@ -111,7 +111,7 @@ python3 "$fixture/validate_layout.py" --sdk "$PWD" \
 
 첫 실기는 MCUboot가 기준판을 검증하고 넘긴 뒤 TF-M에서 SecureFault로 중단됐다. nRF54L15의 SAU는 네 영역을 지원한다. 재시험에서는 기존 저장소부터 FICR까지를 SAU 한 영역으로 처리하면서 MPC 설정은 별도로 유지했다. Secure 부팅 중 NS 실행·기존 저장소와 Secure trailer·slot 1·스테이징의 속성을 확인했다. 기존 ZMS 형식이 빌드에서 실제로 선택됐는지도 서명 전에 검사했다. [Nordic CPU 설정](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/cpu.html-reference_ns1_fkb_2r) · [실기 원장과 ELF·HEX 해시](<../04_검증 기록/evidence/m36-nrf54l15dk-combined-runtime.json>)
 
-호스트는 실행 이미지와 복원용 RRAM을 대조했으며, 기존 Settings/ZMS와 복사된 키 레코드는 기기 안에서만 비교했다. 이번 롤백은 같은 M36 레이아웃의 기준판으로 되돌아가는 경로다. 장비 반납에서는 4 KiB 섹터 104개를 복원했고, 확인한 RRAM 1,490,944바이트의 SHA-256과 시험 전 M34 `1.0.1+1`의 EEPROM 응답이 일치했다. 기존 M34 `secure_ble_dfu`에 있던 데이터는 EEPROM과 Settings/ZMS로 확인했다. LittleFS 데이터 이전, 실제 BLE 암호화 재연결, KMU 키 재배정 및 물리 전원 차단 시험은 후속 검증이다.
+호스트는 실행 이미지와 복원용 RRAM을 대조했으며, 기존 Settings/ZMS와 복사된 키 레코드는 기기 안에서만 비교했다. 이번 롤백은 같은 M36 레이아웃의 기준판으로 되돌아가는 경로다. 장비 반납에서는 4 KiB 섹터 104개를 복원했고, 확인한 RRAM 1,490,944바이트의 SHA-256과 시험 전 M34 `1.0.1+1`의 EEPROM 응답이 일치했다. 기존 M34 `secure_ble_dfu`에 있던 데이터는 EEPROM과 Settings/ZMS로 확인했다. 후속 실기에서 LittleFS 보존, BLE 암호화 재연결과 전원 차단 복구를 확인했다. 세 통합 프로파일은 KMU 슬롯 128의 기존 할당을 그대로 사용한다. [LittleFS와 본딩](#littlefs와-기존-l4-본딩의-롤백-시험) · [KMU 슬롯 배정](#통합-feature-set의-kmu-슬롯-128-배정)
 
 ### 결합 이미지 빌드 재현
 
@@ -333,6 +333,6 @@ KMU의 키 데이터는 CPUAPP 이미지 영역 밖의 SICR에 있다. 설치 HE
 
 검증 범위는 NCS 3.4.2와 Nordic DK 한 대의 개발용 TF-M 프로파일이다. 합격 기준별 결과와 공개 전 확인할 범위는 마감 원장에서 확인한다. 기기 내 저장소 원본을 읽는 경로, 검증용 사본과 J-Link 복원에는 각각의 실기 근거를 연결했다. [M36 마감 원장](<../04_검증 기록/evidence/m36-closure.json>)
 
-통합 프로파일의 MCUboot에서 새 시험·영구 업데이트를 요청할 때 기본 슬롯과 보조 슬롯의 서명된 보안 카운터를 비교하도록 했다. 보조 슬롯의 값이 낮거나 누락된 경우 MCUboot가 업데이트를 거부한다. 미확정 시험판의 자동 롤백은 MCUboot의 별도 경로로 실행된다. 현재 Arduino 빌드는 서명 카운터 `1`을 사용한다. 릴리스별 카운터 증분과 현장 복구 이미지는 M37에서 검증한다. [MCUboot 공통 설정](../../variants/nu54dk/signed_update/mcuboot.conf)
+통합 프로파일의 MCUboot에서 새 시험·영구 업데이트를 요청할 때 기본 슬롯과 보조 슬롯의 서명된 보안 카운터를 비교하도록 했다. 보조 슬롯의 값이 낮거나 누락된 경우 MCUboot가 업데이트를 거부한다. 미확정 시험판의 자동 롤백은 MCUboot의 별도 경로로 실행된다. Arduino 빌드의 `NUCODE_DFU_SECURITY_COUNTER` 기본값은 `1`이다. M37에서는 시험 키 A·카운터 1에서 키 B·카운터 2로 교체하고 낮은 카운터 거부와 승인 이미지 유선 복구를 확인했다. [카운터와 복구 이미지 선택](../05_릴리스/v0.8.0/SIGNING_RECOVERY.md) [MCUboot 공통 설정](../../variants/nu54dk/signed_update/mcuboot.conf)
 
-UART 개발 프로파일은 MCUboot의 슬롯 선택형 유선 복구 기능을 사용한다. 검증용 클라이언트는 보조 슬롯의 payload 한도를 검사한다. 보조 슬롯만 허용할 공개 업데이트의 기기 측 쓰기 정책과 저장소·trailer 보호는 후보에서 확인한다. [UART 설정](../../variants/nu54dk/signed_update/mcuboot_uart.conf) · [검증용 UART 클라이언트](../../tests/hil/nu54dk/m36_layout/uart_update_client.py)
+UART 개발 프로파일은 MCUboot의 슬롯 선택형 유선 복구 기능을 사용한다. 검증용 클라이언트는 보조 슬롯의 payload 한도를 검사한다. M37에서는 UART 보조 슬롯의 쓰기 한도와 기본 슬롯 쓰기 거부, Non-secure 코드·Secure 스테이징의 쓰기 보호를 기기에서 확인했다. [M37 실기 원장](<../04_검증 기록/evidence/m37-nrf54l15dk-release-boundaries-runtime.json>) [UART 설정](../../variants/nu54dk/signed_update/mcuboot_uart.conf) · [검증용 UART 클라이언트](../../tests/hil/nu54dk/m36_layout/uart_update_client.py)

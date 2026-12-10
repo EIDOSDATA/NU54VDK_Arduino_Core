@@ -73,16 +73,7 @@ v0.4.0이 제공하는 layout은 RC3에서 도입한 위 loaderless 단일 appli
 signed update·BLE update·rollback 기반을 구현했다. Boot/update 영역과 기존 저장소의 보존 경계를
 함께 검증하며, 현재 EEPROM/LittleFS HIL 결과를 새 layout의 update·power-fail 보증으로 재사용하지 않는다.
 
-`v0.8.0` M36은 M30의 최소 기반을 여러 layout·update transport와 **고급 Memory layout 선택**으로
-확장하고 hardening한다. 기본 loaderless layout은 유지하며, MCUboot/DFU와 signed update·rollback이
-실제로 포함된 검증 경로에서만 boot 영역과 dual-slot layout을 노출한다. Arduino Tools에는 임의
-숫자 입력 대신 검증된 preset을 제공하고, 전문가 overlay는 같은 정적 검사와 linker assertion을
-통과할 때만 지원 대상으로 인정한다. M30은 W01~W08 8/8·test ID 10/10과 실제 전원 차단
-4지점 × 3회(12/12)를 완료했다. M36은 미착수다. M30의 완료 근거와 후속 인계는
-[161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
-[v0.5.0 착수 계획](../TODO_v0.5.0.md)을 따른다.
-
-[v0.7.0](../TODO_v0.7.0.md)의 Storage 검증은 NCS 3.4.2에서 기존 API, 데이터 보존과 오류 경로를 확인하는 범위다. 고급 layout과 transport는 M36에서 다룬다.
+v0.8.0 후보의 Nordic DK 개발용 TF-M 서명 업데이트 프로필은 기존 loaderless 앱의 LittleFS와 Settings/ZMS 주소를 보존한다. 이전 출발점이 `secure_ble_dfu`이면 기존 보조 슬롯에 LittleFS 볼륨이 없으므로 보존 대상도 달라진다. 프로필별 파티션과 실제 전환·롤백 조합을 확인한 뒤 이미지를 선택한다. [M36 레이아웃과 롤백](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [M37 보드별 지원 범위](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
 
 ## 3. EEPROM 계약
 
@@ -218,4 +209,4 @@ exact image·commit·board identity가 없으면 실행하지 않는다. 실제 
 | `storageGet(key, data, capacity, actual_length)` | 값 전체를 읽고 길이를 반환한다. 키가 없으면 `Error::not_found`와 길이 0을 반환한다. 버퍼가 작으면 `Error::buffer_too_small`과 필요한 길이를 반환한다. 읽기 오류에서 출력 버퍼는 유지된다. |
 | `storageRemove(key)` | 한 키를 삭제한다. 이미 없는 키도 삭제 성공으로 처리한다. 이후 읽기는 `Error::not_found`를 반환한다. |
 
-Arduino IDE에서 **NUCODE NU54DK → SettingsStorage**를 열고 `standard`로 업로드한다. 부팅할 때마다 예제가 저장된 횟수를 읽어 1을 더한다. 115200 baud Serial Monitor에서 `r`로 현재 값을 읽고, `d`로 지운 뒤 `r`로 삭제를 확인한다. [SettingsStorage 예제](../../libraries/NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino) · [M34 지원표](<../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>)
+Arduino IDE에서 **File → Examples → NUCODE NU54VDK → SettingsStorage**를 열고 `standard`로 업로드한다. 부팅할 때마다 예제가 저장된 횟수를 읽어 1을 더한다. 115200 baud Serial Monitor에서 `r`로 현재 값을 읽고, `d`로 지운 뒤 `r`로 삭제를 확인한다. [SettingsStorage 예제](../../libraries/NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino) · [M34 지원표](<../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>)

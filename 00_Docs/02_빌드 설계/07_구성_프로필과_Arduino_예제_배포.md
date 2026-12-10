@@ -2,6 +2,8 @@
 
 정식 v0.7.0의 예제는 라이브러리 24개에 나뉜 204개다. **File > Examples > NUCODE NU54VDK**에서 첫 Blink를 열고, 다른 예제는 예제별 안내에 지정된 Feature set과 준비물을 확인한다. [설치와 보드 선택](../05_릴리스/v0.7.0/README.md), [전체 예제 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)
 
+v0.8.0 후보는 예제 205개와 Feature set 16개를 제공한다. 기본값은 Standard peripherals다. [후보 예제 목록](../../libraries/EXAMPLES.md) · [보드별 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
+
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는
 [M13](<../04_검증 기록/15_M13_구성_프로필_검증.md>),
@@ -49,7 +51,7 @@ Zephyr 직접 호출은 library 구현 내부가 소유하며 개발 마일스�
 
 ## 2. Profile 계약
 
-메뉴의 표시 이름과 `build.nu54_profile` 매핑은 [boards.txt](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/boards.txt)에 있습니다. 기본값은 `standard`입니다. 사용자가 선택한 profile과 스케치가 가져온 라이브러리 설정을 조합해 고정 NCS 3.4.0용 이미지를 만듭니다. 실험적 `adaptive`의 역할 선언, 서명 키가 필요한 DFU, DAP UART를 분리하는 두 구성의 차이는 [메뉴별 예제](../05_릴리스/v0.6.0/FEATURE_SETS.md)를 참고하세요.
+메뉴의 표시 이름과 `build.nu54_profile` 매핑은 보드 정의에서 확인한다. 빌더는 선택한 프로필과 스케치가 사용하는 라이브러리 설정을 합성해 NCS 3.4.2용 이미지를 만든다. 예를 들어 Standard 스케치에서 PSA 암호 연산을 사용하려면 `NUCODE_Crypto`를 포함한다. [보드 메뉴](../../boards.txt) · [암호 라이브러리 설정](../../libraries/NUCODE_Crypto/zephyr/feature.yml)
 
 `fabric`은 v0.4.0에서 도입해 v0.5.0에도 유지한 정식 profile입니다. 직접 nrfx IRQ와 peripheral block을 소유하므로 standard
 singleton을 함께 활성화하지 않습니다. P1.4~P1.7을 route로 쓰려면 보드의 DAP UART가 물리적으로
@@ -186,24 +188,17 @@ ELF·linker map·adaptive capability 결과 hash, FLASH/RAM 사용량과 headroo
 포함된다. adaptive image는 75%에서 경고하고 85% 이상을 실패 처리하며, 비활성 기능 전용 queue처럼
 명시된 금지 symbol이 ELF에 남아도 실패한다. 이 검사는 사용자 override에도 동일하게 적용된다.
 
-### 4.3 메모리 layout의 별도 선택 축
+### 4.3 Feature set별 메모리 레이아웃
 
 `v0.5.0`의 `secure_ble_dfu` 이외 profile은 같은 loaderless 기본 layout을 사용한다. Application은
 `0x000000..0x16c000`의 1,490,944 byte(1,456 KiB), LittleFS와 Settings/ZMS는 RRAM 끝의
-32 KiB와 36 KiB다. Feature set 선택은 메모리 layout을 암묵적으로 바꾸지 않는다.
+32 KiB와 36 KiB다. 이 범위에서는 Feature set을 바꾸어도 같은 파티션을 사용한다.
 
 `v0.5.0`은 M30에서 구현한 BLE DFU용 최소 MCUboot·signed update·rollback 기반과 별도
 `secure_ble_dfu` profile을 제공한다. Tools 메뉴의 `Secure BLE DFU (MCUboot)`는
 sysbuild와 maximum size `729088` byte를 선택한다. 이전 v0.4.1의 세 profile에는 포함되지 않았다.
 
-`v0.8.0` M36은 이 최소 기반을 여러 layout·update transport로 확장하는 후속 계획이다.
-[v0.7.0](../TODO_v0.7.0.md)에서는 NCS 3.4.2에서 기존 프로필과 예제를 검증한다. 공개 RC1의 IDE 예제 메뉴 이름은 `NUCODE NU54VDK`다.
-고급 `Tools → Memory layout`을 제공할 때에는 검증된 preset이 feature set과 별개의 명시적
-입력이 되고, fixed partition, linker 경계, Arduino maximum size와 cache identity가 함께
-바뀌어야 한다. 현재는 임의 숫자나 Sketch `app.overlay` 하나만으로 partition을 바꾸는 구성을
-정식 지원하지 않는다. M30은 W01~W08 8/8·test ID 10/10과 실제 전원 차단 12/12를 완료했고
-M36은 미착수다. 완료·인계 조건은 [v0.5.0 착수 계획](../TODO_v0.5.0.md)과
-[문서 전면검토·개선 마일스톤](<../01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md>)을 따른다.
+v0.8.0 후보에서는 **Tools → Feature set**에서 Nordic DK용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`를 선택한다. 선택한 프로필이 공통 TF-M·MCUboot 설정에 해당 전송 옵션을 더하고, 보조 슬롯 위치와 최대 이미지 크기를 결정한다. [메뉴 정의](../../boards.txt) · [공통 설정](../../variants/nu54dk/signed_update/prj.conf) · [M36 레이아웃과 실기](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
 
 ---
 

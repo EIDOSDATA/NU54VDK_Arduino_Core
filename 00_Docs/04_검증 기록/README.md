@@ -1,16 +1,18 @@
 # 검증 기록
 
-## v0.8.0 M37 공개 후보 검증
+<a id="v080-m37-공개-후보-검증"></a>
 
-NCS 3.4.2와 Nordic DK에서 UART 보조 슬롯 쓰기 제한, Non-secure 코드·Secure 스테이징 보호, 기존 `nucode/` 앱 레코드의 시험 부팅·롤백 보존을 확인했다. [M37 착수 원장](evidence/m37-nrf54l15dk-release-boundaries-runtime.json) · [두 보드의 공개 지원표](<../05_릴리스/v0.8.0/SUPPORT_MATRIX.md>)
+## v0.8.0 M37 배포 후보 검증
 
-공개 v0.7.0의 `ble`에서 TF-M 최초 설치를 시험했다. MCUboot가 불완전 설치를 거부했고, 유선 복구와 정상 전환에서 EEPROM·앱 데이터·기존 BLE 본딩이 유지됐다. [M37 전환·복구 원장](evidence/m37-nrf54l15dk-public-070-relayout-runtime.json)
+| 검증 대상 | 결과와 증거 |
+| --- | --- |
+| 정식 배포 후보 | RC1과 같은 소스의 v0.8.0 ZIP·인덱스·매니페스트를 재현했다. 세 OS 러너와 실물 Mac에서 신규 설치·v0.7.0 갱신·예제 빌드를 확인했다. [정식 패키지 원장](evidence/m37-v0.8.0-final-package.json) · [자산 해시](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
+| 비공개 RC1 | Mac 설치·갱신과 Nordic DK의 Blink, SerialEcho, 저장소·PSA, 서명 전송·롤백·유선 복구를 확인했다. [RC1 패키지·실기 원장](evidence/m37-v0.8.0-rc1-package-and-runtime.json) |
+| TF-M 보호와 앱 데이터 이전 | Nordic DK에서 UART 보조 슬롯 쓰기 제한, Non-secure 쓰기 보호, 기존 `nucode/` 앱 레코드의 시험 부팅·롤백 후 보존을 확인했다. [보호·이전 실기](evidence/m37-nrf54l15dk-release-boundaries-runtime.json) |
+| 공개 v0.7.0에서 최초 전환 | 기존 `ble`에서 TF-M으로 정상 전환한 뒤, 불완전한 설치에서 유선 복구한 뒤 각각 EEPROM·앱 데이터·기존 BLE 본딩을 확인했다. [전환·복구 실기](evidence/m37-nrf54l15dk-public-070-relayout-runtime.json) |
+| 서명 키·보안 카운터 | Nordic DK에서 시험 키 교체, 미승인 키·이전 키·낮은 카운터 거부와 승인 이미지 유선 복구를 확인했다. [서명·복구 실기](evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json) |
 
-Nordic DK에서 TF-M 결합 이미지의 시험 키 교체, 미승인·이전 키 거부, 하한 미만 카운터 거부와 승인 유선 복구를 확인했다. [M37 서명·복구 실기 원장](evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json)
-
-비공개 v0.8.0 RC1의 패키지 재현, Mac 설치·갱신, Nordic DK 기본 및 서명 업데이트 회귀를 확인했다. [RC1 패키지·실기 원장](evidence/m37-v0.8.0-rc1-package-and-runtime.json)
-
-같은 소스에서 정식 v0.8.0 배포 자산을 재현했다. 정확한 ZIP·인덱스·매니페스트 해시와 호스트별 설치·갱신을 정식 후보 원장에 기록했다. [정식 배포 후보](<../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md>) · [정식 패키지 원장](evidence/m37-v0.8.0-final-package.json)
+두 보드의 Feature set별 공개·실험·개발 지원 범위는 [v0.8.0 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)에 있다.
 
 ## v0.8.0 M36 메모리 레이아웃과 롤백
 

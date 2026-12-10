@@ -5,7 +5,7 @@
 | 단계 | 결과 |
 | --- | --- |
 | SDK 전환 및 실물 호스트 | SDK-W04 23/23, 공개 RC1 실물 호스트 3/3. [지원표](SUPPORT_MATRIX.md) |
-| 정식 후보 소스와 배포 자산 | 소스 `4c2400979576fc0d864fef2aabf47bb389c68e2a`. ZIP, 부속 파일, 초기 Python 참조와 게시한 stable 인덱스을 해시로 고정했습니다. [정식 후보 검증 원장](<../../04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) |
+| 정식 후보 소스와 배포 자산 | 소스 `4c2400979576fc0d864fef2aabf47bb389c68e2a`. ZIP, 부속 파일, 초기 Python 참조와 게시한 stable 인덱스를 해시로 고정했습니다. [정식 후보 검증 원장](<../../04_검증 기록/evidence/sdk-w06-v0.7.0-release-candidate.json>) |
 | 정식 후보 설치와 빌드 | 세 OS에서 설치·Blink 빌드 3/3, OS별 예제 발견 204개. ZIP·인덱스·Blink ARM 이미지 해시가 일치합니다. [정식 후보 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/47363042339) |
 | 공개 승인 | 프로젝트 소유자가 재배포 검토를 확인하고 해당 소스 및 자산의 정식 공개를 승인했습니다. [승인 대상 자산](publication-plan.json) |
 | 공개 게시 및 검증 | 태그와 Core 자산 6개를 게시하고 초기 Python 3개를 포함한 공개 다운로드 9/9를 대조했습니다. 이어 stable 인덱스를 게시하고 macOS의 Boards Manager 설치를 확인했습니다. [인덱스 커밋](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/6f49c0ff302631635b57b0df318a317cb4bc2b67), [공개 원장](<../../04_검증 기록/evidence/sdk-w06-v0.7.0-publication.json>) |

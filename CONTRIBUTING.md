@@ -2,9 +2,14 @@
 
 ## 소스와 환경 준비
 
-기능 개발과 기여는 `Dev-0.8.0`에서 진행합니다. 배포판 재현에는 `v0.7.0` 태그를 사용하고, 0.7.0 배포 기록은 `Release-0.7.0`에서 확인하세요. `main`은 공개 Boards Manager 인덱스와 사용자 안내를 제공합니다. [배포 소스와 검증 결과](00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md), [개발 인계](00_Docs/HANDOFF.md)
+| 목적 | 브랜치 또는 태그 |
+| --- | --- |
+| v0.8.0 개발·문서 검토 | `Dev-0.8.0`. [현행 TODO](00_Docs/TODO_v0.8.0.md) · [개발 인계](00_Docs/HANDOFF.md) |
+| 검증한 v0.8.0 후보 재현 | 소스 `6b86f242`와 해당 커밋의 보드 서브모듈을 사용합니다. [전체 SHA와 자산 해시](00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
+| 공개 v0.7.0 재현 | 제품 소스는 `v0.7.0` 태그, 배포 기록은 `Release-0.7.0` 브랜치에 있습니다. [공개 확인 기록](00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) |
+| 공개 버전 설치 | `main`의 Boards Manager 인덱스와 설치 안내를 사용합니다. [설치와 첫 업로드](README.md#빠른-시작) |
 
-이전 `Dev-0.7.0`의 RC1 인계 이력은 `archive/Dev-0.7.0`에서 확인할 수 있습니다. 다음 명령은 현재 개발 브랜치와 보드 서브모듈을 함께 받습니다. [0.7.0 개발 인계 보관](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/archive/Dev-0.7.0)
+다음 명령으로 현재 개발 브랜치와 보드 서브모듈을 함께 받습니다.
 
 ```powershell
 git clone --branch Dev-0.8.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
@@ -15,10 +20,11 @@ git submodule status --recursive
 
 | 작업 | SDK와 보드 |
 | --- | --- |
+| v0.8.0 배포 후보 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 정식 v0.7.0 및 SDK-W05 공개 RC1 | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [설치기 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 공개 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
 
-보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. W04는 Nordic nRF54L15 DK 3대로 마쳤습니다. W05는 Windows·Ubuntu·macOS에서 각각 한 대로 마쳤습니다. [보드별 시험 범위](00_Docs/TODO_v0.7.0.md#sdk-w04-fixture), [Linux에서 시작하기](<00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. 설치한 패키지와 실물 장치의 검증 범위는 버전별 지원표를 확인하세요. [v0.8.0 지원 범위](00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [v0.7.0 보드·호스트별 실기](00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md)
 
 실기 writer와 무거운 로컬 빌드는 하나씩 실행하고 병렬 검토는 읽기 전용으로 진행합니다. 변경할 때는 담당 계약, 예제와 관련 검사를 함께 확인합니다.
 
@@ -52,7 +58,7 @@ Host·compile·실물 검증 결과를 각각 기록하고 실행하지 않은 �
 
 - C/C++은 한국어 Doxygen, BSD/Allman, 4칸 들여쓰기를 사용합니다. 한 줄 제어문도 중괄호를 둡니다.
 - 공개 Arduino 예제는 `.ino`에서 `NUCODE_*` API 사용 흐름을 보여 줍니다. backend와 시험 전용
-  protocol 경계는 [AGENTS](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/AGENTS.md)의 공개 예제 규칙을 따릅니다.
+  protocol 경계는 [저장소 작업 안내](AGENTS.md)의 공개 예제 규칙을 따릅니다.
 - 현행 상태는 해당 현행 TODO/HANDOFF, 사용자 지원은 version별 릴리스 문서, 실행 당시 결과는 번호별 검증
   기록이 소유합니다. 같은 수치를 여러 진입점에 복사하기보다 원본에 링크합니다.
 - 완료 TODO는 명시적인 정정·재개 지시가 없으면 내용·체크박스·진행률을 동결합니다. 다른 마일스톤의
@@ -89,4 +95,6 @@ git submodule update --init --recursive
 
 ## 이전 이력·공개 근거
 
-버전별 태그와 공개 설치 근거는 릴리스 목차에서, 검증 당시의 결과는 검증 기록 목차에서 찾을 수 있습니다. [릴리스 목차](00_Docs/05_릴리스/README.md), [검증 기록 목차](<00_Docs/04_검증 기록/README.md>), [문서 감사 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/8e7632d5b979cec3d96426d09f4256ed51c5f658/00_Docs/document-review.json)
+v0.7.0 개발 완료 뒤 개발 이력을 `main`에 병합하고, 병합된 커밋을 기준으로 `Release-0.7.0`을 만들었습니다. 당시 RC1 인계 기록은 보관 브랜치에서 확인할 수 있습니다. [0.7.0 개발 이력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/archive/Dev-0.7.0)
+
+버전별 태그와 공개 설치 근거는 릴리스 목차에서, 검증 당시의 결과는 검증 기록 목차에서 찾을 수 있습니다. [릴리스 목차](00_Docs/05_릴리스/README.md), [검증 기록 목차](<00_Docs/04_검증 기록/README.md>), [문서 감사 원장](00_Docs/document-review.json)

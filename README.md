@@ -6,7 +6,7 @@ NU54VDK와 Nordic nRF54L15 DK에서 Arduino 스케치를 실행하는 보드 패
 
 ### 1. Arduino IDE 2에 보드 설치
 
-**Preferences / Settings → Additional Boards Manager URLs**에 아래 주소를 한 줄로 추가하세요. 이 패키지의 RC1 주소를 쓰던 경우에는 그 주소를 아래 주소로 교체하세요.
+**Preferences / Settings → Additional Boards Manager URLs**에 아래 주소를 한 줄로 추가하세요. v0.7.0 공개 RC1 주소를 쓰던 경우에는 그 주소를 아래 주소로 교체하세요.
 
 ```text
 https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
@@ -34,7 +34,8 @@ Nordic DK에서는 J-Link의 전체 십진 일련번호를 환경 변수 `NUCODE
 
 | 하고 싶은 일 | 안내 |
 | --- | --- |
-| BLE, Mesh, 무선 또는 주변장치 예제 찾기 | [예제 204개와 권장 Feature set](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md) |
+| v0.8.0 공개 전 검증 내용 확인 | [두 보드의 Feature set 지원표](00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [정식 배포 후보와 설치 검증](00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
+| 공개 v0.7.0의 BLE, Mesh, 무선 또는 주변장치 예제 찾기 | [예제 204개와 권장 Feature set](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md) |
 | 스케치에서 핀과 API 확인 | [NU54VDK 핀맵](<00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) · [Arduino API 지원 범위](<00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>) |
 | 버전 전환 및 시험 결과 확인 | [변경 사항](00_Docs/05_릴리스/v0.7.0/RELEASE_NOTES.md) · [설치·실물 시험](00_Docs/05_릴리스/v0.7.0/TESTING.md) |
 | 개발에 참여하거나 후속 작업 찾기 | [기여 안내](CONTRIBUTING.md) · [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [문서 목차](00_Docs/README.md) |

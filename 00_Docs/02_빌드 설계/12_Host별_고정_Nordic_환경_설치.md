@@ -5,9 +5,10 @@
 | 용도 | SDK | 툴체인 bundle (Windows / Linux / macOS) | 설치 결과 |
 | --- | --- | --- | --- |
 | 정식 v0.7.0과 공개 RC1 | [3.4.2 설치 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | `prerequisites/v3.4.2/ready.json`. [검증 기록](../05_릴리스/v0.7.0/TESTING.md) |
+| v0.8.0 비공개 배포 후보 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | [후보 설치·갱신 검증](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
 | v0.6.0 재현 | [3.4.0 설치 입력](../../tools/nu54-prerequisites/platform-pins.json) | `dcbdc366a1` / `fbf7391cab` / `ccc010f809` | [당시 설치와 OS별 증거](../05_릴리스/v0.6.0/TESTING.md) |
 
-아래 절차는 NCS 3.4.0의 HOST 작업을 재현할 때 참조한다. `Dev-0.7.0`의 준비와 실기 순서는 [개발 인계](../HANDOFF.md)를 따른다.
+현재 `Dev-0.8.0`의 준비와 검증 현황은 [개발 인계](../HANDOFF.md)를 따른다. 아래 절차는 v0.6.0 당시 NCS 3.4.0 환경을 재현할 때 사용한다.
 
 v0.6.0의 Host 작업 8개와 지원 목표 5개의 검증을 마쳤습니다. macOS 26 및 Ubuntu 24.04의 기존 근거를 유지하며 후속 해당 계열 검증에는 macOS 27 및 Ubuntu 26.04를 사용합니다. [OS별 결과](<../05_릴리스/v0.6.0/SUPPORT_MATRIX.md>), [공개 설치 기록](<../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
