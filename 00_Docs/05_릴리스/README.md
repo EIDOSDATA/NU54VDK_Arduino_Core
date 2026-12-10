@@ -9,6 +9,8 @@
 | 설치·업로드 오류 | [알려진 문제와 조치](v0.7.0/KNOWN_ISSUES.md) |
 | 소스 SHA와 배포 해시 | [공개 확인 기록](v0.7.0/RELEASE_CHECKLIST.md) |
 
+v0.8.0의 정식 공개 승인은 대기 중입니다. [두 보드의 지원 범위](v0.8.0/SUPPORT_MATRIX.md) · [정식 배포 후보와 검증](v0.8.0/RELEASE_CANDIDATE.md)
+
 ## 이전 버전 — 지원·공급 종료
 
 아래 문서는 당시 artifact·migration 경계·검증 판단을 보존하는 역사 자료입니다. stable 설치 목록에서

@@ -57,7 +57,7 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 카운터 설정 변경 뒤 UART와 외장 SPI NOR의 시험 부팅·롤백에서도 EEPROM과 본딩 레코드가 유지됐습니다. KMU 시험에서는 TF-M 기준판·시험판·롤백 후 기준판 모두 같은 슬롯 128 암호문을 복호화했고, AAD와 태그 변조를 각각 거부했습니다. 시험 키를 정리한 뒤 원래 펌웨어 영역의 해시와 EEPROM 응답을 대조하고 기존 본딩으로 재연결했습니다. [M36 마감 원장](<04_검증 기록/evidence/m36-closure.json>)
 
-**M37 공개 지원 후보표와 Nordic DK 착수 검증을 완료했습니다.** 공통 메뉴 16개를 두 보드의 기존 근거와 대조했습니다. DK에서 UART 보조 슬롯 업로드와 시험 요청을 검증했고, Non-secure 코드와 Secure 스테이징의 시험값에 대한 쓰기 거부를 확인했습니다. `nucode/` 시험 레코드는 기존 ZMS 주소에서 TF-M 시험 부팅 및 롤백 뒤에도 읽었습니다. 시험 레코드를 정리한 뒤 원래 펌웨어와 EEPROM·기존 BLE 본딩을 확인했습니다. [공개 지원 후보표](<05_릴리스/v0.8.0/SUPPORT_MATRIX.md>) · [M37 착수 원장](<04_검증 기록/evidence/m37-nrf54l15dk-release-boundaries-runtime.json>)
+**M37 Nordic DK 착수 검증을 완료했습니다.** DK에서 UART 보조 슬롯 업로드와 시험 요청을 검증했고, Non-secure 코드와 Secure 스테이징의 시험값에 대한 쓰기 거부를 확인했습니다. `nucode/` 시험 레코드는 기존 ZMS 주소에서 TF-M 시험 부팅 및 롤백 뒤에도 읽었습니다. 시험 레코드를 정리한 뒤 원래 펌웨어와 EEPROM·기존 BLE 본딩을 확인했습니다. [M37 착수 원장](<04_검증 기록/evidence/m37-nrf54l15dk-release-boundaries-runtime.json>)
 
 **공개 v0.7.0의 `ble`에서 개발용 `tfm_dfu_ble`로 처음 전환하는 경로를 Nordic DK에서 확인했습니다.** 불완전 설치에서 MCUboot가 부팅을 거부했습니다. 온보드 J-Link로 전환 전 펌웨어를 복원했고, 정상 서명 이미지도 설치해 확정 부팅을 확인했습니다. 두 경로에서 EEPROM 1 KiB와 앱 시험값, 같은 BLE L4 본딩을 확인했습니다. 시험값을 삭제하고 다시 부팅했으며, DK는 확정된 TF-M 시험 이미지를 실행 중입니다. [M37 전환·복구 원장](<04_검증 기록/evidence/m37-nrf54l15dk-public-070-relayout-runtime.json>)
 
@@ -65,7 +65,9 @@ Nordic DK의 Secure Peripheral에서 GPIO 마스크를 보정했습니다. Secur
 
 **v0.8.0 RC1 비공개 후보를 만들고 설치·실기 회귀를 확인했습니다.** 실제 Mac에서 신규 설치와 공개 v0.7.0 갱신, IDE와 205개 예제 발견, Nordic DK의 Blink·SerialEcho·Settings·PSA 및 TF-M BLE 전송·롤백·J-Link 복구를 확인했습니다. DK는 RC1의 시험 키 B·카운터 2 확정판을 실행 중입니다. 플랫폼별 호스트 검사와 공개 승인 범위는 후보 문서와 원장을 따릅니다. [v0.8.0 RC1 후보 검증](<05_릴리스/v0.8.0/RC1.md>) · [RC1 패키지·실기 원장](<04_검증 기록/evidence/m37-v0.8.0-rc1-package-and-runtime.json>)
 
-다음은 후보 결과를 검토하고 정식 패키지의 지원 범위와 공개 승인을 확정하는 단계입니다. [M37 실행 계획](TODO_v0.8.0.md#m37에서-할-일)
+**v0.8.0 지원 범위를 확정했습니다.** 공통 공개 지원은 10개이며 Standard가 기본값입니다. 실험용은 2개, Nordic DK 개발용 TF-M은 4개입니다. 새 보안 기능의 장치 실기는 Nordic DK에서 확인했습니다. [공개 지원표](<05_릴리스/v0.8.0/SUPPORT_MATRIX.md>)
+
+정식 ZIP·인덱스·매니페스트는 RC1 소스 `6b86f242e8bf54d7641d8fdaee75775c1732502f`에서 생성했습니다. Windows·Ubuntu·macOS CI 3/3과 실제 Mac에서 신규 설치, 공개 v0.7.0 갱신, 대표 예제 빌드가 통과했습니다. 정식 공개 승인 뒤 Release 자산을 올리고 다운로드 해시를 대조한 다음 stable 인덱스를 반영합니다. [정식 배포 후보](<05_릴리스/v0.8.0/RELEASE_CANDIDATE.md>) · [M37 실행 계획](TODO_v0.8.0.md#m37에서-할-일)
 
 ## 개발 환경과 결과 기록
 

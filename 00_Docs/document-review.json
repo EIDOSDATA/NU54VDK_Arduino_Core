@@ -4,6 +4,62 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v080-final-package-support-and-installation",
+      "date": "2026-12-11",
+      "reviewed_parent": "2a1699a5faaac527dd12a36ad52c2920dc739cb1",
+      "scope": "v0.8.0의 두 보드 지원 범위, 정식 배포 자산, OS별 설치·갱신과 승인 대기 상태를 문서와 검증 원장에 대조했다.",
+      "checks": {
+        "m12_markdown_files": 580,
+        "git_diff_check": "PASS",
+        "evidence_json": "PASS",
+        "m12_contract_tests": 48,
+        "native_workflow_run": 48636790231,
+        "native_install_and_upgrade_platforms": 3
+      },
+      "documents": [
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "9d85b3b9fbb0ea245031ba0b04307ebdd6534e00b92752ddccab321fcf2e5889",
+          "bytes_utf8_lf": 54682
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "c94be1abe872d854a47ebe07ab8ce6817f4a685e661d5bd7e016a3b9a1aee967",
+          "bytes_utf8_lf": 3258
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/RC1.md",
+          "sha256_utf8_lf": "a19fd4eb210a6891a990b99a864cb23720f6162033c371f0f56cd8d4c61b1ed8",
+          "bytes_utf8_lf": 3858
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md",
+          "sha256_utf8_lf": "637c1dd93de3042fa0229b6f29a10e7d01c98e7ed01f454c2a7429b48ecb13e8",
+          "bytes_utf8_lf": 3757
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/SIGNING_RECOVERY.md",
+          "sha256_utf8_lf": "8237cadd88abafeab12741f260daceaee330fb94d03e16813bd77ba3d6f68f28",
+          "bytes_utf8_lf": 5556
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md",
+          "sha256_utf8_lf": "51440609d66a5f62ea1b9428e16fd50bbbeff38c447190af8f457d65598db906",
+          "bytes_utf8_lf": 6995
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "9b8d38b537cd1578bea4156b7b7bf9f768341b869f841c497ec31c537669092a",
+          "bytes_utf8_lf": 19688
+        },
+        {
+          "path": "00_Docs/TODO_v0.8.0.md",
+          "sha256_utf8_lf": "1a4c104278c0777db0e46656c1a7182363cfaa91cb2f697e9950dba8b91993e5",
+          "bytes_utf8_lf": 17763
+        }
+      ]
+    },
+    {
       "id": "v070-release-dev080-branch-routing-dev",
       "date": "2026-12-08",
       "reviewed_parent": "54dbfac6dcd102f69b9679cdf2a75cf2ad4c14f2",

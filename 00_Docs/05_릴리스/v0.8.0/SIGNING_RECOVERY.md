@@ -2,7 +2,7 @@
 
 Nordic DK 실기에서는 A/1·B/2의 확정 부팅, 미승인 키 C와 이전 키 A의 거부, B/1의 하한 미달 거부, B/2의 시험 부팅과 미확정 롤백을 확인했다. 기본 슬롯 손상 뒤 기존 B 검증 키를 유지한 채 B/2 이미지를 복원했다. EEPROM과 기존 BLE L4 본딩은 이어서 확인했다. [M37 서명·복구 실기 원장](<../../04_검증 기록/evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json>)
 
-NCS 3.4.2 기반 Nordic nRF54L15 DK의 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`가 MCUboot 서명 구성과 TF-M Secure·Non-secure 결합 이미지 형식을 공유한다. 이 문서의 실기 대상은 `tfm_dfu_ble`과 온보드 J-Link다. 릴리스 후보에 어떤 프로파일을 포함할지는 지원표를 따른다. [공개 지원 후보표](SUPPORT_MATRIX.md)
+NCS 3.4.2 기반 Nordic nRF54L15 DK의 개발용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`가 MCUboot 서명 구성과 TF-M Secure·Non-secure 결합 이미지 형식을 공유한다. 이 문서의 실기 대상은 `tfm_dfu_ble`과 온보드 J-Link다. [공개 지원표](SUPPORT_MATRIX.md)
 
 ## 출시 이미지에 기록할 값
 
