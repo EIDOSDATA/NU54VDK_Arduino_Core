@@ -30,8 +30,8 @@ def is_native_version(version: str) -> bool:
 
 
 def platform_pins_path(version: str | None) -> str:
-    """! @brief v0.7.0 패키지의 설치 입력을 선택합니다."""
-    if version is not None and re.fullmatch(r'0\.7\.0(?:-[0-9A-Za-z.-]+)?', version):
+    """! @brief NCS 3.4.2 기반 제품선의 설치 입력을 선택합니다."""
+    if version is not None and re.fullmatch(r'0\.[78]\.0(?:-[0-9A-Za-z.-]+)?', version):
         return TRANSITION_PINS_PATH
     return PLATFORM_PINS_PATH
 

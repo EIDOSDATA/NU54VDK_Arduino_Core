@@ -28,6 +28,13 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARDS = 8
 ## @brief Windows의 CLI·CMake 준비를 포함하는 유한 예산이며 profile 거부 판정은 유지합니다.
 NEGATIVE_PROFILE_TIMEOUT_SECONDS = 300
+PUBLIC_V070 = {
+    'version': '0.7.0',
+    'source': '4c2400979576fc0d864fef2aabf47bb389c68e2a',
+    'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip',
+              'size': 13_062_054,
+              'sha256': 'd48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7'},
+}
 
 
 def load_module(name: str, path: Path):
@@ -250,6 +257,25 @@ def setup(args, base: Path) -> tuple:
             raise ValueError('실제 파생 초기 runtime archive가 index pin과 다릅니다.')
         shutil.copyfile(tool_archive, mirror / filename)
         system['url'] = address + '/' + filename
+    previous_archive = None
+    if args.upgrade_from_v070:
+        previous_archive = download(PUBLIC_V070['asset'], base / 'stable-download')
+        stable_index = json.loads((ROOT / 'package_nucode_nu54dk_index.json').read_text(encoding='utf-8'))
+        stable = next(row for row in stable_index['packages'][0]['platforms'] if row['version'] == PUBLIC_V070['version'])
+        asset = PUBLIC_V070['asset']
+        if (stable['url'], int(stable['size']), stable['checksum']) != (asset['url'], asset['size'], 'SHA-256:' + asset['sha256']):
+            raise ValueError('갱신 기준의 stable 인덱스가 고정한 공개 v0.7.0 자산과 다릅니다.')
+        if stable['toolsDependencies'] != local['packages'][0]['platforms'][0]['toolsDependencies']:
+            raise ValueError('갱신 전후의 초기 Python 의존성을 같은 loopback index에서 검증할 수 없습니다.')
+        shutil.copyfile(previous_archive, mirror / previous_archive.name)
+        stable['url'] = address + '/' + previous_archive.name
+        local['packages'][0]['platforms'].append(stable)
+        user.mkdir()
+        marker = user / 'm37-keep-sketchbook.txt'
+        marker.write_bytes(b'M37 Boards Manager upgrade preserves the sketchbook.\n')
+        marker_sha = P.sha(marker)
+    if list((data / 'packages').glob('nucode/hardware/zephyr/*')):
+        raise ValueError('후보 설치 전 Boards Manager 데이터 디렉터리가 비어 있지 않습니다.')
     local_name = 'package_nucode_nu54dk_host_index.json'
     write_json(mirror / local_name, local)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -257,6 +283,11 @@ def setup(args, base: Path) -> tuple:
     try:
         url = address + '/' + local_name
         run([str(cli), 'core', 'update-index', '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/update-index.log')
+        if previous_archive is not None:
+            run([str(cli), 'core', 'install', 'nucode:zephyr@' + PUBLIC_V070['version'], '--run-post-install',
+                '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/install-public-v070.log')
+            previous_platform = data / 'packages/nucode/hardware/zephyr' / PUBLIC_V070['version']
+            upgrade = check_installed(previous_platform, previous_archive, PUBLIC_V070['version'], PUBLIC_V070['source'])
         run([str(cli), 'core', 'install', 'nucode:zephyr@' + args.version, '--run-post-install',
             '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/core-install.log')
     finally:
@@ -265,6 +296,11 @@ def setup(args, base: Path) -> tuple:
         thread.join(timeout=10)
     platform = data / 'packages/nucode/hardware/zephyr' / args.version
     installed = check_installed(platform, archive, args.version, source)
+    if previous_archive is not None:
+        if previous_platform.exists() or P.sha(marker) != marker_sha:
+            raise ValueError('직접 갱신 뒤 구버전 경로 또는 사용자 스케치북 상태가 예상과 다릅니다.')
+        upgrade.update({'public_archive_sha256': P.sha(previous_archive), 'previous_platform_removed': True,
+                        'sketchbook_preserved': True})
     bootstrap_pins = json.loads((platform / package.implementation.inputs.native.BOOTSTRAP_PATH).read_text(encoding='utf-8'))
     runtime = data / 'packages/nucode/tools/nu54-python' / bootstrap_pins['runtime']['tool_version'] / bootstrap_pins['platforms'][key]['executable']
     result = run([str(runtime), '-I', '-B', '-c', 'import json,platform,sys;print(json.dumps({"version":platform.python_version(),"isolated":sys.flags.isolated}))'],
@@ -292,6 +328,8 @@ def setup(args, base: Path) -> tuple:
         'platform_prerequisites_sha256': manifest['platform_prerequisites_sha256'],
         'bootstrap_pins_sha256': manifest['bootstrap_pins_sha256'], 'bundle_id': pins['platforms'][key]['toolchain']['bundle_id'],
         'signing_fixture': signing, 'system_Python_or_Git_fallback_allowed': False,
+        'install_path': 'upgrade-from-public-v0.7.0' if previous_archive is not None else 'clean',
+        'upgrade': upgrade if previous_archive is not None else None,
         'hardware_operations': 0, 'user_physical_OS_gate': 'NOT_RUN'}
     write_json(base / 'reports/context.json', context)
     return cli, config, platform, environment, context, archive, builder, runtime
@@ -462,7 +500,10 @@ def main() -> int:
     parser.add_argument('--shard-index', type=int, default=0)
     parser.add_argument('--jobs', type=int, choices=(1,), default=1)
     parser.add_argument('--compile-timeout', type=int, default=1200)
+    parser.add_argument('--upgrade-from-v070', action='store_true')
     args = parser.parse_args()
+    if args.upgrade_from_v070 and (args.version != P.NEXT_RC or args.mode != 'smoke'):
+        parser.error('--upgrade-from-v070 is scoped to the v0.8.0 candidate smoke run')
     base = args.work_root
     if (not base.is_absolute() or base == Path(base.anchor) or base.resolve().is_relative_to(ROOT.resolve())
             or not 0 <= args.shard_index < SHARDS or args.compile_timeout <= 0):
@@ -478,7 +519,12 @@ def main() -> int:
         catalog = EXAMPLES.load_catalog(platform)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)
-        selected = ['NUCODE_NU54DK/Blink'] if args.mode == 'smoke' else [identity for number, identity in enumerate(ordered) if number % SHARDS == args.shard_index]
+        if args.mode == 'smoke':
+            selected = ['NUCODE_NU54DK/Blink']
+            if args.version == P.NEXT_RC:
+                selected.append('NUCODE_NU54DK/SerialEcho')
+        else:
+            selected = [identity for number, identity in enumerate(ordered) if number % SHARDS == args.shard_index]
         if not selected or any(identity not in catalog for identity in selected):
             raise ValueError('smoke 또는 shard의 예제 배정이 유효하지 않습니다.')
         result['assigned_identities'] = selected
