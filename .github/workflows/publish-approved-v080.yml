@@ -60,10 +60,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          ref=$(git ls-remote origin refs/tags/v0.8.0 | cut -f1)
-          if [[ -z "$ref" ]]; then
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f ref=refs/tags/v0.8.0 -f sha="$SOURCE" --silent
-          else
-            test "$ref" = "$SOURCE"
-          fi
+          git fetch --no-tags origin refs/tags/v0.8.0
+          test "$(git rev-parse 'FETCH_HEAD^{commit}')" = "$SOURCE"
           gh release create v0.8.0 "$RUNNER_TEMP"/approved/* --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title 'NU54VDK Arduino Core v0.8.0' --notes-file '00_Docs/05_릴리스/v0.8.0/RELEASE_NOTES.md'

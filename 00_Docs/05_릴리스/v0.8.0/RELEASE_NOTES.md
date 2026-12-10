@@ -14,4 +14,8 @@ NU54VDK와 Nordic nRF54L15 DK용 Boards Manager 패키지입니다. nRF Connect 
 
 동봉 고지에 표시된 NCS 툴체인 번들 `5f5ef0cea0`은 Windows x64용입니다. Ubuntu x64는 `197d1ad490`, macOS arm64는 `fa36dcc52a`를 사용합니다. 세 값은 릴리스 매니페스트의 `toolchain_bundle_ids`에 기록되어 있습니다.
 
+## BoardInfo의 SDK 버전 표시
+
+이번 배포본에서 `BoardInfo` 예제의 `NU54DK.ncsVersion()`은 고정 문자열 `3.4.0`을 출력합니다. 실제 설치·빌드에 사용한 SDK는 **NCS 3.4.2**입니다. 설치본의 `release-manifest.json`에서 `ncs_version`과 `ncs_revision`을 확인할 수 있습니다.
+
 제품 소스는 `6b86f242e8bf54d7641d8fdaee75775c1732502f`이며 코어 ZIP의 SHA-256은 `e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9`입니다.
