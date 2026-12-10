@@ -320,3 +320,11 @@ NCS 3.4.2와 Nordic DK 한 대에서 Feature set별 Arduino 시험 스케치의 
 NCS 3.4.2의 Nordic DK `tfm_dfu_ble` 기준판과 시험판을 다시 사용했다. 기존 L4 본딩으로 시험판을 보조 슬롯에 전송했다. Arduino가 빌드한 MCUboot에 하드웨어 중단점을 걸어, 0부터 세는 섹터 45의 두 번째 상태 기록 함수가 성공 반환한 직후 코어를 멈췄다. 기본 슬롯 trailer의 섹터 45 상태 `0x01`과 `0x02`, 그리고 다음 섹터의 지워진 상태를 확인했다. 앞선 실기의 중단 지점은 섹터 8의 첫 번째 상태 기록 직후였다.
 
 DK의 모든 전원을 차단했다가 재인가했다. 추가 리셋이나 프로그램 쓰기 전에 서명 시험판이 부팅했다. 섹터 45의 보조 슬롯 기준판 백업은 그대로였고, 차단 전 기본 슬롯에 기준판 데이터가 있던 섹터 46은 시험판과 일치했다. 기본 슬롯 서명 이미지 전체와 미확정 표식, 기존 EEPROM CRC와 같은 L4 본딩의 보호된 GATT 읽기를 확인했다. 초기 MCUboot UART 배너는 미수집으로 기록했다. 재개 판정은 차단 전후의 슬롯 바이트와 실행 이미지에 근거했다. 개별 플래시 쓰기 연산 중의 전원 차단은 별도 검증 항목이다. [MCUboot 재개 설계](https://docs.mcuboot.com/design.html#resumed-swaps) · [실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-set-swap-second-phase-power-loss-runtime.json>)
+
+### 통합 Feature set의 KMU 슬롯 128 배정
+
+Nordic DK용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`의 기본 구성에서는 기존 보호형 AES-128 키의 슬롯 128을 재배정할 필요가 없다. NCS 3.4.2로 기본 Blink를 세 번 빌드해 Secure ELF를 확인했다. 세 빌드 모두 Secure PSA의 AES-GCM·KMU 경로를 링크했고, 이전 Nordic DK 실기에서 사용한 기준판·시험판과 KMU 접근 정책 테이블이 바이트 단위로 일치했다. 기본 Non-secure 호출자는 슬롯 0–179에 접근할 수 있으며, 보호형 AES-128 키는 물리 슬롯 하나를 사용한다. 슬롯 180 이상은 NCS 예약 범위다. [NCS 3.4.2 CRACEN 접근 정책](https://github.com/nrfconnect/sdk-nrf/blob/f0b8ad4c737745efc407b294d99fbc2279ea09a1/subsys/nrf_security/src/drivers/cracen/cracenpsa/src/cracen_psa_builtin_key_policy.c)
+
+KMU의 키 데이터는 CPUAPP 이미지 영역 밖의 SICR에 있다. 설치 HEX의 기록 범위는 CPUAPP의 MCUboot와 기본 슬롯에 들어갔다. swap의 보조 슬롯은 BLE와 UART에서 CPUAPP RRAM에, 외장 SPI NOR 프로파일에서 DK의 SPI NOR에 있다. MCUboot는 ELF에 포함된 ECDSA P-256 공개키로 이미지 서명을 검증한다. [Nordic nRF54L15 KMU 명세](https://docs.nordicsemi.com/r/bundle/ps_nrf54l15/page/kmu.html) · [빌드·주소·정책 대조 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-feature-sets-kmu-slot-audit.json>)
+
+앞선 DK 실기에서는 TF-M 전환 전 펌웨어에서 슬롯 128 키를 한 번 생성했다. TF-M 기준판, 시험 부팅, 미확정 롤백 뒤 기준판에서 각각 같은 암호문을 복호화했고, 변조 태그를 거부했다. 이번에는 슬롯 재배정 조건이 성립하지 않아 DK에서 키 이전이나 복호화를 다시 실행하지 않았다. 호출자별 키 정책을 켜거나 다른 키 스킴·예약 범위를 적용하면 별도로 호환성을 확인한다. 번들 `NUCODE_Crypto`의 지원 범위는 `standard`와 `ble`이다. [기존 KMU 실기 원장](<../04_검증 기록/evidence/m36-nrf54l15dk-kmu-rollback-runtime.json>) · [라이브러리 지원 설정](../../libraries/NUCODE_Crypto/zephyr/feature.yml)

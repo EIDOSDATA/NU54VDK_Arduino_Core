@@ -1,0 +1,401 @@
+{
+  "schema_version": 1,
+  "milestone": "M36",
+  "date_local": "2026-12-10",
+  "status": "PASS",
+  "result": "SLOT_REASSIGNMENT_NOT_REQUIRED",
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z"
+  },
+  "scope": {
+    "target": "Nordic nRF54L15 DK cpuapp/ns",
+    "application": "unmodified Arduino Blink",
+    "caller": "default TF-M TrustZone Non-secure client",
+    "layout_effect": "CPUAPP image and storage ranges, plus optional external SPI NOR update slot"
+  },
+  "source_revision": "264f582c26fa8e0398ec1e9b702f3c05c77a0748",
+  "sdk": {
+    "version": "v3.4.2",
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "tfm": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+    "hal_nordic": "2a63cca4ebae128e77b02d735525645b701b1ebf",
+    "toolchain_bundle": "fa36dcc52a",
+    "board_package": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "source_provenance": {
+    "sicr_base": {
+      "path": "modules/hal/nordic/nrfx/bsp/stable/mdk/nrf54l15_global.h",
+      "sha256": "e7da2e3a22e225eeb1518a9018c433fbdd4ff85508d9448b695b68777a7c7bae"
+    },
+    "policy": {
+      "path": "nrf/subsys/nrf_security/src/drivers/cracen/cracenpsa/src/cracen_psa_builtin_key_policy.c",
+      "sha256": "1e043473b17d65247bcd97084eaeb952a04efae0c6e65347a3ccc14a650c956e"
+    },
+    "policy_record": {
+      "path": "nrf/subsys/nrf_security/src/drivers/cracen/cracenpsa/include/cracen_psa_builtin_key_policy.h",
+      "sha256": "697ec0217e29f7f77278e2ce0640bca5a0f03bdf517a11419b43d3d510217ae8"
+    },
+    "slot_metadata": {
+      "path": "nrf/subsys/nrf_security/src/drivers/cracen/cracenpsa/src/cracen_psa_kmu.c",
+      "sha256": "4a5a65de70855706a59f2e72db25ea2562dc9b5e4e0a24d584f4ff9afd83df0f"
+    },
+    "slot_identifier": {
+      "path": "nrf/subsys/nrf_security/src/drivers/cracen/cracenpsa/include/cracen_psa_kmu.h",
+      "sha256": "b797783510f0554a32854efdfe76d32cbd2d57331fcdfa11a15f07b0d012980c"
+    },
+    "default_client": {
+      "path": "modules/tee/tf-m/trusted-firmware-m/secure_fw/spm/ns_client_ext/tfm_spm_ns_ctx.c",
+      "sha256": "22a1b233d9fe2468f66d94c81b23ddedbca0751718b3d970bc5351c5e9d11d46"
+    },
+    "tz_id_range": {
+      "path": "modules/tee/tf-m/trusted-firmware-m/secure_fw/spm/include/load/ns_client_id_tz.h",
+      "sha256": "91b7f75583cd5954b3adbd1dfbaa0dc4fb91af70f4f8f2152b4724d87d72f0fc"
+    },
+    "sdk_reserved_slots": {
+      "path": "nrf/doc/nrf/app_dev/device_guides/kmu_guides/kmu_cracen_overview.rst",
+      "sha256": "1a9159de09fe20e0a574758c59c3941623ee271e8868d8be6097ff18acb4ed8c"
+    },
+    "boot_public_key_selection": {
+      "path": "bootloader/mcuboot/boot/zephyr/CMakeLists.txt",
+      "sha256": "362a7c436574425264e5f7758696790c178b5922e960682f3958e37f6df0dcd4"
+    }
+  },
+  "slot_contract": {
+    "slot": 128,
+    "key_id": "0x7fff0080",
+    "scheme": "PROTECTED",
+    "key_type": "AES",
+    "key_bits": 128,
+    "physical_slot_count": 1,
+    "operation": "AES-128-GCM",
+    "default_nonsecure_input_client_id": -1,
+    "mapped_owner_id": -1006632960,
+    "default_owner_slot_range": [
+      0,
+      179
+    ],
+    "ncs_reserved_slots_from": 180,
+    "sicr_base": "0xffe000",
+    "cpuapp_rram_end_exclusive": "0x17d000",
+    "linked_policy_reference": {
+      "table_sha256": "f7bcafddcb819c4844e9836fce4f49a54643884955caf69fe793ac88dbcb4ee1",
+      "rows": [
+        {
+          "owner": 0,
+          "first_slot": 0,
+          "last_slot": 255,
+          "entry_type": 1
+        },
+        {
+          "owner": 259,
+          "first_slot": 0,
+          "last_slot": 255,
+          "entry_type": 1
+        },
+        {
+          "owner": -1006632960,
+          "first_slot": 0,
+          "last_slot": 179,
+          "entry_type": 1
+        }
+      ]
+    }
+  },
+  "profiles": {
+    "tfm_dfu_ble": {
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_ble,upload_probe=dk_jlink",
+      "build": "PASS",
+      "artifacts": {
+        "hex": {
+          "file": "Blink.ino.hex",
+          "size_bytes": 890632,
+          "sha256": "f175e63c975ebaf207e6b64b882f3b288eeb4bc73ee65c507c3c153da73d7425"
+        },
+        "elf": {
+          "file": "Blink.ino.elf",
+          "size_bytes": 2694084,
+          "sha256": "227c8c06851c72cb7026ec2c9dbb4600a2ed1a4aca45b3bf432fdd07d52ef123"
+        },
+        "boot.hex": {
+          "file": "Blink.ino.boot.hex",
+          "size_bytes": 82454,
+          "sha256": "b7dd5afb6792b60debb5dbe9a4a3485f6d6df3741f01a87d7e89eff772eefa25"
+        },
+        "secure.elf": {
+          "file": "Blink.ino.secure.elf",
+          "size_bytes": 1329096,
+          "sha256": "fd975e499f3e5b03702ae9173cce4145e45e2d5b4f8d3709af9d14bdfe34022c"
+        },
+        "update.bin": {
+          "file": "Blink.ino.update.bin",
+          "size_bytes": 286352,
+          "sha256": "42541956ca50f4f75be7ec889551d26050a89388fdc5e29d0a7d05bc6e89a709"
+        }
+      },
+      "ns_kconfig_sha256": "3a67c015ee0724839cb55ba479cbc27fc90ceee14747e04c09e25884b15425a6",
+      "mcuboot_kconfig_sha256": "6b0017f1a1c4a709f814904bd6064f8b787c187d1a85dc068dc49ac2bcd689b3",
+      "mcuboot_dts_sha256": "8acff0a00dadcee7ddcb6f49a62440f3f5eaf047fc4b0bd0f2ebdc4b4c5f65cf",
+      "tfm_cmake_cache_sha256": "4288ed696c8a4de4ab94a7acaf3fcb37f647aa3ee3cddc26637642dad794c620",
+      "tfm_required_kconfig_enabled": [
+        "CONFIG_BUILD_WITH_TFM",
+        "CONFIG_MBEDTLS_PSA_CRYPTO_CLIENT",
+        "CONFIG_PSA_NEED_CRACEN_GCM_AES",
+        "CONFIG_PSA_NEED_CRACEN_KMU_DRIVER",
+        "CONFIG_PSA_WANT_ALG_GCM",
+        "CONFIG_PSA_WANT_KEY_TYPE_AES",
+        "CONFIG_TFM_CRYPTO_AEAD_MODULE_ENABLED",
+        "CONFIG_TFM_CRYPTO_KEY_MODULE_ENABLED",
+        "CONFIG_TFM_PARTITION_CRYPTO",
+        "CONFIG_TFM_SFN",
+        "CONFIG_TRUSTED_EXECUTION_NONSECURE"
+      ],
+      "tfm_ns_manage_nsid": "OFF",
+      "secure_elf_symbols": [
+        "cracen_aead_decrypt",
+        "cracen_kmu_get_builtin_key",
+        "cracen_kmu_get_slot_count",
+        "cracen_kmu_key_user_allowed",
+        "cracen_kmu_prepare_key",
+        "tfm_nspm_get_current_client_id",
+        "tfpsacrypto__psa_aead_decrypt",
+        "tfpsacrypto__psa_get_key_attributes"
+      ],
+      "linked_kmu_policy_sha256": "f7bcafddcb819c4844e9836fce4f49a54643884955caf69fe793ac88dbcb4ee1",
+      "policy_binary_equals_hardware_tested_fixture": true,
+      "public_key": {
+        "kind": "linked ECDSA P-256",
+        "symbol": "ecdsa_pub_key",
+        "public_pem_sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+        "kmu_based_verification": false,
+        "its_based_verification": false
+      },
+      "install_hex_segments": [
+        [
+          "0x0",
+          "0x725c"
+        ],
+        [
+          "0x1a000",
+          "0x5fe90"
+        ],
+        [
+          "0xb6000",
+          "0xb8000"
+        ]
+      ],
+      "secondary_update_region": {
+        "device": "CPUAPP RRAM",
+        "start": "0xb8000",
+        "end_exclusive": "0x157000"
+      }
+    },
+    "tfm_dfu_uart": {
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_uart,upload_probe=dk_jlink",
+      "build": "PASS",
+      "artifacts": {
+        "hex": {
+          "file": "Blink.ino.hex",
+          "size_bytes": 605824,
+          "sha256": "f9ef15c95ea2de749cba4b0ba76116647fddbaa43a5a3441acb92f745592fcb6"
+        },
+        "elf": {
+          "file": "Blink.ino.elf",
+          "size_bytes": 1326552,
+          "sha256": "2e109dccd3980ab39405523e555d50391acecb4167fcbea1511f5c5035321f22"
+        },
+        "boot.hex": {
+          "file": "Blink.ino.boot.hex",
+          "size_bytes": 106590,
+          "sha256": "b4c5afbf297be5fc0f62b03b27e54b5fff2731a050b7f6c01254bb4c540c2ded"
+        },
+        "secure.elf": {
+          "file": "Blink.ino.secure.elf",
+          "size_bytes": 1221224,
+          "sha256": "ecf144b7aba841509d0eb3033fb4134e49b9e7a1745b41b50492c27677db1626"
+        },
+        "update.bin": {
+          "file": "Blink.ino.update.bin",
+          "size_bytes": 174204,
+          "sha256": "cb51dd054cc28cd287ade9993ab9476e38eed201d5b28acd3ff73d4a26df299a"
+        }
+      },
+      "ns_kconfig_sha256": "52cc45bde9e2f22c523dc844fc8b3f6bcb3c36674a94394730daec4495b17e58",
+      "mcuboot_kconfig_sha256": "8eb78662d4c93ec879db4639a1281038948fff3790fac3ee70b4113ba8530705",
+      "mcuboot_dts_sha256": "5f038531a6c3957bd0b45ed8d0bc59e0afc0737a8973de6fd9c17a6ffef403c5",
+      "tfm_cmake_cache_sha256": "1b08d27b0a371120fcc911cab831be256d53fa1dd8595901328959c52badcbcf",
+      "tfm_required_kconfig_enabled": [
+        "CONFIG_BUILD_WITH_TFM",
+        "CONFIG_MBEDTLS_PSA_CRYPTO_CLIENT",
+        "CONFIG_PSA_NEED_CRACEN_GCM_AES",
+        "CONFIG_PSA_NEED_CRACEN_KMU_DRIVER",
+        "CONFIG_PSA_WANT_ALG_GCM",
+        "CONFIG_PSA_WANT_KEY_TYPE_AES",
+        "CONFIG_TFM_CRYPTO_AEAD_MODULE_ENABLED",
+        "CONFIG_TFM_CRYPTO_KEY_MODULE_ENABLED",
+        "CONFIG_TFM_PARTITION_CRYPTO",
+        "CONFIG_TFM_SFN",
+        "CONFIG_TRUSTED_EXECUTION_NONSECURE"
+      ],
+      "tfm_ns_manage_nsid": "OFF",
+      "secure_elf_symbols": [
+        "cracen_aead_decrypt",
+        "cracen_kmu_get_builtin_key",
+        "cracen_kmu_get_slot_count",
+        "cracen_kmu_key_user_allowed",
+        "cracen_kmu_prepare_key",
+        "tfm_nspm_get_current_client_id",
+        "tfpsacrypto__psa_aead_decrypt",
+        "tfpsacrypto__psa_get_key_attributes"
+      ],
+      "linked_kmu_policy_sha256": "f7bcafddcb819c4844e9836fce4f49a54643884955caf69fe793ac88dbcb4ee1",
+      "policy_binary_equals_hardware_tested_fixture": true,
+      "public_key": {
+        "kind": "linked ECDSA P-256",
+        "symbol": "ecdsa_pub_key",
+        "public_pem_sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+        "kmu_based_verification": false,
+        "its_based_verification": false
+      },
+      "install_hex_segments": [
+        [
+          "0x0",
+          "0x7c1c"
+        ],
+        [
+          "0x7c20",
+          "0x93e8"
+        ],
+        [
+          "0x1a000",
+          "0x4487c"
+        ],
+        [
+          "0xb6000",
+          "0xb8000"
+        ]
+      ],
+      "secondary_update_region": {
+        "device": "CPUAPP RRAM",
+        "start": "0xb8000",
+        "end_exclusive": "0x157000"
+      }
+    },
+    "tfm_dfu_spi_nor": {
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_spi_nor,upload_probe=dk_jlink",
+      "build": "PASS",
+      "artifacts": {
+        "hex": {
+          "file": "Blink.ino.hex",
+          "size_bytes": 604056,
+          "sha256": "6a38f64ff7172aaa5867536d3616b16d2ba24f54eb5cd6f639613b75feed090d"
+        },
+        "elf": {
+          "file": "Blink.ino.elf",
+          "size_bytes": 1326552,
+          "sha256": "0eac369c4c547b7f24d65afaff6ce0bef291490d2bf52ec1b95dacc8407e7c05"
+        },
+        "boot.hex": {
+          "file": "Blink.ino.boot.hex",
+          "size_bytes": 104782,
+          "sha256": "20197a4a4f6631ed479013ae1745bb399414abb70af4f63d22cea3a180d665dd"
+        },
+        "secure.elf": {
+          "file": "Blink.ino.secure.elf",
+          "size_bytes": 1221224,
+          "sha256": "09c76099624758fbe2ce981bab6f87a9d2d22072e695b4c3fa447c209a180a87"
+        },
+        "update.bin": {
+          "file": "Blink.ino.update.bin",
+          "size_bytes": 174204,
+          "sha256": "698abed23c81dc0d3ef720498ec19a52a12d259bcd65882a73b99e3773e629d3"
+        }
+      },
+      "ns_kconfig_sha256": "7f327a821d784a9c930e09284579121dac95d07d8287a746fd2d0eada4973a0d",
+      "mcuboot_kconfig_sha256": "9c297633694a4c5f2a0fd8502ee439b2d47287dafa2238452644060ba81c5015",
+      "mcuboot_dts_sha256": "dbdb40f07e98a72c6823ff69c73f5fe33b0171be3b569ff0960e4f86706f0562",
+      "tfm_cmake_cache_sha256": "16d40cbbcdad3b594b31b6b07128ed39ff87e87e9403a525e888a4a15c2a8ad1",
+      "tfm_required_kconfig_enabled": [
+        "CONFIG_BUILD_WITH_TFM",
+        "CONFIG_MBEDTLS_PSA_CRYPTO_CLIENT",
+        "CONFIG_PSA_NEED_CRACEN_GCM_AES",
+        "CONFIG_PSA_NEED_CRACEN_KMU_DRIVER",
+        "CONFIG_PSA_WANT_ALG_GCM",
+        "CONFIG_PSA_WANT_KEY_TYPE_AES",
+        "CONFIG_TFM_CRYPTO_AEAD_MODULE_ENABLED",
+        "CONFIG_TFM_CRYPTO_KEY_MODULE_ENABLED",
+        "CONFIG_TFM_PARTITION_CRYPTO",
+        "CONFIG_TFM_SFN",
+        "CONFIG_TRUSTED_EXECUTION_NONSECURE"
+      ],
+      "tfm_ns_manage_nsid": "OFF",
+      "secure_elf_symbols": [
+        "cracen_aead_decrypt",
+        "cracen_kmu_get_builtin_key",
+        "cracen_kmu_get_slot_count",
+        "cracen_kmu_key_user_allowed",
+        "cracen_kmu_prepare_key",
+        "tfm_nspm_get_current_client_id",
+        "tfpsacrypto__psa_aead_decrypt",
+        "tfpsacrypto__psa_get_key_attributes"
+      ],
+      "linked_kmu_policy_sha256": "f7bcafddcb819c4844e9836fce4f49a54643884955caf69fe793ac88dbcb4ee1",
+      "policy_binary_equals_hardware_tested_fixture": true,
+      "public_key": {
+        "kind": "linked ECDSA P-256",
+        "symbol": "ecdsa_pub_key",
+        "public_pem_sha256": "c680d1dff2a0ca4ac906fcf57d8000d270958b6432fee5660c57be01c28659f2",
+        "kmu_based_verification": false,
+        "its_based_verification": false
+      },
+      "install_hex_segments": [
+        [
+          "0x0",
+          "0x9124"
+        ],
+        [
+          "0x9128",
+          "0x9164"
+        ],
+        [
+          "0x1a000",
+          "0x4487c"
+        ],
+        [
+          "0xb6000",
+          "0xb8000"
+        ]
+      ],
+      "secondary_update_region": {
+        "device": "MX25R6435F (SPIM00)",
+        "start": "0x700000",
+        "end_exclusive": "0x79f000"
+      }
+    }
+  },
+  "physical_validation": {
+    "historical_same_slot_and_frame_decrypt": "PASS",
+    "historical_frame_sha256": "f11401b8563004f0e5d93fce2bb584d1b5b3dfb29220aad3daae3b82943973e8",
+    "historical_invalid_tag_rejection": "PASS",
+    "historical_test_boot_then_rollback": "PASS",
+    "historical_fixture_slot_cleanup": "PASS",
+    "historical_scope": "Earlier Nordic DK M36 standalone TF-M HIL fixture, including cleanup.",
+    "historical_evidence": {
+      "file": "m36-nrf54l15dk-kmu-rollback-runtime.json",
+      "sha256": "7b659c30525fade0e81f7f39f79884136a7ea02adca6bb732de5035ee6d1442a"
+    },
+    "new_key_reassignment_trial": "NOT_APPLICABLE",
+    "current_profile_physical_decrypt": "NOT_RUN"
+  },
+  "limits": {
+    "bundled_nucode_crypto_support": [
+      "standard",
+      "ble"
+    ],
+    "other_caller_or_key_policy": "Outside the default profile audit. Any change to caller policy, key scheme, or slot reservation needs a separate assessment."
+  }
+}
