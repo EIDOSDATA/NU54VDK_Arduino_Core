@@ -231,7 +231,7 @@ def install_image(paths, update, trailer):
     return boot
 
 
-def assemble(output, boot, app, key, tools):
+def assemble(output, boot, app, key, tools, *, security_counter):
     paths = image_paths(output, boot)
     secure = read_image(paths["secure.hex"], PRIMARY["secure"], vector=(0x20000000, 0x20020000))
     nonsecure = read_image(paths["nonsecure.hex"], PRIMARY["nonsecure"], vector=(0x20020000, 0x20040000))
@@ -242,7 +242,7 @@ def assemble(output, boot, app, key, tools):
         signed = Path(tmp) / "combined-signed.bin"
         imgtool(
             tools, "sign", "--key", key, "--version", "0.8.0+0",
-            "--security-counter", "1", "--header-size", str(SECTOR), "--pad-header",
+            "--security-counter", str(security_counter), "--header-size", str(SECTOR), "--pad-header",
             "--align", str(ALIGN), "--max-align", str(ALIGN), "--max-sectors", str(MAX_SECTORS),
             "--slot-size", str(size(REGIONS["slot0_partition"])), "--pad", "--confirm",
             payload, signed,

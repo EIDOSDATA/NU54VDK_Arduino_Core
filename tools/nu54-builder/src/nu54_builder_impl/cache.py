@@ -41,6 +41,7 @@ from .configuration import (
     load_configuration_profile,
     resolve_library_features,
     resolve_profile_signing_key,
+    signed_update_security_counter,
 )
 from .environment import compiler_version, tool_environment
 from .locking import build_lock, operating_system_lock
@@ -185,6 +186,8 @@ def cache_input_manifest(
             },
             "selected_features": [{"id": item["id"], "manifest": optional_file_sha256(item["path"]), "conf": [optional_file_sha256(declared_path(item["root"], value, "E_FEATURE_PATH")) for value in item["active_conf"]], "overlays": [optional_file_sha256(declared_path(item["root"], value, "E_FEATURE_PATH")) for value in item["active_overlays"]]} for item in features],
         }
+        if profile_id in SIGNED_UPDATE_PROFILES:
+            manifest["configuration"]["profile"]["security_counter"] = signed_update_security_counter()
         if profile["capability_mode"] == "resolved":
             if (capability_resolution is None) != (capability_probe is None):
                 raise AdapterError(

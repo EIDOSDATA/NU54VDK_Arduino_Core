@@ -84,6 +84,19 @@ class M13ProfileContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(MODULE.AdapterError, "E_PROFILE_TARGET"):
                     MODULE.load_configuration_profile(ROOT, profile_id)
 
+    def test_tfm_signed_update_counter_validation(self) -> None:
+        signed_update_security_counter = MODULE.implementation.configuration.signed_update_security_counter
+
+        with mock.patch.dict(os.environ, {}, clear=True):
+            self.assertEqual(signed_update_security_counter(), 1)
+        for value in ("0", "2", "4294967295"):
+            with self.subTest(value=value), mock.patch.dict(os.environ, {"NUCODE_DFU_SECURITY_COUNTER": value}):
+                self.assertEqual(signed_update_security_counter(), int(value))
+        for value in ("", "-1", "+2", "2.0", "4294967296", "２", " 2"):
+            with self.subTest(value=value), mock.patch.dict(os.environ, {"NUCODE_DFU_SECURITY_COUNTER": value}):
+                with self.assertRaisesRegex(MODULE.AdapterError, "E_DFU_SECURITY_COUNTER"):
+                    signed_update_security_counter()
+
     def test_crypto_is_opt_in_for_standard_and_ble(self) -> None:
         """! @brief 표준과 BLE profile에서 라이브러리를 선택하면 PSA 설정을 추가합니다. """
         for profile_id in ("standard", "ble"):

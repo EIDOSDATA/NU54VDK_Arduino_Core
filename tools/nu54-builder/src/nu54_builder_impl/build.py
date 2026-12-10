@@ -910,7 +910,8 @@ def link(args: argparse.Namespace) -> None:
                     signed_update.validate_configuration(zephyr_output, boot, transport, memory_layout)
                     key = resolve_profile_signing_key(paths["platform_root"], profile)
                     signed_artifacts = signed_update.assemble(
-                        zephyr_output, boot, paths["app"], key, tools
+                        zephyr_output, boot, paths["app"], key, tools,
+                        security_counter=current_input["configuration"]["profile"]["security_counter"],
                     )
                 elif profile["id"] == TFM_PROFILE:
                     if validate_sysbuild_domains(paths["zephyr_build"], tfm=True) != (zephyr_output.parent,):

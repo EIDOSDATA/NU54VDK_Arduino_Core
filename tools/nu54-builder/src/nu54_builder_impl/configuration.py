@@ -194,6 +194,16 @@ def resolve_profile_signing_key(
     return key
 
 
+## @brief TF-M 서명 이미지의 MCUboot 보안 카운터를 반환합니다.
+def signed_update_security_counter() -> int:
+    value = os.environ.get("NUCODE_DFU_SECURITY_COUNTER", "1")
+    if re.fullmatch(r"[0-9]{1,10}", value) is None or int(value) > 0xFFFFFFFF:
+        raise AdapterError(
+            "[NU54:E_DFU_SECURITY_COUNTER] NUCODE_DFU_SECURITY_COUNTER에는 0~4294967295의 십진수를 지정하십시오."
+        )
+    return int(value)
+
+
 ## @brief bundled library의 선언형 feature manifest만 allowlist로 읽습니다.
 def load_library_feature(platform_root: Path, library_name: str) -> dict[str, Any] | None:
     expected_id = FEATURE_ALLOWLIST.get(library_name)
