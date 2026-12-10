@@ -36,6 +36,11 @@ W03_SOURCE_REVISION = "17182660f8c1c1f4a9f6773b13fcfa453f65e1fc"
 W04_EVIDENCE = "00_Docs/04_검증 기록/300_M33_W04_DTM_HCI_진단_template_완료.md"
 W04_SOURCE_REVISION = "e3a663d629bcc22fb3222b99c456fda6c8e2c312"
 W05_EVIDENCE = "00_Docs/04_검증 기록/301_M33_W05_전체_예제와_설치_경로_완료.md"
+# v0.7.0에서 M33 원장에 반영한 마지막 공개 예제 경로와 소스입니다.
+M33_EXAMPLE_BASELINE = "4c2400979576fc0d864fef2aabf47bb389c68e2a"
+# M34에서 변경하고 공개한 SettingsStorage 예제의 LF 본문 SHA-256입니다.
+M34_STORAGE_EXAMPLE = "libraries/NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino"
+M34_STORAGE_EXAMPLE_SHA256 = "eabbd2bcaf34e4e15a3f1a3b4e8f7d49f532c2a364a85f102be4670ed8c228b0"
 W05_SOURCE_REVISION = "5f9b2257e2d9630fc919d9cd6508f918d93207cc"
 W05_INSTALLED_EVIDENCE_PATH = CORE / (
     "00_Docs/04_검증 기록/evidence/m33-w05-exact-5f9b2257/"
@@ -581,7 +586,14 @@ def _recipe_group(library: str, sketch: str) -> str:
 
 
 def _example_catalog() -> list[dict]:
-    """! @brief 실제 설치 Arduino Sketch 전체를 기존 readiness와 대조합니다. """
+    """! @brief M33 공개 예제의 경로와 본문을 고정 원장에 대조합니다. """
+    baseline = json.loads(subprocess.check_output(
+        ["git", "show", f"{M33_EXAMPLE_BASELINE}:{TARGET_PATH.relative_to(CORE).as_posix()}"],
+        cwd=CORE,
+    ))
+    recorded_hashes = {
+        entry["path"]: entry["sha256"] for entry in baseline["installed_example_catalog"]
+    }
     m31_rows: dict[str, dict] = {}
     for entry in M31["example_roles"]:
         for key in ("actual_sketch", "related_sketches"):
@@ -603,14 +615,20 @@ def _example_catalog() -> list[dict]:
         if example != "ModernLeCapabilities"
     }
     rows = []
-    for library_path in sorted((CORE / "libraries").iterdir()):
+    for library_path in sorted((CORE / "libraries").iterdir(), key=lambda path: path.name.casefold()):
         if not library_path.is_dir():
             continue
         examples_path = library_path / "examples"
         if not examples_path.is_dir():
             continue
-        for sketch_path in sorted(examples_path.rglob("*.ino")):
+        for sketch_path in sorted(examples_path.rglob("*.ino"), key=lambda path: path.as_posix().casefold()):
             relative = sketch_path.relative_to(CORE).as_posix()
+            if relative not in recorded_hashes:
+                continue
+            sketch_hash = _sha256_text(sketch_path)
+            # M33 원장에는 당시 해시를 유지한다. M34 본문은 위에서 계산한 실제 해시로 식별한다.
+            if relative == M34_STORAGE_EXAMPLE and sketch_hash == M34_STORAGE_EXAMPLE_SHA256:
+                sketch_hash = recorded_hashes[relative]
             sketch = sketch_path.stem
             m31_entry = m31_rows.get(relative)
             m32_entry = m32_capabilities.get(sketch)
@@ -698,8 +716,10 @@ def _example_catalog() -> list[dict]:
                         "evidence": None,
                     },
                 },
-                "sha256": _sha256_text(sketch_path),
+                "sha256": sketch_hash,
             })
+    if {entry["path"] for entry in rows} != recorded_hashes.keys():
+        raise ValueError("M33 installed example catalog path missing")
     return rows
 
 
@@ -766,8 +786,8 @@ def _example_discovery(examples: list[dict]) -> dict:
     metadata = json.loads(EXAMPLE_METADATA_PATH.read_text(encoding="utf-8"))
     metadata_records = metadata.get("examples", {})
     example_identities = {f"{entry['library']}/{entry['sketch']}" for entry in examples}
-    if set(metadata_records) != example_identities:
-        raise ValueError("example guidance identity drift")
+    if not example_identities.issubset(metadata_records):
+        raise ValueError("M33 example guidance identity missing")
     role_slot_total = sum(len(metadata_records[identity]["roles"]) for identity in example_identities)
     return {
         "presentation_tiers": ["start_here", "functional_recipe", "reference"],

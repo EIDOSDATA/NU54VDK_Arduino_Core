@@ -13,6 +13,8 @@ import tempfile
 import unittest
 from unittest import mock
 
+from tests.host.m33_example_fixture import m33_example_snapshot
+
 
 ROOT = Path(__file__).resolve().parents[2]
 MODULE_PATH = ROOT / "tools" / "ci" / "m33_w05_installed_examples.py"
@@ -97,10 +99,14 @@ def write_manifest(
 class M33W05InstalledExampleTests(unittest.TestCase):
     """! @brief 설치 분리·분모·profile·timeout·manifest 검사를 검증합니다. """
 
-    def test_repository_catalog_and_negative_matrix_are_finite(self) -> None:
-        """! @brief 현행 204개와 유한 negative 행의 identity를 고정합니다. """
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.example_root = cls.enterClassContext(m33_example_snapshot(ROOT))
 
-        catalog = MODULE.load_catalog(ROOT)
+    def test_repository_catalog_and_negative_matrix_are_finite(self) -> None:
+        """! @brief M33 기준 204개와 유한 negative 행의 identity를 고정합니다. """
+
+        catalog = MODULE.load_catalog(self.example_root)
         self.assertEqual(MODULE.EXPECTED_EXAMPLES, len(catalog))
         self.assertEqual(9, len(MODULE.NEGATIVE_PROFILE_MATRIX))
         self.assertEqual(
@@ -116,7 +122,7 @@ class M33W05InstalledExampleTests(unittest.TestCase):
     def test_eight_shards_partition_positive_and_negative_once(self) -> None:
         """! @brief 8개 shard가 204개 build와 9개 negative를 정확히 한 번 나눕니다. """
 
-        catalog = MODULE.load_catalog(ROOT)
+        catalog = MODULE.load_catalog(self.example_root)
         positive: list[str] = []
         negative: list[str] = []
         for index in range(MODULE.CI_SHARD_COUNT):

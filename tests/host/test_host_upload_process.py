@@ -1,4 +1,5 @@
 """! @brief 실제 자식 실행으로 upload timeout·부분 출력·비식별 log·중단 경계를 검증합니다. """
+from argparse import Namespace
 import contextlib
 import importlib.util
 import io
@@ -86,8 +87,14 @@ class HostUploadProcessTests(unittest.TestCase):
     def test_jlink_backend_opt_in_requires_explicit_identity_before_environment(self):
         """! @brief 조건부 backend는 단일 probe 자동 선택으로 승인되지 않습니다. """
         for runner, probe_id in (('pyocd', None), ('pyocd', 'auto-single'), ('jlink', None)):
-            args = type('Args',(),{'timeout_seconds':30,'runner':runner,'allow_jlink_backend':True,
-                'probe_sha256':None,'probe_id':probe_id})()
+            args = Namespace(
+                board=BUILDER.DEFAULT_BOARD,
+                runner=runner,
+                timeout_seconds=30,
+                allow_jlink_backend=True,
+                probe_sha256=None,
+                probe_id=probe_id,
+            )
             with self.subTest(runner=runner, probe_id=probe_id),mock.patch.dict(os.environ,{'NUCODE_PROBE_UID':''}),mock.patch.object(UPLOAD,'tool_environment') as environment:
                 with self.assertRaisesRegex(BUILDER.AdapterError,'E_PROBE_BACKEND'):
                     UPLOAD.flash(args)

@@ -442,6 +442,21 @@ class M33ReadinessContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "deduplication"):
             MODULE.validate(broken)
 
+    def test_changed_historical_example_still_rejects_unapproved_bytes(self) -> None:
+        """! @brief M34의 승인된 변경을 포함해 기존 예제 본문 변조를 거부합니다. """
+        read_hash = MODULE._sha256_text
+        for relative in (
+            "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
+            MODULE.M34_STORAGE_EXAMPLE,
+        ):
+            def altered_hash(path):
+                return "0" * 64 if path == ROOT / relative else read_hash(path)
+
+            with self.subTest(path=relative), mock.patch.object(
+                MODULE, "_sha256_text", side_effect=altered_hash
+            ), self.assertRaisesRegex(ValueError, "installed example catalog drift"):
+                MODULE.validate(self.document)
+
     def test_example_discovery_keeps_a_small_front_door(self) -> None:
         """! @brief 대표 진입점과 전체 reference 원장을 동시에 보존합니다. """
         discovery = self.document["example_discovery"]
