@@ -1,0 +1,641 @@
+{
+  "schema_version": 1,
+  "milestone": "M35",
+  "scope": "Stock NCS TF-M /ns sysbuild reference examples on one physical Nordic DK",
+  "status": "PASS",
+  "started_utc": "2026-12-05T16:59:01.949569+00:00",
+  "completed_utc": "2026-12-05T17:01:33.808047+00:00",
+  "core_base_commit": "9abdca047e6c6b9e69ca0621bf9a382a1fcaf643",
+  "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": {
+    "os": "macOS",
+    "version": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64"
+  },
+  "sdk": {
+    "ncs_version": "3.4.2",
+    "zephyr_version": "4.4.2",
+    "tfm_boot_banner_version": "2.3.1**",
+    "nrf_commit": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_commit": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "tfm_commit": "c8e4fc8d79d2b6f2a4bbd2080a8dc3dc7c53d4ff",
+    "hal_nordic_commit": "2a63cca4ebae128e77b02d735525645b701b1ebf",
+    "nrfxlib_commit": "43e5c2a78592f917d47b06e56d7df0bce4a87493",
+    "toolchain_id": "fa36dcc52a",
+    "zephyr_sdk_version": "1.0.1",
+    "gcc_version": "14.3.0",
+    "west_version": "1.5.0"
+  },
+  "fixture": {
+    "boards": 1,
+    "board_target": "nrf54l15dk/nrf54l15/cpuapp/ns",
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": "VCOM1/UART20"
+  },
+  "serial": {
+    "baud": 115200,
+    "framing": "8N1",
+    "dtr": true,
+    "secure_uart30_vcom0_sha256": "e3228896720b7c5dd660715afd66cde1d45a65757cd398f3329d7a510dce8629",
+    "nonsecure_uart20_vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43"
+  },
+  "flash": {
+    "auto_unlock": false,
+    "erase": "sector",
+    "pre_flash_reset": "SYSRESETREQ and halt",
+    "smart_flash": false,
+    "artifact": "SDK tfm_merged.hex",
+    "probe": "Onboard J-Link via SDK pyOCD 0.42.0 and SEGGER 9.98 arm64",
+    "keep_unwritten": true,
+    "probe_guard": {
+      "GUI": "SUPPRESSED_WITHOUT_SILENT_UPDATE",
+      "SDK_files_modified": false,
+      "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+      "backend": "J-Link-via-pyOCD",
+      "dll_sha256": "5181e359b870ed47dca4a0d37fb6e6228d36ff32e6ec53851eb10525c16512bd",
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "unlock_recover": "DENIED"
+    },
+    "mass_erase": false,
+    "recover": false,
+    "uicr_or_provisioning_records_in_images": false
+  },
+  "layout": {
+    "ranges_end_exclusive": true,
+    "secure_code_rram": [
+      "0x0",
+      "0x80000"
+    ],
+    "secure_protected_storage_rram": [
+      "0x80000",
+      "0x84000"
+    ],
+    "secure_internal_trusted_storage_rram": [
+      "0x84000",
+      "0x88000"
+    ],
+    "secure_otp_reserved_rram": [
+      "0x88000",
+      "0x8a000"
+    ],
+    "nonsecure_code_rram": [
+      "0x8a000",
+      "0x175000"
+    ],
+    "nonsecure_generic_storage_rram": [
+      "0x175000",
+      "0x17d000"
+    ],
+    "secure_sram": [
+      "0x20000000",
+      "0x20020000"
+    ],
+    "nonsecure_sram": [
+      "0x20020000",
+      "0x20040000"
+    ]
+  },
+  "samples": {
+    "tfm_hello_world": {
+      "build": {
+        "status": "PASS",
+        "sdk_sample_unmodified": true,
+        "invocation": [
+          "west",
+          "build",
+          "--sysbuild",
+          "-b",
+          "nrf54l15dk/nrf54l15/cpuapp/ns",
+          "-d",
+          "tfm_hello_world",
+          "nrf/samples/tfm/tfm_hello_world"
+        ],
+        "domain": "tfm_hello_world",
+        "flash_order": [
+          "tfm_hello_world"
+        ],
+        "flash_domains_count": 1,
+        "tfm_secure_is_nested_in_zephyr_domain": true,
+        "mcuboot": false,
+        "partition_manager": false,
+        "tfm_profile": "MINIMAL",
+        "tfm_model": "SFN",
+        "isolation_level": 1,
+        "services": {
+          "platform": true,
+          "rng": true,
+          "sha": false,
+          "protected_storage": false,
+          "internal_trusted_storage": false
+        },
+        "linked_bytes": {
+          "secure": {
+            "flash": 22096,
+            "ram": 6092
+          },
+          "nonsecure": {
+            "flash": 25928,
+            "ram": 4736
+          }
+        },
+        "veneer_linker_range": [
+          "0x480",
+          "0x4c0"
+        ],
+        "artifacts": {
+          "merged_hex": {
+            "path": "tfm_hello_world/tfm_hello_world/zephyr/tfm_merged.hex",
+            "sha256": "cf2749931982284678a0b014527489f62619b28b86dd08a5f908f76410bcf55a"
+          },
+          "secure_elf": {
+            "path": "tfm_hello_world/tfm_hello_world/tfm/bin/tfm_s.axf",
+            "sha256": "d8cc0d06deb8f7db665f59784cffd2a6c9ca42904bc23847b9a94bac496f27a7"
+          },
+          "secure_hex": {
+            "path": "tfm_hello_world/tfm_hello_world/tfm/bin/tfm_s.hex",
+            "sha256": "47efa41867130b99765294ac7a42f386eb859b9ad55266d488232b8cbbfdc6e0"
+          },
+          "nonsecure_elf": {
+            "path": "tfm_hello_world/tfm_hello_world/zephyr/zephyr.elf",
+            "sha256": "8bef016166f79f0414d97c8f874b55a0b28cf276635509d5bf09778fedc242e6"
+          },
+          "nonsecure_hex": {
+            "path": "tfm_hello_world/tfm_hello_world/zephyr/zephyr.hex",
+            "sha256": "ad89be5b42f42ead34e93f09a93e474885dcf7fb94a449563e478d6ccb561fd7"
+          }
+        },
+        "merged_hex_ranges_end_exclusive": [
+          [
+            "0x0",
+            "0x478"
+          ],
+          [
+            "0x480",
+            "0x3a5a"
+          ],
+          [
+            "0x3a60",
+            "0x5650"
+          ],
+          [
+            "0x8a000",
+            "0x8fbbc"
+          ],
+          [
+            "0x8fbc0",
+            "0x90548"
+          ]
+        ]
+      },
+      "hil": {
+        "image_readback": "PASS",
+        "boots": [
+          {
+            "target_and_boot_uart": [
+              "[NOT] Booting TF-M v2.3.1**",
+              "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***",
+              "Hello World! nrf54l15dk/nrf54l15/cpuapp/ns"
+            ],
+            "secure_banner_uart": [
+              {
+                "uart": "VCOM0/UART30",
+                "line": "[NOT] Booting TF-M v2.3.1**"
+              }
+            ],
+            "platform_read_uart": "NRF_APPLICATION_CPUC_S->CPUID: 0x00000001",
+            "ipc_timing_uart": "Approximate IPC overhead us: 317",
+            "rng_length_bytes": 32,
+            "rng_sha256": "01694347c2d75ffb273888f705ff27c18d22fd9d133ddbf8f418063374e6888e",
+            "completion_uart": "Example finished successfully!"
+          },
+          {
+            "target_and_boot_uart": [
+              "[NOT] Booting TF-M v2.3.1**",
+              "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***",
+              "Hello World! nrf54l15dk/nrf54l15/cpuapp/ns"
+            ],
+            "secure_banner_uart": [
+              {
+                "uart": "VCOM0/UART30",
+                "line": "[NOT] Booting TF-M v2.3.1**"
+              }
+            ],
+            "platform_read_uart": "NRF_APPLICATION_CPUC_S->CPUID: 0x00000001",
+            "ipc_timing_uart": "Approximate IPC overhead us: 316",
+            "rng_length_bytes": 32,
+            "rng_sha256": "195c0c714cdec409797813752ddba44a8e6c77565401297ea4d3dff249f3189a",
+            "completion_uart": "Example finished successfully!"
+          }
+        ],
+        "status": "PASS"
+      }
+    },
+    "tfm_secure_peripheral": {
+      "build": {
+        "status": "PASS",
+        "sdk_sample_unmodified": true,
+        "invocation": [
+          "west",
+          "build",
+          "--sysbuild",
+          "-b",
+          "nrf54l15dk/nrf54l15/cpuapp/ns",
+          "-d",
+          "tfm_secure_peripheral",
+          "nrf/samples/tfm/tfm_secure_peripheral"
+        ],
+        "domain": "tfm_secure_peripheral",
+        "flash_order": [
+          "tfm_secure_peripheral"
+        ],
+        "flash_domains_count": 1,
+        "tfm_secure_is_nested_in_zephyr_domain": true,
+        "mcuboot": false,
+        "partition_manager": false,
+        "tfm_profile": "NOT_SET",
+        "tfm_model": "IPC",
+        "isolation_level": 1,
+        "services": {
+          "platform": true,
+          "rng": true,
+          "sha": true,
+          "protected_storage": true,
+          "internal_trusted_storage": true
+        },
+        "linked_bytes": {
+          "secure": {
+            "flash": 81828,
+            "ram": 49828
+          },
+          "nonsecure": {
+            "flash": 26836,
+            "ram": 6000
+          }
+        },
+        "veneer_linker_range": [
+          "0x480",
+          "0x4c0"
+        ],
+        "artifacts": {
+          "merged_hex": {
+            "path": "tfm_secure_peripheral/tfm_secure_peripheral/zephyr/tfm_merged.hex",
+            "sha256": "ffcb967390419b6a87b5fe67710a76de061186be6d0c5d4f17993ed829065a4f"
+          },
+          "secure_elf": {
+            "path": "tfm_secure_peripheral/tfm_secure_peripheral/tfm/bin/tfm_s.axf",
+            "sha256": "3651c5ba5b14148413468c19cd102f7c5ffd4cdf35f30b6c44055364c64c0145"
+          },
+          "secure_hex": {
+            "path": "tfm_secure_peripheral/tfm_secure_peripheral/tfm/bin/tfm_s.hex",
+            "sha256": "0f78b0d4b32711bfc36504555028c09e0fb87fa0981f2c101790eb6eb1b775a7"
+          },
+          "nonsecure_elf": {
+            "path": "tfm_secure_peripheral/tfm_secure_peripheral/zephyr/zephyr.elf",
+            "sha256": "5061d1e5e34ad6d03a8410e52f558e0cc13ead31ed62f1dcafce79c044f3706a"
+          },
+          "nonsecure_hex": {
+            "path": "tfm_secure_peripheral/tfm_secure_peripheral/zephyr/zephyr.hex",
+            "sha256": "018f77f46b8c84ecb0e1d7fb7b36c12a6d96ad28b4c336d311f9cdcfd97d4cc4"
+          }
+        },
+        "merged_hex_ranges_end_exclusive": [
+          [
+            "0x0",
+            "0x478"
+          ],
+          [
+            "0x480",
+            "0x78c"
+          ],
+          [
+            "0x7a0",
+            "0x13fa4"
+          ],
+          [
+            "0x8a000",
+            "0x90004"
+          ],
+          [
+            "0x90010",
+            "0x908d4"
+          ]
+        ]
+      },
+      "hil": {
+        "image_readback": "PASS",
+        "rounds": {
+          "sending message": 2,
+          "processing signals": 4
+        },
+        "secure_timer_irq_rounds": 4,
+        "uart": [
+          {
+            "seconds_from_reset": 0.032,
+            "uart": "VCOM0/UART30",
+            "line": "[NOT] Booting TF-M v2.3.1**"
+          },
+          {
+            "seconds_from_reset": 0.29,
+            "uart": "VCOM1/UART20",
+            "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+          },
+          {
+            "seconds_from_reset": 0.291,
+            "uart": "VCOM1/UART20",
+            "line": "SPP: sending message: Success"
+          },
+          {
+            "seconds_from_reset": 5.203,
+            "uart": "VCOM0/UART30",
+            "line": "[INF] IRQ: TIMER count: 1"
+          },
+          {
+            "seconds_from_reset": 5.204,
+            "uart": "VCOM1/UART20",
+            "line": "SPP: processing signals: Success"
+          },
+          {
+            "seconds_from_reset": 10.159,
+            "uart": "VCOM0/UART30",
+            "line": "[INF] IRQ: TIMER count: 2"
+          },
+          {
+            "seconds_from_reset": 10.159,
+            "uart": "VCOM1/UART20",
+            "line": "SPP: processing signals: Success"
+          },
+          {
+            "seconds_from_reset": 15.156,
+            "uart": "VCOM0/UART30",
+            "line": "[INF] IRQ: TIMER count: 3"
+          },
+          {
+            "seconds_from_reset": 15.157,
+            "uart": "VCOM1/UART20",
+            "line": "SPP: processing signals: Success"
+          },
+          {
+            "seconds_from_reset": 20.124,
+            "uart": "VCOM0/UART30",
+            "line": "[INF] IRQ: TIMER count: 4"
+          },
+          {
+            "seconds_from_reset": 20.124,
+            "uart": "VCOM1/UART20",
+            "line": "SPP: processing signals: Success"
+          },
+          {
+            "seconds_from_reset": 20.3,
+            "uart": "VCOM1/UART20",
+            "line": "SPP: sending message: Success"
+          }
+        ],
+        "secure_banner_uart": [
+          {
+            "uart": "VCOM0/UART30",
+            "line": "[NOT] Booting TF-M v2.3.1**"
+          }
+        ],
+        "status": "PASS",
+        "secure_gpio_config_uart": [
+          {
+            "gpio_port": 0,
+            "pins": [
+              0,
+              1
+            ]
+          },
+          {
+            "gpio_port": 1,
+            "pins": [
+              5,
+              6,
+              13
+            ]
+          }
+        ],
+        "secure_storage_startup_uart": [
+          "Creating an empty ITS flash layout.",
+          "Creating an empty PS flash layout."
+        ],
+        "spim21_endtx": "Inferred from SDK send implementation and observed PSA success. SPI signal and pin security were not measured."
+      }
+    }
+  },
+  "fixture_restoration": {
+    "status": "PASS",
+    "compared_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x14000"
+      ],
+      [
+        "0x80000",
+        "0x91000"
+      ],
+      [
+        "0x174000",
+        "0x17d000"
+      ]
+    ],
+    "compared_bytes": 188416,
+    "restored_sector_ranges_end_exclusive": [
+      [
+        "0x0",
+        "0x1000"
+      ],
+      [
+        "0x1000",
+        "0x2000"
+      ],
+      [
+        "0x2000",
+        "0x3000"
+      ],
+      [
+        "0x3000",
+        "0x4000"
+      ],
+      [
+        "0x4000",
+        "0x5000"
+      ],
+      [
+        "0x5000",
+        "0x6000"
+      ],
+      [
+        "0x6000",
+        "0x7000"
+      ],
+      [
+        "0x7000",
+        "0x8000"
+      ],
+      [
+        "0x8000",
+        "0x9000"
+      ],
+      [
+        "0x9000",
+        "0xa000"
+      ],
+      [
+        "0xa000",
+        "0xb000"
+      ],
+      [
+        "0xb000",
+        "0xc000"
+      ],
+      [
+        "0xc000",
+        "0xd000"
+      ],
+      [
+        "0xd000",
+        "0xe000"
+      ],
+      [
+        "0xe000",
+        "0xf000"
+      ],
+      [
+        "0xf000",
+        "0x10000"
+      ],
+      [
+        "0x10000",
+        "0x11000"
+      ],
+      [
+        "0x11000",
+        "0x12000"
+      ],
+      [
+        "0x12000",
+        "0x13000"
+      ],
+      [
+        "0x13000",
+        "0x14000"
+      ],
+      [
+        "0x80000",
+        "0x81000"
+      ],
+      [
+        "0x81000",
+        "0x82000"
+      ],
+      [
+        "0x85000",
+        "0x86000"
+      ],
+      [
+        "0x88000",
+        "0x89000"
+      ],
+      [
+        "0x89000",
+        "0x8a000"
+      ],
+      [
+        "0x8a000",
+        "0x8b000"
+      ],
+      [
+        "0x8b000",
+        "0x8c000"
+      ],
+      [
+        "0x8c000",
+        "0x8d000"
+      ],
+      [
+        "0x8d000",
+        "0x8e000"
+      ],
+      [
+        "0x8e000",
+        "0x8f000"
+      ],
+      [
+        "0x8f000",
+        "0x90000"
+      ],
+      [
+        "0x90000",
+        "0x91000"
+      ]
+    ],
+    "before_sha256": "2780162c41765838d6a55b93cf70c69a9dd7846f6fd1a43c5f2ce5a8c700097e",
+    "after_sha256": "2780162c41765838d6a55b93cf70c69a9dd7846f6fd1a43c5f2ce5a8c700097e",
+    "byte_for_byte_match": true,
+    "previous_m34_firmware_and_eeprom_uart": [
+      "M34 PASS READY",
+      "M34 EEPROM_STORED_LENGTH 1036",
+      "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+      "M34 END",
+      "M34 PASS EEPROM_FRAME_VALID",
+      "M34 PASS EEPROM_PRESERVED",
+      "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+      "M34 END"
+    ],
+    "bond_check": "The prior image reported one stored bond. Active BLE reconnection was not exercised in this run."
+  },
+  "attempts": [
+    {
+      "phase": "preflight backup",
+      "result": "STOPPED_BEFORE_WRITE",
+      "first_issue": "Full RRAM backup did not complete within the preflight window.",
+      "adjustment": "Read aligned words for bounded ranges covering both HEX images, all TF-M storage partitions and prior M34 settings."
+    },
+    {
+      "phase": "preflight UART",
+      "result": "FAIL_BEFORE_WRITE",
+      "first_issue": "Prior M34 signed image READY response missing within the initial reset window.",
+      "adjustment": "Verified the running M34 image on UART20, then retried READY and EEPROM VERIFY after reset."
+    },
+    {
+      "phase": "flash loader",
+      "result": "FAIL",
+      "first_issue": "FlashFailure: target was not halted as expected after calling flash algorithm routine (IPSR=3)",
+      "adjustment": "Used SYSRESETREQ with core halted and IPSR=0 before sector programming, with smart flash disabled.",
+      "monitored_rram_changed_sectors": 0
+    },
+    {
+      "phase": "Hello World UART oracle",
+      "result": "HOST_ASSERTION_FAILED",
+      "first_issue": "Host parser expected an FICR flash line. The stock DK sample printed an allowed Secure CPUC CPUID read and completion.",
+      "adjustment": "Restored the original sectors, matched the nRF54L15 CPUC branch in the SDK source, then retried the same HEX."
+    },
+    {
+      "phase": "stock samples and fixture restoration",
+      "result": "PASS"
+    }
+  ],
+  "gpio_ownership_discrepancy": {
+    "sdk_nrf_gpio1_pin_mask_secure": "0x00002060",
+    "secure_gpio_p1_from_uart": [
+      5,
+      6,
+      13
+    ],
+    "spim21_p1_from_secure_source": {
+      "mosi": 11,
+      "sck": 12
+    },
+    "status": "PAD_OWNERSHIP_AND_EXTERNAL_SIGNAL_NOT_VERIFIED"
+  },
+  "not_run": [
+    "Physical Button 0 / GPIOTE20 interrupt",
+    "SPIM21 external waveforms, GPIO pad access tests and UART20 RX/flow control in the stock sample",
+    "Application-specific PSA rejection, controlled nonsecure fault and recovery",
+    "Arduino/NU54VDK profiles, TF-M key provisioning or KMU migration, signed update or storage migration"
+  ]
+}

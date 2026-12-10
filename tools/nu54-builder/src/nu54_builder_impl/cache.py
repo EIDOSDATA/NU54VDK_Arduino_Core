@@ -21,6 +21,9 @@ from .common import (
     DEFAULT_BUILD_CACHE_MAX_ENTRIES,
     DEFAULT_PROFILE,
     NCS_VERSION,
+    TFM_NCS_VERSION,
+    TFM_PROFILE,
+    SIGNED_UPDATE_PROFILES,
     atomic_write_json,
     canonical_path,
     exact_git_revision,
@@ -38,6 +41,7 @@ from .configuration import (
     load_configuration_profile,
     resolve_library_features,
     resolve_profile_signing_key,
+    signed_update_security_counter,
 )
 from .environment import compiler_version, tool_environment
 from .locking import build_lock, operating_system_lock
@@ -97,6 +101,10 @@ def cache_input_manifest(
         if profile_path.is_file()
         else None
     )
+    if (profile_id == TFM_PROFILE or profile_id in SIGNED_UPDATE_PROFILES) and (
+        sdk_lock is None or sdk_lock["ncs"]["tag"] != TFM_NCS_VERSION
+    ):
+        raise AdapterError("[NU54:E_PROFILE_TARGET] TF-M /ns 구성을 사용하려면 고정 NCS v3.4.2가 필요합니다.")
     features = resolve_library_features(platform_root, profile, selected_library_names) if profile is not None else []
     signing_key = (
         resolve_profile_signing_key(platform_root, profile)
@@ -178,6 +186,8 @@ def cache_input_manifest(
             },
             "selected_features": [{"id": item["id"], "manifest": optional_file_sha256(item["path"]), "conf": [optional_file_sha256(declared_path(item["root"], value, "E_FEATURE_PATH")) for value in item["active_conf"]], "overlays": [optional_file_sha256(declared_path(item["root"], value, "E_FEATURE_PATH")) for value in item["active_overlays"]]} for item in features],
         }
+        if profile_id in SIGNED_UPDATE_PROFILES:
+            manifest["configuration"]["profile"]["security_counter"] = signed_update_security_counter()
         if profile["capability_mode"] == "resolved":
             if (capability_resolution is None) != (capability_probe is None):
                 raise AdapterError(

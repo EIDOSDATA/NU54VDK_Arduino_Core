@@ -17,6 +17,8 @@ from .artifacts import (
     collect_resource_audit,
     publish_artifact_generation,
     validate_linked_code_partition,
+    validate_sysbuild_domains,
+    validate_tfm_image,
 )
 from .capabilities import (
     load_capability_declaration,
@@ -41,6 +43,8 @@ from .common import (
     CACHE_SCHEMA_VERSION,
     DEFAULT_PROFILE,
     NCS_VERSION,
+    TFM_PROFILE,
+    SIGNED_UPDATE_PROFILES,
     SESSION_CONTEXT_SCHEMA_VERSION,
     atomic_write_bytes,
     atomic_write_bytes_if_changed,
@@ -85,6 +89,8 @@ from .source_graph import (
     write_source_manifest,
 )
 from .sdk_patch_support import applied_sdk_patches, patch_environment
+from . import signed_update
+from .signed_update_layout import region_overlay
 
 
 def run_patched_progress_command(
@@ -124,9 +130,10 @@ def configure_command(
     build_platform = platform_build_root(paths)
     if build_platform != paths['platform_root']:
         board_root = build_platform / 'board_package' / 'NU54DK_Zephyr_DTS'
+    profile_id = getattr(args, "profile", DEFAULT_PROFILE)
     profile = load_configuration_profile(
         paths["platform_root"],
-        getattr(args, "profile", DEFAULT_PROFILE),
+        profile_id,
         fqbn=args.fqbn,
         zephyr_board=args.board,
     )
@@ -150,7 +157,6 @@ def configure_command(
             "--",
             "-UCONFIG_*",
             f"-DBOARD_ROOT={board_root.as_posix()}",
-            f"-DEXTRA_ZEPHYR_MODULES={build_platform.as_posix()}",
             "-DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
             f"-DUSER_CACHE_DIR={(build_cache_root() / 'zephyr-user-cache').as_posix()}",
         ]
@@ -167,7 +173,13 @@ def configure_command(
     overlay = paths["app"] / "app.overlay"
     if overlay.is_file():
         command.append(f"-DDTC_OVERLAY_FILE={overlay.as_posix()}")
-    if profile["sysbuild"]:
+    transport = SIGNED_UPDATE_PROFILES.get(profile_id)
+    if transport is not None:
+        key = resolve_profile_signing_key(paths["platform_root"], profile)
+        command.extend(signed_update.configure(paths["app"], build_platform, transport, key, tools))
+    else:
+        command.append(f"-DEXTRA_ZEPHYR_MODULES={build_platform.as_posix()}")
+    if transport is None and profile.get("signing_key_env") is not None:
         command.append(
             f"-DSB_EXTRA_CONF_FILE={(paths['app'] / 'sysbuild' / 'signing-key.conf').as_posix()}"
         )
@@ -215,6 +227,10 @@ def materialize_application(
     )
     features = resolve_library_features(platform_root, profile, selected_library_names)
     base_config = (template / "prj.conf").read_text(encoding="utf-8").rstrip() + "\n"
+    signed = profile["id"] in SIGNED_UPDATE_PROFILES
+    if signed:
+        support = signed_update.support_path(platform_root)
+        base_config += "\n" + (support / "prj.conf").read_text(encoding="utf-8")
     base_config += "\n# Selected profile: " + profile["id"] + "\n" + profile["conf_path"].read_text(encoding="utf-8").rstrip() + "\n"
     if capability_resolution is not None:
         if profile["capability_mode"] != "resolved":
@@ -248,7 +264,11 @@ def materialize_application(
     atomic_write_text(app_root / "prj.conf", base_config)
 
     generated_overlay = app_root / "app.overlay"
-    base_overlay = (template / "app.overlay").read_text(encoding="utf-8").rstrip() + "\n"
+    base_overlay = ""
+    if signed:
+        base_overlay = region_overlay()
+    elif profile["id"] != TFM_PROFILE:
+        base_overlay = (template / "app.overlay").read_text(encoding="utf-8").rstrip() + "\n"
     base_overlay += "\n/** @brief 선택한 구성 profile의 overlay입니다. */\n" + profile["overlay_path"].read_text(encoding="utf-8").rstrip() + "\n"
     if capability_resolution is not None:
         generated = capability_resolution["generated"]
@@ -286,12 +306,13 @@ def materialize_application(
         for source in profile["sysbuild_paths"]:
             relative = source.relative_to(profile["root"])
             atomic_write_bytes_if_changed(app_root / relative, source.read_bytes())
-        signing_conf = app_root / "sysbuild" / "signing-key.conf"
-        atomic_write_text(
-            signing_conf,
-            "# Build Adapter가 저장소 외부 private key를 현재 cache에만 연결합니다.\n"
-            f'SB_CONFIG_BOOT_SIGNATURE_KEY_FILE="{signing_key.as_posix()}"\n',
-        )
+        if signing_key is not None and not signed:
+            signing_conf = app_root / "sysbuild" / "signing-key.conf"
+            atomic_write_text(
+                signing_conf,
+                "# Build Adapter가 저장소 외부 private key를 현재 cache에만 연결합니다.\n"
+                f'SB_CONFIG_BOOT_SIGNATURE_KEY_FILE="{signing_key.as_posix()}"\n',
+            )
 
 
 ## @brief 최종 Kconfig가 resolved capability의 필수 enable/disable과 같은지 검증합니다.
@@ -880,6 +901,22 @@ def link(args: argparse.Namespace) -> None:
                 memory_layout = validate_linked_code_partition(
                     zephyr_output, loaderless=not profile["sysbuild"]
                 )
+                transport = SIGNED_UPDATE_PROFILES.get(profile["id"])
+                if transport is not None:
+                    boot_build, app_build = validate_sysbuild_domains(paths["zephyr_build"])
+                    if app_build != zephyr_output.parent:
+                        raise AdapterError("[NU54:E_M36_CONFIG] Unexpected Non-secure application domain")
+                    boot = boot_build / "zephyr"
+                    signed_update.validate_configuration(zephyr_output, boot, transport, memory_layout)
+                    key = resolve_profile_signing_key(paths["platform_root"], profile)
+                    signed_artifacts = signed_update.assemble(
+                        zephyr_output, boot, paths["app"], key, tools,
+                        security_counter=current_input["configuration"]["profile"]["security_counter"],
+                    )
+                elif profile["id"] == TFM_PROFILE:
+                    if validate_sysbuild_domains(paths["zephyr_build"], tfm=True) != (zephyr_output.parent,):
+                        raise AdapterError("[NU54:E_TFM_CONFIG] TF-M flash domain이 Arduino app과 다릅니다.")
+                    validate_tfm_image(zephyr_output, memory_layout)
                 resource_audit = collect_resource_audit(
                     zephyr_output,
                     tools["size"],
@@ -904,7 +941,19 @@ def link(args: argparse.Namespace) -> None:
             build_seconds = time.perf_counter() - build_started
             try:
                 ccache_after = read_ccache_stats(tools)
-                if profile["sysbuild"]:
+                if transport is not None:
+                    artifacts = signed_artifacts
+                elif profile["id"] == TFM_PROFILE:
+                    artifacts = {
+                        "elf": zephyr_output / "zephyr.elf",
+                        "hex": zephyr_output / "tfm_merged.hex",
+                        "bin": zephyr_output / "zephyr.bin",
+                        "map": zephyr_output / "zephyr.map",
+                        "secure.elf": zephyr_output.parent / "tfm" / "bin" / "tfm_s.axf",
+                        "secure.hex": zephyr_output.parent / "tfm" / "bin" / "tfm_s.hex",
+                        "nonsecure.hex": zephyr_output / "zephyr.hex",
+                    }
+                elif profile["sysbuild"]:
                     artifacts = {
                         "elf": zephyr_output / "zephyr.elf",
                         "hex": zephyr_output / "zephyr.signed.hex",

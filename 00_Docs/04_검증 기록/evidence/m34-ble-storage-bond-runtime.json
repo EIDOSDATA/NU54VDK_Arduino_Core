@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "M34 NCS 3.4.2 ble application Settings/ZMS data and BLE bonding coexistence",
+  "recorded_at_utc": "2026-12-05T13:46:06.014726+00:00",
+  "physical_required_count": 1,
+  "physical_pass_count": 1,
+  "tested_firmware_source": "e5397f60191b918b15cd70110dc468bd0e54fe0a",
+  "firmware_sketch": "tests/hil/nu54dk/m34_ble_storage_bond/m34_ble_storage_bond.ino",
+  "central_source": "tests/hil/nu54dk/m34_ble_storage_central.swift",
+  "target": {
+    "physical_board": "Nordic nRF54L15 DK",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+    "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "sdk": {
+    "ncs": "3.4.2",
+    "zephyr": "4.4.2",
+    "revisions": {
+      "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+    },
+    "toolchain_id": "fa36dcc52a"
+  },
+  "host": {
+    "role": "Core Bluetooth central and USB/UART observer",
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z"
+  },
+  "image": {
+    "hex_sha256": "2811e5c40df26e2fbe451a5f30b7c99035dc82c5dbe32e9616951f200e8d5572",
+    "elf_sha256": "b2914feca42355ec2cdb0d08aa3cfcc33368046342a595fdffb060d769136d32"
+  },
+  "upload": {
+    "backend": "J-Link-via-pyOCD",
+    "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+    "programmed_bytes": 393216,
+    "erased_sectors": 96,
+    "status": "PASS",
+    "auto_unlock": false,
+    "sector_programming": true
+  },
+  "generated": {
+    "features": [
+      "nucode.ble.nus",
+      "nucode.ble.security",
+      "nucode.board"
+    ],
+    "kconfig": [
+      "CONFIG_BT=y",
+      "CONFIG_BT_SETTINGS=y",
+      "CONFIG_BT_SMP=y",
+      "CONFIG_BT_BONDABLE=y",
+      "CONFIG_BT_MAX_PAIRED=4",
+      "CONFIG_SETTINGS=y",
+      "CONFIG_SETTINGS_ZMS=y",
+      "CONFIG_ZMS=y",
+      "# CONFIG_SETTINGS_ZMS_FORCE_MOUNT is not set"
+    ],
+    "config_sha256": "40f156d65336271e6842f879b2a94013a5e15b10c7dbbdfffc2c0b5f53a81b14",
+    "dts_sha256": "933cf374bad266a01329163c49ce2bcdfb3957dcadd88b76df9c913fdd9b7d61",
+    "settings_partition": {
+      "start": "0x174000",
+      "end_exclusive": "0x17d000"
+    },
+    "hex_ranges": [
+      {
+        "start": "0x0",
+        "end_exclusive": "0x47c"
+      },
+      {
+        "start": "0x480",
+        "end_exclusive": "0x56458"
+      },
+      {
+        "start": "0x56460",
+        "end_exclusive": "0x5f244"
+      }
+    ]
+  },
+  "fixture": {
+    "usb_before": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "baud": 115200,
+    "framing": "8N1",
+    "line_ending": "LF",
+    "dtr": true,
+    "preflight_ready_uart": [
+      "M34 PASS READY",
+      "M34 BONDS 0",
+      "M34 END"
+    ],
+    "application_key": "nucode/hil.m34-ble-storage.value",
+    "application_value_length": 32,
+    "application_value_sha256": "74ec93f03123a1cf84d71fd97b05460da2d32137b852e8bc22f250415ba99912",
+    "gatt_uuid": "e0aa5a9b-f412-41a5-8e71-6b34a4497202",
+    "gatt_permission": "BT_GATT_PERM_READ_ENCRYPT",
+    "security_policy": "L2 minimum, bonding enabled, Just Works only during initial pairing"
+  },
+  "power_cycle": {
+    "usb_offline_utc": "2026-12-05T13:45:52.644471+00:00",
+    "usb_reconnected_utc": "2026-12-05T13:46:02.270189+00:00",
+    "usb_offline_seconds_observed": 9.63,
+    "same_probe": true,
+    "after_usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "reflashed_or_reset_by_host": false,
+    "operator_confirmed_all_power_removed": true
+  },
+  "result": {
+    "write_read_before_power": "PASS",
+    "data_after_power": "PASS",
+    "bond_after_power_without_new_pairing": "PASS",
+    "read_rejected_after_delete": "PASS",
+    "bond_after_app_delete_without_new_pairing": "PASS",
+    "test_bond_left_intact": true,
+    "baseline_bond_count": 0,
+    "before_power": {
+      "started_utc": "2026-12-05T13:43:51.029229+00:00",
+      "completed_utc": "2026-12-05T13:43:57.055997+00:00",
+      "uart": [
+        "M34 PASS APP_ABSENT_BEFORE_WRITE",
+        "M34 PASS APP_WRITE",
+        "M34 PASS APP_READ_BEFORE_POWER",
+        "M34 PASS ADVERTISE_FOR_PAIRING",
+        "M34 END"
+      ],
+      "first_link": {
+        "uart": [
+          "M34 PASS LINK_CONNECTED",
+          "M34 PASS NEW_PAIRING",
+          "M34 LINK PAIRED level=2 bonds=1",
+          "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+          "M34 PASS LINK_DISCONNECTED"
+        ],
+        "mac": [
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS DISCONNECTED"
+        ],
+        "mac_exit_code": 0,
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "att_retries": 0,
+        "encrypted_gatt_marker": "m34-link-ok",
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "security_level": 2,
+        "bond_count": 1,
+        "new_pairing_events": 1
+      }
+    },
+    "after_power": {
+      "started_utc": "2026-12-05T13:44:08.083769+00:00",
+      "ready_uart": [
+        "M34 PASS READY",
+        "M34 BONDS 1",
+        "M34 END"
+      ],
+      "read_uart": [
+        "M34 PASS FRESH_BOOT",
+        "M34 PASS APP_READ_AFTER_POWER",
+        "M34 PASS ADVERTISE_FOR_RESTORE",
+        "M34 END"
+      ],
+      "restored_link": {
+        "uart": [
+          "M34 PASS LINK_CONNECTED",
+          "M34 PASS RESTORED_CANDIDATE",
+          "M34 LINK RESTORED level=2 bonds=1",
+          "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+          "M34 PASS LINK_DISCONNECTED"
+        ],
+        "mac": [
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS DISCONNECTED"
+        ],
+        "mac_exit_code": 0,
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "att_retries": 0,
+        "encrypted_gatt_marker": "m34-link-ok",
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "security_level": 2,
+        "bond_count": 1,
+        "new_pairing_events": 0
+      },
+      "delete_uart": [
+        "M34 PASS APP_BEFORE_DELETE",
+        "M34 PASS APP_DELETE",
+        "M34 PASS APP_DELETED_READ_REJECTED",
+        "M34 END"
+      ],
+      "again_uart": [
+        "M34 PASS ADVERTISE_AFTER_DELETE",
+        "M34 END"
+      ],
+      "after_delete_link": {
+        "uart": [
+          "M34 PASS LINK_CONNECTED",
+          "M34 PASS RESTORED_CANDIDATE",
+          "M34 LINK RESTORED_AFTER_DELETE level=2 bonds=1",
+          "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+          "M34 PASS LINK_DISCONNECTED"
+        ],
+        "mac": [
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS DISCONNECTED"
+        ],
+        "mac_exit_code": 0,
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "att_retries": 0,
+        "encrypted_gatt_marker": "m34-link-ok",
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "security_level": 2,
+        "bond_count": 1,
+        "new_pairing_events": 0
+      },
+      "stop_uart": [
+        "M34 PASS STOP",
+        "M34 END"
+      ],
+      "completed_utc": "2026-12-05T13:46:06.014726+00:00"
+    }
+  },
+  "host_checks": {
+    "m21_ble_security_contract": 23,
+    "m30_ble_bond_hil_contract": 8,
+    "ac03_storage_contract": 6
+  },
+  "prior_attempts": [
+    {
+      "stage": "Arduino HIL compile",
+      "result": "FAIL",
+      "first_error": "reference to 'Error' is ambiguous",
+      "resolution": "Qualify the board storage error type in the test sketch. Rebuild PASS."
+    },
+    {
+      "stage": "Core Bluetooth permission preflight",
+      "result": "TIMEOUT",
+      "first_error": "Bluetooth state timeout",
+      "resolution": "The operator allowed macOS Bluetooth access for the host tool before pairing."
+    }
+  ]
+}

@@ -16,7 +16,7 @@ Build Adapter는 Arduino의 전처리·library discovery lifecycle을 보존하�
 본문의 기본 계약은 stable v0.5.0이며 §4.1·§4.2의 확장을 포함한다.
 패키지별 상태와 설치 방법은 [릴리스 문서](../05_릴리스/README.md)에서 확인한다.
 
-공개 v0.6.0 빌더는 NCS 3.4.0을 사용한다. 개발 소스와 공개 RC1은 NCS 3.4.2에서 기존 레시피, 프로필, 캐시와 패키지를 검증한다. 두 지원 보드의 FQBN은 같고, Nordic DK는 전용 온보드 J-Link 업로드 옵션을 사용한다. [고정 환경과 검증 계획](../TODO_v0.7.0.md)
+공개 v0.6.0 빌더는 NCS 3.4.0을 사용한다. 공개 v0.7.0과 v0.8.0 배포 후보는 NCS 3.4.2를 사용한다. 두 지원 보드의 FQBN은 같고, Nordic DK는 전용 온보드 J-Link 업로드 옵션을 사용한다. [고정 환경과 검증 계획](../TODO_v0.7.0.md)
 
 - `platform.txt`
 - `tools/nu54-builder/nu54-builder.cmd`
@@ -257,14 +257,7 @@ v0.3.0 RC3에서 도입해 v0.5.0에서도 유지하는 기본 메모리 계약�
 maximum size `729088` byte를 선택한다. 기본 loaderless 단일 image profile과 구분하며,
 image·layout·서명 정책을 식별하는 별도 manifest·cache·upload 검증을 적용한다.
 
-`v0.8.0` M36은 M30에서 확정한 최소 계약을 여러 layout·update transport로 확장하고
-hardening하는 후속 계획이다. 검증된 memory-layout 선택과 sysbuild/multi-image 경로를
-제공하려면 cache·package identity, 산출물 검증과 upload 계약도 함께 확장해야 한다.
-M30은 W01~W08 8/8·test ID 10/10과 실제 전원 차단 12/12를 완료했고 M36은 미착수다.
-`v0.5.0`의 기본 loaderless layout은 유지한다. 완료 근거와 후속 경계는
-[161번 기록](<../04_검증 기록/161_M30_W08_실제_전원_HIL과_M30_완료.md>)과
-[v0.5.0 착수 계획](../TODO_v0.5.0.md)과
-[문서 전면검토·개선 마일스톤](<../01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md>)을 따른다.
+v0.8.0은 Nordic DK 개발용 `tfm_dfu_ble`, `tfm_dfu_uart`, `tfm_dfu_spi_nor`를 별도 Feature set으로 제공한다. sysbuild가 MCUboot와 TF-M Secure·Non-secure 결합 이미지를 만든다. 빌더와 업로더는 프로필에 맞는 타깃, 서명과 산출물을 검사한다. [구성별 레이아웃과 실기](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>) · [정식판 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
 
 ## 5. 경로와 상태
 

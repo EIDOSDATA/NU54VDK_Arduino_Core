@@ -17,6 +17,10 @@ from .common import (
     FEATURE_SCHEMA_VERSION,
     NCS_VERSION,
     PROFILE_SCHEMA_VERSION,
+    TFM_BOARD,
+    TFM_NCS_VERSION,
+    TFM_PROFILE,
+    SIGNED_UPDATE_PROFILES,
     canonical_path,
     is_within,
     strict_json_object,
@@ -101,11 +105,15 @@ def load_configuration_profile(
         )
     fqbn_parts = fqbn.split(":") if isinstance(fqbn, str) else []
     fqbn_board = ":".join(fqbn_parts[:3]) if len(fqbn_parts) >= 3 else ""
+    signed_update = profile_id in SIGNED_UPDATE_PROFILES
+    tfm = profile_id == TFM_PROFILE or signed_update
+    expected_ncs = TFM_NCS_VERSION if tfm else NCS_VERSION
     if (
-        document.get("id") != profile_id
+        (tfm and zephyr_board != TFM_BOARD)
+        or document.get("id") != profile_id
         or document.get("board") != fqbn_board
         or document.get("zephyr_board") != zephyr_board
-        or document.get("ncs_version") != NCS_VERSION
+        or document.get("ncs_version") != expected_ncs
     ):
         raise AdapterError("[NU54:E_PROFILE_TARGET] profile target 계약이 현재 build와 다릅니다.")
     for field in ("features", "conflicts", "requires_hil"):
@@ -120,7 +128,15 @@ def load_configuration_profile(
     signing_key_env = document["signing_key_env"]
     if signing_key_env is not None and not isinstance(signing_key_env, str):
         raise AdapterError("[NU54:E_PROFILE_SCHEMA] signing_key_env는 문자열 또는 null이어야 합니다.")
-    if document["sysbuild"]:
+    if tfm:
+        if (
+            not document["sysbuild"]
+            or document["sysbuild_files"] != ["sysbuild.conf"]
+            or signing_key_env != ("NUCODE_DFU_SIGNING_KEY" if signed_update else None)
+            or document["capability_mode"] != "compatibility"
+        ):
+            raise AdapterError("[NU54:E_PROFILE_SCHEMA] TF-M /ns sysbuild 계약이 올바르지 않습니다.")
+    elif document["sysbuild"]:
         if (
             not document["sysbuild_files"]
             or "sysbuild.conf" not in document["sysbuild_files"]
@@ -130,6 +146,8 @@ def load_configuration_profile(
             raise AdapterError("[NU54:E_PROFILE_SCHEMA] sysbuild profile의 파일·서명 키 환경 계약이 없습니다.")
     elif document["sysbuild_files"] or signing_key_env is not None:
         raise AdapterError("[NU54:E_PROFILE_SCHEMA] loaderless profile에 sysbuild 입력이 선언되었습니다.")
+    if signed_update:
+        root = platform_root / "variants" / "nu54dk" / "signed_update"
     conf = declared_path(root, document["conf"], "E_PROFILE_PATH")
     overlay = declared_path(root, document["overlay"], "E_PROFILE_PATH")
     if not conf.is_file() or not overlay.is_file():
@@ -154,9 +172,9 @@ def load_configuration_profile(
 def resolve_profile_signing_key(
     platform_root: Path, profile: dict[str, Any]
 ) -> Path | None:
-    if not profile["sysbuild"]:
-        return None
     variable = profile["signing_key_env"]
+    if variable is None:
+        return None
     value = os.environ.get(variable, "").strip()
     if not value:
         raise AdapterError(
@@ -174,6 +192,16 @@ def resolve_profile_signing_key(
     if "-----BEGIN " not in header or "PRIVATE KEY-----" not in header:
         raise AdapterError("[NU54:E_DFU_SIGNING_KEY] private key PEM header가 올바르지 않습니다.")
     return key
+
+
+## @brief TF-M 서명 이미지의 MCUboot 보안 카운터를 반환합니다.
+def signed_update_security_counter() -> int:
+    value = os.environ.get("NUCODE_DFU_SECURITY_COUNTER", "1")
+    if re.fullmatch(r"[0-9]{1,10}", value) is None or int(value) > 0xFFFFFFFF:
+        raise AdapterError(
+            "[NU54:E_DFU_SECURITY_COUNTER] NUCODE_DFU_SECURITY_COUNTER에는 0~4294967295의 십진수를 지정하십시오."
+        )
+    return int(value)
 
 
 ## @brief bundled library의 선언형 feature manifest만 allowlist로 읽습니다.

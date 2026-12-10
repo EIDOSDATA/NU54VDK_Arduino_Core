@@ -33,12 +33,12 @@ class Rc2ExampleGuidanceTest(unittest.TestCase):
     """! @brief 현행 예제 설정 안내의 단일 원본과 drift 거부를 검사합니다. """
 
     def test_all_public_examples_have_valid_metadata_and_generated_guidance(self) -> None:
-        """! @brief 공개 예제 204개가 metadata와 byte 일치하는 안내를 갖습니다. """
+        """! @brief 공개 예제가 metadata와 바이트 단위로 일치하는 안내를 갖습니다. """
 
         examples = GUIDANCE.public_examples(ROOT)
         metadata = GUIDANCE.load_metadata(ROOT / "libraries" / "example-metadata.json")
-        self.assertEqual(len(examples), 204)
-        self.assertEqual(metadata["example_count"], 204)
+        self.assertIn("NUCODE_Crypto/VolatileHmac", examples)
+        self.assertEqual(metadata["example_count"], len(examples))
         self.assertEqual(GUIDANCE.validate_metadata(metadata, examples, ROOT), [])
         self.assertEqual(GUIDANCE.synchronize(write=False, root=ROOT), [])
 
@@ -72,11 +72,11 @@ class Rc2ExampleGuidanceTest(unittest.TestCase):
         )
 
     def test_all_examples_have_seven_fields_and_traceability(self) -> None:
-        """! @brief 204개 모두가 W05 사용자 안내·원본·수명주기 판정을 가집니다. """
+        """! @brief 모든 예제에 사용자 안내·원본·수명주기 판정이 있습니다. """
 
         metadata = GUIDANCE.load_metadata(ROOT / "libraries" / "example-metadata.json")
         records = metadata["examples"]
-        self.assertEqual(len(records), 204)
+        self.assertEqual(set(records), set(GUIDANCE.public_examples(ROOT)))
         for identity, record in records.items():
             for field in GUIDANCE.GUIDANCE_FIELDS:
                 self.assertIn(field, record, f"{identity}: {field}")
@@ -89,14 +89,16 @@ class Rc2ExampleGuidanceTest(unittest.TestCase):
             self.assertIsNone(record["source_traceability"]["upstream_path"])
 
     def test_three_tier_guide_has_exact_denominators(self) -> None:
-        """! @brief 사용자 안내가 12개 입구·29개 Recipe·204개 Reference를 보존합니다. """
+        """! @brief 사용자 안내가 시작 시나리오·기능군·예제 전체를 표시합니다. """
 
         metadata = GUIDANCE.load_metadata(ROOT / "libraries" / "example-metadata.json")
+        records = metadata["examples"]
+        groups = {record["recipe_group"] for record in records.values()}
         guide = GUIDANCE.render_example_guide(metadata, ROOT)
-        self.assertEqual(guide.count("\n### "), 12 + 29)
+        self.assertEqual(guide.count("\n### "), 12 + len(groups))
         self.assertIn("## Start Here — 12개 사용 시나리오", guide)
-        self.assertIn("## Functional Recipe — 29개 기능군", guide)
-        self.assertIn("## Reference — 전체 204개", guide)
+        self.assertIn(f"## Functional Recipe — {len(groups)}개 기능군", guide)
+        self.assertIn(f"## Reference — 전체 {len(records)}개", guide)
         self.assertEqual(
             (ROOT / "libraries" / "EXAMPLES.md").read_text(encoding="utf-8"),
             guide,

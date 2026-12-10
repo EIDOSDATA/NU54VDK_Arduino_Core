@@ -1,0 +1,1245 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-05T16:26:04.961060+00:00",
+  "status": "CLOSED",
+  "all_physical_acceptance_criteria_pass": true,
+  "closeout_source": "13791cdb89ecdbb5fcb6cb48bb1604e324b51d3b",
+  "scope": "M34 closeout for NCS 3.4.2 and the owner-approved single Nordic nRF54L15 DK physical fixture",
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z"
+  },
+  "sdk": {
+    "ncs": "3.4.2",
+    "nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "toolchain": "fa36dcc52a",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "ide": {
+    "version": "2.3.11",
+    "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+    "platform_location": "development checkout under the session sketchbook",
+    "board": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_menu": [
+      "Standard peripherals",
+      "Adaptive capabilities (experimental)",
+      "BLE NUS",
+      "Secure BLE DFU (MCUboot)"
+    ],
+    "probe_menu": [
+      "CMSIS-DAP - one probe auto (multiple: CLI UID)",
+      "Nordic DK onboard J-Link (exact serial)"
+    ],
+    "file_examples": [
+      "EEPROMPersistence",
+      "LittleFSPersistence",
+      "VolatileHmac",
+      "SettingsStorage"
+    ]
+  },
+  "board_mappings": {
+    "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+    "rows": [
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "standard",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "standard",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "adaptive",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "adaptive",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "ble",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "ble",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=secure_ble_dfu,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "secure_ble_dfu",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=secure_ble_dfu,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "secure_ble_dfu",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=fabric,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "fabric",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=fabric,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "fabric",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=ble_audio_io,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "ble_audio_io",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=ble_audio_io,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "ble_audio_io",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "radio_ieee802154",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "radio_ieee802154",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "radio_esb",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "radio_esb",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_mesh,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "coexistence_ble_mesh",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_mesh,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "coexistence_ble_mesh",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "coexistence_ble_154",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "coexistence_ble_154",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "coexistence_ble_esb",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "coexistence_ble_esb",
+        "upload_tool": "nu54_pyocd"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=external_coexistence,upload_probe=dk_jlink",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "external_coexistence",
+        "upload_tool": "nu54_dk_jlink"
+      },
+      {
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=external_coexistence,upload_probe=pyocd",
+        "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "profile": "external_coexistence",
+        "upload_tool": "nu54_pyocd"
+      }
+    ]
+  },
+  "representative_profile_builds": [
+    {
+      "name": "profile-standard-dk_jlink",
+      "profile": "standard",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "status": "PASS",
+      "hex_sha256": "057b9ede92c5ed2e533315a98684df0a0dbfdca73658aba729870eb7ccf407f3",
+      "source": "78b84ecf404e1fc5c149158b62349ffcd462f01a"
+    },
+    {
+      "name": "profile-standard-pyocd",
+      "profile": "standard",
+      "upload_probe": "pyocd",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=pyocd",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "status": "PASS",
+      "hex_sha256": "057b9ede92c5ed2e533315a98684df0a0dbfdca73658aba729870eb7ccf407f3",
+      "source": "78b84ecf404e1fc5c149158b62349ffcd462f01a"
+    },
+    {
+      "name": "profile-adaptive-dk_jlink",
+      "profile": "adaptive",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "status": "PASS",
+      "hex_sha256": "bd1db5ad9ccd8b125f3b4a3b0da8e1b7ac3554e2a013d95a623f56a7e4e7ca79",
+      "source": "78b84ecf404e1fc5c149158b62349ffcd462f01a"
+    },
+    {
+      "name": "profile-adaptive-pyocd",
+      "profile": "adaptive",
+      "upload_probe": "pyocd",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=pyocd",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "status": "PASS",
+      "hex_sha256": "bd1db5ad9ccd8b125f3b4a3b0da8e1b7ac3554e2a013d95a623f56a7e4e7ca79",
+      "source": "78b84ecf404e1fc5c149158b62349ffcd462f01a"
+    },
+    {
+      "name": "profile-ble-dk_jlink",
+      "profile": "ble",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "status": "PASS",
+      "hex_sha256": "6b7725b209b0d675b68bada9d610f03984f30b94f9aa351f7f78d0e4501d4b17",
+      "source": "78b84ecf404e1fc5c149158b62349ffcd462f01a"
+    },
+    {
+      "name": "profile-ble-pyocd",
+      "profile": "ble",
+      "upload_probe": "pyocd",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=pyocd",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "status": "PASS",
+      "hex_sha256": "6b7725b209b0d675b68bada9d610f03984f30b94f9aa351f7f78d0e4501d4b17",
+      "source": "78b84ecf404e1fc5c149158b62349ffcd462f01a"
+    },
+    {
+      "name": "profile-secure_ble_dfu-dk_jlink",
+      "profile": "secure_ble_dfu",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=secure_ble_dfu,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "313a6c23b09f60279d01a8d14943f9e1dde91fda566d07124eba6d3ce1a07af8"
+    },
+    {
+      "name": "profile-fabric-dk_jlink",
+      "profile": "fabric",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=fabric,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "30e4424b9c5ad6f3a982c06581914d159b407743edf3bd256a54043515cf36de"
+    },
+    {
+      "name": "profile-ble_audio_io-dk_jlink",
+      "profile": "ble_audio_io",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble_audio_io,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "e324b8fbf697d02579278839fa6b03072509570267754953044620ea8cefb332"
+    },
+    {
+      "name": "profile-radio_ieee802154-dk_jlink",
+      "profile": "radio_ieee802154",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "409215c1ea449068a8220f427d28b0b0892fb597d6654ad4c09f3af3fcb1e3b5"
+    },
+    {
+      "name": "profile-radio_esb-dk_jlink",
+      "profile": "radio_esb",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "409215c1ea449068a8220f427d28b0b0892fb597d6654ad4c09f3af3fcb1e3b5"
+    },
+    {
+      "name": "profile-coexistence_ble_mesh-dk_jlink",
+      "profile": "coexistence_ble_mesh",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_mesh,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "20ed00de09c099df9d5f7827892b4ce60a8b1f1c5fb0fb3fcf343c10074ade7a"
+    },
+    {
+      "name": "profile-coexistence_ble_154-dk_jlink",
+      "profile": "coexistence_ble_154",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "b806c26127b58cc4077e0d8d2e46396ef17665d640bac01552c6a9b25d386950"
+    },
+    {
+      "name": "profile-coexistence_ble_esb-dk_jlink",
+      "profile": "coexistence_ble_esb",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "20ed00de09c099df9d5f7827892b4ce60a8b1f1c5fb0fb3fcf343c10074ade7a"
+    },
+    {
+      "name": "profile-external_coexistence-onewire-example",
+      "profile": "external_coexistence",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=external_coexistence,upload_probe=dk_jlink",
+      "sketch": "libraries/NUCODE_Radio_Coexistence/examples/RadioCoexistenceOneWire/RadioCoexistenceOneWire.ino",
+      "returncode": 0,
+      "source": "3ed76373f38fea65bcf8a25224f42a31fe89528b",
+      "status": "PASS",
+      "hex_sha256": "1d58826c79d873567fbf30f8fed62ed530d7b09c2c7fa343842aa8f560c813f7"
+    }
+  ],
+  "public_example_builds": [
+    {
+      "name": "example-standard-EEPROMPersistence",
+      "profile": "standard",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "sketch": "libraries/EEPROM/examples/EEPROMPersistence",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "629ad0baa91ffb0ed64a7ebd86f482198f1e639650ef2dd465a624e88726e95e"
+    },
+    {
+      "name": "example-standard-LittleFSPersistence",
+      "profile": "standard",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "sketch": "libraries/LittleFS/examples/LittleFSPersistence",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "e35bb74b81d0aff9fd59990d6a57801e1a1e30ce2466adee0f5271d57f9c3727"
+    },
+    {
+      "name": "example-standard-VolatileHmac",
+      "profile": "standard",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "sketch": "libraries/NUCODE_Crypto/examples/VolatileHmac",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "c195fcd39f800e808418e80eb29c2365aa12d3a07fb06b93b9d34ec184fd7553"
+    },
+    {
+      "name": "example-standard-SettingsStorage",
+      "profile": "standard",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "sketch": "libraries/NUCODE_NU54DK/examples/SettingsStorage",
+      "returncode": 0,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "PASS",
+      "hex_sha256": "50f70f44996ab1bf909463479e2b7fa6bd194505dc33ac2dc8408e942554d42f"
+    },
+    {
+      "name": "example-ble-EEPROMPersistence",
+      "profile": "ble",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "sketch": "libraries/EEPROM/examples/EEPROMPersistence",
+      "returncode": 0,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "status": "PASS",
+      "hex_sha256": "ed61e20252e9b1585751e301ee8f8a1ff767a043d6da18216c5f0001db10a59a"
+    },
+    {
+      "name": "example-ble-LittleFSPersistence",
+      "profile": "ble",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "sketch": "libraries/LittleFS/examples/LittleFSPersistence",
+      "returncode": 0,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "status": "PASS",
+      "hex_sha256": "713a0c36283bee948dad255b4b66c94a35b1302164aa85c67da87e749481a85f"
+    },
+    {
+      "name": "example-ble-VolatileHmac",
+      "profile": "ble",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "sketch": "libraries/NUCODE_Crypto/examples/VolatileHmac",
+      "returncode": 0,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "status": "PASS",
+      "hex_sha256": "9ddf44ea4f9b0de7e0c66122aa763e29abd402a88ab3e7f8ee8f94146cc06047"
+    },
+    {
+      "name": "example-ble-SettingsStorage",
+      "profile": "ble",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "sketch": "libraries/NUCODE_NU54DK/examples/SettingsStorage",
+      "returncode": 0,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "status": "PASS",
+      "hex_sha256": "802f78a4d641edddd6b5e82db6c2451c01c3a467072fa47452e42250825d624b"
+    },
+    {
+      "name": "example-adaptive-EEPROMPersistence",
+      "profile": "adaptive",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+      "sketch": "libraries/EEPROM/examples/EEPROMPersistence",
+      "returncode": 0,
+      "source": "a1dd0b3c4960188bb794567dbb749a69453c19e9",
+      "status": "PASS",
+      "hex_sha256": "47575416d3c7a9e45ce8b3185fd4840f52cfbab62f45f999b132ce1998e2c40a"
+    },
+    {
+      "name": "example-adaptive-LittleFSPersistence",
+      "profile": "adaptive",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+      "sketch": "libraries/LittleFS/examples/LittleFSPersistence",
+      "returncode": 0,
+      "source": "a1dd0b3c4960188bb794567dbb749a69453c19e9",
+      "status": "PASS",
+      "hex_sha256": "749d662189102a0db5790c5cb6aaa544dbbab199d268776bd6a2e72a61a05102"
+    },
+    {
+      "name": "example-secure_ble_dfu-EEPROMPersistence",
+      "profile": "secure_ble_dfu",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=secure_ble_dfu,upload_probe=dk_jlink",
+      "sketch": "libraries/EEPROM/examples/EEPROMPersistence",
+      "returncode": 0,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "status": "PASS",
+      "hex_sha256": "42cea04f46c0571c14ac8f87bf39162be6e4cac7f55bb455b53eace29607c291"
+    }
+  ],
+  "negative_builds": [
+    {
+      "name": "reject-adaptive-VolatileHmac",
+      "profile": "adaptive",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+      "sketch": "libraries/NUCODE_Crypto/examples/VolatileHmac",
+      "returncode": 1,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "expected_error": "NU54:E_FEATURE_PROFILE",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "name": "reject-radio_esb-EEPROMPersistence",
+      "profile": "radio_esb",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "sketch": "libraries/EEPROM/examples/EEPROMPersistence",
+      "returncode": 1,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "expected_error": "NU54:E_FEATURE_PROFILE",
+      "status": "REJECTED_AS_EXPECTED"
+    },
+    {
+      "name": "reject-secure_ble_dfu-LittleFSPersistence",
+      "profile": "secure_ble_dfu",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=secure_ble_dfu,upload_probe=dk_jlink",
+      "sketch": "libraries/LittleFS/examples/LittleFSPersistence",
+      "returncode": 1,
+      "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+      "expected_error": "arduino_fs_partition",
+      "status": "REJECTED_AS_EXPECTED"
+    }
+  ],
+  "adaptive_storage_recovery": {
+    "initial_builds": [
+      {
+        "name": "example-adaptive-EEPROMPersistence",
+        "profile": "adaptive",
+        "upload_probe": "dk_jlink",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+        "sketch": "libraries/EEPROM/examples/EEPROMPersistence",
+        "returncode": 1,
+        "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+        "status": "FAIL",
+        "first_error": "nu54-builder: error: [NU54:E_CAPABILITY_FINAL_CONFIG] 최종 Kconfig가 capability resolution과 다릅니다: [{\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_FLASH\"}, {\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_FLASH_MAP\"}, {\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_SETTINGS\"}, {\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_SETTINGS_ZMS\"}, {\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_SETTINGS_ZMS_LOAD_SUBTREE_PATH\"}, {\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_ZMS\"}]"
+      },
+      {
+        "name": "example-adaptive-LittleFSPersistence",
+        "profile": "adaptive",
+        "upload_probe": "dk_jlink",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=adaptive,upload_probe=dk_jlink",
+        "sketch": "libraries/LittleFS/examples/LittleFSPersistence",
+        "returncode": 1,
+        "source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+        "status": "FAIL",
+        "first_error": "nu54-builder: error: [NU54:E_CAPABILITY_FINAL_CONFIG] 최종 Kconfig가 capability resolution과 다릅니다: [{\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_FLASH\"}, {\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_FLASH_MAP\"}]"
+      }
+    ],
+    "board_api_retry_before_reboot_fix": {
+      "name": "SettingsStorage",
+      "probe": "dk_jlink",
+      "profile": "adaptive",
+      "source": "a1dd0b3c4960188bb794567dbb749a69453c19e9",
+      "returncode": 1,
+      "status": "FAIL",
+      "first_error": "nu54-builder: error: [NU54:E_CAPABILITY_FINAL_CONFIG] 최종 Kconfig가 capability resolution과 다릅니다: [{\"actual\": \"y\", \"expected\": \"n\", \"symbol\": \"CONFIG_REBOOT\"}]"
+    },
+    "diagnosis": "The selected library fragment enabled storage symbols which the adaptive resolver still marked as disabled.",
+    "fix": "Declare the required FLASH/FLASH_MAP/ZMS symbols in the selected storage backend capability, and declare REBOOT only for the board system API. Compatibility profile fragments stay the same.",
+    "retests": [
+      {
+        "name": "EEPROMPersistence",
+        "probe": "dk_jlink",
+        "profile": "adaptive",
+        "source": "a1dd0b3c4960188bb794567dbb749a69453c19e9",
+        "returncode": 0,
+        "status": "PASS",
+        "hex_sha256": "47575416d3c7a9e45ce8b3185fd4840f52cfbab62f45f999b132ce1998e2c40a",
+        "observed": [
+          "CONFIG_FLASH=y",
+          "CONFIG_SETTINGS_ZMS=y",
+          "CONFIG_FLASH_MAP=y"
+        ]
+      },
+      {
+        "name": "LittleFSPersistence",
+        "probe": "dk_jlink",
+        "profile": "adaptive",
+        "source": "a1dd0b3c4960188bb794567dbb749a69453c19e9",
+        "returncode": 0,
+        "status": "PASS",
+        "hex_sha256": "749d662189102a0db5790c5cb6aaa544dbbab199d268776bd6a2e72a61a05102",
+        "observed": [
+          "CONFIG_FLASH=y",
+          "CONFIG_FILE_SYSTEM_LITTLEFS=y",
+          "CONFIG_FLASH_MAP=y"
+        ]
+      },
+      {
+        "name": "Minimal",
+        "probe": "dk_jlink",
+        "profile": "adaptive",
+        "source": "a1dd0b3c4960188bb794567dbb749a69453c19e9",
+        "returncode": 0,
+        "status": "PASS",
+        "hex_sha256": "bd1db5ad9ccd8b125f3b4a3b0da8e1b7ac3554e2a013d95a623f56a7e4e7ca79",
+        "observed": []
+      },
+      {
+        "name": "SettingsStorage",
+        "probe": "dk_jlink",
+        "profile": "adaptive",
+        "source": "3ed76373f38fea65bcf8a25224f42a31fe89528b",
+        "returncode": 0,
+        "status": "PASS",
+        "hex_sha256": "10a5d5e5be33b4b645192df7d7fd1c6979e28f343b79ef0c753c909cb1128210",
+        "observed": [
+          "CONFIG_FLASH=y",
+          "CONFIG_SETTINGS_ZMS=y",
+          "CONFIG_FLASH_MAP=y"
+        ]
+      },
+      {
+        "name": "VolatileHmac",
+        "probe": "dk_jlink",
+        "profile": "adaptive",
+        "source": "3ed76373f38fea65bcf8a25224f42a31fe89528b",
+        "returncode": 1,
+        "status": "REJECTED_AS_EXPECTED"
+      }
+    ]
+  },
+  "external_coexistence_empty_sketch": {
+    "development": {
+      "name": "profile-external_coexistence-dk_jlink",
+      "profile": "external_coexistence",
+      "upload_probe": "dk_jlink",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=external_coexistence,upload_probe=dk_jlink",
+      "sketch": "Minimal",
+      "returncode": 1,
+      "source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+      "status": "FAIL",
+      "first_error": "/opt/nordic/ncs/v3.4.2/nrf/subsys/mpsl/cx/1wire/mpsl_cx_1wire.c:16:10: fatal error: mpsl_cx_abstract_interface.h: No such file or directory"
+    },
+    "stable_version": "0.7.0",
+    "stable_reproduced_same_missing_header": true,
+    "representative_supported_example_passed": true
+  },
+  "historical_physical_suites": [
+    {
+      "test": "PSA random and volatile HMAC-SHA-256 lifecycle",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "6e380c261519da789bdade443813c2380c20d931",
+      "evidence_file": "m34-standard-psa-volatile-runtime.json",
+      "evidence_sha256": "eadd3b21ca715a8d3e0f550f4d7e8b05e8ff9fa88f4b95a37b063188151aae0b"
+    },
+    {
+      "test": "AES-128-GCM and ECDSA P-256",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "bce0c26e5d6fddcdff7039acff763047dbd1cac2",
+      "evidence_file": "m34-standard-aes-gcm-ecdsa-runtime.json",
+      "evidence_sha256": "80fc499d84729a590b4711a8bb590076e7f7583802773b4a25330eba70a0cdb8"
+    },
+    {
+      "test": "KMU usage and cleanup",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "1e575fe37c4516a2e3fccc7354a86b318cf92b2f",
+      "evidence_file": "m34-standard-kmu-aes-128-runtime.json",
+      "evidence_sha256": "843e386b3eed914582ed5b6f342aadf65a9d3043590d41cddc68c7776addcbf2"
+    },
+    {
+      "test": "Settings/ZMS application data",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "bd523466cbce4ee5cb6c85dcd8f30fd3701a1f42",
+      "evidence_file": "m34-standard-storage-runtime.json",
+      "evidence_sha256": "3a915241df8f98febfee02ad4a0f497e14baa86f03fec3a8f0ee3d6147f53dba"
+    },
+    {
+      "test": "Application data and BLE bonding",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "e5397f60191b918b15cd70110dc468bd0e54fe0a",
+      "evidence_file": "m34-ble-storage-bond-runtime.json",
+      "evidence_sha256": "6365d0bdfa9f840270a300b9e734907add68021fcb1c9c2cf5bee3213d79a10e"
+    },
+    {
+      "test": "PSA Crypto and live CRACEN traces over a bonded connection",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "4e991790e9d455f91b2cc2f88792d6060647508b",
+      "evidence_file": "m34-ble-psa-cracen-runtime.json",
+      "evidence_sha256": "65968d0d7fa68a88feaabc29600974ee1482f02764821ca28bbb28076dc21513"
+    },
+    {
+      "test": "Persistent AES and BLE bonding",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "f03300353cb607bb9faf931425cf5d7536f85ab6",
+      "evidence_file": "m34-ble-kmu-bond-runtime.json",
+      "evidence_sha256": "4825f37eb777efc9809000a625ca339aa453d5e22a829b5ddff646d467ad7f26"
+    },
+    {
+      "test": "Signed OTA preserves EEPROM and L4 bond",
+      "status": "PASS",
+      "required_physical_boards": 1,
+      "source": "13791cdb89ecdbb5fcb6cb48bb1604e324b51d3b",
+      "evidence_file": "m34-secure-ble-dfu-storage-bond-runtime.json",
+      "evidence_sha256": "8d9dd516f416f1a8d9a738dafaafc851eb1ee12dcc417a0b8dccf17e3a96f9ac"
+    }
+  ],
+  "closeout_fixture": {
+    "started_utc": "2026-12-05T15:56:04.537673+00:00",
+    "runtime": {
+      "fault_cases": [
+        "M34E PASS PSA_INIT",
+        "M34E PASS RNG_ENTROPY_FAILURE_PROPAGATED",
+        "M34E PASS RNG_RECOVERY",
+        "M34E PASS PSA_KEY_CAPACITY_NO_FALLBACK",
+        "M34E PASS PSA_STORAGE_CAPACITY_NO_FALLBACK",
+        "M34E END"
+      ],
+      "stable_initial": [
+        "M34U PASS EEPROM_READY",
+        "M34U FAIL LITTLEFS_MOUNT_WITHOUT_FORMAT",
+        "M34U EEPROM_CRC32 1C2CBC7B",
+        "M34U END"
+      ],
+      "stable_eeprom_write": [
+        "M34U PASS EEPROM_TEST_WRITTEN",
+        "M34U EEPROM_CRC32 5EC3B201",
+        "M34U END"
+      ],
+      "dev_initial": [
+        "M34U PASS EEPROM_READY",
+        "M34U FAIL LITTLEFS_MOUNT_WITHOUT_FORMAT",
+        "M34U EEPROM_CRC32 5EC3B201",
+        "M34U END"
+      ],
+      "dev_verify": [
+        "M34U PASS EEPROM_TEST_PRESERVED",
+        "M34U EEPROM_CRC32 5EC3B201",
+        "M34U FAIL LITTLEFS_TEST_PRESERVED",
+        "M34U END"
+      ],
+      "dev_cleanup": [
+        "M34U PASS EEPROM_TEST_REMOVED",
+        "M34U EEPROM_CRC32 1C2CBC7B",
+        "M34U END"
+      ],
+      "restored_signed_confirmed": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "restored_signed_eeprom": [
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ]
+    },
+    "uploads": {
+      "fault-standard": {
+        "sha256": {
+          "elf": "e1ec83133214a63f196c5095608841f6923027e416b2216ab96a46fba3dc9618",
+          "hex": "0299ac01aefdf5bde751e294ee84a500396f5f19e49c1355cb488a6b398a67f0"
+        },
+        "hex_ranges": [
+          [
+            "0x0",
+            "0x12a5c"
+          ],
+          [
+            "0x12a60",
+            "0x16690"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "standard",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      },
+      "upgrade-stable": {
+        "sha256": {
+          "elf": "83b4906d2306fea7d3c5bf06277dac65a4421694e27a22a3e13f9c9008af427a",
+          "hex": "65873343476c046bccd3bf5da21a92aab43c8f0942806676d390a03cd7fade7c"
+        },
+        "hex_ranges": [
+          [
+            "0x0",
+            "0x1b2dc"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "standard",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      },
+      "upgrade-dev": {
+        "sha256": {
+          "elf": "b74fd8d7757e0c103ba85421b57904dc2aab4820fe09cc0b9609e6250fbf6645",
+          "hex": "14f853559c26a29e2d198ba62270194812ca87c753645a3100f49053b99b4b9f"
+        },
+        "hex_ranges": [
+          [
+            "0x0",
+            "0x1b2dc"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "standard",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      },
+      "restore-previous-signed-candidate": {
+        "sha256": {
+          "elf": "11b6ffa9e0899f0c2629a6b3537e6616e5576f59a54f62b7b7c403c524fa4aff",
+          "hex": "d39e97c1726c89d6a261b472ac079f0d4fe8ce0838a1375f5b3393422efe0ed3"
+        },
+        "hex_ranges": [
+          [
+            "0x10000",
+            "0x73883"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "secure_ble_dfu",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      }
+    },
+    "test_source": "401bcd1ba8d61c09cf9f1a5421292cf841a37228",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "fault_link_flags": [
+      "-Wl,--wrap=psa_generate_random",
+      "-Wl,--wrap=psa_generate_key"
+    ],
+    "stable_core_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "partition_layout": {
+      "storage_partition": [
+        "0x174000",
+        "0x17d000"
+      ],
+      "arduino_fs_partition": [
+        "0x16c000",
+        "0x174000"
+      ]
+    },
+    "eeprom_stable_upgrade": "PASS",
+    "littlefs_stable_upgrade": "NOT_RUN_NO_MOUNT",
+    "restored_l4_bond": {
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "stop_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 PASS STOP",
+        "M34 END"
+      ]
+    },
+    "status": "PASS",
+    "completed_utc": "2026-12-05T15:58:23.897972+00:00"
+  },
+  "host_checks": [
+    {
+      "suite": "P0 capability resolver contract",
+      "pass": 48
+    },
+    {
+      "suite": "M13 profile and installed CLI discovery",
+      "pass": 16
+    },
+    {
+      "suite": "AC-03 storage contract",
+      "pass": 6
+    },
+    {
+      "suite": "EEPROM C++ contract",
+      "pass": 1
+    },
+    {
+      "suite": "LittleFS C++ contract",
+      "pass": 1
+    },
+    {
+      "suite": "BLE Security contract",
+      "pass": 23
+    },
+    {
+      "suite": "M30 signed DFU host contract",
+      "pass": 16,
+      "note": "Host-native absolute fixture fixed an existing Windows-path-on-macOS unit test failure."
+    }
+  ],
+  "deferred_or_excluded": {
+    "nu54vdk_physical": "Excluded as previously requested by the owner. CLI mapping and representative common Zephyr HEX comparison are recorded.",
+    "kmu_full_hardware_bank": "Out of scope for the single rotating slot policy. Capacity was injected; real occupation and duplicate ID rejection were exercised on reserved application test slot 128.",
+    "adaptive_crypto": "NUCODE_Crypto is blocked by the profile allowlist. EEPROM and LittleFS have experimental build evidence.",
+    "layout_migration": "Distinct loaderless/MCUboot layouts and legacy LittleFS migration are assigned to the M36 update and migration acceptance work."
+  },
+  "standard_cracen_runtime": {
+    "started_utc": "2026-12-05T16:24:17.165006+00:00",
+    "runtime": {
+      "standard_cracen": [
+        "M34 PASS CRYPTO_INIT",
+        "M34 PASS AES_VECTOR_KEY_IMPORT",
+        "M34 PASS AES_VECTOR_ENCRYPT",
+        "M34 PASS AES_VECTOR_DECRYPT",
+        "M34 PASS AES_VECTOR_KEY_DESTROY",
+        "M34 PASS AES_KEY_GENERATE",
+        "M34 PASS AES_ROUND_TRIP",
+        "M34 PASS AES_CIPHERTEXT_REJECTED_NO_PLAINTEXT",
+        "M34 PASS AES_TAG_REJECTED_NO_PLAINTEXT",
+        "M34 PASS AES_AAD_REJECTED_NO_PLAINTEXT",
+        "M34 PASS AES_NONCE_REJECTED_NO_PLAINTEXT",
+        "M34 PASS AES_SHORT_OUTPUT_REJECTED",
+        "M34 PASS AES_EMPTY_PLAINTEXT",
+        "M34 PASS AES_KEY_DESTROY",
+        "M34 PASS AES_DELETED_KEY_REJECTED",
+        "M34 PASS ECDSA_VECTOR_KEY_IMPORT",
+        "M34 PASS ECDSA_VECTOR_VERIFY",
+        "M34 PASS ECDSA_VECTOR_KEY_DESTROY",
+        "M34 PASS ECDSA_KEY_GENERATE",
+        "M34 PASS ECDSA_SIGN",
+        "M34 PASS ECDSA_KEY_PAIR_VERIFY",
+        "M34 PASS ECDSA_PUBLIC_KEY_EXPORT",
+        "M34 PASS ECDSA_PUBLIC_KEY_IMPORT",
+        "M34 PASS ECDSA_VERIFY",
+        "M34 PASS ECDSA_MESSAGE_REJECTED",
+        "M34 PASS ECDSA_SIGNATURE_REJECTED",
+        "M34 PASS ECDSA_SIGN_WITH_PUBLIC_KEY_REJECTED",
+        "M34 PASS ECDSA_PUBLIC_KEY_DESTROY",
+        "M34 PASS ECDSA_PRIVATE_KEY_DESTROY",
+        "M34 PASS ECDSA_DELETED_KEY_REJECTED",
+        "M34 CRACEN 0 3 0 0",
+        "M34 CRACEN 1 3 4 0",
+        "M34 CRACEN 2 1 0 0",
+        "M34 CRACEN 3 3 2 0",
+        "M34 PASS STANDARD_CRACEN_AES_ENCRYPT",
+        "M34 PASS STANDARD_CRACEN_AES_DECRYPT",
+        "M34 PASS STANDARD_CRACEN_ECDSA_SIGN",
+        "M34 PASS STANDARD_CRACEN_ECDSA_VERIFY",
+        "M34 END"
+      ]
+    },
+    "uploads": {
+      "standard-cracen-trace": {
+        "sha256": {
+          "elf": "58579aabe87987fd82678438c6fc22d91952a6b49333236a8da694277ac46405",
+          "hex": "cc6cf10be950122a677198bdc90ff60497bf37091133c121884daebc1d90256c"
+        },
+        "hex_ranges": [
+          [
+            "0x0",
+            "0x47c"
+          ],
+          [
+            "0x480",
+            "0x160a8"
+          ],
+          [
+            "0x160b0",
+            "0x1a170"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "standard",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      }
+    },
+    "test_source": "3ed76373f38fea65bcf8a25224f42a31fe89528b",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "linker_flags": [
+      "-Wl,--wrap=cracen_aead_encrypt",
+      "-Wl,--wrap=cracen_aead_decrypt",
+      "-Wl,--wrap=cracen_sign_message",
+      "-Wl,--wrap=cracen_verify_message"
+    ],
+    "sketch_sources_sha256": {
+      "CracenTrace.c": "9b2fac98e69456218183932d9f1f066930d2f15bcafb5af2b28be728c08735d9",
+      "CracenTrace.h": "f832871a3791041af2dc010cb660ecc4efb7b66a4de9da58927e3225d597480a",
+      "m34_standard_cracen.ino": "242973f8bed3462e10c899d4913e003b95615722d9666752c2be7cd06280cc2f"
+    },
+    "base_repository_sources": {
+      "test": "tests/hil/nu54dk/m34_psa_aead_signature/m34_psa_aead_signature.ino",
+      "driver_trace": "tests/hil/nu54dk/m34_ble_crypto_bond/CracenTrace.c"
+    },
+    "driver_returns": {
+      "aes_gcm_encrypt": {
+        "success": 3,
+        "invalid_signature": 0,
+        "other": 0
+      },
+      "aes_gcm_decrypt": {
+        "success": 3,
+        "invalid_signature": 4,
+        "other": 0
+      },
+      "ecdsa_p256_sign": {
+        "success": 1,
+        "invalid_signature": 0,
+        "other": 0
+      },
+      "ecdsa_p256_verify": {
+        "success": 3,
+        "invalid_signature": 2,
+        "other": 0
+      }
+    },
+    "status": "PASS",
+    "completed_utc": "2026-12-05T16:24:40.759176+00:00"
+  },
+  "littlefs_read_only_audit": {
+    "method": "read-only guarded J-Link attach",
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "range": [
+      "0x16c000",
+      "0x174000"
+    ],
+    "two_reads_match": true,
+    "sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+    "size": 32768,
+    "non_ff_bytes": 0,
+    "non_ff_bytes_by_4k": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "littlefs_magic_count": 0
+  },
+  "littlefs_followup": {
+    "started_utc": "2026-12-05T16:10:40.244444+00:00",
+    "runtime": {
+      "stable_before_format": [
+        "M34U PASS EEPROM_READY",
+        "M34U FAIL LITTLEFS_MOUNT_WITHOUT_FORMAT",
+        "M34U EEPROM_CRC32 1C2CBC7B",
+        "M34U END"
+      ],
+      "stable_initialize_blank": [
+        "M34U PASS LITTLEFS_INITIALIZED_FROM_BLANK",
+        "M34U END"
+      ],
+      "stable_write_file": [
+        "M34U PASS LITTLEFS_TEST_WRITTEN",
+        "M34U END"
+      ],
+      "stable_one_file_exact": [
+        "M34U PASS LITTLEFS_TEST_PRESERVED",
+        "M34U END"
+      ],
+      "dev_mounted": [
+        "M34U PASS EEPROM_READY",
+        "M34U PASS LITTLEFS_MOUNT_WITHOUT_FORMAT",
+        "M34U EEPROM_CRC32 1C2CBC7B",
+        "M34U END"
+      ],
+      "dev_one_file_exact": [
+        "M34U PASS LITTLEFS_TEST_PRESERVED",
+        "M34U END"
+      ],
+      "dev_restore_blank": [
+        "M34U PASS LITTLEFS_BLANK_RESTORED",
+        "M34U END"
+      ]
+    },
+    "uploads": {
+      "littlefs-stable": {
+        "sha256": {
+          "elf": "d52bd54846f66f253f982961861fd80ba058d872c038293d9b38899e0a84fb39",
+          "hex": "037c2bd85fc48fa4c8e683082cfdffd5e72824727d9e67c10b4ba5d16a097eac"
+        },
+        "hex_ranges": [
+          [
+            "0x0",
+            "0x18b88"
+          ],
+          [
+            "0x18b90",
+            "0x1b804"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "standard",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      },
+      "littlefs-dev": {
+        "sha256": {
+          "elf": "0158f962e05104cf27c2d84803623f22b342e2b907a41d2e85e3689862be8f8f",
+          "hex": "862b46768f8267e27ee458bca0e2070a5cec4edffdb12ee8747895d3fc2888d5"
+        },
+        "hex_ranges": [
+          [
+            "0x0",
+            "0x18b88"
+          ],
+          [
+            "0x18b90",
+            "0x1b804"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "standard",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      }
+    },
+    "test_source": "08aab906c7e49c45de9119c17861c0c4e7c85e60",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "stable_core_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+    "partition_layout": {
+      "storage_partition": [
+        "0x174000",
+        "0x17d000"
+      ],
+      "arduino_fs_partition": [
+        "0x16c000",
+        "0x174000"
+      ]
+    },
+    "initial_partition_sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+    "fixture_file": {
+      "path": "/nucode-m34-upgrade-check.bin",
+      "length": 32,
+      "sha256": "1c0119772846473109ca18b3c0af21835676d7b24bd69917956a5ac4f71b3df8",
+      "sole_file_in_root_required": true
+    },
+    "littlefs_stable_upgrade": "PASS",
+    "status": "PASS",
+    "completed_utc": "2026-12-05T16:11:29.647316+00:00"
+  },
+  "littlefs_cleanup_read_only_audit": {
+    "method": "read-only guarded J-Link attach",
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "range": [
+      "0x16c000",
+      "0x174000"
+    ],
+    "two_reads_match": true,
+    "sha256": "2d864c0b789a43214eee8524d3182075125e5ca2cd527f3582ec87ffd94076bc",
+    "size": 32768,
+    "non_ff_bytes": 0,
+    "non_ff_bytes_by_4k": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "littlefs_magic_count": 0
+  },
+  "final_dk_restoration": {
+    "started_utc": "2026-12-05T16:24:40.876241+00:00",
+    "runtime": {
+      "restored_signed_confirmed": [
+        "M34 PASS READY",
+        "M34 EEPROM_STORED_LENGTH 1036",
+        "M34 IMAGE version=1.0.1+1 confirmed=1 bonds=1",
+        "M34 END"
+      ],
+      "restored_signed_eeprom": [
+        "M34 PASS EEPROM_FRAME_VALID",
+        "M34 PASS EEPROM_PRESERVED",
+        "M34 EEPROM offset=992 mirror_crc32=1C2CBC7B",
+        "M34 END"
+      ]
+    },
+    "uploads": {
+      "restore-previous-signed-candidate": {
+        "sha256": {
+          "elf": "11b6ffa9e0899f0c2629a6b3537e6616e5576f59a54f62b7b7c403c524fa4aff",
+          "hex": "d39e97c1726c89d6a261b472ac079f0d4fe8ce0838a1375f5b3393422efe0ed3"
+        },
+        "hex_ranges": [
+          [
+            "0x10000",
+            "0x73883"
+          ]
+        ],
+        "status": "PASS",
+        "profile": "secure_ble_dfu",
+        "backend": "J-Link-via-pyOCD",
+        "auto_unlock": false,
+        "automatic_probe_firmware_update": "DISABLED_BEFORE_OPEN"
+      }
+    },
+    "test_source": "3ed76373f38fea65bcf8a25224f42a31fe89528b",
+    "usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "restored_l4_bond": {
+      "adv_uart": [
+        "M34 PASS ADVERTISE",
+        "M34 END"
+      ],
+      "bond_uart": [
+        "M34 PASS CONNECTED",
+        "M34 PASS BOND_VERIFIED_L4",
+        "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+      ],
+      "new_pairing_events": 0,
+      "stop_uart": [
+        "M34 SECURITY_LEVEL 4",
+        "M34 PASS STOP",
+        "M34 END"
+      ]
+    },
+    "status": "PASS",
+    "completed_utc": "2026-12-05T16:25:54.720400+00:00"
+  }
+}

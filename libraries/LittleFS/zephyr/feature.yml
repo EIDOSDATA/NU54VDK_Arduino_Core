@@ -2,7 +2,7 @@
   "schema_version": 3,
   "id": "nucode.littlefs",
   "requires": ["storage"],
-  "capabilities": ["nucode.storage"],
+  "capabilities": ["nucode.storage.littlefs"],
   "conf": ["littlefs.conf"],
   "overlays": [],
   "resolved_conf": ["littlefs.conf"],

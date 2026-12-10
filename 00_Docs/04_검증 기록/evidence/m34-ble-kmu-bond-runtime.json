@@ -1,0 +1,321 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "M34 NCS 3.4.2 ble KMU AES-128-GCM persistent key and stored BLE bond on one Nordic nRF54L15 DK",
+  "recorded_at_utc": "2026-12-05T14:35:45.025067+00:00",
+  "physical_required_count": 1,
+  "physical_pass_count": 1,
+  "tested_firmware_source": "f03300353cb607bb9faf931425cf5d7536f85ab6",
+  "firmware_sketch": "tests/hil/nu54dk/m34_ble_crypto_bond/m34_ble_crypto_bond.ino",
+  "shared_kmu_test": "tests/hil/nu54dk/m34_psa_kmu/KmuLifecycle.h",
+  "central_source": "tests/hil/nu54dk/m34_ble_storage_central.swift",
+  "target": {
+    "physical_board": "Nordic nRF54L15 DK",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+    "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "sdk": {
+    "ncs": "3.4.2",
+    "zephyr": "4.4.2",
+    "revisions": {
+      "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+    },
+    "toolchain_id": "fa36dcc52a"
+  },
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z",
+    "central_executable_sha256": "d658709d859985ed747044be5661d9a126c1a5c811f31363391c618dcfc01616"
+  },
+  "image": {
+    "hex_sha256": "ef4b48946bb8cd142d778e58bd4520eb11d80ea888379ed626dd4844717ea089",
+    "elf_sha256": "79d63e80e78d854ae40d9daf0602d58981a694051db65a051d50bdef0273768c"
+  },
+  "upload": {
+    "status": "PASS",
+    "backend": "J-Link-via-pyOCD",
+    "programmed_bytes": 405504,
+    "erased_sectors": 99,
+    "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+    "auto_unlock": false,
+    "sector_programming": true
+  },
+  "usb_uart": {
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+    "vid_pid": "1366:1069",
+    "same_usb_device_across_planes": true,
+    "uart": "VCOM1/UART20",
+    "baud": 115200,
+    "framing": "8N1",
+    "line_ending": "LF",
+    "dtr": true
+  },
+  "generated": {
+    "features": [
+      "nucode.ble.nus",
+      "nucode.ble.security",
+      "nucode.crypto"
+    ],
+    "kconfig": [
+      "CONFIG_BT_SETTINGS=y",
+      "CONFIG_BT_SMP=y",
+      "CONFIG_BT_BONDABLE=y",
+      "CONFIG_SETTINGS_ZMS=y",
+      "CONFIG_PSA_CRYPTO=y",
+      "CONFIG_PSA_CRYPTO_DRIVER_CRACEN=y",
+      "CONFIG_HAS_HW_NRF_CRACEN=y",
+      "CONFIG_CRACEN_LIB_KMU=y",
+      "CONFIG_CRACEN_KMU_HW_PRESENT=y",
+      "CONFIG_PSA_NEED_CRACEN_GCM_AES=y"
+    ],
+    "kconfig_sha256": "8f5dc5ceca78a05fbc9f09720bdd638ace0f4a902de1086dd72577f2e51bf474",
+    "dts_sha256": "4b1bcc1affcbaf264138407a058ea23276ea7f857363feaa5048912536a367c4",
+    "settings_partition": {
+      "start": "0x174000",
+      "end_exclusive": "0x17d000"
+    },
+    "hex_ranges": [
+      {
+        "start": "0x0",
+        "end_exclusive": "0x47c"
+      },
+      {
+        "start": "0x480",
+        "end_exclusive": "0x58e5c"
+      },
+      {
+        "start": "0x58e60",
+        "end_exclusive": "0x62044"
+      }
+    ],
+    "linked_symbols": [
+      "generateKmuAes128GcmKey",
+      "openKmuAes128GcmKey",
+      "cracen_kmu_get_builtin_key",
+      "cracen_aead_encrypt",
+      "cracen_aead_decrypt",
+      "psa_export_key",
+      "psa_destroy_key"
+    ]
+  },
+  "power_cycle": {
+    "usb_offline_utc": "2026-12-05T14:35:33.106735+00:00",
+    "usb_reconnected_utc": "2026-12-05T14:35:41.112767+00:00",
+    "usb_offline_seconds_observed": 8.01,
+    "same_probe": true,
+    "after_usb": {
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "port_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "vid_pid": "1366:1069",
+      "same_usb_device_across_planes": true,
+      "uart": "VCOM1/UART20"
+    },
+    "reflashed_or_reset_by_host": false,
+    "operator_confirmed_all_power_removed": true,
+    "operator_confirmation": "모든 전원을 끈 뒤 다시 연결했어요",
+    "duration_scope": "Observed USB enumeration gap"
+  },
+  "kmu_test": {
+    "slot": 128,
+    "key_bits": 128,
+    "algorithm": "AES-GCM",
+    "usage_scheme": "PROTECTED",
+    "persistence": "PSA_KEY_PERSISTENCE_DEFAULT",
+    "slot_policy": "ROTATING",
+    "original_export_result": "PSA_ERROR_NOT_PERMITTED",
+    "copy_permission": false,
+    "frame_sha256": "a337362ef48a6ebd30952eee8624b8cfec1dfd735dcfc309fcc3443aff34d873",
+    "frame_format": "12 byte nonce || 16 byte ciphertext || 16 byte tag",
+    "same_frame_replayed_after_power": true
+  },
+  "prior_bond": {
+    "record": "m34-ble-psa-cracen-runtime.json",
+    "firmware_source": "4e991790e9d455f91b2cc2f88792d6060647508b",
+    "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+    "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b"
+  },
+  "result": {
+    "status": "PASS",
+    "kmu_and_link_check_count": 29,
+    "kmu_and_link_passed_count": 29,
+    "before_power_passed_count": 10,
+    "after_power_passed_count": 15,
+    "after_cleanup_reconnect_passed_count": 4,
+    "same_key_after_power": "PASS",
+    "prior_bond_after_power": "PASS",
+    "export_rejection": "PASS",
+    "deleted_key_open_and_use_rejection": "PASS",
+    "slot_reuse_and_cleanup": "PASS",
+    "prior_bond_after_slot_cleanup": "PASS",
+    "existing_ble_bond_retained": true,
+    "slot_empty_at_end": true,
+    "before_power": {
+      "started_utc": "2026-12-05T14:33:26.479888+00:00",
+      "completed_utc": "2026-12-05T14:33:29.334700+00:00",
+      "ready_uart": [
+        "M34 PASS READY",
+        "M34 BONDS 1",
+        "M34 END"
+      ],
+      "seed": {
+        "advertising_uart": [
+          "M34 PASS ADVERTISE_EXISTING_BOND",
+          "M34 END"
+        ],
+        "mac": [
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS DISCONNECTED"
+        ],
+        "initial_uart": [
+          "M34 PASS LINK_CONNECTED",
+          "M34 PASS SECURITY_REQUESTED",
+          "M34 LINK VERIFIED level=2 bonds=1",
+          "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+        ],
+        "security_level": 2,
+        "bond_count": 1,
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "kmu_uart": [
+          "M34 PASS BONDED_BEFORE_KMU",
+          "M34 PASS KMU_CRYPTO_INIT",
+          "M34 PASS KMU_EMPTY_BEFORE_CREATE",
+          "M34 PASS KMU_GENERATE",
+          "M34 PASS KMU_POLICY_BEFORE_POWER",
+          "M34 PASS KMU_DUPLICATE_REJECTED",
+          "M34 PASS KMU_EXPORT_REJECTED_BEFORE_POWER",
+          "M34 PASS KMU_ENCRYPT",
+          "M34 PASS KMU_DECRYPT_BEFORE_POWER",
+          "M34 FRAME_SHA256 a337362ef48a6ebd30952eee8624b8cfec1dfd735dcfc309fcc3443aff34d873",
+          "M34 PASS SAME_BONDED_LINK_AFTER_KMU",
+          "M34 END"
+        ],
+        "frame_sha256": "a337362ef48a6ebd30952eee8624b8cfec1dfd735dcfc309fcc3443aff34d873",
+        "disconnect_uart": [
+          "M34 PASS LINK_DISCONNECTED"
+        ],
+        "new_pairing_events": 0
+      }
+    },
+    "after_power": {
+      "started_utc": "2026-12-05T14:33:46.252024+00:00",
+      "completed_utc": "2026-12-05T14:35:45.025067+00:00",
+      "ready_uart": [
+        "M34 PASS READY",
+        "M34 BONDS 1",
+        "M34 END"
+      ],
+      "verify": {
+        "advertising_uart": [
+          "M34 PASS ADVERTISE_EXISTING_BOND",
+          "M34 END"
+        ],
+        "mac": [
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS DISCONNECTED"
+        ],
+        "initial_uart": [
+          "M34 PASS LINK_CONNECTED",
+          "M34 PASS SECURITY_REQUESTED",
+          "M34 LINK VERIFIED level=2 bonds=1",
+          "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+        ],
+        "security_level": 2,
+        "bond_count": 1,
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "kmu_uart": [
+          "M34 PASS BONDED_BEFORE_KMU",
+          "M34 PASS KMU_CRYPTO_INIT",
+          "M34 PASS KMU_FRESH_BOOT",
+          "M34 PASS KMU_FRAME_VALID",
+          "M34 PASS KMU_REOPEN",
+          "M34 PASS KMU_POLICY_AFTER_POWER",
+          "M34 PASS KMU_DECRYPT_AFTER_POWER",
+          "M34 PASS KMU_EXPORT_REJECTED_AFTER_POWER",
+          "M34 PASS KMU_DESTROY",
+          "M34 PASS KMU_REOPEN_DELETED_REJECTED",
+          "M34 PASS KMU_DECRYPT_DELETED_REJECTED",
+          "M34 PASS KMU_SLOT_REUSE",
+          "M34 PASS KMU_OLD_CIPHERTEXT_REJECTED_ON_REUSE",
+          "M34 PASS KMU_SLOT_CLEANUP",
+          "M34 PASS SAME_BONDED_LINK_AFTER_KMU",
+          "M34 END"
+        ],
+        "disconnect_uart": [
+          "M34 PASS LINK_DISCONNECTED"
+        ],
+        "new_pairing_events": 0
+      },
+      "after_cleanup_reconnect": {
+        "advertising_uart": [
+          "M34 PASS ADVERTISE_EXISTING_BOND",
+          "M34 END"
+        ],
+        "mac": [
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS ENCRYPTED_READ peer_sha256=05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b att_retries=0",
+          "BLE PASS DISCONNECTED"
+        ],
+        "initial_uart": [
+          "M34 PASS LINK_CONNECTED",
+          "M34 PASS SECURITY_REQUESTED",
+          "M34 LINK VERIFIED level=2 bonds=1",
+          "M34 PEER_SHA256 10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26"
+        ],
+        "security_level": 2,
+        "bond_count": 1,
+        "dk_peer_sha256": "10b95e262cbb298024911be8fcea38e58d99b9bb2e66cc93af4e5ef26ecdbb26",
+        "mac_target_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+        "kmu_uart": [
+          "M34 PASS BONDED_BEFORE_KMU",
+          "M34 PASS KMU_CRYPTO_INIT",
+          "M34 PASS KMU_SLOT_EMPTY_AFTER_RECONNECT",
+          "M34 PASS SAME_BONDED_LINK_AFTER_KMU",
+          "M34 END"
+        ],
+        "disconnect_uart": [
+          "M34 PASS LINK_DISCONNECTED"
+        ],
+        "new_pairing_events": 0
+      },
+      "stop_uart": [
+        "M34 PASS STOP",
+        "M34 END"
+      ]
+    }
+  },
+  "software_checks": {
+    "standard_kmu_sketch_build": "PASS",
+    "standard_kmu_hex_sha256": "003aa0fbecbe0be42302e1f84443dee0382f7541ce68e4e5fd698c59f8320e04",
+    "host_m13_profile_passed": 15,
+    "host_m13_profile_skipped": 1,
+    "host_m21_ble_security_passed": 23,
+    "host_m30_bond_hil_passed": 8
+  },
+  "hardware_failures_or_retries": [
+    {
+      "stage": "initial bonded connection after upload, before KMU seed",
+      "first_attempt_started_utc": "2026-12-05T14:31:39.325080+00:00",
+      "first_attempt_finished_utc": "2026-12-05T14:32:45.231602+00:00",
+      "first_error": "M34 FAIL SECURITY_REQUESTED",
+      "initial_uart": [
+        "M34 PASS LINK_CONNECTED",
+        "M34 FAIL SECURITY_REQUESTED"
+      ],
+      "cause": "The initial security request returned false; the first attempt did not capture a driver errno.",
+      "recovery": "Reconnect the same Mac after the failed link closes, with the same loaded image and existing bond.",
+      "same_image": true,
+      "same_probe": true,
+      "kmu_seed_sent_before_failure": false,
+      "retry_result": "PASS"
+    }
+  ]
+}

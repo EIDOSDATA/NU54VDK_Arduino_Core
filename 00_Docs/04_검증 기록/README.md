@@ -1,5 +1,82 @@
 # 검증 기록
 
+<a id="v080-m37-공개-후보-검증"></a>
+
+<a id="v080-m37-배포-후보-검증"></a>
+
+## v0.8.0 M37 패키지와 공개 검증
+
+| 검증 대상 | 결과와 증거 |
+| --- | --- |
+| 정식 공개 | 검증한 소스에 붙인 태그, 고지 정정과 함께 게시한 자산의 크기·SHA-256, 공개 stable 인덱스로 확인한 설치 결과를 기록했다. [공개 검증 원장](evidence/m37-v0.8.0-publication.json) · [정식판 안내](../05_릴리스/v0.8.0/README.md) |
+| 정식 배포 후보 | RC1과 같은 소스의 v0.8.0 ZIP·인덱스·매니페스트를 재현했다. 세 OS 러너와 실물 Mac에서 신규 설치·v0.7.0 갱신·예제 빌드를 확인했다. [정식 패키지 원장](evidence/m37-v0.8.0-final-package.json) · [자산 해시](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md) |
+| 비공개 RC1 | Mac 설치·갱신과 Nordic DK의 Blink, SerialEcho, 저장소·PSA, 서명 전송·롤백·유선 복구를 확인했다. [RC1 패키지·실기 원장](evidence/m37-v0.8.0-rc1-package-and-runtime.json) |
+| TF-M 보호와 앱 데이터 이전 | Nordic DK에서 UART 보조 슬롯 쓰기 제한, Non-secure 쓰기 보호, 기존 `nucode/` 앱 레코드의 시험 부팅·롤백 후 보존을 확인했다. [보호·이전 실기](evidence/m37-nrf54l15dk-release-boundaries-runtime.json) |
+| 공개 v0.7.0에서 최초 전환 | 기존 `ble`에서 TF-M으로 정상 전환한 뒤, 불완전한 설치에서 유선 복구한 뒤 각각 EEPROM·앱 데이터·기존 BLE 본딩을 확인했다. [전환·복구 실기](evidence/m37-nrf54l15dk-public-070-relayout-runtime.json) |
+| 서명 키·보안 카운터 | Nordic DK에서 시험 키 교체, 미승인 키·이전 키·낮은 카운터 거부와 승인 이미지 유선 복구를 확인했다. [서명·복구 실기](evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json) |
+
+두 보드의 Feature set별 공개·실험·개발 지원 범위는 [v0.8.0 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)에 있다.
+
+## v0.8.0 M36 메모리 레이아웃과 롤백
+
+Nordic DK용 MCUboot 후보 빌드, DTS의 저장소 비중첩, 고정 imgtool의 최대 코드 예산·변조·크기 초과를 확인했다. [레이아웃 원장](evidence/m36-nrf54l15dk-layout.json) · [주소와 합격 기준](<../01_아두이노 코어 설계/25_M36_Nordic_DK_메모리_레이아웃과_롤백.md>)
+
+같은 DK에서 TF-M 결합 서명 이미지의 부팅, 기존 Settings/ZMS 36 KiB의 Secure 스테이징, EEPROM·본딩 설정 레코드 보존과 확정 전 롤백을 확인했다. [결합 이미지 실기와 ELF·HEX 해시](evidence/m36-nrf54l15dk-combined-runtime.json)
+
+후속 실기에서 기준판, 시험판과 롤백 뒤 기준판의 LittleFS 파일·볼륨 해시가 일치했다. 세 부팅에서 기존 M34 본딩의 L4 암호화 재연결과 GATT 읽기를 확인했다. [LittleFS·본딩 실기와 ELF·HEX 해시](evidence/m36-nrf54l15dk-littlefs-bond-runtime.json)
+
+KMU 슬롯 128의 같은 보호형 AES-128 키를 재사용해 기준판, 시험판과 확정 전 롤백 뒤 기준판에서 같은 암호문을 읽고 변조된 태그를 거부했다. [KMU 실기와 ELF·HEX 해시](evidence/m36-nrf54l15dk-kmu-rollback-runtime.json)
+
+최초 주소 전환 중 전원을 차단했다. 재인가 뒤 불완전한 이미지를 거부했고, 유선 복원 후 이전 펌웨어의 확정 부팅, EEPROM과 기존 BLE 암호화 재연결을 확인했다. [전원 차단과 복원 실기](evidence/m36-nrf54l15dk-relayout-power-loss-runtime.json)
+
+Settings/ZMS 36 KiB의 첫 4 KiB를 쓴 뒤 DK 전원을 차단했다. 재인가 후 기준판으로 자동 롤백했고, 유효 표식이 없는 사본의 거부, 기존 EEPROM 및 같은 BLE 본딩의 L4 암호화 재연결을 확인했다. [사본 기록 중 전원 차단 실기](evidence/m36-nrf54l15dk-settings-copy-power-loss-runtime.json)
+
+Settings/ZMS 36 KiB의 사본과 마지막 유효 표식을 쓴 뒤 DK 전원을 차단했다. 재인가 후 기준판이 완전한 사본을 인식했고, 기존 EEPROM과 같은 BLE L4 본딩이 유지됐다. [유효 표식 기록 후 전원 차단 실기](evidence/m36-nrf54l15dk-settings-validity-power-loss-runtime.json)
+
+MCUboot offset swap의 섹터 8에서 첫 복사와 상태 기록을 마친 뒤 DK의 전원을 차단했다. 재인가 후 기록된 다음 단계에서 swap을 재개해 서명 시험판을 부팅했고, EEPROM과 같은 BLE L4 본딩이 유지됐다. [MCUboot swap 중 전원 차단 실기](evidence/m36-nrf54l15dk-mcuboot-swap-power-loss-runtime.json)
+
+MCUboot 시험판이 기본 슬롯에 부팅 확정 표식을 기록한 뒤 DK의 전원을 차단했다. 재인가 후 같은 확정 이미지가 부팅했고, EEPROM과 기존 BLE L4 본딩이 유지됐다. [부팅 확정 전원 차단 실기](evidence/m36-nrf54l15dk-mcuboot-confirm-power-loss-runtime.json)
+
+새 TF-M 레이아웃에서 BLE로 전송한 서명 변조본을 MCUboot가 거부했다. 16 KiB 수신 뒤 연결을 끊고 오프셋 0부터 정상 이미지를 다시 전송해 시험 부팅, EEPROM 보존, 기존 BLE L4 재연결을 확인했다. [BLE 서명 업데이트 실기](evidence/m36-nrf54l15dk-ble-signed-update-runtime.json)
+
+새 TF-M 레이아웃에서 MCUboot의 UART 복구 기능이 서명 변조본의 시험 부팅 요청을 거부했다. 16 KiB 수신 뒤 UART를 닫았다가 오프셋 0부터 정상 이미지를 다시 전송했다. 시험 부팅, 기존 EEPROM과 BLE L4 본딩 유지를 확인했다. [UART 서명 업데이트 실기](evidence/m36-nrf54l15dk-uart-signed-update-runtime.json)
+
+새 TF-M 레이아웃에서 DK의 온보드 SPI NOR를 보조 슬롯으로 사용했다. 서명 변조본 거부, 16 KiB 수신 뒤 J-Link 전송을 중단하고 정상 이미지를 처음부터 다시 보낸 시험 부팅, 확정 전 롤백과 EEPROM·BLE L4 본딩 유지를 확인했다. [외장 SPI NOR 서명 업데이트 실기](evidence/m36-nrf54l15dk-external-signed-update-runtime.json)
+
+Standard와 M36 서명 업데이트 프로파일 세 개를 동일 Blink로 빌드했다. Nordic DK의 업로드와 LED0 동작, 이미지별 Flash·RAM을 대조했다. [M36 Arduino Feature set 실기](evidence/m36-nrf54l15dk-feature-sets-runtime.json)
+
+통합 BLE·UART·외장 SPI NOR 프로파일의 서명 시험판을 해당 경로로 전송했다. Nordic DK에서 시험 부팅, 미확정 롤백, EEPROM과 기존 BLE 본딩 보존을 확인했다. [통합 프로파일 서명 전송 실기](evidence/m36-nrf54l15dk-feature-sets-transfer-runtime.json)
+
+통합 BLE 프로파일에서 섹터 45의 두 번째 swap 상태 기록 후 Nordic DK 전원을 차단했다. 재인가 뒤 섹터 46부터 교환이 진행됐고 서명 시험판 부팅과 EEPROM·기존 L4 본딩 유지를 확인했다. [통합 BLE swap 전원 차단 실기](evidence/m36-nrf54l15dk-feature-set-swap-second-phase-power-loss-runtime.json)
+
+통합 BLE·UART·외장 SPI NOR의 기본 Blink 빌드 3/3에서 기존 KMU 슬롯 128의 접근 정책과 SICR 비중첩을 확인했다. 슬롯 재배정이 필요 없어 DK에서는 키 이전을 다시 실행하지 않았다. [통합 프로파일 KMU 배정 원장](evidence/m36-nrf54l15dk-feature-sets-kmu-slot-audit.json) · [기존 슬롯 128 롤백 실기](evidence/m36-nrf54l15dk-kmu-rollback-runtime.json)
+
+Nordic DK의 개발용 프로파일을 M36 합격 기준과 대조했다. 기존 실기 근거, 마감 재시험 및 공개 전 검증 항목을 기록했다. [M36 마감 원장](evidence/m36-closure.json)
+
+## v0.8.0 M35 TF-M
+
+Nordic nRF54L15 DK 한 대에서 NCS 3.4.2의 두 `/ns` 예제가 sysbuild와 실기를 통과했다. [빌드·실기 원장](evidence/m35-tfm-ns-nrf54l15dk-runtime.json) · [메모리·주변장치 소유권과 합격 기준](<../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>)
+
+Arduino `tfm_minimal`은 같은 DK에서 PSA 정상·권한 거부, Non-secure panic 뒤 재기동과 서비스 복원을 통과했다. [Arduino 실기 원장](evidence/m35-tfm-arduino-ns-runtime.json)
+
+동일 휘발성 키 ID의 소유자 HMAC과 다른 사용자 스레드의 HMAC·삭제 거부를 같은 DK에서 확인했다. [호출자별 키 소유권 실기](evidence/m35-tfm-arduino-key-owners-runtime.json)
+
+DK 전용 GPIO 보정의 Secure SPIM21·EasyDMA 소유권, SPI 패드 디지털 신호 3/3, P1.13의 전기적 입력 IRQ 2/2와 시험 후 복원을 확인했다. [주변장치 실기와 산출물 해시](evidence/m35-tfm-peripheral-ownership-runtime.json)
+
+## v0.8.0 M34 저장소와 암호화
+
+| 확인할 내용 | Nordic nRF54L15 DK 실기 기록 |
+| --- | --- |
+| M34 합격 기준, 마감 빌드와 추가 실기 | [마감 원장](evidence/m34-closure.json) · [지원표와 판정](<../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md#m34-마감-판정>) |
+| 앱 데이터의 쓰기·읽기·전원 재인가·삭제 | [Settings/ZMS 23/23](evidence/m34-standard-storage-runtime.json) |
+| `ble` 앱 데이터와 BLE 본딩 공존 | [전원 재인가 후 값 유지와 본딩 재연결, 앱 삭제 후 본딩 유지](evidence/m34-ble-storage-bond-runtime.json) |
+| `ble` 본딩 중 AES-128-GCM·ECDSA P-256 | [정상·변조 거부, CRACEN 호출과 기존 본딩 재연결 25/25](evidence/m34-ble-psa-cracen-runtime.json) |
+| `ble` KMU 영속 AES-128-GCM 키와 본딩 공존 | [전원 재인가·내보내기 거부·슬롯 정리와 기존 본딩 재연결 29/29](evidence/m34-ble-kmu-bond-runtime.json) |
+| `secure_ble_dfu`의 서명된 업데이트와 EEPROM·BLE 본딩 | [서명 OTA, EEPROM 값과 기존 L4 본딩 보존 1/1](evidence/m34-secure-ble-dfu-storage-bond-runtime.json) |
+| PSA 난수와 임시 HMAC 키 수명 | [임시 키 생성·삭제·전원 재인가](evidence/m34-standard-psa-volatile-runtime.json) |
+| AES-128-GCM과 ECDSA P-256 | [정상 벡터와 변조 거부 30/30](evidence/m34-standard-aes-gcm-ecdsa-runtime.json) |
+| KMU 영속 AES-128-GCM 키 | [전원 재인가·삭제·슬롯 정리 19/19](evidence/m34-standard-kmu-aes-128-runtime.json) |
+
 ## v0.7.0 SDK 전환
 
 | 확인할 내용 | 기록 |

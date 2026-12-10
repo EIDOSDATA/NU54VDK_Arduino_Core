@@ -23,7 +23,30 @@ config NUCODE_M30_POWER_HIL_MCUBOOT
 	  유한 전원 차단 창을 보고합니다. 일반 Arduino Core image에서는
 	  사용하지 않으며 전원 시험용 sysbuild 설정만 활성화합니다.
 
+config NUCODE_ARDUINO_TFM_NS
+	bool "Arduino TF-M Non-secure configuration"
+	depends on NUCODE_ARDUINO_CORE && BOARD_NRF54L15DK_NRF54L15_CPUAPP_NS && BUILD_WITH_TFM
+
+config NUCODE_ARDUINO_TFM_KEY_CLIENTS
+	bool "TF-M HMAC keys isolated by Non-secure client"
+	depends on NUCODE_ARDUINO_TFM_NS && USERSPACE
+	depends on TFM_SFN && !SMP && NUM_METAIRQ_PRIORITIES = 0
+	depends on !ARM_NONSECURE_PREEMPTIBLE_SECURE_CALLS
+	select ZERO_LATENCY_IRQS
+	help
+	  Opt in with USERSPACE=y on the Nordic DK TF-M profile. The kernel
+	  assigns two user threads distinct TF-M identities for volatile HMAC.
+	  Privileged firmware and interrupt handlers are trusted.
+
 if NUCODE_ARDUINO_CORE
+
+config NUCODE_ARDUINO_TFM_DFU_BLE
+	bool "M36 TF-M signed update over bonded BLE"
+	depends on NUCODE_ARDUINO_TFM_NS && BT_PERIPHERAL && BT_SMP && BT_SETTINGS
+	depends on BT_SMP_APP_PAIRING_ACCEPT && REBOOT
+	help
+	  Use an existing authenticated BLE bond to stage a signed update for
+	  MCUboot. Provisioning new bonds is outside this development profile.
 
 rsource "config/core.Kconfig"
 

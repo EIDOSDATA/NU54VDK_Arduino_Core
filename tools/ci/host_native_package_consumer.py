@@ -28,6 +28,17 @@ ROOT = Path(__file__).resolve().parents[2]
 SHARDS = 8
 ## @brief Windows의 CLI·CMake 준비를 포함하는 유한 예산이며 profile 거부 판정은 유지합니다.
 NEGATIVE_PROFILE_TIMEOUT_SECONDS = 300
+PUBLIC_V070 = {
+    'version': '0.7.0',
+    'source': '4c2400979576fc0d864fef2aabf47bb389c68e2a',
+    'index': {'url': 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/'
+                     '6f49c0ff302631635b57b0df318a317cb4bc2b67/package_nucode_nu54dk_index.json',
+              'size': 2982,
+              'sha256': 'bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b'},
+    'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip',
+              'size': 13_062_054,
+              'sha256': 'd48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7'},
+}
 
 
 def load_module(name: str, path: Path):
@@ -53,7 +64,7 @@ def write_json(path: Path, value):
 
 
 def download(asset: dict, directory: Path) -> Path:
-    """! @brief CI controller가 고정 CLI asset의 실제 SHA-256·크기를 먼저 검사합니다. """
+    """! @brief CI controller가 고정한 다운로드 파일의 SHA-256과 크기를 확인합니다. """
     directory.mkdir(parents=True)
     target = directory / Path(urllib.parse.urlparse(asset['url']).path).name
     digest = hashlib.sha256()
@@ -63,11 +74,11 @@ def download(asset: dict, directory: Path) -> Path:
         while block := response.read(1024 * 1024):
             size += len(block)
             if size > asset['size']:
-                raise ValueError('CLI archive 크기가 pin보다 큽니다.')
+                raise ValueError('다운로드한 파일이 지정한 크기보다 큽니다.')
             digest.update(block)
             stream.write(block)
     if size != asset['size'] or digest.hexdigest() != asset['sha256']:
-        raise ValueError('CLI archive의 고정 SHA-256·크기가 다릅니다.')
+        raise ValueError('다운로드한 파일의 SHA-256 또는 크기가 고정값과 다릅니다.')
     return target
 
 
@@ -189,12 +200,23 @@ def setup(args, base: Path) -> tuple:
     """! @brief 고정 CLI로 package를 실제 설치하고 initial Python·ready marker를 대조합니다. """
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         raise ValueError('이 consumer는 GitHub native runner 전용입니다.')
-    preflight=P.source_snapshot(ROOT,args.source)
-    source=preflight['actual_HEAD']
-    if source != args.source or source != preflight['GitHub_source'] or preflight['worktree_status']:
+    verification_revision = os.environ['GITHUB_SHA']
+    preflight = P.source_snapshot(ROOT, verification_revision)
+    if preflight['actual_HEAD'] != verification_revision or preflight['worktree_status']:
         write_json(base/'reports/source-preflight.json',preflight)
-        raise ValueError('native consumer exact source 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
-    package = P.load_package()
+        raise ValueError('native consumer verification checkout 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
+    release_root = args.repository.resolve()
+    if args.version == P.V080_FINAL:
+        if release_root == ROOT or args.source != P.V080_RELEASE_SOURCE:
+            raise ValueError('v0.8.0 consumer는 별도 checkout의 검증한 RC1 source를 요구합니다.')
+    elif release_root != ROOT or args.source != verification_revision:
+        raise ValueError('native consumer는 실행 중인 workflow의 exact source를 요구합니다.')
+    payload_preflight = P.source_snapshot(release_root, args.source)
+    source = payload_preflight['actual_HEAD']
+    if source != args.source or payload_preflight['worktree_status']:
+        write_json(base/'reports/source-preflight.json',payload_preflight)
+        raise ValueError('native consumer exact source 진입 거부: '+json.dumps(payload_preflight,ensure_ascii=False))
+    package = P.load_package(release_root)
     P.configure_private_package(package, args.version, source)
     producer = json.loads((args.producer / 'producer.json').read_text(encoding='utf-8'))
     if producer['source_revision'] != source or producer['version'] != args.version or not producer['reproducible_bytes']:
@@ -210,8 +232,8 @@ def setup(args, base: Path) -> tuple:
     descriptor = builder.describe_host()
     builder.require_supported_host(descriptor)
     key = descriptor['os'] + '-' + descriptor['architecture']
-    pins_path = P.load_package().implementation.inputs.native.platform_pins_path(args.version)
-    pins = json.loads((ROOT / pins_path).read_text(encoding='utf-8'))
+    pins_path = package.implementation.inputs.native.platform_pins_path(args.version)
+    pins = json.loads((release_root / pins_path).read_text(encoding='utf-8'))
     if set(base.iterdir()) - {base / 'state'}:
         raise ValueError('기존 consumer attempt를 덮어쓰지 않습니다.')
     state = base / 'state'
@@ -219,7 +241,9 @@ def setup(args, base: Path) -> tuple:
         raise ValueError('download cache 외에 이전 설치 상태가 있습니다.')
     (base / 'reports').mkdir()
     (base / 'logs').mkdir()
-    write_json(base/'reports/source-preflight.json',preflight)
+    write_json(base/'reports/source-preflight.json',payload_preflight)
+    if release_root != ROOT:
+        write_json(base/'reports/verification-preflight.json',preflight)
     install = Path('/opt/nordic/ncs') if key == 'macos-arm64' else base / 'ncs'
     environment = consumer_environment(base, descriptor['os'], install)
     environment['SOURCE_DATE_EPOCH'] = str(producer['source_date_epoch'])
@@ -250,6 +274,26 @@ def setup(args, base: Path) -> tuple:
             raise ValueError('실제 파생 초기 runtime archive가 index pin과 다릅니다.')
         shutil.copyfile(tool_archive, mirror / filename)
         system['url'] = address + '/' + filename
+    previous_archive = None
+    if args.upgrade_from_v070:
+        previous_archive = download(PUBLIC_V070['asset'], base / 'stable-download')
+        previous_index = download(PUBLIC_V070['index'], base / 'stable-index-download')
+        stable_index = json.loads(previous_index.read_bytes())
+        stable = next(row for row in stable_index['packages'][0]['platforms'] if row['version'] == PUBLIC_V070['version'])
+        asset = PUBLIC_V070['asset']
+        if (stable['url'], int(stable['size']), stable['checksum']) != (asset['url'], asset['size'], 'SHA-256:' + asset['sha256']):
+            raise ValueError('갱신 기준의 stable 인덱스가 고정한 공개 v0.7.0 자산과 다릅니다.')
+        if stable['toolsDependencies'] != local['packages'][0]['platforms'][0]['toolsDependencies']:
+            raise ValueError('갱신 전후의 초기 Python 의존성을 같은 loopback index에서 검증할 수 없습니다.')
+        shutil.copyfile(previous_archive, mirror / previous_archive.name)
+        stable['url'] = address + '/' + previous_archive.name
+        local['packages'][0]['platforms'].append(stable)
+        user.mkdir()
+        marker = user / 'm37-keep-sketchbook.txt'
+        marker.write_bytes(b'M37 Boards Manager upgrade preserves the sketchbook.\n')
+        marker_sha = P.sha(marker)
+    if list((data / 'packages').glob('nucode/hardware/zephyr/*')):
+        raise ValueError('후보 설치 전 Boards Manager 데이터 디렉터리가 비어 있지 않습니다.')
     local_name = 'package_nucode_nu54dk_host_index.json'
     write_json(mirror / local_name, local)
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -257,6 +301,11 @@ def setup(args, base: Path) -> tuple:
     try:
         url = address + '/' + local_name
         run([str(cli), 'core', 'update-index', '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/update-index.log')
+        if previous_archive is not None:
+            run([str(cli), 'core', 'install', 'nucode:zephyr@' + PUBLIC_V070['version'], '--run-post-install',
+                '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/install-public-v070.log')
+            previous_platform = data / 'packages/nucode/hardware/zephyr' / PUBLIC_V070['version']
+            upgrade = check_installed(previous_platform, previous_archive, PUBLIC_V070['version'], PUBLIC_V070['source'])
         run([str(cli), 'core', 'install', 'nucode:zephyr@' + args.version, '--run-post-install',
             '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/core-install.log')
     finally:
@@ -265,6 +314,11 @@ def setup(args, base: Path) -> tuple:
         thread.join(timeout=10)
     platform = data / 'packages/nucode/hardware/zephyr' / args.version
     installed = check_installed(platform, archive, args.version, source)
+    if previous_archive is not None:
+        if previous_platform.exists() or P.sha(marker) != marker_sha:
+            raise ValueError('직접 갱신 뒤 구버전 경로 또는 사용자 스케치북 상태가 예상과 다릅니다.')
+        upgrade.update({'public_archive_sha256': P.sha(previous_archive), 'previous_platform_removed': True,
+                        'sketchbook_preserved': True})
     bootstrap_pins = json.loads((platform / package.implementation.inputs.native.BOOTSTRAP_PATH).read_text(encoding='utf-8'))
     runtime = data / 'packages/nucode/tools/nu54-python' / bootstrap_pins['runtime']['tool_version'] / bootstrap_pins['platforms'][key]['executable']
     result = run([str(runtime), '-I', '-B', '-c', 'import json,platform,sys;print(json.dumps({"version":platform.python_version(),"isolated":sys.flags.isolated}))'],
@@ -288,10 +342,13 @@ def setup(args, base: Path) -> tuple:
         'platform_key': key, 'archive_sha256': producer['archive']['sha256'], 'official_index_sha256': producer['index']['sha256'],
         'arduino_cli': {'version': cli_version['VersionString'], 'commit': cli_version.get('Commit'), 'executable_sha256': P.sha(cli)},
         'workflow_run_id': os.environ['GITHUB_RUN_ID'], 'workflow_run_attempt': int(os.environ.get('GITHUB_RUN_ATTEMPT', '1')),
+        'verification_revision': verification_revision,
         'loopback_index_sha256': P.sha(mirror / local_name), 'initial_python': identity, 'installed_snapshot': installed,
         'platform_prerequisites_sha256': manifest['platform_prerequisites_sha256'],
         'bootstrap_pins_sha256': manifest['bootstrap_pins_sha256'], 'bundle_id': pins['platforms'][key]['toolchain']['bundle_id'],
         'signing_fixture': signing, 'system_Python_or_Git_fallback_allowed': False,
+        'install_path': 'upgrade-from-public-v0.7.0' if previous_archive is not None else 'clean',
+        'upgrade': upgrade if previous_archive is not None else None,
         'hardware_operations': 0, 'user_physical_OS_gate': 'NOT_RUN'}
     write_json(base / 'reports/context.json', context)
     return cli, config, platform, environment, context, archive, builder, runtime
@@ -330,8 +387,8 @@ def discover(cli: Path, config: Path, platform: Path, catalog: dict, environment
             raise ValueError('CLI가 발견한 예제 분모가 metadata와 다릅니다: ' + directory)
         count, digest = EXAMPLES.tree_fingerprint(library)
         result.append({'directory': directory, 'example_count': len(found), 'file_count': count, 'tree_sha256': digest})
-    if sum(row['example_count'] for row in result) != 204:
-        raise ValueError('native 발견 예제 분모는204개여야 합니다.')
+    if sum(row['example_count'] for row in result) != len(catalog):
+        raise ValueError('native 발견 예제 분모가 검증된 카탈로그와 다릅니다.')
     return result
 
 
@@ -341,7 +398,9 @@ def validate_compiled(manifest: dict, build: Path, sketch: Path, fqbn: str, cont
     inputs = manifest.get('cache', {}).get('input_manifest', {})
     pins_path = P.load_package().implementation.inputs.native.platform_pins_path(context.get('version'))
     pins = json.loads((ROOT / pins_path).read_text(encoding='utf-8'))
-    if (manifest.get('fqbn') != fqbn or manifest.get('board') != EXAMPLES.TARGET_BOARD
+    profile = fqbn.rsplit('=', 1)[-1]
+    expected_board = common.TFM_BOARD if profile in common.SIGNED_UPDATE_PROFILES else EXAMPLES.TARGET_BOARD
+    if (manifest.get('fqbn') != fqbn or manifest.get('board') != expected_board
             or inputs.get('adapter', {}).get('embedded_core_revision') != context['source_revision']
             or inputs.get('board_package', {}).get('revision') != pins['board_revision']
             or inputs.get('ncs', {}).get('nrf_revision') != pins['ncs']['revision']
@@ -349,8 +408,8 @@ def validate_compiled(manifest: dict, build: Path, sketch: Path, fqbn: str, cont
             or inputs.get('toolchain', {}).get('bundle_id') != context['bundle_id']):
         raise ValueError('build manifest의 source·FQBN·고정 SDK·board·bundle이 다릅니다.')
     target = inputs.get('target', {})
-    if (target.get('fqbn') != fqbn or target.get('board') != EXAMPLES.TARGET_BOARD
-            or target.get('profile') != fqbn.rsplit('=', 1)[-1]
+    if (target.get('fqbn') != fqbn or target.get('board') != expected_board
+            or target.get('profile') != profile
             or not isinstance(manifest.get('sysbuild'), bool) or target.get('sysbuild') is not manifest['sysbuild']):
         raise ValueError('build manifest의 profile·sysbuild 선택이 실제 요청과 다릅니다.')
     host = inputs.get('host', {})
@@ -455,6 +514,7 @@ def main() -> int:
     """! @brief 실제 설치·발견 뒤 smoke 또는 정확한8분할 예제 compile 증거를 기록합니다. """
     parser = argparse.ArgumentParser()
     parser.add_argument('--producer', type=Path, required=True)
+    parser.add_argument('--repository', type=Path, default=ROOT)
     parser.add_argument('--source', required=True)
     parser.add_argument('--version', choices=P.PRIVATE_VERSIONS, default=P.PRIVATE_VERSIONS[0])
     parser.add_argument('--work-root', type=Path, required=True)
@@ -462,7 +522,10 @@ def main() -> int:
     parser.add_argument('--shard-index', type=int, default=0)
     parser.add_argument('--jobs', type=int, choices=(1,), default=1)
     parser.add_argument('--compile-timeout', type=int, default=1200)
+    parser.add_argument('--upgrade-from-v070', action='store_true')
     args = parser.parse_args()
+    if args.upgrade_from_v070 and (args.version not in P.V080_CANDIDATES or args.mode != 'smoke'):
+        parser.error('--upgrade-from-v070 is scoped to the v0.8.0 candidate smoke run')
     base = args.work_root
     if (not base.is_absolute() or base == Path(base.anchor) or base.resolve().is_relative_to(ROOT.resolve())
             or not 0 <= args.shard_index < SHARDS or args.compile_timeout <= 0):
@@ -475,16 +538,26 @@ def main() -> int:
     try:
         cli, config, platform, environment, context, archive, builder, runtime = setup(args, base)
         result['context'] = context
-        catalog = EXAMPLES.load_catalog(platform)
+        expected_examples = 205 if args.version in P.V080_CANDIDATES else EXAMPLES.EXPECTED_EXAMPLES
+        catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)
-        selected = ['NUCODE_NU54DK/Blink'] if args.mode == 'smoke' else [identity for number, identity in enumerate(ordered) if number % SHARDS == args.shard_index]
-        if not selected or any(identity not in catalog for identity in selected):
+        build_catalog = dict(catalog)
+        if args.mode == 'smoke':
+            blink = 'NUCODE_NU54DK/Blink'
+            selected = [blink]
+            if args.version in P.V080_CANDIDATES:
+                tfm_blink = blink + ' [tfm_dfu_ble]'
+                build_catalog[tfm_blink] = {**catalog[blink], 'profile': 'tfm_dfu_ble'}
+                selected.extend(('NUCODE_NU54DK/SerialEcho', tfm_blink))
+        else:
+            selected = [identity for number, identity in enumerate(ordered) if number % SHARDS == args.shard_index]
+        if not selected or any(identity not in build_catalog for identity in selected):
             raise ValueError('smoke 또는 shard의 예제 배정이 유효하지 않습니다.')
         result['assigned_identities'] = selected
         rows = []
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            futures = [pool.submit(compile_one, number, identity, catalog[identity], cli, config, platform,
+            futures = [pool.submit(compile_one, number, identity, build_catalog[identity], cli, config, platform,
                 environment, context, builder, runtime, base, args.compile_timeout) for number, identity in enumerate(selected)]
             for future in as_completed(futures):
                 rows.append(future.result())
@@ -495,7 +568,7 @@ def main() -> int:
         negatives = [compile_negative(number, case, catalog, cli, config, environment, base) for number, case in negative_cases]
         result['negative_profiles'] = negatives
         result['installed_snapshot_after'] = check_installed(platform, archive, args.version, args.source)
-        result['summary'] = {'discovered': 204, 'assigned': len(selected),
+        result['summary'] = {'discovered': len(catalog), 'assigned': len(selected),
             'passed': sum(row['status'] == 'PASS' for row in rows), 'failed': sum(row['status'] != 'PASS' for row in rows),
             'negative_assigned': len(negative_cases), 'negative_passed': sum(row['status'] == 'PASS' for row in negatives)}
         if (len(rows) == len(selected) and all(row['status'] == 'PASS' for row in rows)

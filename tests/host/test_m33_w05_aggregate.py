@@ -11,6 +11,8 @@ import tempfile
 import unittest
 from unittest import mock
 
+from tests.host.m33_example_fixture import m33_example_snapshot
+
 
 ROOT = Path(__file__).resolve().parents[2]
 CI_ROOT = ROOT / "tools" / "ci"
@@ -76,12 +78,12 @@ def negative_row(case: dict[str, str]) -> dict[str, object]:
     }
 
 
-def shard_documents() -> list[dict[str, object]]:
+def shard_documents(repository: Path) -> list[dict[str, object]]:
     """! @brief 실제 source catalog에 맞는 8개 shard fixture를 만듭니다. """
 
-    catalog = RUNNER.load_catalog(ROOT)
+    catalog = RUNNER.load_catalog(repository)
     libraries = []
-    for row in AGGREGATE.expected_library_rows(ROOT, catalog).values():
+    for row in AGGREGATE.expected_library_rows(repository, catalog).values():
         libraries.append({**row, "container_platform": "nucode:zephyr@0.5.0"})
     common = {
         "schema_version": 1,
@@ -94,7 +96,7 @@ def shard_documents() -> list[dict[str, object]]:
         "source_clean_before": True,
         "installed_clean_before": True,
         "host_scope": "Windows clean installed tree",
-        "fixed_inputs": AGGREGATE.expected_fixed_inputs(ROOT),
+        "fixed_inputs": AGGREGATE.expected_fixed_inputs(repository),
         "tools": {
             "arduino_cli_sha256": HASH,
             "arduino_config_sha256": HASH,
@@ -119,7 +121,7 @@ def shard_documents() -> list[dict[str, object]]:
             "physical_runtime_recorded_elsewhere": True,
         },
         "metadata_sha256": RUNNER.sha256_file(
-            ROOT / "libraries" / "example-metadata.json"
+            repository / "libraries" / "example-metadata.json"
         ),
         "libraries": libraries,
         "diagnostic_retests": [],
@@ -188,18 +190,22 @@ def write_shards(root: Path, documents: list[dict[str, object]]) -> list[Path]:
 class M33W05AggregateTests(unittest.TestCase):
     """! @brief 204+9 aggregate의 완전성·민감정보·병렬도 거부를 검사합니다. """
 
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.example_root = cls.enterClassContext(m33_example_snapshot(ROOT))
+
     def aggregate_documents(self, documents: list[dict[str, object]]) -> dict:
         """! @brief clean checkout 검사를 대체하고 fixture를 집계합니다. """
 
         with tempfile.TemporaryDirectory(prefix="nu54-w05-aggregate-") as temporary:
             paths = write_shards(Path(temporary), documents)
             with mock.patch.object(AGGREGATE, "validate_target_checkout"):
-                return AGGREGATE.aggregate(ROOT, TARGET_REVISION, paths)
+                return AGGREGATE.aggregate(self.example_root, TARGET_REVISION, paths)
 
     def test_aggregate_accepts_exact_eight_shards(self) -> None:
         """! @brief 완전한 8개 shard를 기존 204+9 evidence schema로 병합합니다. """
 
-        result = self.aggregate_documents(shard_documents())
+        result = self.aggregate_documents(shard_documents(self.example_root))
         self.assertEqual("PASS", result["status"])
         self.assertEqual(204, len(result["builds"]))
         self.assertEqual(204, len({row["identity"] for row in result["builds"]}))
@@ -212,16 +218,16 @@ class M33W05AggregateTests(unittest.TestCase):
     def test_aggregate_rejects_missing_duplicate_and_wrong_assignment(self) -> None:
         """! @brief shard 누락·index 중복·다른 shard identity를 모두 거부합니다. """
 
-        documents = shard_documents()
+        documents = shard_documents(self.example_root)
         with self.assertRaises(AGGREGATE.M33W05AggregateFailure):
             self.aggregate_documents(documents[:-1])
 
-        documents = shard_documents()
+        documents = shard_documents(self.example_root)
         documents[1]["shard"]["index"] = 0
         with self.assertRaises(AGGREGATE.M33W05AggregateFailure):
             self.aggregate_documents(documents)
 
-        documents = shard_documents()
+        documents = shard_documents(self.example_root)
         documents[1]["builds"][0] = documents[0]["builds"][0]
         with self.assertRaises(AGGREGATE.M33W05AggregateFailure):
             self.aggregate_documents(documents)
@@ -231,7 +237,7 @@ class M33W05AggregateTests(unittest.TestCase):
 
         for mutation in ("timeout", "artifact", "jobs"):
             with self.subTest(mutation=mutation):
-                documents = shard_documents()
+                documents = shard_documents(self.example_root)
                 if mutation == "timeout":
                     documents[0]["builds"][0]["timed_out"] = True
                 elif mutation == "artifact":
@@ -244,7 +250,7 @@ class M33W05AggregateTests(unittest.TestCase):
     def test_aggregate_preserves_one_retest_and_rejects_duplicate(self) -> None:
         """! @brief 최초 FAIL과 최종 PASS를 묶은 identity별 단일 재시험만 허용합니다. """
 
-        documents = shard_documents()
+        documents = shard_documents(self.example_root)
         retry = documents[0]["builds"][0]
         identity = retry["identity"]
         retest = {
@@ -281,7 +287,7 @@ class M33W05AggregateTests(unittest.TestCase):
         )
         for key, value in mutations:
             with self.subTest(key=key, value=value):
-                documents = shard_documents()
+                documents = shard_documents(self.example_root)
                 documents[0][key] = value
                 with self.assertRaises(AGGREGATE.M33W05AggregateFailure):
                     self.aggregate_documents(documents)

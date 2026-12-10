@@ -1,0 +1,25 @@
+{
+  "schema_version": 3,
+  "capability_mode": "compatibility",
+  "id": "tfm_dfu_spi_nor",
+  "display_name": "TF-M signed DFU - External SPI NOR (Nordic DK development)",
+  "board": "nucode:zephyr:nu54dk",
+  "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/ns",
+  "ncs_version": "v3.4.2",
+  "conf": "boot-transport.conf",
+  "overlay": "app.overlay",
+  "sysbuild": true,
+  "sysbuild_files": [
+    "sysbuild.conf"
+  ],
+  "signing_key_env": "NUCODE_DFU_SIGNING_KEY",
+  "features": [
+    "gpio",
+    "serial"
+  ],
+  "conflicts": [],
+  "requires_hil": [
+    "gpio",
+    "serial"
+  ]
+}

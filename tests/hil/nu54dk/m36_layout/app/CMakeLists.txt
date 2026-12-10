@@ -1,0 +1,13 @@
+# SPDX-License-Identifier: MIT
+cmake_minimum_required(VERSION 3.20.0)
+find_package(Zephyr REQUIRED HINTS $ENV{ZEPHYR_BASE})
+project(m36_signed_trial)
+if(CONFIG_TRUSTED_EXECUTION_NONSECURE OR NOT CONFIG_M36_KMU_HIL)
+  target_sources(app PRIVATE main.c)
+endif()
+if(CONFIG_BT)
+  target_sources(app PRIVATE fs_ble.c)
+endif()
+if(CONFIG_M36_KMU_HIL)
+  target_sources(app PRIVATE kmu.c)
+endif()

@@ -143,6 +143,7 @@ def _recipe_group(library: str, sketch: str) -> str:
             return "serial"
         return "board_system_power"
     direct_groups = {
+        "NUCODE_Crypto": "crypto",
         "NUCODE_Radio_IEEE802154": "radio_802154",
         "NUCODE_Radio_ESB": "radio_esb",
         "NUCODE_Radio_Coexistence": "radio_coexistence",
@@ -187,6 +188,11 @@ def _recipe_group(library: str, sketch: str) -> str:
 def _security_guidance(identity: str) -> dict[str, str]:
     """! @brief 예제가 주장하는 보안 범위를 과장하지 않는 분류를 만듭니다. """
 
+    if identity.startswith("NUCODE_Crypto/"):
+        return {
+            "classification": "volatile_key_demo",
+            "guidance": "임시 키를 삭제하고 키 원본과 난수는 출력하지 않습니다.",
+        }
     sensitive_tokens = ("Security", "Dfu", "Mesh_Update", "Companion", "LegacySigning")
     if any(token in identity for token in sensitive_tokens):
         return {
@@ -255,7 +261,8 @@ def _materialized_record(
         ordered_candidates[(candidate_position + offset) % len(ordered_candidates)]
         for offset in range(1, min(3, len(ordered_candidates)))
     ]
-    lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    lock_path = LOCK_PATH.with_name("ncs-3.4.2.lock.json") if library == "NUCODE_Crypto" else LOCK_PATH
+    lock = json.loads(lock_path.read_text(encoding="utf-8"))
     result.update({
         "recipe_group": _recipe_group(library, example),
         "purpose": _first_brief(source, identity),
@@ -633,16 +640,15 @@ def render_example_guide(
         "# NU54VDK 예제 안내",
         "",
         "Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러리와 스케치를 여세요.",
-        "처음에는 [Blink와 SerialEcho 따라 하기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
-        "00_Docs/05_릴리스/v0.6.0/EXAMPLE_WALKTHROUGH.md)를 읽고, 다른 기능을 사용할 때는 "
-        "[Feature set 12개 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
-        "00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 IDE 메뉴 이름과 준비물을 확인하세요.",
+        "처음에는 [설치와 첫 업로드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
+        "README.md#빠른-시작)에서 Blink와 SerialEcho를 실행하세요. "
+        "예제에 맞는 메뉴와 보드별 범위는 [v0.8.0 Feature set 지원표]"
+        "(https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/"
+        "00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md)에서 확인하세요.",
         "",
-        "v0.7.0 계열의 보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
-        "공통 MCU와 무선 예제는 Nordic nRF54L15 DK에서도 온보드 J-Link로 실행할 수 있습니다. "
-        "`WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다. "
-        "[보드별 실기 범위](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.7.0/"
-        "00_Docs/TODO_v0.7.0.md#sdk-w04-fixture)",
+        "보드 메뉴는 `NU54VDK (nRF54L15, Zephyr)`입니다. "
+        "NU54VDK는 CMSIS-DAP, Nordic nRF54L15 DK는 온보드 J-Link를 선택하세요. "
+        "`WirePmicId`는 NU54VDK에 장착된 BQ25186이 필요합니다.",
         "",
         "아래에서 해 보고 싶은 작업을 고르세요. 기능별로 비교할 때는 Functional Recipe를, "
         "이름으로 찾을 때는 Reference를 사용하세요.",
@@ -666,7 +672,7 @@ def render_example_guide(
     for identity, record in records.items():
         groups.setdefault(record["recipe_group"], []).append((identity, record))
     lines.extend((
-        "## Functional Recipe — 29개 기능군",
+        f"## Functional Recipe — {len(groups)}개 기능군",
         "",
         "한 기능군 안에서도 central/peripheral, advertiser/observer처럼 역할과 상태 전이가 다르면 별도 Sketch로 유지합니다.",
         "",
@@ -681,7 +687,7 @@ def render_example_guide(
         ))
         lines.append("")
     lines.extend((
-        "## Reference — 전체 204개",
+        f"## Reference — 전체 {len(records)}개",
         "",
         "권장 profile은 IDE의 Feature set에 대응하는 CLI 값입니다. 보드 수와 역할은 각 예제의 실행 조건입니다.",
         "전체 표의 runtime 분류는 `procedure_documented_not_physical_pass`입니다. "

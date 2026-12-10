@@ -32,7 +32,6 @@ class ArfExampleTests(unittest.TestCase):
         """! @brief 여섯 예제의 profile·역할·생성 안내를 metadata와 바이트 단위로 맞춘다. """
         guidance = AUDIT.load_example_guidance_tool()
         document = guidance.load_metadata()
-        self.assertEqual(document["example_count"], 204)
         for name in NAMES:
             with self.subTest(name=name):
                 identity = "NUCODE_Peripheral_Fabric/" + name

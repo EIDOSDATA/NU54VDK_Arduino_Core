@@ -1,0 +1,1286 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "version": "0.8.0-rc.1",
+  "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+  "candidate_publication": "unpublished",
+  "package": {
+    "schema_version": 1,
+    "kind": "HOST_NATIVE_PRIVATE_PACKAGE_PRODUCER",
+    "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+    "version": "0.8.0-rc.1",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "reproducible_bytes": true,
+    "source_date_epoch": 1796927996,
+    "archive": {
+      "filename": "nucode-nu54dk-zephyr-0.8.0-rc.1.zip",
+      "sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+      "size": 13231042
+    },
+    "index": {
+      "filename": "package_nucode_nu54dk_rc_index.json",
+      "sha256": "4d00eae29e3988448e1ff4c552677f657cbac0d658eb97f493d30524f60840c8"
+    },
+    "sidecar_sha256": {
+      "nucode-nu54dk-zephyr-0.8.0-rc.1.CHECKSUMS.sha256": "dbca0e92610f8f844f9d35f929f24bc39df38d0355dd88bad71f18ab600edf29",
+      "nucode-nu54dk-zephyr-0.8.0-rc.1.spdx.json": "9b1934deb814688a09ef3fd2d29e417c481f0eae456b3e0bf2d1ca657a7e8e61",
+      "nucode-nu54dk-zephyr-0.8.0-rc.1.THIRD_PARTY_NOTICES.md": "9e7d30121ad2b90605865a27a37250a2539e76f528204edc1b18f3dc125e91ee",
+      "nucode-nu54dk-zephyr-0.8.0-rc.1.license-inventory.json": "a4a8dcb2df828d3093f5003ff090bbd46b286467ebc02d27702538825253d6bc",
+      "nucode-nu54dk-zephyr-0.8.0-rc.1.release-manifest.json": "dd3b42b72828632346c143d2df14127630e577371c2bdfd9b8c47caf1eaece54",
+      "nucode-nu54dk-zephyr-0.8.0-rc.1.zip": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7"
+    },
+    "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "bootstrap_pins_sha256": "0b4536072e7df2eba9ae60cbdd1784248065b2b1a90df6f6ada5d2a5dc6fbf6b",
+    "runtime_payload_sha256": "5d2387f7052a43bdcf85c87ffbafcf24409f4e034f8aba2a6b2a5deb0744c4b7",
+    "toolchain_bundle_ids": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "bootstrap_tools": {
+      "linux-x86_64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "size": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 4536,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      },
+      "macos-arm64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "size": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 1665,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      },
+      "windows-x86_64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "size": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 3348,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      }
+    },
+    "bootstrap_tools_publication": "UNPUBLISHED_PRIVATE_CI_ONLY",
+    "public_release_or_tag_created": false,
+    "user_physical_OS_gate": "NOT_RUN",
+    "observed_utc": "2026-12-10T18:41:37.251082+00:00"
+  },
+  "macos_install": {
+    "clean": {
+      "status": "PASS",
+      "path": "clean",
+      "core": {
+        "candidate": {
+          "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "verified_archive_files": 999,
+          "git_checkout_used_as_installation": false
+        }
+      },
+      "user_sketchbook_preserved": true,
+      "live_prerequisites_preserved": true,
+      "host": {
+        "macOS": "27.2.1",
+        "build": "26B131",
+        "architecture": "arm64"
+      },
+      "cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "sha256": "29bb1cdb3646be8f924f474816c50b66541ee9090a309a1c78d917aff9ab2549"
+      },
+      "loopback_index_sha256": "740781b8d6f83827ddda91668dafa5bdf191e768b023da7a0823d81c752a3355",
+      "initial_python": {
+        "version": [
+          3,
+          12,
+          16
+        ],
+        "isolated": 1
+      },
+      "ready": {
+        "status": "ready",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "menu": {
+        "shared_fqbn": "nucode:zephyr:nu54dk",
+        "feature_sets": [
+          "adaptive",
+          "ble",
+          "ble_audio_io",
+          "coexistence_ble_154",
+          "coexistence_ble_esb",
+          "coexistence_ble_mesh",
+          "external_coexistence",
+          "fabric",
+          "radio_esb",
+          "radio_ieee802154",
+          "secure_ble_dfu",
+          "standard",
+          "tfm_dfu_ble",
+          "tfm_dfu_spi_nor",
+          "tfm_dfu_uart",
+          "tfm_minimal"
+        ],
+        "default": "standard",
+        "upload_probes": [
+          "dk_jlink",
+          "jlink",
+          "pyocd"
+        ],
+        "method": "Arduino CLI board details"
+      },
+      "discovered_examples": 205,
+      "library_groups": 25,
+      "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+      "builds": {
+        "blink": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=pyocd",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "Blink.ino.elf",
+              "size": 2314384,
+              "sha256": "be15803c4c3b9e58270cc21a538eb63b777d7aebe5ec914a94361a52323a6748"
+            },
+            "hex": {
+              "name": "Blink.ino.hex",
+              "size": 230412,
+              "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+            }
+          },
+          "size": {
+            "flash": 81868,
+            "ram": 29443
+          },
+          "manifest_sha256": "9416fefeda98ce85f6416860cc451da63a962e2011fb3e5c8f70dfd19294547a"
+        },
+        "serial": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=pyocd",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "SerialEcho.ino.elf",
+              "size": 2309864,
+              "sha256": "0603430ee531161c371985dc88704103c35bda245b279e46cc794038a38de509"
+            },
+            "hex": {
+              "name": "SerialEcho.ino.hex",
+              "size": 222558,
+              "sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710"
+            }
+          },
+          "size": {
+            "flash": 79072,
+            "ram": 29568
+          },
+          "manifest_sha256": "3fa7730fc45337732581d827f60ff4577e1c608dbe84a041a07fdd4797f54b70"
+        }
+      },
+      "completed_utc": "2026-12-10T18:50:21.138452+00:00"
+    },
+    "upgrade": {
+      "status": "PASS",
+      "path": "upgrade",
+      "core": {
+        "previous": {
+          "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+          "version": "0.7.0",
+          "verified_archive_files": 963,
+          "git_checkout_used_as_installation": false,
+          "archive_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+          "previous_platform_removed": true
+        },
+        "candidate": {
+          "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "verified_archive_files": 999,
+          "git_checkout_used_as_installation": false
+        }
+      },
+      "user_sketchbook_preserved": true,
+      "live_prerequisites_preserved": true,
+      "host": {
+        "macOS": "27.2.1",
+        "build": "26B131",
+        "architecture": "arm64"
+      },
+      "cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "sha256": "29bb1cdb3646be8f924f474816c50b66541ee9090a309a1c78d917aff9ab2549"
+      },
+      "loopback_index_sha256": "7fbacbe7fbebf114e927afa99fa6ce1a2746f2c4f601b295f31e241459564afc",
+      "initial_python": {
+        "version": [
+          3,
+          12,
+          16
+        ],
+        "isolated": 1
+      },
+      "ready": {
+        "status": "ready",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "menu": {
+        "shared_fqbn": "nucode:zephyr:nu54dk",
+        "feature_sets": [
+          "adaptive",
+          "ble",
+          "ble_audio_io",
+          "coexistence_ble_154",
+          "coexistence_ble_esb",
+          "coexistence_ble_mesh",
+          "external_coexistence",
+          "fabric",
+          "radio_esb",
+          "radio_ieee802154",
+          "secure_ble_dfu",
+          "standard",
+          "tfm_dfu_ble",
+          "tfm_dfu_spi_nor",
+          "tfm_dfu_uart",
+          "tfm_minimal"
+        ],
+        "default": "standard",
+        "upload_probes": [
+          "dk_jlink",
+          "jlink",
+          "pyocd"
+        ],
+        "method": "Arduino CLI board details"
+      },
+      "discovered_examples": 205,
+      "library_groups": 25,
+      "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+      "builds": {
+        "tfm_ble": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=tfm_dfu_ble,upload_probe=dk_jlink",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "boot.hex": {
+              "name": "TransitionProbe.ino.boot.hex",
+              "size": 83595,
+              "sha256": "a4eb3e2febe77b334a41c1cf31a856a9687994df80d3c981cf9a77cbb2314220"
+            },
+            "elf": {
+              "name": "TransitionProbe.ino.elf",
+              "size": 2588664,
+              "sha256": "08cf3ad3a2f3140023025a7e8e8f215f1bd16d0c58d30537cd31c989e1f7c4c8"
+            },
+            "hex": {
+              "name": "TransitionProbe.ino.hex",
+              "size": 885672,
+              "sha256": "b95da614c0e1b1a3691f22111461cb2054053dcdce5e894c967853fb29931f9d"
+            },
+            "secure.elf": {
+              "name": "TransitionProbe.ino.secure.elf",
+              "size": 1334816,
+              "sha256": "707d9ea18d73002c8d194ebbc389f90c05afd903a7287f7722f84fbccee5f783"
+            },
+            "update.bin": {
+              "name": "TransitionProbe.ino.update.bin",
+              "size": 284136,
+              "sha256": "aa92419fa64b3abfeaa476eb1e57990f59dc2e08e577b6e37eb59b5ec0d2b452"
+            }
+          },
+          "size": {
+            "flash": 152892,
+            "ram": 46296
+          },
+          "manifest_sha256": "faa5387bb87d6ec45ead0b75f7e16d1e085f4b728d0702698ed5c491ca8da279"
+        },
+        "blink": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "Blink.ino.elf",
+              "size": 2314632,
+              "sha256": "27e588534f0ae1ed7a2ea32019eeccd475894fdbba1d586ac7ae038b79fdf0e6"
+            },
+            "hex": {
+              "name": "Blink.ino.hex",
+              "size": 230412,
+              "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+            }
+          },
+          "size": {
+            "flash": 81868,
+            "ram": 29443
+          },
+          "manifest_sha256": "12ebaab0eadf2a87792c9063ae3152eec4e6973747a2e7cb25ca31b41d7ed592"
+        },
+        "serial": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "SerialEcho.ino.elf",
+              "size": 2310112,
+              "sha256": "66268dbb71add0bbf1ebda202c0af040c11599e81b7a4cc73afb45129809e1bb"
+            },
+            "hex": {
+              "name": "SerialEcho.ino.hex",
+              "size": 222558,
+              "sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710"
+            }
+          },
+          "size": {
+            "flash": 79072,
+            "ram": 29568
+          },
+          "manifest_sha256": "01e1cab5fc0e3a30639b28fc0da2d4e4807563793541d3f0ba5dbbfce7fe92dd"
+        },
+        "settings": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "SettingsStorage.ino.elf",
+              "size": 2561880,
+              "sha256": "bd4587f9364f8e974c93f23f8688e8158fa10c0f2f71c2ae58ee4f8cb6669bc4"
+            },
+            "hex": {
+              "name": "SettingsStorage.ino.hex",
+              "size": 248555,
+              "sha256": "50f70f44996ab1bf909463479e2b7fa6bd194505dc33ac2dc8408e942554d42f"
+            }
+          },
+          "size": {
+            "flash": 88320,
+            "ram": 29703
+          },
+          "manifest_sha256": "43974e017962f133dfb82041850cf150e647917351387bc5733cbc1363155448"
+        },
+        "psa": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "VolatileHmac.ino.elf",
+              "size": 2538924,
+              "sha256": "e0623572190c2ecaba0b9dc58ef3d2c74e096a40840ab5abb7603386362ff437"
+            },
+            "hex": {
+              "name": "VolatileHmac.ino.hex",
+              "size": 272765,
+              "sha256": "c195fcd39f800e808418e80eb29c2365aa12d3a07fb06b93b9d34ec184fd7553"
+            }
+          },
+          "size": {
+            "flash": 96928,
+            "ram": 30663
+          },
+          "manifest_sha256": "30332bb603401fb125b68b902c47e70a8d6eb87f76e755e7b1753075ee100ea9"
+        },
+        "settings_isolated": {
+          "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+          "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0-rc.1",
+          "artifacts": {
+            "elf": {
+              "name": "SettingsStorage.ino.elf",
+              "size": 2561808,
+              "sha256": "2d18e9eecf383e574dd5d085a856d5d7267fc73e796361ffcf48d5f902a2702e"
+            },
+            "hex": {
+              "name": "SettingsStorage.ino.hex",
+              "size": 248555,
+              "sha256": "b0373b8cb80fe2c105528155c3f98127e9fcc64c2a8c350b1c170ac043e7fbaf"
+            }
+          },
+          "size": {
+            "flash": 88320,
+            "ram": 29703
+          },
+          "manifest_sha256": "d64b128749cb563ba52c71f80b4da92a2b0c5747c7aaedbf4bf91ef0a137001f"
+        }
+      },
+      "completed_utc": "2026-12-10T18:47:58.670717+00:00",
+      "tfm_rebuild": {
+        "first_upload_error": "E_FLASH_CACHE after other profile builds had evicted the first TF-M cache",
+        "retest": "rebuilt the same installed RC1 fixture and used its regenerated cache immediately"
+      }
+    }
+  },
+  "ide": {
+    "status": "PASS",
+    "ide": "Arduino IDE 2.3.11",
+    "bundled_cli": "1.6.0",
+    "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+    "observations": {
+      "boards_manager": "NUCODE NU54VDK Zephyr Boards 0.8.0-rc.1 installed",
+      "board_menu": "NU54VDK (nRF54L15, Zephyr)",
+      "shared_FQBN": "nucode:zephyr:nu54dk",
+      "feature_set_default": "Standard peripherals",
+      "all_four_TFM_menu_entries_present": true,
+      "upload_probe_default": "CMSIS-DAP - one probe auto (multiple: CLI UID)",
+      "DK_JLink_selected": "Nordic DK onboard J-Link (exact serial)",
+      "file_examples_menu": [
+        "NUCODE NU54VDK/Blink",
+        "NUCODE NU54VDK/SerialEcho"
+      ]
+    },
+    "install_provenance": "IDE UI on the exact RC1 installed by Boards Manager CLI; isolated with ARDUINO_DIRECTORIES variables",
+    "retry": {
+      "first_attempt": "THEIA_CONFIG_DIR was ignored and the IDE read user stable v0.7.0",
+      "retest": "per-process Arduino CLI data and sketchbook environment overrides",
+      "observed_installed_candidate_in_daemon_log": true
+    },
+    "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+    "same_menu_observations_repeated_on_corrected_archive": true
+  },
+  "nordic_dk_runtime": {
+    "status": "PASS",
+    "started_utc": "2026-12-10T18:56:38.607092+00:00",
+    "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+    "cases": {
+      "blink": {
+        "upload": {
+          "status": "PASS",
+          "method": "installed Arduino CLI and exact onboard J-Link",
+          "elf_sha256": "27e588534f0ae1ed7a2ea32019eeccd475894fdbba1d586ac7ae038b79fdf0e6",
+          "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+          "probe_guard_reported": true
+        },
+        "runtime": {
+          "status": "PASS",
+          "source": "P2.09 GPIO output and direction sampled with CPU running over SWD",
+          "initial_cpu_state": "SLEEPING",
+          "resumed_for_measurement": false,
+          "software_reset_for_measurement": false,
+          "transitions_s": [
+            [
+              0.001,
+              0
+            ],
+            [
+              0.019,
+              1
+            ],
+            [
+              0.264,
+              0
+            ],
+            [
+              0.521,
+              1
+            ],
+            [
+              0.773,
+              0
+            ],
+            [
+              1.025,
+              1
+            ],
+            [
+              1.26,
+              0
+            ],
+            [
+              1.507,
+              1
+            ],
+            [
+              1.762,
+              0
+            ],
+            [
+              2.02,
+              1
+            ],
+            [
+              2.257,
+              0
+            ],
+            [
+              2.503,
+              1
+            ]
+          ],
+          "median_interval_ms": 249.5
+        },
+        "status": "PASS"
+      },
+      "serial": {
+        "upload": {
+          "status": "PASS",
+          "method": "installed Arduino CLI and exact onboard J-Link",
+          "elf_sha256": "66268dbb71add0bbf1ebda202c0af040c11599e81b7a4cc73afb45129809e1bb",
+          "hex_sha256": "c318bfc88253d65cc488e11a73714dd813ba69df53cfc1e49f2308bfd1160710",
+          "probe_guard_reported": true
+        },
+        "runtime": {
+          "status": "PASS",
+          "port": "UART20/VCOM1",
+          "settings": "115200 8N1 DTR LF",
+          "exact_responses": 6,
+          "sessions": [
+            {
+              "reopen_round": 1,
+              "synchronization_reply": "NUCODE_M6_ECHO:",
+              "transactions": [
+                {
+                  "input": "M37-RC1-1-1-917",
+                  "response": "NUCODE_M6_ECHO:M37-RC1-1-1-917"
+                },
+                {
+                  "input": "M37-RC1-1-2-928",
+                  "response": "NUCODE_M6_ECHO:M37-RC1-1-2-928"
+                },
+                {
+                  "input": "M37-RC1-1-3-939",
+                  "response": "NUCODE_M6_ECHO:M37-RC1-1-3-939"
+                }
+              ]
+            },
+            {
+              "reopen_round": 2,
+              "synchronization_reply": "NUCODE_M6_ECHO:",
+              "transactions": [
+                {
+                  "input": "M37-RC1-2-1-1834",
+                  "response": "NUCODE_M6_ECHO:M37-RC1-2-1-1834"
+                },
+                {
+                  "input": "M37-RC1-2-2-1845",
+                  "response": "NUCODE_M6_ECHO:M37-RC1-2-2-1845"
+                },
+                {
+                  "input": "M37-RC1-2-3-1856",
+                  "response": "NUCODE_M6_ECHO:M37-RC1-2-3-1856"
+                }
+              ]
+            }
+          ]
+        },
+        "status": "PASS"
+      },
+      "settings": {
+        "upload": {
+          "status": "PASS",
+          "method": "installed Arduino CLI and exact onboard J-Link",
+          "elf_sha256": "2d18e9eecf383e574dd5d085a856d5d7267fc73e796361ffcf48d5f902a2702e",
+          "hex_sha256": "b0373b8cb80fe2c105528155c3f98127e9fcc64c2a8c350b1c170ac043e7fbaf",
+          "probe_guard_reported": true
+        },
+        "runtime": {
+          "status": "PASS",
+          "initial_read": 1,
+          "after_system_reset": 2,
+          "deleted_and_read_not_found": true,
+          "example": "SettingsStorage",
+          "fixture_only_change": "isolated ZMS key m37.rc1.boot-count"
+        },
+        "status": "PASS"
+      },
+      "psa": {
+        "upload": {
+          "status": "PASS",
+          "method": "installed Arduino CLI and exact onboard J-Link",
+          "elf_sha256": "e0623572190c2ecaba0b9dc58ef3d2c74e096a40840ab5abb7603386362ff437",
+          "hex_sha256": "c195fcd39f800e808418e80eb29c2365aa12d3a07fb06b93b9d34ec184fd7553",
+          "probe_guard_reported": true
+        },
+        "runtime": {
+          "status": "PASS",
+          "example": "NUCODE_Crypto/VolatileHmac",
+          "reported": "HMAC created and volatile key deleted.",
+          "covered": [
+            "PSA initialization",
+            "random generation",
+            "volatile HMAC key",
+            "HMAC-SHA-256",
+            "key deletion"
+          ]
+        },
+        "status": "PASS"
+      },
+      "tfm_ble": {
+        "baseline": {
+          "status": "PASS",
+          "boot_uart": [
+            {
+              "uart": "NS",
+              "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Bootloader chainload address offset: 0x1a000"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image version: v0.8.0"
+            },
+            {
+              "uart": "NS",
+              "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+            },
+            {
+              "uart": "S",
+              "line": "[NOT] Booting TF-M v2.3.1**"
+            }
+          ],
+          "bootloader_hex_matches": true,
+          "upload": {
+            "status": "PASS",
+            "method": "installed Arduino CLI and exact onboard J-Link",
+            "elf_sha256": "08cf3ad3a2f3140023025a7e8e8f215f1bd16d0c58d30537cd31c989e1f7c4c8",
+            "hex_sha256": "b95da614c0e1b1a3691f22111461cb2054053dcdce5e894c967853fb29931f9d",
+            "probe_guard_reported": true
+          },
+          "confirmed_primary": {
+            "signed_span_bytes": 284135,
+            "signed_span_sha256": "80fe16bdcec49d8f909a698cd0260985d0c5097f1593a9620dd758b41501454c",
+            "primary_image_ok": "0x01",
+            "read_path": "pyOCD AP"
+          },
+          "retained": {
+            "role": "candidate",
+            "EEPROM": {
+              "status": "PASS",
+              "bytes": 1024,
+              "mirror_crc32": "1c2cbc7b",
+              "tail_sample_crc32": "5b7ae884"
+            },
+            "app_record": {
+              "key": "nucode/m37-transition",
+              "bytes": 0,
+              "fixture_value_equal": false,
+              "expected_state": "absent"
+            },
+            "original_bond_record_bytes_equal": true,
+            "bond_record_count": 1,
+            "existing_bond_gatt": {
+              "status": "PASS",
+              "marker": "m37-candidate",
+              "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+              "security_level": 4,
+              "encryption_key_bytes": 16,
+              "existing_bond_required": true,
+              "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+            }
+          }
+        },
+        "trial_signed": {
+          "signer": "b",
+          "file": "rc1-trial.signed.bin",
+          "file_sha256": "f178d2a5f8e933e0923dd7332bf827294b6079c293bc7af9b8b52a6cdcb0a464",
+          "signed_span_sha256": "41f6f514850b4acf0a35ab48ebd169138255add11cf9d2b4f778b808490dc2aa",
+          "signature_verifies_against_B": true,
+          "security_counter": 2,
+          "version": "0.8.1+0",
+          "payload_sha256": "d02de7d957a4cf438bf233c5c280fde9bad6c829a037686fa71024c37205a3fe",
+          "payload_range": [
+            4096,
+            283972
+          ],
+          "signed_span_bytes": 284135,
+          "image_hash": "f84df67eedc25222911f28c12ed40dac0158c3bd1570eafe99d0f34f68b7561b"
+        },
+        "delivery": {
+          "delivery": {
+            "marker": "m37-candidate",
+            "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+            "bleak": "3.1.0",
+            "declared_bytes": 284136,
+            "first_write_offset": 0,
+            "acknowledged_bytes": 284136,
+            "chunk_bytes": 232,
+            "acknowledged_sha256": "d0c7e243779a10a1ca1fdcc65e51bce55b209b45066c72416a5f8c8efdbd3cf2",
+            "begin_confirmed": true,
+            "armed": true,
+            "reboot_command_acknowledged": true,
+            "disconnected_after_reboot_command": true
+          },
+          "secondary_readback": {
+            "offset": "0xb9000",
+            "bytes": 284136,
+            "sha256": "d0c7e243779a10a1ca1fdcc65e51bce55b209b45066c72416a5f8c8efdbd3cf2",
+            "test_magic": "10002de15d29410b8d77679c110f1f8a",
+            "read_path": "pyOCD AP"
+          }
+        },
+        "receipt": {
+          "trial_uart": [
+            {
+              "uart": "NS",
+              "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: test"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: test"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: test"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: test"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: revert"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Bootloader chainload address offset: 0x1a000"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image version: v0.8.1"
+            },
+            {
+              "uart": "S",
+              "line": "[NOT] Booting TF-M v2.3.1**"
+            },
+            {
+              "uart": "NS",
+              "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+            }
+          ],
+          "trial_primary": {
+            "signed_span_bytes": 284135,
+            "signed_span_sha256": "41f6f514850b4acf0a35ab48ebd169138255add11cf9d2b4f778b808490dc2aa",
+            "primary_image_ok": "0xff",
+            "read_path": "pyOCD AP"
+          },
+          "trial_storage_and_bond": {
+            "role": "candidate",
+            "EEPROM": {
+              "status": "PASS",
+              "bytes": 1024,
+              "mirror_crc32": "1c2cbc7b",
+              "tail_sample_crc32": "5b7ae884"
+            },
+            "app_record": {
+              "key": "nucode/m37-transition",
+              "bytes": 0,
+              "fixture_value_equal": false,
+              "expected_state": "absent"
+            },
+            "original_bond_record_bytes_equal": true,
+            "bond_record_count": 1,
+            "existing_bond_gatt": {
+              "status": "PASS",
+              "marker": "m37-candidate",
+              "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+              "security_level": 4,
+              "encryption_key_bytes": 16,
+              "existing_bond_required": true,
+              "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+            }
+          },
+          "revert_uart": [
+            {
+              "uart": "NS",
+              "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: revert"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: revert"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: revert"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: revert"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image index: 0, Swap type: none"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Bootloader chainload address offset: 0x1a000"
+            },
+            {
+              "uart": "NS",
+              "line": "I: Image version: v0.8.0"
+            },
+            {
+              "uart": "S",
+              "line": "[NOT] Booting TF-M v2.3.1**"
+            },
+            {
+              "uart": "NS",
+              "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+            }
+          ],
+          "restored_primary": {
+            "signed_span_bytes": 284135,
+            "signed_span_sha256": "80fe16bdcec49d8f909a698cd0260985d0c5097f1593a9620dd758b41501454c",
+            "primary_image_ok": "0x01",
+            "read_path": "pyOCD AP"
+          },
+          "reverted_storage_and_bond": {
+            "role": "candidate",
+            "EEPROM": {
+              "status": "PASS",
+              "bytes": 1024,
+              "mirror_crc32": "1c2cbc7b",
+              "tail_sample_crc32": "5b7ae884"
+            },
+            "app_record": {
+              "key": "nucode/m37-transition",
+              "bytes": 0,
+              "fixture_value_equal": false,
+              "expected_state": "absent"
+            },
+            "original_bond_record_bytes_equal": true,
+            "bond_record_count": 1,
+            "existing_bond_gatt": {
+              "status": "PASS",
+              "marker": "m37-candidate",
+              "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+              "security_level": 4,
+              "encryption_key_bytes": 16,
+              "existing_bond_required": true,
+              "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+            }
+          }
+        },
+        "status": "PASS"
+      },
+      "wired_recovery": {
+        "status": "PASS",
+        "omitted_page": "0x5f000",
+        "failure_uart": [
+          {
+            "uart": "NS",
+            "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "E: Image in the primary slot is not valid!"
+          },
+          {
+            "uart": "NS",
+            "line": "E: Unable to find bootable image"
+          }
+        ],
+        "recovery_uart": [
+          {
+            "uart": "NS",
+            "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image index: 0, Swap type: none"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Bootloader chainload address offset: 0x1a000"
+          },
+          {
+            "uart": "NS",
+            "line": "I: Image version: v0.8.0"
+          },
+          {
+            "uart": "S",
+            "line": "[NOT] Booting TF-M v2.3.1**"
+          },
+          {
+            "uart": "NS",
+            "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+          }
+        ],
+        "recovery_artifact_sha256": "b95da614c0e1b1a3691f22111461cb2054053dcdce5e894c967853fb29931f9d",
+        "method": "onboard J-Link exact probe, repair the missing primary page, retain B bootloader",
+        "selected": {
+          "key": "b",
+          "security_counter": 2,
+          "feature_set": "tfm_dfu_ble"
+        },
+        "bootloader_unchanged": true,
+        "primary_confirmed": {
+          "signed_span_bytes": 284135,
+          "signed_span_sha256": "80fe16bdcec49d8f909a698cd0260985d0c5097f1593a9620dd758b41501454c",
+          "primary_image_ok": "0x01",
+          "read_path": "pyOCD AP"
+        },
+        "retained": {
+          "role": "candidate",
+          "EEPROM": {
+            "status": "PASS",
+            "bytes": 1024,
+            "mirror_crc32": "1c2cbc7b",
+            "tail_sample_crc32": "5b7ae884"
+          },
+          "app_record": {
+            "key": "nucode/m37-transition",
+            "bytes": 0,
+            "fixture_value_equal": false,
+            "expected_state": "absent"
+          },
+          "original_bond_record_bytes_equal": true,
+          "bond_record_count": 1,
+          "existing_bond_gatt": {
+            "status": "PASS",
+            "marker": "m37-candidate",
+            "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+            "security_level": 4,
+            "encryption_key_bytes": 16,
+            "existing_bond_required": true,
+            "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+          }
+        }
+      }
+    },
+    "release_source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+    "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+    "preflight": {
+      "primary": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1,
+        "existing_bond_gatt": {
+          "status": "PASS",
+          "marker": "m37-candidate",
+          "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "security_level": 4,
+          "encryption_key_bytes": 16,
+          "existing_bond_required": true,
+          "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+        }
+      }
+    },
+    "restored_previous_hil_baseline": {
+      "status": "PASS",
+      "boot_uart": [
+        {
+          "uart": "NS",
+          "line": "*** Booting MCUboot v2.3.0-dev-5d8736c1fd98 ***"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image index: 0, Swap type: none"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Bootloader chainload address offset: 0x1a000"
+        },
+        {
+          "uart": "NS",
+          "line": "I: Image version: v0.8.0"
+        },
+        {
+          "uart": "S",
+          "line": "[NOT] Booting TF-M v2.3.1**"
+        },
+        {
+          "uart": "NS",
+          "line": "*** Booting nRF Connect SDK v3.4.2-f0b8ad4c7377 ***"
+        }
+      ],
+      "verifier_hex_bytes_equal": true,
+      "confirmed_primary": {
+        "signed_span_bytes": 284134,
+        "signed_span_sha256": "3cc5ee36390d43a4693a7872dc68d064cd95e656980150ee8e6f564f0dc6bd9a",
+        "primary_image_ok": "0x01",
+        "read_path": "pyOCD AP"
+      },
+      "retained": {
+        "role": "candidate",
+        "EEPROM": {
+          "status": "PASS",
+          "bytes": 1024,
+          "mirror_crc32": "1c2cbc7b",
+          "tail_sample_crc32": "5b7ae884"
+        },
+        "app_record": {
+          "key": "nucode/m37-transition",
+          "bytes": 0,
+          "fixture_value_equal": false,
+          "expected_state": "absent"
+        },
+        "original_bond_record_bytes_equal": true,
+        "bond_record_count": 1,
+        "existing_bond_gatt": {
+          "status": "PASS",
+          "marker": "m37-candidate",
+          "peer_sha256": "05678cf930a8e8cbeb542e8b40bd1e34bbf16b22ee8cd5b75047c6d47f037e1b",
+          "security_level": 4,
+          "encryption_key_bytes": 16,
+          "existing_bond_required": true,
+          "method": "GATT characteristic checks existing bond, L4 and key length before returning role"
+        }
+      }
+    },
+    "previous_failures": [
+      {
+        "phase": "blink",
+        "type": "AssertionError",
+        "message": ""
+      },
+      {
+        "phase": "blink",
+        "type": "AssertionError",
+        "message": "CPU did not report running after Blink upload"
+      },
+      {
+        "phase": "tfm_ble",
+        "type": "RuntimeError",
+        "message": "native package 명령 실패: upload-tfm_ble.private.log, exit=1"
+      }
+    ],
+    "final": {
+      "status": "PASS",
+      "image": "RC1 tfm_dfu_ble",
+      "key": "B",
+      "counter": 2,
+      "confirmed": true
+    },
+    "completed_utc": "2026-12-10T19:11:47.350119+00:00"
+  },
+  "hosted_ci": {
+    "source": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+    "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+    "run_id": 48618985247,
+    "run_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48618985247",
+    "platforms": {
+      "linux-x86_64": {
+        "status": "PASS",
+        "job_id": 149411731164,
+        "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48618985247/job/149411731164",
+        "runner": "ubuntu-24.04",
+        "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+        "clean": {
+          "discovered": 205,
+          "assigned": 3,
+          "passed": 3,
+          "failed": 0,
+          "negative_assigned": 0,
+          "negative_passed": 0
+        },
+        "upgrade_from_public_v070": {
+          "discovered": 205,
+          "assigned": 3,
+          "passed": 3,
+          "failed": 0,
+          "negative_assigned": 0,
+          "negative_passed": 0
+        },
+        "compiled_examples": [
+          "NUCODE_NU54DK/Blink",
+          "NUCODE_NU54DK/SerialEcho",
+          "NUCODE_NU54DK/Blink [tfm_dfu_ble]"
+        ],
+        "hardware_operations": 0
+      },
+      "windows-x86_64": {
+        "status": "PASS",
+        "job_id": 149411731514,
+        "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48618985247/job/149411731514",
+        "runner": "windows-2025",
+        "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+        "clean": {
+          "discovered": 205,
+          "assigned": 3,
+          "passed": 3,
+          "failed": 0,
+          "negative_assigned": 0,
+          "negative_passed": 0
+        },
+        "upgrade_from_public_v070": {
+          "discovered": 205,
+          "assigned": 3,
+          "passed": 3,
+          "failed": 0,
+          "negative_assigned": 0,
+          "negative_passed": 0
+        },
+        "compiled_examples": [
+          "NUCODE_NU54DK/Blink",
+          "NUCODE_NU54DK/SerialEcho",
+          "NUCODE_NU54DK/Blink [tfm_dfu_ble]"
+        ],
+        "hardware_operations": 0
+      },
+      "macos-arm64": {
+        "status": "PASS",
+        "job_id": 149411731662,
+        "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48618985247/job/149411731662",
+        "runner": "macos-26",
+        "archive_sha256": "1ee57f929bffeeb933781637d7f2164978e0c992fc69a8b7f8013e4e875d58e7",
+        "clean": {
+          "discovered": 205,
+          "assigned": 3,
+          "passed": 3,
+          "failed": 0,
+          "negative_assigned": 0,
+          "negative_passed": 0
+        },
+        "upgrade_from_public_v070": {
+          "discovered": 205,
+          "assigned": 3,
+          "passed": 3,
+          "failed": 0,
+          "negative_assigned": 0,
+          "negative_passed": 0
+        },
+        "compiled_examples": [
+          "NUCODE_NU54DK/Blink",
+          "NUCODE_NU54DK/SerialEcho",
+          "NUCODE_NU54DK/Blink [tfm_dfu_ble]"
+        ],
+        "hardware_operations": 0
+      }
+    }
+  },
+  "superseded_attempts": {
+    "metadata_initial_source": "39d1978675fbb1a63e63b20567614a2efb53c077",
+    "metadata_issue": "The v0.7.0 consumer expected 204 examples. RC1 contains 205, including VolatileHmac.",
+    "metadata_fix": "Validated the RC1 catalog of 205 against the installed files and CLI discovery.",
+    "installed_tfm_initial_source": "e8420f846244d84717564023f22858e50f056093",
+    "installed_tfm_initial_error": "ModuleNotFoundError: No module named 'cryptography'",
+    "installed_tfm_fix": "TF-M prepare, link and flash use the pinned SDK Python. Added a TF-M BLE installed Blink smoke to the hosted matrix."
+  },
+  "physical_mac_sdk_installation": "The installed fixed SDK and toolchain were reused and verified; both Arduino data directories began empty.",
+  "release_publication_scope": "Separate approval after candidate review."
+}
