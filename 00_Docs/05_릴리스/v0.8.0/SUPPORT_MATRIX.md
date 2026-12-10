@@ -9,7 +9,7 @@ NCS 3.4.2와 Zephyr 4.4.2를 사용한다. 두 보드는 Arduino FQBN `nucode:ze
 | `ble` | 기존 범위 | 기존 범위 | 승인된 BLE 예제와 기존 본딩. 앱 설정·PSA·KMU 공존의 새 실기는 Nordic DK에서 수행했다. |
 | `secure_ble_dfu` | 기존 범위 | 기존 범위 | 기존 레이아웃의 서명 BLE 업데이트. Nordic DK에서 EEPROM과 본딩 유지 확인. LittleFS 보존은 이 슬롯 배치의 지원 범위 밖이다. |
 | `tfm_minimal` | 개발용 | 지원 제외 | TF-M `/ns`와 제한된 PSA 경로. Nordic DK의 키 접근 제어와 장애 후 복구 근거를 적용한다. |
-| `tfm_dfu_ble` | 개발용 | 지원 제외 | Nordic DK의 서명 BLE 전송·시험 부팅·롤백 및 공개 v0.7.0 `ble`의 최초 전환·J-Link 복구를 확인했다. 출시 후보 검증이 남아 있다. |
+| `tfm_dfu_ble` | 개발용 | 지원 제외 | Nordic DK에서 공개 v0.7.0 `ble` 최초 전환과 J-Link 복구를 확인했다. 비공개 RC1 설치본도 서명 BLE 전송·시험 부팅·롤백과 J-Link 복구를 통과했다. |
 | `tfm_dfu_uart` | 개발용 | 지원 제외 | Nordic DK의 UART20/VCOM1과 MCUboot 보조 슬롯. 쓰기 제한, Non-secure 보호, 앱 데이터 이전은 M37 착수 원장을 따른다. |
 | `tfm_dfu_spi_nor` | 개발용 | 지원 제외 | Nordic DK의 온보드 MX25R6435F와 검증용 유선 전송. 외장 부품과 연결 경로는 Nordic DK 기준이다. |
 | `fabric` | 기존 범위 | 기존 범위 | 검증한 주변장치·핀 조합. 보드별 UART/J-Link/DAP 핀 점유 조건을 따른다. |
@@ -22,6 +22,8 @@ NCS 3.4.2와 Zephyr 4.4.2를 사용한다. 두 보드는 Arduino FQBN `nucode:ze
 | `external_coexistence` | 기존 범위 | 기존 범위 | 1-wire 결선과 공식 예제 경로. 정확한 상대 장치와 보드별 핀 점유 조건을 따른다. |
 
 Nordic DK 기준은 온보드 J-Link와 UART20/VCOM1이다. NU54VDK 기준은 온보드 CMSIS-DAP이며 BQ25186·VBAT_MON은 해당 보드 회로에만 적용한다. 새 `standard`·`ble` 보안 검증과 TF-M 전송·보호 실기는 Nordic DK 한 대에서 수행했다. NU54VDK에서의 기존 기능은 해당 보드의 공개 실기와 공통 빌드 매핑을 근거로 삼는다. [SDK-W04 하드웨어 회귀](<../../04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>) · [M34 저장소·PSA 범위](<../../01_아두이노 코어 설계/23_M34_저장소와_암호화_지원_및_검증.md>) · [M35 TF-M 범위](<../../01_아두이노 코어 설계/24_M35_TF-M_보안_영역_및_리소스_소유권.md>) · [M36 실기 마감](<../../04_검증 기록/evidence/m36-closure.json>)
+
+호스트별 비공개 후보 설치·갱신과 Nordic DK의 최종 후보별 실기 근거는 후보 원장을 따른다. [v0.8.0 RC1 후보 검증](RC1.md)
 
 ## M37 착수 시험
 
