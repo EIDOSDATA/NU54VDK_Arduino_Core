@@ -16,9 +16,12 @@ from typing import Sequence
 
 ROOT = Path(__file__).resolve().parents[2]
 FINAL_VERSION = '0.6.0'
-PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0')
 NEXT_RC = '0.8.0-rc.1'
-PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', NEXT_RC)
+V080_FINAL = '0.8.0'
+V080_RELEASE_SOURCE = '6b86f242e8bf54d7641d8fdaee75775c1732502f'
+V080_CANDIDATES = (NEXT_RC, V080_FINAL)
+PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL)
+PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES)
 
 
 def load_package(root: Path = ROOT):
@@ -33,6 +36,8 @@ def configure_private_package(package, version: str, source: str) -> None:
     """! @brief 현재 프로세스에서만 exact 소스의 검증용 패키지 버전을 등록합니다. """
     if version not in PRIVATE_VERSIONS or version in package.PACKAGE_VERSIONS:
         raise ValueError('비공개 검증에 사용할 수 없는 package version입니다: ' + version)
+    if version == V080_FINAL and source != V080_RELEASE_SOURCE:
+        raise ValueError('v0.8.0 패키지는 검증한 RC1 소스 커밋만 사용할 수 있습니다.')
     if version in PRIVATE_STABLE_VERSIONS:
         package.configure_unpublished_stable(version, source)
     else:

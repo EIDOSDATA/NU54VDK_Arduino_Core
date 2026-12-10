@@ -27,7 +27,7 @@ on:
       version:
         description: Private validation version; does not publish a release or index
         type: choice
-        options: ['0.6.0-host.1', '0.6.0-rc.1', '0.6.0', '0.7.0-rc.1', '0.7.0', '0.8.0-rc.1']
+        options: ['0.6.0-host.1', '0.6.0-rc.1', '0.6.0', '0.7.0-rc.1', '0.7.0', '0.8.0-rc.1', '0.8.0']
         default: '0.6.0'
       full_examples:
         description: Explicit full regression after reviewed firmware, SDK or compiler impact
@@ -51,9 +51,9 @@ jobs:
 
   stable_candidate:
     name: NCS 3.4.2 package install and smoke (${{ matrix.platform }})
-    if: inputs.version == '0.7.0' || inputs.version == '0.8.0-rc.1' || (github.event_name == 'push' && contains(fromJSON('["Dev-0.7.0", "Dev-0.8.0"]'), github.ref_name))
+    if: contains(fromJSON('["0.7.0", "0.8.0-rc.1", "0.8.0"]'), inputs.version) || (github.event_name == 'push' && contains(fromJSON('["Dev-0.7.0", "Dev-0.8.0"]'), github.ref_name))
     env:
-      NATIVE_CANDIDATE_VERSION: ${{ inputs.version || (github.ref_name == 'Dev-0.8.0' && '0.8.0-rc.1' || '0.7.0') }}
+      NATIVE_CANDIDATE_VERSION: ${{ inputs.version || (github.ref_name == 'Dev-0.8.0' && '0.8.0' || '0.7.0') }}
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 90
     strategy:
@@ -79,9 +79,22 @@ jobs:
           python-version: 3.12.10
       - name: Run package and source-identity contracts
         run: python -B -m unittest -v tests.host.test_host_native_package tests.host.test_host_native_consumer tests.host.test_host_installed_platform tests.host.test_r05_identity
+      - name: Select the source of the package under test
+        shell: bash
+        run: |
+          source="$GITHUB_SHA"
+          repository="$GITHUB_WORKSPACE"
+          if [[ "$NATIVE_CANDIDATE_VERSION" == '0.8.0' ]]; then
+            source=$(PYTHONPATH=tools/ci python -B -c 'from host_native_package import V080_RELEASE_SOURCE; print(V080_RELEASE_SOURCE)')
+            repository="$RUNNER_TEMP/n8-source"
+            git merge-base --is-ancestor "$source" "$GITHUB_SHA"
+            git worktree add --detach "$repository" "$source"
+            git -C "$repository" submodule update --init --recursive
+          fi
+          printf 'NATIVE_CANDIDATE_SOURCE=%s\nNATIVE_CANDIDATE_REPOSITORY=%s\n' "$source" "$repository" >> "$GITHUB_ENV"
       - name: Build and validate the exact stable candidate on this runner
         shell: bash
-        run: python -B tools/ci/host_native_package.py --source "${{ github.sha }}" --version "$NATIVE_CANDIDATE_VERSION" --output "${{ runner.temp }}/n7-producer"
+        run: python -B tools/ci/host_native_package.py --repository "$NATIVE_CANDIDATE_REPOSITORY" --source "$NATIVE_CANDIDATE_SOURCE" --version "$NATIVE_CANDIDATE_VERSION" --output "${{ runner.temp }}/n7-producer"
       - name: Restore checksum-verified upstream downloads
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
@@ -93,11 +106,11 @@ jobs:
         run: sudo install -d -o "$(id -un)" -g "$(id -gn)" /opt/nordic/ncs
       - name: Install through the local index and compile the installed Blink
         shell: bash
-        run: python -B tools/ci/host_native_package_consumer.py --producer "${{ runner.temp }}/n7-producer" --source "${{ github.sha }}" --version "$NATIVE_CANDIDATE_VERSION" --work-root "${{ matrix.root }}" --mode smoke --jobs 1
+        run: python -B tools/ci/host_native_package_consumer.py --producer "${{ runner.temp }}/n7-producer" --repository "$NATIVE_CANDIDATE_REPOSITORY" --source "$NATIVE_CANDIDATE_SOURCE" --version "$NATIVE_CANDIDATE_VERSION" --work-root "${{ matrix.root }}" --mode smoke --jobs 1
       - name: Upgrade the public v0.7.0 installation and compile the candidate examples
-        if: env.NATIVE_CANDIDATE_VERSION == '0.8.0-rc.1'
+        if: env.NATIVE_CANDIDATE_VERSION == '0.8.0-rc.1' || env.NATIVE_CANDIDATE_VERSION == '0.8.0'
         shell: bash
-        run: python -B tools/ci/host_native_package_consumer.py --producer "${{ runner.temp }}/n7-producer" --source "${{ github.sha }}" --version "$NATIVE_CANDIDATE_VERSION" --work-root "${{ matrix.root }}-upgrade" --mode smoke --jobs 1 --upgrade-from-v070
+        run: python -B tools/ci/host_native_package_consumer.py --producer "${{ runner.temp }}/n7-producer" --repository "$NATIVE_CANDIDATE_REPOSITORY" --source "$NATIVE_CANDIDATE_SOURCE" --version "$NATIVE_CANDIDATE_VERSION" --work-root "${{ matrix.root }}-upgrade" --mode smoke --jobs 1 --upgrade-from-v070
       - name: Stage verification reports under one root
         if: always()
         shell: bash
@@ -135,7 +148,7 @@ jobs:
           retention-days: 14
 
   producer:
-    if: inputs.version != '0.7.0' && inputs.version != '0.8.0-rc.1' && (github.event_name != 'push' || !contains(fromJSON('["Dev-0.7.0", "Dev-0.8.0"]'), github.ref_name))
+    if: inputs.version != '0.7.0' && inputs.version != '0.8.0-rc.1' && inputs.version != '0.8.0' && (github.event_name != 'push' || !contains(fromJSON('["Dev-0.7.0", "Dev-0.8.0"]'), github.ref_name))
     name: Exact reproducible private package
     runs-on: ubuntu-24.04
     timeout-minutes: 30

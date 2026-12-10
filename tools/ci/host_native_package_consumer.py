@@ -196,12 +196,23 @@ def setup(args, base: Path) -> tuple:
     """! @brief 고정 CLI로 package를 실제 설치하고 initial Python·ready marker를 대조합니다. """
     if os.environ.get('GITHUB_ACTIONS') != 'true':
         raise ValueError('이 consumer는 GitHub native runner 전용입니다.')
-    preflight=P.source_snapshot(ROOT,args.source)
-    source=preflight['actual_HEAD']
-    if source != args.source or source != preflight['GitHub_source'] or preflight['worktree_status']:
+    verification_revision = os.environ['GITHUB_SHA']
+    preflight = P.source_snapshot(ROOT, verification_revision)
+    if preflight['actual_HEAD'] != verification_revision or preflight['worktree_status']:
         write_json(base/'reports/source-preflight.json',preflight)
-        raise ValueError('native consumer exact source 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
-    package = P.load_package()
+        raise ValueError('native consumer verification checkout 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
+    release_root = args.repository.resolve()
+    if args.version == P.V080_FINAL:
+        if release_root == ROOT or args.source != P.V080_RELEASE_SOURCE:
+            raise ValueError('v0.8.0 consumer는 별도 checkout의 검증한 RC1 source를 요구합니다.')
+    elif release_root != ROOT or args.source != verification_revision:
+        raise ValueError('native consumer는 실행 중인 workflow의 exact source를 요구합니다.')
+    payload_preflight = P.source_snapshot(release_root, args.source)
+    source = payload_preflight['actual_HEAD']
+    if source != args.source or payload_preflight['worktree_status']:
+        write_json(base/'reports/source-preflight.json',payload_preflight)
+        raise ValueError('native consumer exact source 진입 거부: '+json.dumps(payload_preflight,ensure_ascii=False))
+    package = P.load_package(release_root)
     P.configure_private_package(package, args.version, source)
     producer = json.loads((args.producer / 'producer.json').read_text(encoding='utf-8'))
     if producer['source_revision'] != source or producer['version'] != args.version or not producer['reproducible_bytes']:
@@ -217,8 +228,8 @@ def setup(args, base: Path) -> tuple:
     descriptor = builder.describe_host()
     builder.require_supported_host(descriptor)
     key = descriptor['os'] + '-' + descriptor['architecture']
-    pins_path = P.load_package().implementation.inputs.native.platform_pins_path(args.version)
-    pins = json.loads((ROOT / pins_path).read_text(encoding='utf-8'))
+    pins_path = package.implementation.inputs.native.platform_pins_path(args.version)
+    pins = json.loads((release_root / pins_path).read_text(encoding='utf-8'))
     if set(base.iterdir()) - {base / 'state'}:
         raise ValueError('기존 consumer attempt를 덮어쓰지 않습니다.')
     state = base / 'state'
@@ -226,7 +237,9 @@ def setup(args, base: Path) -> tuple:
         raise ValueError('download cache 외에 이전 설치 상태가 있습니다.')
     (base / 'reports').mkdir()
     (base / 'logs').mkdir()
-    write_json(base/'reports/source-preflight.json',preflight)
+    write_json(base/'reports/source-preflight.json',payload_preflight)
+    if release_root != ROOT:
+        write_json(base/'reports/verification-preflight.json',preflight)
     install = Path('/opt/nordic/ncs') if key == 'macos-arm64' else base / 'ncs'
     environment = consumer_environment(base, descriptor['os'], install)
     environment['SOURCE_DATE_EPOCH'] = str(producer['source_date_epoch'])
@@ -324,6 +337,7 @@ def setup(args, base: Path) -> tuple:
         'platform_key': key, 'archive_sha256': producer['archive']['sha256'], 'official_index_sha256': producer['index']['sha256'],
         'arduino_cli': {'version': cli_version['VersionString'], 'commit': cli_version.get('Commit'), 'executable_sha256': P.sha(cli)},
         'workflow_run_id': os.environ['GITHUB_RUN_ID'], 'workflow_run_attempt': int(os.environ.get('GITHUB_RUN_ATTEMPT', '1')),
+        'verification_revision': verification_revision,
         'loopback_index_sha256': P.sha(mirror / local_name), 'initial_python': identity, 'installed_snapshot': installed,
         'platform_prerequisites_sha256': manifest['platform_prerequisites_sha256'],
         'bootstrap_pins_sha256': manifest['bootstrap_pins_sha256'], 'bundle_id': pins['platforms'][key]['toolchain']['bundle_id'],
@@ -495,6 +509,7 @@ def main() -> int:
     """! @brief 실제 설치·발견 뒤 smoke 또는 정확한8분할 예제 compile 증거를 기록합니다. """
     parser = argparse.ArgumentParser()
     parser.add_argument('--producer', type=Path, required=True)
+    parser.add_argument('--repository', type=Path, default=ROOT)
     parser.add_argument('--source', required=True)
     parser.add_argument('--version', choices=P.PRIVATE_VERSIONS, default=P.PRIVATE_VERSIONS[0])
     parser.add_argument('--work-root', type=Path, required=True)
@@ -504,7 +519,7 @@ def main() -> int:
     parser.add_argument('--compile-timeout', type=int, default=1200)
     parser.add_argument('--upgrade-from-v070', action='store_true')
     args = parser.parse_args()
-    if args.upgrade_from_v070 and (args.version != P.NEXT_RC or args.mode != 'smoke'):
+    if args.upgrade_from_v070 and (args.version not in P.V080_CANDIDATES or args.mode != 'smoke'):
         parser.error('--upgrade-from-v070 is scoped to the v0.8.0 candidate smoke run')
     base = args.work_root
     if (not base.is_absolute() or base == Path(base.anchor) or base.resolve().is_relative_to(ROOT.resolve())
@@ -518,7 +533,7 @@ def main() -> int:
     try:
         cli, config, platform, environment, context, archive, builder, runtime = setup(args, base)
         result['context'] = context
-        expected_examples = 205 if args.version == P.NEXT_RC else EXAMPLES.EXPECTED_EXAMPLES
+        expected_examples = 205 if args.version in P.V080_CANDIDATES else EXAMPLES.EXPECTED_EXAMPLES
         catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)
@@ -526,7 +541,7 @@ def main() -> int:
         if args.mode == 'smoke':
             blink = 'NUCODE_NU54DK/Blink'
             selected = [blink]
-            if args.version == P.NEXT_RC:
+            if args.version in P.V080_CANDIDATES:
                 tfm_blink = blink + ' [tfm_dfu_ble]'
                 build_catalog[tfm_blink] = {**catalog[blink], 'profile': 'tfm_dfu_ble'}
                 selected.extend(('NUCODE_NU54DK/SerialEcho', tfm_blink))
