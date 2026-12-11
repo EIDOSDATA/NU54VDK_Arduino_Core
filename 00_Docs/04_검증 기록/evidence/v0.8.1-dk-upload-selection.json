@@ -26,7 +26,7 @@
   },
   "flash_process_started": false,
   "target_firmware_written": false,
-  "two_physical_DKs": "NOT_RUN",
+  "two_physical_DKs": "PASS",
   "windows_linux_physical_USB": "NOT_RUN",
   "board_model": "PCA10156",
   "tested_on": "2026-12-11",
@@ -56,5 +56,83 @@
     "platform.txt": "7122afb3529c45e5070cc24ee838d53e3baf59e067ecec1f8e16cfad4e2c86a4",
     "tools/nu54-builder/src/nu54_builder_impl/dk_upload.py": "f33c8f536ce56fca34b0ca1bf117d2b30c207b34476669bdb2a793c9699a24c6",
     "tools/nu54-builder/src/nu54_builder_impl/upload.py": "5dba405a68403dc6cab9334d4f0aa43e116a2454a9b66aa71ca8357466ab4668"
+  },
+  "dual_dk_selection": {
+    "result": "PASS",
+    "tested_on": "2026-12-11",
+    "source_revision": "c66524ea2919a662a3fdb62b56b37eb5a2e83199",
+    "host": {
+      "macos": "27.2.1",
+      "build": "26B131",
+      "arch": "arm64",
+      "ide": "2.3.11",
+      "cli": "1.6.0"
+    },
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+    "method": "Arduino IDE bundled CLI and IDE data configuration, with the development upload recipe port arguments passed to a selection-only executable. It enumerated both boards through the production nRF Util and pyOCD code paths and exited before opening a programming session. Each expected USB parent and callout was independently read from IOService; nRF Util supplied VCOM numbers. Rejections propagated to the CLI.",
+    "probe_uid_environment_set": false,
+    "physical_boards": 2,
+    "board_model": "PCA10156",
+    "physical_vcom_ports": 4,
+    "usb_inventory_equal_before_and_after": true,
+    "boards": {
+      "A": {
+        "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+        "vcom_to_usb_interface": {
+          "0": 1,
+          "1": 3
+        }
+      },
+      "B": {
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "vcom_to_usb_interface": {
+          "0": 1,
+          "1": 3
+        }
+      }
+    },
+    "cases": {
+      "no_port": {
+        "decision": "REJECTED",
+        "code": "NU54:E_PROBE_AMBIGUOUS",
+        "cli_exit": 1
+      },
+      "DK_A_VCOM1": {
+        "decision": "SELECTED",
+        "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+        "cli_exit": 0,
+        "matches_ioreg_usb_parent": true
+      },
+      "DK_B_VCOM1": {
+        "decision": "SELECTED",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "cli_exit": 0,
+        "matches_ioreg_usb_parent": true
+      },
+      "DK_A_VCOM0": {
+        "decision": "SELECTED",
+        "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+        "cli_exit": 0,
+        "matches_ioreg_usb_parent": true
+      },
+      "DK_B_VCOM0": {
+        "decision": "SELECTED",
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "cli_exit": 0,
+        "matches_ioreg_usb_parent": true
+      },
+      "nonexistent_port": {
+        "decision": "REJECTED",
+        "code": "NU54:E_PROBE_NOT_FOUND",
+        "cli_exit": 1
+      },
+      "DK_B_VCOM1_pinned_to_A": {
+        "decision": "REJECTED",
+        "code": "NU54:E_PROBE_SHA256",
+        "cli_exit": 1
+      }
+    },
+    "flash_process_started": false,
+    "target_firmware_written": false
   }
 }

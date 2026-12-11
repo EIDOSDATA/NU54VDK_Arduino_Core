@@ -4,6 +4,36 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-dk-dual-usb-selection",
+      "date": "2026-12-11",
+      "reviewed_parent": "c66524ea2919a662a3fdb62b56b37eb5a2e83199",
+      "scope": "두 Nordic DK를 동시에 연결한 Mac에서 대상 선택을 검증하고 검증 기록 목차와 인계 문서에 결과를 반영했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6414,
+        "heading_or_anchor_references": 252,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "dk_selection_unit_tests": 10,
+        "hardware_matched_ports": 4,
+        "hardware_expected_rejections": 3,
+        "evidence_json_validation": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "bd317dd876470d0483b40a323a6eaa2da75ae02137c55fa182c4b4c8dde13640",
+          "bytes_utf8_lf": 55750
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "ea92f27e3cc8807bb38aadef4dd99ef10408b1d9722ccc9966d180ee5f47c3e4",
+          "bytes_utf8_lf": 5926
+        }
+      ]
+    },
+    {
       "id": "v081-dk-upload-target-selection",
       "date": "2026-12-11",
       "reviewed_parent": "2317e122ad943c116a60b8eaa1f54afd13c1e0e5",
