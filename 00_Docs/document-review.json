@@ -4,6 +4,69 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m38-ncs342-radio-builds",
+      "date": "2026-12-11",
+      "reviewed_parent": "cb1e31d6fa877ac86d24e26cdba11603de105ede",
+      "scope": "무선 예제 9개의 SDK·Arduino 대응 관계, 무선 자원·충돌 기준, 두 보드의 메모리·캐시·0.8.0 대조 결과와 M39 실기 범위를 확인했다.",
+      "checks": {
+        "markdown_files": 588,
+        "local_references": 6484,
+        "heading_or_anchor_references": 249,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "radio_host_tests": 28,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "337ffe95277c8eb7fd4a118ba277e5afb250334bc8d40eb66a279e0899049ae3",
+          "bytes_utf8_lf": 53469
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "3abea839ac146cecc0e43c46d5e33a7e00d7ec99c971afea6a713ee57dc1f608",
+          "bytes_utf8_lf": 22423
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/M38_무선_예제_대조.md",
+          "sha256_utf8_lf": "151140cba25b3891a0f19c63479272a575b0496a059fdd004390065ab5e66ca3",
+          "bytes_utf8_lf": 5917
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/M38_무선_자원과_공존.md",
+          "sha256_utf8_lf": "38813be1b22b48c8f2870679142f8ac17ad1b1ed9f4f2314c049d68a25c1fe17",
+          "bytes_utf8_lf": 7977
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "dfc8d37146a7f2bed0be6d2fe83acbceb1d6fb9ceb00cad2797a17825f32d33d",
+          "bytes_utf8_lf": 59272
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "7f9fc4fcf85196f61ea63ad1b2bb0496d100449f4846e611ee2dac0f8ceb1e0f",
+          "bytes_utf8_lf": 9190
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "bedd214f707a6a449e3b231052c9c16995c8dea9ecf7df9a676ab4987b875698",
+          "bytes_utf8_lf": 10970
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "19c890b2158e9dd36497ab0c3a1955a59afdb344f366785a7736e8b1e595c215",
+          "bytes_utf8_lf": 9858
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "8cb6dc867bdd1810275eeb02a37e708eee1bd74fcc8d744fc626049421506eef",
+          "bytes_utf8_lf": 4661
+        }
+      ]
+    },
+    {
       "id": "v081-published-stable-install",
       "date": "2026-12-11",
       "reviewed_parent": "b82f5c5582737ca2ca2e00b469344b37cd56e8d1",

@@ -15,9 +15,13 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 ## 다음 개발 작업
 
-로컬과 원격의 유지보수 브랜치는 `main`과 `Dev-0.8.1`입니다. 정리한 다섯 브랜치의 마지막 커밋과 복원 번들 해시는 [브랜치 정리 기록](<04_검증 기록/evidence/v0.8.1-support-branches.json>)에 있습니다.
+현재 개발 브랜치는 `Dev-0.9.0`이고, `main`과 `Release-0.8.1`은 공개판 기준입니다. 이전 지원 브랜치의 마지막 커밋과 복원 번들 해시는 [브랜치 정리 기록](<04_검증 기록/evidence/v0.8.1-support-branches.json>)에 있습니다.
 
-**현재 개발 브랜치는 `Dev-0.8.1`입니다.** Nordic DK 한 대의 자동 식별, 여러 대의 포트 선택, 분리·불일치 시 업로드 중단을 패치 범위로 합니다. macOS에서 실물 DK 한 대의 자동 선택과 두 대를 동시에 연결한 상태의 포트 선택을 확인했습니다. 네 VCOM 모두 해당 보드의 J-Link를 선택했고, 기존 단일 대상 메뉴에서 두 대를 연결한 채 포트를 생략하거나 다른 DK의 프로브를 지정하면 기록 전에 중단했습니다. 두 보드의 펌웨어를 유지했습니다. Windows·Linux의 실물 USB 검증은 남아 있습니다. [업로드 방법](<02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>) · [대상 선택 검증 기록](<04_검증 기록/evidence/v0.8.1-dk-upload-selection.json>)
+**v0.9.0 M38의 빌드 검증을 마쳤습니다.** 두 보드 메뉴에서 대표 스케치와 프로파일 전환을 빌드했고, 기본 Blink의 Flash 81,868 B·RAM 29,443 B와 복귀 후 HEX를 확인했습니다. M39는 단독 802.15.4·ESB 송수신과 지정 BLE 공존에서 실제 상대의 데이터·오류 복구·종료 후 재시작을 검증합니다. [빌드 결과표](TODO_v0.9.0.md#두-보드의-빌드-결과) · [원장](<04_검증 기록/evidence/m38-radio-builds-ncs342.json>)
+
+### v0.8.1 업로드 개선 기록
+
+0.8.1에는 Nordic DK 한 대의 자동 식별, 여러 대의 포트 선택, 분리·불일치 시 업로드 중단을 반영했습니다. macOS에서 실물 DK 한 대의 자동 선택과 두 대를 동시에 연결한 상태의 포트 선택을 확인했습니다. 네 VCOM 모두 해당 보드의 J-Link를 선택했고, 기존 단일 대상 메뉴에서 두 대를 연결한 채 포트를 생략하거나 다른 DK의 프로브를 지정하면 기록 전에 중단했습니다. 두 보드의 펌웨어를 유지했습니다. Windows·Linux의 실물 USB 검증은 남아 있습니다. [업로드 방법](<02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>) · [대상 선택 검증 기록](<04_검증 기록/evidence/v0.8.1-dk-upload-selection.json>)
 
 **여러 대에 같은 스케치를 올릴 때는** Upload probe에서 **NU54VDK + Nordic nRF54L15 DK (choose boards)**를 선택합니다. Mac의 IDE 메뉴와 두 실물 DK의 개별·전체 선택 및 취소를 확인했습니다. Standard Blink는 한 번 빌드했고, 동일 HEX의 순차 호출과 첫 오류·연결 분리 시 중단은 모의 기록기로 검증했습니다. 모의 시험에서는 두 보드에 같은 HEX를 전달하고 보드별 CMSIS-DAP·J-Link 보호 설정을 확인했습니다. NU54VDK 단독과 혼합 USB 실기, 실제 순차 쓰기, Windows·Linux 실물 USB 시험은 남아 있습니다. [혼합 보드 검증](<04_검증 기록/evidence/v0.8.1-mixed-board-upload.json>) [여러 DK 실기 및 모의 기록](<04_검증 기록/evidence/v0.8.1-dk-multi-upload.json>)
 
@@ -26,8 +30,6 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 **0.8.1 RC1**은 소스 `7edb1be1`의 비공개 후보입니다. macOS에서는 IDE와 CLI에서 신규 설치·공개 0.8.0 갱신을 확인했고, IDE의 별칭 창과 선택 창에 연결된 두 DK가 한 줄씩 표시됐습니다. Windows Server 2025와 Ubuntu 24.04 러너에서도 같은 ZIP으로 CLI 신규 설치·갱신을 검증했습니다. 네 설치본에서 빌드한 Standard Blink의 HEX가 일치했습니다. [macOS 검증 원장](<04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json>) · [Windows·Ubuntu 검증 원장](<04_검증 기록/evidence/v0.8.1-rc1-windows-linux-install.json>)
 
 **0.8.1 정식 공개**를 완료했습니다. 승인된 `7edb1be1`에 태그를 붙이고 Release에 게시한 자산 7개의 해시를 검증한 후 stable 인덱스를 0.8.1 단일 버전으로 전환했습니다. 공개 인덱스를 사용한 Mac 신규 설치와 0.7.0·0.8.0에서의 갱신에 모두 성공했습니다. IDE 2.3.11에서도 새 프로필로 설치해 **0.8.1 installed**를 확인했습니다. [IDE 신규 설치](<04_검증 기록/evidence/v0.8.1-public-ide.json>) · [공개 설치·갱신 검증](<04_검증 기록/evidence/v0.8.1-public-install.json>) · [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [공개 다운로드 검증](<04_검증 기록/evidence/v0.8.1-public-assets.json>)
-
-v0.9.0 M38~M41의 기존 계획은 패치 이후로 보류합니다. [무선·네트워크 계획](TODO_v0.9.0.md) · [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
 
 ## 개발 환경과 결과 기록
 

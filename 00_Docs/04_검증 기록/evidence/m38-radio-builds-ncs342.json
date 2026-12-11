@@ -1,0 +1,1395 @@
+{
+  "schema_version": 1,
+  "milestone": "M38",
+  "scope": "컴파일·링크, Kconfig·메모리, 프로파일 전환 및 빌드 충돌. 무선 송수신·장치 업로드·자원 반환 실기는 M39.",
+  "source_revision": "cb1e31d6fa877ac86d24e26cdba11603de105ede",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "sdk": {
+    "ncs": "v3.4.2",
+    "nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "nrfxlib_revision": "43e5c2a78592f917d47b06e56d7df0bce4a87493",
+    "toolchain": "fa36dcc52a",
+    "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9"
+  },
+  "host": {
+    "os": "macOS 27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:56Z",
+    "cli_sha256": "b12ae29cf0aeaa29c7698c667d604583a8078ca092fb860150ad9815ea1fcf62"
+  },
+  "boards": {
+    "pyocd": "NU54VDK",
+    "dk_jlink": "Nordic nRF54L15 DK"
+  },
+  "zephyr_target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "default_feature_set": "standard",
+  "previous_public_package": {
+    "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+    "zip_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+    "verified_installed_files": 999,
+    "verified_installed_files_after": 999,
+    "retained_receipts_sha256": {
+      "baseline.json": "56427cb2c41070c585a194ff7f5bb10b61d57d9deee2dd570756b55b5076701c",
+      "comparison.json": "96958c9121ab5ade0ba34f0256fdcf5954d71a55dc658602f2f8627fce7815d4"
+    }
+  },
+  "evidence_paths_relative_to_work": {
+    "dev": "m38/attempt-01",
+    "v080": "m38-v080-reference"
+  },
+  "method": {
+    "representatives": "공개 예제 디렉터리와 sidecar를 그대로 사용. 각 보드의 upload_probe 메뉴를 설정하고 compile만 실행.",
+    "switch": "보드별 같은 Blink와 --build-path를 유지해 기본 → radio_esb → 기본으로 전환. 첫/셋째 명령에 feature_set 생략.",
+    "baseline": "동일 SDK·CLI·스케치. 직접 검증한 0.8.0 Boards Manager 설치본에서 dk_jlink 경로로 11개 구성 재빌드. 두 현재 경로와 각각 대조.",
+    "memory": "Arduino CLI Flash=text+data, RAM=data+bss. 각 ELF 기반 resource_audit와 대조.",
+    "kconfig": "null은 생성된 .config에 해당 기호가 없음, n은 명시적 미설정. 전체 파일 SHA-256과 모든 Kconfig 기호를 함께 비교.",
+    "files": "원래 .ino·로그·ELF·HEX·빌드 매니페스트와 .config의 SHA-256. 캐시 키는 input-manifest.json의 정규 JSON SHA-256으로 재검산."
+  },
+  "sdk_sample_yaml_sha256": {
+    "esb/esb_ptx": "19f1365bcf9f87ea3c249c33a10a430c73318f020c4fea8682a6f35923437232",
+    "esb/esb_prx": "9dccf543bbda394071cf7c01a371ec74d68ca06dc15c28383692138ec5d24347",
+    "esb/esb_prx_ble": "086986c93932637ac568b26916f1a3e09528f4d9ec250c094c39624a18b54a5f",
+    "esb/esb_ptx_ble": "9ec5133b7da862cf2077f9a915c2c685ab3523d51e31b339b1f2f29f168e0788",
+    "esb/esb_monitor": "fda1e655f0559d1af7babf699ecb9d8edfeb8b8557119a3a31ea6e67f52d813d",
+    "peripheral/802154_phy_test": "2cd5dbcddfe7b5034fbd6d597ce79f7e88b70010bbb085955e3b9e92f87f36cd",
+    "peripheral/802154_sniffer": "43168ead6e5bed52fe3fcb286cc3feef94df04b2c5bc0f7e748e376de0da4aa6",
+    "mpsl/timeslot": "1592010cb10a847fba4ab1e21886ae29cf1968f0706ce881ae7118bba14e03e5",
+    "peripheral/radio_test": "0d525203875474337a324c52a89145046b7b59fd99d0a1ff22a639a77d4fadae"
+  },
+  "cache_switch": {
+    "pyocd": {
+      "sequence": [
+        "pyocd-01-Blink",
+        "pyocd-02-Blink",
+        "pyocd-03-Blink"
+      ],
+      "same_sketch_and_build_path": true,
+      "distinct_configuration_cache_keys": 2,
+      "standard_return_reused": true,
+      "restored_standard_hex_and_kconfig": true
+    },
+    "dk_jlink": {
+      "sequence": [
+        "dk_jlink-01-Blink",
+        "dk_jlink-02-Blink",
+        "dk_jlink-03-Blink"
+      ],
+      "same_sketch_and_build_path": true,
+      "distinct_configuration_cache_keys": 2,
+      "standard_return_reused": true,
+      "restored_standard_hex_and_kconfig": true
+    }
+  },
+  "summary": {
+    "passing_compiles": 24,
+    "expected_rejections": 4,
+    "unique_profile_sketch_pairs": 11,
+    "routes_matching_memory_per_pair": 11,
+    "routes_matching_hex_per_pair": 11,
+    "routes_matching_whole_kconfig_per_pair": 11,
+    "vs_080_same_memory_runs": 24,
+    "vs_080_same_hex_runs": 24,
+    "vs_080_same_whole_kconfig_runs": 0,
+    "vs_080_same_kconfig_symbols_runs": 24,
+    "vs_080_same_kconfig_after_normalizing_core_path_comments_runs": 24,
+    "host_contract_tests_passed": 28,
+    "hardware_tests_this_run": "NOT RUN"
+  },
+  "cases": [
+    {
+      "profile": "standard",
+      "sketch": "Blink",
+      "source_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+      "selected_libraries": [],
+      "v080": {
+        "flash_bytes": 81868,
+        "ram_bytes": 29443,
+        "config_sha256": "4f38def88261b08669e167e1effc3185b002d901c5c8c3c841d046479d412716",
+        "elf_sha256": "1e79297f3b6e0df61c669f6d36bfedae4e123d1d86f30c49694c19a4c46bd7db",
+        "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "build_manifest_sha256": "137f6b69bc7ed5f8453f34aafd0c871921c98c38708805f5768dcdeca762d3cc",
+        "log_sha256": "4e1cefab5527831a89f3439cb42981415e9fc918d13337f7d97332bc973bc14c"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "n",
+        "CONFIG_BT_MESH": null,
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "n",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-01-Blink",
+        "dk_jlink-03-Blink",
+        "pyocd-01-Blink",
+        "pyocd-03-Blink"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "radio_esb",
+      "sketch": "Blink",
+      "source_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+      "selected_libraries": [],
+      "v080": {
+        "flash_bytes": 57852,
+        "ram_bytes": 26289,
+        "config_sha256": "1c11a54166259fadb37bf09b4b901072a99cf41830a5b3f62dcd90d743ffff68",
+        "elf_sha256": "c583431f2e42d7c76b1f15a403161367110890d071daaa920563ada7d1613265",
+        "hex_sha256": "845131f408592aff9067cb792c8534154e753d5b14877be562f01cf022adca5d",
+        "build_manifest_sha256": "926c8a5a9a0e0c28e9600f0d9d4732fd0d011f73e0c56851af807d6b865f5091",
+        "log_sha256": "0fe37ef38a45168ae473d23d2485dde798cb0352485df0a0e32a0f624fc47593"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "n",
+        "CONFIG_BT_MESH": null,
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "n",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-02-Blink",
+        "pyocd-02-Blink"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "radio_ieee802154",
+      "sketch": "Radio154Transmitter",
+      "source_sha256": "a947f69f94a3bf07eefae2e82b3b00e5a56beca75c3a561333f9f7a78c597b37",
+      "selected_libraries": [
+        "nucode.radio.ieee802154"
+      ],
+      "v080": {
+        "flash_bytes": 97462,
+        "ram_bytes": 38752,
+        "config_sha256": "79c83a84e2a944be8eb9292e9a33c2ff052ab114da4d956ae892e8b13ed5b5ab",
+        "elf_sha256": "2a04297213a6d19cec418081c8d22f507e1e165fdd6bde72942c14c0fefccefc",
+        "hex_sha256": "9449f4d446c294084d2329e9d216683fe65aae34a7fb70c93dbfd8811ca4a320",
+        "build_manifest_sha256": "a2ef889f7c2dcf8055a84beb4a265a9261981ba9bcf8a64114cfd33ba8a2d231",
+        "log_sha256": "be396f11237cbc9ba46aeae6769ab33c0762c951df2d4fea7d196851946a30d6"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "n",
+        "CONFIG_BT_MESH": null,
+        "CONFIG_NRF_802154_RADIO_DRIVER": "y",
+        "CONFIG_NRF_802154_SL": "y",
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-04-Radio154Transmitter",
+        "pyocd-04-Radio154Transmitter"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "radio_ieee802154",
+      "sketch": "Radio154Receiver",
+      "source_sha256": "2380ab21a405cfbe2e39169b529c39b6ad37abb2133c5375befbd365b9ab2566",
+      "selected_libraries": [
+        "nucode.radio.ieee802154"
+      ],
+      "v080": {
+        "flash_bytes": 97158,
+        "ram_bytes": 38748,
+        "config_sha256": "79c83a84e2a944be8eb9292e9a33c2ff052ab114da4d956ae892e8b13ed5b5ab",
+        "elf_sha256": "518ca8483c1b3ab82f9fd0de9ec571f5a9b821ee97e514d04c95a76a52f29d6f",
+        "hex_sha256": "242587c6850ff7b9f2321d39283e47af9decd39615f62b671caa71b279f3a3e8",
+        "build_manifest_sha256": "4f10e9a09238f0d8f530f8c64216e483aba3930fc1f028fc3f7c35f100327fe5",
+        "log_sha256": "5fbef5a8487d3ae274c632e14ce8ce75268ca6e800b2358e8978c2715b398819"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "n",
+        "CONFIG_BT_MESH": null,
+        "CONFIG_NRF_802154_RADIO_DRIVER": "y",
+        "CONFIG_NRF_802154_SL": "y",
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-05-Radio154Receiver",
+        "pyocd-05-Radio154Receiver"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "radio_esb",
+      "sketch": "EsbPtx",
+      "source_sha256": "6f96e0e27cc70b943f811a2336e5a0dd7b38fe50dfc816e21fb97491cd45a504",
+      "selected_libraries": [
+        "nucode.radio.esb"
+      ],
+      "v080": {
+        "flash_bytes": 66920,
+        "ram_bytes": 27880,
+        "config_sha256": "6b8e7b04cc8363f0c39527982edbc49b14e18fc32fdcc18fca442ca1c7ef9749",
+        "elf_sha256": "ee91f2e41ff6394747930479ceceab8627bf8e0410b629acc0579056a0e8238a",
+        "hex_sha256": "839ff2cec141e54cd6f7a6c23f27a20965a24b55f0978ab44184c752547dfc7e",
+        "build_manifest_sha256": "b3a986cadcb825c72561398e1b2bc4c8c9d0f860a24b16017a6c19c39e2063b6",
+        "log_sha256": "e22ef1a460f87b717a904e8ad0bac0c9d556de21274419b486144186f34c216b"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "n",
+        "CONFIG_BT_MESH": null,
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "y",
+        "CONFIG_ESB_CLOCK_INIT": "y",
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": "n",
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": null,
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-06-EsbPtx",
+        "pyocd-06-EsbPtx"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "radio_esb",
+      "sketch": "EsbPrx",
+      "source_sha256": "d43ac902f6b10385d9f328207581e241502573b9b4d5c3939dc2ffc22efbb788",
+      "selected_libraries": [
+        "nucode.radio.esb"
+      ],
+      "v080": {
+        "flash_bytes": 66876,
+        "ram_bytes": 27876,
+        "config_sha256": "6b8e7b04cc8363f0c39527982edbc49b14e18fc32fdcc18fca442ca1c7ef9749",
+        "elf_sha256": "c89cd5acbb227f4736a529a254d7cbe8570fb8d183a9af83b0932c95b1ebb067",
+        "hex_sha256": "5a3c63f47566fa29f22c77b5989064ab616a0f94b6e310c005aa98943cbfa702",
+        "build_manifest_sha256": "48e5191c86b6fceaaaaf110a51df19fafe042ecfecc5c0192b949196ade8d3ac",
+        "log_sha256": "56bd5e5b9a5eef5c0b527a9aa5be88ff90c044bb21fc929a93440822217de330"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "n",
+        "CONFIG_BT_MESH": null,
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "y",
+        "CONFIG_ESB_CLOCK_INIT": "y",
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": "n",
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": null,
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-07-EsbPrx",
+        "pyocd-07-EsbPrx"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "ble",
+      "sketch": "NUSPeripheral",
+      "source_sha256": "030423e3f9f94282c8ee26be9a0d3db4cdc85bf3804c698bccbc03106e981443",
+      "selected_libraries": [
+        "nucode.ble.nus"
+      ],
+      "v080": {
+        "flash_bytes": 348508,
+        "ram_bytes": 138935,
+        "config_sha256": "bc7c0656c4daf0884b2a0e0475924c89f7c1c5d7753b09dcfdbdac7d3816615c",
+        "elf_sha256": "d45c893438126fdfa2fbd57aaf5bcf087431baf660b0dac94ddaaa9b55a664bb",
+        "hex_sha256": "99d318e82b5cd9de42f79344c658bd67c3c8be8586990730803ed0f36c6510f4",
+        "build_manifest_sha256": "b8613d5c3ae570ccffcc32e9fe9003c69bde856a0a41d672d2dc9e06a8255d59",
+        "log_sha256": "05872032d425b53652430ab13aeb80ec22cf24b5ccd386120d0214c946349dc7"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "y",
+        "CONFIG_BT_MESH": "n",
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-08-NUSPeripheral",
+        "pyocd-08-NUSPeripheral"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "coexistence_ble_154",
+      "sketch": "Ble154Coexistence",
+      "source_sha256": "a0ef80627c5e6e517444ffc9c28c4ea8826902a6fa154fde9fd6fefce4e87b1d",
+      "selected_libraries": [
+        "nucode.ble.nus",
+        "nucode.radio.coexistence",
+        "nucode.radio.ieee802154"
+      ],
+      "v080": {
+        "flash_bytes": 358455,
+        "ram_bytes": 143605,
+        "config_sha256": "5ba2209f8dab8c537d57362ce8d0bbe246327e6e2ffb63397becde2db62d0e88",
+        "elf_sha256": "4446d050d8e1d5c67d60b1cc9bd82b3b565ab94c66e5ebbdc04bfe1f471e490a",
+        "hex_sha256": "7ee244b2d4d6f595f4043ad8c49bb8dca6515ecf6110c6d3e641f8da2fece5ff",
+        "build_manifest_sha256": "21a95fb4956dc381371541f6d77f7fcc2a9ffcedd875d73677638e8fbe13b1de",
+        "log_sha256": "fa958451adfede52bcf97c84802cb525ecf2274ea077c0016956c2070199defa"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "y",
+        "CONFIG_BT_MESH": "n",
+        "CONFIG_NRF_802154_RADIO_DRIVER": "y",
+        "CONFIG_NRF_802154_SL": "y",
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-09-Ble154Coexistence",
+        "pyocd-09-Ble154Coexistence"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "coexistence_ble_esb",
+      "sketch": "BleEsbCoexistence",
+      "source_sha256": "6f5570528eaeed8ff28823c9baa910e5dbdf635e67e3985ab279328df55e8e74",
+      "selected_libraries": [
+        "nucode.ble.nus",
+        "nucode.radio.coexistence",
+        "nucode.radio.esb"
+      ],
+      "v080": {
+        "flash_bytes": 337600,
+        "ram_bytes": 135856,
+        "config_sha256": "16e86224b9530b9070638859c776be560c8f4338d400b79589e92ad21fab4da7",
+        "elf_sha256": "75f9cbe2fce5049596299a416f51e197fe750deb4507c8906e53bad5f8ddb24d",
+        "hex_sha256": "94207ca2682927ee76eec0295d8b3d54cdd864963c58ecfb26b295712d2b37a1",
+        "build_manifest_sha256": "abf7c9775c75bd18af46f99fc1e37ff5b1d6769907c1d7c7179ca58754fecf80",
+        "log_sha256": "467f1a2627e4f5a33b640f7e3196e81c301d87f733029dd4eacfc9531e9a63a9"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "y",
+        "CONFIG_BT_MESH": "n",
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "y",
+        "CONFIG_ESB_CLOCK_INIT": "y",
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": "y",
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "2",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-10-BleEsbCoexistence",
+        "pyocd-10-BleEsbCoexistence"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "coexistence_ble_mesh",
+      "sketch": "BleMeshCoexistence",
+      "source_sha256": "8e9444d58549a53980848662fad2df10d41ee4dad0960e8df1e3d85f24f0e5ff",
+      "selected_libraries": [
+        "nucode.ble.nus",
+        "nucode.ble.mesh",
+        "nucode.radio.coexistence"
+      ],
+      "v080": {
+        "flash_bytes": 424316,
+        "ram_bytes": 170442,
+        "config_sha256": "2d72e448bc604c22e9253520fc5a256be8b7ecc542feaa572c9ba34d3626fb1c",
+        "elf_sha256": "1c1a9c926aa03bc0898ba056eefee6700e0c9d3f8b3f3f17225037c8061cabc8",
+        "hex_sha256": "6097a3c137f1da09bc2b0e7b91cf9f03c83d93c420739e33cc3f651e1653ae7f",
+        "build_manifest_sha256": "ac9115974319815bbd6796d9feb54f002a497dffe0ed619161987d2dd36c6128",
+        "log_sha256": "19cd6e0fbc635755e3a6e6c0b3c6566b9038ff4e7f11db76056ad236340cc03e"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "y",
+        "CONFIG_BT_MESH": "y",
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": null,
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": null
+      },
+      "current_runs": [
+        "dk_jlink-11-BleMeshCoexistence",
+        "pyocd-11-BleMeshCoexistence"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    },
+    {
+      "profile": "external_coexistence",
+      "sketch": "RadioCoexistenceOneWire",
+      "source_sha256": "13b294a46ebe46daaebc2a3f42c90175e8b166673ac9a0f83a6fb35af03283a4",
+      "selected_libraries": [
+        "nucode.ble.nus",
+        "nucode.radio.coexistence"
+      ],
+      "v080": {
+        "flash_bytes": 327888,
+        "ram_bytes": 134037,
+        "config_sha256": "34878203200d878b911f971db666908297587a1363eb2a5f6ff9df68ee0e7625",
+        "elf_sha256": "504e94bebcd6429603db13bd830c6103c277385decf9070356f85d0414e16b06",
+        "hex_sha256": "1d58826c79d873567fbf30f8fed62ed530d7b09c2c7fa343842aa8f560c813f7",
+        "build_manifest_sha256": "99c64e1993c44d3d1f3edbdca6a4badc5dd3e457c2822c91d7799bf927e7d2b4",
+        "log_sha256": "52a7f111c03fd55c135bbc6785b59b50a76431615a941d37c26e1857eeb09fb8"
+      },
+      "resolved_wireless_kconfig": {
+        "CONFIG_BT": "y",
+        "CONFIG_BT_MESH": "n",
+        "CONFIG_NRF_802154_RADIO_DRIVER": "n",
+        "CONFIG_NRF_802154_SL": null,
+        "CONFIG_ESB": "n",
+        "CONFIG_ESB_CLOCK_INIT": null,
+        "CONFIG_MPSL": "y",
+        "CONFIG_ESB_MPSL_TIMESLOT": null,
+        "CONFIG_MPSL_TIMESLOT_SESSION_COUNT": "0",
+        "CONFIG_MPSL_CX_1WIRE": "y",
+        "CONFIG_NUCODE_RADIO_COEX_ONEWIRE": "y"
+      },
+      "current_runs": [
+        "dk_jlink-12-RadioCoexistenceOneWire",
+        "pyocd-12-RadioCoexistenceOneWire"
+      ],
+      "two_board_routes_equal": {
+        "flash_bytes": true,
+        "ram_bytes": true,
+        "kconfig_sha256": true,
+        "hex": true
+      }
+    }
+  ],
+  "runs": [
+    {
+      "start_utc": "2026-12-11T13:09:41+00:00",
+      "end_utc": "2026-12-11T13:10:14+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink",
+      "profile": "standard",
+      "sketch": "Blink",
+      "case": "switch-a",
+      "cli_exit": 0,
+      "log_sha256": "cc81feee306514693c049f035f18f791b881b97e805188244de147f158385c80",
+      "run_id": "dk_jlink-01-Blink",
+      "flash_bytes": 81868,
+      "ram_bytes": 29443,
+      "artifacts_sha256": {
+        "hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "elf": "3b1873cf60dadba552a1242401f050ba473478dda0dceb14533b759c8d1fb795"
+      },
+      "manifest_sha256": "6a04d8c56aff518202de5a4bf0cc13670c6659d4a5c03de31c4ecdd39af34218",
+      "cache_key": "6d6feecbd6dc2c9c4904bc8352f9236cada7e7cca2d42ab396e4a8efeb5b66de",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "4ef2e32be397bff21d7c1c20aaf95bec1293db8b404deb6178926874b523e2a4",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:10:14+00:00",
+      "end_utc": "2026-12-11T13:10:45+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "profile": "radio_esb",
+      "sketch": "Blink",
+      "case": "switch-b",
+      "cli_exit": 0,
+      "log_sha256": "cc5e5a0d4ac4772cead5895385a2059a4e00504c78ae99428aa40c24e1a5cfd3",
+      "run_id": "dk_jlink-02-Blink",
+      "flash_bytes": 57852,
+      "ram_bytes": 26289,
+      "artifacts_sha256": {
+        "hex": "845131f408592aff9067cb792c8534154e753d5b14877be562f01cf022adca5d",
+        "elf": "8a9216afccd9ed6403411489b9e8f087a3874767dd461229417254b3079839e8"
+      },
+      "manifest_sha256": "aca415ad363ec6529c5c15fad84629df38200f5a85d3bd1dddc33783d88a9bb7",
+      "cache_key": "9122ce4e650bfda617bb6a142d932fb2f5b20dea066151aba90ba425ca67e03e",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "6c352c0f70536e766d5c3b239d883fa9e4b9bbcccd2b409f7e6e04489d079176",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:10:45+00:00",
+      "end_utc": "2026-12-11T13:10:55+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink",
+      "profile": "standard",
+      "sketch": "Blink",
+      "case": "switch-a-return",
+      "cli_exit": 0,
+      "log_sha256": "6416c7bc6be9483446777561910e1800bb704c7185260f827ea7f333e6237c74",
+      "run_id": "dk_jlink-03-Blink",
+      "flash_bytes": 81868,
+      "ram_bytes": 29443,
+      "artifacts_sha256": {
+        "hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "elf": "3b1873cf60dadba552a1242401f050ba473478dda0dceb14533b759c8d1fb795"
+      },
+      "manifest_sha256": "fc7283c00532097f39583c3c693f3a3e1fc59c22920895acbc1128886ddd4a8f",
+      "cache_key": "6d6feecbd6dc2c9c4904bc8352f9236cada7e7cca2d42ab396e4a8efeb5b66de",
+      "cache_reused": true,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "4ef2e32be397bff21d7c1c20aaf95bec1293db8b404deb6178926874b523e2a4",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:10:55+00:00",
+      "end_utc": "2026-12-11T13:11:37+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "profile": "radio_ieee802154",
+      "sketch": "Radio154Transmitter",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "44fd49b14b6f51340dd64aa49b1b6442cb3b641f40ae525c8f0d9e75b93cdbab",
+      "run_id": "dk_jlink-04-Radio154Transmitter",
+      "flash_bytes": 97462,
+      "ram_bytes": 38752,
+      "artifacts_sha256": {
+        "hex": "9449f4d446c294084d2329e9d216683fe65aae34a7fb70c93dbfd8811ca4a320",
+        "elf": "8b45b997df09e80ad24063274f61d62549280b5fdbe583696aedc2d452b3d98c"
+      },
+      "manifest_sha256": "527305f1db6a062abdac9d4edb838db506182fd5f6e29f5d475cfec07bb4fb0b",
+      "cache_key": "54b57e12283d26e38db1f5c86ce259f4ef074b6f2985f2898b9887bc092650d7",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "5d355dda24c258a415fa0fdf7315cb3c0456c1cb408f09789600ceb8e1c6a506",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:11:37+00:00",
+      "end_utc": "2026-12-11T13:12:19+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "profile": "radio_ieee802154",
+      "sketch": "Radio154Receiver",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "03c9fc62ba61e1432ffddeeec1db7305fd1565ede401505d40890c23dca364f7",
+      "run_id": "dk_jlink-05-Radio154Receiver",
+      "flash_bytes": 97158,
+      "ram_bytes": 38748,
+      "artifacts_sha256": {
+        "hex": "242587c6850ff7b9f2321d39283e47af9decd39615f62b671caa71b279f3a3e8",
+        "elf": "98b90119c6bbc1404226c20a1bf9b80e7d702e85bb8c822f2304bb6772f435de"
+      },
+      "manifest_sha256": "365eabe4fc1937aa0b7e2eda5443bd43aedf65cf4fa907a1821d107d82be95f2",
+      "cache_key": "d3cfb56a1dbafb331739ced3a35a3e2d9b8b92d40c3a5d37e91eb7869cd50431",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "5d355dda24c258a415fa0fdf7315cb3c0456c1cb408f09789600ceb8e1c6a506",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:12:19+00:00",
+      "end_utc": "2026-12-11T13:12:58+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "profile": "radio_esb",
+      "sketch": "EsbPtx",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "ef63d3fff1b2f28278bf2dcb54acb436ad1b4e37a91eb591c756945dc08ccb96",
+      "run_id": "dk_jlink-06-EsbPtx",
+      "flash_bytes": 66920,
+      "ram_bytes": 27880,
+      "artifacts_sha256": {
+        "hex": "839ff2cec141e54cd6f7a6c23f27a20965a24b55f0978ab44184c752547dfc7e",
+        "elf": "9c2bb8a0dad90c64b0ea6764912bc6ae2d96b34e0b4b76695ff593ff2a497642"
+      },
+      "manifest_sha256": "b46295f9c164f286b562ac0504bbbaa4afebe70cb51559dfe30ea535a6e9fe3d",
+      "cache_key": "f1ad42a398e4a15a65e11057acc7ddd070041960e9d8fbdedf188d80ab0c1af9",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "09e9f5e8484bddf52fa4860d604408dcc8df7cf2904f3d9ab28c07894dee362d",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:12:58+00:00",
+      "end_utc": "2026-12-11T13:13:38+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "profile": "radio_esb",
+      "sketch": "EsbPrx",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "69f4a75c7850c5b893e7aa3c5f324cb06ea3fff5f429edaddac49d73057138e9",
+      "run_id": "dk_jlink-07-EsbPrx",
+      "flash_bytes": 66876,
+      "ram_bytes": 27876,
+      "artifacts_sha256": {
+        "hex": "5a3c63f47566fa29f22c77b5989064ab616a0f94b6e310c005aa98943cbfa702",
+        "elf": "b2b425b293a9f48e0cce4378795e9b2beab5259689b87c3c47cd248cc4429bbc"
+      },
+      "manifest_sha256": "22199d3aee0b26eed5d0fb5f35f5f5eb98e62dc70c12d328f53f0fe94270c911",
+      "cache_key": "defac4dab52a57b254d68aefbec3585721334e919650c80f09af267b25da5b3f",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "09e9f5e8484bddf52fa4860d604408dcc8df7cf2904f3d9ab28c07894dee362d",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:13:38+00:00",
+      "end_utc": "2026-12-11T13:14:25+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=dk_jlink",
+      "profile": "ble",
+      "sketch": "NUSPeripheral",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "091541220b5db53f7171c92608e3cb52308f0feb1da3e8747a05232e356b5e8f",
+      "run_id": "dk_jlink-08-NUSPeripheral",
+      "flash_bytes": 348508,
+      "ram_bytes": 138935,
+      "artifacts_sha256": {
+        "hex": "99d318e82b5cd9de42f79344c658bd67c3c8be8586990730803ed0f36c6510f4",
+        "elf": "d84f546a47db1062f43658eb13d83f4e93eb96bad253f1ffea5432e7390269d4"
+      },
+      "manifest_sha256": "c751f50e01a26f00828748e29f5257e97cd79f1fe0918cda226e86a23f707262",
+      "cache_key": "754ca9cfff729b89fd2228c125fc0b1ff20665bc99b9a2b8589316d03d173a6e",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "636301ef1bc3597b12e05fcfc0b36921c37c4917047777f0e641707c309a2d5f",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:14:25+00:00",
+      "end_utc": "2026-12-11T13:15:15+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+      "profile": "coexistence_ble_154",
+      "sketch": "Ble154Coexistence",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "d518ec713bbaebafc522c791f8813142b8c7dbc39c84cf02cedcecec604b045c",
+      "run_id": "dk_jlink-09-Ble154Coexistence",
+      "flash_bytes": 358455,
+      "ram_bytes": 143605,
+      "artifacts_sha256": {
+        "hex": "7ee244b2d4d6f595f4043ad8c49bb8dca6515ecf6110c6d3e641f8da2fece5ff",
+        "elf": "29bcc73ffaaebbd52dff2efab06d69cf1c917316ad2597ff5c56b42091c228f5"
+      },
+      "manifest_sha256": "7e3d0f180ea509a5520adbedffc12907d9e472ae5cb8a66ddf109b98359c8f9b",
+      "cache_key": "b990b405145e5dbf83f1289390979d9a3c5b65525c87c25549116f946d3ffb88",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "0f57abec58ad14cefb89de68be9f6142d3f12ee2c0c2304e588868a8d85029bd",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:15:15+00:00",
+      "end_utc": "2026-12-11T13:16:02+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=dk_jlink",
+      "profile": "coexistence_ble_esb",
+      "sketch": "BleEsbCoexistence",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "3924e2945b7e77a3b8e2419518728c900ddf28e988fb6ca3a0034875f6d980ee",
+      "run_id": "dk_jlink-10-BleEsbCoexistence",
+      "flash_bytes": 337600,
+      "ram_bytes": 135856,
+      "artifacts_sha256": {
+        "hex": "94207ca2682927ee76eec0295d8b3d54cdd864963c58ecfb26b295712d2b37a1",
+        "elf": "0e013429f060cd32cbdebb9ed625ad87b7c429a017d0251c0565250f1537b839"
+      },
+      "manifest_sha256": "a6b905f767fbec26a77adccf047d6067bfed1bdcb2a7d4ee10fd6cea020bd9c6",
+      "cache_key": "43e0eda93fd387b99fba2866ec9c784eb03626f792c64e266e0b8e64a32a05c5",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "d6aa18986cfc13fde2b4dce1d6331e4d09fb20aaaebe640a69863b3319f5b7a9",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:16:02+00:00",
+      "end_utc": "2026-12-11T13:16:53+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_mesh,upload_probe=dk_jlink",
+      "profile": "coexistence_ble_mesh",
+      "sketch": "BleMeshCoexistence",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "63b18d82ab167e2d9d0e6ab75bc472a8d0c75b231fc66a7a025fc045cf4222c3",
+      "run_id": "dk_jlink-11-BleMeshCoexistence",
+      "flash_bytes": 424316,
+      "ram_bytes": 170442,
+      "artifacts_sha256": {
+        "hex": "6097a3c137f1da09bc2b0e7b91cf9f03c83d93c420739e33cc3f651e1653ae7f",
+        "elf": "d29b7217e546cf3bffcb8a6a9d831c1a4b09ba3250ca8518b6eccd890c907b89"
+      },
+      "manifest_sha256": "ee20f4381b6131c9941d8153abe0fc62417a55d622d784461f129401bac5774d",
+      "cache_key": "09a9d02a71cb1aa218f89763f2159138ee1c24374d5934c7e9ba684b75320bc9",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "a11ebb85b597ff5455db293e0f7fe118b0fed0b175fe545c74bc4ca508c014df",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:16:53+00:00",
+      "end_utc": "2026-12-11T13:17:39+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=external_coexistence,upload_probe=dk_jlink",
+      "profile": "external_coexistence",
+      "sketch": "RadioCoexistenceOneWire",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "86ed109be015e3b21af90025fdba5ca2562781477dd25ce920bf7dbca12cc7b6",
+      "run_id": "dk_jlink-12-RadioCoexistenceOneWire",
+      "flash_bytes": 327888,
+      "ram_bytes": 134037,
+      "artifacts_sha256": {
+        "hex": "1d58826c79d873567fbf30f8fed62ed530d7b09c2c7fa343842aa8f560c813f7",
+        "elf": "17fd4c9baf00bea670bcb651e77f3502b10c90bd83cfaa246cbd61b7cadd0cb7"
+      },
+      "manifest_sha256": "a0e450ae559138c1f9c71af4fc6ef7ff2e5faee29db95d2c4dfd5d3072631591",
+      "cache_key": "121f554a1ec2f81957a9b98527675aad314886b60bcc9b243c2b383f3d2a6df6",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "4b07757cf17a84679cfcd48263d71e1dd72ff5781df58af66096e515af31a24e",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:17:39+00:00",
+      "end_utc": "2026-12-11T13:17:55+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+      "profile": "standard",
+      "sketch": "Radio154Receiver",
+      "case": "negative-standard",
+      "cli_exit": 1,
+      "log_sha256": "9679e5c63e7bb4d2ad2c1cfaf73e9c1d92fac675951e0a7693a567d1e47308ee",
+      "run_id": "dk_jlink-13-Radio154Receiver",
+      "observed_diagnostic": "[NU54:E_FEATURE_PROFILE] nucode.radio.ieee802154는 standard profile과 호환되지 않습니다."
+    },
+    {
+      "start_utc": "2026-12-11T13:17:55+00:00",
+      "end_utc": "2026-12-11T13:18:10+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+      "profile": "coexistence_ble_154",
+      "sketch": "EsbPrx",
+      "case": "negative-cross",
+      "cli_exit": 1,
+      "log_sha256": "e22b2f699555aec287fabea7a48a2d272816c7b3965f025fb8691787ebeed378",
+      "run_id": "dk_jlink-14-EsbPrx",
+      "observed_diagnostic": "[NU54:E_FEATURE_PROFILE] nucode.radio.esb는 coexistence_ble_154 profile과 호환되지 않습니다."
+    },
+    {
+      "start_utc": "2026-12-11T13:01:01+00:00",
+      "end_utc": "2026-12-11T13:01:41+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:upload_probe=pyocd",
+      "profile": "standard",
+      "sketch": "Blink",
+      "case": "switch-a",
+      "cli_exit": 0,
+      "log_sha256": "bff4e5812352863d09476fd8c5d29f2998bc2144af17e3b11a0eaee534d3eaf2",
+      "run_id": "pyocd-01-Blink",
+      "flash_bytes": 81868,
+      "ram_bytes": 29443,
+      "artifacts_sha256": {
+        "hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "elf": "437af49ba689c6dc019a7b8ce856f5e2d77b625b5476a9dcf7e31af98152974f"
+      },
+      "manifest_sha256": "d18039017409fa3e4381296160ed74602f0dfea13a11587e72a78b33c9d8d8b4",
+      "cache_key": "21bd8075da71d079410b4c76bd20207a1c13feaed4bf892a54b75331db532d39",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "4ef2e32be397bff21d7c1c20aaf95bec1293db8b404deb6178926874b523e2a4",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:01:41+00:00",
+      "end_utc": "2026-12-11T13:02:13+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=pyocd",
+      "profile": "radio_esb",
+      "sketch": "Blink",
+      "case": "switch-b",
+      "cli_exit": 0,
+      "log_sha256": "1b2a972a83d4f7264857e461870115d89b0ce9c5550dd52b2f840b71550bdfa7",
+      "run_id": "pyocd-02-Blink",
+      "flash_bytes": 57852,
+      "ram_bytes": 26289,
+      "artifacts_sha256": {
+        "hex": "845131f408592aff9067cb792c8534154e753d5b14877be562f01cf022adca5d",
+        "elf": "67fe33648dd868b3c54548fcc3f6f034fb2d6687e8345f7a54a42a145b08e2c2"
+      },
+      "manifest_sha256": "438a2e66db87006d153c6d984c608894c691908bee5b8b93431717a96cda4deb",
+      "cache_key": "a6521267f53de33e608472b789d4a0992c3082996f077e49ab4a5b93e9a9d05e",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "6c352c0f70536e766d5c3b239d883fa9e4b9bbcccd2b409f7e6e04489d079176",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:02:13+00:00",
+      "end_utc": "2026-12-11T13:02:23+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:upload_probe=pyocd",
+      "profile": "standard",
+      "sketch": "Blink",
+      "case": "switch-a-return",
+      "cli_exit": 0,
+      "log_sha256": "cabf8d89e5cc069bef94b0373c1615559227e59e9ce361f5a0ea834c6ee9f962",
+      "run_id": "pyocd-03-Blink",
+      "flash_bytes": 81868,
+      "ram_bytes": 29443,
+      "artifacts_sha256": {
+        "hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+        "elf": "437af49ba689c6dc019a7b8ce856f5e2d77b625b5476a9dcf7e31af98152974f"
+      },
+      "manifest_sha256": "ecf78deff80fa10de4e6cf3a3e3928b473b7bb0fcdb2d4178ab9644ffcfa6340",
+      "cache_key": "21bd8075da71d079410b4c76bd20207a1c13feaed4bf892a54b75331db532d39",
+      "cache_reused": true,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "4ef2e32be397bff21d7c1c20aaf95bec1293db8b404deb6178926874b523e2a4",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:02:23+00:00",
+      "end_utc": "2026-12-11T13:03:04+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=pyocd",
+      "profile": "radio_ieee802154",
+      "sketch": "Radio154Transmitter",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "a92d4f9621336201574759a5fe464981326d55ea05ab937c635311fcfa159ca8",
+      "run_id": "pyocd-04-Radio154Transmitter",
+      "flash_bytes": 97462,
+      "ram_bytes": 38752,
+      "artifacts_sha256": {
+        "hex": "9449f4d446c294084d2329e9d216683fe65aae34a7fb70c93dbfd8811ca4a320",
+        "elf": "7d143b56b3d88a46829b4ddc166d954bfa049afca2c448faf1c3a3efba88b9bd"
+      },
+      "manifest_sha256": "4ed5b2ab87a7e10aacca27574ca3882da1cd62af638a1d59b2c0cbba61f9f91c",
+      "cache_key": "bd9f131c0a276487bf149bf44b8dcd3cc7592423f8d3698cc17782a35384a577",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "5d355dda24c258a415fa0fdf7315cb3c0456c1cb408f09789600ceb8e1c6a506",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:03:04+00:00",
+      "end_utc": "2026-12-11T13:03:46+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=pyocd",
+      "profile": "radio_ieee802154",
+      "sketch": "Radio154Receiver",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "d750add07424f827643cc7ae3596fe2dbbfb893d7131876711364581e0507fea",
+      "run_id": "pyocd-05-Radio154Receiver",
+      "flash_bytes": 97158,
+      "ram_bytes": 38748,
+      "artifacts_sha256": {
+        "hex": "242587c6850ff7b9f2321d39283e47af9decd39615f62b671caa71b279f3a3e8",
+        "elf": "29318e058ef17936332629f924793a68c4625bfb01893e8fa4ec1b655cd70bfe"
+      },
+      "manifest_sha256": "8b321a516aa8486f90e45bba4b8c518b7341a44968fa15964a1c3effd89b7131",
+      "cache_key": "356e29967c9f00203bc951c87273eea74610d64502c9edb3840c7297caffbb77",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "5d355dda24c258a415fa0fdf7315cb3c0456c1cb408f09789600ceb8e1c6a506",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:03:46+00:00",
+      "end_utc": "2026-12-11T13:04:25+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=pyocd",
+      "profile": "radio_esb",
+      "sketch": "EsbPtx",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "4b49db65035735333f94f21612d18758f6689bccfa0785cd40da63a211750cab",
+      "run_id": "pyocd-06-EsbPtx",
+      "flash_bytes": 66920,
+      "ram_bytes": 27880,
+      "artifacts_sha256": {
+        "hex": "839ff2cec141e54cd6f7a6c23f27a20965a24b55f0978ab44184c752547dfc7e",
+        "elf": "abde4febf0f3843eafcc0c7f3de1d8390dd0c1bf7943c98cabab1f7c658dbea7"
+      },
+      "manifest_sha256": "c8f3deb72a89b9f2cea3263c423037dfb878f1a9f077de0c68d0f7096c6a4e2e",
+      "cache_key": "9886c133e7699624e09a9475433ae20a39c41d69214af8da3e3d070901e6fc71",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "09e9f5e8484bddf52fa4860d604408dcc8df7cf2904f3d9ab28c07894dee362d",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:04:25+00:00",
+      "end_utc": "2026-12-11T13:05:05+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=pyocd",
+      "profile": "radio_esb",
+      "sketch": "EsbPrx",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "87a0ac1559795bd3603eefd839d576a4aa5556d004d583534897f99703c94f52",
+      "run_id": "pyocd-07-EsbPrx",
+      "flash_bytes": 66876,
+      "ram_bytes": 27876,
+      "artifacts_sha256": {
+        "hex": "5a3c63f47566fa29f22c77b5989064ab616a0f94b6e310c005aa98943cbfa702",
+        "elf": "9033d89313cabbb1306aa4821c2fa651f2fd59a82ad805693ca7a87f303a8a62"
+      },
+      "manifest_sha256": "01e69a02eab09e9238e0af7e67507b65dd7c15d4b35d3b71e996c9a63d768616",
+      "cache_key": "a937b610d487c60f264e5671c335bfb1e7922b817df8d94241548ef322f0431d",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "09e9f5e8484bddf52fa4860d604408dcc8df7cf2904f3d9ab28c07894dee362d",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:05:05+00:00",
+      "end_utc": "2026-12-11T13:05:52+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=ble,upload_probe=pyocd",
+      "profile": "ble",
+      "sketch": "NUSPeripheral",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "8008cca8f5953969a9be3c15726175cefdb207ad6f76785e5f97c970588bc9f5",
+      "run_id": "pyocd-08-NUSPeripheral",
+      "flash_bytes": 348508,
+      "ram_bytes": 138935,
+      "artifacts_sha256": {
+        "hex": "99d318e82b5cd9de42f79344c658bd67c3c8be8586990730803ed0f36c6510f4",
+        "elf": "8caa3320e14766c31c5c69d33181351a208352c0ad47890a9b03dfc374f51e4d"
+      },
+      "manifest_sha256": "8ad3a33009466486f6044d39831a1667fe56347ef4ca381070361b44c5748857",
+      "cache_key": "e2c46d5b20797556fae30584b36e54042e0f658c4e6574ae750c9f1ef2690ce7",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "636301ef1bc3597b12e05fcfc0b36921c37c4917047777f0e641707c309a2d5f",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:05:52+00:00",
+      "end_utc": "2026-12-11T13:06:43+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=pyocd",
+      "profile": "coexistence_ble_154",
+      "sketch": "Ble154Coexistence",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "932b70e19204d78dc61fd1b2eb59f70cd1f162d0be2d0b0f229708989e192451",
+      "run_id": "pyocd-09-Ble154Coexistence",
+      "flash_bytes": 358455,
+      "ram_bytes": 143605,
+      "artifacts_sha256": {
+        "hex": "7ee244b2d4d6f595f4043ad8c49bb8dca6515ecf6110c6d3e641f8da2fece5ff",
+        "elf": "1c01037fd57e0eca9dcec6d2c8cfefac13991fa608f848ba02792be46430b9b2"
+      },
+      "manifest_sha256": "02c10b70d4a85f7c82bdca490a3cfcef2bc373ce417be04cb47275b9256167f3",
+      "cache_key": "2347005f568a61a4961f2df2c6fffc9a37cb8eaed527e90df83ee2f7331ed828",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "0f57abec58ad14cefb89de68be9f6142d3f12ee2c0c2304e588868a8d85029bd",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:06:43+00:00",
+      "end_utc": "2026-12-11T13:07:31+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=pyocd",
+      "profile": "coexistence_ble_esb",
+      "sketch": "BleEsbCoexistence",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "f46b3962fe297e9ff80495d42a0ed5bfa809e2d854bd65715b484592f4faf8fc",
+      "run_id": "pyocd-10-BleEsbCoexistence",
+      "flash_bytes": 337600,
+      "ram_bytes": 135856,
+      "artifacts_sha256": {
+        "hex": "94207ca2682927ee76eec0295d8b3d54cdd864963c58ecfb26b295712d2b37a1",
+        "elf": "8ecfd263c3f4ab166439562c22fb241a307948f2f584ccd725fa42d09469b9af"
+      },
+      "manifest_sha256": "5c2bb6402da8fb5bca25064759504b92be7117f7273eb0ea1c4e830a1314c916",
+      "cache_key": "0c3977742b02b7cae118e1b1618acde1493b9be5621e788934291ada6defad14",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "d6aa18986cfc13fde2b4dce1d6331e4d09fb20aaaebe640a69863b3319f5b7a9",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:07:31+00:00",
+      "end_utc": "2026-12-11T13:08:23+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_mesh,upload_probe=pyocd",
+      "profile": "coexistence_ble_mesh",
+      "sketch": "BleMeshCoexistence",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "e07068ff23ad2f1983b7118e7c211f4123ec48481cd8b785a6b904a540721991",
+      "run_id": "pyocd-11-BleMeshCoexistence",
+      "flash_bytes": 424316,
+      "ram_bytes": 170442,
+      "artifacts_sha256": {
+        "hex": "6097a3c137f1da09bc2b0e7b91cf9f03c83d93c420739e33cc3f651e1653ae7f",
+        "elf": "9648468072c1a04c9e3d0fae5d0cb4c4b18a84cf8f86c10cc103464db21b25f3"
+      },
+      "manifest_sha256": "02b8b385593eca59d9f22972b258c615cf0b50c4d8483bad74775a3e02ce1017",
+      "cache_key": "e76fff666a01c9bfddbe7c392bad2321190e1d1bb20dfc6a81cff3ca7c320183",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "a11ebb85b597ff5455db293e0f7fe118b0fed0b175fe545c74bc4ca508c014df",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:08:23+00:00",
+      "end_utc": "2026-12-11T13:09:10+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=external_coexistence,upload_probe=pyocd",
+      "profile": "external_coexistence",
+      "sketch": "RadioCoexistenceOneWire",
+      "case": "representative",
+      "cli_exit": 0,
+      "log_sha256": "eef7815ab9e4db235f9e25f5e7caaaa7d9eaabac7041c154356df3a191cd6b2f",
+      "run_id": "pyocd-12-RadioCoexistenceOneWire",
+      "flash_bytes": 327888,
+      "ram_bytes": 134037,
+      "artifacts_sha256": {
+        "hex": "1d58826c79d873567fbf30f8fed62ed530d7b09c2c7fa343842aa8f560c813f7",
+        "elf": "a07e29da63e0a66ceb60610c50cc7094aaaab7ac80f5e6f7d35158b797d0d437"
+      },
+      "manifest_sha256": "8e1642871b017275a1bfaeb85bbaefcb269e3e5fb4a42ed97e224379e35c4647",
+      "cache_key": "feca54b550ce28cc5f78abdf1c817b55c04e6aaf3b8f4f6c88a8be95fece8801",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "kconfig_sha256": "4b07757cf17a84679cfcd48263d71e1dd72ff5781df58af66096e515af31a24e",
+      "delta_from_v080_bytes": {
+        "flash": 0,
+        "ram": 0
+      },
+      "matches_v080": {
+        "hex": true,
+        "whole_kconfig": false,
+        "all_kconfig_symbols": true,
+        "kconfig_with_core_path_comments_normalized": true
+      }
+    },
+    {
+      "start_utc": "2026-12-11T13:09:10+00:00",
+      "end_utc": "2026-12-11T13:09:25+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=pyocd",
+      "profile": "standard",
+      "sketch": "Radio154Receiver",
+      "case": "negative-standard",
+      "cli_exit": 1,
+      "log_sha256": "9679e5c63e7bb4d2ad2c1cfaf73e9c1d92fac675951e0a7693a567d1e47308ee",
+      "run_id": "pyocd-13-Radio154Receiver",
+      "observed_diagnostic": "[NU54:E_FEATURE_PROFILE] nucode.radio.ieee802154는 standard profile과 호환되지 않습니다."
+    },
+    {
+      "start_utc": "2026-12-11T13:09:25+00:00",
+      "end_utc": "2026-12-11T13:09:41+00:00",
+      "requested_fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=pyocd",
+      "profile": "coexistence_ble_154",
+      "sketch": "EsbPrx",
+      "case": "negative-cross",
+      "cli_exit": 1,
+      "log_sha256": "e22b2f699555aec287fabea7a48a2d272816c7b3965f025fb8691787ebeed378",
+      "run_id": "pyocd-14-EsbPrx",
+      "observed_diagnostic": "[NU54:E_FEATURE_PROFILE] nucode.radio.esb는 coexistence_ble_154 profile과 호환되지 않습니다."
+    }
+  ],
+  "local_checks": {
+    "host_contracts": {
+      "passed": 28,
+      "modules": [
+        "test_m32_radio",
+        "test_m32_coexistence",
+        "test_m32_coexistence_hil",
+        "test_m32_radio_attestation",
+        "test_m26_system_contract"
+      ]
+    },
+    "m12_contract": {
+      "passed": 48,
+      "first_attempt": "macOS temp directory alias /var vs /private/var in test_prepare_ncs_workspace path assertion",
+      "retry": "Set TMPDIR to a canonical existing directory, identical source and tests",
+      "log_sha256": "84badd4b58467bf1324180a3b9d4701c222c1b9365d36df78ef0c5096acb033a"
+    },
+    "sdk_source_lock_check": "PASS"
+  },
+  "baseline_attempts_before_pass": [
+    {
+      "sketch": "Blink",
+      "cli_exit": 1,
+      "start_utc": "2026-12-11T13:18:18.591928+00:00",
+      "end_utc": "2026-12-11T13:18:19.499838+00:00",
+      "log_sha256": "bfde152ae5ecc9274d19c0c82bd81af8fead8f917beee289beadad34a04db6a0",
+      "first_error": "nu54-builder: error: [NU54:E_HOST_READY] 완료 marker와 현재 platform pin·도구 경로가 다릅니다."
+    }
+  ],
+  "baseline_setup_retry": "복제한 0.8.0 설치본에는 기존 경로의 완료 마커가 맞지 않아 E_HOST_READY로 중단됐다. 기존 설치에서 검증한 실제 상태 디렉터리(원래 nrfutil 경로)를 지정해 설치본 검사를 통과했다. 마커 수정 없이 동일 ZIP·SDK 및 격리된 빌드 캐시로 재시도했다."
+}

@@ -1,5 +1,9 @@
 # 검증 기록
 
+## v0.9.0 M38 무선 빌드
+
+NCS 3.4.2에서 두 보드 메뉴로 24회 빌드에 성공했고, 호환되지 않는 조합 4회가 예상 사유로 거부됐다. Standard Blink와 0.8.0 대조 결과, 무선 예제별 Flash·RAM 및 프로파일 복귀 시 재사용한 캐시 키를 기록했다. [결과표와 재현 명령](../TODO_v0.9.0.md#두-보드의-빌드-결과) · [검증 원장](evidence/m38-radio-builds-ncs342.json)
+
 ## v0.8.1 정식 공개
 
 GitHub Release의 자산 7개를 내려받아 공개 전 기록한 SHA-256·크기와 대조했고 `main`의 stable 인덱스는 0.8.1만 제공한다. Apple Silicon Mac에서 신규 설치와 이전 두 버전에서의 갱신을 확인했고 세 설치본의 Standard Blink HEX가 일치했다. IDE 2.3.11의 빈 프로필에서도 0.8.1 설치를 확인했다. [공개 IDE 설치 원장](evidence/v0.8.1-public-ide.json) · [공개 설치·갱신 원장](evidence/v0.8.1-public-install.json) · [공개 자산 검증 원장](evidence/v0.8.1-public-assets.json)
