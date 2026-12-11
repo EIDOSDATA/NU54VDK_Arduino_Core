@@ -562,7 +562,11 @@ def main() -> int:
     baseline.add_argument('--upgrade-from-v081', dest='upgrade_baseline', action='store_const', const=PUBLIC_V081)
     args = parser.parse_args()
     if args.upgrade_baseline is not None:
-        allowed_candidates = {'0.7.0': P.V080_CANDIDATES, '0.8.0': (P.V081_RC,), '0.8.1': (P.V090_RC,)}
+        allowed_candidates = {
+            '0.7.0': P.V080_CANDIDATES,
+            '0.8.0': (P.V081_RC, P.V090_RC),
+            '0.8.1': (P.V090_RC,),
+        }
         if args.version not in allowed_candidates[args.upgrade_baseline['version']] or args.mode != 'smoke':
             parser.error('지정한 공개 버전에서 해당 후보로 갱신하는 smoke 경로가 아닙니다.')
     base = args.work_root

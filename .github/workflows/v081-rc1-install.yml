@@ -51,7 +51,7 @@ jobs:
       fail-fast: false
       matrix:
         runner: [windows-2025, ubuntu-24.04]
-        route: [clean, upgrade]
+        route: ${{ fromJSON(github.ref_name == 'Dev-0.9.0' && '["clean","upgrade","upgrade-from-0.8.0"]' || '["clean","upgrade"]') }}
         include:
           - runner: windows-2025
             platform: windows-x86_64
@@ -88,7 +88,12 @@ jobs:
           WORK_ROOT: ${{ matrix.root }}
         run: |
           flags=()
-          if [[ "$ROUTE" == upgrade ]]; then flags+=("$UPGRADE_BASELINE"); fi
+          case "$ROUTE" in
+            clean) ;;
+            upgrade) flags+=("$UPGRADE_BASELINE") ;;
+            upgrade-from-0.8.0) flags+=(--upgrade-from-v080) ;;
+            *) exit 2 ;;
+          esac
           python -B tools/ci/host_native_package_consumer.py \
             --repository "$RUNNER_TEMP/rc1-source" --source "$RC1_SOURCE" --version "$RC1_VERSION" \
             --producer "$RUNNER_TEMP/rc1" --work-root "$WORK_ROOT" --mode smoke "${flags[@]}"
