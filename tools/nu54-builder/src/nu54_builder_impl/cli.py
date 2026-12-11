@@ -86,7 +86,7 @@ def create_parser() -> argparse.ArgumentParser:
     flash_parser.add_argument("--timeout-seconds", type=finite_timeout, default=180)
     flash_parser.add_argument("--allow-jlink-backend", action="store_true")
     flash_parser.add_argument("--require-jlink-backend", action="store_true")
-    flash_parser.add_argument("--choose-dks", action="store_true", help="Select Nordic DKs for sequential upload")
+    flash_parser.add_argument("--choose-dks", action="store_true", help="Select NU54VDK and Nordic DK boards for sequential upload")
     flash_parser.add_argument("--port-address")
     flash_parser.add_argument("--port-vid")
     flash_parser.add_argument("--port-serial")
@@ -149,7 +149,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     try:
         validate_passthrough(args.command, passthrough)
         if args.command in {"prepare", "link", "flash"} and (
-            args.profile == TFM_PROFILE or args.profile in SIGNED_UPDATE_PROFILES
+            args.profile in (TFM_PROFILE, "secure_ble_dfu") or args.profile in SIGNED_UPDATE_PROFILES
         ):
             # Installed recipes start with the dependency-free Arduino bootstrap Python.
             tools = tool_environment(canonical_path(args.platform_root))

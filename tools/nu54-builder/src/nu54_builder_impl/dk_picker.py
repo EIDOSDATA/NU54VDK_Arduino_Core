@@ -1,13 +1,13 @@
 """Desktop checkbox picker for the Arduino Nordic DK upload tool."""
 from __future__ import annotations
 
+import hashlib
 import os
 from pathlib import Path
 import sys
 from typing import TYPE_CHECKING
 
 from .common import AdapterError
-from .probe_guard import probe_digest
 
 if TYPE_CHECKING:
     from .dk_upload import DkTarget
@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 
 def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_root: Path | None = None) -> list[str]:
     """Open a local picker only for an interactive selection; closing it cancels."""
-    print(f"[NU54] 연결된 DK {len(targets)}대 · 대상 선택 창에서 기록할 보드를 체크하십시오.", flush=True)
+    print(f"[NU54] 선택 가능한 보드 {len(targets)}대 · 대상 선택 창에서 기록할 보드를 체크하십시오.", flush=True)
     try:
         import tkinter as tk
         from tkinter import ttk
@@ -34,12 +34,13 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         raise picker_unavailable() from error
 
     selected: list[str] = []
+    topmost_timer = None
     try:
-        root.title("Nordic DK · 업로드 대상 선택")
+        root.title("NUCODE · 업로드 대상 선택")
         root.resizable(False, False)
         frame = ttk.Frame(root, padding=18)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="같은 펌웨어를 기록할 Nordic DK를 선택하세요.").pack(anchor="w")
+        ttk.Label(frame, text="같은 펌웨어를 기록할 보드를 선택하세요.").pack(anchor="w")
         options = ttk.Frame(frame, padding=(0, 10))
         options.pack(fill="x")
         buttons = ttk.Frame(frame)
@@ -55,11 +56,14 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
 
         checks = []
         for target, state in zip(targets, states):
-            port = f"VCOM1  {target.vcom1}" if target.vcom1 else "VCOM1 없음"
+            nordic = target.backend == "J-Link"
+            model = "nRF54L15 DK" if nordic else "NU54VDK"
+            port_type = "VCOM1" if nordic else "USB UART"
+            port = f"{port_type}  {target.display_port}" if target.display_port else "UART 포트 없음"
             suffix = target.identity[-4:]
-            label = f"J-Link …{suffix}   ·   {port}"
-            if sum(t.identity.endswith(suffix) and t.vcom1 == target.vcom1 for t in targets) > 1:
-                label += f"   ·   ID {probe_digest(target.identity)[:8]}"
+            label = f"{model}   ·   {target.backend} …{suffix}   ·   {port}"
+            if sum(t.identity.endswith(suffix) and t.display_port == target.display_port for t in targets) > 1:
+                label += f"   ·   ID {hashlib.sha256(target.identity.encode()).hexdigest()[:8]}"
             if target.identity == current:
                 label += "   (IDE 선택 포트)"
             check = ttk.Checkbutton(options, text=label, variable=state, command=update_count)
@@ -99,14 +103,16 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         root.eval("tk::PlaceWindow . center")
         root.lift()
         root.attributes("-topmost", True)
-        root.after(350, lambda: root.attributes("-topmost", False))
+        topmost_timer = root.after(350, lambda: root.attributes("-topmost", False))
         checks[0].focus_set()
         root.mainloop()
     finally:
+        if topmost_timer is not None:
+            root.after_cancel(topmost_timer)
         root.destroy()
     return selected
 
 
 def picker_unavailable() -> AdapterError:
     return AdapterError("[NU54:E_DK_PICKER] DK 선택 창을 열 수 없습니다. 그래픽 세션에서 다시 시도하거나 "
-                        "Upload probe의 'one DK / selected port'에서 대상 VCOM1을 지정하십시오.")
+                        "Upload probe에서 NU54VDK는 CMSIS-DAP, Nordic DK는 'one DK / selected port'로 한 대를 지정하십시오.")

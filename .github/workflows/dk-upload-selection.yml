@@ -33,7 +33,10 @@ jobs:
 
       - name: Verify sequential writes with a simulated runner
         working-directory: tests/host
-        run: python -m unittest -v test_m8_flash.M8FlashContractTests.test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure
+        run: >-
+          python -m unittest -v
+          test_m8_flash.M8FlashContractTests.test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure
+          test_m8_flash.M8FlashContractTests.test_shared_secure_dfu_dispatches_to_sdk_with_mixed_menu
       - name: Exercise the desktop picker under X11
         if: runner.os == 'Linux'
         env:

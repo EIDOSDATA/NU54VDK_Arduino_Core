@@ -83,7 +83,7 @@ class DkUploadSelectionTests(unittest.TestCase):
                                            serial=self.a["serialNumber"])
             self.assertEqual(targets, self.probes[1:])
             options, current = picker.call_args.args
-            self.assertEqual([(row.identity, row.vcom1) for row in options], list(zip(self.probes, ["COM6", "COM8"])))
+            self.assertEqual([(row.identity, row.display_port) for row in options], list(zip(self.probes, ["COM6", "COM8"])))
             self.assertEqual(current, self.probes[0])
 
     def test_batch_single_stale_empty_and_invalid_selections(self):
@@ -99,6 +99,38 @@ class DkUploadSelectionTests(unittest.TestCase):
                     dk.choose_upload_dks([self.a, self.b], self.probes, address="", vid="", serial="")
             with self.assertRaisesRegex(dk.AdapterError, "NOT_FOUND"):
                 dk.choose_upload_dks([], [], address="", vid="", serial="")
+
+    def test_onboard_nu54vdk_model_and_usb_port_binding(self):
+        from types import SimpleNamespace
+        from nu54_builder_impl.nu54vdk_usb import onboard_boards
+        uid = "5415" + "ABCDEF0" * 4
+        known = SimpleNamespace(product_name="NU54DK_v2_Pre-release", unique_id=uid, board_id="5415")
+        external = SimpleNamespace(product_name="CMSIS-DAP", unique_id=uid, board_id="5415")
+        wrong_id = SimpleNamespace(product_name=known.product_name, unique_id=uid, board_id=None)
+        ports = [SimpleNamespace(vid=0x0d28, pid=0x0204, device="COM9", location="", hwid="USB MI_03",
+                                 serial_number=uid.lower()),
+                 SimpleNamespace(vid=0x0d28, pid=0x0204, device="COM7", serial_number="unrelated")]
+        dap = onboard_boards([known, external, wrong_id], ports)
+        self.assertEqual(dap, [{"identity": uid, "ports": ["COM9"], "uart": "COM9"}])
+        probes = [self.probes[0], uid]
+        with mock.patch("nu54_builder_impl.dk_picker.show_dk_picker", return_value=[uid]) as picker:
+            result = dk.choose_upload_dks([self.a], probes, address="COM9", vid="0x0D28", serial=uid.lower(), dap_boards=dap)
+            self.assertEqual(result, [uid])
+            rows, current = picker.call_args.args
+            self.assertEqual(current, uid)
+            self.assertEqual({t.backend for t in rows}, {"J-Link", "CMSIS-DAP"})
+            with self.assertRaises(dk.AdapterError):
+                dk.choose_upload_dks([self.a], probes, address="COM9", vid="0x0D28", serial="replaced", dap_boards=dap)
+            with self.assertRaisesRegex(dk.AdapterError, "NOT_FOUND"):
+                dk.choose_upload_dks([], [uid], address="", vid="", serial="", dap_boards=dap, nordic_only=True)
+            with self.assertRaisesRegex(dk.AdapterError, "TFM_PROBE"):
+                dk.choose_upload_dks([self.a], probes, address="COM9", vid="0x0d28", serial=uid,
+                                     dap_boards=dap, nordic_only=True)
+            picker.reset_mock()
+            picker.return_value = [self.probes[0]]
+            self.assertEqual(dk.choose_upload_dks([self.a], probes, address="COM5", vid="0x1366", serial=self.probes[0],
+                                                  dap_boards=dap, nordic_only=True), [self.probes[0]])
+            self.assertEqual([t.backend for t in picker.call_args.args[0]], ["J-Link"])
 
     def test_host_port_names(self):
         if sys.platform == "darwin":

@@ -10,6 +10,8 @@ Mac에서 실물 DK 한 대의 자동 선택을 확인한 뒤 두 대를 함께 
 
 여러 DK 모드는 IDE 2.3.11에서 메뉴를 확인하고 Standard Blink를 빌드했다. 실제 두 DK의 체크박스는 A만·B만·모두 선택·취소·창 닫기를 시험했다. 한 HEX를 여러 보드에 쓰는 순서와 오류 처리는 모의 기록기로 확인했다. [여러 DK 업로드 기록](evidence/v0.8.1-dk-multi-upload.json)
 
+후속 변경에서 NU54VDK의 온보드 CMSIS-DAP과 Nordic DK의 J-Link를 같은 창에서 선택하도록 했다. 실제 Mac에서 Nordic DK 두 대를 선택하고, 모의 기록기로 두 모델의 혼합 순서·HEX 일치·백엔드 분리를 확인했다. NU54VDK 실물은 이번 시험에 연결하지 않았다. [혼합 보드 기록](evidence/v0.8.1-mixed-board-upload.json)
+
 ## v0.8.0 M37 패키지와 공개 검증
 
 | 검증 대상 | 결과와 증거 |

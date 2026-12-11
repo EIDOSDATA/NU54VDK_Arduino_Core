@@ -17,7 +17,7 @@ class DkPickerWidgetTests(unittest.TestCase):
         import tkinter as tk
         from tkinter import ttk
 
-        boards = [DkTarget("123456781", "COM5"), DkTarget("123456782", "COM7")]
+        boards = [DkTarget("123456781", "COM5"), DkTarget("5415" + "a" * 28, "COM7", "CMSIS-DAP")]
         mainloop = tk.Tk.mainloop
         for action, expected in (("first", boards[:1]), ("second", boards[1:]), ("both", boards),
                                  ("cancel", []), ("escape", []), ("close", [])):
@@ -36,6 +36,9 @@ class DkPickerWidgetTests(unittest.TestCase):
                         cancel, = [w for w in widgets if isinstance(w, ttk.Button) and w.cget("text") == "취소"]
                         self.assertTrue(root.winfo_viewable())
                         self.assertEqual(len(rows), 2)
+                        self.assertIn("nRF54L15 DK", rows[0].cget("text"))
+                        self.assertIn("NU54VDK", rows[1].cget("text"))
+                        self.assertIn("CMSIS-DAP", rows[1].cget("text"))
                         self.assertTrue(go.instate(["disabled"]))
                         self.assertIn("IDE 선택 포트", rows[1].cget("text"))
                         if action == "cancel":
@@ -58,9 +61,12 @@ class DkPickerWidgetTests(unittest.TestCase):
                 def timed_out():
                     errors.append(AssertionError("picker did not close"))
                     root.quit()
-                root.after(5000, timed_out)
+                watchdog = root.after(5000, timed_out)
                 root.after(100, check)
-                mainloop(root)
+                try:
+                    mainloop(root)
+                finally:
+                    root.after_cancel(watchdog)
 
             with self.subTest(action=action), mock.patch.object(tk.Tk, "mainloop", drive):
                 sdk = os.environ.get("NU54_TEST_TOOLCHAIN_ROOT")

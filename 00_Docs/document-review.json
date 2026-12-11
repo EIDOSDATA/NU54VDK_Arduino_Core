@@ -4,6 +4,44 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-mixed-board-upload",
+      "date": "2026-12-11",
+      "reviewed_parent": "c450d16b84d902e4b7c50b147a928cfe4031b010",
+      "scope": "공통 프로파일의 NU54VDK CMSIS-DAP와 Nordic DK J-Link 혼합 선택, Nordic 전용 TF-M 네 가지, 실제 USB와 모의 시험의 범위를 문서에 반영했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6422,
+        "heading_or_anchor_references": 253,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "focused_tests_passed": 91,
+        "focused_tests_skipped": 1,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "04377fb1a338f6b7f2ce3ec8b570e8d0e27d36f4f92d4842056d6fb8ff07eb49",
+          "bytes_utf8_lf": 13420
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "4ac526e287dc37dced9d8c2828c144779d391800c9a728207583f683b18aced5",
+          "bytes_utf8_lf": 56491
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "0a016ea16e5db87ac8abb17e21684d19a36054e9bbc01b1e90ef586e28d97132",
+          "bytes_utf8_lf": 7031
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "c55d7a27bb215f659825766b25da82bc2f59c35c97fa21ef1230965122b85864",
+          "bytes_utf8_lf": 4925
+        }
+      ]
+    },
+    {
       "id": "v081-dk-multi-upload",
       "date": "2026-12-11",
       "reviewed_parent": "16660a5a2d8e6d1240298d674fb32aeb00906c5d",

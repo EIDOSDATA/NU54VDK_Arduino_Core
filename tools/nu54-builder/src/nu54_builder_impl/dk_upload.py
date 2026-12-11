@@ -70,7 +70,26 @@ def dk_identity(device: dict) -> str:
 @dataclass(frozen=True)
 class DkTarget:
     identity: str
-    vcom1: str
+    display_port: str
+    backend: str = "J-Link"
+    ports: tuple[str, ...] = ()
+
+
+def read_nu54vdks(toolchain_root: Path, environment: dict[str, str]) -> list[dict]:
+    python = resolve_toolchain_executable(toolchain_root, "python")
+    script = Path(__file__).with_name("nu54vdk_usb.py")
+    try:
+        result = subprocess.run([str(python), "-I", "-B", str(script)], env=environment,
+                                capture_output=True, check=True, timeout=20, encoding="utf-8")
+        return json.loads(result.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError) as error:
+        raise AdapterError("[NU54:E_DK_DISCOVERY] NU54VDK CMSIS-DAP 목록을 읽지 못했습니다. USB와 SDK를 확인하십시오.") from error
+
+
+def arduino_port(address: str) -> str:
+    if sys.platform == "darwin" and address.startswith("/dev/tty."):
+        return "/dev/cu." + address[len("/dev/tty."):]
+    return address
 
 
 def connected_dks(devices: list[dict], probes: list[str]) -> dict[str, DkTarget]:
@@ -84,10 +103,21 @@ def connected_dks(devices: list[dict], probes: list[str]) -> dict[str, DkTarget]
             raise AdapterError("[NU54:E_PROBE_BACKEND] DK와 온보드 J-Link가 일대일로 대응하지 않습니다. USB 연결을 확인하십시오.")
         vcom1 = next((p.get("comName") or p.get("path") for p in device.get("serialPorts") or []
                       if p.get("vcom") == 1 and (p.get("comName") or p.get("path"))), "")
-        # Match the callout name shown by Arduino's serial discovery on macOS.
-        if sys.platform == "darwin" and vcom1.startswith("/dev/tty."):
-            vcom1 = "/dev/cu." + vcom1[len("/dev/tty."):]
-        targets[identity] = DkTarget(identity, vcom1)
+        targets[identity] = DkTarget(identity, arduino_port(vcom1))
+    return targets
+
+
+def connected_boards(devices: list[dict], probes: list[str], dap_boards, *,
+                     nordic_only: bool = False) -> dict[str, DkTarget]:
+    targets = connected_dks(devices, probes)
+    if not nordic_only:
+        for board in dap_boards:
+            uid = board["identity"]
+            if uid in targets or probes.count(uid) != 1:
+                raise AdapterError("[NU54:E_PROBE_BACKEND] NU54VDK와 CMSIS-DAP가 일대일로 대응하지 않습니다.")
+            ports = tuple(sorted(arduino_port(port) for port in board["ports"]))
+            display = arduino_port(board["uart"]) or ", ".join(ports)
+            targets[uid] = DkTarget(uid, display, "CMSIS-DAP", ports)
     return targets
 
 
@@ -129,18 +159,30 @@ def select_dk(devices: list[dict], probes: list[str], *, address: str, vid: str,
     return identity
 
 def choose_upload_dks(devices: list[dict], probes: list[str], *, address: str, vid: str,
-                      serial: str, toolchain_root: Path | None = None) -> list[str]:
-    """Resolve Arduino's current port first, then let the user choose a fixed batch."""
+                      serial: str, toolchain_root: Path | None = None, dap_boards=(),
+                      nordic_only: bool = False) -> list[str]:
+    """Resolve the current port, then choose among compatible physical boards."""
+    candidates = connected_boards(devices, probes, dap_boards, nordic_only=nordic_only)
     current = None
+    if nordic_only and dap_boards:
+        print("[NU54] 이 TF-M 프로파일은 Nordic nRF54L15 DK 전용입니다. NU54VDK는 선택 목록에서 제외했습니다.", flush=True)
     if address:
-        current = select_dk(devices, probes, address=address, vid=vid, serial=serial,
-                            explicit=None, digest=None)
-    candidates = connected_dks(devices, probes)
+        if nordic_only and any(port_key(address) == port_key(port) for b in dap_boards for port in b["ports"]):
+            raise AdapterError("[NU54:E_TFM_PROBE] 선택한 NU54VDK는 이 TF-M 프로파일을 지원하지 않습니다.")
+        dap = [t for t in candidates.values() if any(port_key(address) == port_key(p) for p in t.ports)]
+        if dap:
+            if (len(dap) != 1 or vid.lower() not in {"", "0x0d28", "0d28"}
+                    or serial.casefold() != dap[0].identity.casefold()):
+                raise AdapterError("[NU54:E_PROBE_BACKEND] 선택한 NU54VDK 포트와 USB 식별값을 확인하십시오.")
+            current = dap[0].identity
+        else:
+            current = select_dk(devices, probes, address=address, vid=vid, serial=serial,
+                                explicit=None, digest=None)
     if not candidates:
-        raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 연결된 nRF54L15 DK가 없습니다.")
-    if len(candidates) == 1 and (current or len(probes) == 1):
+        raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 현재 프로파일에 사용할 NU54VDK 또는 Nordic nRF54L15 DK가 없습니다.")
+    if len(candidates) == 1 and len(probes) == 1:
         return list(candidates)
-    options = sorted(candidates.values(), key=lambda target: (target.vcom1, target.identity))
+    options = sorted(candidates.values(), key=lambda target: (target.display_port, target.identity))
     selected = dk_picker.show_dk_picker(options, current, toolchain_root=toolchain_root)
     if not selected:
         raise AdapterError("[NU54:E_UPLOAD_CANCELLED] 대상 선택을 취소했습니다. 펌웨어를 기록하지 않았습니다.")

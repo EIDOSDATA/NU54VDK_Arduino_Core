@@ -24,7 +24,7 @@ from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
 from .paths import adapter_paths, paths_from_context
 from .probe_guard import canonical_serial
-from .dk_upload import choose_upload_dks, connected_dks, port_property, read_dk_inventory, select_dk
+from .dk_upload import choose_upload_dks, connected_boards, port_property, read_dk_inventory, read_nu54vdks, select_dk
 from .owned_process import finite_timeout, OwnedExecutionError, OwnedInterrupted, OwnedTimeout, run_owned
 
 
@@ -538,12 +538,13 @@ def resolve_upload_targets(args: argparse.Namespace, tools: dict[str, Any], envi
         if interactive or address or not (requested or digest_request):
             devices = read_dk_inventory(tools["toolchain_root"], environment)
             if interactive:
-                if not (requested or digest_request):
-                    return choose_upload_dks(devices, discovered_probes, address=address, vid=vid, serial=serial,
-                                             toolchain_root=tools["toolchain_root"])
-                if len(connected_dks(devices, discovered_probes)) > 1:
-                    raise AdapterError("[NU54:E_PROBE_PINNED] 대상 고정값을 해제한 뒤 여러 DK를 선택하거나 "
-                                       "'one DK / selected port'로 고정한 DK 한 대에 업로드하십시오.")
+                if requested or digest_request:
+                    raise AdapterError("[NU54:E_PROBE_PINNED] 여러 보드 선택에서는 프로브 고정값을 해제하거나 "
+                                       "CMSIS-DAP 또는 단일 Nordic DK 메뉴로 고정한 보드에 업로드하십시오.")
+                return choose_upload_dks(devices, discovered_probes, address=address, vid=vid, serial=serial,
+                                         toolchain_root=tools["toolchain_root"],
+                                         dap_boards=read_nu54vdks(tools["toolchain_root"], environment),
+                                         nordic_only=args.board == TFM_BOARD)
             requested = select_dk(devices, discovered_probes, address=address, vid=vid, serial=serial,
                                   explicit=requested, digest=digest_request)
     if digest_request is not None:
@@ -567,12 +568,15 @@ def resolve_upload_targets(args: argparse.Namespace, tools: dict[str, Any], envi
     return [probe_id]
 
 
-def check_connected_targets(targets: Sequence[str], tools: dict[str, Any], environment: dict[str, str]) -> None:
+def check_connected_targets(targets: Sequence[str], tools: dict[str, Any], environment: dict[str, str], *, nordic_only: bool):
     probes = inspect_packaged_flash(tools, [], "pyocd", environment)
-    available = connected_dks(read_dk_inventory(tools["toolchain_root"], environment), probes)
+    root = tools["toolchain_root"]
+    available = connected_boards(read_dk_inventory(root, environment), probes, read_nu54vdks(root, environment),
+                                 nordic_only=nordic_only)
     for target in targets:
         if target not in available:
-            raise AdapterError(f"[NU54:E_PROBE_NOT_FOUND] 선택한 DK {mask_probe_id(target)}가 분리됐습니다.")
+            raise AdapterError(f"[NU54:E_PROBE_NOT_FOUND] 선택한 보드 {mask_probe_id(target)}를 찾지 못했습니다.")
+    return available
 
 
 def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[str, Any],
@@ -591,7 +595,10 @@ def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[s
     target_environment = dict(environment, NUCODE_SELECTED_PROBE_SHA256=probe_id_sha256(probe_id))
     with probe_lock(probe_id):
         if recheck:
-            check_connected_targets([probe_id], tools, environment)
+            current = check_connected_targets([probe_id], tools, environment, nordic_only=args.board == TFM_BOARD)
+            jlink = current[probe_id].backend == "J-Link"
+            target_environment.update(NUCODE_ALLOW_JLINK_BACKEND="1" if jlink else "0",
+                                      NUCODE_REQUIRE_JLINK_BACKEND="1" if jlink else "0")
         print(
             "NU54_UPLOAD_START "
             f"runner={args.runner} probe={mask_probe_id(probe_id)} board={args.board} "
@@ -622,12 +629,12 @@ def flash(args: argparse.Namespace) -> None:
     require_jlink = getattr(args, "require_jlink_backend", False)
     allow_jlink = require_jlink or getattr(args, "allow_jlink_backend", False)
     if getattr(args, "choose_dks", False) and not require_jlink:
-        raise AdapterError("[NU54:E_PROBE_BACKEND] 여러 DK 선택은 Nordic DK 온보드 J-Link에서만 지원합니다.")
+        raise AdapterError("[NU54:E_PROBE_BACKEND] 여러 보드 선택에는 NU54VDK + Nordic nRF54L15 DK 업로드 메뉴가 필요합니다.")
     if args.board == TFM_BOARD and not require_jlink:
         raise AdapterError("[NU54:E_TFM_PROBE] Upload probe에서 Nordic DK onboard J-Link를 선택하십시오.")
     requested = resolve_probe_request(getattr(args, "probe_id", None), runner=args.runner)
     digest_request = getattr(args, "probe_sha256", None)
-    if require_jlink and requested:
+    if require_jlink and requested and not getattr(args, "choose_dks", False):
         try:
             requested = canonical_serial(requested)
         except ValueError as error:
@@ -662,10 +669,10 @@ def flash(args: argparse.Namespace) -> None:
             targets = resolve_upload_targets(args, tools, environment, discovered_probes, requested, digest_request)
             batch_mode = getattr(args, "choose_dks", False) and not (requested or digest_request)
             if batch_mode:
-                check_connected_targets(targets, tools, environment)
+                check_connected_targets(targets, tools, environment, nordic_only=args.board == TFM_BOARD)
             for index, probe_id in enumerate(targets):
                 if batch_mode:
-                    print(f"[NU54] {index + 1}/{len(targets)} · J-Link {mask_probe_id(probe_id)}", flush=True)
+                    print(f"[NU54] {index + 1}/{len(targets)} · 보드 {mask_probe_id(probe_id)}", flush=True)
                 try:
                     flash_target(args, inputs, tools, environment, probe_id, timeout_seconds, recheck=batch_mode)
                 except (AdapterError, OSError, KeyboardInterrupt):
@@ -676,4 +683,4 @@ def flash(args: argparse.Namespace) -> None:
                               f"미시도 {len(pending)}대 {names}".rstrip(), file=sys.stderr, flush=True)
                     raise
             if batch_mode:
-                print(f"[NU54] 선택한 DK {len(targets)}대 업로드 완료", flush=True)
+                print(f"[NU54] 선택한 보드 {len(targets)}대 업로드 완료", flush=True)

@@ -1,0 +1,95 @@
+{
+  "tested_on": "2026-12-11",
+  "base_revision": "c450d16b84d902e4b7c50b147a928cfe4031b010",
+  "tested_source_sha256": {
+    "boards.txt": "0704b8dc72300f91482ea8d21fb26277a44c287230dce9a94ed10dbb49ca4317",
+    "platform.txt": "9ce754dd4949d95f6fc7a77055ded8e4ad2d47b2f69f454b87fa03a5616f4de1",
+    "tools/nu54-builder/src/nu54_builder_impl/cli.py": "4b4c161295421a51b3147d5b667f7b20ad3ca58c4194bb271a104844582dc252",
+    "tools/nu54-builder/src/nu54_builder_impl/upload.py": "510cdff4ed440de462e523421c67096be304c3f858e6b6479569c3df88714a2d",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_picker.py": "0e84ab6cefa680f4f210ecca9881f3691f6753d2ef7981f43969fec8efc5e8e4",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_upload.py": "522e66a13bd4b3f71301fa3ce72fd11a1963bc3e4910b30c19325a4d7a6e31db",
+    "tools/nu54-builder/src/nu54_builder_impl/nu54vdk_usb.py": "cf195f06c1d2b1b33df0469919461dbb5b55a343e3119b987a6580e1a4b1da25",
+    "tools/nu54-builder/src/nu54_builder_impl/locking.py": "8b1f4ae8aa10a3aaa9789138b1cf0417c089a9e7bc796e30dfb547d7ae57966d"
+  },
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_ide": "2.3.11",
+    "bundled_cli": "1.6.0",
+    "ncs": "3.4.2"
+  },
+  "arduino_menu": {
+    "result": "PASS",
+    "gui": "Actual IDE Tools menu on an isolated development sketchbook with programming disabled. Tools > Reload Board Data refreshed a cached label.",
+    "feature_set": "Standard peripherals",
+    "upload_probe": "NU54VDK + Nordic nRF54L15 DK (choose boards)"
+  },
+  "build": {
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink_multi",
+    "sketch": "Standard Blink",
+    "flash_bytes": 81572,
+    "ram_bytes": 29439,
+    "artifact_sha256": {
+      "hex": "fbab40838350c73fc8fdbefc96e49d25df97a752bd39ff788501fbb3605e0768",
+      "elf": "027cee9e45720e8c6ea202833bb6d0aca20a88299f23603c90421c374bab21f3"
+    }
+  },
+  "physical_selection": {
+    "connected": {
+      "Nordic nRF54L15 DK": 2,
+      "NU54VDK": 0
+    },
+    "method": "IDE bundled CLI, read-only recipe with live production selection and automated Tk controls, separate USB-parent identity check. No programmable input supplied.",
+    "usb_inventory_stable": true,
+    "probe_sha256": {
+      "A": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "B": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+    },
+    "case_results": {
+      "A": {
+        "selected": [
+          "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4"
+        ]
+      },
+      "B": {
+        "selected": [
+          "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+        ]
+      },
+      "A+B": {
+        "selected": [
+          "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+          "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4"
+        ]
+      },
+      "cancel": {
+        "error": "NU54:E_UPLOAD_CANCELLED"
+      },
+      "close": {
+        "error": "NU54:E_UPLOAD_CANCELLED"
+      }
+    },
+    "flash_process_started": false,
+    "firmware_written": false
+  },
+  "simulated": {
+    "cmsis_discovery": "PASS: onboard model, DAPLink board ID, UID, UART mapping and unrelated CMSIS-DAP rejection",
+    "shared_hex": "PASS: Nordic J-Link and NU54VDK CMSIS-DAP received the same validated HEX hash in order, using their own exact --dev-id and guard backend flags",
+    "NU54VDK_only": "PASS: single board without picker",
+    "mixed_UI": "PASS: real Tk window with synthetic endpoints, model and transport labels, one/both/cancel/Escape/close",
+    "tfm": "PASS: NU54VDK excluded; selecting its port is rejected",
+    "secure_ble_dfu": "SDK Python dispatch tested for the common signed profile",
+    "regression_tests": 92,
+    "passed": 91,
+    "skipped_case_sensitive_filesystem": 1,
+    "m12_contract_tests": 48
+  },
+  "not_run": [
+    "NU54VDK physical USB selection",
+    "physical mixed-board selection or writing",
+    "actual writes on either attached Nordic DK",
+    "Windows/Linux physical USB"
+  ],
+  "prior_ci_retry": "Previous run 48751749060 compared equivalent HEX path strings on Windows and macOS. The fixture now checks file identity; the Linux GUI timer was also cleaned up."
+}

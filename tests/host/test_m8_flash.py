@@ -363,6 +363,23 @@ class M8FlashContractTests(unittest.TestCase):
                     command = worker.call_args.args[0]
                     self.assertEqual(command[command.index("--dev-id") + 1], expected)
 
+    def test_shared_secure_dfu_dispatches_to_sdk_with_mixed_menu(self):
+        cli = MODULE.implementation.cli
+        argv = ["flash", "--platform-root", str(self.platform), "--build-path", str(self.build),
+                "--sketch-root", str(self.root), "--project-name", "Blink.ino", "--fqbn", self.args.fqbn,
+                "--profile", "secure_ble_dfu", "--manifest", str(self.manifest_path), "--runner", "pyocd",
+                "--choose-dks", "--require-jlink-backend"]
+        sdk = self.root / "sdk-python"
+        sdk.touch()
+        with (mock.patch.object(cli, "tool_environment", return_value={"toolchain_root": self.root, "environment": {}}),
+              mock.patch.object(cli, "resolve_toolchain_executable", return_value=sdk),
+              mock.patch.object(cli.subprocess, "run") as launch, mock.patch.object(cli, "flash") as worker):
+            launch.return_value.returncode = 0
+            self.assertEqual(cli.main(argv), 0)
+            self.assertEqual(launch.call_args.args[0][0], str(sdk))
+            self.assertEqual(launch.call_args.args[0][-len(argv):], argv)
+            worker.assert_not_called()
+
     def test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure(self) -> None:
         import contextlib
         import io
@@ -375,9 +392,12 @@ class M8FlashContractTests(unittest.TestCase):
                    for s in serials]
         tools = {"toolchain_root": self.root / "sdk", "ncs_root": self.root,
                  "west": self.root / "west", "zephyr_base": self.root / "zephyr"}
-        for mode, called in [("success", serials), ("one", serials[1:2]), ("cancel", []), ("pinned", []),
+        cmsis_uid = "5415" + "a" * 28
+        mixed = [serials[0], cmsis_uid]
+        for mode, called in [("success", serials), ("mixed", mixed), ("cmsis_only", [cmsis_uid]),
+                             ("one", serials[1:2]), ("cancel", []), ("pinned", []),
                              ("failure", serials[:2]), ("missing_before_first", []), ("missing_midway", serials[:1])]:
-            menu_choice = {"one": serials[1:2], "cancel": []}.get(mode, serials)
+            menu_choice = {"one": serials[1:2], "cancel": [], "mixed": mixed}.get(mode, serials)
             stdout, stderr = io.StringIO(), io.StringIO()
             with self.subTest(mode=mode), contextlib.ExitStack() as stack:
                 def patch(name, **kwargs):
@@ -390,8 +410,16 @@ class M8FlashContractTests(unittest.TestCase):
                 patch("flash_environment", return_value={})
                 patch("load_context", return_value=self.manifest["context"])
                 patch("validate_flash_tool_identity")
-                patch("inspect_packaged_flash", return_value=serials)
-                device_list = patch("read_dk_inventory", return_value=devices)
+                attached = serials
+                nordic_devices = devices
+                dap_boards = []
+                if mode in ("mixed", "cmsis_only"):
+                    attached = called
+                    nordic_devices = devices[:1] if mode == "mixed" else []
+                    dap_boards = [{"identity": cmsis_uid, "ports": ["COM12"], "uart": "COM12"}]
+                patch("inspect_packaged_flash", return_value=attached)
+                patch("read_nu54vdks", return_value=dap_boards)
+                device_list = patch("read_dk_inventory", return_value=nordic_devices)
                 if mode == "missing_before_first":
                     device_list.side_effect = [devices, devices[:1]]
                 if mode == "missing_midway":
@@ -402,7 +430,7 @@ class M8FlashContractTests(unittest.TestCase):
                 worker = patch("run_flash_process")
                 if mode == "failure":
                     worker.side_effect = [None, MODULE.ChildCommandError("test", 17)]
-                if mode in ("success", "one"):
+                if mode in ("success", "one", "mixed", "cmsis_only"):
                     upload.flash(self.args)
                 else:
                     with self.assertRaises(MODULE.AdapterError) as raised:
@@ -415,7 +443,10 @@ class M8FlashContractTests(unittest.TestCase):
                 self.assertEqual([call.args[0] for call in locks.call_args_list][:len(called)], called)
                 for entry in worker.call_args_list:
                     kwargs = entry.kwargs
-                    self.assertEqual(kwargs["hex_path"], self.exported_hex)
+                    expected_jlink = "0" if kwargs["probe_id"] == cmsis_uid else "1"
+                    for key in ("NUCODE_REQUIRE_JLINK_BACKEND", "NUCODE_ALLOW_JLINK_BACKEND"):
+                        self.assertEqual(kwargs["environment"][key], expected_jlink)
+                    self.assertTrue(kwargs["hex_path"].samefile(self.exported_hex))
                     self.assertEqual(kwargs["hex_sha256"], self.manifest["artifacts"]["hex"]["sha256"])
                     self.assertEqual(kwargs["environment"]["NUCODE_SELECTED_PROBE_SHA256"], upload.probe_id_sha256(kwargs["probe_id"]))
                     command = entry.args[0]
