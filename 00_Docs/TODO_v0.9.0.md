@@ -107,6 +107,8 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 Windows 11 x64에서 먼저, 이어 Ubuntu x86_64에서 같은 후보와 같은 Blink 시험 보드로 Ozone 실기를 수행한다. 두 호스트 모두 현재 `NOT RUN`이다. 다음 호스트로 옮기기 전에 결과와 실패 기록을 이 브랜치에 남긴다. [호스트 간 USB 인계](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
+공개 프리릴리스 `0.9.0-rc.2`의 대상 소스는 `bd7805c0`이다. Boards Manager의 RC 인덱스를 검증하고 Git으로 전달한 Blink 업로드 기록을 Windows 11, Ubuntu 순으로 사용한다. [RC2 설치와 실기 인계](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+
 ## M39부터 정식 공개까지
 
 | 단계 | 목표 | 다음 단계로 넘길 증거 |
