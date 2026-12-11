@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "status": "HOLD",
+  "tested_on_kst": "2026-12-12",
+  "platform": {
+    "version": "0.9.0-rc.2",
+    "id": "nucode:zephyr",
+    "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "index_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/package_nucode_nu54dk_rc_index.json",
+    "index_sha256": "76f1c0a7ade673a382e7319b0ad75bac31493622930d1d26d9d180136b6c26da",
+    "archive_sha256": "d28988543b1643977bdc5b75d63c54c82d72d3e08ec302f34aff08338536ee91",
+    "manifest_sha256": "0551c8d340947e0cfc23f69495ff650a15d2fa8140d26451c1064b466382ccc2",
+    "entry": "Arduino IDE에 포함된 CLI로 IDE의 공유 Boards Manager 설정에 추가하고 0.6.0에서 갱신"
+  },
+  "host": {
+    "os": "Windows 11 Pro x64 (10.0.26300)",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "ozone": "3.50a",
+    "ncs": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "toolchain_bundle_id": "5f5ef0cea0",
+    "prerequisite_recovery": "첫 빌드는 SDK 부재로 종료됐다. Nordic 원본을 범위 요청으로 받아 고정 SHA-256을 대조했다. SDK를 seekable tar로 풀고 배포본의 설치기로 SDK·툴체인을 등록하고 검증했다."
+  },
+  "target": {
+    "board": "Nordic nRF54L15 DK",
+    "alias": "Blink 시험 보드",
+    "connected_dks": 2,
+    "upload_port": "COM21",
+    "picker_vcom1": "COM22",
+    "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "probe_match": "Windows USB 상위 장치와 이전 Blink 시험의 프로브 SHA-256을 대조했다. COM21과 COM22는 같은 J-Link에 속한다."
+  },
+  "build": {
+    "status": "PASS",
+    "entry": "Arduino IDE Upload",
+    "sketch": "NUCODE_NU54DK/examples/Blink",
+    "feature_set": "standard",
+    "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "elf_sha256": "0d24a4ab5c21f8706ba4f048a70212ed9a7d2ccb960c867ee63673d43466f382",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "flash_bytes": 81868,
+    "ram_bytes": 29443
+  },
+  "upload": {
+    "status": "PASS",
+    "successful_uploads": 1,
+    "runner": "west flash / pyOCD / onboard J-Link",
+    "output": "NU54_UPLOAD_PASS",
+    "erase_mode": "sector",
+    "sectors_erased": 20,
+    "pages_programmed": 20,
+    "bytes_programmed": 81920,
+    "auto_unlock": false,
+    "recover_requested": false,
+    "driver_auto_update_disabled_before_probe_open": true,
+    "recorded_utc": "2026-12-11T19:57:49Z",
+    "receipt_sha256": "0763c1c3fd0a8830c5da2d01fb15b12ff07b373174f8e3f8fda54c1dec83f336",
+    "receipt_sha256_after_continue": "0763c1c3fd0a8830c5da2d01fb15b12ff07b373174f8e3f8fda54c1dec83f336",
+    "successful_flash_log_entries": 1
+  },
+  "stock_start_debugging": {
+    "status": "FAIL",
+    "steps": "Tools → Debugger → Open in Ozone → Start Debugging",
+    "ide_error": "PyOCD: GDB Server Quit Unexpectedly",
+    "server_error": "ModuleNotFoundError: No module named '_socket'",
+    "first_failed_utc": "2026-12-11T19:58:33Z",
+    "cause": "Windows gdbserver의 sys.path 필터는 SDK Python 루트 아래의 하위 경로만 허용한다. SDK가 _socket.pyd를 Python 루트에 두므로 루트 항목 제거 뒤 import에 실패한다.",
+    "reproduced_without_a_probe": true,
+    "ozone_opened": false,
+    "fallback_attempt": "스케치의 debug_custom.json에 serverPath를 지정한 시도도 IDE가 생성한 기존 경로를 그대로 호출했다.",
+    "launcher_sha256": "fd0630758146db21651acfaf3bada145fff8c15e72f264faa61eddf7079880f6"
+  },
+  "workaround": {
+    "scope": "해당 스케치의 자동 생성 빌드 디렉터리",
+    "change": "debug-python junction을 SDK Python에서 Boards Manager가 설치한 nu54-python 3.12.16-20261026.nu54.1로 임시 연결했다.",
+    "packed_core_files_changed": false,
+    "sketch_changed": false,
+    "toolchain_files_changed": false,
+    "project_manually_edited": false,
+    "additional_uploads": 0
+  },
+  "ozone": {
+    "status": "PASS",
+    "launched_from_arduino_button": true,
+    "observed_utc": "2026-12-11T20:01:18Z",
+    "project": "NU54.jdebug",
+    "project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+    "uploaded_elf_hash_matched": true,
+    "selected_probe_hash_matched": true,
+    "connect_mode": "CM_ATTACH",
+    "breakpoint_mode": "BP_TYPE_HARD",
+    "flash_download_disabled": true,
+    "flash_breakpoints_disabled": true,
+    "probe_firmware_update_disabled": true,
+    "load_diagnostics": "경고 186 · Zephyr 인식 비활성화. Continue로 프로젝트를 그대로 열었다.",
+    "breakpoint": {
+      "file": "Blink.ino",
+      "line": 86,
+      "symbol": "writeBuiltinLed(bool)",
+      "pc": "0x0000BE32",
+      "observation": "Ozone 소스 86행에 실행 위치가 표시됐고 하단 상태가 CPU halted로 바뀌었다. Ozone 콘솔의 PC는 설치본 ELF의 함수 시작 주소와 일치했다.",
+      "elf_addr2line": 85
+    },
+    "resume": {
+      "breakpoint_cleared": true,
+      "command": "Debug.Continue()",
+      "observation": "Ozone 상태 표시줄에서 CPU running을 확인했다."
+    }
+  },
+  "led0_visual": {
+    "status": "PENDING",
+    "observer": "사용자",
+    "requested": true
+  },
+  "cleanup": {
+    "status": "PENDING",
+    "observation": "Ozone을 실행 중인 상태로 유지했다. LED0 육안 확인과 Ozone 종료 뒤 Ubuntu로 옮긴다."
+  }
+}

@@ -48,4 +48,6 @@ NU54VDK 회로의 BQ25186과 VBAT_MON은 Nordic DK의 지원 범위에서 제외
 | **Open in Ozone** · IDE 실행기 | macOS IDE에서 별칭으로 DK를 골라 선택한 J-Link와 마지막 업로드 ELF를 전달한다. | 보드별 ELF 선택과 로컬 pyOCD GDB 서버 연결 설정은 호스트 모의 시험 통과. |
 | **Ozone 3.52a** · 보드 연결과 하드웨어 중단점 | 수정 후보 `bd7805c0` 설치본의 도입 평가에서 프로젝트 편집·재플래싱 없이 연결했다. `writeBuiltinLed(bool)`의 하드웨어 중단점에서 PC·명령을 ELF와 대조했고, 재개 후 사용자가 LED0 점멸을 육안으로 확인했다. GPIO 출력 전환 간격의 중앙값은 250.515 ms였다. [실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) | 실물 미실행 |
 
-두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Windows·Ubuntu에서의 Ozone·Arduino IDE 장치 디버깅은 미실행이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
+Windows 11의 공개 RC2에서 기본 런처가 `_socket` 모듈을 읽지 못했다. 디버그 빌드 경로를 Boards Manager의 Python으로 임시 연결한 뒤 Arduino에서 Ozone 3.50a를 열었다. Windows에서 한 번 업로드한 Standard Blink의 하드웨어 중단점(86행, PC `0xBE32`)과 재개를 확인했다. 재개 후 LED0 점멸은 사용자 육안 확인 대기다. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>)
+
+두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Ubuntu의 Ozone 실기와 Windows·Ubuntu의 Arduino IDE 기본 디버거 실기는 대기 중이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)

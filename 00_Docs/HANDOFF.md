@@ -21,9 +21,9 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **Arduino IDE 기본 디버거**는 macOS의 IDE 2.3.11에서 확인했습니다. 연결한 Nordic DK 두 대 중 한 대를 별칭으로 골라 온보드 J-Link로 Blink 소스 중단점, 한 줄 실행, 변수 확인, 실행 재개를 검증했습니다. IDE에 열린 스케치 사본과 보드에 마지막으로 업로드한 ELF가 다르면, 디버그 버튼을 한 번 더 눌러 선택한 보드의 심볼과 소스를 엽니다. NU54VDK 실물과 Windows·Linux에서의 디버그 실기는 남아 있습니다. [디버그 사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>) · [IDE 실기 원장](<04_검증 기록/evidence/v090-arduino-native-debug.json>)
 
-**Ozone 선택 기능**은 **Tools → Debugger → Open in Ozone**에서 켭니다. 새 패키지를 설치한 Mac에서 **Blink 시험 보드**를 골랐고, 마지막 업로드 ELF와 자동 생성 프로젝트로 다시 플래싱하지 않고 하드웨어 중단점과 재개를 확인했습니다. LED0 핀 출력을 계측했고 사용자가 실제 점멸을 육안으로 확인했습니다. NU54VDK의 CMSIS-DAP·pyOCD 연결은 호스트 모의 시험을 통과했고, Windows·Ubuntu에서 실제 Ozone과 보드를 연결한 시험은 미실행입니다. [설치·사용 조건](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [Nordic DK의 도입 평가](05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
+**Ozone 선택 기능**은 **Tools → Debugger → Open in Ozone**에서 켭니다. 새 패키지를 설치한 Mac에서 **Blink 시험 보드**를 골랐고, 마지막 업로드 ELF와 자동 생성 프로젝트로 다시 플래싱하지 않고 하드웨어 중단점과 재개를 확인했습니다. LED0 핀 출력을 계측했고 사용자가 실제 점멸을 육안으로 확인했습니다. NU54VDK의 CMSIS-DAP·pyOCD 연결은 호스트 모의 시험을 통과했습니다. Windows 11의 RC2 기본 런처는 `_socket` 오류로 종료됐습니다. 디버거 Python 경로를 임시로 바꿔 Ozone 3.50a에서 Standard Blink 중단점과 재개를 확인했습니다. 사용자의 LED0 육안 확인을 기다리고 있습니다. [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) · [설치·사용 조건](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [Nordic DK의 도입 평가](05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
 
-**다음 실물 호스트는 Windows 11 → Ubuntu 순서입니다.** 각 PC에서 공개 RC2를 설치하고 Nordic DK 한 대에 Blink를 업로드합니다. Arduino에서 실제 Ozone 열기, 하드웨어 중단점, 실행 재개, LED0 재점멸을 확인합니다. [설치 URL과 새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+**다음 실물 호스트는 Ubuntu입니다.** Windows에서 LED0를 육안으로 확인하고 Ozone을 종료한 뒤 같은 시험 DK를 옮깁니다. 공개 RC2를 설치하고 Ubuntu에서 빌드한 Blink를 한 번 업로드합니다. Arduino에서 Ozone 열기, 하드웨어 중단점, 실행 재개, LED0 재점멸을 확인합니다. [설치 URL과 새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 ### v0.8.1 업로드 개선 기록
 
