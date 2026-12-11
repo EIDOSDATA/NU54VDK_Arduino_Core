@@ -3,17 +3,17 @@
   "branch": "Dev-0.9.0",
   "candidate": "0.9.0",
   "status": "PASS",
-  "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
-  "verification_revision": "004a0934128e000142a5819700d3a46d3f4c1e0b",
+  "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+  "verification_revision": "123d52398a8fedd9c8abfabbb469a849b73b7df3",
   "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
-  "archive_sha256": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7",
-  "official_index_sha256": "20a690cfe11171970b5c329211a737596271f1b139ff9900a3117ca588e64113",
+  "archive_sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
+  "official_index_sha256": "7e29b0da90e5e5b94caecbab08bd9ae79b7ceca08184b9a902d77e7a87990ddd",
   "ncs_version": "v3.4.2",
   "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
   "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
   "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
-  "workflow_run_id": 48834759928,
-  "workflow_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928",
+  "workflow_run_id": 48842503152,
+  "workflow_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152",
   "public_baselines": [
     {
       "version": "0.8.1",
@@ -42,20 +42,20 @@
       "route": "clean",
       "receipt_artifact": {
         "name": "final-windows-2025-clean",
-        "downloaded_zip_sha256": "f63a53cc36ba6098ef244819a5d9d4a0675cf6fb7933f7976dcdb5164aacbb72",
-        "id": 16551872375,
-        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16551872375"
+        "downloaded_zip_sha256": "58247df2044ff4bffe231826809fae6d201ae7f804cc82e5fb575b982b74a095",
+        "id": 16553919929,
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16553919929"
       },
-      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/job/150159781638",
-      "job_id": 150159781638,
+      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/job/150187147823",
+      "job_id": 150187147823,
       "clean_install_cli_lines": [
         "Installing platform nucode:zephyr@0.9.0...",
         "Platform nucode:zephyr@0.9.0 installed"
       ],
       "status": "PASS",
       "attempt": 1,
-      "started_utc": "2026-12-11T17:22:21.832755+00:00",
-      "finished_utc": "2026-12-11T17:29:32.743525+00:00",
+      "started_utc": "2026-12-11T18:03:31.276955+00:00",
+      "finished_utc": "2026-12-11T18:10:54.332982+00:00",
       "platform_key": "windows-x86_64",
       "host": {
         "os": "windows",
@@ -88,15 +88,15 @@
         "outputs": {
           "elf": {
             "size": 2297884,
-            "sha256": "ef34347a1eb72315b9cf6eba5fd6f2b3a966df5be4bd72cd9c0a94ad5c9d7017"
+            "sha256": "d0c5deb4484e3af91d6b9876dfaf3d7cc152b95ed8682fba4fc581cbe01f7448"
           },
           "hex": {
             "size": 230412,
             "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
           },
           "manifest": {
-            "size": 34405,
-            "sha256": "1e2761d63eadddc12d4b506a1b5f84cade7a22108d37765714e636b6c2a6378d"
+            "size": 34404,
+            "sha256": "225818bf9b4db849b4f1f59154aff9ffe0d421d6cd1e7dffe76d528ff6616bbb"
           }
         },
         "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
@@ -107,11 +107,11 @@
         }
       },
       "receipt_files_sha256": {
-        "reports/result.json": "20e1ea9cb9e093cf86f1f7bf817f5b92ab58e60b303e8eaf5f45c14980ed55e9",
-        "reports/context.json": "5c8eeeece6e82a23b7dba1380b1fc61145cdb645c2e554b1c48be5f3e37cbad8",
-        "reports/stored-verification.json": "53800c11d69ef105be110ce5b99fe58aa5a69611d86d9aeb05940d991408dc59",
-        "logs/core-install.log": "0933b719ec0d1489d2b3cdd58913585927237a5051673921db5ab87709f9f204",
-        "logs/compile-000.log": "d9b2201c4894e6bd4489605f31532c7709a9334e06b81feec234846daa5df987"
+        "reports/result.json": "4eb7b9f5de82fb9504bd266043ad201bcc80901986320ea4ac7089587bd2a0c3",
+        "reports/context.json": "5ee180d4c6f44794f0297ffdaf918a9f3408b5c1ad661ba2bafaf5f57ad84242",
+        "reports/stored-verification.json": "313ae8fc012f3d3a9c6de02e908317935e8ac0f5d9d6c644ec836ce909edc8e5",
+        "logs/core-install.log": "35cc118704fab7e0524c9b8018ad581c9c752d4498ec6740b77cfa07a27b51ff",
+        "logs/compile-000.log": "77d0a4a12be4a00d07a17d44d1e611c448008bf8c280c656c0fdc11bf0a413ea"
       },
       "hardware_operations": 0
     },
@@ -120,12 +120,12 @@
       "route": "upgrade",
       "receipt_artifact": {
         "name": "final-windows-2025-upgrade",
-        "downloaded_zip_sha256": "0ee34d9011aa586ceb1052e2f3952293d802750d28dde585871526a30627e346",
-        "id": 16551198929,
-        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16551198929"
+        "downloaded_zip_sha256": "404396095716cd3112b9b86985746a69e24ef9daf041a673fb0c763a9f201e96",
+        "id": 16553869488,
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16553869488"
       },
-      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/job/150159781648",
-      "job_id": 150159781648,
+      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/job/150187147698",
+      "job_id": 150187147698,
       "baseline": {
         "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
         "version": "0.8.1",
@@ -142,8 +142,8 @@
       ],
       "status": "PASS",
       "attempt": 1,
-      "started_utc": "2026-12-11T17:21:53.752385+00:00",
-      "finished_utc": "2026-12-11T17:29:46.141877+00:00",
+      "started_utc": "2026-12-11T18:03:09.372479+00:00",
+      "finished_utc": "2026-12-11T18:08:19.019493+00:00",
       "platform_key": "windows-x86_64",
       "host": {
         "os": "windows",
@@ -176,15 +176,15 @@
         "outputs": {
           "elf": {
             "size": 2297884,
-            "sha256": "74865bd9c5d5d8423817953445b97cf2f42d6b171b3f4d58a15e1efe244f3fcc"
+            "sha256": "fc7ce4e723c4e0fc94c07eda1dc0895a653cf045a7d203b9d0662ef054f798ec"
           },
           "hex": {
             "size": 230412,
             "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
           },
           "manifest": {
-            "size": 34405,
-            "sha256": "0194eb154df1ed099b4da7a9587ddb448826f10abd4233a5cda51b84597549df"
+            "size": 34401,
+            "sha256": "cfe43223be90aa47e3859f90aae685b76fa8b1e384242dafbc92e678c1841923"
           }
         },
         "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
@@ -195,12 +195,12 @@
         }
       },
       "receipt_files_sha256": {
-        "reports/result.json": "e8f5576211a154386d1213a2e0d345dfaf59df5cb61f54249e3999ddd8e04640",
-        "reports/context.json": "38260390948963bde1740821be308d089d025583a46c5c0fc3da877c69642068",
-        "reports/stored-verification.json": "26ab8e7a552c3e21b5d4c4efad9456044e53dadcc2c18bb353a50f5fd46244c3",
-        "logs/core-install.log": "ea6da59304f2e3dfaae74c7c049809447bc68e81edb32d04a9eaf75622182cac",
-        "logs/compile-000.log": "67385284f38be30ecd7dde3721788c218ed3619bca339dcd8a1705c6c67bc6a4",
-        "logs/install-public-0.8.1.log": "0e5cf49792306223a64a15874bf8813a80255c852abe82339b0a9fa971198d87"
+        "reports/result.json": "6aca5bf269b84b97c2884fc5b932672365144789ffa0bc08e2ca1114a1e5ab7c",
+        "reports/context.json": "261c6a30a5c7ae49c415f61cba2f945196b38257304d17d28dacc8a086cf3db4",
+        "reports/stored-verification.json": "8d93427aad1e641a3196572edf0e039794d0ede691750985ba42bc9855adea58",
+        "logs/core-install.log": "0f3a6b17fe127e87c8ee011bcf105938a51a290de74679dd29d90f024db9ab23",
+        "logs/compile-000.log": "3fa122fbbe0335efdd68d77e453abf99c3fe3294c392288954e1ee5d6cb34e65",
+        "logs/install-public-0.8.1.log": "2fe273ea40413d32d1eb0ec8ea5d78a64a37e3df02adf22e160122270c38eddd"
       },
       "hardware_operations": 0
     },
@@ -209,12 +209,12 @@
       "route": "upgrade-from-0.8.0",
       "receipt_artifact": {
         "name": "final-windows-2025-upgrade-from-0.8.0",
-        "downloaded_zip_sha256": "20e2dd742d2979095209f7725b0904b561faa0ee14797b883493280f7fc4ec40",
-        "id": 16551993139,
-        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16551993139"
+        "downloaded_zip_sha256": "d17450d503d37c24c7c11267180c40ffc2f3426837d185a22951bb44e9cd9ba6",
+        "id": 16555350757,
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16555350757"
       },
-      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/job/150159781846",
-      "job_id": 150159781846,
+      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/job/150187147985",
+      "job_id": 150187147985,
       "baseline": {
         "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
         "version": "0.8.0",
@@ -231,8 +231,8 @@
       ],
       "status": "PASS",
       "attempt": 1,
-      "started_utc": "2026-12-11T17:21:55.231321+00:00",
-      "finished_utc": "2026-12-11T17:28:09.850530+00:00",
+      "started_utc": "2026-12-11T18:03:47.953807+00:00",
+      "finished_utc": "2026-12-11T18:10:08.906229+00:00",
       "platform_key": "windows-x86_64",
       "host": {
         "os": "windows",
@@ -265,15 +265,15 @@
         "outputs": {
           "elf": {
             "size": 2297884,
-            "sha256": "9fa5ee16bdea9bc5a12b579c503001232a074a63389e847bf0cafcbad6048aba"
+            "sha256": "5577a752f7a2d434c696a596ae877c7807f6982448c5d3423656dff2c1f7dd88"
           },
           "hex": {
             "size": 230412,
             "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
           },
           "manifest": {
-            "size": 34403,
-            "sha256": "a3f4e8ec44c2000826c8b053a6351517ae2bf8d4971b1441d0c1ec8614aef85f"
+            "size": 34401,
+            "sha256": "218c74a0c256dccce5fb7b6277460463316c0f8f105964c118e14fd5b0b57201"
           }
         },
         "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
@@ -284,12 +284,12 @@
         }
       },
       "receipt_files_sha256": {
-        "reports/result.json": "751f7351149e9af8e73ba8bf5a2c4b9974cf0307e7cc174f14d2d6e966da6752",
-        "reports/context.json": "3ae1f9b1afef8d82047c7a5aa16ca1ac6049d3dffc73451acb435e40baf232fb",
-        "reports/stored-verification.json": "26ab8e7a552c3e21b5d4c4efad9456044e53dadcc2c18bb353a50f5fd46244c3",
-        "logs/core-install.log": "e9426d610a9c4e0db310dc8863d425f696ff9908866c890dafef599a0fef3965",
-        "logs/compile-000.log": "65bce9897823c5e67f66b93cbc689e1f3459a8ffd6773d2846b118dcafae49a5",
-        "logs/install-public-0.8.0.log": "c60b0e8477ab00ebfca7bfd7f83101599c850e3d4cf38297eabd9c0a19444eb2"
+        "reports/result.json": "443a4dea69474606c64022c024f69ec5ed40432f5486eadaec1c560256b36447",
+        "reports/context.json": "c4da4ff84104f49eb69be66dd7c3919917218909ee76ffb930ae41ad70817983",
+        "reports/stored-verification.json": "8d93427aad1e641a3196572edf0e039794d0ede691750985ba42bc9855adea58",
+        "logs/core-install.log": "f29706ed7e0886dd5d644eae2fb5d503b68e9890ef28b3a8e15f5394427921d8",
+        "logs/compile-000.log": "113cebff6d7575eacc0b8ba364b83bbc1f5e073ab834cefba40ab1cf9c29836d",
+        "logs/install-public-0.8.0.log": "1e6e759da70a0386229459266f0e3ec612e405e09810f4ab535d748d8e2a6e0c"
       },
       "hardware_operations": 0
     },
@@ -298,20 +298,20 @@
       "route": "clean",
       "receipt_artifact": {
         "name": "final-ubuntu-24.04-clean",
-        "downloaded_zip_sha256": "119e54446c1d55320d989fd2b37c6015267fd7995afc2817be9d086169187321",
-        "id": 16549963636,
-        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16549963636"
+        "downloaded_zip_sha256": "1ef7fc98b2a1edb12b5e10e188f9b7ae64403a6af7849fb1f59b0f6003fb7e26",
+        "id": 16555037352,
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16555037352"
       },
-      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/job/150159781529",
-      "job_id": 150159781529,
+      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/job/150187147779",
+      "job_id": 150187147779,
       "clean_install_cli_lines": [
         "Installing platform nucode:zephyr@0.9.0...",
         "Platform nucode:zephyr@0.9.0 installed"
       ],
       "status": "PASS",
       "attempt": 1,
-      "started_utc": "2026-12-11T17:22:04.829046+00:00",
-      "finished_utc": "2026-12-11T17:25:15.314373+00:00",
+      "started_utc": "2026-12-11T18:03:26.532656+00:00",
+      "finished_utc": "2026-12-11T18:07:17.742542+00:00",
       "platform_key": "linux-x86_64",
       "host": {
         "os": "linux",
@@ -344,7 +344,7 @@
         "outputs": {
           "elf": {
             "size": 2300932,
-            "sha256": "03a021c8fe7fe38df5d0c3de8cf6b277e6cd7ccdd9a363d01e86c4c5817c28e9"
+            "sha256": "68412acc645ba9af4a77e6ba46a827dd905800121381b3b7654f24277eda3204"
           },
           "hex": {
             "size": 230412,
@@ -352,7 +352,7 @@
           },
           "manifest": {
             "size": 34473,
-            "sha256": "51f9277fa5067844c9794dd5dd635290eb3bfa473706a23f3ae1e9a013916d79"
+            "sha256": "142098179ddb11099f34ac3bdfe15e42c7d8f77bfd0d8cf62d2620fda1f6d2a2"
           }
         },
         "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
@@ -363,11 +363,11 @@
         }
       },
       "receipt_files_sha256": {
-        "reports/result.json": "be24e82a878830a44461b0309ff41ac38cd4b0d5ae3d0d274993f44ee6fb5c2c",
-        "reports/context.json": "c6e4a851ced7a63bcd1a3c31b04d61d00c34af93c8cee6c9ebaa125d20bc666f",
-        "reports/stored-verification.json": "5827a933a07f2d9ac9e450bdc7857e956496cc410134702d56fc53b51a7cd4d8",
-        "logs/core-install.log": "3574d56a11131aca27218a74fd70f8735c96007051634911205470e356e4e504",
-        "logs/compile-000.log": "4d3e989e023bafc6da85f7a5e65472a7fef6553b9bc8c691013fa2ba6c3d73a2"
+        "reports/result.json": "68aaccf087bebc62b63cf30799ca8f91e3cc7d79cdf697c822c8bd5de4c6e6f1",
+        "reports/context.json": "b763127ed2db4fa866cc740a4468257d2cdd570b4f27cfd16a4889c2f5b34496",
+        "reports/stored-verification.json": "cdfc1b0b916f46fe725b605d8e3c6034a5a5f8c652f46cdca4bfe1d97e9f853b",
+        "logs/core-install.log": "d735bf5f10f2afac73de8ae813f81333894cfbe8722cab9da2591061de681210",
+        "logs/compile-000.log": "cabcae8db93a2ceb5ead29783884e85fa39927a0e8b25d6baeadc2269c6606a0"
       },
       "hardware_operations": 0
     },
@@ -376,12 +376,12 @@
       "route": "upgrade",
       "receipt_artifact": {
         "name": "final-ubuntu-24.04-upgrade",
-        "downloaded_zip_sha256": "fadf7d83ab74e8cc2b48afd1448eb18fcd63b95252616cf74d549d89dc57abe6",
-        "id": 16550193539,
-        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16550193539"
+        "downloaded_zip_sha256": "dd52b49ab1189ea07fd99a7906abc1eee0a1c9c51100af70d5ba55dc523067ee",
+        "id": 16554583206,
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16554583206"
       },
-      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/job/150159781591",
-      "job_id": 150159781591,
+      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/job/150187147772",
+      "job_id": 150187147772,
       "baseline": {
         "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
         "version": "0.8.1",
@@ -398,8 +398,8 @@
       ],
       "status": "PASS",
       "attempt": 1,
-      "started_utc": "2026-12-11T17:21:22.000561+00:00",
-      "finished_utc": "2026-12-11T17:25:19.817433+00:00",
+      "started_utc": "2026-12-11T18:03:33.921586+00:00",
+      "finished_utc": "2026-12-11T18:07:35.297641+00:00",
       "platform_key": "linux-x86_64",
       "host": {
         "os": "linux",
@@ -432,7 +432,7 @@
         "outputs": {
           "elf": {
             "size": 2300932,
-            "sha256": "79e9d3d1353dfb3e1c14b0807db9b6d3e0129a83dc0c6d19c8cf44b53ed9e886"
+            "sha256": "72667ea4a983ea164251104d8db614da72641f51b105d85fd54ea655ae8e76c6"
           },
           "hex": {
             "size": 230412,
@@ -440,7 +440,7 @@
           },
           "manifest": {
             "size": 34473,
-            "sha256": "6ce35ddf9a60f273e8a5cc009c4abdc3182caa63d7cf2764150fa3ec4ea41e2a"
+            "sha256": "7fe433ceea207de63ff1b406dfbf977f164db7e8215aac01a48888586dc9c8fb"
           }
         },
         "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
@@ -451,12 +451,12 @@
         }
       },
       "receipt_files_sha256": {
-        "reports/result.json": "9f7dde69561f22afee28b904731b1a70fea037a8058c2c1c7c7d1ce352e6be56",
-        "reports/context.json": "fd93c44a164080cfee40e8e5e28771199cfb31fabcc739699f7ebb4d97130880",
-        "reports/stored-verification.json": "8493a16482921b1e3f7ba943e3b64ee0ed94287acc67efcdd04e6f8627b828b0",
-        "logs/core-install.log": "1f24ce7fd8f89621fa3e6cc1cbff92c89e458437c821b41836c898daae6e8ac5",
-        "logs/compile-000.log": "c9e835055a8ec788826db2b80caace4508328ffdc5e7b1523b9362c28d2da465",
-        "logs/install-public-0.8.1.log": "b09ffc5dd1a8fe94663d37c546d136035d595dd36a93ae0764a27746534d080b"
+        "reports/result.json": "975f554bf03eb0b0270ff7ad6be2bb905a80089e3a768ad8084ab95d29776374",
+        "reports/context.json": "e92cb81adc975a353e6e75fff8d214e1fe8c47d77845619431d23e3569e26fb9",
+        "reports/stored-verification.json": "f9d4c24e6bd7e5ba80acf47eac0dd60e59b7e1aaf908e1cb6fbaf2a4fd401014",
+        "logs/core-install.log": "d9c284b23f4181813e4b92044fc5899a7d9fe2ca24dd035a12bed00bd38f2c6d",
+        "logs/compile-000.log": "30e99ac77d8c0818acbdab0399d550cf6a11ca279db643551b55bb75031e21cb",
+        "logs/install-public-0.8.1.log": "04ffc37b47eceb4425755e861f012c90692e8a145684d7b2c93191e6f2df1e8d"
       },
       "hardware_operations": 0
     },
@@ -465,12 +465,12 @@
       "route": "upgrade-from-0.8.0",
       "receipt_artifact": {
         "name": "final-ubuntu-24.04-upgrade-from-0.8.0",
-        "downloaded_zip_sha256": "8700f707a38fe96a96b2c3e97a1534a846380aec151d25a17f4ef66713e5e52b",
-        "id": 16551546780,
-        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16551546780"
+        "downloaded_zip_sha256": "dafd280294326fffa3f5bfb02eb4b246824b840f7b626901170d91ee3151d391",
+        "id": 16554682764,
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16554682764"
       },
-      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/job/150159781696",
-      "job_id": 150159781696,
+      "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/job/150187147814",
+      "job_id": 150187147814,
       "baseline": {
         "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
         "version": "0.8.0",
@@ -487,8 +487,8 @@
       ],
       "status": "PASS",
       "attempt": 1,
-      "started_utc": "2026-12-11T17:22:34.193694+00:00",
-      "finished_utc": "2026-12-11T17:25:17.147862+00:00",
+      "started_utc": "2026-12-11T18:03:37.066229+00:00",
+      "finished_utc": "2026-12-11T18:07:08.459134+00:00",
       "platform_key": "linux-x86_64",
       "host": {
         "os": "linux",
@@ -521,15 +521,15 @@
         "outputs": {
           "elf": {
             "size": 2300932,
-            "sha256": "7e63ae50f92d8d59fcd6cb63d3769c13699dcae746b14fb58eba6719f8a1ea55"
+            "sha256": "acbc2fb14e6b428a7bd9fe524fcc2aa77ec2f389426c29a1bcdb9ee8ce1467d5"
           },
           "hex": {
             "size": 230412,
             "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
           },
           "manifest": {
-            "size": 34471,
-            "sha256": "47ddd00be04547dcf2a00079eeee1faf11836b6b5bcd996ce3d3d7e83d7c2b5c"
+            "size": 34473,
+            "sha256": "57763591ba85a39c2c0cd4aa5201e1e98f60e3d2940bd5c36d83b8867c0c4b5c"
           }
         },
         "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
@@ -540,12 +540,12 @@
         }
       },
       "receipt_files_sha256": {
-        "reports/result.json": "2d0fa3fcc5c15c4a6a717a9be000c160b769b74db423a7d64dad20480eeb83c1",
-        "reports/context.json": "009ca33f2798a0eee2b9791c1c0a3052ed4c27efc39ec5aac49401a1a67ad29a",
-        "reports/stored-verification.json": "8493a16482921b1e3f7ba943e3b64ee0ed94287acc67efcdd04e6f8627b828b0",
-        "logs/core-install.log": "236cf22a2e4722651a2ba0dea399ef21bfab139fdae560acbf73e97c83a5d137",
-        "logs/compile-000.log": "c742304cbc427010543ba867633a39719a3ad2dbb86dc0b5d7f4d05b627e32be",
-        "logs/install-public-0.8.0.log": "1bca7d23f4cf8b970e435dc7e6c6f320736826ef2a19a14b70517e06896db257"
+        "reports/result.json": "97c43082257b4d8de4a68cbad371d5b0233328ff9c2f47a73c0f97082faff073",
+        "reports/context.json": "6a47607f681114d0a1d9cbb51e7114a804c97ebbdf03de1eb017f98910b4ae25",
+        "reports/stored-verification.json": "f9d4c24e6bd7e5ba80acf47eac0dd60e59b7e1aaf908e1cb6fbaf2a4fd401014",
+        "logs/core-install.log": "472702fcd23a4a1a97076ea65181a3216b564e94ffb86f55bad44e94fd44c7fe",
+        "logs/compile-000.log": "d5fa7b5042aa5d35642866c2a86374cd6778a3f23e5dfab920fe98110f6252c0",
+        "logs/install-public-0.8.0.log": "5aaf8f7a38e1c2e3aceea386ff72e704c67cb0416d54555497fce1b4168395dd"
       },
       "hardware_operations": 0
     }
@@ -556,45 +556,43 @@
   "workflow_jobs": [
     {
       "name": "install / package",
-      "id": 150158388644,
-      "conclusion": "success"
-    },
-    {
-      "name": "install / ubuntu-24.04 / clean",
-      "id": 150159781529,
-      "conclusion": "success"
-    },
-    {
-      "name": "install / ubuntu-24.04 / upgrade",
-      "id": 150159781591,
-      "conclusion": "success"
-    },
-    {
-      "name": "install / windows-2025 / clean",
-      "id": 150159781638,
+      "id": 150185994967,
       "conclusion": "success"
     },
     {
       "name": "install / windows-2025 / upgrade",
-      "id": 150159781648,
+      "id": 150187147698,
+      "conclusion": "success"
+    },
+    {
+      "name": "install / ubuntu-24.04 / upgrade",
+      "id": 150187147772,
+      "conclusion": "success"
+    },
+    {
+      "name": "install / ubuntu-24.04 / clean",
+      "id": 150187147779,
       "conclusion": "success"
     },
     {
       "name": "install / ubuntu-24.04 / upgrade-from-0.8.0",
-      "id": 150159781696,
+      "id": 150187147814,
+      "conclusion": "success"
+    },
+    {
+      "name": "install / windows-2025 / clean",
+      "id": 150187147823,
       "conclusion": "success"
     },
     {
       "name": "install / windows-2025 / upgrade-from-0.8.0",
-      "id": 150159781846,
+      "id": 150187147985,
       "conclusion": "success"
     }
   ],
   "same_candidate": {
     "origin": "All staged core, index, sidecars and bootstrap archive bytes from the Ubuntu producer matched the independent macOS producer.",
     "matched_files": 10,
-    "actions_input_artifact_id": 16551986180,
-    "actions_input_artifact_sha256": "65394c169940c8707b595f55a8717d23dd0dd404deec40912d93e15948df83db",
     "files": {
       "bootstrap-tools/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2": {
         "bytes": 30937948,
@@ -610,7 +608,7 @@
       },
       "package/nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": {
         "bytes": 547,
-        "sha256": "c02bfd77168e7c07be340b5d62bf6bfe103dc2263955051a63f87c64b6cb5b0c"
+        "sha256": "08155903270fd04c47bf44881582969e9b78e69c5767c7218f34d3e718ccc0cd"
       },
       "package/nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": {
         "bytes": 2751,
@@ -622,22 +620,24 @@
       },
       "package/nucode-nu54dk-zephyr-0.9.0.release-manifest.json": {
         "bytes": 443505,
-        "sha256": "689a9a8ccedb9d5c545adbd8af188bf3a7cd8b5d60fb86cf0213441210971908"
+        "sha256": "a9dbe88760ee8e03f30b0175c86f774004ae1466205af98560e5c32788921852"
       },
       "package/nucode-nu54dk-zephyr-0.9.0.spdx.json": {
         "bytes": 783322,
-        "sha256": "e1baaab68501c95e9ee6825c253d400648e02210ca4b9e95e5fb098305b61fc7"
+        "sha256": "fbdd12b1736882607b280de67ae0d267aac336cecf967391e6a9e121ac753f9f"
       },
       "package/nucode-nu54dk-zephyr-0.9.0.zip": {
-        "bytes": 13341273,
-        "sha256": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7"
+        "bytes": 13341534,
+        "sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d"
       },
       "package/package_nucode_nu54dk_index.json": {
         "bytes": 2982,
-        "sha256": "20a690cfe11171970b5c329211a737596271f1b139ff9900a3117ca588e64113"
+        "sha256": "7e29b0da90e5e5b94caecbab08bd9ae79b7ceca08184b9a902d77e7a87990ddd"
       }
     },
-    "artifact_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928/artifacts/16551986180"
+    "actions_input_artifact_id": 16554796359,
+    "actions_input_artifact_sha256": "16be4b1e11873f8f0338eb8153492d0f74efb89a66b0e102b804f02b6714e1f2",
+    "artifact_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152/artifacts/16554796359"
   },
   "summary": {
     "installation_routes_passed": 6,
@@ -654,18 +654,27 @@
   },
   "push_workflows": [
     {
-      "id": 48834759301,
+      "id": 48842503123,
       "conclusion": "success",
       "workflow": ".github/workflows/v081-rc1-install.yml",
-      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759301",
-      "head_sha": "004a0934128e000142a5819700d3a46d3f4c1e0b"
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503123",
+      "head_sha": "123d52398a8fedd9c8abfabbb469a849b73b7df3"
     },
     {
-      "id": 48834759928,
+      "id": 48842503152,
       "conclusion": "success",
       "workflow": ".github/workflows/v090-final-install.yml",
-      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928",
-      "head_sha": "004a0934128e000142a5819700d3a46d3f4c1e0b"
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48842503152",
+      "head_sha": "123d52398a8fedd9c8abfabbb469a849b73b7df3"
     }
-  ]
+  ],
+  "superseded_unpublished_final": {
+    "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+    "verification_revision": "004a0934128e000142a5819700d3a46d3f4c1e0b",
+    "archive_sha256": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7",
+    "official_index_sha256": "20a690cfe11171970b5c329211a737596271f1b139ff9900a3117ca588e64113",
+    "workflow_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48834759928",
+    "receipt_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/ad796ee270c34b1185b6b3806431ab2cbb72fa22/00_Docs/04_%EA%B2%80%EC%A6%9D%20%EA%B8%B0%EB%A1%9D/evidence/m41-v090-final-windows-linux.json",
+    "receipt_sha256": "cbdc7422f8c78b3b56d1411b7000334e054f7377185420b1e677e5bebf63c9d9"
+  }
 }

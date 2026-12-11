@@ -2,7 +2,7 @@
 
 두 보드는 NCS 3.4.2와 Arduino 보드 메뉴 **NU54VDK (nRF54L15, Zephyr)**를 공유한다. **Tools → Feature set**의 기본값은 **Standard peripherals**다. RC1은 기존 16개 구성에 개발용 OpenThread 역할 2개를 더한다. 공개 Boards Manager의 현재 지원판은 0.8.1이다. [보드 메뉴](../../../boards.txt) · [SDK 고정 정보](../../../tools/ci/ncs-3.4.2.lock.json) · [0.8.1 공개판](../v0.8.1/README.md)
 
-표의 **지원**은 지정한 예제·역할의 제공 범위다. **실기**는 적힌 보드와 소프트웨어에서 직접 관측한 결과다. M38의 두 업로드 메뉴 빌드, M39·M40의 Nordic DK 실기, 디버거 실기는 각각 당시 개발 소스로 수행했다. RC1 설치본에서 Standard와 OpenThread FTD·MTD 간 프로파일 전환을 확인했다. 공개 0.8.0에서 직접 갱신한 설치본으로 두 보드 메뉴에서 기존 무선·주변장치 예제 16종도 각각 빌드했다. [설치·갱신 및 빌드 결과](RC1.md)
+표의 **지원**은 지정한 예제·역할의 제공 범위다. **실기**는 해당 보드와 소프트웨어에서 직접 관측한 결과다. 무선 표는 M38의 두 보드 메뉴 빌드와 M39·M40의 Nordic DK 실기, RC1의 프로파일 전환과 대표 예제 빌드를 기준으로 한다. 디버거 표에는 RC1 이후 정식 번호 후보의 Ozone 평가 범위를 함께 적었다. [RC1 설치·회귀](RC1.md) · [정식 번호 후보](README.md)
 
 ## 무선 Feature set
 
@@ -45,7 +45,7 @@ NU54VDK 회로의 BQ25186과 VBAT_MON은 Nordic DK의 지원 범위에서 제외
 | 디버거와 확인 항목 | Nordic nRF54L15 DK · 온보드 J-Link | NU54VDK · 온보드 CMSIS-DAP |
 | --- | --- | --- |
 | **Arduino IDE (default)** | macOS의 IDE 2.3.11, Standard Blink 실기. 연결된 DK 두 대 중 한 대를 골라 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0xbe32`), 변수·호출 스택, 한 줄 실행·재개, 종료 후 LED0 전환(중앙값 250.54 ms)과 프로브 반환을 확인했다. | SDK pyOCD 경로와 보드별 ELF 선택은 호스트 모의 시험. NU54VDK 실물 중단점·재개는 미실행이다. |
-| **Open in Ozone** · IDE 실행기 | macOS의 실제 IDE에서 별칭으로 DK를 선택했다. 시험용 실행기로 마지막 업로드 ELF의 SHA-256, 해당 J-Link만 지정한 프로젝트, 창 종료 후 잠금 반환을 대조했다. | 보드별 ELF와 로컬 pyOCD GDB 서버를 지정하는 경로는 호스트 모의 시험. NU54VDK 실물 미실행. |
-| **Ozone 자체** · 장치 연결과 소스 중단점 | 미실행 | 미실행 |
+| **Open in Ozone** · IDE 실행기 | macOS IDE에서 별칭으로 DK를 골라 선택한 J-Link와 마지막 업로드 ELF를 전달한다. | 보드별 ELF 선택과 로컬 pyOCD GDB 서버 연결 설정은 호스트 모의 시험 통과. |
+| **Ozone 3.52a** · 보드 연결과 하드웨어 중단점 | 수정 후보 `bd7805c0` 설치본의 도입 평가에서 프로젝트 편집·재플래싱 없이 연결했다. `writeBuiltinLed(bool)`의 하드웨어 중단점에서 PC·명령을 ELF와 대조했고, 재개 후 사용자가 LED0 점멸을 육안으로 확인했다. GPIO 출력 전환 간격의 중앙값은 250.515 ms였다. [실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) | 실물 미실행 |
 
-두 디버거는 선택한 보드의 마지막 성공 업로드 ELF를 사용한다. Windows·Ubuntu에서 두 디버거의 실물 IDE 세션은 미실행이다. Ozone은 사용자가 별도 설치하는 선택 도구이며 수업·개인 학습과 회사의 출시 검수에는 각각 해당 라이선스 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [Ozone 실행기 원장](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [디버거 설치·사용 안내](<../../02_빌드 설계/05_업로드와_디버그.md>)
+두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Windows·Ubuntu에서의 Ozone·Arduino IDE 장치 디버깅은 미실행이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)

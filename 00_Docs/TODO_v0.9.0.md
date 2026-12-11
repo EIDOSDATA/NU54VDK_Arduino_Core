@@ -89,7 +89,7 @@ macOS의 Arduino IDE 2.3.11에서 Nordic DK 두 대 중 한 대를 골라 Standa
 
 NU54VDK의 CMSIS-DAP 연결은 호스트 모의 시험을 통과했다. M41 지원표에는 NU54VDK 실물과 Windows·Ubuntu IDE에서의 디버그 검증 여부를 따로 표시한다. [사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
 
-**Ozone 선택 기능.** macOS의 실제 IDE에서 **Tools → Debugger** 옵션을 바꾸고 기존 **Start Debugging** 버튼으로 별칭을 선택해, 해당 보드의 ELF를 시험용 프로그램에 전달했다. M41 지원표에는 IDE 연동 결과와 Ozone 자체의 실기 결과를 구분해 기록한다. [옵션 사용법](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [검증 원장](<04_검증 기록/evidence/v090-ozone-optional.json>)
+**Ozone 선택 기능.** 최초 실행기 검증에서는 실제 macOS IDE의 **Start Debugging**으로 별칭을 고른 뒤 해당 보드의 ELF를 시험용 프로그램에 전달했다. 정식 번호 후보에서 수행한 실제 Ozone 도입 평가는 M41 기록에 따로 정리했다. [최초 실행기 원장](<04_검증 기록/evidence/v090-ozone-optional.json>) · [Ozone 생성기 수정과 평가](#m41-ozone-프로젝트-수정과-재검증)
 
 ## M41 RC1 설치 검증
 
@@ -99,11 +99,11 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 ## M41 정식 번호 패키지 검증
 
-검증한 RC1 소스 `2caf79ba`에서 정식 번호 0.9.0 자산 7개를 재현했다. Mac의 IDE와 CLI에서 각각 신규 설치와 0.8.0·0.8.1 직접 갱신을 통과했다. CLI 세 설치본의 Standard Blink는 메모리 사용량과 HEX가 RC1과 일치했다. Windows Server 2025·Ubuntu 24.04의 CLI 6개 경로에서도 같은 세 설치·갱신과 Blink 빌드가 통과했다. 다음은 자산·설치 결과 보고와 별도 공개 승인이다. 승인 뒤 태그·Release를 게시하고 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 진행한다. [정식 번호 검증 결과·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 해시 원장](<04_검증 기록/evidence/m41-v090-final-package.json>)
+이전 정식 번호 후보 `2caf79ba`는 세 호스트의 신규 설치와 공개 0.8.0·0.8.1 직접 갱신을 통과했다. 후속 Ozone 시험에서 생성기를 수정해 `bd7805c0`을 현재 제품 소스로 고정했다. 수정 후보도 macOS IDE와 macOS·Windows·Ubuntu CLI에서 각각 신규 설치·0.8.0 갱신·0.8.1 갱신을 통과했다. 세 호스트의 Blink 빌드 9건에서 HEX가 일치했다. 공개 승인 후 태그·Release 게시, 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 마감한다. [새 후보의 자산·설치·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 원장](<04_검증 기록/evidence/m41-v090-final-package.json>)
 
 ## M41 Ozone 프로젝트 수정과 재검증
 
-macOS의 실제 Ozone 3.52a가 기존 0.9.0 프로젝트에서 오류 86을 보고했다. 선택한 보드의 ELF와 플래시 보호 설정을 유지하면서 생성 문법을 수정한다. 수정한 패키지의 신규 설치와 구버전 갱신을 확인하고, 실제 Arduino IDE의 **Open in Ozone**에서 프로젝트를 편집하지 않고 Nordic DK의 하드웨어 중단점·재개·LED0 전환을 검증한 뒤 별도 공개 승인을 받는다.
+이전 후보에서 Ozone 3.52a의 프로젝트 구문 오류 86이 발생했다. 생성기를 수정한 후보를 Mac에 새로 설치하고 **Open in Ozone**에서 별칭으로 Blink 보드를 골랐다. 프로젝트 편집·재플래싱 없이 중단점에서 확인한 PC는 `0xBE32`다. 실행을 재개한 뒤 LED0가 다시 점멸하는 것을 사용자가 육안으로 확인했고, GPIO 출력 전환 간격 중앙값은 250.515 ms였다. 장치 시험은 macOS·Nordic DK의 Ozone 도입 평가로 수행했다. 정식 공개는 별도 승인 대기다. [새 설치본 실기](<04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) · [보드별 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 
 ## M39부터 정식 공개까지
 

@@ -2,7 +2,7 @@
 
 ## v0.9.0 M41 정식 번호 패키지
 
-고정 RC1 소스로 생성한 7개 자산의 해시, RC1의 파일 1,019개와의 비교 및 별도 공개 Python 도구의 검증을 기록했다. macOS IDE·CLI와 Windows Server 2025·Ubuntu 24.04 러너 CLI에서 신규 설치 및 공개 0.8.0·0.8.1 직접 갱신이 통과했다. 세 호스트의 CLI 9개 경로에서 설치본 Blink의 HEX가 일치했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
+Ozone 프로젝트 생성기를 수정한 `bd7805c0`에서 정식 번호 자산 7개를 다시 생성했다. macOS IDE의 신규 설치·두 경로 갱신, macOS·Windows·Ubuntu CLI의 설치와 Blink 빌드 9건을 확인했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
 
 ## v0.9.0 M41 RC1 설치
 
@@ -16,7 +16,7 @@ macOS의 Arduino IDE 2.3.11이 Nordic DK 두 대를 선택 창에 표시했다. 
 
 IDE에서 Blink 사본을 연 상태로 다른 ELF가 올라간 보드를 선택한 시험도 진행했다. 두 번째로 디버그 버튼을 누르자, IDE가 해당 보드에 마지막으로 업로드한 ELF에 기록된 저장소의 Blink 소스를 열었다. 버튼을 두 번 누르는 동안 펌웨어 쓰기는 없었다. NU54VDK 실물과 Windows·Linux 호스트의 디버그 실기는 미실행이다. [IDE 실기 원장](evidence/v090-arduino-native-debug.json) · [사용 방법](<../02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
 
-**Ozone에서 열기.** macOS의 Arduino IDE 2.3.11에서 디버거 옵션을 Ozone으로 바꾸고 같은 **Start Debugging** 버튼을 눌렀다. 연결된 Nordic DK 두 대 중 별칭으로 고른 보드의 마지막 Blink ELF를 시험용 프로그램에서 확인했다. IDE 디버그 세션 종료와 외부 프로그램이 닫힐 때까지의 프로브 잠금도 검증했고, 이후 IDE를 기본 디버거로 되돌렸다. Ozone 자체의 실행과 펌웨어 쓰기는 수행하지 않았다. NU54VDK의 pyOCD 경로는 모의 시험을 통과했고, Windows·Ubuntu 실기는 남아 있다. [선택 기능 검증 원장](evidence/v090-ozone-optional.json) · [사용 방법](<../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
+**Ozone에서 열기.** 최초 실행기 검증에서는 macOS IDE에서 별칭으로 선택한 Nordic DK의 ELF를 시험용 프로그램이 읽는 데까지 확인했다. 이후 같은 보드에서 실제 Ozone 3.52a가 `2caf79ba` 프로젝트를 읽을 때 오류 86이 발생했고 임시 프로젝트를 수동 보정하면 디버깅이 가능했다. 수정 후보에서 별칭으로 같은 보드를 고르자 프로젝트 편집과 재플래싱 없이 중단점에서 멈췄고, 재개 뒤 사용자가 LED0 점멸을 확인했다. 핀 전환 간격 중앙값은 250.515 ms였다. [수정 설치본 Ozone 실기 원장](evidence/m41-v090-ozone-fixed-runtime.json) · [최초 실행기 원장](evidence/v090-ozone-optional.json) · [릴리스 문서의 실기 범위](../05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
 
 ## v0.9.0 M40 OpenThread
 
