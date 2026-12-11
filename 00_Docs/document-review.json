@@ -4,6 +4,40 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-rc1-windows-linux-install",
+      "date": "2026-12-11",
+      "reviewed_parent": "f84b55599ee893469a1982e971f0dac6572eedf9",
+      "scope": "비공개 0.8.1 RC1의 Windows·Ubuntu Boards Manager 신규 설치, 공개 0.8.0 갱신 및 설치본 Standard Blink 빌드 결과를 기록했다.",
+      "checks": {
+        "markdown_files": 584,
+        "local_references": 6435,
+        "heading_or_anchor_references": 254,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "package_identity_tests": 26,
+        "hosted_install_and_build_receipts": 4,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "e81d276d7227f6a30a91f3b54752d55205be74382b9da562e54d4ee054d7dac0",
+          "bytes_utf8_lf": 8295
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "f7fc22b755f9ac372c8ca6dd9e764c8b3e79df00be75f590d088d21c1382646a",
+          "bytes_utf8_lf": 57739
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RC1.md",
+          "sha256_utf8_lf": "9fe74dd3eafdbec41c1367a2b3c86d0f4c90532196f4b093695f51598a8c2131",
+          "bytes_utf8_lf": 4825
+        }
+      ]
+    },
+    {
       "id": "v081-rc1-boards-manager",
       "date": "2026-12-11",
       "reviewed_parent": "7edb1be153c7851c2addb13b4ae36deceb23749c",

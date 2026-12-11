@@ -6,7 +6,12 @@
 
 ## v0.8.1 RC1 · Boards Manager
 
-Apple Silicon Mac에서 Boards Manager의 신규 설치와 공개 0.8.0 갱신을 IDE와 CLI로 각각 검증했다. 각 경로에서 설치 파일 1,003개가 RC1 ZIP과 일치했다. 두 Nordic DK의 펌웨어를 보존하며 설치본의 별칭 입력칸과 대상 선택 체크박스를 확인했다. [후보 자산·시험 절차](../05_릴리스/v0.8.1/RC1.md) · [실행 원장](evidence/v0.8.1-rc1-boards-manager.json)
+| 환경 | 확인한 범위 | 기록 |
+| --- | --- | --- |
+| Apple Silicon Mac | IDE와 CLI의 신규 설치·공개 0.8.0 갱신. 두 Nordic DK의 펌웨어를 보존하며 설치본의 별칭 입력칸과 대상 선택 체크박스를 확인했다. | [macOS 설치·IDE·장치 선택](evidence/v0.8.1-rc1-boards-manager.json) |
+| Windows Server 2025·Ubuntu 24.04 러너 | CLI 신규 설치·공개 0.8.0 갱신 네 경로에서 각각 설치 파일 1,003개를 대조했다. 네 Standard Blink 빌드가 같은 HEX를 생성했다. | [Windows·Ubuntu 설치와 빌드](evidence/v0.8.1-rc1-windows-linux-install.json) |
+
+후보 소스와 ZIP·인덱스 해시, 재생성 명령은 [0.8.1 RC1 릴리스 문서](../05_릴리스/v0.8.1/RC1.md)에 있다.
 
 ## v0.8.1 개발판 · DK 업로드 대상 선택
 
