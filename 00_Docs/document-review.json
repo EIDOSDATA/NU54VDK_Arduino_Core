@@ -4,6 +4,71 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m41-v090-rc1-install",
+      "date": "2026-12-12",
+      "reviewed_parent": "003d1588190c679069656e3f3c22a237e2cf0e4a",
+      "scope": "0.9.0 RC1의 고정 소스와 생성물, 두 보드의 18개 메뉴·역할·디버거 실기 범위, 보드 매니저 신규 설치·공개 0.8.1 갱신, 다음 M41 검증 순서를 대조했다.",
+      "checks": {
+        "markdown_files": 592,
+        "local_references": 6548,
+        "heading_or_anchor_references": 262,
+        "unresolved_heading_or_anchor_references": 0,
+        "host_package_identity_and_debugger_tests": 50,
+        "m10_packaging_and_m18_release_tests": 46,
+        "m12_contract_tests": 48,
+        "macos_contract_retry": "The temporary directory resolved to /private/var while the test expected /var. The same tests passed with canonical TMPDIR.",
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "4d13ea28bcc3f4338060e5e663708680e82c0bf1048004a92535e65231e2bd07",
+          "bytes_utf8_lf": 54081
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "67fbb6fd677c063e9327ddd65b4eb97a777344a057c87d99ce3314289c1c6b24",
+          "bytes_utf8_lf": 62451
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "08638983ef5b650a2c0a4e7c3060f1107146eefac31422828b3d9456d0b117a9",
+          "bytes_utf8_lf": 2762
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC1.md",
+          "sha256_utf8_lf": "aca91f757efb37d0c3d4e4610a368cecf9b58b3b486c3831e269b799bb7a0045",
+          "bytes_utf8_lf": 6781
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/SUPPORT_MATRIX.md",
+          "sha256_utf8_lf": "7283d0d6f9d00e7ee45a549d9d8ccd104a398c4ffdb21b58b91d2ef298c1cf71",
+          "bytes_utf8_lf": 8869
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "9a6c02623c4ea1049aea8b39fd9b276b2a13a0e6d3897a22f87d6dba9ba0bfbc",
+          "bytes_utf8_lf": 10744
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "b17a47e80cfa5826084451b1b7762428a892251a8eeba4e3736b84223dcb84fb",
+          "bytes_utf8_lf": 11020
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "020456b902a4301204af9f8c1b20c14cbd6e3bd0ff50cd99c6e704141eb7c465",
+          "bytes_utf8_lf": 16748
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "cfd78896da01245142c5d1bcb2d4fee4e02f027bc6405f6c050c6169d8ada00d",
+          "bytes_utf8_lf": 5012
+        }
+      ]
+    },
+    {
       "id": "v090-ozone-optional",
       "date": "2026-12-12",
       "reviewed_parent": "be6010cbd36d3fb82b96161037ce98bc451f82ed",

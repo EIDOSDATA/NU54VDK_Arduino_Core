@@ -1,0 +1,539 @@
+{
+  "schema_version": 1,
+  "candidate": "0.9.0-rc.1",
+  "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+  "macos_cli": {
+    "scope": "Real macOS, bundled Arduino CLI Boards Manager. One loopback candidate feed for both RC1 routes; 0.8.1 baseline originally downloaded from the public stable index and GitHub Release. SDK and toolchain already provisioned; validated isolated post-install used cached upstream prerequisites.",
+    "candidate_source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+    "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "host": {
+      "os": "27.2.1",
+      "os_build": "26B131",
+      "arch": "arm64",
+      "arduino_ide": "2.3.11",
+      "arduino_cli": "1.6.0"
+    },
+    "candidate": {
+      "source": "2caf79baba69250cc7140ed75af564e5f0b70833",
+      "archive_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
+      "index_sha256": "c4cdd0e72091fbd9a1aee8fc4b781c499690710ad3b7a8745d36cf87e61f6e61",
+      "rc_mirror_index_sha256": "35745221c3096259c3767766b87d7faac0166eacaf0b728e291d3812f090f275",
+      "combined_index_sha256": "d9634f5c033707229291d9a296449ab063cdc3c4cb311fc0ef118ebb151dc34d"
+    },
+    "clean": {
+      "status": "PASS",
+      "started_utc": "2026-12-11T15:58:31.340531+00:00",
+      "empty_arduino_data_at_start": true,
+      "action": "core install nucode:zephyr@0.9.0-rc.1 --run-post-install",
+      "archive_download_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
+      "archive_bytes": 13351528,
+      "original_index_sha256": "c4cdd0e72091fbd9a1aee8fc4b781c499690710ad3b7a8745d36cf87e61f6e61",
+      "served_index_sha256": "d9634f5c033707229291d9a296449ab063cdc3c4cb311fc0ef118ebb151dc34d",
+      "installed_version": "0.9.0-rc.1",
+      "catalog_versions": [
+        "0.8.1",
+        "0.9.0-rc.1"
+      ],
+      "existing_sketch_preserved": true,
+      "isolated_state": true,
+      "installed": {
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "version": "0.9.0-rc.1",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "additional_cli_metadata": [
+          "installed.json"
+        ]
+      },
+      "ready": {
+        "status": "ready",
+        "platform_key": "macos-arm64",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "menu_options": {
+        "upload_probe": [
+          "pyocd",
+          "dk_jlink",
+          "dk_jlink_multi",
+          "board_aliases",
+          "jlink"
+        ],
+        "feature_set": [
+          "standard",
+          "adaptive",
+          "ble",
+          "secure_ble_dfu",
+          "tfm_minimal",
+          "tfm_dfu_ble",
+          "tfm_dfu_uart",
+          "tfm_dfu_spi_nor",
+          "fabric",
+          "ble_audio_io",
+          "radio_ieee802154",
+          "openthread_ftd",
+          "openthread_mtd",
+          "radio_esb",
+          "coexistence_ble_mesh",
+          "coexistence_ble_154",
+          "coexistence_ble_esb",
+          "external_coexistence"
+        ],
+        "debug_ui": [
+          "arduino",
+          "ozone"
+        ]
+      },
+      "menu_defaults": {
+        "upload_probe": "pyocd",
+        "feature_set": "standard",
+        "debug_ui": "arduino"
+      },
+      "installed_examples": {
+        "libraries": 25,
+        "examples": 205
+      },
+      "cli_discovery": {
+        "status": "PASS",
+        "count": 205,
+        "libraries": 25
+      },
+      "blink": {
+        "example": "NUCODE_NU54DK/Blink",
+        "from_installed_platform": true,
+        "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "product_identity": {
+          "package_version": "0.9.0-rc.1",
+          "source_version": "0.9.0"
+        },
+        "memory_bytes": {
+          "flash": 81868,
+          "ram": 29443
+        },
+        "artifacts": {
+          "elf": {
+            "name": "Blink.ino.elf",
+            "size": 2314588,
+            "sha256": "700aa77c08f51f2e3a62b7dd20330daf9bd81e1711124206970eba2adcd028ea"
+          },
+          "hex": {
+            "name": "Blink.ino.hex",
+            "size": 230412,
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+          }
+        },
+        "build_manifest_sha256": "65a9ab7af14b662da2cb017f079381ff2238fbbdc896da2e9b2997f7939acc4d",
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "debug_info": {
+        "arduino": {
+          "status": "PASS",
+          "frontend": "arduino",
+          "server_from_installed_core": true,
+          "debug_executable_available": true,
+          "hardware_attach": false
+        },
+        "ozone": {
+          "status": "PASS",
+          "frontend": "ozone",
+          "server_from_installed_core": true,
+          "debug_executable_available": true,
+          "hardware_attach": false
+        }
+      },
+      "installed_after_build": {
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "version": "0.9.0-rc.1",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "additional_cli_metadata": [
+          "installed.json"
+        ]
+      },
+      "finished_utc": "2026-12-11T15:59:46.271163+00:00",
+      "physical_upload": false,
+      "shared_sdk_ready_unchanged": true
+    },
+    "upgrade_from_public_081": {
+      "status": "PASS",
+      "started_utc": "2026-12-11T15:55:50.967076+00:00",
+      "empty_arduino_data_at_start": true,
+      "action": "core upgrade nucode:zephyr --run-post-install",
+      "archive_download_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
+      "archive_bytes": 13351528,
+      "original_index_sha256": "c4cdd0e72091fbd9a1aee8fc4b781c499690710ad3b7a8745d36cf87e61f6e61",
+      "served_index_sha256": "d9634f5c033707229291d9a296449ab063cdc3c4cb311fc0ef118ebb151dc34d",
+      "installed_version": "0.9.0-rc.1",
+      "catalog_versions": [
+        "0.8.1",
+        "0.9.0-rc.1"
+      ],
+      "existing_sketch_preserved": true,
+      "isolated_state": true,
+      "installed": {
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "version": "0.9.0-rc.1",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "additional_cli_metadata": [
+          "installed.json"
+        ]
+      },
+      "ready": {
+        "status": "ready",
+        "platform_key": "macos-arm64",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "baseline": {
+        "index_url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json",
+        "index_sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+        "archive_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.1/nucode-nu54dk-zephyr-0.8.1.zip",
+        "archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+        "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+        "version": "0.8.1",
+        "verified_archive_files": 1003,
+        "git_checkout_used_as_installation": false
+      },
+      "prior_version_removed": true,
+      "menu_options": {
+        "upload_probe": [
+          "pyocd",
+          "dk_jlink",
+          "dk_jlink_multi",
+          "board_aliases",
+          "jlink"
+        ],
+        "feature_set": [
+          "standard",
+          "adaptive",
+          "ble",
+          "secure_ble_dfu",
+          "tfm_minimal",
+          "tfm_dfu_ble",
+          "tfm_dfu_uart",
+          "tfm_dfu_spi_nor",
+          "fabric",
+          "ble_audio_io",
+          "radio_ieee802154",
+          "openthread_ftd",
+          "openthread_mtd",
+          "radio_esb",
+          "coexistence_ble_mesh",
+          "coexistence_ble_154",
+          "coexistence_ble_esb",
+          "external_coexistence"
+        ],
+        "debug_ui": [
+          "arduino",
+          "ozone"
+        ]
+      },
+      "menu_defaults": {
+        "upload_probe": "pyocd",
+        "feature_set": "standard",
+        "debug_ui": "arduino"
+      },
+      "installed_examples": {
+        "libraries": 25,
+        "examples": 205
+      },
+      "cli_discovery": {
+        "status": "PASS",
+        "count": 205,
+        "libraries": 25
+      },
+      "blink": {
+        "example": "NUCODE_NU54DK/Blink",
+        "from_installed_platform": true,
+        "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "product_identity": {
+          "package_version": "0.9.0-rc.1",
+          "source_version": "0.9.0"
+        },
+        "memory_bytes": {
+          "flash": 81868,
+          "ram": 29443
+        },
+        "artifacts": {
+          "elf": {
+            "name": "Blink.ino.elf",
+            "size": 2314836,
+            "sha256": "10c0378295842a3b51731f439f2df6ab89ca344b07be2d6f23aaad1c70051d26"
+          },
+          "hex": {
+            "name": "Blink.ino.hex",
+            "size": 230412,
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+          }
+        },
+        "build_manifest_sha256": "726c3a5dfd570cb15f437942c30c3af073f10ce3df81978fa1e9e4736f9b574d",
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "debug_info": {
+        "arduino": {
+          "status": "PASS",
+          "frontend": "arduino",
+          "server_from_installed_core": true,
+          "debug_executable_available": true,
+          "hardware_attach": false
+        },
+        "ozone": {
+          "status": "PASS",
+          "frontend": "ozone",
+          "server_from_installed_core": true,
+          "debug_executable_available": true,
+          "hardware_attach": false
+        }
+      },
+      "installed_after_build": {
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "version": "0.9.0-rc.1",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "additional_cli_metadata": [
+          "installed.json"
+        ]
+      },
+      "finished_utc": "2026-12-11T16:00:54.799048+00:00",
+      "physical_upload": false,
+      "shared_sdk_ready_unchanged": true
+    },
+    "same_firmware_hex_on_both_installs": true,
+    "status": "PASS",
+    "finished_utc": "2026-12-11T16:00:54.861691+00:00",
+    "user_global_arduino_after_testing": {
+      "only_installed_version": "0.8.1",
+      "archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+      "post_test_read_only_check": true,
+      "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+      "version": "0.8.1",
+      "verified_archive_files": 1003,
+      "git_checkout_used_as_installation": false
+    }
+  },
+  "macos_ide": {
+    "application": "Arduino IDE 2.3.11",
+    "host": "macOS 27.2.1 (26B131) arm64",
+    "isolation": "Independent IDE sessions with separate data, downloads, sketchbooks, prerequisite state and configuration. NCS and toolchain already provisioned. Candidate feed used loopback.",
+    "verification_method": "Observed the Boards Manager card and clicked INSTALL or UPDATE, then compared all files of the installed nucode:zephyr platform against the ZIP and verified the user sketch digest.",
+    "status": "PASS",
+    "fresh": {
+      "package_card": "NUCODE NU54VDK Zephyr Boards",
+      "target_version": "0.9.0-rc.1",
+      "action": "INSTALL",
+      "initially": {
+        "nucode_platforms_before": [],
+        "marker_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "card_before": "0.9.0-rc.1 INSTALL",
+      "observed_after": "0.9.0-rc.1 installed / REMOVE",
+      "disk_verification": {
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "version": "0.9.0-rc.1",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+        "source": "Arduino IDE Boards Manager",
+        "upgrade_old_directory_removed": null,
+        "only_nucode_zephyr_version": "0.9.0-rc.1"
+      }
+    },
+    "upgrade": {
+      "package_card": "NUCODE NU54VDK Zephyr Boards",
+      "target_version": "0.9.0-rc.1",
+      "action": "UPDATE",
+      "initially": {
+        "nucode_platforms_before": [],
+        "marker_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "installed_before": {
+        "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+        "version": "0.8.1",
+        "verified_archive_files": 1003,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+        "sole_installed_platform_version": "0.8.1",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+        "source": "CLI preparation of official baseline"
+      },
+      "card_before": "0.8.1 installed / 0.9.0-rc.1 UPDATE",
+      "observed_after": "Successfully installed platform NUCODE NU54VDK Zephyr Boards:0.9.0-rc.1",
+      "disk_verification": {
+        "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+        "version": "0.9.0-rc.1",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+        "source": "Arduino IDE Boards Manager",
+        "upgrade_old_directory_removed": true,
+        "only_nucode_zephyr_version": "0.9.0-rc.1"
+      }
+    },
+    "receipt_check_retry": "The initial checker assumed exactly one Arduino platform. IDE also installed arduino:avr. The corrected check selected nucode:zephyr by ID and verified its only installed version and full ZIP contents on both existing installations."
+  },
+  "macos_installed_profile_builds": {
+    "status": "PASS",
+    "platform_version": "0.9.0-rc.1",
+    "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+    "brand": "NUCODE",
+    "host": "macOS arm64",
+    "toolchain": "fa36dcc52a",
+    "sdk": "v3.4.2",
+    "sketch": "Bundled Arduino IDE 2.3.11 Examples/01.Basics/BareMinimum",
+    "source_sha256": "6831065f7afa74cc96bd381061838780c0883171967e60e8f8a56cd93b7df4bf",
+    "installed_from": "M41 clean Boards Manager RC1 installation",
+    "same_sketch_and_output_directory": true,
+    "workspace_cache_initially_empty": true,
+    "board": "Nordic nRF54L15 DK (dk_jlink)",
+    "hardware_upload_or_connection": false,
+    "started_utc": "2026-12-11T16:02:46.953218+00:00",
+    "runs": [
+      {
+        "step": 1,
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "profile": "standard",
+        "start_utc": "2026-12-11T16:02:46.953809+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-12-11T16:03:47.507371+00:00",
+        "compile_log_sha256": "eb44d443f2ac216a34884ae2360a3193be6fff28aa51e37bfa5f9aa5a272b415",
+        "source_is_installed_platform": true,
+        "cache_key": "a5a69dfbd9f056b61b32724268febbd54775da6fb501282aa9fe4f3501c6bb57",
+        "configure_mode": "cmake-only",
+        "cache_reused": false,
+        "kconfig": {
+          "CONFIG_OPENTHREAD": false,
+          "CONFIG_OPENTHREAD_FTD": false,
+          "CONFIG_OPENTHREAD_MTD": false,
+          "CONFIG_BT": false,
+          "CONFIG_SHELL_BACKEND_SERIAL": false,
+          "CONFIG_OPENTHREAD_SHELL": false,
+          "CONFIG_NUCODE_ARDUINO_SERIAL": true
+        },
+        "kconfig_sha256": "563af8a5adf18d087aa079ea70ac3fad447fdab4c9a6cf380689d4c225021060",
+        "hex_sha256": "057b9ede92c5ed2e533315a98684df0a0dbfdca73658aba729870eb7ccf407f3",
+        "elf_sha256": "55cc50f127fb671a3ab3972b33eecdc0becfe6c241cbb2de6818c683e2abb9b7",
+        "flash_bytes": 78480,
+        "ram_bytes": 29435
+      },
+      {
+        "step": 2,
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=openthread_ftd,upload_probe=dk_jlink",
+        "profile": "openthread_ftd",
+        "start_utc": "2026-12-11T16:03:47.514201+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-12-11T16:04:47.505359+00:00",
+        "compile_log_sha256": "3f37dd5d015d261d85f61c64bd096c41bb0f8d2ffa02119a0b21f158e2515b5c",
+        "source_is_installed_platform": true,
+        "cache_key": "e23f4351a47b02bc7fe41d17e45816fdc430377d15d72d344cec0821f8677f1f",
+        "configure_mode": "cmake-only",
+        "cache_reused": false,
+        "kconfig": {
+          "CONFIG_OPENTHREAD": true,
+          "CONFIG_OPENTHREAD_FTD": true,
+          "CONFIG_OPENTHREAD_MTD": false,
+          "CONFIG_BT": false,
+          "CONFIG_SHELL_BACKEND_SERIAL": true,
+          "CONFIG_OPENTHREAD_SHELL": true,
+          "CONFIG_NUCODE_ARDUINO_SERIAL": false,
+          "CONFIG_OPENTHREAD_MTD_SED": false,
+          "CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT": false
+        },
+        "kconfig_sha256": "e0358ae874f8b00dc6fdadbe48064c4217b5a5c9b69de1ff2a3b90ec897412fd",
+        "hex_sha256": "3300c6108039ca98dd5baea0e65ace7da1f05d058233d929d930a2b78bd4034c",
+        "elf_sha256": "ca08bd7f7078efc61648aa087029b8955eb1071af247415b290520da3b3ec4eb",
+        "flash_bytes": 351397,
+        "ram_bytes": 96885,
+        "installed_profile_inputs_match_m40": true,
+        "m40_public_BareMinimum_hex_sha256": "3300c6108039ca98dd5baea0e65ace7da1f05d058233d929d930a2b78bd4034c",
+        "m40_public_BareMinimum_hex_matches": true,
+        "m40_public_BareMinimum_memory_delta_bytes": {
+          "flash_bytes": 0,
+          "ram_bytes": 0
+        }
+      },
+      {
+        "step": 3,
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=openthread_mtd,upload_probe=dk_jlink",
+        "profile": "openthread_mtd",
+        "start_utc": "2026-12-11T16:04:47.514175+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-12-11T16:05:47.180541+00:00",
+        "compile_log_sha256": "d04fec3ea259a72e94e04f3463a65f9bdbabf158e964a2136ffd8561884d58bd",
+        "source_is_installed_platform": true,
+        "cache_key": "9129e38eed5313fc6a5caabc455f82251b310da4c316b2270c7af33ed123535e",
+        "configure_mode": "cmake-only",
+        "cache_reused": false,
+        "kconfig": {
+          "CONFIG_OPENTHREAD": true,
+          "CONFIG_OPENTHREAD_FTD": false,
+          "CONFIG_OPENTHREAD_MTD": true,
+          "CONFIG_BT": false,
+          "CONFIG_SHELL_BACKEND_SERIAL": true,
+          "CONFIG_OPENTHREAD_SHELL": true,
+          "CONFIG_NUCODE_ARDUINO_SERIAL": false,
+          "CONFIG_OPENTHREAD_MTD_SED": true,
+          "CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT": false,
+          "CONFIG_OPENTHREAD_POLL_PERIOD": 500
+        },
+        "kconfig_sha256": "2172636ad64dbd7bc5c28ed21615631fdd77597073a367c4a28227c4a385f1a1",
+        "hex_sha256": "99de43c9d089b3e5dec3998887b64e03d72db319f37f5dbdbf1b199004574363",
+        "elf_sha256": "70cbb9864353f54b571c1cbd23ccf301af051939c22d5b0433d838d64751a068",
+        "flash_bytes": 296329,
+        "ram_bytes": 82446,
+        "installed_profile_inputs_match_m40": true,
+        "m40_public_BareMinimum_hex_sha256": "99de43c9d089b3e5dec3998887b64e03d72db319f37f5dbdbf1b199004574363",
+        "m40_public_BareMinimum_hex_matches": true,
+        "m40_public_BareMinimum_memory_delta_bytes": {
+          "flash_bytes": 0,
+          "ram_bytes": 0
+        }
+      },
+      {
+        "step": 4,
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "profile": "standard",
+        "start_utc": "2026-12-11T16:05:47.188591+00:00",
+        "exit_code": 0,
+        "completed_utc": "2026-12-11T16:06:12.847650+00:00",
+        "compile_log_sha256": "783a82187ba3c2ef93ae47b9846db16d4624ddfb9c8b9284e52df9aadc84694f",
+        "source_is_installed_platform": true,
+        "cache_key": "a5a69dfbd9f056b61b32724268febbd54775da6fb501282aa9fe4f3501c6bb57",
+        "configure_mode": "cmake-only",
+        "cache_reused": true,
+        "kconfig": {
+          "CONFIG_OPENTHREAD": false,
+          "CONFIG_OPENTHREAD_FTD": false,
+          "CONFIG_OPENTHREAD_MTD": false,
+          "CONFIG_BT": false,
+          "CONFIG_SHELL_BACKEND_SERIAL": false,
+          "CONFIG_OPENTHREAD_SHELL": false,
+          "CONFIG_NUCODE_ARDUINO_SERIAL": true
+        },
+        "kconfig_sha256": "563af8a5adf18d087aa079ea70ac3fad447fdab4c9a6cf380689d4c225021060",
+        "hex_sha256": "057b9ede92c5ed2e533315a98684df0a0dbfdca73658aba729870eb7ccf407f3",
+        "elf_sha256": "55cc50f127fb671a3ab3972b33eecdc0becfe6c241cbb2de6818c683e2abb9b7",
+        "flash_bytes": 78480,
+        "ram_bytes": 29435
+      }
+    ],
+    "switch_back_restored_standard_key_config_and_hex": true,
+    "distinct_profile_cache_keys": 3,
+    "finished_utc": "2026-12-11T16:06:12.855808+00:00",
+    "rc1_zip_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
+    "board_submodule_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "result_detail": "4 compilations with the installed platform, 3 separate profile keys and expected active Kconfig, final Standard cache hit and original HEX; compile-only on macOS."
+  }
+}

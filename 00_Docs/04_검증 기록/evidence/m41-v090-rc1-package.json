@@ -96,5 +96,54 @@
       "retry": "Use the macOS CA bundle via SSL_CERT_FILE=/etc/ssl/cert.pem with certificate verification enabled",
       "result": "PASS"
     }
-  ]
+  ],
+  "cross_host_reproduction": {
+    "workflow_run_id": 48820126623,
+    "host": "ubuntu-24.04",
+    "verification_revision": "003d1588190c679069656e3f3c22a237e2cf0e4a",
+    "artifact_id": 16543445195,
+    "downloaded_artifact_sha256": "000a31fd6acb8a301bd1de7c18f843505f4f9ac783bd5f2fe155a92994e4b00a",
+    "published_bytes_equal_local_mac_producer": {
+      "bootstrap-tools/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2": {
+        "bytes": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595"
+      },
+      "bootstrap-tools/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2": {
+        "bytes": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e"
+      },
+      "bootstrap-tools/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2": {
+        "bytes": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4"
+      },
+      "package/nucode-nu54dk-zephyr-0.9.0-rc.1.CHECKSUMS.sha256": {
+        "bytes": 572,
+        "sha256": "293887df9fde632039b11918d88798f7d295acee337486fb32f653a34f13ae02"
+      },
+      "package/nucode-nu54dk-zephyr-0.9.0-rc.1.THIRD_PARTY_NOTICES.md": {
+        "bytes": 2751,
+        "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40"
+      },
+      "package/nucode-nu54dk-zephyr-0.9.0-rc.1.license-inventory.json": {
+        "bytes": 56583,
+        "sha256": "82a6d0a4f4126cb454a916cab29d383d287039f283528c0ca846d9f03dc8ca36"
+      },
+      "package/nucode-nu54dk-zephyr-0.9.0-rc.1.release-manifest.json": {
+        "bytes": 443535,
+        "sha256": "caaa0ef53622296dbac6725ee7117d1833b15aa71ceac3e8d4e1c3433ed78aa5"
+      },
+      "package/nucode-nu54dk-zephyr-0.9.0-rc.1.spdx.json": {
+        "bytes": 783347,
+        "sha256": "9f0f3a1e56428e8a799f7e6c2a830127f191d925abc1c9af329785096f2f7c78"
+      },
+      "package/nucode-nu54dk-zephyr-0.9.0-rc.1.zip": {
+        "bytes": 13351528,
+        "sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb"
+      },
+      "package/package_nucode_nu54dk_rc_index.json": {
+        "bytes": 3007,
+        "sha256": "c4cdd0e72091fbd9a1aee8fc4b781c499690710ad3b7a8745d36cf87e61f6e61"
+      }
+    }
+  }
 }

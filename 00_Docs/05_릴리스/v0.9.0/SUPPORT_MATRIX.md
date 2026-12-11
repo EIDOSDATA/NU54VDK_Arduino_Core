@@ -2,7 +2,7 @@
 
 두 보드는 NCS 3.4.2와 Arduino 보드 메뉴 **NU54VDK (nRF54L15, Zephyr)**를 공유한다. **Tools → Feature set**의 기본값은 **Standard peripherals**다. RC1은 기존 16개 구성에 개발용 OpenThread 역할 2개를 더한다. 공개 Boards Manager의 현재 지원판은 0.8.1이다. [보드 메뉴](../../../boards.txt) · [SDK 고정 정보](../../../tools/ci/ncs-3.4.2.lock.json) · [0.8.1 공개판](../v0.8.1/README.md)
 
-표의 **지원**은 지정한 예제·역할의 제공 범위다. **실기**는 적힌 보드와 소프트웨어에서 직접 관측한 결과다. M38의 두 업로드 메뉴 빌드, M39·M40의 Nordic DK 실기, 디버거 실기는 각각 당시 개발 소스로 수행했다. RC1 설치·갱신 결과는 [M41 진행 기록](../../TODO_v0.9.0.md)에서 확인할 수 있다.
+표의 **지원**은 지정한 예제·역할의 제공 범위다. **실기**는 적힌 보드와 소프트웨어에서 직접 관측한 결과다. M38의 두 업로드 메뉴 빌드, M39·M40의 Nordic DK 실기, 디버거 실기는 각각 당시 개발 소스로 수행했다. RC1 설치본에서는 Standard와 OpenThread FTD·MTD를 빌드하고 프로파일 전환을 확인했다. [설치·갱신 및 빌드 결과](RC1.md)
 
 ## 무선 Feature set
 
