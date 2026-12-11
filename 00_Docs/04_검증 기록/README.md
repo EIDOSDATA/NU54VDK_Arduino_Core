@@ -1,5 +1,9 @@
 # 검증 기록
 
+## v0.8.1 정식 공개
+
+GitHub Release의 자산 7개를 내려받아 공개 전 기록한 SHA-256·크기와 대조했고 `main`의 stable 인덱스는 0.8.1만 제공한다. [공개 자산 검증 원장](evidence/v0.8.1-public-assets.json)
+
 ## v0.8.1 정식 번호 · 공개 전 설치
 
 RC1의 소스로 0.8.1 패키지를 두 번 생성하고, 게시 예정 인덱스가 0.8.1만 제공하는지 확인했다. Mac에서는 신규 설치·0.7.0에서 갱신·0.8.0에서 갱신한 설치본 각각에서 Standard Blink가 같은 HEX를 생성했다. [후보 자산과 재현성 원장](evidence/v0.8.1-final-package.json) · [Mac 설치·갱신 원장](evidence/v0.8.1-final-macos-install.json) · [버전별 안내](../05_릴리스/v0.8.1/README.md)

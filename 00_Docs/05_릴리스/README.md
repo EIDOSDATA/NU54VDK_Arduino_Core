@@ -1,10 +1,10 @@
 # 릴리스 문서
 
-지원 버전은 **0.8.1**입니다. NCS 3.4.2 기반으로 NU54VDK와 Nordic nRF54L15 DK를 지원하며, 정식 패키지는 공개 준비 중입니다.
+지원 버전은 **0.8.1**입니다. NCS 3.4.2 기반으로 NU54VDK와 Nordic nRF54L15 DK를 지원합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1)
 
 | 버전 | 설치 상태 | 안내 |
 | --- | --- | --- |
-| **0.8.1** | 정식 공개 준비 중 | [패치 내용과 검증 범위](v0.8.1/README.md) · [RC1의 macOS IDE와 Windows·Ubuntu CLI 검증](v0.8.1/RC1.md) |
+| **0.8.1** | Boards Manager에서 설치 가능 | [패치 내용과 검증 범위](v0.8.1/README.md) · [RC1의 macOS IDE와 Windows·Ubuntu CLI 검증](v0.8.1/RC1.md) |
 
 ## 이전 버전 — 지원·공급 종료
 

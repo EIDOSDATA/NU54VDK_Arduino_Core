@@ -2,13 +2,13 @@
 
 NU54VDK와 Nordic nRF54L15 DK의 nRF54L15 애플리케이션 코어(CPUAPP)에서 Arduino 스케치를 실행하는 보드 패키지입니다. 두 보드 모두 Nordic nRF Connect SDK 3.4.2와 Zephyr 4.4.2를 사용합니다.
 
-**지원 버전은 0.8.1 하나입니다.** 업로드할 때 한 대는 자동으로 식별하고, 여러 대는 보드를 골라 같은 펌웨어를 순서대로 올릴 수 있습니다. 정식 패키지는 공개 준비 중입니다. [패치와 검증 결과](00_Docs/05_릴리스/v0.8.1/README.md)
+**지원 버전은 0.8.1 하나입니다.** 업로드할 때 한 대는 자동으로 식별하고, 여러 대는 보드를 골라 같은 펌웨어를 순서대로 올릴 수 있습니다. [v0.8.1 릴리스와 다운로드](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [패치와 검증 결과](00_Docs/05_릴리스/v0.8.1/README.md)
 
 ## 빠른 시작
 
 ### 1. Arduino IDE 2에 보드 설치
 
-0.8.1이 공개되면 Arduino IDE 2의 **Preferences / Settings → Additional Boards Manager URLs**에 아래 주소를 추가하세요. 이전 RC 인덱스를 등록했다면 그 항목을 교체하세요.
+Arduino IDE 2의 **Preferences / Settings → Additional Boards Manager URLs**에 아래 주소를 추가하세요. 이전 RC 인덱스를 등록했다면 그 항목을 교체하세요.
 
 ```text
 https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nu
 | Nordic nRF54L15 DK 한 대 | 온보드 J-Link를 자동 선택 | 같은 DK의 VCOM1(UART20) |
 | 여러 대 | 보드 목록에서 기록할 대상을 체크 | 통신할 보드의 포트 |
 
-보드에 이름을 붙이려면 **Upload probe → Manage board aliases (no flash)**를 선택하고 **Upload**를 누르세요. 별칭을 저장한 뒤 **choose boards**로 돌아가면 보드 선택 창에서 이름을 확인할 수 있습니다. [보드 선택과 재시도](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-개발판의-보드-선택>)
+보드에 이름을 붙이려면 **Upload probe → Manage board aliases (no flash)**를 선택하고 **Upload**를 누르세요. 별칭을 저장한 뒤 **choose boards**로 돌아가면 보드 선택 창에서 이름을 확인할 수 있습니다. [보드 선택과 재시도](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>)
 
 ### 3. Blink 업로드와 직렬 통신 확인
 
@@ -41,7 +41,7 @@ https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nu
 | 설치된 예제에서 시작 | [설치 예제 205개](libraries/EXAMPLES.md) |
 | 스케치에서 핀과 API 확인 | [NU54VDK 핀맵](<00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) · [Arduino API 지원 범위](<00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>) |
 | 버전 전환 및 시험 결과 확인 | [0.7.0·0.8.0에서 0.8.1로 갱신한 결과](00_Docs/05_릴리스/v0.8.1/README.md#sdk와-검증-범위) |
-| 여러 보드에 이름을 붙이고 같은 펌웨어 올리기 | [0.8.1의 보드별 별칭, 여러 보드 선택과 재시도](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-개발판의-보드-선택>) |
+| 여러 보드에 이름을 붙이고 같은 펌웨어 올리기 | [0.8.1의 보드별 별칭, 여러 보드 선택과 재시도](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>) |
 | 개발에 참여하거나 후속 작업 찾기 | [v0.8.1 업로드 개선](00_Docs/HANDOFF.md#다음-개발-작업) · [후속 무선 계획](00_Docs/TODO_v0.9.0.md) · [기여 안내](CONTRIBUTING.md) · [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [문서 목차](00_Docs/README.md) |
 
 문제 보고에는 OS, IDE/CLI 버전, 패키지 버전, 보드와 Feature set, 예제 이름 및 첫 오류를 포함해 주세요. 장치 일련번호와 인증 정보는 가려 주세요. [GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)
