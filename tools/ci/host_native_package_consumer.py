@@ -39,6 +39,17 @@ PUBLIC_V070 = {
               'size': 13_062_054,
               'sha256': 'd48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7'},
 }
+PUBLIC_V080 = {
+    'version': '0.8.0',
+    'source': '6b86f242e8bf54d7641d8fdaee75775c1732502f',
+    'index': {'url': 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/'
+                     '74662915b1725dfd83c5ea2a77001799046db515/package_nucode_nu54dk_index.json',
+              'size': 2982, 'sha256': 'f9c4d963ed8f9b45276d9ef53c79c2ef3abf7a739eb55ad2581d0a53cf838a31'},
+    'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.0/nucode-nu54dk-zephyr-0.8.0.zip',
+              'size': 13_220_987, 'sha256': 'e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9'},
+}
+RC1_REFERENCE = ROOT / '00_Docs/04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json'
+
 
 
 def load_module(name: str, path: Path):
@@ -206,7 +217,12 @@ def setup(args, base: Path) -> tuple:
         write_json(base/'reports/source-preflight.json',preflight)
         raise ValueError('native consumer verification checkout 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
     release_root = args.repository.resolve()
-    if args.version == P.V080_FINAL:
+    reference = None
+    if args.version == P.V081_RC:
+        reference = json.loads(RC1_REFERENCE.read_bytes())
+        if release_root == ROOT or args.source != reference['source_revision']:
+            raise ValueError('0.8.1 RC1은 macOS에서 검증한 소스의 별도 체크아웃을 사용해야 합니다.')
+    elif args.version == P.V080_FINAL:
         if release_root == ROOT or args.source != P.V080_RELEASE_SOURCE:
             raise ValueError('v0.8.0 consumer는 별도 checkout의 검증한 RC1 source를 요구합니다.')
     elif release_root != ROOT or args.source != verification_revision:
@@ -226,6 +242,8 @@ def setup(args, base: Path) -> tuple:
     index = package_dir / producer['index']['filename']
     if P.sha(archive) != producer['archive']['sha256'] or P.sha(index) != producer['index']['sha256']:
         raise ValueError('전달한 private archive·index SHA-256이 다릅니다.')
+    if reference and any(producer[key] != reference['package'][key] for key in ('archive', 'index')):
+        raise ValueError('RC1 ZIP 또는 공식 인덱스가 macOS 실기에서 검증한 자산과 다릅니다.')
     manifest = package.validate_archive(archive, expected_version=args.version, expected_commit=source)
     package.validate_index(index, artifact_dir=package_dir)
     builder = load_module('native_consumer_host_descriptor', ROOT / 'tools/nu54-builder/src/nu54_builder.py')
@@ -275,22 +293,24 @@ def setup(args, base: Path) -> tuple:
         shutil.copyfile(tool_archive, mirror / filename)
         system['url'] = address + '/' + filename
     previous_archive = None
-    if args.upgrade_from_v070:
-        previous_archive = download(PUBLIC_V070['asset'], base / 'stable-download')
-        previous_index = download(PUBLIC_V070['index'], base / 'stable-index-download')
+    baseline = PUBLIC_V080 if args.upgrade_from_v080 else PUBLIC_V070
+    if args.upgrade_from_v070 or args.upgrade_from_v080:
+        previous_archive = download(baseline['asset'], base / 'stable-download')
+        previous_index = download(baseline['index'], base / 'stable-index-download')
         stable_index = json.loads(previous_index.read_bytes())
-        stable = next(row for row in stable_index['packages'][0]['platforms'] if row['version'] == PUBLIC_V070['version'])
-        asset = PUBLIC_V070['asset']
+        stable = next(row for row in stable_index['packages'][0]['platforms'] if row['version'] == baseline['version'])
+        asset = baseline['asset']
         if (stable['url'], int(stable['size']), stable['checksum']) != (asset['url'], asset['size'], 'SHA-256:' + asset['sha256']):
-            raise ValueError('갱신 기준의 stable 인덱스가 고정한 공개 v0.7.0 자산과 다릅니다.')
+            raise ValueError('갱신 기준의 stable 인덱스가 고정한 공개 자산과 다릅니다.')
         if stable['toolsDependencies'] != local['packages'][0]['platforms'][0]['toolsDependencies']:
             raise ValueError('갱신 전후의 초기 Python 의존성을 같은 loopback index에서 검증할 수 없습니다.')
         shutil.copyfile(previous_archive, mirror / previous_archive.name)
         stable['url'] = address + '/' + previous_archive.name
         local['packages'][0]['platforms'].append(stable)
         user.mkdir()
-        marker = user / 'm37-keep-sketchbook.txt'
-        marker.write_bytes(b'M37 Boards Manager upgrade preserves the sketchbook.\n')
+        marker = user / 'ExistingSketch/ExistingSketch.ino'
+        marker.parent.mkdir()
+        marker.write_bytes(b'void setup() {}\nvoid loop() {}\n')
         marker_sha = P.sha(marker)
     if list((data / 'packages').glob('nucode/hardware/zephyr/*')):
         raise ValueError('후보 설치 전 Boards Manager 데이터 디렉터리가 비어 있지 않습니다.')
@@ -302,11 +322,12 @@ def setup(args, base: Path) -> tuple:
         url = address + '/' + local_name
         run([str(cli), 'core', 'update-index', '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/update-index.log')
         if previous_archive is not None:
-            run([str(cli), 'core', 'install', 'nucode:zephyr@' + PUBLIC_V070['version'], '--run-post-install',
-                '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/install-public-v070.log')
-            previous_platform = data / 'packages/nucode/hardware/zephyr' / PUBLIC_V070['version']
-            upgrade = check_installed(previous_platform, previous_archive, PUBLIC_V070['version'], PUBLIC_V070['source'])
-        run([str(cli), 'core', 'install', 'nucode:zephyr@' + args.version, '--run-post-install',
+            run([str(cli), 'core', 'install', 'nucode:zephyr@' + baseline['version'], '--run-post-install',
+                '--config-file', str(config), '--additional-urls', url], environment, base / f"logs/install-public-{baseline['version']}.log")
+            previous_platform = data / 'packages/nucode/hardware/zephyr' / baseline['version']
+            upgrade = check_installed(previous_platform, previous_archive, baseline['version'], baseline['source'])
+        action = ['upgrade', 'nucode:zephyr'] if args.upgrade_from_v080 else ['install', 'nucode:zephyr@' + args.version]
+        run([str(cli), 'core', *action, '--run-post-install',
             '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/core-install.log')
     finally:
         server.shutdown()
@@ -347,7 +368,8 @@ def setup(args, base: Path) -> tuple:
         'platform_prerequisites_sha256': manifest['platform_prerequisites_sha256'],
         'bootstrap_pins_sha256': manifest['bootstrap_pins_sha256'], 'bundle_id': pins['platforms'][key]['toolchain']['bundle_id'],
         'signing_fixture': signing, 'system_Python_or_Git_fallback_allowed': False,
-        'install_path': 'upgrade-from-public-v0.7.0' if previous_archive is not None else 'clean',
+        'install_path': 'upgrade-from-public-v' + baseline['version'] if previous_archive is not None else 'clean',
+        'core_action': action,
         'upgrade': upgrade if previous_archive is not None else None,
         'hardware_operations': 0, 'user_physical_OS_gate': 'NOT_RUN'}
     write_json(base / 'reports/context.json', context)
@@ -522,10 +544,14 @@ def main() -> int:
     parser.add_argument('--shard-index', type=int, default=0)
     parser.add_argument('--jobs', type=int, choices=(1,), default=1)
     parser.add_argument('--compile-timeout', type=int, default=1200)
-    parser.add_argument('--upgrade-from-v070', action='store_true')
+    baseline = parser.add_mutually_exclusive_group()
+    baseline.add_argument('--upgrade-from-v070', action='store_true')
+    baseline.add_argument('--upgrade-from-v080', action='store_true')
     args = parser.parse_args()
     if args.upgrade_from_v070 and (args.version not in P.V080_CANDIDATES or args.mode != 'smoke'):
         parser.error('--upgrade-from-v070 is scoped to the v0.8.0 candidate smoke run')
+    if args.upgrade_from_v080 and (args.version != P.V081_RC or args.mode != 'smoke'):
+        parser.error('--upgrade-from-v080 requires the 0.8.1 RC1 smoke run')
     base = args.work_root
     if (not base.is_absolute() or base == Path(base.anchor) or base.resolve().is_relative_to(ROOT.resolve())
             or not 0 <= args.shard_index < SHARDS or args.compile_timeout <= 0):
