@@ -4,6 +4,63 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m41-v090-staged-final",
+      "date": "2026-12-12",
+      "reviewed_parent": "004a0934128e000142a5819700d3a46d3f4c1e0b",
+      "scope": "RC1의 고정 소스로 만든 0.9.0 정식 번호 자산, 세 호스트의 신규 설치와 0.8.0·0.8.1 직접 갱신, 공개판과 다음 승인 단계를 릴리스 문서·지원 안내에서 대조했다.",
+      "checks": {
+        "markdown_files": 593,
+        "local_references": 6575,
+        "heading_or_anchor_references": 262,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "package_and_release_tests": 62,
+        "m12_docs_gate": "PASS",
+        "release_assets": 7,
+        "mac_ide_installations": 3,
+        "mac_cli_installations_and_blink_builds": 3,
+        "windows_ubuntu_cli_installations_and_blink_builds": 6,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "264382abc71de6402f84c0f01b9d489741f5381011bd391e0f8e6a747bfde9ea",
+          "bytes_utf8_lf": 54509
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "3e2fc5812ae652e1c84641bb2c26e5d3af510a901d4705af3556e36d3d5c3d30",
+          "bytes_utf8_lf": 63514
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "fb9c5fbfddf0d1db3dbc164f77bbd7ac13f89002df3539aa79f6b8d9c5fef100",
+          "bytes_utf8_lf": 2947
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC1.md",
+          "sha256_utf8_lf": "abed369da95ef1e1cb36f671b6afdac3860bed839f6de6951c93e8458b58b52e",
+          "bytes_utf8_lf": 10168
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/README.md",
+          "sha256_utf8_lf": "1e9087f80aefb71ac66f6f5a774dde4af07d8d40566c96c42135afb0cc5b034e",
+          "bytes_utf8_lf": 7797
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "e11b42a24c5b07c895943af9c395c14688298b3e91b76c694c90c545d5e6c6ef",
+          "bytes_utf8_lf": 10758
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "2abccd179bb55ec3a8cc34e16bcc146fa097f08a0a8b28f094239e07c10d818a",
+          "bytes_utf8_lf": 17738
+        }
+      ]
+    },
+    {
       "id": "m41-v090-rc1-upgrade-080-examples",
       "date": "2026-12-12",
       "reviewed_parent": "7fba2860ea554dff4eed92a1c486fe104f8cb6df",

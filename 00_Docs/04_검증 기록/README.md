@@ -1,5 +1,9 @@
 # 검증 기록
 
+## v0.9.0 M41 정식 번호 패키지
+
+고정 RC1 소스로 생성한 7개 자산의 해시, RC1의 파일 1,019개와의 비교 및 별도 공개 Python 도구의 검증을 기록했다. macOS IDE·CLI와 Windows Server 2025·Ubuntu 24.04 러너 CLI에서 신규 설치 및 공개 0.8.0·0.8.1 직접 갱신이 통과했다. 세 호스트의 CLI 9개 경로에서 설치본 Blink의 HEX가 일치했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
+
 ## v0.9.0 M41 RC1 설치
 
 후보의 ZIP·인덱스를 두 번 생성해 대조했다. macOS에서 실제 IDE 카드의 신규 설치·0.8.1 갱신과 독립 CLI 설치본의 Blink 빌드를 확인했다. Windows·Ubuntu 러너에서도 신규·갱신 4개 경로 모두 설치 파일 검증과 Blink 빌드가 통과했다. [RC1 결과](../05_릴리스/v0.9.0/RC1.md) · [지원표](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md) · [자산 해시](evidence/m41-v090-rc1-package.json) · [macOS IDE·CLI](evidence/m41-v090-rc1-boards-manager.json) · [Windows·Ubuntu](evidence/m41-v090-rc1-windows-linux.json)

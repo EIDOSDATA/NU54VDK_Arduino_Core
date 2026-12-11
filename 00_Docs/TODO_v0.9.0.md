@@ -97,7 +97,9 @@ NU54VDK의 CMSIS-DAP 연결은 호스트 모의 시험을 통과했다. M41 지�
 
 macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 직접 갱신을 확인했다. Mac의 갱신 설치본에서 두 보드 메뉴로 기존 대표 예제 16종을 각각 빌드해 32/32 통과했다. [0.8.0 갱신 원장](<04_검증 기록/evidence/m41-v090-rc1-direct-080.json>) · [두 보드 예제 회귀 원장](<04_검증 기록/evidence/m41-v090-rc1-installed-examples.json>)
 
-소스 `2caf79ba`에서 정식 번호 0.9.0 자산을 생성했다. 같은 ZIP으로 신규 설치와 0.8.0·0.8.1 직접 갱신을 검증하고, 결과 보고 뒤 별도 공개 승인을 받는다.
+## M41 정식 번호 패키지 검증
+
+검증한 RC1 소스 `2caf79ba`에서 정식 번호 0.9.0 자산 7개를 재현했다. Mac의 IDE와 CLI에서 각각 신규 설치와 0.8.0·0.8.1 직접 갱신을 통과했다. CLI 세 설치본의 Standard Blink는 메모리 사용량과 HEX가 RC1과 일치했다. Windows Server 2025·Ubuntu 24.04의 CLI 6개 경로에서도 같은 세 설치·갱신과 Blink 빌드가 통과했다. 다음은 자산·설치 결과 보고와 별도 공개 승인이다. 승인 뒤 태그·Release를 게시하고 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 진행한다. [정식 번호 검증 결과·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 해시 원장](<04_검증 기록/evidence/m41-v090-final-package.json>)
 
 ## M39부터 정식 공개까지
 
