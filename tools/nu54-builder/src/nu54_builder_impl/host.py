@@ -39,6 +39,7 @@ EXECUTABLE_CANDIDATES: dict[str, dict[str, tuple[str, ...]]] = {
         ),
         "ccache": ("opt/bin/ccache.exe",),
         "pyocd": ("opt/bin/Scripts/pyocd.exe",),
+        "nrfutil": ("nrfutil/bin/nrfutil.exe",),
     },
     "linux": {
         "python": ("opt/bin/python3", "opt/bin/python"),
@@ -54,6 +55,7 @@ EXECUTABLE_CANDIDATES: dict[str, dict[str, tuple[str, ...]]] = {
         ),
         "ccache": ("opt/bin/ccache", "opt/bin/bin/ccache"),
         "pyocd": ("opt/bin/pyocd", "opt/bin/bin/pyocd", "opt/bin/Scripts/pyocd"),
+        "nrfutil": ("nrfutil/bin/nrfutil",),
     },
     "macos": {
         "python": ("opt/bin/python3", "opt/bin/python"),
@@ -69,6 +71,7 @@ EXECUTABLE_CANDIDATES: dict[str, dict[str, tuple[str, ...]]] = {
         ),
         "ccache": ("opt/bin/ccache", "opt/bin/bin/ccache"),
         "pyocd": ("opt/bin/pyocd", "opt/bin/bin/pyocd", "opt/bin/Scripts/pyocd"),
+        "nrfutil": ("nrfutil/bin/nrfutil",),
     },
 }
 
@@ -229,7 +232,7 @@ def declared_toolchain_candidates(toolchain_root: Path, tool: str, selected_os: 
         raise AdapterError('[NU54:E_TOOL_ENVIRONMENT] bundle env_vars는 object 목록이어야 합니다.')
     names = {'python': ('python3', 'python3.12', 'python'), 'west': ('west',), 'git': ('git',),
         'cxx': ('arm-zephyr-eabi-g++',), 'size': ('arm-zephyr-eabi-size',),
-        'ccache': ('ccache',), 'pyocd': ('pyocd',)}[tool]
+        'ccache': ('ccache',), 'pyocd': ('pyocd',), 'nrfutil': ('nrfutil',)}[tool]
     suffix = '.exe' if selected_os == 'windows' else ''
     candidates = []
     for entry in entries:

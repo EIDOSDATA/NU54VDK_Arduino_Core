@@ -1,0 +1,30 @@
+name: Nordic DK upload selection
+on:
+  push:
+    branches: [Dev-0.8.1]
+    paths:
+      - '.github/workflows/dk-upload-selection.yml'
+      - 'boards.txt'
+      - 'platform.txt'
+      - 'tools/nu54-builder/src/**'
+      - 'tests/host/test_dk_upload_selection.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  port-selection:
+    name: Port selection fixtures (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: 3.12.10
+      - name: Verify board and port selection without USB hardware
+        run: python -m unittest discover -v -s tests/host -p test_dk_upload_selection.py

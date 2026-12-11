@@ -318,6 +318,51 @@ class M8FlashContractTests(unittest.TestCase):
         flash_process.assert_called_once()
         self.assertEqual(flash_process.call_args.kwargs["probe_id"], serial)
 
+    def test_dk_selection_propagates_exact_serial_to_guarded_runner(self) -> None:
+        upload = MODULE.implementation.upload
+        serial_a, serial_b = "123456789", "123456790"
+        self.args.require_jlink_backend = True
+        tools = {"toolchain_root": self.root / "sdk", "ncs_root": self.root,
+                 "west": self.root / "west", "zephyr_base": self.root / "zephyr"}
+
+        def device(serial, port):
+            return {"devkit": {"boardVersion": "PCA10156"}, "traits": {"usb": True, "devkit": True},
+                    "serialNumber": serial, "usb": {"serialNumber": serial, "device": {"descriptor": {"idVendor": 4966}}},
+                    "serialPorts": [{"comName": port}]}
+
+        a, b = device(serial_a, "COM3"), device(serial_b, "COM9")
+        for devices, probes, address, expected in [
+            ([a], [serial_a], "", serial_a), ([a, b], [serial_a, serial_b], "COM9", serial_b),
+            ([a, b], [serial_a, serial_b], "", None), ([a], [serial_a], "COM9", None),
+        ]:
+            self.args.port_address = address
+            self.args.port_serial = serial_b if address else None
+            with (
+                self.subTest(address=address, expected=expected),
+                mock.patch.dict(os.environ, {"NUCODE_PROBE_UID": ""}),
+                mock.patch.object(upload, "tool_environment", return_value=tools),
+                mock.patch.object(upload, "flash_environment", return_value={}),
+                mock.patch.object(upload, "load_context", return_value=self.manifest["context"]),
+                mock.patch.object(upload, "validate_flash_tool_identity"),
+                mock.patch.object(upload, "inspect_packaged_flash", return_value=probes),
+                mock.patch.object(upload, "read_dk_inventory", return_value=devices),
+                mock.patch.object(upload, "probe_lock"),
+                mock.patch.object(upload, "run_flash_process") as worker,
+            ):
+                if expected is None:
+                    with self.assertRaises(MODULE.AdapterError):
+                        upload.flash(self.args)
+                    worker.assert_not_called()
+                else:
+                    upload.flash(self.args)
+                    kwargs = worker.call_args.kwargs
+                    self.assertEqual(kwargs["probe_id"], expected)
+                    self.assertEqual(kwargs["environment"]["NUCODE_SELECTED_PROBE_SHA256"],
+                                     upload.probe_id_sha256(expected))
+                    self.assertEqual(kwargs["environment"]["NUCODE_REQUIRE_JLINK_BACKEND"], "1")
+                    command = worker.call_args.args[0]
+                    self.assertEqual(command[command.index("--dev-id") + 1], expected)
+
     def test_rejects_destructive_runner_metadata(self) -> None:
         """! @brief runners.yaml에 숨은 erase/recover option도 일반 upload에서 거부합니다. """
 

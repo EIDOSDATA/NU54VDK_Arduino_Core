@@ -24,6 +24,7 @@ from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
 from .paths import adapter_paths, paths_from_context
 from .probe_guard import canonical_serial
+from .dk_upload import port_property, read_dk_inventory, select_dk
 from .owned_process import finite_timeout, OwnedExecutionError, OwnedInterrupted, OwnedTimeout, run_owned
 
 
@@ -534,15 +535,16 @@ def flash(args: argparse.Namespace) -> None:
     if args.board == TFM_BOARD and not require_jlink:
         raise AdapterError("[NU54:E_TFM_PROBE] Nordic DK onboard J-Link (exact serial)을 선택하십시오.")
     requested = resolve_probe_request(getattr(args, "probe_id", None), runner=args.runner)
+    digest_request = getattr(args, "probe_sha256", None)
     if require_jlink and requested:
         try:
             requested = canonical_serial(requested)
         except ValueError as error:
             raise AdapterError(str(error)) from error
-    if allow_jlink:
-        if args.runner != "pyocd" or not (getattr(args, "probe_sha256", None) or
-                                         validate_probe_id(requested, runner="pyocd")):
-            raise AdapterError("[NU54:E_PROBE_BACKEND] Nordic DK의 J-Link 일련번호를 NUCODE_PROBE_UID로 지정하십시오.")
+    if allow_jlink and args.runner != "pyocd":
+        raise AdapterError("[NU54:E_PROBE_BACKEND] DK 온보드 J-Link 메뉴는 pyOCD를 사용합니다.")
+    if allow_jlink and not require_jlink and not (digest_request or validate_probe_id(requested, runner="pyocd")):
+        raise AdapterError("[NU54:E_PROBE_BACKEND] J-Link 일련번호 또는 프로브 해시를 지정하십시오.")
     platform_root = canonical_path(args.platform_root)
     tools = tool_environment(platform_root)
     environment = flash_environment(tools, args.runner)
@@ -566,7 +568,17 @@ def flash(args: argparse.Namespace) -> None:
             else:
                 for runner_build in runner_builds:
                     validate_runner_configuration(runner_build, args.runner)
-            digest_request = getattr(args, "probe_sha256", None)
+            if require_jlink:
+                address = port_property(getattr(args, "port_address", None), "address")
+                vid = port_property(getattr(args, "port_vid", None), "properties.vid")
+                serial = port_property(getattr(args, "port_serial", None), "properties.serialNumber")
+                if not address and (vid or serial):
+                    raise AdapterError("[NU54:E_PROBE_BACKEND] USB 포트 주소가 없습니다. 대상 DK의 포트를 다시 선택하십시오.")
+                if address or not (requested or digest_request):
+                    requested = select_dk(
+                        read_dk_inventory(tools["toolchain_root"], environment), discovered_probes,
+                        address=address, vid=vid, serial=serial, explicit=requested, digest=digest_request,
+                    )
             if digest_request is not None:
                 if args.runner != "pyocd" or not re.fullmatch(r"[0-9a-f]{64}", digest_request):
                     raise AdapterError("[NU54:E_PROBE_SHA256] pyOCD probe의 SHA-256이 필요합니다.")

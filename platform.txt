@@ -60,7 +60,7 @@ tools.nu54_pyocd.upload.pattern={nu54.builder} flash {nu54.upload_args} --manife
 
 tools.nu54_dk_jlink.upload.params.verbose=--verbose
 tools.nu54_dk_jlink.upload.params.quiet=
-tools.nu54_dk_jlink.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd --require-jlink-backend {upload.verbose}
+tools.nu54_dk_jlink.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd --require-jlink-backend "--port-address={upload.port.address}" "--port-vid={upload.port.properties.vid}" "--port-serial={upload.port.properties.serialNumber}" {upload.verbose}
 
 tools.nu54_jlink.upload.params.verbose=--verbose
 tools.nu54_jlink.upload.params.quiet=

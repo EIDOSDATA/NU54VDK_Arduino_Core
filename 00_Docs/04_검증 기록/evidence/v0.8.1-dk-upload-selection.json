@@ -1,0 +1,60 @@
+{
+  "scope": "Arduino IDE bundled CLI to the development port arguments and selector. The test recipe enumerates devices and stops at selection.",
+  "cli": "1.6.0",
+  "os": "27.2.1",
+  "arch": "arm64",
+  "physical_boards": 1,
+  "physical_vcom_ports": 2,
+  "NUCODE_PROBE_UID_set": false,
+  "results": {
+    "single_no_port": {
+      "state": "SELECTED",
+      "matches_independent_usb": true
+    },
+    "vcom0": {
+      "state": "SELECTED",
+      "matches_independent_usb": true
+    },
+    "vcom1": {
+      "state": "SELECTED",
+      "matches_independent_usb": true
+    },
+    "stale_port": {
+      "state": "REJECTED",
+      "code": "NU54:E_PROBE_NOT_FOUND"
+    }
+  },
+  "flash_process_started": false,
+  "target_firmware_written": false,
+  "two_physical_DKs": "NOT_RUN",
+  "windows_linux_physical_USB": "NOT_RUN",
+  "board_model": "PCA10156",
+  "tested_on": "2026-12-11",
+  "arduino_ide": "2.3.11",
+  "ncs": "3.4.2",
+  "nrfutil_device": "2.22.0",
+  "ide_rpc_dry_run": {
+    "method": "Arduino IDE bundled CLI gRPC upload using the DK menu settings and a no-write recipe.",
+    "no_port": {
+      "completion_port_present": true,
+      "elapsed_seconds_approx": 5
+    },
+    "explicit_port": {
+      "returned_selected_address": true,
+      "elapsed_seconds_approx": 1
+    },
+    "use_1200bps_touch": false
+  },
+  "host_regression": {
+    "tests_run": 86,
+    "passed": 85,
+    "skipped": 1,
+    "skip_reason": "macOS test filesystem is case-insensitive."
+  },
+  "tested_source_sha256": {
+    "boards.txt": "181889f7003bb0e71ca52e86409bb70783fcef5704b072e31fcf248c34bb3ad8",
+    "platform.txt": "7122afb3529c45e5070cc24ee838d53e3baf59e067ecec1f8e16cfad4e2c86a4",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_upload.py": "f33c8f536ce56fca34b0ca1bf117d2b30c207b34476669bdb2a793c9699a24c6",
+    "tools/nu54-builder/src/nu54_builder_impl/upload.py": "5dba405a68403dc6cab9334d4f0aa43e116a2454a9b66aa71ca8357466ab4668"
+  }
+}

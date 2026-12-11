@@ -23,7 +23,7 @@ https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nu
 | NU54VDK | `CMSIS-DAP - one probe auto (multiple: CLI UID)` | 해당 보드의 DAP UART |
 | Nordic nRF54L15 DK | `Nordic DK onboard J-Link (exact serial)` | 같은 DK의 VCOM1(UART20) |
 
-Nordic DK에서는 J-Link의 전체 십진 일련번호를 환경 변수 `NUCODE_PROBE_UID`에 지정하세요. IDE가 열려 있으면 종료한 뒤 변수를 설정한 셸에서 IDE 실행 파일을 시작합니다. [Apple Silicon Mac 실행 명령](00_Docs/05_릴리스/v0.7.0/MIGRATION.md#apple-silicon-mac에서-nordic-dk로-업로드) · [프로브 설정과 문제 해결](<00_Docs/02_빌드 설계/05_업로드와_디버그.md>)
+**Boards Manager 공개 0.8.0**에서 Nordic DK를 쓸 때는 J-Link의 전체 십진 일련번호를 환경 변수 `NUCODE_PROBE_UID`에 지정하세요. IDE가 열려 있으면 종료한 뒤 변수를 설정한 셸에서 IDE 실행 파일을 시작합니다. [Apple Silicon Mac 실행 명령](00_Docs/05_릴리스/v0.7.0/MIGRATION.md#apple-silicon-mac에서-nordic-dk로-업로드) · [프로브 설정과 문제 해결](<00_Docs/02_빌드 설계/05_업로드와_디버그.md>)
 
 ### 3. Blink 업로드와 직렬 통신 확인
 
@@ -38,7 +38,7 @@ Nordic DK에서는 J-Link의 전체 십진 일련번호를 환경 변수 `NUCODE
 | 설치된 예제에서 시작 | [v0.8.0 예제 205개](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.8.0/libraries/EXAMPLES.md#reference--전체-205개) |
 | 스케치에서 핀과 API 확인 | [NU54VDK 핀맵](<00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) · [Arduino API 지원 범위](<00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>) |
 | 버전 전환 및 시험 결과 확인 | [v0.8.0 변경 사항과 설치](00_Docs/05_릴리스/v0.8.0/README.md) · [호스트별 설치 시험](00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#설치와-빌드) · [Nordic DK 실기](00_Docs/05_릴리스/v0.8.0/RC1.md#nordic-dk-실기) |
-| 개발에 참여하거나 후속 작업 찾기 | [v0.9.0 무선·네트워크 개발 계획](00_Docs/TODO_v0.9.0.md) · [기여 안내](CONTRIBUTING.md) · [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [문서 목차](00_Docs/README.md) |
+| 개발에 참여하거나 후속 작업 찾기 | [v0.8.1 업로드 개선](00_Docs/HANDOFF.md#다음-개발-작업) · [후속 무선 계획](00_Docs/TODO_v0.9.0.md) · [기여 안내](CONTRIBUTING.md) · [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [문서 목차](00_Docs/README.md) |
 
 문제 보고에는 OS, IDE/CLI 버전, 패키지 버전, 보드와 Feature set, 예제 이름 및 첫 오류를 포함해 주세요. 장치 일련번호와 인증 정보는 가려 주세요. [GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)
 
