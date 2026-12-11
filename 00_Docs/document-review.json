@@ -4,6 +4,64 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m39-radio-two-dk-ncs342",
+      "date": "2026-12-11",
+      "reviewed_parent": "da7f9339b63b645803b3faf9191e37a43ab028d3",
+      "scope": "두 DK의 단독 무선과 Mac NUS 공존 실기, 필터·재시도·복구, 부팅 시 온도 보정 순서와 ESB 수신 파이프 설정, M40 인계를 대조했다.",
+      "checks": {
+        "markdown_files": 589,
+        "local_references": 6490,
+        "heading_or_anchor_references": 252,
+        "unresolved_heading_or_anchor_references": 0,
+        "radio_and_coexistence_host_tests": 26,
+        "m12_contract_tests": 48,
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "9ae5e51458cbcc17b31360aca021dd387aedd518f56dc31064a04be8fd47a302",
+          "bytes_utf8_lf": 53602
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "f89bce16ea1554c26cddbbcb0e9dfdc4ad81952e237cd6b2be19cc493d9cd873",
+          "bytes_utf8_lf": 22421
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/M38_무선_자원과_공존.md",
+          "sha256_utf8_lf": "d4d3a99b3ef92900959abe84bab0b9fe1129cdaf9937fb5d89ed776e11829840",
+          "bytes_utf8_lf": 8262
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "2a3eec6f5103f714cea3529b94ea124ac4d3ec6b8332dec32a464a9668ea69cc",
+          "bytes_utf8_lf": 59687
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "41681f401633d111e8b8e7e41b86e7e7d52251fd45389052853c16f5f1587f8c",
+          "bytes_utf8_lf": 9237
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "81fb8fc21572cd63c68f2b7f733050dadc80b4ac2f0ca1a4284ac50c703cd4b9",
+          "bytes_utf8_lf": 10980
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "8f2b60dcd3568a74583c837b62734a746d3f04f7b897ef40c2dd987fc4adf29c",
+          "bytes_utf8_lf": 11778
+        },
+        {
+          "path": "tests/hil/nu54dk/m39/README.md",
+          "sha256_utf8_lf": "83b306f5d3638b1b3568e74357d64e60fedaded6945100d64f27e239e2aefe72",
+          "bytes_utf8_lf": 2703
+        }
+      ]
+    },
+    {
       "id": "m38-ncs342-radio-builds",
       "date": "2026-12-11",
       "reviewed_parent": "cb1e31d6fa877ac86d24e26cdba11603de105ede",

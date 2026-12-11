@@ -23,7 +23,7 @@ NCS 3.4.2 예제 9개를 Arduino 역할과 대조했고, 단독·BLE 공존 구�
 | 2. 무선 자원과 구성 선택 | 기존 `radio_ieee802154`·`radio_esb`와 지정 공존 구성을 대조한다. RADIO, 고주파 클록, MPSL 타임슬롯을 누가 확보하고 언제 반환하는지 역할별로 정한다. | 사용 가능한 조합, 충돌을 거부하는 위치, 중단·오류 시 정리 경로가 정리되고 공개 API·예제에서 설정과 실패 원인을 확인할 수 있다. 기존 메뉴로 표현되는 구성은 그 메뉴를 재사용한다. |
 | 3. 대표 빌드와 메모리 | 기본 Blink와 역할별 대표 예제를 같은 SDK에서 빌드한다. 두 보드의 공통 FQBN과 보드별 차이를 기록한다. | 허용 조합은 빌드되고 지원 밖 조합은 예상 사유로 거부된다. 프로파일을 바꿨다가 돌아와도 다른 구성의 캐시를 쓰지 않는다. 실제 Kconfig와 Flash·RAM을 v0.8.0의 같은 스케치·구성에 대조해 기본 빌드에 추가된 비용을 확인한다. |
 
-구성과 빌드는 [메뉴 정의](../boards.txt), [IEEE 802.15.4 라이브러리 설정](../libraries/NUCODE_Radio_IEEE802154/zephyr/feature.yml), [ESB 라이브러리 설정](../libraries/NUCODE_Radio_ESB/zephyr/feature.yml), [공존 라이브러리 설정](../libraries/NUCODE_Radio_Coexistence/zephyr/feature.yml)을 기준으로 한다. M39에서는 실제 무선 상대와 BLE 상대에서 데이터 전달과 정지·재시작을 확인한다.
+구성과 빌드는 [메뉴 정의](../boards.txt), [IEEE 802.15.4 라이브러리 설정](../libraries/NUCODE_Radio_IEEE802154/zephyr/feature.yml), [ESB 라이브러리 설정](../libraries/NUCODE_Radio_ESB/zephyr/feature.yml), [공존 라이브러리 설정](../libraries/NUCODE_Radio_Coexistence/zephyr/feature.yml)을 기준으로 한다. M39의 Nordic DK 두 대와 Mac 실기 결과는 아래에 기록했다.
 
 ## 두 보드의 빌드 결과
 
@@ -54,6 +54,18 @@ arduino-cli compile --fqbn nucode:zephyr:nu54dk:upload_probe=pyocd --build-path 
 arduino-cli compile --fqbn nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=pyocd --build-path build-switch libraries/NUCODE_NU54DK/examples/Blink
 arduino-cli compile --fqbn nucode:zephyr:nu54dk:upload_probe=pyocd --build-path build-switch libraries/NUCODE_NU54DK/examples/Blink
 ```
+
+## M39 무선 실기 결과
+
+NCS 3.4.2에서 Nordic nRF54L15 DK 두 대에 같은 단독 시험 이미지를 올려 송신기와 수신기 역할을 바꿨다. 공존 시험에서는 A가 BLE peripheral 겸 무선 수신기, B가 무선 송신기, Mac이 BLE central이었다. 공개 Arduino API를 사용하는 시험 스케치로 수신한 바이트까지 대조했다.
+
+| 구성 | 확인한 동작 |
+| --- | --- |
+| IEEE 802.15.4 | A→B·B→A 프레임의 순번·페이로드와 ACK 일치. 채널, PAN, 목적지 단축 주소를 각각 바꿔 미수신 확인. 수신기가 꺼진 상태에서 재시도 3회 뒤 NO_ACK, 양쪽 정지·재시작 뒤 새 프레임 수신. |
+| ESB | 파이프 0과 1에서 각각 정방향·역방향 수신. 잘못된 파이프와 분리된 채널에서 미수신. 수신기가 꺼지면 최초 전송 포함 4회 뒤 실패, 재시작 후 수신·ACK 복원. |
+| BLE + IEEE 802.15.4, BLE + ESB | 각 조합에서 DK 간 무선 프레임 3개와 ACK 3개를 대조했다. 같은 BLE 연결에서 각 프레임의 전후로 NUS 쓰기와 알림 6쌍, 무선 수신 정지 중 추가 1쌍의 전체 바이트가 일치했다. 무선 수신 재시작 후 세 번째 프레임이 도착했고 종료 후 Mac의 연결 해제를 확인했다. BLE + ESB는 실험용 조합이다. |
+
+첫 802.15.4 이미지에서는 앱이 명령을 받기 전에 온도 보정 콜백이 초기화되지 않은 드라이버를 호출해 멈췄다. 온도 보정이 활성화된 구성에서 드라이버를 먼저 초기화한 뒤 재시험했다. ESB는 수신기가 설정한 파이프 하나만 열도록 수정했다. 두 DK를 가까이 뒀을 때 ESB 채널 40과 41 사이에서도 프레임과 ACK가 전달됐다. 분리 시험은 40과 70에서 통과했다. [최초 실패·재시험·이미지·UART·BLE 원장](<04_검증 기록/evidence/m39-ncs342-radio-two-dk.json>) · [재현 방법](../tests/hil/nu54dk/m39/README.md)
 
 ## M39부터 정식 공개까지
 
