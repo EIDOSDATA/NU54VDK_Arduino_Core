@@ -18,10 +18,11 @@ ROOT = Path(__file__).resolve().parents[2]
 FINAL_VERSION = '0.6.0'
 NEXT_RC = '0.8.0-rc.1'
 V080_FINAL = '0.8.0'
+V081_RC = '0.8.1-rc.1'
 V080_RELEASE_SOURCE = '6b86f242e8bf54d7641d8fdaee75775c1732502f'
 V080_CANDIDATES = (NEXT_RC, V080_FINAL)
 PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL)
-PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES)
+PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES, V081_RC)
 
 
 def load_package(root: Path = ROOT):
@@ -134,7 +135,8 @@ def build(root: Path, source: str, output: Path, version: str) -> dict:
         'platform_prerequisites_sha256': manifest['platform_prerequisites_sha256'],
         'bootstrap_pins_sha256': manifest['bootstrap_pins_sha256'],
         'runtime_payload_sha256': manifest['runtime_payload_sha256'], 'toolchain_bundle_ids': manifest['toolchain_bundle_ids'],
-        'bootstrap_tools': bootstrap_tools, 'bootstrap_tools_publication': 'UNPUBLISHED_PRIVATE_CI_ONLY',
+        'bootstrap_tools': bootstrap_tools, 'bootstrap_tools_publication': json.loads(
+            (root / package.implementation.inputs.native.BOOTSTRAP_PATH).read_bytes())['runtime']['distribution_status'],
         'public_release_or_tag_created': False, 'user_physical_OS_gate': 'NOT_RUN',
         'observed_utc': datetime.now(timezone.utc).isoformat()}
     (output / 'producer.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

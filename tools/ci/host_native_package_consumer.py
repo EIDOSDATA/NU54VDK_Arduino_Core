@@ -538,7 +538,7 @@ def main() -> int:
     try:
         cli, config, platform, environment, context, archive, builder, runtime = setup(args, base)
         result['context'] = context
-        expected_examples = 205 if args.version in P.V080_CANDIDATES else EXAMPLES.EXPECTED_EXAMPLES
+        expected_examples = 205 if args.version in (*P.V080_CANDIDATES, P.V081_RC) else EXAMPLES.EXPECTED_EXAMPLES
         catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)

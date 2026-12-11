@@ -31,7 +31,7 @@ def is_native_version(version: str) -> bool:
 
 def platform_pins_path(version: str | None) -> str:
     """! @brief NCS 3.4.2 기반 제품선의 설치 입력을 선택합니다."""
-    if version is not None and re.fullmatch(r'0\.[78]\.0(?:-[0-9A-Za-z.-]+)?', version):
+    if version is not None and re.fullmatch(r'0\.(?:7\.0|8\.[01])(?:-[0-9A-Za-z.-]+)?', version):
         return TRANSITION_PINS_PATH
     return PLATFORM_PINS_PATH
 
@@ -68,7 +68,7 @@ def load_bootstrap(data: bytes, payload: dict[str, bytes] | None = None) -> dict
             or not isinstance(release, str) or not re.fullmatch(r'\d{8}', release)
             or runtime.get('name') != 'nu54-python' or runtime.get('tool_version') != version + '-' + release + '.nu54.1'
             or runtime.get('arduino_archive_layout') != bootstrap_archive.LAYOUT
-            or runtime.get('distribution_status') != 'UNPUBLISHED_PRIVATE_CI_ONLY'
+            or runtime.get('distribution_status') not in ('UNPUBLISHED_PRIVATE_CI_ONLY', 'PUBLISHED')
             or runtime.get('source_repository') != 'https://github.com/astral-sh/python-build-standalone'):
         raise PackageError('초기 Python runtime identity가 고정 계약과 다릅니다.')
     for key, (host, triple, executable) in PLATFORMS.items():

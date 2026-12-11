@@ -55,6 +55,7 @@ class NativePackageTests(unittest.TestCase):
         self.assertEqual(N.sdk_identity(version)['ncs_version'], 'v3.4.2')
         self.assertEqual(N.sdk_identity('0.8.0-rc.1'), N.sdk_identity(version))
         self.assertEqual(N.platform_pins_path('0.8.0-rc.1'), N.TRANSITION_PINS_PATH)
+        self.assertEqual(N.platform_pins_path('0.8.1-rc.1'), N.TRANSITION_PINS_PATH)
         files = {name: (ROOT / name).read_bytes() for name in N.TRANSITION_PACKAGE_FILES}
         pins = N.load_platform_pins((ROOT / N.platform_pins_path(version)).read_bytes(), version)
         self.assertEqual(N.transition_lock_sha256(files, pins),
