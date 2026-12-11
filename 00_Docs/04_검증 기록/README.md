@@ -2,7 +2,7 @@
 
 ## v0.9.0 M41 정식 번호 패키지
 
-0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. Windows 11에서는 RC2 기본 런처의 `_socket` 오류를 재현했다. 디버거 Python 경로를 임시로 바꿔 실제 Ozone 3.50a 연결·Blink 하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 현장 시험은 대기 중이다. [Windows 11 실기 원장](evidence/m41-v090-ozone-windows11-runtime.json) [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. Windows 11에서는 RC2 기본 런처의 `_socket` 오류를 재현했다. 디버거 Python 경로를 임시로 바꿔 실제 Ozone 3.50a 연결·Blink 하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 26.04.1 LTS에서는 SDK Python 로딩 오류와 Ozone 3.40i 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a로 같은 업로드 ELF의 하드웨어 중단점과 재개를 확인했고, 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](evidence/m41-v090-ozone-ubuntu-runtime.json) · [Windows 11 실기 원장](evidence/m41-v090-ozone-windows11-runtime.json) [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 
 Ozone 프로젝트 생성기를 수정한 `bd7805c0`에서 정식 번호 자산 7개를 다시 생성했다. macOS IDE의 신규 설치·두 경로 갱신, macOS·Windows·Ubuntu CLI의 설치와 Blink 빌드 9건을 확인했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)

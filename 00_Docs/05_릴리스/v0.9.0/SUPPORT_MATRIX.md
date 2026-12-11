@@ -50,4 +50,6 @@ NU54VDK 회로의 BQ25186과 VBAT_MON은 Nordic DK의 지원 범위에서 제외
 
 Windows 11의 공개 RC2에서 기본 런처가 `_socket` 모듈을 읽지 못했다. 디버그 빌드 경로를 Boards Manager의 Python으로 임시 연결한 뒤 Arduino에서 Ozone 3.50a를 열었다. Windows에서 한 번 업로드한 Standard Blink의 하드웨어 중단점(86행, PC `0xBE32`)과 재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>)
 
-두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Ubuntu의 Ozone 실기와 Windows·Ubuntu의 Arduino IDE 기본 디버거 실기는 대기 중이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
+Ubuntu 26.04.1 LTS의 공개 RC2에서 SDK Python이 `libpython3.12.so.1.0`을 불러오지 못했다. 스케치의 임시 Python 실행기를 사용해 Arduino에서 창을 열었다. Ozone 3.40i는 대상 연결에 실패했고, Ozone 3.52a에서는 같은 업로드 ELF로 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE34`)과 재개를 확인했다. 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>)
+
+두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Windows·Ubuntu의 Arduino IDE 기본 디버거 실기는 대기 중이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)

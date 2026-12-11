@@ -23,7 +23,7 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **Ozone 선택 기능**은 **Tools → Debugger → Open in Ozone**에서 켭니다. 새 패키지를 설치한 Mac에서 **Blink 시험 보드**를 골랐고, 마지막 업로드 ELF와 자동 생성 프로젝트로 다시 플래싱하지 않고 하드웨어 중단점과 재개를 확인했습니다. LED0 핀 출력을 계측했고 사용자가 실제 점멸을 육안으로 확인했습니다. NU54VDK의 CMSIS-DAP·pyOCD 연결은 호스트 모의 시험을 통과했습니다. Windows 11의 RC2 기본 런처는 `_socket` 오류로 종료됐습니다. 디버거 Python 경로를 임시로 바꿔 Ozone 3.50a에서 Standard Blink 중단점과 재개를 확인했습니다. 사용자가 실행 재개 후 시험 DK의 LED0 점멸을 육안으로 확인했습니다. [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) · [설치·사용 조건](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [Nordic DK의 도입 평가](05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
 
-**다음 실물 호스트는 Ubuntu입니다.** Windows에서 LED0 점멸과 Ozone 종료를 확인했습니다. 같은 시험 DK를 Ubuntu로 옮깁니다. 공개 RC2를 설치하고 Ubuntu에서 빌드한 Blink를 한 번 업로드합니다. Arduino에서 Ozone 열기, 하드웨어 중단점, 실행 재개, LED0 재점멸을 확인합니다. [설치 URL과 새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+**Ubuntu RC2 Ozone 실기를 마쳤습니다.** Ubuntu 26.04.1 LTS에서 같은 시험 DK에 Blink를 한 번 업로드했습니다. 기본 실행의 SDK Python 로딩 오류를 기록했습니다. 임시 Python 실행기와 Ozone 3.52a를 사용해 같은 ELF로 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. 사용자가 LED0 점멸을 육안으로 확인한 뒤 Ozone을 종료했습니다. [Ubuntu 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>) · [호스트별 현장 인계](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 ### v0.8.1 업로드 개선 기록
 
