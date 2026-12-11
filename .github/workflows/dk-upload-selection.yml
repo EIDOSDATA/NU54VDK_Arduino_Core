@@ -10,6 +10,7 @@ on:
       - 'tests/host/test_dk_upload_selection.py'
       - 'tests/host/test_dk_picker_widgets.py'
       - 'tests/host/test_m8_flash.py'
+      - 'tests/host/test_host_upload_process.py'
   workflow_dispatch:
 
 permissions:
@@ -40,6 +41,7 @@ jobs:
           python -m unittest -v
           test_m8_flash.M8FlashContractTests.test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure
           test_m8_flash.M8FlashContractTests.test_shared_secure_dfu_dispatches_to_sdk_with_mixed_menu
+          test_host_upload_process.HostUploadProcessTests.test_log_failure_does_not_offer_a_completed_write_for_retry
       - name: Exercise the desktop picker under X11
         if: runner.os == 'Linux'
         env:

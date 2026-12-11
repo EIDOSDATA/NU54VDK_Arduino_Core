@@ -47,6 +47,17 @@ class HostUploadProcessTests(unittest.TestCase):
         self.assertNotIn(self.uid,text+console)
         self.assertIn('한글',console)
 
+    def test_log_failure_does_not_offer_a_completed_write_for_retry(self):
+        # Make only the log file unwriteable after the child completes.
+        self.log.mkdir(parents=True)
+        diagnostics = io.StringIO()
+        with contextlib.redirect_stderr(diagnostics):
+            self.run_child('raise SystemExit(0)')
+            with self.assertRaises(BUILDER.ChildCommandError) as failed:
+                self.run_child('raise SystemExit(7)')
+        self.assertEqual(failed.exception.return_code, 7)
+        self.assertIn('flash.log 저장 실패', diagnostics.getvalue())
+
     def test_nonzero_exit_preserves_failure_log(self):
         """! @brief child7은 성공이나 timeout으로 바뀌지 않습니다. """
         with self.assertRaises(BUILDER.AdapterError):

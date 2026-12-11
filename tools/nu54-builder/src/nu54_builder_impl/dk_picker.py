@@ -7,15 +7,20 @@ from pathlib import Path
 import sys
 from typing import TYPE_CHECKING
 
+from .board_aliases import alias_key, read_aliases, save_aliases
 from .common import AdapterError
 
 if TYPE_CHECKING:
     from .dk_upload import DkTarget
 
 
-def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_root: Path | None = None) -> list[str]:
+def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_root: Path | None = None,
+                   manage_aliases: bool = False, retry_status: dict[str, str] | None = None) -> list[str]:
     """Open a local picker only for an interactive selection; closing it cancels."""
-    print(f"[NU54] 선택 가능한 보드 {len(targets)}대 · 대상 선택 창에서 기록할 보드를 체크하십시오.", flush=True)
+    names = read_aliases()
+    retry = retry_status is not None
+    title = "보드 별칭 관리" if manage_aliases else ("업로드 재시도" if retry else "업로드 대상 선택")
+    print(f"[NU54] {title} · 보드 {len(targets)}대", flush=True)
     try:
         import tkinter as tk
         from tkinter import ttk
@@ -34,24 +39,47 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         raise picker_unavailable() from error
 
     selected: list[str] = []
+    aliases_saved = False
     topmost_timer = None
     try:
-        root.title("NUCODE · 업로드 대상 선택")
+        root.title("NUCODE · " + title)
         root.resizable(False, False)
         frame = ttk.Frame(root, padding=18)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="같은 펌웨어를 기록할 보드를 선택하세요.").pack(anchor="w")
+        prompt = "같은 펌웨어를 기록할 보드를 선택하세요."
+        if manage_aliases:
+            prompt = "이 컴퓨터에 표시할 별칭을 입력하세요. 비우고 저장하면 삭제됩니다.\n펌웨어를 올리려면 Upload probe에서 choose boards를 다시 선택하세요."
+        elif retry:
+            prompt = "USB 연결을 확인하고 다시 시도할 보드를 선택하세요. 표시된 포트는 처음 선택했을 때의 값입니다."
+        ttk.Label(frame, text=prompt).pack(anchor="w")
         options = ttk.Frame(frame, padding=(0, 10))
         options.pack(fill="x")
         buttons = ttk.Frame(frame)
-        states = [tk.BooleanVar(root, value=False) for _ in targets]
+        states = [tk.BooleanVar(root, value=retry) for _ in targets]
+        entries = {}
+        warning = tk.StringVar(root, value="")
+        ttk.Label(frame, textvariable=warning).pack(anchor="w")
 
         def update_count():
+            if manage_aliases:
+                confirm.configure(text="별칭 저장")
+                return
             count = sum(state.get() for state in states)
-            confirm.configure(text=f"선택한 {count}대에 업로드", state="normal" if count else "disabled")
+            action = "재시도" if retry else "업로드"
+            confirm.configure(text=f"선택한 {count}대에 {action}", state="normal" if count else "disabled")
 
         def accept():
-            selected.extend(target.identity for target, state in zip(targets, states) if state.get())
+            nonlocal aliases_saved
+            if manage_aliases:
+                changes = {key: entry.get() for key, entry in entries.items() if entry.get() != names.get(key, "")}
+                try:
+                    save_aliases(changes)
+                except AdapterError as error:
+                    warning.set(str(error))
+                    return
+                aliases_saved = True
+            else:
+                selected.extend(target.identity for target, state in zip(targets, states) if state.get())
             root.quit()
 
         checks = []
@@ -66,8 +94,22 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
                 label += f"   ·   ID {hashlib.sha256(target.identity.encode()).hexdigest()[:8]}"
             if target.identity == current:
                 label += "   (IDE 선택 포트)"
-            check = ttk.Checkbutton(options, text=label, variable=state, command=update_count)
-            checks.append(check)
+            key = alias_key(target)
+            alias = names.get(key, "")
+            if manage_aliases:
+                row = ttk.Frame(options)
+                ttk.Label(row, text=label).pack(side="left")
+                entry = ttk.Entry(row, width=24)
+                entry.insert(0, alias)
+                entry.pack(side="right", padx=6)
+                entries[key] = entry
+            else:
+                if alias:
+                    label = f"{alias}  ·  {label}"
+                if retry_status is not None:
+                    label = f"[{retry_status[target.identity]}]  {label}"
+                row = ttk.Checkbutton(options, text=label, variable=state, command=update_count)
+            checks.append(row)
 
         # A page fits on a small display; selections survive paging.
         page_size = 8
@@ -77,7 +119,7 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
             for check in checks:
                 check.pack_forget()
             for check in checks[page * page_size:(page + 1) * page_size]:
-                check.pack(anchor="w", pady=3)
+                check.pack(fill="x", anchor="w", pady=3)
             if pages > 1:
                 previous.configure(state="normal" if page else "disabled", command=lambda: show_page(page - 1))
                 following.configure(state="normal" if page + 1 < pages else "disabled", command=lambda: show_page(page + 1))
@@ -110,6 +152,9 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         if topmost_timer is not None:
             root.after_cancel(topmost_timer)
         root.destroy()
+    if manage_aliases:
+        result = "별칭 저장 완료" if aliases_saved else "별칭 관리 취소"
+        print(f"[NU54] {result} · 펌웨어 기록 0대 · 업로드하려면 Upload probe에서 choose boards를 선택하세요.", flush=True)
     return selected
 
 

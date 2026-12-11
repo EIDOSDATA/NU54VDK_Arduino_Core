@@ -17,7 +17,7 @@ from .common import (
 from .environment import tool_environment
 from .host import resolve_toolchain_executable
 from .frontend import create_archive, preprocess, record_source
-from .upload import flash
+from .upload import flash, manage_board_aliases
 from .owned_process import finite_timeout
 
 
@@ -70,6 +70,9 @@ def create_parser() -> argparse.ArgumentParser:
 
     size_parser = subparsers.add_parser("size")
     add_common_arguments(size_parser)
+
+    aliases = subparsers.add_parser("board-aliases")
+    aliases.add_argument("--platform-root", required=True)
 
     flash_parser = subparsers.add_parser("flash")
     add_common_arguments(flash_parser)
@@ -177,6 +180,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
             verify_artifact(args)
         elif args.command == "size":
             print_size(args)
+        elif args.command == "board-aliases":
+            manage_board_aliases(canonical_path(args.platform_root))
         elif args.command == "flash":
             flash(args)
         elif args.command == "clean-build":

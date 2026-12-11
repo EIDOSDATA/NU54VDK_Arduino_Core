@@ -2,6 +2,7 @@
 import copy
 import json
 from pathlib import Path
+import tempfile
 import subprocess
 import sys
 import unittest
@@ -9,6 +10,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/nu54-builder/src"))
+from nu54_builder_impl import board_aliases
 from nu54_builder_impl import dk_upload as dk
 from nu54_builder_impl.probe_guard import probe_digest
 
@@ -31,6 +33,47 @@ class DkUploadSelectionTests(unittest.TestCase):
     def select(self, devices, probes, address="", vid="", serial="", explicit=None, digest=None):
         return dk.select_dk(devices, probes, address=address, vid=vid, serial=serial,
                             explicit=explicit, digest=digest)
+
+    def test_local_aliases_follow_backend_and_identity(self):
+        with tempfile.TemporaryDirectory() as tmp, mock.patch.object(board_aliases, "core_application_root", return_value=Path(tmp)):
+            a, b = self.probes
+            key_a = board_aliases.alias_key(dk.DkTarget(a, "COM5"))
+            key_b = board_aliases.alias_key(dk.DkTarget(b, "COM7"))
+            self.assertEqual(key_a, board_aliases.alias_key(dk.DkTarget(a, "COM9")))
+            self.assertNotEqual(key_a, board_aliases.alias_key(dk.DkTarget(a, "COM5", "CMSIS-DAP")))
+            board_aliases.save_aliases({key_a: "작업대", key_b: "작업대"})
+            board_aliases.save_aliases({key_a: "창가"})
+            self.assertEqual(board_aliases.read_aliases(), {key_a: "창가", key_b: "작업대"})
+            for invalid in ["a" * 41, "\nunsafe"]:
+                with self.assertRaises(dk.AdapterError):
+                    board_aliases.save_aliases({key_a: invalid, key_b: ""})
+                self.assertEqual(board_aliases.read_aliases()[key_b], "작업대")
+            board_aliases.save_aliases({key_b: ""})
+            self.assertEqual(board_aliases.read_aliases(), {key_a: "창가"})
+            path = Path(tmp) / "board-aliases.json"
+            for private in [a, b, "COM5", "COM7"]:
+                self.assertNotIn(private, path.read_text(encoding="utf-8"))
+            path.write_text("invalid", encoding="utf-8")
+            with self.assertRaises(dk.AdapterError):
+                board_aliases.save_aliases({key_a: "새 이름"})
+            self.assertEqual(path.read_text(encoding="utf-8"), "invalid")
+
+    def test_alias_tool_uses_only_discovery(self):
+        from nu54_builder_impl import cli, upload
+        board = dk.DkTarget(self.probes[0], "COM5")
+        with mock.patch.object(upload, "tool_environment", return_value={"toolchain_root": ROOT}), \
+                mock.patch.object(upload, "flash_environment", return_value={}), \
+                mock.patch.object(upload, "discover_upload_boards", return_value={board.identity: board}), \
+                mock.patch.object(upload.dk_picker, "show_dk_picker") as picker, mock.patch.object(cli, "flash") as flash:
+            self.assertEqual(cli.main(["board-aliases", "--platform-root", str(ROOT)]), 0)
+            picker.assert_called_once_with([board], None, toolchain_root=ROOT, manage_aliases=True)
+            flash.assert_not_called()
+        boards = (ROOT / "boards.txt").read_text(encoding="utf-8")
+        platform = (ROOT / "platform.txt").read_text(encoding="utf-8")
+        self.assertIn("board_aliases.upload.tool.default=nu54_board_aliases", boards)
+        self.assertIn("board_aliases.upload.default.wait_for_upload_port=true", boards)
+        self.assertIn("board_aliases.upload.use_1200bps_touch=false", boards)
+        self.assertIn('tools.nu54_board_aliases.upload.pattern={nu54.builder} board-aliases --platform-root "{runtime.platform.path}"', platform)
 
     def test_single_physical_board_with_two_ports(self):
         self.assertEqual(self.select([self.a], self.probes[:1]), self.probes[0])

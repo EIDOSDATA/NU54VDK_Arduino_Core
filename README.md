@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nu
 | 설치된 예제에서 시작 | [v0.8.0 예제 205개](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.8.0/libraries/EXAMPLES.md#reference--전체-205개) |
 | 스케치에서 핀과 API 확인 | [NU54VDK 핀맵](<00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) · [Arduino API 지원 범위](<00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>) |
 | 버전 전환 및 시험 결과 확인 | [v0.8.0 변경 사항과 설치](00_Docs/05_릴리스/v0.8.0/README.md) · [호스트별 설치 시험](00_Docs/05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#설치와-빌드) · [Nordic DK 실기](00_Docs/05_릴리스/v0.8.0/RC1.md#nordic-dk-실기) |
-| 개발판에서 NU54VDK·Nordic DK 한 대 또는 여러 대에 업로드 | [DK 선택과 업로드 방법](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-개발판의-보드-선택>) |
+| 개발판에서 보드 별칭 설정, 여러 보드에 업로드, 실패·미시도 보드 재시도 | [DK 선택과 업로드 방법](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-개발판의-보드-선택>) |
 | 개발에 참여하거나 후속 작업 찾기 | [v0.8.1 업로드 개선](00_Docs/HANDOFF.md#다음-개발-작업) · [후속 무선 계획](00_Docs/TODO_v0.9.0.md) · [기여 안내](CONTRIBUTING.md) · [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [문서 목차](00_Docs/README.md) |
 
 문제 보고에는 OS, IDE/CLI 버전, 패키지 버전, 보드와 Feature set, 예제 이름 및 첫 오류를 포함해 주세요. 장치 일련번호와 인증 정보는 가려 주세요. [GitHub Issues](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/issues)

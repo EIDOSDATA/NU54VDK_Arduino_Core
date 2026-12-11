@@ -24,7 +24,8 @@ from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
 from .paths import adapter_paths, paths_from_context
 from .probe_guard import canonical_serial
-from .dk_upload import choose_upload_dks, connected_boards, port_property, read_dk_inventory, read_nu54vdks, select_dk
+from . import dk_picker
+from .dk_upload import DkTarget, choose_upload_dks, connected_boards, port_property, read_dk_inventory, read_nu54vdks, select_dk
 from .owned_process import finite_timeout, OwnedExecutionError, OwnedInterrupted, OwnedTimeout, run_owned
 
 
@@ -484,11 +485,15 @@ def run_flash_process(
         "--- end ---",
         "",
     ]
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    with log_path.open("a", encoding="utf-8", newline="\n") as stream:
-        stream.write("\n".join(lines))
-        stream.flush()
-        os.fsync(stream.fileno())
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write("\n".join(lines))
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError:
+        # A diagnostic write cannot change the completed runner's result.
+        print("[NU54] flash.log 저장 실패 · 기록기 실행 결과는 IDE 출력에서 확인하세요.", file=sys.stderr)
     if isinstance(failure, OwnedInterrupted):
         raise failure
     if isinstance(failure, OwnedTimeout):
@@ -524,7 +529,7 @@ def validate_flash_tool_identity(context: dict[str, Any], tools: dict[str, Any])
 
 def resolve_upload_targets(args: argparse.Namespace, tools: dict[str, Any], environment: dict[str, str],
                            discovered_probes: list[str] | None, requested: str | None,
-                           digest_request: str | None) -> list[str]:
+                           digest_request: str | None, snapshot: dict[str, DkTarget] | None = None) -> list[str]:
     """Resolve a fixed ordered set before starting any programming session."""
     require_jlink = getattr(args, "require_jlink_backend", False)
     if require_jlink:
@@ -544,7 +549,7 @@ def resolve_upload_targets(args: argparse.Namespace, tools: dict[str, Any], envi
                 return choose_upload_dks(devices, discovered_probes, address=address, vid=vid, serial=serial,
                                          toolchain_root=tools["toolchain_root"],
                                          dap_boards=read_nu54vdks(tools["toolchain_root"], environment),
-                                         nordic_only=args.board == TFM_BOARD)
+                                         nordic_only=args.board == TFM_BOARD, snapshot=snapshot)
             requested = select_dk(devices, discovered_probes, address=address, vid=vid, serial=serial,
                                   explicit=requested, digest=digest_request)
     if digest_request is not None:
@@ -568,11 +573,26 @@ def resolve_upload_targets(args: argparse.Namespace, tools: dict[str, Any], envi
     return [probe_id]
 
 
-def check_connected_targets(targets: Sequence[str], tools: dict[str, Any], environment: dict[str, str], *, nordic_only: bool):
+def discover_upload_boards(tools, environment, *, nordic_only: bool) -> dict[str, DkTarget]:
     probes = inspect_packaged_flash(tools, [], "pyocd", environment)
     root = tools["toolchain_root"]
-    available = connected_boards(read_dk_inventory(root, environment), probes, read_nu54vdks(root, environment),
-                                 nordic_only=nordic_only)
+    return connected_boards(read_dk_inventory(root, environment), probes, read_nu54vdks(root, environment),
+                            nordic_only=nordic_only)
+
+
+def manage_board_aliases(platform_root: Path) -> None:
+    tools = tool_environment(platform_root)
+    environment = flash_environment(tools, "pyocd")
+    environment.update(NUCODE_ALLOW_JLINK_BACKEND="1", NUCODE_REQUIRE_JLINK_BACKEND="1")
+    boards = discover_upload_boards(tools, environment, nordic_only=False)
+    if not boards:
+        raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 별칭을 설정할 보드를 USB에 연결하세요.")
+    options = sorted(boards.values(), key=lambda target: (target.display_port, target.identity))
+    dk_picker.show_dk_picker(options, None, toolchain_root=tools["toolchain_root"], manage_aliases=True)
+
+
+def check_connected_targets(targets: Sequence[str], tools: dict[str, Any], environment: dict[str, str], *, nordic_only: bool):
+    available = discover_upload_boards(tools, environment, nordic_only=nordic_only)
     for target in targets:
         if target not in available:
             raise AdapterError(f"[NU54:E_PROBE_NOT_FOUND] 선택한 보드 {mask_probe_id(target)}를 찾지 못했습니다.")
@@ -616,6 +636,47 @@ def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[s
             timeout_seconds=timeout_seconds,
         )
     print(f"NU54_UPLOAD_PASS runner={args.runner} probe={mask_probe_id(probe_id)}")
+
+
+def flash_batch(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[str, Any],
+                environment: dict[str, str], targets: list[str], snapshot: dict[str, DkTarget],
+                timeout_seconds: float) -> None:
+    """Keep the original image and target identities under the existing session locks."""
+    status = dict.fromkeys(targets, "미시도")
+    queue = targets
+    while True:
+        try:
+            # Check the entire selection before writing, then recheck each board under its probe lock.
+            check_connected_targets(queue, tools, environment, nordic_only=args.board == TFM_BOARD)
+            for index, uid in enumerate(queue, 1):
+                print(f"[NU54] {index}/{len(queue)} · 보드 {mask_probe_id(uid)}", flush=True)
+                status[uid] = "실패"
+                flash_target(args, inputs, tools, environment, uid, timeout_seconds, recheck=True)
+                status[uid] = "완료"
+        except (AdapterError, OSError) as error:
+            pending = {uid: state for uid, state in status.items() if state != "완료"}
+            print(f"[NU54] {error} · 완료 {len(targets) - len(pending)}대 · "
+                  f"실패 {list(status.values()).count('실패')}대 · 미시도 {list(status.values()).count('미시도')}대",
+                  file=sys.stderr, flush=True)
+            try:
+                selected = dk_picker.show_dk_picker([snapshot[uid] for uid in pending], None,
+                                                    toolchain_root=tools["toolchain_root"], retry_status=pending)
+            except AdapterError as picker_error:
+                print(picker_error, file=sys.stderr, flush=True)
+                raise error
+            if not selected:
+                raise
+            if len(set(selected)) != len(selected) or not set(selected) <= pending.keys():
+                raise AdapterError("[NU54:E_PROBE_BACKEND] 재시도 대상이 원래의 미완료 보드와 다릅니다.")
+            queue = [uid for uid in pending if uid in selected]
+            continue
+        break
+
+    remaining = [uid for uid, state in status.items() if state != "완료"]
+    if remaining:
+        raise AdapterError(f"[NU54:E_UPLOAD_PARTIAL] 완료 {len(targets) - len(remaining)}/{len(targets)}대 · "
+                           f"재시도에서 제외한 미완료 보드 {len(remaining)}대")
+    print(f"[NU54] 선택한 보드 {len(targets)}대 업로드 완료", flush=True)
 
 
 ## @brief 검증된 Full Zephyr image를 선택 runner로 일반 upload합니다.
@@ -666,21 +727,9 @@ def flash(args: argparse.Namespace) -> None:
             else:
                 for runner_build in runner_builds:
                     validate_runner_configuration(runner_build, args.runner)
-            targets = resolve_upload_targets(args, tools, environment, discovered_probes, requested, digest_request)
-            batch_mode = getattr(args, "choose_dks", False) and not (requested or digest_request)
-            if batch_mode:
-                check_connected_targets(targets, tools, environment, nordic_only=args.board == TFM_BOARD)
-            for index, probe_id in enumerate(targets):
-                if batch_mode:
-                    print(f"[NU54] {index + 1}/{len(targets)} · 보드 {mask_probe_id(probe_id)}", flush=True)
-                try:
-                    flash_target(args, inputs, tools, environment, probe_id, timeout_seconds, recheck=batch_mode)
-                except (AdapterError, OSError, KeyboardInterrupt):
-                    if batch_mode:
-                        pending = targets[index + 1:]
-                        names = ", ".join(mask_probe_id(uid) for uid in pending)
-                        print(f"[NU54] 완료 {index}대 · 중단 {mask_probe_id(probe_id)} · "
-                              f"미시도 {len(pending)}대 {names}".rstrip(), file=sys.stderr, flush=True)
-                    raise
-            if batch_mode:
-                print(f"[NU54] 선택한 보드 {len(targets)}대 업로드 완료", flush=True)
+            snapshot: dict[str, DkTarget] = {}
+            targets = resolve_upload_targets(args, tools, environment, discovered_probes, requested, digest_request, snapshot)
+            if getattr(args, "choose_dks", False):
+                flash_batch(args, inputs, tools, environment, targets, snapshot, timeout_seconds)
+            else:
+                flash_target(args, inputs, tools, environment, targets[0], timeout_seconds, recheck=False)

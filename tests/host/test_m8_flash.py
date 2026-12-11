@@ -396,8 +396,15 @@ class M8FlashContractTests(unittest.TestCase):
         mixed = [serials[0], cmsis_uid]
         for mode, called in [("success", serials), ("mixed", mixed), ("cmsis_only", [cmsis_uid]),
                              ("one", serials[1:2]), ("cancel", []), ("pinned", []),
-                             ("failure", serials[:2]), ("missing_before_first", []), ("missing_midway", serials[:1])]:
+                             ("failure", serials[:2]), ("missing_before_first", []), ("missing_midway", serials[:1]),
+                             ("retry_all", [*serials[:2], *serials[1:]]),
+                             ("retry_subset", [*serials[:2], serials[2]]),
+                             ("retry_again", [*serials[:2], serials[1], serials[2], serials[2]]),
+                             ("retry_invalid", serials[:2]), ("replaced", serials[:2]),
+                             ("retry_mixed", [cmsis_uid, serials[0], serials[0]])]:
             menu_choice = {"one": serials[1:2], "cancel": [], "mixed": mixed}.get(mode, serials)
+            if mode == "retry_mixed":
+                menu_choice = [cmsis_uid, serials[0]]
             stdout, stderr = io.StringIO(), io.StringIO()
             with self.subTest(mode=mode), contextlib.ExitStack() as stack:
                 def patch(name, **kwargs):
@@ -413,9 +420,9 @@ class M8FlashContractTests(unittest.TestCase):
                 attached = serials
                 nordic_devices = devices
                 dap_boards = []
-                if mode in ("mixed", "cmsis_only"):
-                    attached = called
-                    nordic_devices = devices[:1] if mode == "mixed" else []
+                if mode in ("mixed", "cmsis_only", "retry_mixed"):
+                    attached = mixed if mode == "retry_mixed" else called
+                    nordic_devices = devices[:1] if mode != "cmsis_only" else []
                     dap_boards = [{"identity": cmsis_uid, "ports": ["COM12"], "uart": "COM12"}]
                 patch("inspect_packaged_flash", return_value=attached)
                 patch("read_nu54vdks", return_value=dap_boards)
@@ -424,13 +431,30 @@ class M8FlashContractTests(unittest.TestCase):
                     device_list.side_effect = [devices, devices[:1]]
                 if mode == "missing_midway":
                     device_list.side_effect = [devices, devices, devices, devices[:1]]
-                stack.enter_context(mock.patch(upload.__package__ + ".dk_picker.show_dk_picker", return_value=menu_choice))
+                choices = {
+                    "retry_all": [serials[1:]], "retry_subset": [serials[2:]],
+                    "retry_again": [serials[1:], serials[2:]], "retry_invalid": [serials[:1]],
+                    "retry_mixed": [serials[:1]], "replaced": [serials[1:], []],
+                }.get(mode, [[]])
+                picker = stack.enter_context(mock.patch.object(upload.dk_picker, "show_dk_picker",
+                                                              side_effect=[menu_choice, *choices]))
+                if mode == "replaced":
+                    # A different physical board takes over B's USB port after B fails.
+                    from copy import deepcopy
+                    changed = deepcopy(devices)
+                    changed[1]["serialNumber"] = changed[1]["usb"]["serialNumber"] = "123456784"
+                    for dev in [devices[1], changed[1]]:
+                        dev["serialPorts"] = [{"vcom": 1, "comName": "COM7"}]
+                    device_list.side_effect = [devices] * 4 + [changed]
+                    upload.inspect_packaged_flash.side_effect = [attached] * 4 + [[serials[0], "123456784", serials[2]]]
+
                 manifest = patch("validate_flash_manifest", wraps=upload.validate_flash_manifest)
                 locks = patch("probe_lock")
                 worker = patch("run_flash_process")
-                if mode == "failure":
-                    worker.side_effect = [None, MODULE.ChildCommandError("test", 17)]
-                if mode in ("success", "one", "mixed", "cmsis_only"):
+                if mode == "failure" or mode.startswith("retry_") or mode == "replaced":
+                    error = MODULE.ChildCommandError("simulated write failure", 17)
+                    worker.side_effect = [None, error, None, error, None] if mode == "retry_again" else [None, error, None, None]
+                if mode in ("success", "one", "mixed", "cmsis_only", "retry_all", "retry_again", "retry_mixed"):
                     upload.flash(self.args)
                 else:
                     with self.assertRaises(MODULE.AdapterError) as raised:
@@ -438,6 +462,19 @@ class M8FlashContractTests(unittest.TestCase):
                     if mode == "failure":
                         self.assertEqual(raised.exception.return_code, 17)
                         self.assertIn("미시도 1대", stderr.getvalue())
+                    if mode == "retry_subset":
+                        self.assertIn("E_UPLOAD_PARTIAL", str(raised.exception))
+                    if mode == "retry_invalid":
+                        self.assertIn("E_PROBE_BACKEND", str(raised.exception))
+                retries = [call for call in picker.call_args_list if "retry_status" in call.kwargs]
+                if mode.startswith("retry_") or mode == "replaced":
+                    expected = {serials[1]: "실패", serials[2]: "미시도"}
+                    if mode == "retry_mixed":
+                        expected = {serials[0]: "실패"}
+                    self.assertEqual(retries[0].kwargs["retry_status"], expected)
+                    self.assertEqual([board.identity for board in retries[0].args[0]], list(expected))
+                    if mode == "retry_again":
+                        self.assertEqual(retries[1].kwargs["retry_status"], {serials[2]: "실패"})
                 manifest.assert_called_once()
                 self.assertEqual([call.kwargs["probe_id"] for call in worker.call_args_list], called)
                 self.assertEqual([call.args[0] for call in locks.call_args_list][:len(called)], called)

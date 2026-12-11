@@ -160,9 +160,11 @@ def select_dk(devices: list[dict], probes: list[str], *, address: str, vid: str,
 
 def choose_upload_dks(devices: list[dict], probes: list[str], *, address: str, vid: str,
                       serial: str, toolchain_root: Path | None = None, dap_boards=(),
-                      nordic_only: bool = False) -> list[str]:
+                      nordic_only: bool = False, snapshot: dict[str, DkTarget] | None = None) -> list[str]:
     """Resolve the current port, then choose among compatible physical boards."""
     candidates = connected_boards(devices, probes, dap_boards, nordic_only=nordic_only)
+    if snapshot is not None:
+        snapshot.update(candidates)
     current = None
     if nordic_only and dap_boards:
         print("[NU54] 이 TF-M 프로파일은 Nordic nRF54L15 DK 전용입니다. NU54VDK는 선택 목록에서 제외했습니다.", flush=True)
