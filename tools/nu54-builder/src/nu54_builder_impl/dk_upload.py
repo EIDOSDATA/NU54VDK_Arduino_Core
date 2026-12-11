@@ -1,12 +1,14 @@
 """! @brief Nordic DK의 Arduino 포트와 온보드 J-Link를 USB 장치 단위로 대조합니다. """
 from __future__ import annotations
 
+from dataclasses import dataclass
 import json
 import os
 from pathlib import Path
 import subprocess
 import sys
 
+from . import dk_picker
 from .common import AdapterError
 from .host import resolve_toolchain_executable
 from .probe_guard import canonical_serial, probe_digest
@@ -46,6 +48,49 @@ def port_key(address: str) -> str:
     return os.path.realpath(address)
 
 
+def is_nordic_dk(device: dict) -> bool:
+    traits = device.get("traits") or {}
+    usb = device.get("usb") or {}
+    descriptor = (usb.get("device") or {}).get("descriptor") or {}
+    return ((device.get("devkit") or {}).get("boardVersion") == "PCA10156"
+            and traits.get("usb") is True and traits.get("devkit") is True
+            and not traits.get("broken") and descriptor.get("idVendor") == 0x1366)
+
+
+def dk_identity(device: dict) -> str:
+    try:
+        identity = canonical_serial(device.get("serialNumber"))
+        if identity == canonical_serial(device["usb"].get("serialNumber")):
+            return identity
+    except ValueError:
+        pass
+    raise AdapterError("[NU54:E_PROBE_BACKEND] DK의 USB 일련번호를 확인할 수 없습니다.")
+
+
+@dataclass(frozen=True)
+class DkTarget:
+    identity: str
+    vcom1: str
+
+
+def connected_dks(devices: list[dict], probes: list[str]) -> dict[str, DkTarget]:
+    """One entry per USB board, bound to exactly one discoverable hardware probe."""
+    targets = {}
+    for device in devices:
+        if not is_nordic_dk(device):
+            continue
+        identity = dk_identity(device)
+        if identity in targets or probes.count(identity) != 1:
+            raise AdapterError("[NU54:E_PROBE_BACKEND] DK와 온보드 J-Link가 일대일로 대응하지 않습니다. USB 연결을 확인하십시오.")
+        vcom1 = next((p.get("comName") or p.get("path") for p in device.get("serialPorts") or []
+                      if p.get("vcom") == 1 and (p.get("comName") or p.get("path"))), "")
+        # Match the callout name shown by Arduino's serial discovery on macOS.
+        if sys.platform == "darwin" and vcom1.startswith("/dev/tty."):
+            vcom1 = "/dev/cu." + vcom1[len("/dev/tty."):]
+        targets[identity] = DkTarget(identity, vcom1)
+    return targets
+
+
 def select_dk(devices: list[dict], probes: list[str], *, address: str, vid: str,
               serial: str, explicit: str | None, digest: str | None) -> str:
     """! @brief 선택 포트 또는 유일한 PCA10156을 실제 프로브에 결합하며 실패 시 다른 보드를 선택하지 않습니다. """
@@ -54,13 +99,7 @@ def select_dk(devices: list[dict], probes: list[str], *, address: str, vid: str,
     selected_port = port_key(address) if address else None
     matches = []
     for device in devices:
-        traits = device.get("traits") or {}
-        model = device.get("devkit") or {}
-        usb = device.get("usb") or {}
-        descriptor = (usb.get("device") or {}).get("descriptor") or {}
-        if (model.get("boardVersion") != "PCA10156" or traits.get("usb") is not True
-                or traits.get("devkit") is not True or traits.get("broken")
-                or descriptor.get("idVendor") != 0x1366):
+        if not is_nordic_dk(device):
             continue
         if selected_port and not any(
             selected_port == port_key(name)
@@ -68,13 +107,7 @@ def select_dk(devices: list[dict], probes: list[str], *, address: str, vid: str,
             for name in (port.get("comName"), port.get("path")) if name
         ):
             continue
-        try:
-            identity = canonical_serial(device.get("serialNumber"))
-            if identity != canonical_serial(usb.get("serialNumber")):
-                raise ValueError()
-        except ValueError:
-            raise AdapterError("[NU54:E_PROBE_BACKEND] DK의 USB 일련번호를 확인할 수 없습니다.") from None
-        matches.append(identity)
+        matches.append(dk_identity(device))
     if not matches:
         raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 연결된 nRF54L15 DK와 포트를 확인하고 도구 > 포트에서 다시 선택하십시오.")
     if len(matches) != 1 or (not address and len(probes) > 1):
@@ -94,3 +127,23 @@ def select_dk(devices: list[dict], probes: list[str], *, address: str, vid: str,
     if probes.count(identity) != 1:
         raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 해당 DK의 온보드 J-Link를 찾지 못했습니다. USB와 SEGGER 설치를 확인하십시오.")
     return identity
+
+def choose_upload_dks(devices: list[dict], probes: list[str], *, address: str, vid: str,
+                      serial: str, toolchain_root: Path | None = None) -> list[str]:
+    """Resolve Arduino's current port first, then let the user choose a fixed batch."""
+    current = None
+    if address:
+        current = select_dk(devices, probes, address=address, vid=vid, serial=serial,
+                            explicit=None, digest=None)
+    candidates = connected_dks(devices, probes)
+    if not candidates:
+        raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 연결된 nRF54L15 DK가 없습니다.")
+    if len(candidates) == 1 and (current or len(probes) == 1):
+        return list(candidates)
+    options = sorted(candidates.values(), key=lambda target: (target.vcom1, target.identity))
+    selected = dk_picker.show_dk_picker(options, current, toolchain_root=toolchain_root)
+    if not selected:
+        raise AdapterError("[NU54:E_UPLOAD_CANCELLED] 대상 선택을 취소했습니다. 펌웨어를 기록하지 않았습니다.")
+    if len(selected) != len(set(selected)) or not set(selected) <= candidates.keys():
+        raise AdapterError("[NU54:E_PROBE_BACKEND] 선택 목록이 변경되었습니다. 업로드 대상을 다시 선택하십시오.")
+    return selected

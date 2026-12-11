@@ -58,9 +58,10 @@ tools.nu54_pyocd.upload.params.verbose=--verbose
 tools.nu54_pyocd.upload.params.quiet=
 tools.nu54_pyocd.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd --probe-id auto-single {upload.verbose}
 
+nu54.dk_selection_args=
 tools.nu54_dk_jlink.upload.params.verbose=--verbose
 tools.nu54_dk_jlink.upload.params.quiet=
-tools.nu54_dk_jlink.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd --require-jlink-backend "--port-address={upload.port.address}" "--port-vid={upload.port.properties.vid}" "--port-serial={upload.port.properties.serialNumber}" {upload.verbose}
+tools.nu54_dk_jlink.upload.pattern={nu54.builder} flash {nu54.upload_args} --manifest "{build.path}/{build.project_name}.nu54-build.json" --runner pyocd {nu54.dk_selection_args} --require-jlink-backend "--port-address={upload.port.address}" "--port-vid={upload.port.properties.vid}" "--port-serial={upload.port.properties.serialNumber}" {upload.verbose}
 
 tools.nu54_jlink.upload.params.verbose=--verbose
 tools.nu54_jlink.upload.params.quiet=

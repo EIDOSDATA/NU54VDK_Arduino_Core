@@ -86,6 +86,7 @@ def create_parser() -> argparse.ArgumentParser:
     flash_parser.add_argument("--timeout-seconds", type=finite_timeout, default=180)
     flash_parser.add_argument("--allow-jlink-backend", action="store_true")
     flash_parser.add_argument("--require-jlink-backend", action="store_true")
+    flash_parser.add_argument("--choose-dks", action="store_true", help="Select Nordic DKs for sequential upload")
     flash_parser.add_argument("--port-address")
     flash_parser.add_argument("--port-vid")
     flash_parser.add_argument("--port-serial")

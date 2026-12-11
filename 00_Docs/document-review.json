@@ -4,6 +4,47 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-dk-multi-upload",
+      "date": "2026-12-11",
+      "reviewed_parent": "16660a5a2d8e6d1240298d674fb32aeb00906c5d",
+      "scope": "Arduino IDE에서 여러 Nordic DK를 선택하는 방법, 단일 대상 메뉴와 고정값, 순차 업로드·중단 동작과 실기 범위를 정리했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6418,
+        "heading_or_anchor_references": 253,
+        "unresolved_heading_or_anchor_references": 0,
+        "changed_document_paths_checked": 499,
+        "m12_contract_tests": 48,
+        "focused_tests_passed": 89,
+        "focused_tests_skipped": 1,
+        "peripheral_generated_contracts": 5,
+        "coverage_render": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "489aa228034f57d540ea9d629434f22b63e5bd2fc374d75dc56c810ab72c707d",
+          "bytes_utf8_lf": 12605
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "bae86fdb9bd3634c47bf267881632f581cd46eaeb63dcd48487931ba55ffcc59",
+          "bytes_utf8_lf": 56102
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "dacd90ceac99f40b891e84b7964374d81546ae68d4cc1358152da4b7625a3fae",
+          "bytes_utf8_lf": 6795
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "2174f6ecc841fcd422a75bd4952eb454e8314043ccf4a39d88132874bb7e31fe",
+          "bytes_utf8_lf": 4919
+        }
+      ]
+    },
+    {
       "id": "v081-dk-dual-usb-selection",
       "date": "2026-12-11",
       "reviewed_parent": "c66524ea2919a662a3fdb62b56b37eb5a2e83199",

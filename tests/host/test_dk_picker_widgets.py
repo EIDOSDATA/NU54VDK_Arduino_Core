@@ -1,0 +1,70 @@
+"""Exercise the real checkbox window in a graphical session; never opens a probe."""
+from pathlib import Path
+import os
+import sys
+import unittest
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/nu54-builder/src"))
+from nu54_builder_impl.dk_picker import show_dk_picker
+from nu54_builder_impl.dk_upload import DkTarget
+
+
+@unittest.skipUnless(os.environ.get("NU54_TEST_DESKTOP") == "1", "requires a graphical session")
+class DkPickerWidgetTests(unittest.TestCase):
+    def test_check_confirm_cancel_and_window_close(self):
+        import tkinter as tk
+        from tkinter import ttk
+
+        boards = [DkTarget("123456781", "COM5"), DkTarget("123456782", "COM7")]
+        mainloop = tk.Tk.mainloop
+        for action, expected in (("first", boards[:1]), ("second", boards[1:]), ("both", boards),
+                                 ("cancel", []), ("escape", []), ("close", [])):
+            errors = []
+
+            def drive(root):
+                def check():
+                    try:
+                        def children(parent):
+                            for widget in parent.winfo_children():
+                                yield widget
+                                yield from children(widget)
+                        widgets = list(children(root))
+                        rows = [w for w in widgets if isinstance(w, ttk.Checkbutton)]
+                        go, = [w for w in widgets if w.winfo_name() == "confirm"]
+                        cancel, = [w for w in widgets if isinstance(w, ttk.Button) and w.cget("text") == "취소"]
+                        self.assertTrue(root.winfo_viewable())
+                        self.assertEqual(len(rows), 2)
+                        self.assertTrue(go.instate(["disabled"]))
+                        self.assertIn("IDE 선택 포트", rows[1].cget("text"))
+                        if action == "cancel":
+                            cancel.invoke()
+                        elif action == "close":
+                            root.tk.call(root.protocol("WM_DELETE_WINDOW"))
+                        elif action == "escape":
+                            root.focus_force()
+                            root.event_generate("<KeyPress-Escape>")
+                        else:
+                            for index in {"first": [0], "second": [1], "both": [0, 1]}[action]:
+                                rows[index].invoke()
+                            self.assertTrue(go.instate(["!disabled"]))
+                            self.assertIn(str(len(expected)), go.cget("text"))
+                            go.invoke()
+                    except BaseException as error:
+                        errors.append(error)
+                        root.quit()
+
+                def timed_out():
+                    errors.append(AssertionError("picker did not close"))
+                    root.quit()
+                root.after(5000, timed_out)
+                root.after(100, check)
+                mainloop(root)
+
+            with self.subTest(action=action), mock.patch.object(tk.Tk, "mainloop", drive):
+                sdk = os.environ.get("NU54_TEST_TOOLCHAIN_ROOT")
+                chosen = show_dk_picker(boards, boards[1].identity, toolchain_root=Path(sdk) if sdk else None)
+                if errors:
+                    raise errors[0]
+                self.assertEqual(chosen, [board.identity for board in expected])

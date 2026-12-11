@@ -74,6 +74,32 @@ class DkUploadSelectionTests(unittest.TestCase):
         self.assertEqual(self.select([self.a], self.probes[:1], "COM5",
                                      digest=probe_digest(self.probes[0])), self.probes[0])
 
+    def test_batch_chooser_matches_each_physical_board_once(self):
+        for board in (self.a, self.b):
+            for vcom, port in enumerate(board["serialPorts"]):
+                port["vcom"] = vcom
+        with mock.patch("nu54_builder_impl.dk_picker.show_dk_picker", return_value=[self.probes[1]]) as picker:
+            targets = dk.choose_upload_dks([self.a, self.b], self.probes, address="COM5", vid="0x1366",
+                                           serial=self.a["serialNumber"])
+            self.assertEqual(targets, self.probes[1:])
+            options, current = picker.call_args.args
+            self.assertEqual([(row.identity, row.vcom1) for row in options], list(zip(self.probes, ["COM6", "COM8"])))
+            self.assertEqual(current, self.probes[0])
+
+    def test_batch_single_stale_empty_and_invalid_selections(self):
+        with mock.patch("nu54_builder_impl.dk_picker.show_dk_picker") as picker:
+            self.assertEqual(dk.choose_upload_dks([self.a], self.probes[:1], address="", vid="", serial=""),
+                             self.probes[:1])
+            with self.assertRaisesRegex(dk.AdapterError, "NOT_FOUND"):
+                dk.choose_upload_dks([self.a, self.b], self.probes, address="COM99", vid="", serial="")
+            picker.assert_not_called()
+            for selection, code in [([], "CANCELLED"), (["123456799"], "BACKEND"), (self.probes * 2, "BACKEND")]:
+                picker.return_value = selection
+                with self.subTest(selection=selection), self.assertRaisesRegex(dk.AdapterError, code):
+                    dk.choose_upload_dks([self.a, self.b], self.probes, address="", vid="", serial="")
+            with self.assertRaisesRegex(dk.AdapterError, "NOT_FOUND"):
+                dk.choose_upload_dks([], [], address="", vid="", serial="")
+
     def test_host_port_names(self):
         if sys.platform == "darwin":
             self.assertEqual(dk.port_key("/dev/cu.usbmodem12303"), dk.port_key("/dev/tty.usbmodem12303"))

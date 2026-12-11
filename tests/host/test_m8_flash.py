@@ -363,6 +363,65 @@ class M8FlashContractTests(unittest.TestCase):
                     command = worker.call_args.args[0]
                     self.assertEqual(command[command.index("--dev-id") + 1], expected)
 
+    def test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure(self) -> None:
+        import contextlib
+        import io
+
+        upload = MODULE.implementation.upload
+        self.args.require_jlink_backend = self.args.choose_dks = True
+        serials = ["123456781", "123456782", "123456783"]
+        devices = [{"devkit": {"boardVersion": "PCA10156"}, "traits": {"usb": True, "devkit": True},
+                    "serialNumber": s, "usb": {"serialNumber": s, "device": {"descriptor": {"idVendor": 4966}}}}
+                   for s in serials]
+        tools = {"toolchain_root": self.root / "sdk", "ncs_root": self.root,
+                 "west": self.root / "west", "zephyr_base": self.root / "zephyr"}
+        for mode, called in [("success", serials), ("one", serials[1:2]), ("cancel", []), ("pinned", []),
+                             ("failure", serials[:2]), ("missing_before_first", []), ("missing_midway", serials[:1])]:
+            menu_choice = {"one": serials[1:2], "cancel": []}.get(mode, serials)
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with self.subTest(mode=mode), contextlib.ExitStack() as stack:
+                def patch(name, **kwargs):
+                    return stack.enter_context(mock.patch.object(upload, name, **kwargs))
+
+                stack.enter_context(mock.patch.dict(os.environ, {"NUCODE_PROBE_UID": serials[0] if mode == "pinned" else ""}))
+                stack.enter_context(contextlib.redirect_stdout(stdout))
+                stack.enter_context(contextlib.redirect_stderr(stderr))
+                patch("tool_environment", return_value=tools)
+                patch("flash_environment", return_value={})
+                patch("load_context", return_value=self.manifest["context"])
+                patch("validate_flash_tool_identity")
+                patch("inspect_packaged_flash", return_value=serials)
+                device_list = patch("read_dk_inventory", return_value=devices)
+                if mode == "missing_before_first":
+                    device_list.side_effect = [devices, devices[:1]]
+                if mode == "missing_midway":
+                    device_list.side_effect = [devices, devices, devices, devices[:1]]
+                stack.enter_context(mock.patch(upload.__package__ + ".dk_picker.show_dk_picker", return_value=menu_choice))
+                manifest = patch("validate_flash_manifest", wraps=upload.validate_flash_manifest)
+                locks = patch("probe_lock")
+                worker = patch("run_flash_process")
+                if mode == "failure":
+                    worker.side_effect = [None, MODULE.ChildCommandError("test", 17)]
+                if mode in ("success", "one"):
+                    upload.flash(self.args)
+                else:
+                    with self.assertRaises(MODULE.AdapterError) as raised:
+                        upload.flash(self.args)
+                    if mode == "failure":
+                        self.assertEqual(raised.exception.return_code, 17)
+                        self.assertIn("미시도 1대", stderr.getvalue())
+                manifest.assert_called_once()
+                self.assertEqual([call.kwargs["probe_id"] for call in worker.call_args_list], called)
+                self.assertEqual([call.args[0] for call in locks.call_args_list][:len(called)], called)
+                for entry in worker.call_args_list:
+                    kwargs = entry.kwargs
+                    self.assertEqual(kwargs["hex_path"], self.exported_hex)
+                    self.assertEqual(kwargs["hex_sha256"], self.manifest["artifacts"]["hex"]["sha256"])
+                    self.assertEqual(kwargs["environment"]["NUCODE_SELECTED_PROBE_SHA256"], upload.probe_id_sha256(kwargs["probe_id"]))
+                    command = entry.args[0]
+                    self.assertEqual(command[command.index("--dev-id") + 1], kwargs["probe_id"])
+                    self.assertIn("--no-rebuild", command)
+
     def test_rejects_destructive_runner_metadata(self) -> None:
         """! @brief runners.yaml에 숨은 erase/recover option도 일반 upload에서 거부합니다. """
 

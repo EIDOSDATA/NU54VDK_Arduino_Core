@@ -1,0 +1,172 @@
+{
+  "tested_on": "2026-12-11",
+  "base_revision": "16660a5a2d8e6d1240298d674fb32aeb00906c5d",
+  "tested_source_sha256": {
+    "boards.txt": "1f70364aaaea1bed0b93248eb6df5c6038688a65ed531acb78687a263364ab0f",
+    "platform.txt": "9ce754dd4949d95f6fc7a77055ded8e4ad2d47b2f69f454b87fa03a5616f4de1",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_picker.py": "a6134c246c132cb9c6aa0fab2af563d7c854a7a7f5daa1d595c51e755aaee2b1",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_upload.py": "6b90a90d7312e44f17159ce36aaefb4270a2a031eb4e9678f524e6e7fc03b4eb",
+    "tools/nu54-builder/src/nu54_builder_impl/upload.py": "261a7e72029daac3ddd83430cae21bfed35c993001a6510c612596c1b67f8168",
+    "tools/nu54-builder/src/nu54_builder_impl/cli.py": "8f944549dbb30571f7c96d2feb3ef770eac17597d24c193444f7efa3d15996e5",
+    "tools/nu54-builder/src/nu54_builder_impl/locking.py": "8b1f4ae8aa10a3aaa9789138b1cf0417c089a9e7bc796e30dfb547d7ae57966d"
+  },
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "ide": "2.3.11",
+    "ide_bundled_cli": "1.6.0",
+    "ncs": "3.4.2",
+    "toolchain_bundle": "fa36dcc52a",
+    "arduino_python": "3.12.16"
+  },
+  "ide_menu": {
+    "status": "PASS",
+    "method": "Actual Arduino IDE window and Tools menu in an isolated test sketch and development sketchbook. Programming recipes disabled in the menu-only installation.",
+    "selected_board": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_set": "Standard peripherals",
+    "selected_upload_probe": "Nordic DK onboard J-Link (choose one or more DKs)",
+    "one_dk_menu_present": true,
+    "gui_toolbar_upload_invoked": false
+  },
+  "build": {
+    "sketch": "Blink",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink_multi",
+    "builds_in_successful_run": 1,
+    "flash_bytes": 81572,
+    "ram_bytes": 29439,
+    "artifacts": {
+      "hex": {
+        "file": "Blink.ino.hex",
+        "size": 229586,
+        "sha256": "fbab40838350c73fc8fdbefc96e49d25df97a752bd39ff788501fbb3605e0768"
+      },
+      "elf": {
+        "file": "Blink.ino.elf",
+        "size": 2290532,
+        "sha256": "6590c5930f41f77b483b993c8f64f6734fb6cf450eec00ae1e679d378ebe77e3"
+      }
+    }
+  },
+  "physical_selection": {
+    "status": "PASS",
+    "method": "Arduino IDE bundled CLI and development recipe arguments, with a selection-only executable and a directory containing no flash manifest. A Tk event driver operated the real window. VCOM1 callout names and probe hashes were checked against IOService USB parents and nRF Util VCOM numbers.",
+    "model": "PCA10156",
+    "boards": 2,
+    "usb_vcom_ports": 4,
+    "identity_sha256": {
+      "A": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "B": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+    },
+    "cases": {
+      "A": {
+        "decision": "SELECTED",
+        "probe_sha256": [
+          "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4"
+        ],
+        "ui": {
+          "visible": true,
+          "physical_rows": 2,
+          "initial_checked": 0,
+          "zero_selection_disabled": true,
+          "ide_current_board": null
+        },
+        "cli_exit": 0
+      },
+      "B": {
+        "decision": "SELECTED",
+        "probe_sha256": [
+          "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+        ],
+        "ui": {
+          "visible": true,
+          "physical_rows": 2,
+          "initial_checked": 0,
+          "zero_selection_disabled": true,
+          "ide_current_board": "A"
+        },
+        "cli_exit": 0
+      },
+      "A+B": {
+        "decision": "SELECTED",
+        "probe_sha256": [
+          "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+          "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4"
+        ],
+        "ui": {
+          "visible": true,
+          "physical_rows": 2,
+          "initial_checked": 0,
+          "zero_selection_disabled": true,
+          "ide_current_board": "B"
+        },
+        "cli_exit": 0
+      },
+      "cancel": {
+        "decision": "REJECTED",
+        "error": "NU54:E_UPLOAD_CANCELLED",
+        "ui": {
+          "visible": true,
+          "physical_rows": 2,
+          "initial_checked": 0,
+          "zero_selection_disabled": true,
+          "ide_current_board": null
+        },
+        "cli_exit": 1
+      },
+      "close": {
+        "decision": "REJECTED",
+        "error": "NU54:E_UPLOAD_CANCELLED",
+        "ui": {
+          "visible": true,
+          "physical_rows": 2,
+          "initial_checked": 0,
+          "zero_selection_disabled": true,
+          "ide_current_board": null
+        },
+        "cli_exit": 1
+      }
+    },
+    "usb_inventory_unchanged": true,
+    "programming_process_started": false,
+    "firmware_written": false
+  },
+  "simulated_flash": {
+    "status": "PASS",
+    "test": "test_m8_flash.M8FlashContractTests.test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure",
+    "inputs": "Synthetic local manifests and simulated worker, no USB board writes.",
+    "cases": [
+      "three in order with one manifest and identical HEX hash",
+      "one of three selected",
+      "cancel with no worker",
+      "multiple boards with pin rejected",
+      "second worker fails; third never starts; original error code retained",
+      "missing before batch: zero worker calls",
+      "missing between writes: no replacement or subsequent write"
+    ]
+  },
+  "local_checks": {
+    "focused_tests": 90,
+    "passed": 89,
+    "skipped": 1,
+    "skip_reason": "macOS filesystem is case-insensitive",
+    "m12_contract_passed": 48,
+    "gui_widget_cases": [
+      "first",
+      "second",
+      "both",
+      "cancel",
+      "Escape",
+      "window close"
+    ]
+  },
+  "retries": [
+    "The first CLI compile invocation combined an FQBN option and a second --board-options argument into an invalid FQBN. The full FQBN above built successfully.",
+    "nRF Util supplied macOS tty addresses. Updated the picker to show the cu callout names displayed by Arduino and repeated the physical tests.",
+    "Direct execution of SDK-dependent regression tests under Arduino bootstrap Python lacked PyYAML. Used the NCS interpreter for these tests. Its relocated Tcl required the verified toolchain library path; after correcting the picker the SDK regression and the bootstrap physical selection both passed."
+  ],
+  "not_run": [
+    "actual sequential writes to the two DKs",
+    "physical USB and IDE interaction on Windows and Linux"
+  ]
+}

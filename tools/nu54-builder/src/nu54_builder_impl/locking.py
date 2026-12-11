@@ -233,7 +233,7 @@ def probe_lock(probe_id: str, timeout_seconds: float = 120.0) -> Iterator[None]:
     try:
         with build_lock(
             lock_root,
-            operation=f"flash-probe:{probe_id}",
+            operation=f"flash-probe:{digest}",
             timeout_seconds=timeout_seconds,
             logical_identity=f"probe:{probe_id.casefold()}",
         ):
@@ -241,6 +241,6 @@ def probe_lock(probe_id: str, timeout_seconds: float = 120.0) -> Iterator[None]:
     except AdapterError as error:
         if "대기 시간이 초과" in str(error):
             raise AdapterError(
-                f"[NU54:E_PROBE_BUSY] probe lock 대기 시간이 초과되었습니다: {probe_id}"
+                f"[NU54:E_PROBE_BUSY] probe lock 대기 시간이 초과되었습니다: probe hash {digest}"
             ) from error
         raise
