@@ -91,5 +91,6 @@
     "actual writes on either attached Nordic DK",
     "Windows/Linux physical USB"
   ],
-  "prior_ci_retry": "Previous run 48751749060 compared equivalent HEX path strings on Windows and macOS. The fixture now checks file identity; the Linux GUI timer was also cleaned up."
+  "prior_ci_retry": "Previous run 48751749060 compared equivalent HEX path strings on Windows and macOS. The fixture now checks file identity; the Linux GUI timer was also cleaned up.",
+  "windows_ci_encoding_retry": "Run 48753261913 directly imported the Python helper with a CP1252 stdout pipe. The Arduino builder entry point sets UTF-8; configured the matrix fixture for the same encoding."
 }

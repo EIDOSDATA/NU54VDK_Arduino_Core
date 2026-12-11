@@ -19,6 +19,9 @@ jobs:
   port-selection:
     name: Port selection fixtures (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    # The Arduino builder entry point configures both output streams as UTF-8.
+    env:
+      PYTHONUTF8: '1'
     strategy:
       fail-fast: false
       matrix:
