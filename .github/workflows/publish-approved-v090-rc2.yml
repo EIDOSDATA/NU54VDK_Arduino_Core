@@ -37,12 +37,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if git show-ref --verify --quiet "refs/tags/$TAG"; then
-            test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$SOURCE"
-          else
-            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
-              -f ref="refs/tags/$TAG" -f sha="$SOURCE" --silent
-          fi
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$SOURCE"
           gh release create "$TAG" "$RUNNER_TEMP"/verified/* --repo "$GITHUB_REPOSITORY" \
             --verify-tag --prerelease --latest=false --title 'NU54VDK Arduino Core 0.9.0-rc.2' \
             --notes-file '00_Docs/05_릴리스/v0.9.0/RC2.md'
