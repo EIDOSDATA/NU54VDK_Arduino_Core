@@ -20,11 +20,12 @@ NEXT_RC = '0.8.0-rc.1'
 V080_FINAL = '0.8.0'
 V081_RC = '0.8.1-rc.1'
 V081_FINAL = '0.8.1'
+V090_RC = '0.9.0-rc.1'
 V081_RELEASE_SOURCE = '7edb1be153c7851c2addb13b4ae36deceb23749c'
 V080_RELEASE_SOURCE = '6b86f242e8bf54d7641d8fdaee75775c1732502f'
 V080_CANDIDATES = (NEXT_RC, V080_FINAL)
 PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL, V081_FINAL)
-PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES, V081_RC, V081_FINAL)
+PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES, V081_RC, V081_FINAL, V090_RC)
 
 
 def load_package(root: Path = ROOT):
@@ -130,7 +131,7 @@ def build(root: Path, source: str, output: Path, version: str) -> dict:
         raise ValueError('native archive 또는 sidecar의 독립 재생성 byte가 다릅니다.')
     manifest = package.validate_archive(first['archive'], expected_version=version, expected_commit=source)
     index = package.generate_index(output / 'package', [version])
-    if version == V081_FINAL:
+    if version in (V081_FINAL, V090_RC):
         repeated_index = package.generate_index(output / 'repeated', [version])
         if sha(index) != sha(repeated_index):
             raise ValueError('Boards Manager 인덱스의 독립 생성 SHA-256이 다릅니다.')
