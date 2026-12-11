@@ -4,6 +4,153 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-single-version-support",
+      "date": "2026-12-11",
+      "reviewed_parent": "ba3d8f3f09791bd714808323f71ebf377b0194a2",
+      "scope": "0.8.1 단독 지원, 과거 설치본에서의 이전, 지원 종료 브랜치의 이력 복원, 정식 번호 후보의 자산 재현 및 설치 경로를 정리했다.",
+      "checks": {
+        "markdown_files": 585,
+        "local_references": 6441,
+        "heading_or_anchor_references": 248,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "package_identity_tests": 27
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "fa834ead26772a3e4a4042e2024a1f728224311588efaddd94e013b5811d2f92",
+          "bytes_utf8_lf": 23464
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "4e59fbacd06e38288333cfb841b065c6ddbab7838f679a94cb2be88c0fa9ec06",
+          "bytes_utf8_lf": 53289
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "9b6fc8de60b5c3e9351ae0f511720486e004ff33f45c491085ddd9e528fa7a06",
+          "bytes_utf8_lf": 71055
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/03_Arduino_CLI_통합.md",
+          "sha256_utf8_lf": "5ac95defc0d7235c58a96ffce585a2680c75b000550eab2f54bcf36b132ccf79",
+          "bytes_utf8_lf": 14868
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "d26b854a2a2e57ed1314f71388aa58f044257c12dabc09276f368be36b8e3ab7",
+          "bytes_utf8_lf": 14929
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "05ff020ebf9d78f1388c4ef702e53a48709e06f21df8a2e0d9429787aec5fc0c",
+          "bytes_utf8_lf": 27365
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/08_M12_CI_CD와_재현_빌드.md",
+          "sha256_utf8_lf": "aefc98ba79f42c21886e165ad2034c3e6390ab1e942c30eb24c31f90c9cf4d1a",
+          "bytes_utf8_lf": 26857
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "c45c156b42e38ffd710709dba946c25421e132005d84580af881cca9476cb4f7",
+          "bytes_utf8_lf": 58250
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "c0b634dc0563c48ded676ccd89253af319204ff54c0534ca8be1889ff6833bc5",
+          "bytes_utf8_lf": 2497
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/MIGRATION.md",
+          "sha256_utf8_lf": "16a36c22489c2d4f866fdab039afc706c562f6b5a48827e890c42e2825c8ae32",
+          "bytes_utf8_lf": 3165
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/README.md",
+          "sha256_utf8_lf": "ce01cf1dae8ac4245e4c7ab8decee967a2e51f61121ed6904de77dcf1a94cf93",
+          "bytes_utf8_lf": 1478
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/README.md",
+          "sha256_utf8_lf": "002a7ff6e1bcfff118b1f7617de0ad8696dae35fc7354666fa32f1742f83160f",
+          "bytes_utf8_lf": 4333
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RC1.md",
+          "sha256_utf8_lf": "db3b328a58bc6f9f181d7371872e5fc6096d01bddebf681854c23e807b405455",
+          "bytes_utf8_lf": 4844
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/README.md",
+          "sha256_utf8_lf": "da47f3804562c9c347d69fd688c247ac5e0f8a66ec07deeb61670524b429a849",
+          "bytes_utf8_lf": 4863
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "8035f428ccc7d44b13ae90ab8e9a82486ccb7309aad209418c5f7bab95ca1e51",
+          "bytes_utf8_lf": 8654
+        },
+        {
+          "path": "00_Docs/M33_HANDOFF.md",
+          "sha256_utf8_lf": "73a018b7bebf61923edc347177ba4f05653b401c27f5a5ad3a59327cdd0b93ae",
+          "bytes_utf8_lf": 9469
+        },
+        {
+          "path": "00_Docs/MAC_HANDOFF.md",
+          "sha256_utf8_lf": "2ea98e67b0c50c63109a666e40f0a0560da51019550262a9f8cef0fb75c2bc92",
+          "bytes_utf8_lf": 16408
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "0e7e74c4eaedf89d1909d25cc3c7021ab4804b0d55e6853fac2860b2754fff9c",
+          "bytes_utf8_lf": 10720
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "582695f4fa69179eacde06119e1b6a8aa8bf6dc8cfd32c8b24d96c285d84df14",
+          "bytes_utf8_lf": 6293
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "6bdfad12a1b1505a79958ea927cd06d727bd5f15cde175028f6212d548f4ca32",
+          "bytes_utf8_lf": 19108
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "9bed46d888c5731770ffd89734c536c8a767cdcb306929939b89a579780d7bd9",
+          "bytes_utf8_lf": 6857
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "69331b13ab17835d97695e6d9ee72799df039397df53696d0626549d17ced9e5",
+          "bytes_utf8_lf": 4644
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "0d1719b2bf0f28b4dd9c4fed3e86e47383ec1ba8e04434593b60958e815e1b18",
+          "bytes_utf8_lf": 9725
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "a557d7cbda6b3123b900637b061f51b89ea4f166d3346f824ba0143ede183197",
+          "bytes_utf8_lf": 92092
+        },
+        {
+          "path": "tools/peripheral/README.md",
+          "sha256_utf8_lf": "ac63c4ad03bd5fa20df530b61cf2fd294f5e1e1fe9025892b2bff499e0c09cea",
+          "bytes_utf8_lf": 5312
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "2cf613c6ab81ade119478551361cf59e1faf6aea94fa1623b658d0b8baab5fa2",
+          "bytes_utf8_lf": 4728
+        }
+      ]
+    },
+    {
       "id": "v081-rc1-windows-linux-install",
       "date": "2026-12-11",
       "reviewed_parent": "f84b55599ee893469a1982e971f0dac6572eedf9",

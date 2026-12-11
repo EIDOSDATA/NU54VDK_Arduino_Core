@@ -2,7 +2,7 @@
 
 | 항목 | v0.6.0에서 바뀌는 점 |
 | --- | --- |
-| Boards Manager | Boards Manager에서 **NUCODE NU54VDK Zephyr Boards 0.7.0**을 선택합니다. RC1 인덱스를 쓰던 환경은 전환 시 RC 인덱스를 제거하고 [첫 설치 안내](../../../README.md#빠른-시작)의 stable 주소를 사용하세요. |
+| Boards Manager | Boards Manager에서 **NUCODE NU54VDK Zephyr Boards 0.7.0**을 선택합니다. RC1 인덱스를 쓰던 환경은 전환 시 RC 인덱스를 제거하고 [0.7.0 게시 당시 인덱스](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/6f49c0ff302631635b57b0df318a317cb4bc2b67/package_nucode_nu54dk_index.json) 주소를 사용하세요. |
 | 보드와 예제 | **NU54VDK (nRF54L15, Zephyr)** 와 예제 그룹 **NUCODE NU54VDK**를 고릅니다. CLI FQBN `nucode:zephyr:nu54dk`와 기존 Feature set 식별자는 계속 사용합니다. |
 | Nordic SDK | 설치기가 NCS 3.4.2와 호스트별 고정 툴체인을 확인합니다. 완료 표시는 해당 사용자 상태의 `prerequisites/v3.4.2/ready.json`입니다. macOS의 SDK 경로는 `/opt/nordic/ncs/v3.4.2`입니다. 이전 SDK 경로를 설정했다면 새 버전의 고정 경로를 확인하세요. [고정 환경](<../../02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>) |
 | 프로브와 UART | NU54VDK는 CMSIS-DAP를, Nordic DK는 exact serial J-Link를 선택합니다. Nordic DK의 UART20은 같은 USB 장치의 VCOM1에서 확인합니다. [업로드 안내](<../../02_빌드 설계/05_업로드와_디버그.md>) |

@@ -11,7 +11,7 @@
 | BLE와 다른 무선의 공존 | BLE+802.15.4는 지정 조합을 공개 지원한다. BLE+ESB는 실험용이다. 외부 1-wire는 지정 결선과 예제에 한한다. | 바뀐 역할·부하에서 양쪽 서비스 진행, 손실·지연과 종료 후 자원 반환 |
 | OpenThread | 이전 NCS 3.4.0에서 CLI를 빌드한 기록이 있다. | M40에서 3.4.2의 역할, 네트워크 가입·실제 패킷·복구를 판정 |
 
-기존 근거에는 역할·보드 수·SDK 버전이 붙어 있다. 두 보드의 현행 공개 범위는 지원표에서, 예제별 상대 장치는 예제 목록에서 확인한다. [v0.8.0 지원표](05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [공개 예제와 역할](../libraries/EXAMPLES.md) · [SDK 3.4.2 장치 회귀](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>) · [M17 Thread 빌드 기록](../coverage/ncs-v3.4.0/records/nrf.openthread-cli.json)
+기존 근거에는 역할·보드 수·SDK 버전이 붙어 있다. 0.8.0에서 확인한 두 보드의 기준선은 당시 지원표에서, 예제별 상대 장치는 예제 목록에서 확인한다. [v0.8.0 지원표](05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [공개 예제와 역할](../libraries/EXAMPLES.md) · [SDK 3.4.2 장치 회귀](<04_검증 기록/evidence/sdk-w04-nrf54l15dk-runtime.json>) · [M17 Thread 빌드 기록](../coverage/ncs-v3.4.0/records/nrf.openthread-cli.json)
 
 ## M38 착수 범위와 합격 기준
 

@@ -1,0 +1,28 @@
+{
+  "date_kst": "2026-12-11",
+  "supported_core_versions": [
+    "0.8.1"
+  ],
+  "status": "PASS",
+  "local_and_remote_branch_names_after_cleanup": [
+    "Dev-0.8.1",
+    "main"
+  ],
+  "retired_branch_tips": {
+    "Release-0.6.0": "454e9a679c44ff716c744db58bd15fce7acc34e3",
+    "Release-0.7.0": "31b0c6c177e2ee4782019958af4fa90b4d326190",
+    "Release-0.8.0": "0857c31c77ef0cac729c6f23b228f159c50692b8",
+    "archive/Dev-0.7.0": "ac79d1eeaca97fc67736dda254705a3ebec619db",
+    "archive/pre-history-cleanup-20260908": "4176228454a9877edad5989f430bca7ea3c06ac0"
+  },
+  "historical_release_assets": "preserved",
+  "backup": {
+    "filename": "retired-branches.bundle",
+    "sha256": "1c0ce39450cf840e2f531a5a6e818dc0e818991e1636e20a7f8639f343197f69",
+    "size": 165648957,
+    "full_history": true,
+    "git_bundle_verify": "PASS",
+    "recovered_ref_objects_git_fsck": "PASS"
+  },
+  "remote_verification": "git ls-remote --heads origin"
+}

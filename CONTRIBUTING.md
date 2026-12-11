@@ -4,15 +4,14 @@
 
 | 목적 | 브랜치 또는 태그 |
 | --- | --- |
-| 공개 v0.8.0 재현 | 제품 소스는 `v0.8.0` 태그(`6b86f242`), 통합한 배포 기록은 `Release-0.8.0` 브랜치에 있습니다. [배포와 검증 기록](00_Docs/05_릴리스/v0.8.0/README.md) |
+| 지원 버전 설치 | `main`의 Boards Manager 인덱스는 공개된 지원 버전을 제공합니다. [설치와 첫 업로드](README.md#빠른-시작) |
 | v0.8.1 패치 개발 | `Dev-0.8.1`에서 Nordic DK 업로드 편의성과 대상 확인을 개선합니다. [개발 인계](00_Docs/HANDOFF.md#다음-개발-작업) · [후속 무선 계획](00_Docs/TODO_v0.9.0.md) |
-| 공개 v0.7.0 재현 | 제품 소스는 `v0.7.0` 태그, 배포 기록은 `Release-0.7.0` 브랜치에 있습니다. [공개 확인 기록](00_Docs/05_릴리스/v0.7.0/RELEASE_CHECKLIST.md) |
-| 공개 버전 설치 | `main`의 Boards Manager 인덱스와 설치 안내를 사용합니다. [설치와 첫 업로드](README.md#빠른-시작) |
+| 지원 종료 버전 재현 | 해당 태그와 고정 검증 기록을 사용합니다. [버전별 보관 자료](00_Docs/05_릴리스/README.md) |
 
-다음 명령으로 공개 v0.8.0 태그와 해당 보드 서브모듈을 받습니다.
+다음 명령으로 0.8.1 개발 브랜치와 해당 보드 서브모듈을 받습니다.
 
 ```powershell
-git clone --branch v0.8.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+git clone --branch Dev-0.8.1 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
 cd NU54VDK_Arduino_Core
 git status --short --branch
 git submodule status --recursive
@@ -20,11 +19,11 @@ git submodule status --recursive
 
 | 작업 | SDK와 보드 |
 | --- | --- |
-| 정식 v0.8.0 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
-| 정식 v0.7.0 및 SDK-W05 공개 RC1 | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [설치기 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) |
-| 공개 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
+| v0.8.1 패치 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
+| 지원 종료 v0.7.0 재현 | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [설치기 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) |
+| 지원 종료 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
 
-보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. 설치한 패키지와 실물 장치의 검증 범위는 버전별 지원표를 확인하세요. [v0.8.0 지원 범위](00_Docs/05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [v0.7.0 보드·호스트별 실기](00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md)
+보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. 설치한 패키지와 실물 장치의 검증 범위는 버전별 지원표를 확인하세요. [v0.8.1 패치와 검증](00_Docs/05_릴리스/v0.8.1/README.md) · [구버전 재현용 0.7.0 실기](00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md)
 
 실기 writer와 무거운 로컬 빌드는 하나씩 실행하고 병렬 검토는 읽기 전용으로 진행합니다. 변경할 때는 담당 계약, 예제와 관련 검사를 함께 확인합니다.
 
@@ -95,6 +94,6 @@ git submodule update --init --recursive
 
 ## 이전 이력·공개 근거
 
-v0.7.0 개발 완료 뒤 개발 이력을 `main`에 병합하고, 병합된 커밋을 기준으로 `Release-0.7.0`을 만들었습니다. 당시 RC1 인계 기록은 보관 브랜치에서 확인할 수 있습니다. [0.7.0 개발 이력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/archive/Dev-0.7.0)
+v0.7.0 개발 완료 뒤 `main`에 병합한 배포 기록은 커밋 `31b0c6c1`에서 재현할 수 있습니다. [0.7.0 통합 커밋](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/31b0c6c177e2ee4782019958af4fa90b4d326190)
 
 버전별 태그와 공개 설치 근거는 릴리스 목차에서, 검증 당시의 결과는 검증 기록 목차에서 찾을 수 있습니다. [릴리스 목차](00_Docs/05_릴리스/README.md), [검증 기록 목차](<00_Docs/04_검증 기록/README.md>), [문서 감사 원장](00_Docs/document-review.json)
