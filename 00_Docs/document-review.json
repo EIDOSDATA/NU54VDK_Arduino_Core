@@ -151,6 +151,107 @@
       ]
     },
     {
+      "id": "v081-only-support-policy-main",
+      "date": "2026-12-11",
+      "reviewed_parent": "0857c31c77ef0cac729c6f23b228f159c50692b8",
+      "scope": "지원 대상을 0.8.1 하나로 정리했다. 현재 공개 인덱스의 0.8.0은 지원 종료 상태이며, 0.8.1 공개 자산 검증 뒤의 인덱스 전환 및 설치 방법을 안내했다. 보존용 브랜치를 가리키던 재현 절차를 태그·커밋·배포 원장으로 연결했다.",
+      "checks": {
+        "markdown_files": 582,
+        "local_references": 6359,
+        "heading_or_anchor_references": 231,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "93a8629eb00fe7994075e850f75d382f92f0f017777662a2ddcea8622b2984cf",
+          "bytes_utf8_lf": 52404
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/03_Arduino_CLI_통합.md",
+          "sha256_utf8_lf": "1b1f76ca0c59a63443178123ec5addd3f35830d2d4336bde06dd1f196e8da032",
+          "bytes_utf8_lf": 14854
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "60c28994f174900146904f4a1f2a07609a92076bf31b881f2fab94a2bd106e7f",
+          "bytes_utf8_lf": 55550
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "48a4421ba46dc7cb71726336d6c1d809c4c4dccaef26ab65e3abec83ec794816",
+          "bytes_utf8_lf": 2640
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.6.0/README.md",
+          "sha256_utf8_lf": "7d756613e3dc22c66a02127568b1741d0d2e69fc354f5b364b9e743bd0523407",
+          "bytes_utf8_lf": 3050
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/README.md",
+          "sha256_utf8_lf": "b9eb8fc12e22731994791de5deb9bc8dfc3dad169d8875c9516ad5faf31aeeb8",
+          "bytes_utf8_lf": 1312
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/README.md",
+          "sha256_utf8_lf": "058e8c5f7427f5e87f726874b787dd0efc6c2ed12209078efc77b9cdbfa3b4d0",
+          "bytes_utf8_lf": 4153
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "39477945e3381f67e3079df634dcb442c24bb7c976795077dd428c48fcca56d4",
+          "bytes_utf8_lf": 5476
+        },
+        {
+          "path": "00_Docs/MAC_HANDOFF.md",
+          "sha256_utf8_lf": "10c3b8396cec7c2d0d97319e4c7636c0c3b46aec0110c5c2c71c2514a2ce0b02",
+          "bytes_utf8_lf": 16452
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "6e6341cb1fa4f15f37597bf715668002259b0e8e6472b06f8054a59986632dd0",
+          "bytes_utf8_lf": 10691
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "9edecdcb34411f073cacb71f8e85169eea805f16834994ef106c4c7d0540b0af",
+          "bytes_utf8_lf": 19211
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "92015adf2eaf1b507433bce51b6acc8f95ab411ce585e6f107f4d47620cf3f34",
+          "bytes_utf8_lf": 7252
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "d9c3358068f0878ec4edd90990fce505ccac3a8403e45d91eed4725e2e9c3ca4",
+          "bytes_utf8_lf": 4605
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "e31df6ee89b15190e5998fe70c0f32064c5424f18b5a3522a21f08d94345a84d",
+          "bytes_utf8_lf": 9720
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "738bf9b390a684f97a923b81490beb71562f27c15c694233c54402aa6cc57986",
+          "bytes_utf8_lf": 92050
+        },
+        {
+          "path": "tools/peripheral/README.md",
+          "sha256_utf8_lf": "1808a5c394e7fedb309a0ff32817391172294f7bd7350154b3bc498bd213be38",
+          "bytes_utf8_lf": 5325
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "0b326adc832d971b455e56b810ec4d25f6afe86e1012d58fed6d64a19ad764d1",
+          "bytes_utf8_lf": 4728
+        }
+      ]
+    },
+    {
       "id": "v081-rc1-windows-linux-install",
       "date": "2026-12-11",
       "reviewed_parent": "f84b55599ee893469a1982e971f0dac6572eedf9",

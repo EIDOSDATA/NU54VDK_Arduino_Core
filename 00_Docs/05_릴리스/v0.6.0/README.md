@@ -1,5 +1,7 @@
 # v0.6.0 설치 안내
 
+0.6.0은 지원이 종료됐습니다. 아래는 공개 당시의 기록입니다. [현재 지원 버전과 설치 상태](../README.md)
+
 > 이 문서는 v0.6.0 당시의 기록입니다. 새 설치와 지원 환경은 [현재 릴리스 안내](../README.md)에서 확인하세요.
 
 **v0.6.0**은 2026년 11월 24일 공개한 정식 버전입니다. 소스는 `0a63c501ccd0d2e26298f1ad98a81a99cddc565f`이고, NCS 3.4.0과 라이브러리 24개, 예제 204개를 제공합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.6.0), [OS별 지원 및 검증](SUPPORT_MATRIX.md)
@@ -25,6 +27,6 @@ Linux에서 첫 업로드에 `E_PROBE_NONE` 또는 `E_LOCK_PERMISSION`이 표시
 
 ## 배포 정보
 
-설치본의 `release-manifest.json`에 제품 소스 SHA가 들어 있습니다. 릴리스 기록은 `Release-0.6.0` 브랜치에 있습니다. macOS 27에서 공개 설치, 대표 빌드와 제거 후 재설치를 확인했습니다. [340번 기록](<../../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
+설치본의 `release-manifest.json`에 제품 소스 SHA가 들어 있습니다. 릴리스 기록은 [배포 당시 커밋](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/454e9a679c44ff716c744db58bd15fce7acc34e3)에서 확인할 수 있습니다. macOS 27에서 공개 설치, 대표 빌드와 제거 후 재설치를 확인했습니다. [340번 기록](<../../04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md>)
 
 [변경 사항](RELEASE_NOTES.md) · [버전 전환](MIGRATION.md) · [알려진 제한](KNOWN_ISSUES.md) · [문제 해결](TROUBLESHOOTING.md)
