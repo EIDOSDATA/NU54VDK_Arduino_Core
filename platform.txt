@@ -75,6 +75,7 @@ pluggable_discovery.required.0=builtin:serial-discovery
 pluggable_monitor.required.serial=builtin:serial-monitor
 
 # Arduino IDE 2의 내장 Cortex-Debug. 심볼과 SDK 도구 디렉터리는 빌드별로 연결한다.
+nu54.debug.frontend=arduino
 nu54.debug.root={build.path}/nu54-zephyr
 nu54.debug.python=python3
 nu54.debug.python.windows=python.exe
@@ -91,6 +92,8 @@ debug.cortex-debug.custom.serverArgs.0=--platform-root
 debug.cortex-debug.custom.serverArgs.1={runtime.platform.path}
 debug.cortex-debug.custom.serverArgs.2=--elf
 debug.cortex-debug.custom.serverArgs.3={debug.executable}
+debug.cortex-debug.custom.serverArgs.4=--frontend
+debug.cortex-debug.custom.serverArgs.5={nu54.debug.frontend}
 debug.cortex-debug.custom.request=attach
 debug.cortex-debug.custom.overrideLaunchCommands.0=monitor halt
 debug.cortex-debug.custom.overrideAttachCommands.0=monitor halt

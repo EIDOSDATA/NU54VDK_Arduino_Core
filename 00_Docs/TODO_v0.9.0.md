@@ -89,6 +89,8 @@ macOS의 Arduino IDE 2.3.11에서 Nordic DK 두 대 중 한 대를 골라 Standa
 
 NU54VDK의 CMSIS-DAP 연결은 호스트 모의 시험을 통과했다. M41 지원표에는 NU54VDK 실물과 Windows·Ubuntu IDE에서의 디버그 검증 여부를 따로 표시한다. [사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
 
+**Ozone 선택 기능.** macOS의 실제 IDE에서 **Tools → Debugger** 옵션을 바꾸고 기존 **Start Debugging** 버튼으로 별칭을 선택해, 해당 보드의 ELF를 시험용 프로그램에 전달했다. M41 지원표에는 IDE 연동 결과와 Ozone 자체의 실기 결과를 구분해 기록한다. [옵션 사용법](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [검증 원장](<04_검증 기록/evidence/v090-ozone-optional.json>)
+
 ## M39부터 정식 공개까지
 
 | 단계 | 목표 | 다음 단계로 넘길 증거 |

@@ -27,12 +27,12 @@ def selected_probe(probes, expected):
     return matches[0]
 
 
-def serve(probe, backend, session_type, server_type, guard_script, ready, lease):
+def serve(probe, backend, session_type, server_type, guard_script, ready, lease, *, persist=False):
     expected = os.environ["NUCODE_SELECTED_PROBE_SHA256"]
     options = {
         "target_override": "nrf54l", "connect_mode": "attach", "auto_unlock": False, "chip_erase": "sector",
         "no_config": True, "user_script": str(guard_script), "serve_local_only": True, "gdbserver_port": 0,
-        "persist": False, "semihost_console_type": "off", "enable_swv": False, "resume_on_disconnect": True,
+        "persist": persist, "semihost_console_type": "off", "enable_swv": False, "resume_on_disconnect": True,
         "cache.read_code_from_elf": False, "cache.enable_memory": False, "cache.enable_register": False,
         "jlink.non_interactive": False, "jlink.power": False, "soft_bkpt_as_hard": True,
     }
@@ -66,7 +66,7 @@ def serve(probe, backend, session_type, server_type, guard_script, ready, lease)
             server.stop()
 
 
-def worker(backend):
+def worker(backend, *, persist=False):
     control = sys.stdout
 
     def report(message):
@@ -90,7 +90,7 @@ def worker(backend):
             else:
                 raise DebugServerError("지원하지 않는 디버그 프로브입니다.")
             serve(probe, backend, Session, GDBServer, WORKER.parents[1] / "nu54_pyocd_guard.py",
-                  report, sys.stdin.buffer.raw)
+                  report, sys.stdin.buffer.raw, persist=persist)
     except DebugServerError as error:
         report({"error": str(error)})
         return 1
@@ -104,7 +104,7 @@ def worker(backend):
 
 
 @contextmanager
-def probe_server(tools, environment, target):
+def probe_server(tools, environment, target, *, persist=False):
     """호출자가 잡은 probe_lock 안에서 해당 프로브의 검증된 로컬 포트를 제공한다."""
     from .common import AdapterError
     from .host import resolve_toolchain_executable
@@ -116,8 +116,11 @@ def probe_server(tools, environment, target):
     jlink = "1" if target.backend == "J-Link" else "0"
     env = dict(environment, NUCODE_SELECTED_PROBE_SHA256=digest,
                NUCODE_ALLOW_JLINK_BACKEND=jlink, NUCODE_REQUIRE_JLINK_BACKEND=jlink)
+    command = [str(python), "-I", "-B", "-X", "utf8", str(WORKER), target.backend]
+    if persist:
+        command.append("--persist")  # Ozone can stop and start debugging inside one window.
     try:
-        process = subprocess.Popen([str(python), "-I", "-B", "-X", "utf8", str(WORKER), target.backend],
+        process = subprocess.Popen(command,
                                    env=env, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
     except OSError as error:
         raise AdapterError("[NU54:E_DEBUG_SERVER] 고정 SDK Python을 실행할 수 없습니다.") from error
@@ -151,4 +154,4 @@ def probe_server(tools, environment, target):
 
 
 if __name__ == "__main__":
-    raise SystemExit(worker(sys.argv[1]))
+    raise SystemExit(worker(sys.argv[1], persist=sys.argv[2:] == ["--persist"]))

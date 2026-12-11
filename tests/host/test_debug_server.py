@@ -27,6 +27,10 @@ FAKE_WORKER = """
 import json, os, socket, sys
 from pathlib import Path
 backend = sys.argv[1]
+if os.environ.get('EXPECT_PERSIST'):
+    assert sys.argv[2:] == ['--persist']
+else:
+    assert sys.argv[2:] == []
 assert os.environ['NUCODE_REQUIRE_JLINK_BACKEND'] == ('1' if backend == 'J-Link' else '0')
 assert os.environ['NUCODE_ALLOW_JLINK_BACKEND'] == os.environ['NUCODE_REQUIRE_JLINK_BACKEND']
 with socket.socket() as sock:
@@ -97,6 +101,10 @@ class DebugServerTests(unittest.TestCase):
                 server_type.assert_called_once_with(session, core=0)
                 ready.assert_called_once_with({"port": 50000, "backend": guarded, "probe_sha256": self.digest})
                 session.__exit__.assert_called_once()
+                if backend == "CMSIS-DAP":
+                    debug_server.serve(self.probe, backend, session_type, server_type, self.guard, ready,
+                                       io.BytesIO(), persist=True)
+                    self.assertIs(session_type.call_args.kwargs["options"]["persist"], True)
 
     def test_does_not_signal_readiness_until_endpoint_is_live(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -123,8 +131,8 @@ class DebugServerTests(unittest.TestCase):
             path.write_text(FAKE_WORKER, encoding="utf-8")
             with (mock.patch.object(debug_server, "WORKER", path),
                   mock.patch.object(host, "resolve_toolchain_executable", return_value=Path(sys.executable))):
-                with debug_server.probe_server({"toolchain_root": Path(tmp)}, dict(os.environ, WAIT_FOR_PARENT="1"),
-                                              target) as port:
+                with debug_server.probe_server({"toolchain_root": Path(tmp)}, dict(os.environ, WAIT_FOR_PARENT="1", EXPECT_PERSIST="1"),
+                                              target, persist=True) as port:
                     self.assertGreater(port, 0)
                     socket.create_connection(("127.0.0.1", port), timeout=2).close()
                 self.assertTrue(path.with_suffix(".done").is_file())

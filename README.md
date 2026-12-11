@@ -41,7 +41,7 @@ https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nu
 | 설치된 예제에서 시작 | [설치 예제 205개](libraries/EXAMPLES.md) |
 | 스케치에서 핀과 API 확인 | [NU54VDK 핀맵](<00_Docs/01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) · [Arduino API 지원 범위](<00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>) |
 | 버전 전환 및 시험 결과 확인 | [0.7.0·0.8.0에서 0.8.1로 갱신한 결과](00_Docs/05_릴리스/v0.8.1/README.md#sdk와-검증-범위) |
-| 개발판에서 Arduino IDE 기본 디버거로 스케치 중단·재개 | [Dev-0.9.0 디버그 사용법](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>) |
+| 개발판에서 보드에 올린 스케치 디버깅 | [Arduino IDE 기본 디버거](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>) · [선택 기능인 SEGGER Ozone 설치와 사용](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) |
 | 여러 보드에 이름을 붙이고 같은 펌웨어 올리기 | [0.8.1의 보드별 별칭, 여러 보드 선택과 재시도](<00_Docs/02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>) |
 | 개발에 참여하거나 후속 작업 찾기 | [개발 인계](00_Docs/HANDOFF.md#다음-개발-작업) · [v0.9.0 무선·네트워크 계획](00_Docs/TODO_v0.9.0.md) · [기여 안내](CONTRIBUTING.md) · [제품 로드맵](<00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>) · [문서 목차](00_Docs/README.md) |
 

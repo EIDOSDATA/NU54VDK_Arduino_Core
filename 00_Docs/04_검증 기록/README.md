@@ -6,6 +6,8 @@ macOS의 Arduino IDE 2.3.11이 Nordic DK 두 대를 선택 창에 표시했다. 
 
 IDE에서 Blink 사본을 연 상태로 다른 ELF가 올라간 보드를 선택한 시험도 진행했다. 두 번째로 디버그 버튼을 누르자, IDE가 해당 보드에 마지막으로 업로드한 ELF에 기록된 저장소의 Blink 소스를 열었다. 버튼을 두 번 누르는 동안 펌웨어 쓰기는 없었다. NU54VDK 실물과 Windows·Linux 호스트의 디버그 실기는 미실행이다. [IDE 실기 원장](evidence/v090-arduino-native-debug.json) · [사용 방법](<../02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
 
+**Ozone에서 열기.** macOS의 Arduino IDE 2.3.11에서 디버거 옵션을 Ozone으로 바꾸고 같은 **Start Debugging** 버튼을 눌렀다. 연결된 Nordic DK 두 대 중 별칭으로 고른 보드의 마지막 Blink ELF를 시험용 프로그램에서 확인했다. IDE 디버그 세션 종료와 외부 프로그램이 닫힐 때까지의 프로브 잠금도 검증했고, 이후 IDE를 기본 디버거로 되돌렸다. Ozone 자체의 실행과 펌웨어 쓰기는 수행하지 않았다. NU54VDK의 pyOCD 경로는 모의 시험을 통과했고, Windows·Ubuntu 실기는 남아 있다. [선택 기능 검증 원장](evidence/v090-ozone-optional.json) · [사용 방법](<../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
+
 ## v0.9.0 M40 OpenThread
 
 Nordic DK 두 대에서 FTD 부모와 수면형 MTD 자식이 망을 구성했다. 부모 연결 단절, 자식 재부팅, 부모 재부팅 뒤의 복구와 양방향 IPv6/UDP를 확인했다. [결과와 사용 범위](../TODO_v0.9.0.md#m40-openthread-실기-결과) · [역할·폴링·UDP·이미지 원장](evidence/m40-ncs342-thread-two-dk.json)

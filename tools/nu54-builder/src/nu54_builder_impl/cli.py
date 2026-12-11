@@ -77,10 +77,16 @@ def create_parser() -> argparse.ArgumentParser:
     debugger = subparsers.add_parser("gdbserver")
     debugger.add_argument("--platform-root", required=True)
     debugger.add_argument("--elf", required=True)
+    debugger.add_argument("--frontend", choices=("arduino", "ozone"), default="arduino")
     debugger.add_argument("--port", type=int, required=True)
     # Cortex-Debug's pyOCD controller also allocates a semihosting console port.
     debugger.add_argument("--telnet-port", type=int)
     debugger.add_argument("--target-sha256", help="Select one connected probe by its SHA-256")
+
+    ozone_owner = subparsers.add_parser("ozone-owner")
+    ozone_owner.add_argument("--platform-root", required=True)
+    ozone_owner.add_argument("--target-sha256", required=True)
+    ozone_owner.add_argument("--backend", required=True, choices=("J-Link", "CMSIS-DAP"))
 
     flash_parser = subparsers.add_parser("flash")
     add_common_arguments(flash_parser)
@@ -191,8 +197,16 @@ def main(arguments: Sequence[str] | None = None) -> int:
         elif args.command == "board-aliases":
             manage_board_aliases(canonical_path(args.platform_root))
         elif args.command == "gdbserver":
-            from .arduino_debug import debug_session
-            debug_session(canonical_path(args.platform_root), Path(args.elf), args.port, args.target_sha256)
+            root = canonical_path(args.platform_root)
+            if args.frontend == "ozone":
+                from .ozone_handoff import handoff
+                handoff(root, args.port, args.target_sha256)
+            else:
+                from .arduino_debug import debug_session
+                debug_session(root, Path(args.elf), args.port, args.target_sha256)
+        elif args.command == "ozone-owner":
+            from .ozone_handoff import own_session
+            own_session(canonical_path(args.platform_root), args.target_sha256, args.backend)
         elif args.command == "flash":
             flash(args)
         elif args.command == "clean-build":
