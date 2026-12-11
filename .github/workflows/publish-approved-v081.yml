@@ -1,0 +1,57 @@
+name: Publish verified v0.8.1
+on:
+  push:
+    branches: [Dev-0.8.1]
+    paths: ['.github/workflows/publish-approved-v081.yml']
+permissions:
+  contents: read
+concurrency: publish-approved-v0.8.1
+jobs:
+  publish:
+    if: github.repository == 'EIDOSDATA/NU54VDK_Arduino_Core' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      SOURCE: 7edb1be153c7851c2addb13b4ae36deceb23749c
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 7edb1be153c7851c2addb13b4ae36deceb23749c
+          path: product
+          submodules: recursive
+          persist-credentials: false
+      - name: Verify the source tag and release assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse 'refs/tags/v0.8.1^{commit}')" = "$SOURCE"
+          test "$(git -C product rev-parse HEAD)" = "$SOURCE"
+          PYTHONPATH=tools/ci python3 -B - <<'PY'
+          import json, os
+          from pathlib import Path
+          import host_native_package as host
+          root = Path('product').resolve()
+          out = Path(os.environ['RUNNER_TEMP']) / 'verified'
+          record = json.loads(Path('00_Docs/04_검증 기록/evidence/v0.8.1-final-package.json').read_bytes())
+          assert record['source_revision'] == os.environ['SOURCE'] and record['support_versions'] == ['0.8.1']
+          pkg = host.load_package(root)
+          host.configure_private_package(pkg, '0.8.1', os.environ['SOURCE'])
+          built = pkg.build_package(root, out, '0.8.1', os.environ['SOURCE'])
+          manifest = pkg.validate_archive(built['archive'], expected_version='0.8.1', expected_commit=os.environ['SOURCE'])
+          assert manifest['board_revision'] == record['board_revision']
+          idx = pkg.generate_index(out, ['0.8.1'])
+          pkg.validate_index(idx, artifact_dir=out)
+          expected = record['assets_verified_against_second_build']
+          actual = {p.name: {'sha256': host.sha(p), 'size': p.stat().st_size} for p in out.iterdir()}
+          assert len(actual) == 7 and expected == actual
+          PY
+      - name: Publish the seven verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.8.1 "$RUNNER_TEMP"/verified/* --repo "$GITHUB_REPOSITORY" --verify-tag --latest --title 'NU54VDK Arduino Core v0.8.1' --notes-file '00_Docs/05_릴리스/v0.8.1/RELEASE_NOTES.md'
