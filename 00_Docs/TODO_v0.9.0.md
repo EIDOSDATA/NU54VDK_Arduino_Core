@@ -105,7 +105,7 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 이전 후보에서 Ozone 3.52a의 프로젝트 구문 오류 86이 발생했다. 생성기를 수정한 후보를 Mac에 새로 설치하고 **Open in Ozone**에서 별칭으로 Blink 보드를 골랐다. 프로젝트 편집·재플래싱 없이 중단점에서 확인한 PC는 `0xBE32`다. 실행을 재개한 뒤 LED0가 다시 점멸하는 것을 사용자가 육안으로 확인했고, GPIO 출력 전환 간격 중앙값은 250.515 ms였다. 장치 시험은 macOS·Nordic DK의 Ozone 도입 평가로 수행했다. 정식 공개는 별도 승인 대기다. [새 설치본 실기](<04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) · [보드별 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 
-공개 프리릴리스 `0.9.0-rc.2`는 `bd7805c0`에서 만들었다. Windows 11에서 Standard Blink를 빌드해 시험 DK에 한 번 업로드했다. RC2 기본 런처는 `_socket` 오류로 종료됐다. 디버거 Python 경로를 임시로 바꾸고 같은 ELF로 Ozone 3.50a 연결·하드웨어 중단점·재개를 확인했다. 재개 후 LED0 점멸은 사용자 육안 확인 대기다. Ubuntu는 같은 DK에서 현장 시험 대기다. [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) [새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md) · [공개 RC2의 macOS 설치](<04_검증 기록/evidence/m41-v090-rc2-public-install-macos.json>)
+공개 프리릴리스 `0.9.0-rc.2`는 `bd7805c0`에서 만들었다. Windows 11에서 Standard Blink를 빌드해 시험 DK에 한 번 업로드했다. RC2 기본 런처는 `_socket` 오류로 종료됐다. 디버거 Python 경로를 임시로 바꾸고 같은 ELF로 Ozone 3.50a 연결·하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했고 Ozone 종료도 확인했다. Ubuntu는 같은 DK에서 현장 시험 대기다. [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) [새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md) · [공개 RC2의 macOS 설치](<04_검증 기록/evidence/m41-v090-rc2-public-install-macos.json>)
 
 ## M39부터 정식 공개까지
 

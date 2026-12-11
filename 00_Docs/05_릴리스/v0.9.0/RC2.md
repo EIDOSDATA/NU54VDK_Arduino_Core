@@ -14,6 +14,6 @@ https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/
 | Boards Manager RC 인덱스 | `76f1c0a7ade673a382e7319b0ad75bac31493622930d1d26d9d180136b6c26da` |
 | 릴리스 매니페스트 | `0551c8d340947e0cfc23f69495ff650a15d2fa8140d26451c1064b466382ccc2` |
 
-같은 제품 소스의 정식 번호 후보로 macOS에서 Nordic DK의 하드웨어 중단점·재개·LED0 점멸을 확인했다. Windows 11의 RC2 기본 런처는 `_socket` 오류로 종료됐다. 디버거 Python 경로를 임시로 바꿔 Ozone 3.50a에서 Blink 중단점과 재개를 확인했다. 재개 후 LED0 점멸은 사용자 육안 확인 대기다. Ubuntu 실기는 대기 중이다. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) 두 DK를 연결해야 별칭 선택 창을 확인할 수 있다. [Windows 11 → Ubuntu 현장 인계](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.9.0/00_Docs/05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md) · [Mac 실기 기준선](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/8d021e7c5f683b72fd02078e15750cebe481f8b5)
+같은 제품 소스의 정식 번호 후보로 macOS에서 Nordic DK의 하드웨어 중단점·재개·LED0 점멸을 확인했다. Windows 11의 RC2 기본 런처는 `_socket` 오류로 종료됐다. 디버거 Python 경로를 임시로 바꿔 Ozone 3.50a에서 Blink 중단점과 재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 실기는 대기 중이다. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) 두 DK를 연결해야 별칭 선택 창을 확인할 수 있다. [Windows 11 → Ubuntu 현장 인계](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/Dev-0.9.0/00_Docs/05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md) · [Mac 실기 기준선](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/8d021e7c5f683b72fd02078e15750cebe481f8b5)
 
 공개 안정판은 0.8.1이다. 0.9.0 정식 릴리스는 실기 결과 보고 후 별도 승인으로 진행한다.

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "status": "HOLD",
+  "status": "PASS_WITH_LOCAL_WORKAROUND",
   "tested_on_kst": "2026-12-12",
   "platform": {
     "version": "0.9.0-rc.2",
@@ -110,12 +110,21 @@
     }
   },
   "led0_visual": {
-    "status": "PENDING",
+    "status": "PASS",
     "observer": "사용자",
-    "requested": true
+    "requested": true,
+    "reported_on_kst": "2026-12-12",
+    "observation": "사용자가 Ozone에서 중단점을 지우고 재개한 뒤 시험 DK의 LED0가 다시 점멸한다고 육안으로 확인했다."
   },
   "cleanup": {
-    "status": "PENDING",
-    "observation": "Ozone을 실행 중인 상태로 유지했다. LED0 육안 확인과 Ozone 종료 뒤 Ubuntu로 옮긴다."
+    "status": "PASS",
+    "observed_utc": "2026-12-11T20:42:43Z",
+    "observation": "사용자 답변 뒤 확인한 Windows에 Ozone과 세션 소유 프로세스가 없었고, 자동 생성 Ozone 임시 디렉터리도 정리됐다.",
+    "ozone_processes": 0,
+    "ozone_session_owner_processes": 0,
+    "temporary_ozone_projects": 0,
+    "debug_python_junction_restored": true,
+    "upload_receipt_sha256": "0763c1c3fd0a8830c5da2d01fb15b12ff07b373174f8e3f8fda54c1dec83f336",
+    "dk_ready_to_move_to_ubuntu": true
   }
 }
