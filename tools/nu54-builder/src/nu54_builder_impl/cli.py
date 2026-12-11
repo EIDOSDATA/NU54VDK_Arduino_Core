@@ -17,7 +17,7 @@ from .common import (
 from .environment import tool_environment
 from .host import resolve_toolchain_executable
 from .frontend import create_archive, preprocess, record_source
-from .upload import flash
+from .upload import flash, manage_board_aliases
 from .owned_process import finite_timeout
 
 
@@ -71,6 +71,9 @@ def create_parser() -> argparse.ArgumentParser:
     size_parser = subparsers.add_parser("size")
     add_common_arguments(size_parser)
 
+    aliases = subparsers.add_parser("board-aliases")
+    aliases.add_argument("--platform-root", required=True)
+
     flash_parser = subparsers.add_parser("flash")
     add_common_arguments(flash_parser)
     flash_parser.add_argument("--manifest", required=True)
@@ -86,6 +89,10 @@ def create_parser() -> argparse.ArgumentParser:
     flash_parser.add_argument("--timeout-seconds", type=finite_timeout, default=180)
     flash_parser.add_argument("--allow-jlink-backend", action="store_true")
     flash_parser.add_argument("--require-jlink-backend", action="store_true")
+    flash_parser.add_argument("--choose-dks", action="store_true", help="Select NU54VDK and Nordic DK boards for sequential upload")
+    flash_parser.add_argument("--port-address")
+    flash_parser.add_argument("--port-vid")
+    flash_parser.add_argument("--port-serial")
 
     clean_parser = subparsers.add_parser("clean-build")
     add_common_arguments(clean_parser)
@@ -145,7 +152,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     try:
         validate_passthrough(args.command, passthrough)
         if args.command in {"prepare", "link", "flash"} and (
-            args.profile == TFM_PROFILE or args.profile in SIGNED_UPDATE_PROFILES
+            args.profile in (TFM_PROFILE, "secure_ble_dfu") or args.profile in SIGNED_UPDATE_PROFILES
         ):
             # Installed recipes start with the dependency-free Arduino bootstrap Python.
             tools = tool_environment(canonical_path(args.platform_root))
@@ -173,6 +180,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
             verify_artifact(args)
         elif args.command == "size":
             print_size(args)
+        elif args.command == "board-aliases":
+            manage_board_aliases(canonical_path(args.platform_root))
         elif args.command == "flash":
             flash(args)
         elif args.command == "clean-build":

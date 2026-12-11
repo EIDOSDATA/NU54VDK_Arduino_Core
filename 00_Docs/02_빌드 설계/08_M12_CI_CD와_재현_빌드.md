@@ -48,7 +48,7 @@ Checkout은 submodule을 recursive로 받고 full history를 사용한다. Workf
 `contents: read`이며 같은 ref의 중복 실행은 취소한다.
 
 현재 M12 workflow에는 `main`과 과거 `0.5.0-RC2` push trigger가 남아 있다. RC2 브랜치는 정식
-승격 후 삭제했다. `Release-0.6.0`의 문서 커밋은 같은 브랜치의 exact SHA를 고정해 수동 실행한다. 문서 전용 변경은 classifier 근거가 있을 때
+승격 후 삭제했다. v0.6.0의 문서 검증을 재현할 때는 당시 배포 기록의 정확한 커밋을 고정해 수동 실행한다. 문서 전용 변경은 classifier 근거가 있을 때
 대표 target build를 생략할 수 있지만 문서·Host·계약·package 검사는 유지한다. NCS/toolchain
 설치 cache와 configuration/source compile cache는 서로 다른 key·경로로 관리한다.
 

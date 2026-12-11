@@ -1,0 +1,325 @@
+{
+  "schema_version": 1,
+  "version": "0.8.1",
+  "status": "PASS",
+  "verification": "Public Boards Manager native macOS clean install and two upgrades using the distributed Arduino IDE CLI",
+  "tag": "v0.8.1",
+  "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": {
+    "os": "macOS",
+    "version": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_ide_version": "2.3.11",
+    "arduino_cli": {
+      "Application": "arduino-cli",
+      "VersionString": "1.6.0",
+      "Commit": "50a0e80da",
+      "Status": "",
+      "Date": "2026-11-10T15:30:56Z"
+    },
+    "cli_sha256": "b12ae29cf0aeaa29c7698c667d604583a8078ca092fb860150ad9815ea1fcf62"
+  },
+  "release_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1",
+  "stable_index": {
+    "url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json",
+    "main_cutover_commit": "163fa4571a41df2438f2aea6634314a4d2a0d54d",
+    "versions": [
+      "0.8.1"
+    ],
+    "sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+    "bytes": 2982
+  },
+  "archive": {
+    "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.1/nucode-nu54dk-zephyr-0.8.1.zip",
+    "sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+    "bytes": 13257566
+  },
+  "test_isolation": {
+    "fresh_arduino_data_download_and_sketchbook_per_case": true,
+    "final_zip_downloaded_over_https_each_case": true,
+    "previous_zips_downloaded_from_archived_https_indexes": true,
+    "ncs_install_root": "/opt/nordic/ncs",
+    "sdk_download_inputs_reused": true,
+    "shared_user_sdk_ready_unchanged": true,
+    "hardware_writes_or_resets": 0,
+    "ide_gui_test": "NOT_RUN"
+  },
+  "retained_local_run": "v081-public/attempt-01",
+  "tests": [
+    {
+      "route": "clean",
+      "status": "PASS",
+      "start_utc": "2026-12-11T11:48:10.326104+00:00",
+      "finish_utc": "2026-12-11T11:54:39.983584+00:00",
+      "before_action": [
+        "0.8.1"
+      ],
+      "after_action": [
+        "0.8.1"
+      ],
+      "previous": null,
+      "previous_index": null,
+      "removed_previous_platform": null,
+      "user_sketch_preserved": true,
+      "core_action": [
+        "core",
+        "install",
+        "nucode:zephyr",
+        "--run-post-install"
+      ],
+      "final_index_arduino_cached_sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+      "downloaded_file_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+      "installed_files_verified_before_and_after_blink": 1003,
+      "discovered_examples": 205,
+      "sdk_verification": {
+        "platform_key": "macos-arm64",
+        "status": "ready",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "blink": {
+        "example": "NUCODE_NU54DK/Blink",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "compiled_from_installed_platform": true,
+        "product_identity": {
+          "package_version": "0.8.1",
+          "source_version": "0.8.1"
+        },
+        "manifest_sha256": "273646a20915a9e32cd783f694d36c230eda71228b781302539f06e6e07632b2",
+        "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "outputs": {
+          "elf": {
+            "file": "Blink.ino.elf",
+            "size": 2314808,
+            "sha256": "a1fbe09641ee667127313997ff7401ae7b9a90fd8fc563c43369472f3858f61a"
+          },
+          "hex": {
+            "file": "Blink.ino.hex",
+            "size": 230412,
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+          }
+        },
+        "bytes": {
+          "flash": 81868,
+          "ram": 29443
+        }
+      },
+      "retained_relative_to_run": {
+        "installed_platform": "clean/data/packages/nucode/hardware/zephyr/0.8.1",
+        "archive": "clean/downloads/packages/nucode-nu54dk-zephyr-0.8.1.zip",
+        "blink_outputs": "clean/blink",
+        "logs": "clean/logs"
+      },
+      "logs_sha256": {
+        "installed.log": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+        "available-after.log": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+        "compile-blink.log": "16590793f8d19f69481737de43711186cb0118320b4d21752bec8cf87ff08482",
+        "refresh-final.log": "fa7580f653544a74a3f136466a5b8a5c3e77d5b684d7ecfb6aa24ccf89f2e569",
+        "install-final.log": "c321eee722d185af241335745eaa284d87a412c0f3c3cfcc0f0f68b160fb9d87",
+        "versions.log": "1bda21610a1246244137dac0eef12bea0291358c806d7f67a7e9f724eff8ba53"
+      },
+      "raw_result_sha256": "22fbe27684c783cbf593b6a5e9ea533006219918c2733a9813583de3d6d73d10"
+    },
+    {
+      "route": "upgrade-070",
+      "status": "PASS",
+      "start_utc": "2026-12-11T11:47:36.624998+00:00",
+      "finish_utc": "2026-12-11T11:55:46.027687+00:00",
+      "before_action": [
+        "0.7.0",
+        "0.8.1"
+      ],
+      "after_action": [
+        "0.8.1"
+      ],
+      "previous": {
+        "source_revision": "4c2400979576fc0d864fef2aabf47bb389c68e2a",
+        "version": "0.7.0",
+        "verified_archive_files": 963,
+        "git_checkout_used_as_installation": false,
+        "sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7"
+      },
+      "previous_index": {
+        "version": "0.7.0",
+        "index_sha256": "bd68de1ac3fd4f47641fb2691061c27c2d5aa5166ba14557d0eabf1d362d1e2b",
+        "index_url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/6f49c0ff302631635b57b0df318a317cb4bc2b67/package_nucode_nu54dk_index.json",
+        "download_sha256": "d48846ff9540fac0438306594b0e4eae24b32fff04eb6251cf821ce232305cb7",
+        "archive_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.7.0/nucode-nu54dk-zephyr-0.7.0.zip"
+      },
+      "removed_previous_platform": true,
+      "user_sketch_preserved": true,
+      "core_action": [
+        "core",
+        "upgrade",
+        "nucode:zephyr",
+        "--run-post-install"
+      ],
+      "final_index_arduino_cached_sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+      "downloaded_file_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+      "installed_files_verified_before_and_after_blink": 1003,
+      "discovered_examples": 205,
+      "sdk_verification": {
+        "platform_key": "macos-arm64",
+        "status": "ready",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "blink": {
+        "example": "NUCODE_NU54DK/Blink",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "compiled_from_installed_platform": true,
+        "product_identity": {
+          "package_version": "0.8.1",
+          "source_version": "0.8.1"
+        },
+        "manifest_sha256": "18285595dce21712293931ee6688caa9a8206504777f66063f99329bdbb50f7f",
+        "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "outputs": {
+          "elf": {
+            "file": "Blink.ino.elf",
+            "size": 2315552,
+            "sha256": "b2c3c9f14a0e2c66a846bb195469dc5fa1ea74bb0e51d074bc7e48623be48efb"
+          },
+          "hex": {
+            "file": "Blink.ino.hex",
+            "size": 230412,
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+          }
+        },
+        "bytes": {
+          "flash": 81868,
+          "ram": 29443
+        }
+      },
+      "retained_relative_to_run": {
+        "installed_platform": "upgrade-070/data/packages/nucode/hardware/zephyr/0.8.1",
+        "archive": "upgrade-070/downloads/packages/nucode-nu54dk-zephyr-0.8.1.zip",
+        "blink_outputs": "upgrade-070/blink",
+        "logs": "upgrade-070/logs"
+      },
+      "logs_sha256": {
+        "installed.log": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+        "available-after.log": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+        "compile-blink.log": "76ff80462f4cfde4f820e7c62f04cc343d1080a77ac3a782c4c908920011ef1d",
+        "refresh-final.log": "fa7580f653544a74a3f136466a5b8a5c3e77d5b684d7ecfb6aa24ccf89f2e569",
+        "install-final.log": "25b1ac6012c8a709d1a5d680799ece8c7379c0946d2abafaa5259d77181994f0",
+        "versions.log": "a26f78677d72ab402ffa4cf8a245bf3d14437e5b43a71c7ec362cd34bbbc7e4f",
+        "install-old.log": "cedf1aaa51ffea5935269bcf635605099edb51d4004cb73ff9c676eba4f8f3d3",
+        "read-index-archived.log": "d1f254034859040b470cc779d325968996ab0fa66104920e89d39c9723518db1"
+      },
+      "raw_result_sha256": "43eed5633aef31ae5ca7479e37aa58efd102f6b32257ca2aa01efe6387e70331"
+    },
+    {
+      "route": "upgrade-080",
+      "status": "PASS",
+      "start_utc": "2026-12-11T11:47:54.289010+00:00",
+      "finish_utc": "2026-12-11T11:56:51.298974+00:00",
+      "before_action": [
+        "0.8.0",
+        "0.8.1"
+      ],
+      "after_action": [
+        "0.8.1"
+      ],
+      "previous": {
+        "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+        "version": "0.8.0",
+        "verified_archive_files": 999,
+        "git_checkout_used_as_installation": false,
+        "sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9"
+      },
+      "previous_index": {
+        "version": "0.8.0",
+        "index_sha256": "f9c4d963ed8f9b45276d9ef53c79c2ef3abf7a739eb55ad2581d0a53cf838a31",
+        "index_url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/74662915b1725dfd83c5ea2a77001799046db515/package_nucode_nu54dk_index.json",
+        "download_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+        "archive_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.0/nucode-nu54dk-zephyr-0.8.0.zip"
+      },
+      "removed_previous_platform": true,
+      "user_sketch_preserved": true,
+      "core_action": [
+        "core",
+        "upgrade",
+        "nucode:zephyr",
+        "--run-post-install"
+      ],
+      "final_index_arduino_cached_sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+      "downloaded_file_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+      "installed_files_verified_before_and_after_blink": 1003,
+      "discovered_examples": 205,
+      "sdk_verification": {
+        "platform_key": "macos-arm64",
+        "status": "ready",
+        "ncs_version": "v3.4.2",
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "toolchain_bundle_id": "fa36dcc52a",
+        "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+      },
+      "blink": {
+        "example": "NUCODE_NU54DK/Blink",
+        "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,upload_probe=dk_jlink",
+        "compiled_from_installed_platform": true,
+        "product_identity": {
+          "package_version": "0.8.1",
+          "source_version": "0.8.1"
+        },
+        "manifest_sha256": "fc3a48b52ea3fdc2ce15901468a8eb4b3f812bdf8750bffc3e4b174a3a6ed587",
+        "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "outputs": {
+          "elf": {
+            "file": "Blink.ino.elf",
+            "size": 2315552,
+            "sha256": "1b4ef3b593e2932916dfcab99b5e3a9bb0087b9133c0b656a2dc1f8e5a16d072"
+          },
+          "hex": {
+            "file": "Blink.ino.hex",
+            "size": 230412,
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+          }
+        },
+        "bytes": {
+          "flash": 81868,
+          "ram": 29443
+        }
+      },
+      "retained_relative_to_run": {
+        "installed_platform": "upgrade-080/data/packages/nucode/hardware/zephyr/0.8.1",
+        "archive": "upgrade-080/downloads/packages/nucode-nu54dk-zephyr-0.8.1.zip",
+        "blink_outputs": "upgrade-080/blink",
+        "logs": "upgrade-080/logs"
+      },
+      "logs_sha256": {
+        "installed.log": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+        "available-after.log": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+        "compile-blink.log": "aa750a505e175e52ddcf19d0f3e7a7f5995968f27019dd76db019f3cb79839d2",
+        "refresh-final.log": "fa7580f653544a74a3f136466a5b8a5c3e77d5b684d7ecfb6aa24ccf89f2e569",
+        "install-final.log": "6bde330c57948c37eb2e855bb606b4d9c6106293002f03bd7ebaff0b536d8e60",
+        "versions.log": "10fd6df2287cf2913ddcf3c634f01bd1666e644fa9bd6bf219c26ca2837a54d2",
+        "install-old.log": "5a40d6e2c54cf541a02d284fb8b2a678d5724c50328a0ce5fec31848a374523c",
+        "read-index-archived.log": "e1984dbfdd539802d65e4301576272e3099e3ed850f6446a55d14ae0e197f634"
+      },
+      "raw_result_sha256": "f71784c3f195b76f426feb7afeebb5590a070669430d94b6a484f73baff13378"
+    }
+  ],
+  "first_attempts_or_retries": [],
+  "summary": {
+    "install_routes_passed": 3,
+    "common_blink_hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+  },
+  "public_cdn_transition": {
+    "previous_index_sha256_observed_after_push": "f9c4d963ed8f9b45276d9ef53c79c2ef3abf7a739eb55ad2581d0a53cf838a31",
+    "observed_response_date_utc": "2026-12-11T11:50:37Z",
+    "cache_control": "max-age=300",
+    "first_download_started_after_verified_production_index": true,
+    "cache_busting_used": false
+  }
+}

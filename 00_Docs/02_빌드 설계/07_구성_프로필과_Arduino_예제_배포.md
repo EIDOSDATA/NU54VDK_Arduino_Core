@@ -1,8 +1,8 @@
 # 구성 프로필과 Arduino 예제 배포 — 정식 지원과 개발 경로
 
-정식 v0.8.0은 예제 205개와 Feature set 16개를 제공한다. 기본값은 **Standard peripherals**다. **File → Examples → NUCODE NU54VDK**에서 Blink를 열고 다른 예제는 예제별 Feature set과 준비물을 확인한다. [설치와 보드 선택](../05_릴리스/v0.8.0/README.md) · [예제 목록](../../libraries/EXAMPLES.md) · [보드별 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)
+0.8.1의 기본 Feature set은 **Standard peripherals**다. **File → Examples → NUCODE NU54VDK**에서 Blink를 열고, 다른 예제는 스케치 머리말에서 필요한 Feature set과 장비를 확인한다. [현재 설치와 보드 선택](../../README.md#빠른-시작)
 
-이전 정식 v0.7.0의 라이브러리 24개와 예제 204개는 당시 소스에 고정되어 있다. [v0.7.0 예제 목록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/libraries/EXAMPLES.md)
+0.8.1은 예제 205개와 Feature set 16개를 제공한다. [0.8.1 예제 목록](../../libraries/EXAMPLES.md) · [보드 선택과 시험 범위](../05_릴리스/v0.8.1/README.md)
 
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는

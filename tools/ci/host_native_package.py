@@ -18,10 +18,13 @@ ROOT = Path(__file__).resolve().parents[2]
 FINAL_VERSION = '0.6.0'
 NEXT_RC = '0.8.0-rc.1'
 V080_FINAL = '0.8.0'
+V081_RC = '0.8.1-rc.1'
+V081_FINAL = '0.8.1'
+V081_RELEASE_SOURCE = '7edb1be153c7851c2addb13b4ae36deceb23749c'
 V080_RELEASE_SOURCE = '6b86f242e8bf54d7641d8fdaee75775c1732502f'
 V080_CANDIDATES = (NEXT_RC, V080_FINAL)
-PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL)
-PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES)
+PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL, V081_FINAL)
+PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES, V081_RC, V081_FINAL)
 
 
 def load_package(root: Path = ROOT):
@@ -38,6 +41,8 @@ def configure_private_package(package, version: str, source: str) -> None:
         raise ValueError('비공개 검증에 사용할 수 없는 package version입니다: ' + version)
     if version == V080_FINAL and source != V080_RELEASE_SOURCE:
         raise ValueError('v0.8.0 패키지는 검증한 RC1 소스 커밋만 사용할 수 있습니다.')
+    if version == V081_FINAL and source != V081_RELEASE_SOURCE:
+        raise ValueError('v0.8.1 패키지는 검증한 RC1 소스 커밋만 사용할 수 있습니다.')
     if version in PRIVATE_STABLE_VERSIONS:
         package.configure_unpublished_stable(version, source)
     else:
@@ -125,6 +130,10 @@ def build(root: Path, source: str, output: Path, version: str) -> dict:
         raise ValueError('native archive 또는 sidecar의 독립 재생성 byte가 다릅니다.')
     manifest = package.validate_archive(first['archive'], expected_version=version, expected_commit=source)
     index = package.generate_index(output / 'package', [version])
+    if version == V081_FINAL:
+        repeated_index = package.generate_index(output / 'repeated', [version])
+        if sha(index) != sha(repeated_index):
+            raise ValueError('Boards Manager 인덱스의 독립 생성 SHA-256이 다릅니다.')
     package.validate_index(index, artifact_dir=output / 'package')
     record = {'schema_version': 1, 'kind': 'HOST_NATIVE_PRIVATE_PACKAGE_PRODUCER', 'source_revision': source,
         'version': version, 'board_revision': manifest['board_revision'], 'reproducible_bytes': True,
@@ -134,7 +143,8 @@ def build(root: Path, source: str, output: Path, version: str) -> dict:
         'platform_prerequisites_sha256': manifest['platform_prerequisites_sha256'],
         'bootstrap_pins_sha256': manifest['bootstrap_pins_sha256'],
         'runtime_payload_sha256': manifest['runtime_payload_sha256'], 'toolchain_bundle_ids': manifest['toolchain_bundle_ids'],
-        'bootstrap_tools': bootstrap_tools, 'bootstrap_tools_publication': 'UNPUBLISHED_PRIVATE_CI_ONLY',
+        'bootstrap_tools': bootstrap_tools, 'bootstrap_tools_publication': json.loads(
+            (root / package.implementation.inputs.native.BOOTSTRAP_PATH).read_bytes())['runtime']['distribution_status'],
         'public_release_or_tag_created': False, 'user_physical_OS_gate': 'NOT_RUN',
         'observed_utc': datetime.now(timezone.utc).isoformat()}
     (output / 'producer.json').write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

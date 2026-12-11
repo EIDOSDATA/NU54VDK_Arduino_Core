@@ -48,6 +48,20 @@ class NativePackageTests(unittest.TestCase):
         with self.assertRaises(PACKAGE.PackageError):
             PACKAGE.version_sort_key('0.6.0-host.2')
 
+    def test_final_patch_uses_validated_source_and_its_stable_version(self):
+        """! @brief 0.8.1 정식 후보는 검증한 소스에서 해당 stable 버전만 추가합니다. """
+        spec = importlib.util.spec_from_file_location('native_test_producer', ROOT / 'tools/ci/host_native_package.py')
+        producer = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(producer)
+        package = producer.load_package()
+        with self.assertRaises(ValueError):
+            producer.configure_private_package(package, '0.8.1', '0' * 40)
+        self.assertNotIn('0.8.1', package.PACKAGE_VERSIONS)
+        producer.configure_private_package(package, '0.8.1', producer.V081_RELEASE_SOURCE)
+        self.assertEqual(package.release_channel('0.8.1'), 'stable')
+        self.assertNotIn('0.7.0', package.PACKAGE_VERSIONS)
+        self.assertNotIn('0.8.0', package.PACKAGE_VERSIONS)
+
     def test_sdk_transition_candidate_requires_matching_lock_and_platform_pins(self):
         """! @brief v0.7.0과 v0.8.0 후보의 고정 SDK와 세 Host bundle을 검사합니다."""
         version = '0.7.0-rc.1'
@@ -55,6 +69,7 @@ class NativePackageTests(unittest.TestCase):
         self.assertEqual(N.sdk_identity(version)['ncs_version'], 'v3.4.2')
         self.assertEqual(N.sdk_identity('0.8.0-rc.1'), N.sdk_identity(version))
         self.assertEqual(N.platform_pins_path('0.8.0-rc.1'), N.TRANSITION_PINS_PATH)
+        self.assertEqual(N.platform_pins_path('0.8.1-rc.1'), N.TRANSITION_PINS_PATH)
         files = {name: (ROOT / name).read_bytes() for name in N.TRANSITION_PACKAGE_FILES}
         pins = N.load_platform_pins((ROOT / N.platform_pins_path(version)).read_bytes(), version)
         self.assertEqual(N.transition_lock_sha256(files, pins),

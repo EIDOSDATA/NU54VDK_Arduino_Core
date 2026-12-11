@@ -318,6 +318,178 @@ class M8FlashContractTests(unittest.TestCase):
         flash_process.assert_called_once()
         self.assertEqual(flash_process.call_args.kwargs["probe_id"], serial)
 
+    def test_dk_selection_propagates_exact_serial_to_guarded_runner(self) -> None:
+        upload = MODULE.implementation.upload
+        serial_a, serial_b = "123456789", "123456790"
+        self.args.require_jlink_backend = True
+        tools = {"toolchain_root": self.root / "sdk", "ncs_root": self.root,
+                 "west": self.root / "west", "zephyr_base": self.root / "zephyr"}
+
+        def device(serial, port):
+            return {"devkit": {"boardVersion": "PCA10156"}, "traits": {"usb": True, "devkit": True},
+                    "serialNumber": serial, "usb": {"serialNumber": serial, "device": {"descriptor": {"idVendor": 4966}}},
+                    "serialPorts": [{"comName": port}]}
+
+        a, b = device(serial_a, "COM3"), device(serial_b, "COM9")
+        for devices, probes, address, expected in [
+            ([a], [serial_a], "", serial_a), ([a, b], [serial_a, serial_b], "COM9", serial_b),
+            ([a, b], [serial_a, serial_b], "", None), ([a], [serial_a], "COM9", None),
+        ]:
+            self.args.port_address = address
+            self.args.port_serial = serial_b if address else None
+            with (
+                self.subTest(address=address, expected=expected),
+                mock.patch.dict(os.environ, {"NUCODE_PROBE_UID": ""}),
+                mock.patch.object(upload, "tool_environment", return_value=tools),
+                mock.patch.object(upload, "flash_environment", return_value={}),
+                mock.patch.object(upload, "load_context", return_value=self.manifest["context"]),
+                mock.patch.object(upload, "validate_flash_tool_identity"),
+                mock.patch.object(upload, "inspect_packaged_flash", return_value=probes),
+                mock.patch.object(upload, "read_dk_inventory", return_value=devices),
+                mock.patch.object(upload, "probe_lock"),
+                mock.patch.object(upload, "run_flash_process") as worker,
+            ):
+                if expected is None:
+                    with self.assertRaises(MODULE.AdapterError):
+                        upload.flash(self.args)
+                    worker.assert_not_called()
+                else:
+                    upload.flash(self.args)
+                    kwargs = worker.call_args.kwargs
+                    self.assertEqual(kwargs["probe_id"], expected)
+                    self.assertEqual(kwargs["environment"]["NUCODE_SELECTED_PROBE_SHA256"],
+                                     upload.probe_id_sha256(expected))
+                    self.assertEqual(kwargs["environment"]["NUCODE_REQUIRE_JLINK_BACKEND"], "1")
+                    command = worker.call_args.args[0]
+                    self.assertEqual(command[command.index("--dev-id") + 1], expected)
+
+    def test_shared_secure_dfu_dispatches_to_sdk_with_mixed_menu(self):
+        cli = MODULE.implementation.cli
+        argv = ["flash", "--platform-root", str(self.platform), "--build-path", str(self.build),
+                "--sketch-root", str(self.root), "--project-name", "Blink.ino", "--fqbn", self.args.fqbn,
+                "--profile", "secure_ble_dfu", "--manifest", str(self.manifest_path), "--runner", "pyocd",
+                "--choose-dks", "--require-jlink-backend"]
+        sdk = self.root / "sdk-python"
+        sdk.touch()
+        with (mock.patch.object(cli, "tool_environment", return_value={"toolchain_root": self.root, "environment": {}}),
+              mock.patch.object(cli, "resolve_toolchain_executable", return_value=sdk),
+              mock.patch.object(cli.subprocess, "run") as launch, mock.patch.object(cli, "flash") as worker):
+            launch.return_value.returncode = 0
+            self.assertEqual(cli.main(argv), 0)
+            self.assertEqual(launch.call_args.args[0][0], str(sdk))
+            self.assertEqual(launch.call_args.args[0][-len(argv):], argv)
+            worker.assert_not_called()
+
+    def test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure(self) -> None:
+        import contextlib
+        import io
+
+        upload = MODULE.implementation.upload
+        self.args.require_jlink_backend = self.args.choose_dks = True
+        serials = ["123456781", "123456782", "123456783"]
+        devices = [{"devkit": {"boardVersion": "PCA10156"}, "traits": {"usb": True, "devkit": True},
+                    "serialNumber": s, "usb": {"serialNumber": s, "device": {"descriptor": {"idVendor": 4966}}}}
+                   for s in serials]
+        tools = {"toolchain_root": self.root / "sdk", "ncs_root": self.root,
+                 "west": self.root / "west", "zephyr_base": self.root / "zephyr"}
+        cmsis_uid = "5415" + "a" * 28
+        mixed = [serials[0], cmsis_uid]
+        for mode, called in [("success", serials), ("mixed", mixed), ("cmsis_only", [cmsis_uid]),
+                             ("one", serials[1:2]), ("cancel", []), ("pinned", []),
+                             ("failure", serials[:2]), ("missing_before_first", []), ("missing_midway", serials[:1]),
+                             ("retry_all", [*serials[:2], *serials[1:]]),
+                             ("retry_subset", [*serials[:2], serials[2]]),
+                             ("retry_again", [*serials[:2], serials[1], serials[2], serials[2]]),
+                             ("retry_invalid", serials[:2]), ("replaced", serials[:2]),
+                             ("retry_mixed", [cmsis_uid, serials[0], serials[0]])]:
+            menu_choice = {"one": serials[1:2], "cancel": [], "mixed": mixed}.get(mode, serials)
+            if mode == "retry_mixed":
+                menu_choice = [cmsis_uid, serials[0]]
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with self.subTest(mode=mode), contextlib.ExitStack() as stack:
+                def patch(name, **kwargs):
+                    return stack.enter_context(mock.patch.object(upload, name, **kwargs))
+
+                stack.enter_context(mock.patch.dict(os.environ, {"NUCODE_PROBE_UID": serials[0] if mode == "pinned" else ""}))
+                stack.enter_context(contextlib.redirect_stdout(stdout))
+                stack.enter_context(contextlib.redirect_stderr(stderr))
+                patch("tool_environment", return_value=tools)
+                patch("flash_environment", return_value={})
+                patch("load_context", return_value=self.manifest["context"])
+                patch("validate_flash_tool_identity")
+                attached = serials
+                nordic_devices = devices
+                dap_boards = []
+                if mode in ("mixed", "cmsis_only", "retry_mixed"):
+                    attached = mixed if mode == "retry_mixed" else called
+                    nordic_devices = devices[:1] if mode != "cmsis_only" else []
+                    dap_boards = [{"identity": cmsis_uid, "ports": ["COM12"], "uart": "COM12"}]
+                patch("inspect_packaged_flash", return_value=attached)
+                patch("read_nu54vdks", return_value=dap_boards)
+                device_list = patch("read_dk_inventory", return_value=nordic_devices)
+                if mode == "missing_before_first":
+                    device_list.side_effect = [devices, devices[:1]]
+                if mode == "missing_midway":
+                    device_list.side_effect = [devices, devices, devices, devices[:1]]
+                choices = {
+                    "retry_all": [serials[1:]], "retry_subset": [serials[2:]],
+                    "retry_again": [serials[1:], serials[2:]], "retry_invalid": [serials[:1]],
+                    "retry_mixed": [serials[:1]], "replaced": [serials[1:], []],
+                }.get(mode, [[]])
+                picker = stack.enter_context(mock.patch.object(upload.dk_picker, "show_dk_picker",
+                                                              side_effect=[menu_choice, *choices]))
+                if mode == "replaced":
+                    # A different physical board takes over B's USB port after B fails.
+                    from copy import deepcopy
+                    changed = deepcopy(devices)
+                    changed[1]["serialNumber"] = changed[1]["usb"]["serialNumber"] = "123456784"
+                    for dev in [devices[1], changed[1]]:
+                        dev["serialPorts"] = [{"vcom": 1, "comName": "COM7"}]
+                    device_list.side_effect = [devices] * 4 + [changed]
+                    upload.inspect_packaged_flash.side_effect = [attached] * 4 + [[serials[0], "123456784", serials[2]]]
+
+                manifest = patch("validate_flash_manifest", wraps=upload.validate_flash_manifest)
+                locks = patch("probe_lock")
+                worker = patch("run_flash_process")
+                if mode == "failure" or mode.startswith("retry_") or mode == "replaced":
+                    error = MODULE.ChildCommandError("simulated write failure", 17)
+                    worker.side_effect = [None, error, None, error, None] if mode == "retry_again" else [None, error, None, None]
+                if mode in ("success", "one", "mixed", "cmsis_only", "retry_all", "retry_again", "retry_mixed"):
+                    upload.flash(self.args)
+                else:
+                    with self.assertRaises(MODULE.AdapterError) as raised:
+                        upload.flash(self.args)
+                    if mode == "failure":
+                        self.assertEqual(raised.exception.return_code, 17)
+                        self.assertIn("미시도 1대", stderr.getvalue())
+                    if mode == "retry_subset":
+                        self.assertIn("E_UPLOAD_PARTIAL", str(raised.exception))
+                    if mode == "retry_invalid":
+                        self.assertIn("E_PROBE_BACKEND", str(raised.exception))
+                retries = [call for call in picker.call_args_list if "retry_status" in call.kwargs]
+                if mode.startswith("retry_") or mode == "replaced":
+                    expected = {serials[1]: "실패", serials[2]: "미시도"}
+                    if mode == "retry_mixed":
+                        expected = {serials[0]: "실패"}
+                    self.assertEqual(retries[0].kwargs["retry_status"], expected)
+                    self.assertEqual([board.identity for board in retries[0].args[0]], list(expected))
+                    if mode == "retry_again":
+                        self.assertEqual(retries[1].kwargs["retry_status"], {serials[2]: "실패"})
+                manifest.assert_called_once()
+                self.assertEqual([call.kwargs["probe_id"] for call in worker.call_args_list], called)
+                self.assertEqual([call.args[0] for call in locks.call_args_list][:len(called)], called)
+                for entry in worker.call_args_list:
+                    kwargs = entry.kwargs
+                    expected_jlink = "0" if kwargs["probe_id"] == cmsis_uid else "1"
+                    for key in ("NUCODE_REQUIRE_JLINK_BACKEND", "NUCODE_ALLOW_JLINK_BACKEND"):
+                        self.assertEqual(kwargs["environment"][key], expected_jlink)
+                    self.assertTrue(kwargs["hex_path"].samefile(self.exported_hex))
+                    self.assertEqual(kwargs["hex_sha256"], self.manifest["artifacts"]["hex"]["sha256"])
+                    self.assertEqual(kwargs["environment"]["NUCODE_SELECTED_PROBE_SHA256"], upload.probe_id_sha256(kwargs["probe_id"]))
+                    command = entry.args[0]
+                    self.assertEqual(command[command.index("--dev-id") + 1], kwargs["probe_id"])
+                    self.assertIn("--no-rebuild", command)
+
     def test_rejects_destructive_runner_metadata(self) -> None:
         """! @brief runners.yaml에 숨은 erase/recover option도 일반 upload에서 거부합니다. """
 

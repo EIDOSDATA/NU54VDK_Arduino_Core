@@ -1,12 +1,14 @@
 # NU54VDK Arduino Core v0.8.0
 
-NCS 3.4.2와 Zephyr 4.4.2를 사용하는 NU54VDK·Nordic nRF54L15 DK용 정식 보드 패키지입니다. 보드 식별자는 `nucode:zephyr:nu54dk`, 기본 Feature set은 **Standard peripherals**입니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.0) · [공개 자산 검증 기록](<../../04_검증 기록/evidence/m37-v0.8.0-publication.json>)
+0.8.0의 지원은 종료됐습니다. 아래는 NCS 3.4.2·Zephyr 4.4.2 기반 0.8.0을 배포할 당시의 기록입니다. [현재 지원 버전과 설치 안내](../README.md)
+
+0.8.0은 NU54VDK와 Nordic nRF54L15 DK를 지원했습니다. 보드 식별자는 `nucode:zephyr:nu54dk`, 기본 Feature set은 **Standard peripherals**입니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.0) · [공개 자산 검증 기록](<../../04_검증 기록/evidence/m37-v0.8.0-publication.json>)
 
 ## 설치와 갱신
 
-처음 설치할 때는 Arduino IDE 2에 stable 인덱스를 등록합니다. v0.7.0에서 같은 인덱스를 사용 중이면 Boards Manager에서 **NUCODE NU54VDK Zephyr Boards**를 찾아 **Update**를 누르세요. 설치 후 카드에 표시된 버전은 **0.8.0**입니다. 기존 스케치로 시작할 때는 사용하던 보드, Feature set과 업로드 프로브를 선택합니다. [인덱스 주소와 첫 업로드](../../../README.md#빠른-시작)
+공개 당시에는 stable 인덱스에서 **NUCODE NU54VDK Zephyr Boards** 카드를 선택해 신규 설치하거나 v0.7.0에서 갱신했습니다. 갱신 후 카드에는 **0.8.0 installed**가 표시됐습니다.
 
-CLI에서 같은 stable 인덱스를 추가한 환경은 다음 명령으로 설치 버전을 지정하고 확인할 수 있습니다.
+당시 CLI 시험을 재현하려면 [0.8.0 공개 당시 인덱스](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/74662915b1725dfd83c5ea2a77001799046db515/package_nucode_nu54dk_index.json)를 추가한 격리 환경에서 다음 명령을 사용합니다.
 
 ```sh
 arduino-cli core update-index

@@ -4,6 +4,694 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-published-stable-install",
+      "date": "2026-12-11",
+      "reviewed_parent": "b82f5c5582737ca2ca2e00b469344b37cd56e8d1",
+      "scope": "공개 0.8.1 태그와 자산, 단일 버전 stable 인덱스, Boards Manager에서의 신규 설치와 구버전 2종 갱신을 릴리스 안내와 검증 목차에 반영했다.",
+      "checks": {
+        "markdown_files": 586,
+        "local_references": 6449,
+        "heading_or_anchor_references": 248,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "full_package_tests": 21,
+        "release_assets": 7,
+        "public_ide_new_installs": 1,
+        "public_cli_install_and_upgrade_cases": 3,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "0dec8af255dc7e282ef62241e948123ccee78f3fa607eb555bfe957edd8dbb54",
+          "bytes_utf8_lf": 53318
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "ae34cc3eeec7de18d18b9798969de0ac15e8574aa89d164e5458e81a8192dfbc",
+          "bytes_utf8_lf": 14948
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "3daf86e8fc182271203998f84373653982eaf96ec9be21427e52e6b2c9f8424b",
+          "bytes_utf8_lf": 58839
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "ae4e34b7ffe0bb26885532bded62f4df32ae2876b741656eaf3e8dd2dadda3d5",
+          "bytes_utf8_lf": 2550
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/README.md",
+          "sha256_utf8_lf": "ce4ba34d5fe034823d9b4f0fe563c0beac161647bfd1a8d23c2c8a0d308d8b05",
+          "bytes_utf8_lf": 5429
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RELEASE_NOTES.md",
+          "sha256_utf8_lf": "6999853187465cb49c006d678c0e2d56322604c4e8f408ab3c29175c6fbaa03c",
+          "bytes_utf8_lf": 2723
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "bc9f3f0411c38f07ea555e6191ecd0e17bbff054be56c4e794a9cd51937557a6",
+          "bytes_utf8_lf": 8908
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "f0f709a33828d30904dcd977d5a220b54e68c6eb938dc47fccb42b63c797e90e",
+          "bytes_utf8_lf": 10783
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "1480dab7729e519a4aee1bd3cdef095685f20bd4a7b764df1960ef6457cd6032",
+          "bytes_utf8_lf": 19034
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "915d53de4e1c230afe02856ec1cae245c79872e40a6c4a8c0732b7172226b6ab",
+          "bytes_utf8_lf": 6884
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "821d06b314e0deaffd6c19a12c73777faeded1f21b39c108b2bf961438e39c40",
+          "bytes_utf8_lf": 4657
+        }
+      ]
+    },
+    {
+      "id": "v081-single-version-support",
+      "date": "2026-12-11",
+      "reviewed_parent": "ba3d8f3f09791bd714808323f71ebf377b0194a2",
+      "scope": "0.8.1 단독 지원, 과거 설치본에서의 이전, 지원 종료 브랜치의 이력 복원, 정식 번호 후보의 자산 재현 및 설치 경로를 정리했다.",
+      "checks": {
+        "markdown_files": 585,
+        "local_references": 6441,
+        "heading_or_anchor_references": 248,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "package_identity_tests": 27
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "fa834ead26772a3e4a4042e2024a1f728224311588efaddd94e013b5811d2f92",
+          "bytes_utf8_lf": 23464
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "4e59fbacd06e38288333cfb841b065c6ddbab7838f679a94cb2be88c0fa9ec06",
+          "bytes_utf8_lf": 53289
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "9b6fc8de60b5c3e9351ae0f511720486e004ff33f45c491085ddd9e528fa7a06",
+          "bytes_utf8_lf": 71055
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/03_Arduino_CLI_통합.md",
+          "sha256_utf8_lf": "5ac95defc0d7235c58a96ffce585a2680c75b000550eab2f54bcf36b132ccf79",
+          "bytes_utf8_lf": 14868
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "d26b854a2a2e57ed1314f71388aa58f044257c12dabc09276f368be36b8e3ab7",
+          "bytes_utf8_lf": 14929
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "05ff020ebf9d78f1388c4ef702e53a48709e06f21df8a2e0d9429787aec5fc0c",
+          "bytes_utf8_lf": 27365
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/08_M12_CI_CD와_재현_빌드.md",
+          "sha256_utf8_lf": "aefc98ba79f42c21886e165ad2034c3e6390ab1e942c30eb24c31f90c9cf4d1a",
+          "bytes_utf8_lf": 26857
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "c45c156b42e38ffd710709dba946c25421e132005d84580af881cca9476cb4f7",
+          "bytes_utf8_lf": 58250
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "c0b634dc0563c48ded676ccd89253af319204ff54c0534ca8be1889ff6833bc5",
+          "bytes_utf8_lf": 2497
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/MIGRATION.md",
+          "sha256_utf8_lf": "16a36c22489c2d4f866fdab039afc706c562f6b5a48827e890c42e2825c8ae32",
+          "bytes_utf8_lf": 3165
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/README.md",
+          "sha256_utf8_lf": "ce01cf1dae8ac4245e4c7ab8decee967a2e51f61121ed6904de77dcf1a94cf93",
+          "bytes_utf8_lf": 1478
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/README.md",
+          "sha256_utf8_lf": "002a7ff6e1bcfff118b1f7617de0ad8696dae35fc7354666fa32f1742f83160f",
+          "bytes_utf8_lf": 4333
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RC1.md",
+          "sha256_utf8_lf": "db3b328a58bc6f9f181d7371872e5fc6096d01bddebf681854c23e807b405455",
+          "bytes_utf8_lf": 4844
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/README.md",
+          "sha256_utf8_lf": "da47f3804562c9c347d69fd688c247ac5e0f8a66ec07deeb61670524b429a849",
+          "bytes_utf8_lf": 4863
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "8035f428ccc7d44b13ae90ab8e9a82486ccb7309aad209418c5f7bab95ca1e51",
+          "bytes_utf8_lf": 8654
+        },
+        {
+          "path": "00_Docs/M33_HANDOFF.md",
+          "sha256_utf8_lf": "73a018b7bebf61923edc347177ba4f05653b401c27f5a5ad3a59327cdd0b93ae",
+          "bytes_utf8_lf": 9469
+        },
+        {
+          "path": "00_Docs/MAC_HANDOFF.md",
+          "sha256_utf8_lf": "2ea98e67b0c50c63109a666e40f0a0560da51019550262a9f8cef0fb75c2bc92",
+          "bytes_utf8_lf": 16408
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "0e7e74c4eaedf89d1909d25cc3c7021ab4804b0d55e6853fac2860b2754fff9c",
+          "bytes_utf8_lf": 10720
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "582695f4fa69179eacde06119e1b6a8aa8bf6dc8cfd32c8b24d96c285d84df14",
+          "bytes_utf8_lf": 6293
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "6bdfad12a1b1505a79958ea927cd06d727bd5f15cde175028f6212d548f4ca32",
+          "bytes_utf8_lf": 19108
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "9bed46d888c5731770ffd89734c536c8a767cdcb306929939b89a579780d7bd9",
+          "bytes_utf8_lf": 6857
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "69331b13ab17835d97695e6d9ee72799df039397df53696d0626549d17ced9e5",
+          "bytes_utf8_lf": 4644
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "0d1719b2bf0f28b4dd9c4fed3e86e47383ec1ba8e04434593b60958e815e1b18",
+          "bytes_utf8_lf": 9725
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "a557d7cbda6b3123b900637b061f51b89ea4f166d3346f824ba0143ede183197",
+          "bytes_utf8_lf": 92092
+        },
+        {
+          "path": "tools/peripheral/README.md",
+          "sha256_utf8_lf": "ac63c4ad03bd5fa20df530b61cf2fd294f5e1e1fe9025892b2bff499e0c09cea",
+          "bytes_utf8_lf": 5312
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "2cf613c6ab81ade119478551361cf59e1faf6aea94fa1623b658d0b8baab5fa2",
+          "bytes_utf8_lf": 4728
+        }
+      ]
+    },
+    {
+      "id": "v081-only-support-policy-main",
+      "date": "2026-12-11",
+      "reviewed_parent": "0857c31c77ef0cac729c6f23b228f159c50692b8",
+      "scope": "지원 대상을 0.8.1 하나로 정리했다. 현재 공개 인덱스의 0.8.0은 지원 종료 상태이며, 0.8.1 공개 자산 검증 뒤의 인덱스 전환 및 설치 방법을 안내했다. 보존용 브랜치를 가리키던 재현 절차를 태그·커밋·배포 원장으로 연결했다.",
+      "checks": {
+        "markdown_files": 582,
+        "local_references": 6359,
+        "heading_or_anchor_references": 231,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "93a8629eb00fe7994075e850f75d382f92f0f017777662a2ddcea8622b2984cf",
+          "bytes_utf8_lf": 52404
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/03_Arduino_CLI_통합.md",
+          "sha256_utf8_lf": "1b1f76ca0c59a63443178123ec5addd3f35830d2d4336bde06dd1f196e8da032",
+          "bytes_utf8_lf": 14854
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "60c28994f174900146904f4a1f2a07609a92076bf31b881f2fab94a2bd106e7f",
+          "bytes_utf8_lf": 55550
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "48a4421ba46dc7cb71726336d6c1d809c4c4dccaef26ab65e3abec83ec794816",
+          "bytes_utf8_lf": 2640
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.6.0/README.md",
+          "sha256_utf8_lf": "7d756613e3dc22c66a02127568b1741d0d2e69fc354f5b364b9e743bd0523407",
+          "bytes_utf8_lf": 3050
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.7.0/README.md",
+          "sha256_utf8_lf": "b9eb8fc12e22731994791de5deb9bc8dfc3dad169d8875c9516ad5faf31aeeb8",
+          "bytes_utf8_lf": 1312
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.0/README.md",
+          "sha256_utf8_lf": "058e8c5f7427f5e87f726874b787dd0efc6c2ed12209078efc77b9cdbfa3b4d0",
+          "bytes_utf8_lf": 4153
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "39477945e3381f67e3079df634dcb442c24bb7c976795077dd428c48fcca56d4",
+          "bytes_utf8_lf": 5476
+        },
+        {
+          "path": "00_Docs/MAC_HANDOFF.md",
+          "sha256_utf8_lf": "10c3b8396cec7c2d0d97319e4c7636c0c3b46aec0110c5c2c71c2514a2ce0b02",
+          "bytes_utf8_lf": 16452
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "6e6341cb1fa4f15f37597bf715668002259b0e8e6472b06f8054a59986632dd0",
+          "bytes_utf8_lf": 10691
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "9edecdcb34411f073cacb71f8e85169eea805f16834994ef106c4c7d0540b0af",
+          "bytes_utf8_lf": 19211
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "92015adf2eaf1b507433bce51b6acc8f95ab411ce585e6f107f4d47620cf3f34",
+          "bytes_utf8_lf": 7252
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "d9c3358068f0878ec4edd90990fce505ccac3a8403e45d91eed4725e2e9c3ca4",
+          "bytes_utf8_lf": 4605
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "e31df6ee89b15190e5998fe70c0f32064c5424f18b5a3522a21f08d94345a84d",
+          "bytes_utf8_lf": 9720
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "738bf9b390a684f97a923b81490beb71562f27c15c694233c54402aa6cc57986",
+          "bytes_utf8_lf": 92050
+        },
+        {
+          "path": "tools/peripheral/README.md",
+          "sha256_utf8_lf": "1808a5c394e7fedb309a0ff32817391172294f7bd7350154b3bc498bd213be38",
+          "bytes_utf8_lf": 5325
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "0b326adc832d971b455e56b810ec4d25f6afe86e1012d58fed6d64a19ad764d1",
+          "bytes_utf8_lf": 4728
+        }
+      ]
+    },
+    {
+      "id": "v081-rc1-windows-linux-install",
+      "date": "2026-12-11",
+      "reviewed_parent": "f84b55599ee893469a1982e971f0dac6572eedf9",
+      "scope": "비공개 0.8.1 RC1의 Windows·Ubuntu Boards Manager 신규 설치, 공개 0.8.0 갱신 및 설치본 Standard Blink 빌드 결과를 기록했다.",
+      "checks": {
+        "markdown_files": 584,
+        "local_references": 6435,
+        "heading_or_anchor_references": 254,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "package_identity_tests": 26,
+        "hosted_install_and_build_receipts": 4,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "e81d276d7227f6a30a91f3b54752d55205be74382b9da562e54d4ee054d7dac0",
+          "bytes_utf8_lf": 8295
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "f7fc22b755f9ac372c8ca6dd9e764c8b3e79df00be75f590d088d21c1382646a",
+          "bytes_utf8_lf": 57739
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RC1.md",
+          "sha256_utf8_lf": "9fe74dd3eafdbec41c1367a2b3c86d0f4c90532196f4b093695f51598a8c2131",
+          "bytes_utf8_lf": 4825
+        }
+      ]
+    },
+    {
+      "id": "v081-rc1-boards-manager",
+      "date": "2026-12-11",
+      "reviewed_parent": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+      "scope": "비공개 RC1 자산, Mac IDE 및 CLI의 신규 설치·0.8.0 갱신, 실제 두 DK의 별칭 창과 다중 선택 창을 확인했다.",
+      "checks": {
+        "markdown_files": 584,
+        "local_references": 6432,
+        "heading_or_anchor_references": 254,
+        "unresolved_heading_or_anchor_references": 0,
+        "package_identity_tests": 26,
+        "m12_contract_tests": 48,
+        "focused_selection_tests": 16,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "3b9bedcf01d39e2c00bf41cd8ea5b03e0b265ffa86e4db9b8ece8c9b3da2c4fb",
+          "bytes_utf8_lf": 5017
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "a1201c63e898dbefc773184dfec8f600acd488831ad233a9c876c5486f8a3607",
+          "bytes_utf8_lf": 7791
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "7abfe18e576f4ca6192411a2f26abc1ec03ddce027270a2aac5bba2f933db24b",
+          "bytes_utf8_lf": 57411
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RC1.md",
+          "sha256_utf8_lf": "d26a738ccb865509a918e855cc49511ad3b835ab5e29244178673c7b57c43142",
+          "bytes_utf8_lf": 3650
+        }
+      ]
+    },
+    {
+      "id": "v081-board-aliases-retry",
+      "date": "2026-12-11",
+      "reviewed_parent": "b37fec3f8df593eb78023b9b21d1bca8f7d504f3",
+      "scope": "보드별 로컬 별칭 관리, 업로드 실패 후 같은 이미지로 선택 재시도하는 방법과 부분 완료를 문서화했다. Mac 실물 두 대의 선택과 모의 기록 결과를 각각 기록했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6424,
+        "heading_or_anchor_references": 253,
+        "unresolved_heading_or_anchor_references": 0,
+        "focused_tests_passed": 79,
+        "m12_contract_tests": 48,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "31e725a97b9c3c06c892d814f6019ed018864abbf91c2c04a7b918be3d1e0397",
+          "bytes_utf8_lf": 14981
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "99dbf4c7de67c12f60236477ff67d0df74180156d4222b1b90d6d9ab81f78e8e",
+          "bytes_utf8_lf": 56950
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "5e02b203bfd63c2bc671f4b5ac4b98e2682955ee49f3048f4766a0d799b28a11",
+          "bytes_utf8_lf": 7274
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "49f15275fbbfb6aeafd630ce7208d59c02f94a728bd310bb5be5133f79db03ec",
+          "bytes_utf8_lf": 4952
+        }
+      ]
+    },
+    {
+      "id": "v081-mixed-board-upload",
+      "date": "2026-12-11",
+      "reviewed_parent": "c450d16b84d902e4b7c50b147a928cfe4031b010",
+      "scope": "공통 프로파일의 NU54VDK CMSIS-DAP와 Nordic DK J-Link 혼합 선택, Nordic 전용 TF-M 네 가지, 실제 USB와 모의 시험의 범위를 문서에 반영했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6422,
+        "heading_or_anchor_references": 253,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "focused_tests_passed": 91,
+        "focused_tests_skipped": 1,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "04377fb1a338f6b7f2ce3ec8b570e8d0e27d36f4f92d4842056d6fb8ff07eb49",
+          "bytes_utf8_lf": 13420
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "4ac526e287dc37dced9d8c2828c144779d391800c9a728207583f683b18aced5",
+          "bytes_utf8_lf": 56491
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "0a016ea16e5db87ac8abb17e21684d19a36054e9bbc01b1e90ef586e28d97132",
+          "bytes_utf8_lf": 7031
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "c55d7a27bb215f659825766b25da82bc2f59c35c97fa21ef1230965122b85864",
+          "bytes_utf8_lf": 4925
+        }
+      ]
+    },
+    {
+      "id": "v081-dk-multi-upload",
+      "date": "2026-12-11",
+      "reviewed_parent": "16660a5a2d8e6d1240298d674fb32aeb00906c5d",
+      "scope": "Arduino IDE에서 여러 Nordic DK를 선택하는 방법, 단일 대상 메뉴와 고정값, 순차 업로드·중단 동작과 실기 범위를 정리했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6418,
+        "heading_or_anchor_references": 253,
+        "unresolved_heading_or_anchor_references": 0,
+        "changed_document_paths_checked": 499,
+        "m12_contract_tests": 48,
+        "focused_tests_passed": 89,
+        "focused_tests_skipped": 1,
+        "peripheral_generated_contracts": 5,
+        "coverage_render": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "489aa228034f57d540ea9d629434f22b63e5bd2fc374d75dc56c810ab72c707d",
+          "bytes_utf8_lf": 12605
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "bae86fdb9bd3634c47bf267881632f581cd46eaeb63dcd48487931ba55ffcc59",
+          "bytes_utf8_lf": 56102
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "dacd90ceac99f40b891e84b7964374d81546ae68d4cc1358152da4b7625a3fae",
+          "bytes_utf8_lf": 6795
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "2174f6ecc841fcd422a75bd4952eb454e8314043ccf4a39d88132874bb7e31fe",
+          "bytes_utf8_lf": 4919
+        }
+      ]
+    },
+    {
+      "id": "v081-dk-dual-usb-selection",
+      "date": "2026-12-11",
+      "reviewed_parent": "c66524ea2919a662a3fdb62b56b37eb5a2e83199",
+      "scope": "두 Nordic DK를 동시에 연결한 Mac에서 대상 선택을 검증하고 검증 기록 목차와 인계 문서에 결과를 반영했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6414,
+        "heading_or_anchor_references": 252,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "dk_selection_unit_tests": 10,
+        "hardware_matched_ports": 4,
+        "hardware_expected_rejections": 3,
+        "evidence_json_validation": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "bd317dd876470d0483b40a323a6eaa2da75ae02137c55fa182c4b4c8dde13640",
+          "bytes_utf8_lf": 55750
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "ea92f27e3cc8807bb38aadef4dd99ef10408b1d9722ccc9966d180ee5f47c3e4",
+          "bytes_utf8_lf": 5926
+        }
+      ]
+    },
+    {
+      "id": "v081-dk-upload-target-selection",
+      "date": "2026-12-11",
+      "reviewed_parent": "2317e122ad943c116a60b8eaa1f54afd13c1e0e5",
+      "scope": "Nordic DK의 공개 0.8.0 업로드와 0.8.1 개발판의 단일·다중 DK 선택 방법을 구분하고, 다음 작업과 보류한 0.9.0 로드맵을 맞췄다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6414,
+        "heading_or_anchor_references": 252,
+        "broken_local_references": 0,
+        "m12_contract_tests": 48,
+        "host_regression_passed": 85,
+        "host_regression_skipped": 1,
+        "peripheral_generated_contracts": 5,
+        "coverage_render": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "2484822d123f891a007546fedc5dc9b72ffe1aa386089fa8e4a3d82210d5a7e8",
+          "bytes_utf8_lf": 53276
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "2b7a5ad37be39e6160b94a04318dbee40ae83456eecccb87b69009098d6a5a29",
+          "bytes_utf8_lf": 22406
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "c75254ed6422a41978915889a1ea2d787211a6ddba4584c6b19e88d5da7d3a13",
+          "bytes_utf8_lf": 11554
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "c34bbb9fd28b1e6bb9ac21861b62e1093f0d1b58c6050a757074fafd40c00bde",
+          "bytes_utf8_lf": 55539
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "e0c45c737012d9d4c54614c09251ea41d6f9dcdbdc7332a46029580486fdb5c4",
+          "bytes_utf8_lf": 5702
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "1582f1a49b7efab5ae04c872546d0db37b07cfdb4fb2fe05098fefd0ec82c2d8",
+          "bytes_utf8_lf": 11011
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "3345ed7d270e93f7784af1f9b341dd6657de9d82aff9dd4707cbca6eec00fea7",
+          "bytes_utf8_lf": 6275
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "afaf847da509c1c32177bc195b4ec4bf547b53218936edb1a54c293958e07f8b",
+          "bytes_utf8_lf": 19195
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "5a5398e1b4a9d0ab2544061662a64840f92fa1cc97e729eab46cb5847cedfd11",
+          "bytes_utf8_lf": 7181
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "7089839bf8b11036988723df8fbccde4a724c9f07cd128df16d7b04eaad618e9",
+          "bytes_utf8_lf": 4724
+        }
+      ]
+    },
+    {
+      "id": "v090-roadmap-and-m38-scope",
+      "date": "2026-12-11",
+      "reviewed_parent": "0857c31c77ef0cac729c6f23b228f159c50692b8",
+      "scope": "제품 로드맵과 버전별 계획을 대조해 v0.8.0 마감, M38 착수와 M39~M45의 인계를 정리했다. M32 무선 실기와 v0.8.0 공개 지원, NCS 3.4.2의 예제 경로, M17 Thread 빌드 근거를 대조했다.",
+      "checks": {
+        "markdown_files": 583,
+        "local_references": 6409,
+        "heading_or_anchor_references": 246,
+        "broken_local_references": 0,
+        "m12_contract_tests": 48,
+        "m12_contract_note": "macOS 기본 임시 경로의 /var와 /private/var 문자열 차이로 한 건 실패. TMPDIR=/private/tmp에서 48건 통과.",
+        "peripheral_generated_contracts": 5,
+        "coverage_render": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "4821e5ba2653ead609cd9fc079e1c5e90e4fd9bfd76f1d0aac88372456e54a64",
+          "bytes_utf8_lf": 53050
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/06_NCS_3.4.0_기능과_예제_지원_매트릭스.md",
+          "sha256_utf8_lf": "b50866fa78de84e39a78c724a717c955386dab9ae69ec39342fcab0ea5825810",
+          "bytes_utf8_lf": 22873
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/08_전_인스턴스_DMA_BLE_경쟁_마일스톤.md",
+          "sha256_utf8_lf": "d5c75caffe40bddb171e30a2d28dbef8b5b65e08ddedfaddbac58998c64069e6",
+          "bytes_utf8_lf": 58353
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "7a2d4591069ed14df9b9100b17370edb6751735ccc27743acf6a8e0d0f43a1ad",
+          "bytes_utf8_lf": 22375
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "e02fc303e3b4651358602eec44530ae3064d8615529ff8b38093f9a327c8819f",
+          "bytes_utf8_lf": 71046
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "11650e8fd3f5f07fd5c7012f2ee7cc60e661c7477fc30c854241689a2b436dc2",
+          "bytes_utf8_lf": 5577
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "3d55b5eee8540e13acbae9eead486b282572ccc567a2f38ad0e1e73d891eed4a",
+          "bytes_utf8_lf": 10988
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "62fd1773a1edecdce3137065f73cd87f83a21defa124c6abb68707b95b56b183",
+          "bytes_utf8_lf": 6235
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "64295ec59d739db597879aae91e5b138e6563b3630b120e1e941db6cd63e500b",
+          "bytes_utf8_lf": 19179
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "4c1021343be3abcd840eed2cbb973eae64d3bfd04f2e614a3109f9245e30b0f3",
+          "bytes_utf8_lf": 7160
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "6aca3622073c8df3e7e08041bd13fcf795dc150720618605759c74936a53b0b7",
+          "bytes_utf8_lf": 4632
+        }
+      ],
+      "public_stable": "v0.8.0",
+      "next": "M38 NCS 3.4.2 예제별 적용 보드·역할·제공 경로 대조"
+    },
+    {
       "id": "v080-stable-publication-and-installation",
       "date": "2026-12-11",
       "reviewed_parent": "4265153643cc8c03def1b5a623ae7e1fbddf9bec",

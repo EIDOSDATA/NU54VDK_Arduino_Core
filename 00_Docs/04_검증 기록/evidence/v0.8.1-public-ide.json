@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "version": "0.8.1",
+  "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+  "main_cutover_commit": "163fa4571a41df2438f2aea6634314a4d2a0d54d",
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "ide": "Arduino IDE 2.3.11"
+  },
+  "start_utc": "2026-12-11T11:53:21+00:00",
+  "end_utc": "2026-12-11T11:54:38+00:00",
+  "public_index": {
+    "url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json",
+    "downloaded_sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+    "offered_versions": [
+      "0.8.1"
+    ]
+  },
+  "new_installation": {
+    "started_without_nucode_platform": true,
+    "isolated_directories": [
+      "IDE profile",
+      "board packages",
+      "sketchbook",
+      "package download cache",
+      "prerequisite receipts"
+    ],
+    "board_manager_search": "NU54VDK",
+    "card": "NUCODE NU54VDK Zephyr Boards by NUCODE / Quantum",
+    "selected_version": "0.8.1",
+    "clicked_action": "INSTALL",
+    "observed_output": [
+      "Downloading packages",
+      "nucode:zephyr@0.8.1",
+      "Installing platform nucode:zephyr@0.8.1",
+      "Configuring platform."
+    ],
+    "observed_after_install": [
+      "0.8.1 installed",
+      "REMOVE"
+    ]
+  },
+  "downloaded_archive": {
+    "filename": "nucode-nu54dk-zephyr-0.8.1.zip",
+    "bytes": 13257566,
+    "sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7"
+  },
+  "verified_platform": {
+    "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+    "version": "0.8.1",
+    "verified_archive_files": 1003,
+    "git_checkout_used_as_installation": false
+  },
+  "sdk": {
+    "state": "ready",
+    "toolchain_bundle_id": "fa36dcc52a",
+    "existing_sdk_ready_file_preserved": true
+  },
+  "observed_setup": {
+    "initial_sdk_python_tls_check": "CERTIFICATE_VERIFY_FAILED: unable to get local issuer certificate",
+    "retry": "Set SSL_CERT_FILE=/etc/ssl/cert.pem for the verification interpreter, retaining TLS certificate verification.",
+    "raw_main_rollout": "Waited for the canonical stable URL to serve the published digest before creating the fresh profile.",
+    "gui_install_attempts": 1
+  },
+  "hardware_operations": 0
+}

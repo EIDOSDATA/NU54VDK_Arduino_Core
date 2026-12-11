@@ -1,0 +1,54 @@
+name: Nordic DK upload selection
+on:
+  push:
+    branches: [Dev-0.8.1]
+    paths:
+      - '.github/workflows/dk-upload-selection.yml'
+      - 'boards.txt'
+      - 'platform.txt'
+      - 'tools/nu54-builder/src/**'
+      - 'tests/host/test_dk_upload_selection.py'
+      - 'tests/host/test_dk_picker_widgets.py'
+      - 'tests/host/test_m8_flash.py'
+      - 'tests/host/test_host_upload_process.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  port-selection:
+    name: Port selection fixtures (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    # The Arduino builder entry point configures both output streams as UTF-8.
+    env:
+      PYTHONUTF8: '1'
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2025, ubuntu-24.04, macos-26]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: 3.12.10
+      - name: Verify board and port selection without USB hardware
+        run: python -m unittest discover -v -s tests/host -p test_dk_upload_selection.py
+
+      - name: Verify sequential writes with a simulated runner
+        working-directory: tests/host
+        run: >-
+          python -m unittest -v
+          test_m8_flash.M8FlashContractTests.test_multi_dk_serial_writes_share_one_validated_manifest_and_stop_on_failure
+          test_m8_flash.M8FlashContractTests.test_shared_secure_dfu_dispatches_to_sdk_with_mixed_menu
+          test_host_upload_process.HostUploadProcessTests.test_log_failure_does_not_offer_a_completed_write_for_retry
+      - name: Exercise the desktop picker under X11
+        if: runner.os == 'Linux'
+        env:
+          NU54_TEST_DESKTOP: '1'
+        run: |
+          if ! /usr/bin/python3 -c 'import tkinter' || ! command -v xvfb-run || ! command -v xauth; then
+            sudo apt-get update -qq
+            sudo apt-get install -y python3-tk xvfb xauth
+          fi
+          xvfb-run -a /usr/bin/python3 -m unittest discover -v -s tests/host -p test_dk_picker_widgets.py

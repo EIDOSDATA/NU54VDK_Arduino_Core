@@ -7,7 +7,7 @@
     "upstream_release": "20261026",
     "source_repository": "https://github.com/astral-sh/python-build-standalone",
     "arduino_archive_layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
-    "distribution_status": "UNPUBLISHED_PRIVATE_CI_ONLY"
+    "distribution_status": "PUBLISHED"
   },
   "platforms": {
     "windows-x86_64": {

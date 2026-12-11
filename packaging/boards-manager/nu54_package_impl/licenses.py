@@ -188,7 +188,8 @@ def build_native_external_prerequisites(files: list[SourceFile], version: str) -
                 'platform': key, 'source': asset['url'], 'sha256': asset['sha256'],
                 'installer': 'Arduino Boards Manager toolsDependencies' if name == 'Bootstrap Python' else common['installer']}
             if name == 'Bootstrap Python':
-                row.update(distribution='separate-Arduino-tool-unpublished-private-CI',
+                row.update(distribution=('separate-published-Arduino-tool' if bootstrap['runtime']['distribution_status'] == 'PUBLISHED'
+                                         else 'separate-Arduino-tool-unpublished-private-CI'),
                     upstream_archive=bootstrap['platforms'][key]['archive'],
                     archive_layout=bootstrap['runtime']['arduino_archive_layout'], executable_bytes_modified=False,
                     notice_inventory='tools/nu54-prerequisites/bootstrap-license-inventory.json')
@@ -294,8 +295,11 @@ def build_license_inventory(
 
 
 ## @brief 배포물에 동봉할 third-party 고지를 만듭니다.
-def build_third_party_notices(board_revision: str, version: str | None = None) -> bytes:
+def build_third_party_notices(board_revision: str, version: str | None = None,
+                              published_tools: bool = False) -> bytes:
     sdk = native.sdk_identity(version)
+    toolchain = ("호스트별 값은 `release-manifest.json`의 `toolchain_bundle_ids` 참조"
+                 if published_tools else f"`{sdk['toolchain_bundle_id']}`")
     text = f"""# Third-party notices
 
 이 파일은 Boards Manager 패키지에 포함된 외부 구성요소를 식별합니다. 저장소 최상위
@@ -328,7 +332,7 @@ def build_third_party_notices(board_revision: str, version: str | None = None) -
 - nRF Util `8.2.1` 및 nRF Util sdk-manager `1.16.1`
 - nRF Connect SDK `{sdk['ncs_version']}` (`{sdk['ncs_revision']}`)
 - Zephyr `{sdk['zephyr_version']}` (`{sdk['zephyr_revision']}`)
-- nRF Connect SDK toolchain bundle `{sdk['toolchain_bundle_id']}`
+- nRF Connect SDK toolchain bundle {toolchain}
 - toolchain에 포함된 pyOCD `0.45.1`
 - 사용자가 선택적으로 설치하는 SEGGER J-Link Software
 
@@ -336,13 +340,14 @@ def build_third_party_notices(board_revision: str, version: str | None = None) -
 기록합니다. 이 목록은 법률 자문 또는 최종 공개 배포 승인을 대신하지 않습니다.
 """
     if version is not None and native.is_native_version(version):
-        text += '''
+        asset_info = '공개된 도구의 URL·size·SHA-256' if published_tools else '원본/파생 archive의 URL·size·SHA-256과 미게시 상태'
+        text += f'''
 ## 별도 Arduino 초기 Python tool
 
 CPython 3.12.16의 원본은 https://github.com/astral-sh/python-build-standalone/releases/tag/20261026 입니다.
 `nu54-python`은 원형 실행 파일 byte·mode·symlink 의미를 보존하고 부모 directory·고지·provenance만
 추가한 별도 Arduino tool입니다. SDK·Nordic 바이너리는 이 tool에 포함하지 않습니다.
-원본/파생 archive의 URL·size·SHA-256과 미게시 상태는 `tools/nu54-prerequisites/bootstrap-pins.json`,
+{asset_info}는 `tools/nu54-prerequisites/bootstrap-pins.json`,
 전체 고지·원문 hash는 `tools/nu54-prerequisites/bootstrap-license-inventory.json`과
 `tools/nu54-prerequisites/bootstrap-licenses/`를 따릅니다. Tool 자체에도 원문 고지와 provenance를
 동봉합니다. 개별 upstream 라이선스가 적용되며 Core MIT로 대체하지 않습니다.

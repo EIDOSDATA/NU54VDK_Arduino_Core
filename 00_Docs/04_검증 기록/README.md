@@ -1,5 +1,32 @@
 # 검증 기록
 
+## v0.8.1 정식 공개
+
+GitHub Release의 자산 7개를 내려받아 공개 전 기록한 SHA-256·크기와 대조했고 `main`의 stable 인덱스는 0.8.1만 제공한다. Apple Silicon Mac에서 신규 설치와 이전 두 버전에서의 갱신을 확인했고 세 설치본의 Standard Blink HEX가 일치했다. IDE 2.3.11의 빈 프로필에서도 0.8.1 설치를 확인했다. [공개 IDE 설치 원장](evidence/v0.8.1-public-ide.json) · [공개 설치·갱신 원장](evidence/v0.8.1-public-install.json) · [공개 자산 검증 원장](evidence/v0.8.1-public-assets.json)
+
+## v0.8.1 정식 번호 · 공개 전 설치
+
+RC1의 소스로 0.8.1 패키지를 두 번 생성하고, 게시 예정 인덱스가 0.8.1만 제공하는지 확인했다. Mac에서는 신규 설치·0.7.0에서 갱신·0.8.0에서 갱신한 설치본 각각에서 Standard Blink가 같은 HEX를 생성했다. [후보 자산과 재현성 원장](evidence/v0.8.1-final-package.json) · [Mac 설치·갱신 원장](evidence/v0.8.1-final-macos-install.json) · [버전별 안내](../05_릴리스/v0.8.1/README.md)
+
+## v0.8.1 RC1 · Boards Manager
+
+| 환경 | 확인한 범위 | 기록 |
+| --- | --- | --- |
+| Apple Silicon Mac | IDE와 CLI의 신규 설치·공개 0.8.0 갱신. 두 Nordic DK의 펌웨어를 보존하며 설치본의 별칭 입력칸과 대상 선택 체크박스를 확인했다. | [macOS 설치·IDE·장치 선택](evidence/v0.8.1-rc1-boards-manager.json) |
+| Windows Server 2025·Ubuntu 24.04 러너 | CLI 신규 설치·공개 0.8.0 갱신 네 경로에서 각각 설치 파일 1,003개를 대조했다. 네 Standard Blink 빌드가 같은 HEX를 생성했다. | [Windows·Ubuntu 설치와 빌드](evidence/v0.8.1-rc1-windows-linux-install.json) |
+
+후보 소스와 ZIP·인덱스 해시, 재생성 명령은 [0.8.1 RC1 릴리스 문서](../05_릴리스/v0.8.1/RC1.md)에 있다.
+
+## v0.8.1 개발판 · DK 업로드 대상 선택
+
+Mac에서 실물 DK 한 대의 자동 선택을 확인한 뒤 두 대를 함께 연결했다. 각 보드의 VCOM0·VCOM1을 번갈아 선택한 네 번 모두 해당 USB 장치의 J-Link와 일치했다. 두 대에서 포트를 고르지 않은 경우, 존재하지 않는 포트, 선택한 포트와 고정한 프로브가 서로 다른 경우에는 모두 중단했다. 두 보드의 펌웨어를 유지했다. [대상 선택 기록](evidence/v0.8.1-dk-upload-selection.json)
+
+여러 DK 모드는 IDE 2.3.11에서 메뉴를 확인하고 Standard Blink를 빌드했다. 실제 두 DK의 체크박스는 A만·B만·모두 선택·취소·창 닫기를 시험했다. 한 HEX를 여러 보드에 쓰는 순서와 오류 처리는 모의 기록기로 확인했다. [여러 DK 업로드 기록](evidence/v0.8.1-dk-multi-upload.json)
+
+후속 변경에서 NU54VDK의 온보드 CMSIS-DAP과 Nordic DK의 J-Link를 같은 창에서 선택하도록 했다. 실제 Mac에서 Nordic DK 두 대를 선택하고, 모의 기록기로 두 모델의 혼합 순서·HEX 일치·백엔드 분리를 확인했다. NU54VDK 실물은 이번 시험에 연결하지 않았다. [혼합 보드 기록](evidence/v0.8.1-mixed-board-upload.json)
+
+Mac에서 Nordic DK 두 대의 별칭을 독립된 사용자 데이터 폴더에 저장한 뒤 새 프로세스에서 복원하고, 각 보드 및 두 보드 동시 선택을 확인했다. 펌웨어 쓰기는 모의 기록기로 시험했다. 실패·미시도 대상만의 재선택, 두 번째 오류, 일부 제외, 다른 장치가 같은 포트를 차지한 경우를 확인했다. [별칭과 재시도 검증](evidence/v0.8.1-board-aliases-retry.json)
+
 <a id="v080-m37-공개-후보-검증"></a>
 
 <a id="v080-m37-배포-후보-검증"></a>

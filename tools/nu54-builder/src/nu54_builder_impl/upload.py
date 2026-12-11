@@ -24,6 +24,8 @@ from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
 from .paths import adapter_paths, paths_from_context
 from .probe_guard import canonical_serial
+from . import dk_picker
+from .dk_upload import DkTarget, choose_upload_dks, connected_boards, port_property, read_dk_inventory, read_nu54vdks, select_dk
 from .owned_process import finite_timeout, OwnedExecutionError, OwnedInterrupted, OwnedTimeout, run_owned
 
 
@@ -483,11 +485,15 @@ def run_flash_process(
         "--- end ---",
         "",
     ]
-    log_path.parent.mkdir(parents=True, exist_ok=True)
-    with log_path.open("a", encoding="utf-8", newline="\n") as stream:
-        stream.write("\n".join(lines))
-        stream.flush()
-        os.fsync(stream.fileno())
+    try:
+        log_path.parent.mkdir(parents=True, exist_ok=True)
+        with log_path.open("a", encoding="utf-8", newline="\n") as stream:
+            stream.write("\n".join(lines))
+            stream.flush()
+            os.fsync(stream.fileno())
+    except OSError:
+        # A diagnostic write cannot change the completed runner's result.
+        print("[NU54] flash.log 저장 실패 · 기록기 실행 결과는 IDE 출력에서 확인하세요.", file=sys.stderr)
     if isinstance(failure, OwnedInterrupted):
         raise failure
     if isinstance(failure, OwnedTimeout):
@@ -521,6 +527,158 @@ def validate_flash_tool_identity(context: dict[str, Any], tools: dict[str, Any])
         )
 
 
+def resolve_upload_targets(args: argparse.Namespace, tools: dict[str, Any], environment: dict[str, str],
+                           discovered_probes: list[str] | None, requested: str | None,
+                           digest_request: str | None, snapshot: dict[str, DkTarget] | None = None) -> list[str]:
+    """Resolve a fixed ordered set before starting any programming session."""
+    require_jlink = getattr(args, "require_jlink_backend", False)
+    if require_jlink:
+        assert discovered_probes is not None  # The DK runner always enumerates through the SDK.
+        address = port_property(getattr(args, "port_address", None), "address")
+        vid = port_property(getattr(args, "port_vid", None), "properties.vid")
+        serial = port_property(getattr(args, "port_serial", None), "properties.serialNumber")
+        if not address and (vid or serial):
+            raise AdapterError("[NU54:E_PROBE_BACKEND] USB 포트 주소가 없습니다. 대상 DK의 포트를 다시 선택하십시오.")
+        interactive = getattr(args, "choose_dks", False)
+        if interactive or address or not (requested or digest_request):
+            devices = read_dk_inventory(tools["toolchain_root"], environment)
+            if interactive:
+                if requested or digest_request:
+                    raise AdapterError("[NU54:E_PROBE_PINNED] 여러 보드 선택에서는 프로브 고정값을 해제하거나 "
+                                       "CMSIS-DAP 또는 단일 Nordic DK 메뉴로 고정한 보드에 업로드하십시오.")
+                return choose_upload_dks(devices, discovered_probes, address=address, vid=vid, serial=serial,
+                                         toolchain_root=tools["toolchain_root"],
+                                         dap_boards=read_nu54vdks(tools["toolchain_root"], environment),
+                                         nordic_only=args.board == TFM_BOARD, snapshot=snapshot)
+            requested = select_dk(devices, discovered_probes, address=address, vid=vid, serial=serial,
+                                  explicit=requested, digest=digest_request)
+    if digest_request is not None:
+        if args.runner != "pyocd" or not re.fullmatch(r"[0-9a-f]{64}", digest_request):
+            raise AdapterError("[NU54:E_PROBE_SHA256] pyOCD probe의 SHA-256이 필요합니다.")
+        probe_id = select_pyocd_probe_digest(digest_request, discovered_probes)
+        if requested and requested != probe_id:
+            raise AdapterError("[NU54:E_PROBE_SHA256] 환경 UID와 명시한 hash가 다릅니다.")
+    elif args.runner == "pyocd":
+        probe_id = select_pyocd_probe(requested, discovered_probes)
+    else:
+        probe_id = validate_probe_id(
+            resolve_probe_request(args.probe_id, runner=args.runner), runner="jlink"
+        )
+        if not probe_id:
+            raise AdapterError(
+                "[NU54:E_PROBE_AMBIGUOUS] J-Link upload requires an exact serial. "
+                "Arduino CLI 실행 전에 `NUCODE_PROBE_UID`를 지정하고 외장 J-Link의 "
+                "SWD·VTref·GND 연결을 확인하십시오."
+            )
+    return [probe_id]
+
+
+def discover_upload_boards(tools, environment, *, nordic_only: bool) -> dict[str, DkTarget]:
+    probes = inspect_packaged_flash(tools, [], "pyocd", environment)
+    root = tools["toolchain_root"]
+    return connected_boards(read_dk_inventory(root, environment), probes, read_nu54vdks(root, environment),
+                            nordic_only=nordic_only)
+
+
+def manage_board_aliases(platform_root: Path) -> None:
+    tools = tool_environment(platform_root)
+    environment = flash_environment(tools, "pyocd")
+    environment.update(NUCODE_ALLOW_JLINK_BACKEND="1", NUCODE_REQUIRE_JLINK_BACKEND="1")
+    boards = discover_upload_boards(tools, environment, nordic_only=False)
+    if not boards:
+        raise AdapterError("[NU54:E_PROBE_NOT_FOUND] 별칭을 설정할 보드를 USB에 연결하세요.")
+    options = sorted(boards.values(), key=lambda target: (target.display_port, target.identity))
+    dk_picker.show_dk_picker(options, None, toolchain_root=tools["toolchain_root"], manage_aliases=True)
+
+
+def check_connected_targets(targets: Sequence[str], tools: dict[str, Any], environment: dict[str, str], *, nordic_only: bool):
+    available = discover_upload_boards(tools, environment, nordic_only=nordic_only)
+    for target in targets:
+        if target not in available:
+            raise AdapterError(f"[NU54:E_PROBE_NOT_FOUND] 선택한 보드 {mask_probe_id(target)}를 찾지 못했습니다.")
+    return available
+
+
+def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[str, Any],
+                 environment: dict[str, str], probe_id: str, timeout_seconds: float, *, recheck: bool) -> None:
+    command = build_flash_command(
+        tools,
+        inputs.get("flash_build", inputs["zephyr_build"]),
+        args.runner,
+        probe_id,
+        swd_frequency=args.swd_frequency,
+        connect_mode=args.connect_mode,
+    )
+    if args.board == TFM_BOARD:
+        # /ns app의 기본 ELF·BIN 대신 검증된 Secure+Non-secure HEX만 전달합니다.
+        command += ["--hex-file", inputs["hex"]]
+    target_environment = dict(environment, NUCODE_SELECTED_PROBE_SHA256=probe_id_sha256(probe_id))
+    with probe_lock(probe_id):
+        if recheck:
+            current = check_connected_targets([probe_id], tools, environment, nordic_only=args.board == TFM_BOARD)
+            jlink = current[probe_id].backend == "J-Link"
+            target_environment.update(NUCODE_ALLOW_JLINK_BACKEND="1" if jlink else "0",
+                                      NUCODE_REQUIRE_JLINK_BACKEND="1" if jlink else "0")
+        print(
+            "NU54_UPLOAD_START "
+            f"runner={args.runner} probe={mask_probe_id(probe_id)} board={args.board} "
+            f"hex_sha256={inputs['hex_sha256']}"
+        )
+        run_flash_process(
+            command,
+            cwd=tools["ncs_root"],
+            environment=target_environment,
+            log_path=inputs["build_path"] / CONTEXT_DIRECTORY / "logs" / "flash.log",
+            runner=args.runner,
+            probe_id=probe_id,
+            hex_path=inputs["hex"],
+            hex_sha256=inputs["hex_sha256"],
+            timeout_seconds=timeout_seconds,
+        )
+    print(f"NU54_UPLOAD_PASS runner={args.runner} probe={mask_probe_id(probe_id)}")
+
+
+def flash_batch(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[str, Any],
+                environment: dict[str, str], targets: list[str], snapshot: dict[str, DkTarget],
+                timeout_seconds: float) -> None:
+    """Keep the original image and target identities under the existing session locks."""
+    status = dict.fromkeys(targets, "미시도")
+    queue = targets
+    while True:
+        try:
+            # Check the entire selection before writing, then recheck each board under its probe lock.
+            check_connected_targets(queue, tools, environment, nordic_only=args.board == TFM_BOARD)
+            for index, uid in enumerate(queue, 1):
+                print(f"[NU54] {index}/{len(queue)} · 보드 {mask_probe_id(uid)}", flush=True)
+                status[uid] = "실패"
+                flash_target(args, inputs, tools, environment, uid, timeout_seconds, recheck=True)
+                status[uid] = "완료"
+        except (AdapterError, OSError) as error:
+            pending = {uid: state for uid, state in status.items() if state != "완료"}
+            print(f"[NU54] {error} · 완료 {len(targets) - len(pending)}대 · "
+                  f"실패 {list(status.values()).count('실패')}대 · 미시도 {list(status.values()).count('미시도')}대",
+                  file=sys.stderr, flush=True)
+            try:
+                selected = dk_picker.show_dk_picker([snapshot[uid] for uid in pending], None,
+                                                    toolchain_root=tools["toolchain_root"], retry_status=pending)
+            except AdapterError as picker_error:
+                print(picker_error, file=sys.stderr, flush=True)
+                raise error
+            if not selected:
+                raise
+            if len(set(selected)) != len(selected) or not set(selected) <= pending.keys():
+                raise AdapterError("[NU54:E_PROBE_BACKEND] 재시도 대상이 원래의 미완료 보드와 다릅니다.")
+            queue = [uid for uid in pending if uid in selected]
+            continue
+        break
+
+    remaining = [uid for uid, state in status.items() if state != "완료"]
+    if remaining:
+        raise AdapterError(f"[NU54:E_UPLOAD_PARTIAL] 완료 {len(targets) - len(remaining)}/{len(targets)}대 · "
+                           f"재시도에서 제외한 미완료 보드 {len(remaining)}대")
+    print(f"[NU54] 선택한 보드 {len(targets)}대 업로드 완료", flush=True)
+
+
 ## @brief 검증된 Full Zephyr image를 선택 runner로 일반 upload합니다.
 def flash(args: argparse.Namespace) -> None:
     try:
@@ -531,18 +689,21 @@ def flash(args: argparse.Namespace) -> None:
         raise AdapterError(f"[NU54:E_RUNNER_UNAVAILABLE] 지원하지 않는 runner입니다: {args.runner}")
     require_jlink = getattr(args, "require_jlink_backend", False)
     allow_jlink = require_jlink or getattr(args, "allow_jlink_backend", False)
+    if getattr(args, "choose_dks", False) and not require_jlink:
+        raise AdapterError("[NU54:E_PROBE_BACKEND] 여러 보드 선택에는 NU54VDK + Nordic nRF54L15 DK 업로드 메뉴가 필요합니다.")
     if args.board == TFM_BOARD and not require_jlink:
-        raise AdapterError("[NU54:E_TFM_PROBE] Nordic DK onboard J-Link (exact serial)을 선택하십시오.")
+        raise AdapterError("[NU54:E_TFM_PROBE] Upload probe에서 Nordic DK onboard J-Link를 선택하십시오.")
     requested = resolve_probe_request(getattr(args, "probe_id", None), runner=args.runner)
-    if require_jlink and requested:
+    digest_request = getattr(args, "probe_sha256", None)
+    if require_jlink and requested and not getattr(args, "choose_dks", False):
         try:
             requested = canonical_serial(requested)
         except ValueError as error:
             raise AdapterError(str(error)) from error
-    if allow_jlink:
-        if args.runner != "pyocd" or not (getattr(args, "probe_sha256", None) or
-                                         validate_probe_id(requested, runner="pyocd")):
-            raise AdapterError("[NU54:E_PROBE_BACKEND] Nordic DK의 J-Link 일련번호를 NUCODE_PROBE_UID로 지정하십시오.")
+    if allow_jlink and args.runner != "pyocd":
+        raise AdapterError("[NU54:E_PROBE_BACKEND] DK 온보드 J-Link 메뉴는 pyOCD를 사용합니다.")
+    if allow_jlink and not require_jlink and not (digest_request or validate_probe_id(requested, runner="pyocd")):
+        raise AdapterError("[NU54:E_PROBE_BACKEND] J-Link 일련번호 또는 프로브 해시를 지정하십시오.")
     platform_root = canonical_path(args.platform_root)
     tools = tool_environment(platform_root)
     environment = flash_environment(tools, args.runner)
@@ -566,52 +727,9 @@ def flash(args: argparse.Namespace) -> None:
             else:
                 for runner_build in runner_builds:
                     validate_runner_configuration(runner_build, args.runner)
-            digest_request = getattr(args, "probe_sha256", None)
-            if digest_request is not None:
-                if args.runner != "pyocd" or not re.fullmatch(r"[0-9a-f]{64}", digest_request):
-                    raise AdapterError("[NU54:E_PROBE_SHA256] pyOCD probe의 SHA-256이 필요합니다.")
-                probe_id = select_pyocd_probe_digest(digest_request, discovered_probes)
-                if requested and requested != probe_id:
-                    raise AdapterError("[NU54:E_PROBE_SHA256] 환경 UID와 명시한 hash가 다릅니다.")
-            elif args.runner == "pyocd":
-                probe_id = select_pyocd_probe(requested, discovered_probes)
+            snapshot: dict[str, DkTarget] = {}
+            targets = resolve_upload_targets(args, tools, environment, discovered_probes, requested, digest_request, snapshot)
+            if getattr(args, "choose_dks", False):
+                flash_batch(args, inputs, tools, environment, targets, snapshot, timeout_seconds)
             else:
-                probe_id = validate_probe_id(
-                    resolve_probe_request(args.probe_id, runner=args.runner), runner="jlink"
-                )
-                if not probe_id:
-                    raise AdapterError(
-                        "[NU54:E_PROBE_AMBIGUOUS] J-Link upload requires an exact serial. "
-                        "Arduino CLI 실행 전에 `NUCODE_PROBE_UID`를 지정하고 외장 J-Link의 "
-                        "SWD·VTref·GND 연결을 확인하십시오."
-                    )
-            command = build_flash_command(
-                tools,
-                inputs.get("flash_build", inputs["zephyr_build"]),
-                args.runner,
-                probe_id,
-                swd_frequency=args.swd_frequency,
-                connect_mode=args.connect_mode,
-            )
-            if args.board == TFM_BOARD:
-                # /ns app의 기본 ELF·BIN 대신 검증된 Secure+Non-secure HEX만 전달합니다.
-                command += ["--hex-file", inputs["hex"]]
-            print(
-                "NU54_UPLOAD_START "
-                f"runner={args.runner} probe={mask_probe_id(probe_id)} board={args.board} "
-                f"hex_sha256={inputs['hex_sha256']}"
-            )
-            environment["NUCODE_SELECTED_PROBE_SHA256"] = probe_id_sha256(probe_id)
-            with probe_lock(probe_id):
-                run_flash_process(
-                    command,
-                    cwd=tools["ncs_root"],
-                    environment=environment,
-                    log_path=inputs["build_path"] / CONTEXT_DIRECTORY / "logs" / "flash.log",
-                    runner=args.runner,
-                    probe_id=probe_id,
-                    hex_path=inputs["hex"],
-                    hex_sha256=inputs["hex_sha256"],
-                    timeout_seconds=timeout_seconds,
-                )
-            print(f"NU54_UPLOAD_PASS runner={args.runner} probe={mask_probe_id(probe_id)}")
+                flash_target(args, inputs, tools, environment, targets[0], timeout_seconds, recheck=False)

@@ -1,0 +1,104 @@
+name: 0.8.1 RC1 Boards Manager installation
+
+on:
+  push:
+    branches: [Dev-0.8.1]
+    paths:
+      - '.github/workflows/v081-rc1-install.yml'
+      - 'tools/ci/host_native_package_consumer.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RC1_SOURCE: 7edb1be153c7851c2addb13b4ae36deceb23749c
+  RC1_VERSION: 0.8.1-rc.1
+  PYTHONUTF8: '1'
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ env.RC1_SOURCE }}
+          submodules: recursive
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: 3.12.10
+      - name: Reproduce the pinned candidate
+        run: python -B tools/ci/host_native_package.py --source "$RC1_SOURCE" --version "$RC1_VERSION" --output "$RUNNER_TEMP/rc1"
+      - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: rc1-install-input
+          path: |
+            ${{ runner.temp }}/rc1/package/
+            ${{ runner.temp }}/rc1/bootstrap-tools/
+            ${{ runner.temp }}/rc1/producer.json
+          retention-days: 14
+          if-no-files-found: error
+
+  install:
+    name: ${{ matrix.runner }} / ${{ matrix.route }}
+    needs: package
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [windows-2025, ubuntu-24.04]
+        route: [clean, upgrade]
+        include:
+          - runner: windows-2025
+            platform: windows-x86_64
+            root: D:/n8
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+            root: /tmp/n8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          submodules: recursive
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: 3.12.10
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: rc1-install-input
+          path: ${{ runner.temp }}/rc1
+      - name: Check out the original RC1 payload
+        shell: bash
+        run: |
+          git merge-base --is-ancestor "$RC1_SOURCE" "$GITHUB_SHA"
+          git worktree add --detach "$RUNNER_TEMP/rc1-source" "$RC1_SOURCE"
+          git -C "$RUNNER_TEMP/rc1-source" submodule update --init --recursive
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        with:
+          path: ${{ matrix.root }}/state/downloads
+          key: host-native-download-v1-${{ matrix.platform }}-${{ hashFiles('tools/nu54-prerequisites/platform-pins-3.4.2.json') }}
+      - name: Install the candidate and compile its Standard Blink
+        shell: bash
+        env:
+          ROUTE: ${{ matrix.route }}
+          WORK_ROOT: ${{ matrix.root }}
+        run: |
+          flags=()
+          if [[ "$ROUTE" == upgrade ]]; then flags+=(--upgrade-from-v080); fi
+          python -B tools/ci/host_native_package_consumer.py \
+            --repository "$RUNNER_TEMP/rc1-source" --source "$RC1_SOURCE" --version "$RC1_VERSION" \
+            --producer "$RUNNER_TEMP/rc1" --work-root "$WORK_ROOT" --mode smoke "${flags[@]}"
+      - name: Retain receipts and build outputs
+        if: always()
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
+        with:
+          name: rc1-${{ matrix.runner }}-${{ matrix.route }}
+          path: |
+            ${{ matrix.root }}/reports/
+            ${{ matrix.root }}/logs/
+            ${{ matrix.root }}/targets/
+          retention-days: 14
+          if-no-files-found: warn

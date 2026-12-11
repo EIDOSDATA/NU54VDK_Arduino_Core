@@ -1,0 +1,241 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-11",
+  "branch": "Dev-0.8.1",
+  "reviewed_parent": "b37fec3f8df593eb78023b9b21d1bca8f7d504f3",
+  "source_sha256": {
+    "boards.txt": "f31bb2caf7b78c014c542c5b1fac70d235fb45a684b92c02fef36ed9790e1abc",
+    "platform.txt": "ba25fac63d6e0777b4c0650556efe21f62ff773e2b9873944a21f005b234e304",
+    "tools/nu54-builder/src/nu54_builder_impl/board_aliases.py": "03ba2eb3c18b566bc7ee5588cfc59f8cc4139bee1aa990052c401b7bc7aca272",
+    "tools/nu54-builder/src/nu54_builder_impl/cli.py": "05175dd57a7cdce74fd12a333b2a2b296c2ca7f4baed7701e00b206956be84c9",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_picker.py": "758e96a42d2303496027127191d6a907e1e988ba36c4e143b9ba120f91e3570e",
+    "tools/nu54-builder/src/nu54_builder_impl/dk_upload.py": "2f59317011486d53dcdaa113482b00f4d2152ccb6cd400ac149d64fb7039edb8",
+    "tools/nu54-builder/src/nu54_builder_impl/upload.py": "e35db92edaa26e8f69f074da09f9ef33d97d3506584e175683f771c0ec31c497"
+  },
+  "physical_alias_and_selection": {
+    "status": "PASS",
+    "host": {
+      "os": "macOS 27.2.1",
+      "build": "26B131",
+      "architecture": "arm64",
+      "arduino_ide_version": "2.3.11",
+      "arduino_cli_version": "1.6.0",
+      "sdk": "NCS 3.4.2",
+      "toolchain_bundle": "fa36dcc52a"
+    },
+    "hardware": "Nordic nRF54L15 DK (PCA10156) × 2, onboard J-Link",
+    "method": "IOService USB 부모 및 VCOM1, nrfutil, Arduino CLI 포트, pyOCD 열거를 대조했다. Arduino CLI 개발 플랫폼에서 별칭 관리 서브명령 및 업로드 대상 선택 함수를 호출해 실제 Tk 위젯을 조작했다. 업로드 도구의 실행 진입점은 선택 전용 시험기로 대체했고 실행 가능한 manifest는 두지 않았다.",
+    "alias_store": "각 실행에서 격리한 사용자 데이터 폴더를 사용했다. 같은 시험의 8개 새 프로세스는 해당 폴더를 공유했다.",
+    "upload_probe_options": [
+      "board_aliases",
+      "dk_jlink_multi"
+    ],
+    "feature_set": "standard",
+    "native_window_receipts": {
+      "identity_sha256": {
+        "A": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+        "B": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+      },
+      "cases": {
+        "save": {
+          "decision": "ALIASES_ONLY",
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "names_before": {
+              "B": "",
+              "A": ""
+            },
+            "action": "save"
+          }
+        },
+        "restore": {
+          "decision": "ALIASES_ONLY",
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "names_before": {
+              "B": "실기 B",
+              "A": "실기 A"
+            },
+            "action": "restore"
+          }
+        },
+        "cancel_edit": {
+          "decision": "ALIASES_ONLY",
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "names_before": {
+              "B": "실기 B",
+              "A": "실기 A"
+            },
+            "action": "cancel_edit"
+          }
+        },
+        "A": {
+          "decision": "SELECTED",
+          "probe_sha256": [
+            "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4"
+          ],
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "initial_checked": 0,
+            "zero_selection_disabled": true,
+            "ide_current_board": null
+          }
+        },
+        "B": {
+          "decision": "SELECTED",
+          "probe_sha256": [
+            "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+          ],
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "initial_checked": 0,
+            "zero_selection_disabled": true,
+            "ide_current_board": "A"
+          }
+        },
+        "A+B": {
+          "decision": "SELECTED",
+          "probe_sha256": [
+            "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+            "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4"
+          ],
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "initial_checked": 0,
+            "zero_selection_disabled": true,
+            "ide_current_board": "B"
+          }
+        },
+        "clear_B": {
+          "decision": "ALIASES_ONLY",
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "names_before": {
+              "B": "실기 B",
+              "A": "실기 A"
+            },
+            "action": "clear_B"
+          }
+        },
+        "check_clear": {
+          "decision": "ALIASES_ONLY",
+          "ui": {
+            "visible": true,
+            "physical_rows": 2,
+            "names_before": {
+              "B": "",
+              "A": "실기 A"
+            },
+            "action": "check_clear"
+          }
+        }
+      },
+      "usb_inventory_unchanged": true
+    },
+    "observed_actions": {
+      "programming_commands": 0,
+      "reset_commands": 0,
+      "flash_readback": "NOT_RUN",
+      "mixed_physical_boards": "NOT_RUN"
+    },
+    "harness_retest": "첫 시험 8건 통과. 반복 실행 때 이전 시험 폴더에 남은 A 별칭 때문에 빈 초기값 단언에서 중단됐다. 실행별로 새 시험 폴더를 사용해 8건을 다시 통과했다."
+  },
+  "simulated_retry": {
+    "status": "PASS",
+    "hardware": "none",
+    "method": "검증된 빌드 매니페스트와 가상 USB 목록을 사용하고 run_flash_process를 모의 기록기로 교체했다. 각 호출에서 HEX 경로·SHA-256·프로브 해시·백엔드 제한과 --no-rebuild를 검사했다.",
+    "cases": [
+      {
+        "case": "B 실패 후 남은 보드 모두 선택",
+        "retry_candidates": {
+          "B": "실패",
+          "C": "미시도"
+        },
+        "writes": [
+          "A",
+          "B",
+          "B",
+          "C"
+        ],
+        "result": "3/3"
+      },
+      {
+        "case": "B 실패 후 미시도 C만 선택",
+        "writes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "result": "E_UPLOAD_PARTIAL, 2/3"
+      },
+      {
+        "case": "재시도 중 C 실패 후 C만 다시 선택",
+        "writes": [
+          "A",
+          "B",
+          "B",
+          "C",
+          "C"
+        ],
+        "result": "3/3"
+      },
+      {
+        "case": "재시도 취소",
+        "writes": [
+          "A",
+          "B"
+        ],
+        "result": "첫 실패의 종료 코드 17 보존"
+      },
+      {
+        "case": "완료한 A를 재시도 대상으로 전달",
+        "writes": [
+          "A",
+          "B"
+        ],
+        "result": "E_PROBE_BACKEND"
+      },
+      {
+        "case": "다른 보드가 실패한 B의 포트에 연결됨",
+        "writes": [
+          "A",
+          "B"
+        ],
+        "result": "B 식별값 불일치로 재기록 차단"
+      },
+      {
+        "case": "NU54VDK 완료 후 Nordic DK만 재시도",
+        "writes": [
+          "CMSIS-DAP",
+          "J-Link",
+          "J-Link"
+        ],
+        "result": "2/2"
+      },
+      {
+        "case": "runner 종료 후 flash.log 쓰기 실패",
+        "result": "성공 또는 원래 오류 코드 보존"
+      }
+    ],
+    "test_files": [
+      "tests/host/test_m8_flash.py",
+      "tests/host/test_dk_upload_selection.py",
+      "tests/host/test_dk_picker_widgets.py",
+      "tests/host/test_host_upload_process.py"
+    ]
+  },
+  "local_checks": {
+    "host_tests": 79,
+    "m12_contract_tests": 48,
+    "arduino_cli_resolved_alias_tool": "nu54_board_aliases",
+    "arduino_1200bps_touch": false
+  }
+}

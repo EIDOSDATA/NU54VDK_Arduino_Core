@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "candidate": "0.8.1-rc.1",
+  "verification_date": "2026-12-11",
+  "branch": "Dev-0.8.1",
+  "publication": "private candidate; no public GitHub release or tag; stable 0.8.0",
+  "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": {
+    "os": "macOS 27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "arduino_ide": "2.3.11",
+    "bundled_cli": "1.6.0 (50a0e80da)"
+  },
+  "package": {
+    "reproducible_bytes": true,
+    "archive": {
+      "filename": "nucode-nu54dk-zephyr-0.8.1-rc.1.zip",
+      "sha256": "88b2ece2cc726b4b3fa4c4dc61d54ca8044081d91964a890d43ddecc10c64e70",
+      "size": 13267661
+    },
+    "index": {
+      "filename": "package_nucode_nu54dk_rc_index.json",
+      "sha256": "b59e690948af89a73406ba707ef251a9666d75b7a652fdb7ea3912f5e6dacf90"
+    },
+    "sidecar_sha256": {
+      "nucode-nu54dk-zephyr-0.8.1-rc.1.spdx.json": "adbaa8c91ad49906a5875391357b289b75b5621d54a4919d1dcb57c181b2018e",
+      "nucode-nu54dk-zephyr-0.8.1-rc.1.THIRD_PARTY_NOTICES.md": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+      "nucode-nu54dk-zephyr-0.8.1-rc.1.CHECKSUMS.sha256": "fe306928be4336aaaa0de836ae33f1849e40b94d6076e4502d580cefdd800d2d",
+      "nucode-nu54dk-zephyr-0.8.1-rc.1.zip": "88b2ece2cc726b4b3fa4c4dc61d54ca8044081d91964a890d43ddecc10c64e70",
+      "nucode-nu54dk-zephyr-0.8.1-rc.1.release-manifest.json": "b73384c8db22e75608b307861711ad3c1f6146defe080a1333e462508c478c71",
+      "nucode-nu54dk-zephyr-0.8.1-rc.1.license-inventory.json": "21518b2257b21aadc777580ca2ec84c9a5505954a393e3147da53faaf92fc42d"
+    },
+    "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "bootstrap_pins_sha256": "f7aedbb03d22b77faa9759c2c704b9df0b78dc384f92a850b72158b738381348",
+    "runtime_payload_sha256": "1910ba4e13e83617efc323c9bd91aa8c7051ffd69f848308c73bc9d3e161c2ab",
+    "toolchain_bundle_ids": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "bootstrap_tools": {
+      "linux-x86_64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "size": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 4536,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      },
+      "macos-arm64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "size": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 1665,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      },
+      "windows-x86_64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "size": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 3348,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      }
+    },
+    "bootstrap_tools_publication": "PUBLISHED"
+  },
+  "install_transport": "동일 ZIP과 공개 초기 Python 도구를 127.0.0.1의 HTTP 미러에서 제공했다. 검증용 인덱스 사본에서는 자산 URL을 미러 주소로 바꿨다.",
+  "cli_boards_manager": {
+    "fresh_command": "core install nucode:zephyr@0.8.1-rc.1 --run-post-install",
+    "upgrade_command": "core upgrade nucode:zephyr --run-post-install",
+    "paths": {
+      "fresh": {
+        "fresh_nucode_platform_directory": true,
+        "index_urls_loopback": true,
+        "initial_core_list": {
+          "platforms": []
+        },
+        "installed": {
+          "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+          "version": "0.8.1-rc.1",
+          "verified_archive_files": 1003,
+          "git_checkout_used_as_installation": false
+        },
+        "archive_sha256": "88b2ece2cc726b4b3fa4c4dc61d54ca8044081d91964a890d43ddecc10c64e70",
+        "user_sketch_preserved": true,
+        "core_list": "0.8.1-rc.1",
+        "prerequisite": {
+          "status": "ready",
+          "platform_key": "macos-arm64",
+          "ncs_version": "v3.4.2",
+          "toolchain_bundle_id": "fa36dcc52a",
+          "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+        },
+        "shared_sdk_ready_unchanged": true
+      },
+      "upgrade": {
+        "fresh_nucode_platform_directory": true,
+        "index_urls_loopback": true,
+        "initial_core_list": {
+          "platforms": []
+        },
+        "baseline": {
+          "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+          "version": "0.8.0",
+          "verified_archive_files": 999,
+          "git_checkout_used_as_installation": false,
+          "archive_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9"
+        },
+        "old_directory_removed": true,
+        "installed": {
+          "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+          "version": "0.8.1-rc.1",
+          "verified_archive_files": 1003,
+          "git_checkout_used_as_installation": false
+        },
+        "archive_sha256": "88b2ece2cc726b4b3fa4c4dc61d54ca8044081d91964a890d43ddecc10c64e70",
+        "user_sketch_preserved": true,
+        "core_list": "0.8.1-rc.1",
+        "prerequisite": {
+          "status": "ready",
+          "platform_key": "macos-arm64",
+          "ncs_version": "v3.4.2",
+          "toolchain_bundle_id": "fa36dcc52a",
+          "platform_pins_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f"
+        },
+        "shared_sdk_ready_unchanged": true
+      }
+    }
+  },
+  "ide_boards_manager": {
+    "fresh": {
+      "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+      "version": "0.8.1-rc.1",
+      "verified_archive_files": 1003,
+      "git_checkout_used_as_installation": false,
+      "zip_sha256": "88b2ece2cc726b4b3fa4c4dc61d54ca8044081d91964a890d43ddecc10c64e70",
+      "sketchbook_preserved": true,
+      "ready": true
+    },
+    "baseline": {
+      "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+      "version": "0.8.0",
+      "verified_archive_files": 999,
+      "git_checkout_used_as_installation": false,
+      "zip_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+      "sketchbook_preserved": true,
+      "ready": true
+    },
+    "upgrade": {
+      "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+      "version": "0.8.1-rc.1",
+      "verified_archive_files": 1003,
+      "git_checkout_used_as_installation": false,
+      "zip_sha256": "88b2ece2cc726b4b3fa4c4dc61d54ca8044081d91964a890d43ddecc10c64e70",
+      "sketchbook_preserved": true,
+      "ready": true
+    },
+    "observations": [
+      "빈 NUCODE 설치 상태에서 0.8.1-rc.1 INSTALL을 클릭하고 0.8.1-rc.1 installed와 REMOVE를 확인했다.",
+      "동일한 격리 GUI에서 공개 0.8.0을 선택해 설치한 뒤 0.8.0 installed, 0.8.1-rc.1 및 UPDATE가 표시됐다.",
+      "UPDATE를 클릭한 뒤 0.8.0을 0.8.1-rc.1로 교체하는 IDE 출력, installed 및 REMOVE를 확인했다. 세 단계마다 설치 ZIP의 모든 파일을 대조했다."
+    ]
+  },
+  "ide_runtime": {
+    "board": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_set": "Standard peripherals",
+    "modes": [
+      "Manage board aliases (no flash)",
+      "NU54VDK + Nordic nRF54L15 DK (choose boards)"
+    ],
+    "blink_build": {
+      "sketch": "packaged Standard Blink",
+      "product_identity": {
+        "package_version": "0.8.1-rc.1",
+        "source_version": "0.8.1"
+      },
+      "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink_multi,feature_set=standard",
+      "embedded_core_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+      "artifacts": {
+        "elf": {
+          "size": 2313424,
+          "sha256": "02045ac840d65e2815a52542e3eaad2ed606bbb5db974a9e1ef850ae13ab7b0d"
+        },
+        "hex": {
+          "size": 230412,
+          "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+        }
+      }
+    },
+    "windows": [
+      {
+        "mode": "board-aliases",
+        "title": "NUCODE · 보드 별칭 관리",
+        "visible": true,
+        "board_rows": 2,
+        "unique_physical_rows": 2,
+        "visible_alias_fields": 2,
+        "visible_checkboxes": 0,
+        "checked": 0,
+        "confirm_text": "별칭 저장",
+        "confirm_enabled": true,
+        "cancel_visible": true,
+        "test_closed_without_confirmation": true
+      },
+      {
+        "mode": "flash",
+        "title": "NUCODE · 업로드 대상 선택",
+        "visible": true,
+        "board_rows": 2,
+        "unique_physical_rows": 2,
+        "visible_alias_fields": 0,
+        "visible_checkboxes": 2,
+        "checked": 0,
+        "confirm_text": "선택한 0대에 업로드",
+        "confirm_enabled": false,
+        "cancel_visible": true,
+        "test_closed_without_confirmation": true
+      }
+    ],
+    "method": "실제 IDE의 Upload 버튼과 원본 RC1 레시피를 사용했다. 격리된 초기 Python에 일시적인 Tk 시험 관찰기를 추가해 실제 창이 매핑된 뒤 열과 위젯 상태를 읽고 메인 루프를 끝냈다. 선택이나 저장을 승인하지 않았다. 관찰기는 시험 뒤 제거했다.",
+    "alias_ide_result": "별칭 관리 취소 · 펌웨어 기록 0대",
+    "selection_ide_result": "[NU54:E_UPLOAD_CANCELLED], exit 2"
+  },
+  "physical": {
+    "boards": "Nordic nRF54L15 DK × 2",
+    "probe_sha256": [
+      "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668"
+    ],
+    "protection": "USB 부모와 두 J-Link를 대조한 뒤 양쪽의 원본 OS 프로브 잠금을 시험 전체에 걸어 두었다. 업로드 세션에 flash.log가 생성되지 않았고 종료 후 잠금을 해제했다.",
+    "programming": 0,
+    "resets": 0,
+    "global_arduino_install_after_test": "0.8.0"
+  },
+  "test_notes": [
+    "로컬 계약 시험의 첫 실행에서 PATH에 CMake가 없어 실패했다. 고정 SDK의 bin을 PATH에 추가한 뒤 26개 모두 통과했다.",
+    "첫 IDE 별칭 실행은 앱 식별자가 없는 독립 Tk 창이 접근성 목록에 없어 시험 프로세스를 종료했다. 격리된 시험 관찰기를 사용하는 두 번째 실행에서 2개 보드 행과 입력칸, 취소 결과를 확인했다."
+  ],
+  "local_tests": {
+    "package_and_identity": 26,
+    "m12_contract": 48,
+    "selection_and_simulated_batch": 16
+  },
+  "not_run": [
+    "NU54VDK physical USB",
+    "firmware upload and flash readback",
+    "Windows/Linux RC1 Boards Manager installation"
+  ]
+}

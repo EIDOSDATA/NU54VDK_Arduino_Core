@@ -251,33 +251,33 @@ class M10PackagingTests(unittest.TestCase):
             PACKAGE.validate_index(broken, artifact_dir=self.output)
 
     def test_10a_checked_in_stable_index_has_current_public_identity(self) -> None:
-        """! @brief 공개 v0.8.0 catalog와 세 Host의 초기 Python pin을 검증합니다. """
+        """! @brief 공개 v0.8.1 catalog와 세 Host의 초기 Python pin을 검증합니다. """
 
         index = REPO_ROOT / PACKAGE.STABLE_INDEX_FILENAME
         data = index.read_bytes()
         self.assertEqual(len(data), 2982)
         self.assertEqual(
             hashlib.sha256(data).hexdigest(),
-            "f9c4d963ed8f9b45276d9ef53c79c2ef3abf7a739eb55ad2581d0a53cf838a31",
+            "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
         )
         package, = json.loads(data)["packages"]
         platform, = package["platforms"]
         self.assertEqual(package["websiteURL"], PACKAGE.implementation.model.CATALOG_REPOSITORY_URL)
         self.assertEqual(package["name"], PACKAGE.VENDOR)
         self.assertEqual(platform["architecture"], PACKAGE.ARCHITECTURE)
-        self.assertEqual(platform["version"], "0.8.0")
+        self.assertEqual(platform["version"], "0.8.1")
         self.assertEqual(platform["name"], "NUCODE NU54VDK Zephyr Boards")
         self.assertEqual(
             platform["boards"],
             [{"name": "NU54VDK (nRF54L15, Zephyr)"}, {"name": "Nordic nRF54L15 DK"}],
         )
-        filename = PACKAGE.archive_filename("0.8.0")
+        filename = PACKAGE.archive_filename("0.8.1")
         self.assertEqual(platform["archiveFileName"], filename)
-        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.8.0/{filename}")
-        self.assertEqual(platform["size"], "13220987")
+        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.8.1/{filename}")
+        self.assertEqual(platform["size"], "13257566")
         self.assertEqual(
             platform["checksum"],
-            "SHA-256:e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+            "SHA-256:3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
         )
         native = PACKAGE.implementation.native
         pins = native.load_bootstrap((REPO_ROOT / native.BOOTSTRAP_PATH).read_bytes())
@@ -307,7 +307,7 @@ class M10PackagingTests(unittest.TestCase):
         crlf_bytes = stable_bytes.replace(b"\n", b"\r\n")
         self.assertNotEqual(
             hashlib.sha256(crlf_bytes).hexdigest(),
-            "f9c4d963ed8f9b45276d9ef53c79c2ef3abf7a739eb55ad2581d0a53cf838a31",
+            hashlib.sha256(stable_bytes).hexdigest(),
         )
 
     def test_10ab_retired_preview_feed_advertises_no_downloads(self) -> None:
