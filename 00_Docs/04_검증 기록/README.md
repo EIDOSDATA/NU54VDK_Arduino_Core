@@ -4,6 +4,8 @@
 
 후보의 ZIP·인덱스를 두 번 생성해 대조했다. macOS에서 실제 IDE 카드의 신규 설치·0.8.1 갱신과 독립 CLI 설치본의 Blink 빌드를 확인했다. Windows·Ubuntu 러너에서도 신규·갱신 4개 경로 모두 설치 파일 검증과 Blink 빌드가 통과했다. [RC1 결과](../05_릴리스/v0.9.0/RC1.md) · [지원표](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md) · [자산 해시](evidence/m41-v090-rc1-package.json) · [macOS IDE·CLI](evidence/m41-v090-rc1-boards-manager.json) · [Windows·Ubuntu](evidence/m41-v090-rc1-windows-linux.json)
 
+같은 RC1으로 공개 0.8.0에서 직접 갱신한 결과는 macOS IDE·CLI, Windows·Ubuntu 러너 CLI에서 확인했다. Mac의 갱신 설치본에서 9개 Feature set의 기존 대표 예제 16종을 두 보드 메뉴로 빌드한 결과는 32/32 통과다. [0.8.0 직접 갱신](evidence/m41-v090-rc1-direct-080.json) · [설치본 예제별 결과](evidence/m41-v090-rc1-installed-examples.json)
+
 ## v0.9.0 개발판 Arduino IDE 디버깅
 
 macOS의 Arduino IDE 2.3.11이 Nordic DK 두 대를 선택 창에 표시했다. 한 대를 골라 온보드 J-Link로 연결했고, Blink 86행 중단점에서 프로그램 카운터가 `0xbe32`인 것을 확인했다. **Step Over**로 한 줄을 실행하고 변수 `high`의 `false`와 `true`를 관측했다. **Continue**로 재개한 뒤 LED0의 전환 간격 중앙값은 250.54 ms였다.

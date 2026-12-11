@@ -4,6 +4,55 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m41-v090-rc1-upgrade-080-examples",
+      "date": "2026-12-12",
+      "reviewed_parent": "7fba2860ea554dff4eed92a1c486fe104f8cb6df",
+      "scope": "공개 0.8.0에서 0.9.0 RC1으로 직접 갱신한 세 호스트의 원장, 두 보드 메뉴에서 갱신 설치본의 기존 무선·주변장치 대표 예제를 빌드한 결과, 다음 정식 패키지 검증 작업을 대조했다.",
+      "checks": {
+        "markdown_files": 592,
+        "local_references": 6555,
+        "heading_or_anchor_references": 262,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "host_native_package_tests": 10,
+        "m12_docs_gate": "PASS",
+        "representative_installed_builds": 32,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "1083b5bd77756b99735c971151aec3f68b1f84a0b7ed5765d05b3d47e559c727",
+          "bytes_utf8_lf": 54313
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "8ff1348061c7fd6ee891c6842f7ba088db676db651b30d20743205cd64ef0c9e",
+          "bytes_utf8_lf": 62856
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC1.md",
+          "sha256_utf8_lf": "2c1965e72290b00fa443b37edcd1d4656486e870bb830fc4cfd9538d2b064e5e",
+          "bytes_utf8_lf": 10192
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/SUPPORT_MATRIX.md",
+          "sha256_utf8_lf": "01aa775018f443d2b5256dc02f152a69e6916ab326d8de06e8360cf5f9263e32",
+          "bytes_utf8_lf": 8995
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "ce8e11dbb837bdd8a656dde5f09d8e79bfb1530eaae05dea6471e8e5c6a244f3",
+          "bytes_utf8_lf": 10941
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "56a059c981386c39f0dd1442388853061e00b064ab5fbfa1ada20d59ca539776",
+          "bytes_utf8_lf": 17095
+        }
+      ]
+    },
+    {
       "id": "m41-v090-rc1-install",
       "date": "2026-12-12",
       "reviewed_parent": "003d1588190c679069656e3f3c22a237e2cf0e4a",
