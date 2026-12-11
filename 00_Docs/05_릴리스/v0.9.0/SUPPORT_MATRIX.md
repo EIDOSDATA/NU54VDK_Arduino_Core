@@ -52,4 +52,6 @@ Windows 11의 공개 RC2에서 기본 런처가 `_socket` 모듈을 읽지 못�
 
 Ubuntu 26.04.1 LTS의 공개 RC2에서 SDK Python이 `libpython3.12.so.1.0`을 불러오지 못했다. 스케치의 임시 Python 실행기를 사용해 Arduino에서 창을 열었다. Ozone 3.40i는 대상 연결에 실패했고, Ozone 3.52a에서는 같은 업로드 ELF로 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE34`)과 재개를 확인했다. 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>)
 
+개발 브랜치 `6d0881d3`의 디버거 실행기는 Boards Manager Python을 설치 위치에서 직접 호출한다. Ubuntu의 시험 설치본에서 임시 Python 설정 없이 **Start Debugging**으로 Ozone 3.52a를 열어 같은 시험 DK에서 86행의 하드웨어 중단점과 재개를 확인했다. 수정 실행기의 Windows 실기는 대기 중이다. [Ubuntu 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
+
 두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Windows·Ubuntu의 Arduino IDE 기본 디버거 실기는 대기 중이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)

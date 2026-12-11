@@ -25,6 +25,8 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **Ubuntu RC2 Ozone 실기를 마쳤습니다.** Ubuntu 26.04.1 LTS에서 같은 시험 DK에 Blink를 한 번 업로드했습니다. 기본 실행의 SDK Python 로딩 오류를 기록했습니다. 임시 Python 실행기와 Ozone 3.52a를 사용해 같은 ELF로 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. 사용자가 LED0 점멸을 육안으로 확인한 뒤 Ozone을 종료했습니다. [Ubuntu 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>) · [호스트별 현장 인계](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
+**개발 브랜치의 Arduino 디버거는 Boards Manager Python을 설치 위치에서 직접 실행합니다.** 수정 소스 `6d0881d3`의 시험 설치본에서 **Start Debugging**을 한 번 눌러 Ubuntu의 Ozone 3.52a를 열었습니다. 시험 DK의 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. Windows 실행 경로는 패키지 명세와 대조했고 수정본의 Windows 실기는 남아 있습니다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
+
 ### v0.8.1 업로드 개선 기록
 
 0.8.1에는 Nordic DK 한 대의 자동 식별, 여러 대의 포트 선택, 분리·불일치 시 업로드 중단을 반영했습니다. macOS에서 실물 DK 한 대의 자동 선택과 두 대를 동시에 연결한 상태의 포트 선택을 확인했습니다. 네 VCOM 모두 해당 보드의 J-Link를 선택했고, 기존 단일 대상 메뉴에서 두 대를 연결한 채 포트를 생략하거나 다른 DK의 프로브를 지정하면 기록 전에 중단했습니다. 두 보드의 펌웨어를 유지했습니다. Windows·Linux의 실물 USB 검증은 남아 있습니다. [업로드 방법](<02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>) · [대상 선택 검증 기록](<04_검증 기록/evidence/v0.8.1-dk-upload-selection.json>)

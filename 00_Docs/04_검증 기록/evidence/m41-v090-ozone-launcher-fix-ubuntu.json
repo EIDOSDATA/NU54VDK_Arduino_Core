@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tested_on_kst": "2026-12-12",
+  "platform": {
+    "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "private_test_version": "0.9.0-rc.3",
+    "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+    "installation": "격리된 Arduino 데이터 디렉터리에 임시 루프백 Boards Manager 인덱스로 설치했다."
+  },
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS x86_64",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "ozone": "3.52a",
+    "gui": "임시 X11 세션의 실제 Arduino IDE와 Ozone",
+    "ozone_selection": "별도 경로에 있는 Ozone 3.52a를 NUCODE_OZONE_PATH로 지정했다."
+  },
+  "target": {
+    "board": "Nordic nRF54L15 DK",
+    "probe_suffix": "3094",
+    "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "upload_port": "/dev/ttyACM2",
+    "picker_vcom1": "/dev/ttyACM3"
+  },
+  "upload": {
+    "status": "PASS",
+    "entry": "Arduino IDE Upload",
+    "sketch": "NUCODE_NU54DK/examples/Blink/Blink.ino",
+    "feature_set": "standard",
+    "successful_uploads": 1,
+    "sector_erase_count": 20,
+    "bytes_programmed": 81920,
+    "auto_unlock": false,
+    "recover_requested": false,
+    "finished_at_utc": "2026-12-11T21:34:41.832456Z",
+    "elf_sha256": "6001581fa994cf1d5cab961ea5c0bed94c1324e832b3176216948982dff3f1e0",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "receipt_sha256_after_continue_and_close": "5f0f3c8dccaf85dd9107a97890af52661d653aad373f22a074266cf06a128fee"
+  },
+  "launcher": {
+    "entry": "Tools → Debugger → Open in Ozone → Start Debugging",
+    "start_debugging_clicks": 1,
+    "start_utc": "2026-12-11T21:34:52Z",
+    "python_version": "3.12.16-20261026.nu54.1",
+    "python_executable_relative_to_tool": "bin/python3.12",
+    "process_executable_matches_arduino_cli_debug_configuration": true,
+    "process_isolated": true,
+    "python_environment_overrides": [],
+    "build_debug_python_path_exists": false,
+    "ozone_window_opened": true
+  },
+  "debug": {
+    "attach_utc": "2026-12-11T21:35:32Z",
+    "project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+    "uploaded_elf_sha256_matches": true,
+    "connect_mode": "CM_ATTACH",
+    "breakpoint_mode": "BP_TYPE_HARD",
+    "flash_download_and_probe_firmware_update_disabled": true,
+    "ozone_load_warning": 186,
+    "breakpoint": {
+      "observed_utc": "2026-12-11T21:35:38Z",
+      "file": "Blink.ino",
+      "line": 86,
+      "symbol": "writeBuiltinLed(bool)",
+      "pc": "0x0000BE34",
+      "cpu_status": "CPU halted"
+    },
+    "resume_utc": "2026-12-11T21:35:49Z",
+    "breakpoint_cleared": true,
+    "cpu_status_after_continue": "CPU running",
+    "closed_utc": "2026-12-11T21:36:08Z",
+    "ozone_owner_and_temporary_project_removed": true
+  },
+  "automated_tests": {
+    "test_native_debug_paths": 11,
+    "test_ozone": 16,
+    "test_host_native_package": 10,
+    "status": "PASS",
+    "host_python_path": "Windows, Linux, macOS 경로를 Boards Manager runtime 명세와 대조했다."
+  },
+  "windows_physical_retest": "NOT_RUN"
+}

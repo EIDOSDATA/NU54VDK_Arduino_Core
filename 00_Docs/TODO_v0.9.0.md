@@ -107,6 +107,8 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 공개 프리릴리스 `0.9.0-rc.2`는 `bd7805c0`에서 만들었다. Windows 11에서 Standard Blink를 빌드해 시험 DK에 한 번 업로드했다. RC2 기본 런처는 `_socket` 오류로 종료됐다. 디버거 Python 경로를 임시로 바꾸고 같은 ELF로 Ozone 3.50a 연결·하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했고 Ozone 종료도 확인했다. Ubuntu는 같은 DK에 Blink를 한 번 업로드했다. 기본 런처의 SDK Python 로딩 오류 및 Ozone 3.40i의 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a에서 같은 ELF로 86행 중단점(PC `0x0000BE34`)과 재개를 확인했다. 사용자 LED0 점멸 확인 후 Ozone을 종료했다. [Ubuntu 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>) · [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) [새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md) · [공개 RC2의 macOS 설치](<04_검증 기록/evidence/m41-v090-rc2-public-install-macos.json>)
 
+Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는 디버거가 Boards Manager Python을 설치 위치에서 직접 실행하도록 수정했다. `6d0881d3`의 로컬 패키지를 Ubuntu에 설치해 첫 Start Debugging으로 Ozone 3.52a가 열리고, 대상 DK의 86행 중단점(PC `0x0000BE34`)에서 정지·재개하는 것을 확인했다. Windows는 패키지 실행 경로를 검사했고 수정본 실기는 남아 있다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
+
 ## M39부터 정식 공개까지
 
 | 단계 | 목표 | 다음 단계로 넘길 증거 |
