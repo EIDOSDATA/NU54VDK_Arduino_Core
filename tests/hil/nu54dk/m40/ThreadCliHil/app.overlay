@@ -1,0 +1,19 @@
+/* SPDX-License-Identifier: MIT */
+/* 실기 데이터셋은 원래 EEPROM 및 BLE 본딩과 분리하고, 링크할 때 이미지 끝을 검사한다. */
+&slot0_partition {
+    #address-cells = <1>;
+    #size-cells = <1>;
+    ranges = <0x0 0x0 0x16c000>;
+
+    thread_hil_storage: partition@d0000 {
+        compatible = "zephyr,mapped-partition";
+        label = "thread-hil";
+        reg = <0xd0000 0x8000>;
+    };
+};
+
+/ {
+    chosen {
+        zephyr,settings-partition = &thread_hil_storage;
+    };
+};

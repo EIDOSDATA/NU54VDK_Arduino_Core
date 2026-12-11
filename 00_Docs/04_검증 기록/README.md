@@ -1,5 +1,9 @@
 # 검증 기록
 
+## v0.9.0 M40 OpenThread
+
+Nordic DK 두 대에서 FTD 부모와 수면형 MTD 자식이 망을 구성했다. 부모 연결 단절, 자식 재부팅, 부모 재부팅 뒤의 복구와 양방향 IPv6/UDP를 확인했다. [결과와 사용 범위](../TODO_v0.9.0.md#m40-openthread-실기-결과) · [역할·폴링·UDP·이미지 원장](evidence/m40-ncs342-thread-two-dk.json)
+
 ## v0.9.0 M39 무선 송수신과 BLE 공존
 
 Nordic DK 두 대에서 IEEE 802.15.4·ESB 양방향 송수신, 필터, 무응답 재시도와 재시작을 확인했다. 두 BLE 공존 조합에서 Mac은 각각 7개 NUS 응답의 전체 바이트를 확인했다. [실기 결과와 제한](../TODO_v0.9.0.md#m39-무선-실기-결과) · [장치별 기록과 이미지 해시](evidence/m39-ncs342-radio-two-dk.json)

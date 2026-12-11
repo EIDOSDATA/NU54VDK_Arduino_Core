@@ -4,6 +4,58 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m40-openthread-two-dk-ncs342",
+      "date": "2026-12-11",
+      "reviewed_parent": "e723893b71f48255dd68833622e58e050a495608",
+      "scope": "Nordic DK 두 대에서 확인한 FTD 부모·수면형 MTD 자식, 데이터셋 전달·재가입, IPv6/UDP 양방향 수신과 폴링 기록을 문서와 대조했다. 일반 프로파일의 HUK 준비 조건, UART 셸 소유권과 M41 인계 범위를 검토했다.",
+      "checks": {
+        "markdown_files": 590,
+        "local_references": 6497,
+        "heading_or_anchor_references": 254,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "cdd3f9cffe370814edb3ed6bb477f5ccdf5633d514cd372ff177649a3adfe53f",
+          "bytes_utf8_lf": 53799
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "a7d1bf336f151d06a3ec515184741a72f57bf1d6e47e33b2affe7fa8245e2657",
+          "bytes_utf8_lf": 22436
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "019455e1dbd05b3dc68b2aa47bd4dc330f0e4ecc823a6bde7e17cf6321b45a4a",
+          "bytes_utf8_lf": 60064
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "9d4b1e6dae2522d06800dacf16f2d76ca6e9a58aecc7fb5ec0b3321830301afc",
+          "bytes_utf8_lf": 9209
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "54a6cea9428c7f42b02be65b7479ac71b108a961901d782003854ab6110a000a",
+          "bytes_utf8_lf": 10984
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "fed08223027e5b6764eda58990aceb6843e9d32c16fe27a7a9dc5bd07ef77d41",
+          "bytes_utf8_lf": 14547
+        },
+        {
+          "path": "tests/hil/nu54dk/m40/README.md",
+          "sha256_utf8_lf": "829c40ad8081c9d86c0bd8cf1a3c142058aec1c5ea98e7bad1ca73911a8b81fa",
+          "bytes_utf8_lf": 4021
+        }
+      ]
+    },
+    {
       "id": "m39-radio-two-dk-ncs342",
       "date": "2026-12-11",
       "reviewed_parent": "da7f9339b63b645803b3faf9191e37a43ab028d3",

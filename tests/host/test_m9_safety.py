@@ -81,12 +81,15 @@ class M9SafetyContractTests(unittest.TestCase):
                 raise PermissionError("injected Windows sharing violation")
             real_replace(source, target)
 
+        common = MODULE.implementation.common
         with (
-            mock.patch.object(MODULE.os, "name", "nt"),
-            mock.patch.object(MODULE.os, "replace", side_effect=transient_replace),
-            mock.patch.object(MODULE.time, "sleep"),
+            mock.patch.object(common, "os", wraps=os) as windows_os,
+            mock.patch.object(common, "wait_for_windows_file_retry") as wait,
         ):
+            windows_os.name = "nt"
+            windows_os.replace.side_effect = transient_replace
             MODULE.atomic_write_bytes(destination, b"new")
+        self.assertEqual([mock.call(0), mock.call(1)], wait.call_args_list)
         self.assertEqual(3, attempts)
         self.assertEqual(b"new", destination.read_bytes())
 

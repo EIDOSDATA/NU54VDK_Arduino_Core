@@ -15,3 +15,9 @@ menuconfig NUCODE_RADIO_ESB
 	help
 	  단독 ESB PTX/PRX, hardware ACK/retry, sequence/hash,
 	  cancel, STOP과 FIFO 반환 API를 제공합니다.
+
+config NUCODE_ARDUINO_OPENTHREAD
+	bool "Arduino OpenThread console and commissioned network restart"
+	depends on NUCODE_ARDUINO_API && OPENTHREAD
+	help
+	  UART에서 SDK OpenThread shell을 사용하고 저장된 운영 데이터셋으로 재가입합니다.

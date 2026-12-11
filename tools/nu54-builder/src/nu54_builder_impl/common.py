@@ -48,7 +48,8 @@ SIGNED_UPDATE_PROFILES = {
     "tfm_dfu_spi_nor": "spi_nor",
 }
 TFM_BOARD = "nrf54l15dk/nrf54l15/cpuapp/ns"
-TFM_NCS_VERSION = "v3.4.2"
+TRANSITION_NCS_VERSION = "v3.4.2"
+NCS_342_PROFILES = {TFM_PROFILE, *SIGNED_UPDATE_PROFILES, "openthread_ftd", "openthread_mtd"}
 
 
 DEFAULT_PROFILE = "standard"

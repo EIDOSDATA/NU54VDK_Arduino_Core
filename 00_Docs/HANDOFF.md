@@ -17,7 +17,7 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 현재 개발 브랜치는 `Dev-0.9.0`이고, `main`과 `Release-0.8.1`은 공개판 기준입니다. 이전 지원 브랜치의 마지막 커밋과 복원 번들 해시는 [브랜치 정리 기록](<04_검증 기록/evidence/v0.8.1-support-branches.json>)에 있습니다.
 
-**v0.9.0은 M39 실기를 마쳤고 다음 단계는 M40 OpenThread다.** Nordic DK 두 대에서 단독 802.15.4·ESB 양방향, 필터, 재시도·재시작을 검증했다. Mac을 NUS central로 사용한 두 공존 조합에서도 데이터를 대조했다. M40은 NCS 3.4.2에서 FTD·MTD 역할과 데이터셋 저장 조건을 정하고 가입·IPv6/UDP·단절 후 재가입을 실기로 확인한다. [M39 결과와 M40 계획](TODO_v0.9.0.md#m39-무선-실기-결과) · [원장](<04_검증 기록/evidence/m39-ncs342-radio-two-dk.json>)
+**v0.9.0은 M40의 Nordic DK 두 대 OpenThread 실기를 마쳤습니다.** FTD 라우터와 수면형 MTD의 가입, 링크 복구, 양쪽 보드 재부팅 후 IPv6/UDP 통신을 확인했습니다. 다음 M41에서는 보드·역할별 공개 지원표를 확정하고 Windows·Ubuntu·macOS에서 후보 설치·갱신 및 기존 프로파일 회귀를 검증합니다. [M40 결과와 범위](TODO_v0.9.0.md#m40-openthread-실기-결과) · [검증 원장](<04_검증 기록/evidence/m40-ncs342-thread-two-dk.json>)
 
 ### v0.8.1 업로드 개선 기록
 
