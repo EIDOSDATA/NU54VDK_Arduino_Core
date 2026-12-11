@@ -14,13 +14,7 @@ if TYPE_CHECKING:
     from .dk_upload import DkTarget
 
 
-def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_root: Path | None = None,
-                   manage_aliases: bool = False, retry_status: dict[str, str] | None = None) -> list[str]:
-    """Open a local picker only for an interactive selection; closing it cancels."""
-    names = read_aliases()
-    retry = retry_status is not None
-    title = "보드 별칭 관리" if manage_aliases else ("업로드 재시도" if retry else "업로드 대상 선택")
-    print(f"[NU54] {title} · 보드 {len(targets)}대", flush=True)
+def picker_window(toolchain_root: Path | None):
     try:
         import tkinter as tk
         from tkinter import ttk
@@ -37,6 +31,48 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         raise picker_unavailable() from error
     except tk.TclError as error:
         raise picker_unavailable() from error
+    return tk, ttk, root
+
+
+def show_debug_retry(target: DkTarget, toolchain_root: Path) -> None:
+    """Tell the user to start a new native adapter with the staged board ELF."""
+    try:
+        alias = read_aliases().get(alias_key(target))
+    except AdapterError:
+        alias = None
+    label = alias or (
+        ("nRF54L15 DK" if target.backend == "J-Link" else "NU54VDK") + " …" + target.identity[-4:]
+    )
+    message = (f"{label}에 업로드한 펌웨어의 디버그 심볼을 준비했습니다.\n\n"
+               "이 창을 닫고 Arduino IDE의 디버그 버튼을 한 번 더 누르세요. "
+               "다음 실행은 같은 보드에 바로 연결합니다.")
+    print("[NU54] " + message.replace("\n", " "), flush=True)
+    try:
+        tk, _, root = picker_window(toolchain_root)
+    except AdapterError:
+        return  # The same instructions are visible in the GDB server console.
+    try:
+        from tkinter import messagebox
+        root.withdraw()
+        root.attributes("-topmost", True)
+        messagebox.showinfo("Arduino 디버그 · 심볼 준비 완료", message, parent=root)
+    except tk.TclError:
+        pass
+    finally:
+        root.destroy()
+
+
+def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_root: Path | None = None,
+                   manage_aliases: bool = False, retry_status: dict[str, str] | None = None,
+                   debug: bool = False) -> list[str]:
+    """Open a local picker only for an interactive selection; closing it cancels."""
+    names = read_aliases()
+    retry = retry_status is not None
+    title = "보드 별칭 관리" if manage_aliases else ("업로드 재시도" if retry else "업로드 대상 선택")
+    if debug:
+        title = "Arduino 디버그 대상"
+    print(f"[NU54] {title} · 보드 {len(targets)}대", flush=True)
+    tk, ttk, root = picker_window(toolchain_root)
 
     selected: list[str] = []
     aliases_saved = False
@@ -49,6 +85,8 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         prompt = "같은 펌웨어를 기록할 보드를 선택하세요."
         if manage_aliases:
             prompt = "이 컴퓨터에 표시할 별칭을 입력하세요. 비우고 저장하면 삭제됩니다.\n펌웨어를 올리려면 Upload probe에서 choose boards를 다시 선택하세요."
+        elif debug:
+            prompt = "디버그할 보드 한 대를 선택하세요. ↑·↓로 선택하고 Enter로 시작합니다. Esc는 취소입니다."
         elif retry:
             prompt = "USB 연결을 확인하고 다시 시도할 보드를 선택하세요. 표시된 포트는 처음 선택했을 때의 값입니다."
         ttk.Label(frame, text=prompt).pack(anchor="w")
@@ -56,6 +94,7 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         options.pack(fill="x")
         buttons = ttk.Frame(frame)
         states = [tk.BooleanVar(root, value=retry) for _ in targets]
+        debug_target = tk.StringVar(root, value="") if debug else None
         entries = {}
         warning = tk.StringVar(root, value="")
         ttk.Label(frame, textvariable=warning).pack(anchor="w")
@@ -63,6 +102,9 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         def update_count():
             if manage_aliases:
                 confirm.configure(text="별칭 저장")
+                return
+            if debug:
+                confirm.configure(text="디버그 시작", state="normal" if debug_target.get() else "disabled")
                 return
             count = sum(state.get() for state in states)
             action = "재시도" if retry else "업로드"
@@ -78,6 +120,10 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
                     warning.set(str(error))
                     return
                 aliases_saved = True
+            elif debug:
+                if not debug_target.get():
+                    return
+                selected.append(debug_target.get())
             else:
                 selected.extend(target.identity for target, state in zip(targets, states) if state.get())
             root.quit()
@@ -108,7 +154,10 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
                     label = f"{alias}  ·  {label}"
                 if retry_status is not None:
                     label = f"[{retry_status[target.identity]}]  {label}"
-                row = ttk.Checkbutton(options, text=label, variable=state, command=update_count)
+                if debug:
+                    row = ttk.Radiobutton(options, text=label, variable=debug_target, value=target.identity, command=update_count)
+                else:
+                    row = ttk.Checkbutton(options, text=label, variable=state, command=update_count)
             checks.append(row)
 
         # A page fits on a small display; selections survive paging.
@@ -137,10 +186,41 @@ def show_dk_picker(targets: list[DkTarget], current: str | None, *, toolchain_ro
         buttons.pack(fill="x")
         confirm = ttk.Button(buttons, name="confirm", command=accept)
         confirm.pack(side="right")
-        ttk.Button(buttons, text="취소", command=root.quit).pack(side="right", padx=8)
+        cancel = ttk.Button(buttons, text="취소", command=root.quit)
+        cancel.pack(side="right", padx=8)
         update_count()
         root.protocol("WM_DELETE_WINDOW", root.quit)
         root.bind("<Escape>", lambda event: root.quit())
+        if debug:
+            ids = [target.identity for target in targets]
+
+            def handle_debug_key(event):
+                if event.keysym in ("Down", "Up"):
+                    delta = 1 if event.keysym == "Down" else -1
+                    current_id = debug_target.get()
+                    if current_id:
+                        index = (ids.index(current_id) + delta) % len(ids)
+                    else:
+                        index = 0 if delta == 1 else len(ids) - 1
+                    show_page(index // page_size)
+                    checks[index].focus_set()
+                    checks[index].invoke()
+                elif event.keysym == "Escape":
+                    root.quit()
+                else:
+                    accept()
+                return "break"
+
+            # Handle a key once, before any platform-specific Tk radio or button
+            # binding can move focus, invoke a second row, or accept implicitly.
+            tag = "Nu54DebugPicker"
+            for key in ("Up", "Down", "Return", "KP_Enter", "Escape"):
+                root.bind_class(tag, "<" + key + ">", handle_debug_key)
+            widgets = [root, *checks, confirm, cancel]
+            if pages > 1:
+                widgets.extend((previous, following))
+            for widget in widgets:
+                widget.bindtags((tag, *widget.bindtags()))
         root.update_idletasks()
         root.eval("tk::PlaceWindow . center")
         root.lift()

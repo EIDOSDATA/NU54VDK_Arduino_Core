@@ -1,0 +1,19 @@
+"""Cortex-Debug's pyOCD controller invokes the SDK interpreter with 'gdbserver' first."""
+import os
+import sys
+
+# Windows does not implement a POSIX process overlay. Keep the process the IDE
+# monitors as the owner of the listener, probe lock, and SDK worker.
+if os.name != "nt" and not sys.flags.isolated:
+    os.execv(sys.executable, [sys.executable, "-I", "-B", "-X", "utf8", __file__, *sys.argv[1:]])
+
+if os.name == "nt":
+    prefix = os.path.normcase(os.path.realpath(sys.base_prefix)) + os.sep
+    sys.path[:] = [p for p in sys.path if p and os.path.normcase(os.path.realpath(p)).startswith(prefix)]
+
+from pathlib import Path
+from runpy import run_path
+
+entry = Path(__file__).resolve().parent / "src" / "nu54_builder.py"
+builder = run_path(str(entry))
+raise SystemExit(builder["main"](["gdbserver", *sys.argv[1:]]))

@@ -4,6 +4,48 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v090-arduino-native-debug",
+      "date": "2026-12-12",
+      "reviewed_parent": "26acbb77ccd3cfeb676c7f80cb5cb1bcf04387ee",
+      "scope": "Arduino IDE 기본 디버거의 설치 조건, 보드별 업로드 ELF 선택과 심볼 전환, Nordic DK 실기, CMSIS-DAP 모의 시험과 호스트별 검증 범위를 대조했다.",
+      "checks": {
+        "markdown_files": 590,
+        "local_references": 6505,
+        "heading_or_anchor_references": 258,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_contract_tests": 48,
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "1e5a713a499c9f2feffffad3e3f7bfa2c67ae7977d541d90a988c00643009d7b",
+          "bytes_utf8_lf": 17754
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "6780d1ef8bc0f65db36f14bbf6dddf1d3b82bd57728faf0b7aedf59c2178dc0e",
+          "bytes_utf8_lf": 61087
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "72cbe8b5446b97b714e2bbdf578ecd7e479b765dfc66f2bf2bda9ac8291091e4",
+          "bytes_utf8_lf": 9929
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "efd4ddeb7991222480f27bdd3b5c31ad57b5bece2f7224d49c360803c79cae39",
+          "bytes_utf8_lf": 15343
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "cad4c9403dd493ad2af245e6c8a5f3ea340d278037c2c7a04a3b9dde607a3f6f",
+          "bytes_utf8_lf": 4869
+        }
+      ]
+    },
+    {
       "id": "m40-openthread-two-dk-ncs342",
       "date": "2026-12-11",
       "reviewed_parent": "e723893b71f48255dd68833622e58e050a495608",

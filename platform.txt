@@ -73,3 +73,27 @@ tools.nu54_jlink.upload.pattern={nu54.builder} flash {nu54.upload_args} --manife
 
 pluggable_discovery.required.0=builtin:serial-discovery
 pluggable_monitor.required.serial=builtin:serial-monitor
+
+# Arduino IDE 2의 내장 Cortex-Debug. 심볼과 SDK 도구 디렉터리는 빌드별로 연결한다.
+nu54.debug.root={build.path}/nu54-zephyr
+nu54.debug.python=python3
+nu54.debug.python.windows=python.exe
+debug.executable={nu54.debug.root}/debug-sketch/session.elf
+debug.toolchain=gcc
+debug.toolchain.path={nu54.debug.root}/debug-tools
+debug.toolchain.prefix=arm-zephyr-eabi
+# CLI의 서버 구성 형식을 이용하고 IDE에는 pyOCD 컨트롤러를 지정한다.
+debug.server=openocd
+debug.server.openocd.path={nu54.debug.root}/debug-python/{nu54.debug.python}
+debug.cortex-debug.custom.server=pyocd
+debug.cortex-debug.custom.serverCwd={runtime.platform.path}/tools/nu54-builder
+debug.cortex-debug.custom.serverArgs.0=--platform-root
+debug.cortex-debug.custom.serverArgs.1={runtime.platform.path}
+debug.cortex-debug.custom.serverArgs.2=--elf
+debug.cortex-debug.custom.serverArgs.3={debug.executable}
+debug.cortex-debug.custom.request=attach
+debug.cortex-debug.custom.overrideLaunchCommands.0=monitor halt
+debug.cortex-debug.custom.overrideAttachCommands.0=monitor halt
+debug.cortex-debug.custom.postAttachCommands.0=set remotetimeout 5
+debug.cortex-debug.custom.debuggerArgs.0=-iex
+debug.cortex-debug.custom.debuggerArgs.1=set remotetimeout 300

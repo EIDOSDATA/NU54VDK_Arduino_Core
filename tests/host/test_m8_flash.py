@@ -47,6 +47,14 @@ class M8FlashContractTests(unittest.TestCase):
 
         self.temporary = tempfile.TemporaryDirectory(prefix="n54-m8-host-")
         self.root = Path(self.temporary.name)
+        user_state = mock.patch.object(MODULE.implementation.upload.upload_receipt, "core_application_root",
+                                       return_value=self.root / "user-state")
+        user_state.start()
+        self.addCleanup(user_state.stop)
+        sketches = mock.patch.object(MODULE.implementation.debug_paths, "core_application_root",
+                                     return_value=self.root / "user-state")
+        sketches.start()
+        self.addCleanup(sketches.stop)
         self.platform = self.root / "platform"
         self.build = self.root / "arduino-build"
         self.cache_root = self.root / "cache"
@@ -111,6 +119,7 @@ class M8FlashContractTests(unittest.TestCase):
                 "schema_version": MODULE.SESSION_CONTEXT_SCHEMA_VERSION,
                 "adapter_version": MODULE.ADAPTER_VERSION,
                 "state": "built",
+                "sketch_root": (self.root / "sketch").as_posix(),
                 "fqbn": "nucode:zephyr:nu54dk",
                 "board": MODULE.DEFAULT_BOARD,
                 "sysbuild": False,
@@ -466,6 +475,15 @@ class M8FlashContractTests(unittest.TestCase):
                         self.assertIn("E_UPLOAD_PARTIAL", str(raised.exception))
                     if mode == "retry_invalid":
                         self.assertIn("E_PROBE_BACKEND", str(raised.exception))
+                if mode in ("mixed", "failure", "retry_all"):
+                    for uid in called:
+                        backend = "CMSIS-DAP" if uid == cmsis_uid else "J-Link"
+                        target = upload.DkTarget(uid, "", backend)
+                        if mode == "failure" and uid == called[-1]:
+                            with self.assertRaisesRegex(MODULE.AdapterError, "E_DEBUG_IMAGE"):
+                                upload.upload_receipt.uploaded_elf(target)
+                        else:
+                            self.assertEqual(self.elf_content, upload.upload_receipt.uploaded_elf(target).read_bytes())
                 retries = [call for call in picker.call_args_list if "retry_status" in call.kwargs]
                 if mode.startswith("retry_") or mode == "replaced":
                     expected = {serials[1]: "실패", serials[2]: "미시도"}
@@ -489,6 +507,55 @@ class M8FlashContractTests(unittest.TestCase):
                     command = entry.args[0]
                     self.assertEqual(command[command.index("--dev-id") + 1], kwargs["probe_id"])
                     self.assertIn("--no-rebuild", command)
+
+    def test_debug_elf_retained_per_board_even_after_cache_changes_and_partial_upload(self) -> None:
+        upload = MODULE.implementation.upload
+        receipts = upload.upload_receipt
+        first = upload.DkTarget("123456789", "COM1", "J-Link")
+        second = upload.DkTarget("123456789", "COM2", "CMSIS-DAP")
+        inputs = MODULE.validate_flash_manifest(self.args)
+        receipts.remember_upload(first, inputs)
+        retained = receipts.uploaded_elf(first)
+        sketch_elf = MODULE.implementation.debug_paths.sketch_debug_directory(
+            self.root / "sketch", self.args.fqbn
+        ) / "session.elf"
+        self.assertFalse(sketch_elf.exists())
+        sketch_elf.parent.mkdir(parents=True)
+        receipts.seed_debug_symbols(sketch_elf, self.exported_elf, inputs["elf_sha256"])
+        self.exported_elf.write_bytes(b"second sketch")
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_DEBUG_IMAGE"):
+            receipts.uploaded_elf(second)
+        self.assertEqual(self.elf_content, retained.read_bytes())
+        inputs = dict(inputs, elf_sha256=MODULE.file_sha256(self.exported_elf))
+        receipts.remember_upload(second, inputs)
+        self.assertEqual(self.elf_content, sketch_elf.read_bytes())
+        self.exported_elf.unlink()
+        self.assertEqual(b"second sketch", receipts.uploaded_elf(second).read_bytes())
+        receipts.invalidate_upload(second)
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_DEBUG_IMAGE"):
+            receipts.uploaded_elf(second)
+        self.assertEqual(self.elf_content, receipts.uploaded_elf(first).read_bytes())
+        retained.write_bytes(b"invalid ELF")
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_DEBUG_IMAGE"):
+            receipts.uploaded_elf(first)
+
+    def test_receipt_disk_failure_after_programming_does_not_request_reflash(self) -> None:
+        import contextlib
+        import io
+        upload = MODULE.implementation.upload
+        receipts = upload.upload_receipt
+        target = upload.DkTarget("123456789", "COM1")
+        inputs = MODULE.validate_flash_manifest(self.args)
+        receipts.remember_upload(target, inputs)
+        receipts.invalidate_upload(target)
+        diagnostics = io.StringIO()
+        with contextlib.redirect_stderr(diagnostics), mock.patch.object(
+            receipts, "atomic_write_json", side_effect=OSError("full disk")
+        ):
+            receipts.remember_upload(target, inputs)
+        self.assertIn("업로드 완료", diagnostics.getvalue())
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_DEBUG_IMAGE"):
+            receipts.uploaded_elf(target)
 
     def test_rejects_destructive_runner_metadata(self) -> None:
         """! @brief runners.yaml에 숨은 erase/recover option도 일반 upload에서 거부합니다. """

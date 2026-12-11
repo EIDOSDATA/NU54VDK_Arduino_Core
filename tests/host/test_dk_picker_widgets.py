@@ -29,7 +29,8 @@ class DkPickerWidgetTests(unittest.TestCase):
         mainloop = tk.Tk.mainloop
         for action, expected in (("first", boards[:1]), ("second", boards[1:]), ("both", boards),
                                  ("cancel", []), ("escape", []), ("close", []),
-                                 ("retry_one", boards[1:]), ("retry_cancel", [])):
+                                 ("retry_one", boards[1:]), ("retry_cancel", []), ("debug", boards[1:]),
+                                 ("debug_keys", boards[1:]), ("debug_key_cancel", [])):
             errors = []
 
             def drive(root):
@@ -40,7 +41,9 @@ class DkPickerWidgetTests(unittest.TestCase):
                                 yield widget
                                 yield from children(widget)
                         widgets = list(children(root))
-                        rows = [w for w in widgets if isinstance(w, ttk.Checkbutton)]
+                        debug = action.startswith("debug")
+                        row_kind = ttk.Radiobutton if debug else ttk.Checkbutton
+                        rows = [w for w in widgets if isinstance(w, row_kind)]
                         go, = [w for w in widgets if w.winfo_name() == "confirm"]
                         cancel, = [w for w in widgets if isinstance(w, ttk.Button) and w.cget("text") == "취소"]
                         self.assertTrue(root.winfo_viewable())
@@ -56,7 +59,28 @@ class DkPickerWidgetTests(unittest.TestCase):
                             self.assertIn("미시도", rows[1].cget("text"))
                             self.assertTrue(all(row.instate(["selected"]) for row in rows))
                         self.assertIn("IDE 선택 포트", rows[1].cget("text"))
-                        if action == "retry_one":
+                        if action in ("debug_keys", "debug_key_cancel"):
+                            root.focus_force()
+                            root.event_generate("<KeyPress-Return>")
+                            self.assertTrue(go.instate(["disabled"]))
+                            self.assertFalse(any(row.instate(["selected"]) for row in rows))
+                            root.event_generate("<KeyPress-Down>")
+                            self.assertTrue(rows[0].instate(["selected"]))
+                            rows[0].event_generate("<KeyPress-Down>")
+                            self.assertTrue(rows[1].instate(["selected"]))
+                            rows[1].event_generate("<KeyPress-Up>")
+                            self.assertTrue(rows[0].instate(["selected"]))
+                            rows[0].event_generate("<KeyPress-Down>")
+                            rows[1].event_generate("<KeyPress-Escape>" if action.endswith("cancel") else "<KeyPress-Return>")
+                        elif action == "debug":
+                            self.assertIn("Arduino 디버그 대상", root.title())
+                            rows[0].invoke()
+                            rows[1].invoke()
+                            self.assertTrue(rows[0].instate(["!selected"]))
+                            self.assertTrue(rows[1].instate(["selected"]))
+                            self.assertEqual(go.cget("text"), "디버그 시작")
+                            go.invoke()
+                        elif action == "retry_one":
                             rows[0].invoke()
                             go.invoke()
                         elif action in ("cancel", "retry_cancel"):
@@ -90,7 +114,7 @@ class DkPickerWidgetTests(unittest.TestCase):
                 sdk = os.environ.get("NU54_TEST_TOOLCHAIN_ROOT")
                 status = {boards[0].identity: "실패", boards[1].identity: "미시도"} if action.startswith("retry_") else None
                 chosen = show_dk_picker(boards, boards[1].identity, toolchain_root=Path(sdk) if sdk else None,
-                                        retry_status=status)
+                                        retry_status=status, debug=action.startswith("debug"))
                 if errors:
                     raise errors[0]
                 self.assertEqual(chosen, [board.identity for board in expected])

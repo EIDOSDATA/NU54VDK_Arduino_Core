@@ -1,5 +1,11 @@
 # 검증 기록
 
+## v0.9.0 개발판 Arduino IDE 디버깅
+
+macOS의 Arduino IDE 2.3.11이 Nordic DK 두 대를 선택 창에 표시했다. 한 대를 골라 온보드 J-Link로 연결했고, Blink 86행 중단점에서 프로그램 카운터가 `0xbe32`인 것을 확인했다. **Step Over**로 한 줄을 실행하고 변수 `high`의 `false`와 `true`를 관측했다. **Continue**로 재개한 뒤 LED0의 전환 간격 중앙값은 250.54 ms였다.
+
+IDE에서 Blink 사본을 연 상태로 다른 ELF가 올라간 보드를 선택한 시험도 진행했다. 두 번째로 디버그 버튼을 누르자, IDE가 해당 보드에 마지막으로 업로드한 ELF에 기록된 저장소의 Blink 소스를 열었다. 버튼을 두 번 누르는 동안 펌웨어 쓰기는 없었다. NU54VDK 실물과 Windows·Linux 호스트의 디버그 실기는 미실행이다. [IDE 실기 원장](evidence/v090-arduino-native-debug.json) · [사용 방법](<../02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
+
 ## v0.9.0 M40 OpenThread
 
 Nordic DK 두 대에서 FTD 부모와 수면형 MTD 자식이 망을 구성했다. 부모 연결 단절, 자식 재부팅, 부모 재부팅 뒤의 복구와 양방향 IPv6/UDP를 확인했다. [결과와 사용 범위](../TODO_v0.9.0.md#m40-openthread-실기-결과) · [역할·폴링·UDP·이미지 원장](evidence/m40-ncs342-thread-two-dk.json)

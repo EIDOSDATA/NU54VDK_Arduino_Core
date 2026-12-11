@@ -83,6 +83,12 @@ NCS 3.4.2에서 Arduino의 `OpenThread` FTD와 MTD Feature set을 추가했다. 
 
 일반 프로파일은 기존 Settings를 사용한다. Nordic의 PSA 영속 키 저장은 이미 준비된 장치 HUK에 의존하며 두 프로파일 모두 HUK 자동 기록을 끈다. 두 DK의 이번 가입 방식은 로컬 UART로 운영 데이터셋을 전달한 것이다. MeshCoP 무선 커미셔닝, Border Router를 통한 외부망, NU54VDK 실물은 이번 검증 범위 밖이다. [빌드·실기·복원 원장](<04_검증 기록/evidence/m40-ncs342-thread-two-dk.json>)
 
+## Arduino IDE 기본 디버거
+
+macOS의 Arduino IDE 2.3.11에서 Nordic DK 두 대 중 한 대를 골라 Standard Blink를 디버깅했다. 86행 중단점에서 변수와 호출 스택을 확인했고, 한 줄 실행·재개·연결 종료 후 LED0 전환과 프로브 반환을 확인했다. 보드에 올린 ELF가 IDE에 열린 스케치 사본과 다른 경우에도 해당 보드의 소스와 줄을 다시 열었다. [실기 원장](<04_검증 기록/evidence/v090-arduino-native-debug.json>)
+
+NU54VDK의 CMSIS-DAP 연결은 호스트 모의 시험을 통과했다. M41 지원표에는 NU54VDK 실물과 Windows·Ubuntu IDE에서의 디버그 검증 여부를 따로 표시한다. [사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
+
 ## M39부터 정식 공개까지
 
 | 단계 | 목표 | 다음 단계로 넘길 증거 |

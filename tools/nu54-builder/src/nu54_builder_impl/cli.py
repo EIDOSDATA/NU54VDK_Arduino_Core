@@ -74,6 +74,14 @@ def create_parser() -> argparse.ArgumentParser:
     aliases = subparsers.add_parser("board-aliases")
     aliases.add_argument("--platform-root", required=True)
 
+    debugger = subparsers.add_parser("gdbserver")
+    debugger.add_argument("--platform-root", required=True)
+    debugger.add_argument("--elf", required=True)
+    debugger.add_argument("--port", type=int, required=True)
+    # Cortex-Debug's pyOCD controller also allocates a semihosting console port.
+    debugger.add_argument("--telnet-port", type=int)
+    debugger.add_argument("--target-sha256", help="Select one connected probe by its SHA-256")
+
     flash_parser = subparsers.add_parser("flash")
     add_common_arguments(flash_parser)
     flash_parser.add_argument("--manifest", required=True)
@@ -182,6 +190,9 @@ def main(arguments: Sequence[str] | None = None) -> int:
             print_size(args)
         elif args.command == "board-aliases":
             manage_board_aliases(canonical_path(args.platform_root))
+        elif args.command == "gdbserver":
+            from .arduino_debug import debug_session
+            debug_session(canonical_path(args.platform_root), Path(args.elf), args.port, args.target_sha256)
         elif args.command == "flash":
             flash(args)
         elif args.command == "clean-build":

@@ -608,6 +608,8 @@ class M9SafetyContractTests(unittest.TestCase):
             mock.patch.object(MODULE.implementation.upload, "validate_runner_configuration"),
             mock.patch.object(MODULE.implementation.upload, "select_pyocd_probe", return_value="PROBE"),
             mock.patch.object(MODULE.implementation.upload, "build_flash_command", return_value=["flash"]),
+            mock.patch.object(MODULE.implementation.upload.upload_receipt, "invalidate_upload", side_effect=write),
+            mock.patch.object(MODULE.implementation.upload.upload_receipt, "remember_upload", side_effect=write),
             mock.patch.object(MODULE.implementation.upload, "run_flash_process", side_effect=write),
         ):
             MODULE.flash(args)
