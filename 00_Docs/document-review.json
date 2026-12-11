@@ -4,6 +4,44 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-rc1-boards-manager",
+      "date": "2026-12-11",
+      "reviewed_parent": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+      "scope": "비공개 RC1 자산, Mac IDE 및 CLI의 신규 설치·0.8.0 갱신, 실제 두 DK의 별칭 창과 다중 선택 창을 확인했다.",
+      "checks": {
+        "markdown_files": 584,
+        "local_references": 6432,
+        "heading_or_anchor_references": 254,
+        "unresolved_heading_or_anchor_references": 0,
+        "package_identity_tests": 26,
+        "m12_contract_tests": 48,
+        "focused_selection_tests": 16,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "3b9bedcf01d39e2c00bf41cd8ea5b03e0b265ffa86e4db9b8ece8c9b3da2c4fb",
+          "bytes_utf8_lf": 5017
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "a1201c63e898dbefc773184dfec8f600acd488831ad233a9c876c5486f8a3607",
+          "bytes_utf8_lf": 7791
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "7abfe18e576f4ca6192411a2f26abc1ec03ddce027270a2aac5bba2f933db24b",
+          "bytes_utf8_lf": 57411
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RC1.md",
+          "sha256_utf8_lf": "d26a738ccb865509a918e855cc49511ad3b835ab5e29244178673c7b57c43142",
+          "bytes_utf8_lf": 3650
+        }
+      ]
+    },
+    {
       "id": "v081-board-aliases-retry",
       "date": "2026-12-11",
       "reviewed_parent": "b37fec3f8df593eb78023b9b21d1bca8f7d504f3",

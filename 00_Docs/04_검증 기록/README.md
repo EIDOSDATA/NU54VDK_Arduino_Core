@@ -4,6 +4,10 @@
 
 <a id="v080-m37-배포-후보-검증"></a>
 
+## v0.8.1 RC1 · Boards Manager
+
+Apple Silicon Mac에서 Boards Manager의 신규 설치와 공개 0.8.0 갱신을 IDE와 CLI로 각각 검증했다. 각 경로에서 설치 파일 1,003개가 RC1 ZIP과 일치했다. 두 Nordic DK의 펌웨어를 보존하며 설치본의 별칭 입력칸과 대상 선택 체크박스를 확인했다. [후보 자산·시험 절차](../05_릴리스/v0.8.1/RC1.md) · [실행 원장](evidence/v0.8.1-rc1-boards-manager.json)
+
 ## v0.8.1 개발판 · DK 업로드 대상 선택
 
 Mac에서 실물 DK 한 대의 자동 선택을 확인한 뒤 두 대를 함께 연결했다. 각 보드의 VCOM0·VCOM1을 번갈아 선택한 네 번 모두 해당 USB 장치의 J-Link와 일치했다. 두 대에서 포트를 고르지 않은 경우, 존재하지 않는 포트, 선택한 포트와 고정한 프로브가 서로 다른 경우에는 모두 중단했다. 두 보드의 펌웨어를 유지했다. [대상 선택 기록](evidence/v0.8.1-dk-upload-selection.json)
