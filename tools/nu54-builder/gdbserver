@@ -1,4 +1,4 @@
-"""Cortex-Debug's pyOCD controller invokes the SDK interpreter with 'gdbserver' first."""
+"""Cortex-Debug's pyOCD controller invokes the packaged Python with 'gdbserver' first."""
 import os
 import sys
 

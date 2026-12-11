@@ -1,4 +1,5 @@
 """Exercise the sketch and tool paths consumed by Arduino's static Debug properties."""
+import json
 import os
 from pathlib import Path
 import tempfile
@@ -9,6 +10,7 @@ from test_m8_flash import MODULE
 
 
 D = MODULE.implementation.debug_paths
+ROOT = Path(__file__).resolve().parents[2]
 
 
 class NativeDebugPathTests(unittest.TestCase):
@@ -25,18 +27,14 @@ class NativeDebugPathTests(unittest.TestCase):
         self.bin.mkdir(parents=True)
         self.suffix = ".exe" if os.name == "nt" else ""
         self.compiler = self.bin / ("arm-zephyr-eabi-g++" + self.suffix)
-        self.python = self.sdk / "python" / ("python.exe" if os.name == "nt" else "python3")
-        self.python.parent.mkdir()
         self.gdb = self.bin / ("arm-zephyr-eabi-gdb" + self.suffix)
         for path in [self.compiler, self.gdb, self.bin / ("arm-zephyr-eabi-nm" + self.suffix),
-                     self.bin / ("arm-zephyr-eabi-objdump" + self.suffix), self.python]:
+                     self.bin / ("arm-zephyr-eabi-objdump" + self.suffix)]:
             path.touch()
             path.chmod(0o755)
-        for name, value in (("core_application_root", self.root / "user data"),
-                            ("resolve_toolchain_executable", self.python)):
-            patch = mock.patch.object(D, name, return_value=value)
-            patch.start()
-            self.addCleanup(patch.stop)
+        patch = mock.patch.object(D, "core_application_root", return_value=self.root / "user data")
+        patch.start()
+        self.addCleanup(patch.stop)
 
     def prepare(self, state, sketch=None, menu="standard"):
         D.prepare_debug_paths(state, sketch or self.sketch, "nucode:zephyr:nu54dk:feature_set=" + menu,
@@ -44,8 +42,7 @@ class NativeDebugPathTests(unittest.TestCase):
 
     def test_cold_warm_and_new_build_share_exact_sketch_symbols_and_tools(self):
         self.prepare(self.state)
-        python = self.state / "debug-python" / self.python.name
-        self.assertTrue(python.samefile(self.python))
+        self.assertFalse(os.path.lexists(self.state / "debug-python"))
         self.assertTrue((self.state / "debug-tools" / self.gdb.name).samefile(self.gdb))
         uploaded = self.state / "debug-sketch" / "session.elf"
         self.assertFalse(uploaded.exists())
@@ -67,10 +64,21 @@ class NativeDebugPathTests(unittest.TestCase):
         self.gdb.unlink()
         with self.assertRaisesRegex(MODULE.AdapterError, "E_DEBUG_TOOLS"):
             self.prepare(self.state)
-        for name in ("debug-tools", "debug-python", "debug-sketch"):
+        for name in ("debug-tools", "debug-sketch"):
             self.assertFalse(os.path.lexists(self.state / name))
         self.assertTrue(history.is_dir())
-        self.assertTrue(self.python.is_file())
+
+    def test_debugger_python_matches_the_boards_manager_runtime_on_each_host(self):
+        platform = dict(line.split("=", 1) for line in
+                        (ROOT / "platform.txt").read_text(encoding="utf-8").splitlines()
+                        if line.startswith(("nu54.debug.python", "debug.server.openocd.path=")))
+        pins = json.loads((ROOT / "tools/nu54-prerequisites/bootstrap-pins.json").read_text(encoding="utf-8"))
+        for host, package in pins["platforms"].items():
+            with self.subTest(host=host):
+                executable = platform.get("nu54.debug.python." + host.split("-", 1)[0],
+                                          platform["nu54.debug.python"])
+                self.assertEqual(platform["debug.server.openocd.path"].replace("{nu54.debug.python}", executable),
+                                 "{runtime.tools." + pins["runtime"]["name"] + ".path}/" + package["executable"])
 
     def test_unrelated_directory_is_preserved(self):
         occupied = self.state / "debug-tools"

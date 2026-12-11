@@ -77,7 +77,8 @@ pluggable_monitor.required.serial=builtin:serial-monitor
 # Arduino IDE 2의 내장 Cortex-Debug. 심볼과 SDK 도구 디렉터리는 빌드별로 연결한다.
 nu54.debug.frontend=arduino
 nu54.debug.root={build.path}/nu54-zephyr
-nu54.debug.python=python3
+# Boards Manager의 Python은 DLL·확장 모듈을 자기 설치 경로에서 찾는다.
+nu54.debug.python=bin/python3.12
 nu54.debug.python.windows=python.exe
 debug.executable={nu54.debug.root}/debug-sketch/session.elf
 debug.toolchain=gcc
@@ -85,7 +86,7 @@ debug.toolchain.path={nu54.debug.root}/debug-tools
 debug.toolchain.prefix=arm-zephyr-eabi
 # CLI의 서버 구성 형식을 이용하고 IDE에는 pyOCD 컨트롤러를 지정한다.
 debug.server=openocd
-debug.server.openocd.path={nu54.debug.root}/debug-python/{nu54.debug.python}
+debug.server.openocd.path={runtime.tools.nu54-python.path}/{nu54.debug.python}
 debug.cortex-debug.custom.server=pyocd
 debug.cortex-debug.custom.serverCwd={runtime.platform.path}/tools/nu54-builder
 debug.cortex-debug.custom.serverArgs.0=--platform-root

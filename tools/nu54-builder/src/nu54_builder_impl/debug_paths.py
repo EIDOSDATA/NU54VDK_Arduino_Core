@@ -7,7 +7,7 @@ from pathlib import Path
 import stat
 
 from .common import AdapterError, is_within, path_key
-from .host import core_application_root, resolve_toolchain_executable
+from .host import core_application_root
 
 
 def sketch_debug_root() -> Path:
@@ -54,24 +54,19 @@ def _bind_directory(alias: Path, target: Path) -> None:
 def prepare_debug_paths(state_root: Path, sketch: Path, fqbn: str, toolchain: Path, compiler: Path) -> None:
     """Expose exact tools on the static paths supported by Arduino's debug configuration."""
     tools_alias = state_root / "debug-tools"
-    python_alias = state_root / "debug-python"
     sketch_alias = state_root / "debug-sketch"
     try:
-        python = resolve_toolchain_executable(toolchain, "python")
-        assert python is not None
         suffix = ".exe" if os.name == "nt" else ""
-        paths = [compiler.parent / f"arm-zephyr-eabi-{name}{suffix}" for name in ("gdb", "objdump", "nm")]
-        paths.append(python.parent / ("python.exe" if os.name == "nt" else "python3"))
-        for executable in paths:
+        for name in ("gdb", "objdump", "nm"):
+            executable = compiler.parent / f"arm-zephyr-eabi-{name}{suffix}"
             if not executable.is_file() or not is_within(executable, toolchain) or not os.access(executable, os.X_OK):
                 raise AdapterError(f"[NU54:E_DEBUG_TOOLS] 현재 SDK에서 디버그 도구를 확인할 수 없습니다: {executable.name}")
         sketch_directory = sketch_debug_directory(sketch, fqbn)
         sketch_directory.mkdir(parents=True, exist_ok=True)
         _bind_directory(tools_alias, compiler.parent.resolve())
-        _bind_directory(python_alias, python.parent.resolve())
         _bind_directory(sketch_alias, sketch_directory.resolve())
     except (AdapterError, OSError):
         # A prior SDK's paths must not survive a failed refresh.
-        for alias in (sketch_alias, tools_alias, python_alias):
+        for alias in (sketch_alias, tools_alias):
             _unbind_directory(alias)
         raise
