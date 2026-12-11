@@ -1,8 +1,8 @@
-name: 0.8.1 RC1 Boards Manager installation
+name: RC1 Boards Manager installation
 
 on:
   push:
-    branches: [Dev-0.8.1]
+    branches: [Dev-0.8.1, Dev-0.9.0]
     paths:
       - '.github/workflows/v081-rc1-install.yml'
       - 'tools/ci/host_native_package_consumer.py'
@@ -12,8 +12,9 @@ permissions:
   contents: read
 
 env:
-  RC1_SOURCE: 7edb1be153c7851c2addb13b4ae36deceb23749c
-  RC1_VERSION: 0.8.1-rc.1
+  RC1_SOURCE: ${{ github.ref_name == 'Dev-0.9.0' && '2caf79baba69250cc7140ed75af564e5f0b70833' || '7edb1be153c7851c2addb13b4ae36deceb23749c' }}
+  RC1_VERSION: ${{ github.ref_name == 'Dev-0.9.0' && '0.9.0-rc.1' || '0.8.1-rc.1' }}
+  UPGRADE_BASELINE: ${{ github.ref_name == 'Dev-0.9.0' && '--upgrade-from-v081' || '--upgrade-from-v080' }}
   PYTHONUTF8: '1'
   PYTHONDONTWRITEBYTECODE: '1'
 
@@ -87,7 +88,7 @@ jobs:
           WORK_ROOT: ${{ matrix.root }}
         run: |
           flags=()
-          if [[ "$ROUTE" == upgrade ]]; then flags+=(--upgrade-from-v080); fi
+          if [[ "$ROUTE" == upgrade ]]; then flags+=("$UPGRADE_BASELINE"); fi
           python -B tools/ci/host_native_package_consumer.py \
             --repository "$RUNNER_TEMP/rc1-source" --source "$RC1_SOURCE" --version "$RC1_VERSION" \
             --producer "$RUNNER_TEMP/rc1" --work-root "$WORK_ROOT" --mode smoke "${flags[@]}"
