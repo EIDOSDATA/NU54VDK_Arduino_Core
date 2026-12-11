@@ -2,6 +2,8 @@
 
 **공개 승인 대기.** 현재 Boards Manager에서 지원하는 버전은 **0.8.1**이다. 0.9.0 후보에는 Ozone 3.52a가 읽을 수 있도록 디버그 프로젝트 생성기를 수정한 제품 소스 `bd7805c0`을 사용한다. 기존 IEEE 802.15.4·ESB의 송수신과 BLE 공존을 보강하고, Nordic DK 두 대에서 OpenThread 라우터·자식 간 통신과 재가입을 확인했다. 두 보드에서 검증한 역할과 디버거는 지원표에 정리했다. 기본 Feature set은 **Standard peripherals**, 기본 디버거는 **Arduino IDE**다. [현재 공개판](../v0.8.1/README.md) · [두 보드의 기능·실기 지원표](SUPPORT_MATRIX.md)
 
+Windows 11과 Ubuntu에서 Ozone을 평가할 때는 같은 소스를 사용한 공개 RC2를 설치한다. [RC2 Boards Manager 설치](RC2.md) · [새 PC에서 Ozone 시험](OZONE_HOST_HANDOFF.md)
+
 ## 1. 자산 생성과 해시
 
 제품 소스는 `bd7805c04828bf5862070217ce109ea82cf72be3`, 보드 정의는 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`이다. 배포 인덱스에는 플랫폼 버전 0.9.0과 호스트별 초기 Python 도구가 들어간다. [제품 소스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/bd7805c04828bf5862070217ce109ea82cf72be3) · [후보 인덱스](package_nucode_nu54dk_candidate_index.json) · [자산 해시 원장](<../../04_검증 기록/evidence/m41-v090-final-package.json>)

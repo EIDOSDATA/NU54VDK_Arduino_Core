@@ -23,7 +23,7 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **Ozone 선택 기능**은 **Tools → Debugger → Open in Ozone**에서 켭니다. 새 패키지를 설치한 Mac에서 **Blink 시험 보드**를 골랐고, 마지막 업로드 ELF와 자동 생성 프로젝트로 다시 플래싱하지 않고 하드웨어 중단점과 재개를 확인했습니다. LED0 핀 출력을 계측했고 사용자가 실제 점멸을 육안으로 확인했습니다. NU54VDK의 CMSIS-DAP·pyOCD 연결은 호스트 모의 시험을 통과했고, Windows·Ubuntu에서 실제 Ozone과 보드를 연결한 시험은 미실행입니다. [설치·사용 조건](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [Nordic DK의 도입 평가](05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
 
-**다음 실물 호스트는 Windows 11 → Ubuntu 순서입니다.** 두 DK를 옮겨 별칭을 고르고 기존 Blink에 연결합니다. 같은 비공개 후보 ZIP, 원본 업로드 기록·ELF와 호스트별 기록 방법은 인계 문서를 따릅니다. [다른 PC에서 Ozone 시험 이어가기](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+**다음 실물 호스트는 Windows 11 → Ubuntu 순서입니다.** 각 PC에서 공개 RC2를 설치하고 Nordic DK 한 대에 Blink를 업로드합니다. Arduino에서 실제 Ozone 열기, 하드웨어 중단점, 실행 재개, LED0 재점멸을 확인합니다. [설치 URL과 새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 ### v0.8.1 업로드 개선 기록
 

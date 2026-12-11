@@ -2,6 +2,9 @@
 
 ## v0.9.0 M41 정식 번호 패키지
 
+0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. 같은 코어의 Windows 11·Ubuntu Ozone 실기는 각 PC에서 수행한다. [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+
+
 Ozone 프로젝트 생성기를 수정한 `bd7805c0`에서 정식 번호 자산 7개를 다시 생성했다. macOS IDE의 신규 설치·두 경로 갱신, macOS·Windows·Ubuntu CLI의 설치와 Blink 빌드 9건을 확인했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
 
 ## v0.9.0 M41 RC1 설치
