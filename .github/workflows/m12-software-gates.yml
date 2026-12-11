@@ -110,6 +110,8 @@ jobs:
           --only-binary=:all: --require-hashes
           -r tools/ci/requirements-host.txt
       - name: Run host unit tests
+        env:
+          PYTHONIOENCODING: utf-8
         run: |
           New-Item -ItemType Directory -Path 'D:\w06\tmp' -Force | Out-Null
           $env:TMP = 'D:\w06\tmp'
