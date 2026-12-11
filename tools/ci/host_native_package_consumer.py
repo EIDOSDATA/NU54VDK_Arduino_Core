@@ -57,9 +57,10 @@ PUBLIC_V081 = {
     'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.1/nucode-nu54dk-zephyr-0.8.1.zip',
               'size': 13_257_566, 'sha256': '3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7'},
 }
-RC_REFERENCES = {
+PACKAGE_REFERENCES = {
     '0.8.1-rc.1': ROOT / '00_Docs/04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json',
     '0.9.0-rc.1': ROOT / '00_Docs/04_검증 기록/evidence/m41-v090-rc1-package.json',
+    '0.9.0': ROOT / '00_Docs/04_검증 기록/evidence/m41-v090-final-package.json',
 }
 
 
@@ -230,8 +231,8 @@ def setup(args, base: Path) -> tuple:
         raise ValueError('native consumer verification checkout 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
     release_root = args.repository.resolve()
     reference = None
-    if args.version in RC_REFERENCES:
-        reference = json.loads(RC_REFERENCES[args.version].read_bytes())
+    if args.version in PACKAGE_REFERENCES:
+        reference = json.loads(PACKAGE_REFERENCES[args.version].read_bytes())
         if release_root == ROOT or args.source != reference['source_revision']:
             raise ValueError(f'{args.version}은 macOS에서 검증한 소스의 별도 체크아웃을 사용해야 합니다.')
     elif args.version == P.V080_FINAL:
@@ -255,7 +256,7 @@ def setup(args, base: Path) -> tuple:
     if P.sha(archive) != producer['archive']['sha256'] or P.sha(index) != producer['index']['sha256']:
         raise ValueError('전달한 private archive·index SHA-256이 다릅니다.')
     if reference and any(producer[key] != reference['package'][key] for key in ('archive', 'index')):
-        raise ValueError('RC1 ZIP 또는 공식 인덱스가 macOS 실기에서 검증한 자산과 다릅니다.')
+        raise ValueError(f'{args.version} ZIP 또는 공식 인덱스가 macOS 실기에서 검증한 자산과 다릅니다.')
     manifest = package.validate_archive(archive, expected_version=args.version, expected_commit=source)
     package.validate_index(index, artifact_dir=package_dir)
     builder = load_module('native_consumer_host_descriptor', ROOT / 'tools/nu54-builder/src/nu54_builder.py')
@@ -564,8 +565,8 @@ def main() -> int:
     if args.upgrade_baseline is not None:
         allowed_candidates = {
             '0.7.0': P.V080_CANDIDATES,
-            '0.8.0': (P.V081_RC, P.V090_RC),
-            '0.8.1': (P.V090_RC,),
+            '0.8.0': (P.V081_RC, P.V090_RC, P.V090_FINAL),
+            '0.8.1': (P.V090_RC, P.V090_FINAL),
         }
         if args.version not in allowed_candidates[args.upgrade_baseline['version']] or args.mode != 'smoke':
             parser.error('지정한 공개 버전에서 해당 후보로 갱신하는 smoke 경로가 아닙니다.')
@@ -581,7 +582,7 @@ def main() -> int:
     try:
         cli, config, platform, environment, context, archive, builder, runtime = setup(args, base)
         result['context'] = context
-        expected_examples = 205 if args.version in (*P.V080_CANDIDATES, P.V081_RC, P.V090_RC) else EXAMPLES.EXPECTED_EXAMPLES
+        expected_examples = 205 if args.version in (*P.V080_CANDIDATES, P.V081_RC, P.V090_RC, P.V090_FINAL) else EXAMPLES.EXPECTED_EXAMPLES
         catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)

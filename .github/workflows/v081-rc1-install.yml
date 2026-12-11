@@ -7,13 +7,19 @@ on:
       - '.github/workflows/v081-rc1-install.yml'
       - 'tools/ci/host_native_package_consumer.py'
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      stage_final:
+        type: boolean
+        default: false
 
 permissions:
   contents: read
 
 env:
-  RC1_SOURCE: ${{ github.ref_name == 'Dev-0.9.0' && '2caf79baba69250cc7140ed75af564e5f0b70833' || '7edb1be153c7851c2addb13b4ae36deceb23749c' }}
-  RC1_VERSION: ${{ github.ref_name == 'Dev-0.9.0' && '0.9.0-rc.1' || '0.8.1-rc.1' }}
+  PACKAGE_SOURCE: ${{ github.ref_name == 'Dev-0.9.0' && '2caf79baba69250cc7140ed75af564e5f0b70833' || '7edb1be153c7851c2addb13b4ae36deceb23749c' }}
+  PACKAGE_VERSION: ${{ inputs.stage_final && '0.9.0' || github.ref_name == 'Dev-0.9.0' && '0.9.0-rc.1' || '0.8.1-rc.1' }}
+  ARTIFACT_PREFIX: ${{ inputs.stage_final && 'final' || 'rc1' }}
   UPGRADE_BASELINE: ${{ github.ref_name == 'Dev-0.9.0' && '--upgrade-from-v081' || '--upgrade-from-v080' }}
   PYTHONUTF8: '1'
   PYTHONDONTWRITEBYTECODE: '1'
@@ -25,20 +31,32 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
-          ref: ${{ env.RC1_SOURCE }}
+          fetch-depth: 0
           submodules: recursive
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
         with:
           python-version: 3.12.10
       - name: Reproduce the pinned candidate
-        run: python -B tools/ci/host_native_package.py --source "$RC1_SOURCE" --version "$RC1_VERSION" --output "$RUNNER_TEMP/rc1"
+        shell: bash
+        env:
+          STAGE_FINAL: ${{ inputs.stage_final && 'true' || 'false' }}
+        run: |
+          payload="$RUNNER_TEMP/package-source"
+          git merge-base --is-ancestor "$PACKAGE_SOURCE" "$GITHUB_SHA"
+          git worktree add --detach "$payload" "$PACKAGE_SOURCE"
+          git -C "$payload" submodule update --init --recursive
+          producer="$payload/tools/ci/host_native_package.py"
+          if [[ "$STAGE_FINAL" == true ]]; then
+            producer="$GITHUB_WORKSPACE/tools/ci/host_native_package.py"
+          fi
+          python -B "$producer" --repository "$payload" --source "$PACKAGE_SOURCE" --version "$PACKAGE_VERSION" --output "$RUNNER_TEMP/candidate"
       - uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: rc1-install-input
+          name: ${{ env.ARTIFACT_PREFIX }}-install-input
           path: |
-            ${{ runner.temp }}/rc1/package/
-            ${{ runner.temp }}/rc1/bootstrap-tools/
-            ${{ runner.temp }}/rc1/producer.json
+            ${{ runner.temp }}/candidate/package/
+            ${{ runner.temp }}/candidate/bootstrap-tools/
+            ${{ runner.temp }}/candidate/producer.json
           retention-days: 14
           if-no-files-found: error
 
@@ -69,14 +87,14 @@ jobs:
           python-version: 3.12.10
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
         with:
-          name: rc1-install-input
-          path: ${{ runner.temp }}/rc1
-      - name: Check out the original RC1 payload
+          name: ${{ env.ARTIFACT_PREFIX }}-install-input
+          path: ${{ runner.temp }}/candidate
+      - name: Check out the pinned package source
         shell: bash
         run: |
-          git merge-base --is-ancestor "$RC1_SOURCE" "$GITHUB_SHA"
-          git worktree add --detach "$RUNNER_TEMP/rc1-source" "$RC1_SOURCE"
-          git -C "$RUNNER_TEMP/rc1-source" submodule update --init --recursive
+          git merge-base --is-ancestor "$PACKAGE_SOURCE" "$GITHUB_SHA"
+          git worktree add --detach "$RUNNER_TEMP/candidate-source" "$PACKAGE_SOURCE"
+          git -C "$RUNNER_TEMP/candidate-source" submodule update --init --recursive
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
         with:
           path: ${{ matrix.root }}/state/downloads
@@ -95,13 +113,13 @@ jobs:
             *) exit 2 ;;
           esac
           python -B tools/ci/host_native_package_consumer.py \
-            --repository "$RUNNER_TEMP/rc1-source" --source "$RC1_SOURCE" --version "$RC1_VERSION" \
-            --producer "$RUNNER_TEMP/rc1" --work-root "$WORK_ROOT" --mode smoke "${flags[@]}"
+            --repository "$RUNNER_TEMP/candidate-source" --source "$PACKAGE_SOURCE" --version "$PACKAGE_VERSION" \
+            --producer "$RUNNER_TEMP/candidate" --work-root "$WORK_ROOT" --mode smoke "${flags[@]}"
       - name: Retain receipts and build outputs
         if: always()
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a
         with:
-          name: rc1-${{ matrix.runner }}-${{ matrix.route }}
+          name: ${{ env.ARTIFACT_PREFIX }}-${{ matrix.runner }}-${{ matrix.route }}
           path: |
             ${{ matrix.root }}/reports/
             ${{ matrix.root }}/logs/
