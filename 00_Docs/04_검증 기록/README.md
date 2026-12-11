@@ -2,7 +2,7 @@
 
 ## v0.8.1 정식 공개
 
-GitHub Release의 자산 7개를 내려받아 공개 전 기록한 SHA-256·크기와 대조했고 `main`의 stable 인덱스는 0.8.1만 제공한다. [공개 자산 검증 원장](evidence/v0.8.1-public-assets.json)
+GitHub Release의 자산 7개를 내려받아 공개 전 기록한 SHA-256·크기와 대조했고 `main`의 stable 인덱스는 0.8.1만 제공한다. Apple Silicon Mac에서 신규 설치와 이전 두 버전에서의 갱신을 확인했고 세 설치본의 Standard Blink HEX가 일치했다. IDE 2.3.11의 빈 프로필에서도 0.8.1 설치를 확인했다. [공개 IDE 설치 원장](evidence/v0.8.1-public-ide.json) · [공개 설치·갱신 원장](evidence/v0.8.1-public-install.json) · [공개 자산 검증 원장](evidence/v0.8.1-public-assets.json)
 
 ## v0.8.1 정식 번호 · 공개 전 설치
 

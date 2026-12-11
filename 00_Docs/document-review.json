@@ -4,6 +4,82 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "v081-published-stable-install",
+      "date": "2026-12-11",
+      "reviewed_parent": "b82f5c5582737ca2ca2e00b469344b37cd56e8d1",
+      "scope": "공개 0.8.1 태그와 자산, 단일 버전 stable 인덱스, Boards Manager에서의 신규 설치와 구버전 2종 갱신을 릴리스 안내와 검증 목차에 반영했다.",
+      "checks": {
+        "markdown_files": 586,
+        "local_references": 6449,
+        "heading_or_anchor_references": 248,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "m12_contract_tests": 48,
+        "full_package_tests": 21,
+        "release_assets": 7,
+        "public_ide_new_installs": 1,
+        "public_cli_install_and_upgrade_cases": 3,
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "0dec8af255dc7e282ef62241e948123ccee78f3fa607eb555bfe957edd8dbb54",
+          "bytes_utf8_lf": 53318
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "ae34cc3eeec7de18d18b9798969de0ac15e8574aa89d164e5458e81a8192dfbc",
+          "bytes_utf8_lf": 14948
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "3daf86e8fc182271203998f84373653982eaf96ec9be21427e52e6b2c9f8424b",
+          "bytes_utf8_lf": 58839
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "ae4e34b7ffe0bb26885532bded62f4df32ae2876b741656eaf3e8dd2dadda3d5",
+          "bytes_utf8_lf": 2550
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/README.md",
+          "sha256_utf8_lf": "ce4ba34d5fe034823d9b4f0fe563c0beac161647bfd1a8d23c2c8a0d308d8b05",
+          "bytes_utf8_lf": 5429
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RELEASE_NOTES.md",
+          "sha256_utf8_lf": "6999853187465cb49c006d678c0e2d56322604c4e8f408ab3c29175c6fbaa03c",
+          "bytes_utf8_lf": 2723
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "bc9f3f0411c38f07ea555e6191ecd0e17bbff054be56c4e794a9cd51937557a6",
+          "bytes_utf8_lf": 8908
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "f0f709a33828d30904dcd977d5a220b54e68c6eb938dc47fccb42b63c797e90e",
+          "bytes_utf8_lf": 10783
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "1480dab7729e519a4aee1bd3cdef095685f20bd4a7b764df1960ef6457cd6032",
+          "bytes_utf8_lf": 19034
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "915d53de4e1c230afe02856ec1cae245c79872e40a6c4a8c0732b7172226b6ab",
+          "bytes_utf8_lf": 6884
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "821d06b314e0deaffd6c19a12c73777faeded1f21b39c108b2bf961438e39c40",
+          "bytes_utf8_lf": 4657
+        }
+      ]
+    },
+    {
       "id": "v081-single-version-support",
       "date": "2026-12-11",
       "reviewed_parent": "ba3d8f3f09791bd714808323f71ebf377b0194a2",

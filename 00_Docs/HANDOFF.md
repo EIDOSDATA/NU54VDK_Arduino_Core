@@ -25,7 +25,7 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **0.8.1 RC1**은 소스 `7edb1be1`의 비공개 후보입니다. macOS에서는 IDE와 CLI에서 신규 설치·공개 0.8.0 갱신을 확인했고, IDE의 별칭 창과 선택 창에 연결된 두 DK가 한 줄씩 표시됐습니다. Windows Server 2025와 Ubuntu 24.04 러너에서도 같은 ZIP으로 CLI 신규 설치·갱신을 검증했습니다. 네 설치본에서 빌드한 Standard Blink의 HEX가 일치했습니다. [macOS 검증 원장](<04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json>) · [Windows·Ubuntu 검증 원장](<04_검증 기록/evidence/v0.8.1-rc1-windows-linux-install.json>)
 
-**0.8.1 정식 공개**를 완료했습니다. 승인된 `7edb1be1`에 태그를 붙이고 Release에 게시한 자산 7개의 해시를 검증한 후 stable 인덱스를 0.8.1 단일 버전으로 전환했습니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [공개 다운로드 검증](<04_검증 기록/evidence/v0.8.1-public-assets.json>)
+**0.8.1 정식 공개**를 완료했습니다. 승인된 `7edb1be1`에 태그를 붙이고 Release에 게시한 자산 7개의 해시를 검증한 후 stable 인덱스를 0.8.1 단일 버전으로 전환했습니다. 공개 인덱스를 사용한 Mac 신규 설치와 0.7.0·0.8.0에서의 갱신에 모두 성공했습니다. IDE 2.3.11에서도 새 프로필로 설치해 **0.8.1 installed**를 확인했습니다. [IDE 신규 설치](<04_검증 기록/evidence/v0.8.1-public-ide.json>) · [공개 설치·갱신 검증](<04_검증 기록/evidence/v0.8.1-public-install.json>) · [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [공개 다운로드 검증](<04_검증 기록/evidence/v0.8.1-public-assets.json>)
 
 v0.9.0 M38~M41의 기존 계획은 패치 이후로 보류합니다. [무선·네트워크 계획](TODO_v0.9.0.md) · [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
 
