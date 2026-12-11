@@ -101,6 +101,10 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 검증한 RC1 소스 `2caf79ba`에서 정식 번호 0.9.0 자산 7개를 재현했다. Mac의 IDE와 CLI에서 각각 신규 설치와 0.8.0·0.8.1 직접 갱신을 통과했다. CLI 세 설치본의 Standard Blink는 메모리 사용량과 HEX가 RC1과 일치했다. Windows Server 2025·Ubuntu 24.04의 CLI 6개 경로에서도 같은 세 설치·갱신과 Blink 빌드가 통과했다. 다음은 자산·설치 결과 보고와 별도 공개 승인이다. 승인 뒤 태그·Release를 게시하고 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 진행한다. [정식 번호 검증 결과·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 해시 원장](<04_검증 기록/evidence/m41-v090-final-package.json>)
 
+## M41 Ozone 프로젝트 수정과 재검증
+
+macOS의 실제 Ozone 3.52a가 기존 0.9.0 프로젝트에서 오류 86을 보고했다. 선택한 보드의 ELF와 플래시 보호 설정을 유지하면서 생성 문법을 수정한다. 수정한 패키지의 신규 설치와 구버전 갱신을 확인하고, 실제 Arduino IDE의 **Open in Ozone**에서 프로젝트를 편집하지 않고 Nordic DK의 하드웨어 중단점·재개·LED0 전환을 검증한 뒤 별도 공개 승인을 받는다.
+
 ## M39부터 정식 공개까지
 
 | 단계 | 목표 | 다음 단계로 넘길 증거 |

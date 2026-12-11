@@ -66,6 +66,23 @@ class OzoneProjectTests(unittest.TestCase):
                 ozone.write_project(self.session, board, self.elf, gdb_port=port)
         self.assertEqual(list(self.session.iterdir()), [])
 
+    def test_ozone_352a_setup_checks_every_call_before_starting(self):
+        for target, port in ((self.jlink, None), (self.dap, 37043)):
+            with self.subTest(backend=target.backend):
+                path = ozone.write_project(self.session, target, self.elf, gdb_port=port)
+                script = path.read_text(encoding="utf-8")
+                setup, after = script.split("void AfterProjectLoad (void) {")
+                self.assertIn("  int Result;\n  _Ready = 1;\n", setup)
+                self.assertEqual(setup.count("_Ready = 1;"), 1)
+                self.assertNotIn("return;", setup)
+                calls = [line.strip() for line in setup.splitlines() if "." in line]
+                self.assertTrue(calls)
+                for call in calls:
+                    self.assertTrue(call.startswith("Result = "), call)
+                    self.assertIn(f"  if (_Ready) {{\n    {call}\n    if (Result < 0) {{\n"
+                                  "      _Ready = 0;\n    }\n  }", setup)
+                self.assertEqual(after.strip(), "if (_Ready) {\n    Debug.Start();\n  }\n}")
+
     def test_macos_app_bundle_and_explicit_override(self):
         bundle = self.root / "Ozone.app"
         binary = bundle / "Contents/MacOS/Ozone"

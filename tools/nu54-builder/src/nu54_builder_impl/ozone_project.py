@@ -72,10 +72,14 @@ def write_project(directory: Path, target: DkTarget, elf: Path, *, gdb_port: int
     # Do not interpolate host paths or aliases into executable Ozone script. Staging
     # also keeps the DWARF snapshot independent of Ozone and subsequent uploads.
     commands.append('File.Open("$(ProjectDir)/uploaded.elf")')
-    script = ["static unsigned int _Ready;", "", "void OnProjectLoad(void) {", "  _Ready = 0;"]
+    # Ozone 3.52a parses each API call as an assignment followed by a separate
+    # condition. Latch any failure so Debug.Start cannot run with partial settings.
+    script = ["static unsigned int _Ready;", "", "void OnProjectLoad (void) {",
+              "  int Result;", "  _Ready = 1;"]
     for command in commands:
-        script.extend([f"  if ({command} < 0) {{", "    return;", "  }"])
-    script.extend(["  _Ready = 1;", "}", "", "void AfterProjectLoad(void) {",
+        script.extend(["  if (_Ready) {", f"    Result = {command};",
+                       "    if (Result < 0) {", "      _Ready = 0;", "    }", "  }"])
+    script.extend(["}", "", "void AfterProjectLoad (void) {",
                    "  if (_Ready) {", "    Debug.Start();", "  }", "}", ""])
     project = directory / "NU54.jdebug"
     try:
