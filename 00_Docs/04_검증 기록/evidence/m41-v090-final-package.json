@@ -2,32 +2,32 @@
   "schema_version": 1,
   "status": "PASS",
   "candidate": "0.9.0",
-  "observed_utc": "2026-12-11T17:11:17.445068+00:00",
-  "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+  "observed_utc": "2026-12-11T17:58:37.991350+00:00",
+  "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
   "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
   "package": {
     "reproducible_bytes": true,
-    "source_date_epoch": 1797004591,
+    "source_date_epoch": 1797011808,
     "archive": {
       "filename": "nucode-nu54dk-zephyr-0.9.0.zip",
-      "sha256": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7",
-      "size": 13341273
+      "sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
+      "size": 13341534
     },
     "index": {
       "filename": "package_nucode_nu54dk_index.json",
-      "sha256": "20a690cfe11171970b5c329211a737596271f1b139ff9900a3117ca588e64113"
+      "sha256": "7e29b0da90e5e5b94caecbab08bd9ae79b7ceca08184b9a902d77e7a87990ddd"
     },
     "sidecar_sha256": {
       "nucode-nu54dk-zephyr-0.9.0.license-inventory.json": "449abbd6207ed8d9d8f984566d0880f217d7f188719f49c0d60648b7df8eebfd",
-      "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": "689a9a8ccedb9d5c545adbd8af188bf3a7cd8b5d60fb86cf0213441210971908",
-      "nucode-nu54dk-zephyr-0.9.0.zip": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7",
-      "nucode-nu54dk-zephyr-0.9.0.spdx.json": "e1baaab68501c95e9ee6825c253d400648e02210ca4b9e95e5fb098305b61fc7",
+      "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": "a9dbe88760ee8e03f30b0175c86f774004ae1466205af98560e5c32788921852",
+      "nucode-nu54dk-zephyr-0.9.0.zip": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
+      "nucode-nu54dk-zephyr-0.9.0.spdx.json": "fbdd12b1736882607b280de67ae0d267aac336cecf967391e6a9e121ac753f9f",
       "nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
-      "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": "c02bfd77168e7c07be340b5d62bf6bfe103dc2263955051a63f87c64b6cb5b0c"
+      "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": "08155903270fd04c47bf44881582969e9b78e69c5767c7218f34d3e718ccc0cd"
     },
     "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
     "bootstrap_pins_sha256": "f7aedbb03d22b77faa9759c2c704b9df0b78dc384f92a850b72158b738381348",
-    "runtime_payload_sha256": "c1db91853fee5f351767447181fc7a3b81d125b5b01f6ad47ba30df9c0418d25",
+    "runtime_payload_sha256": "da1d4c1d8d54fb7c61948aed2d7ed66e5cd921b2c1f0dcce778a90ac965907fc",
     "toolchain_bundle_ids": {
       "linux-x86_64": "197d1ad490",
       "macos-arm64": "fa36dcc52a",
@@ -70,17 +70,65 @@
   "rc1_comparison": {
     "rc1_archive_sha256": "6cc81cdb23580ae8736fcf724b6e5560017c9d30f4837fcc1a0a52660ab0aecb",
     "archive_files": 1019,
-    "matching_rc1_bytes": 1014,
+    "matching_rc1_bytes": 1013,
     "paths_changed_from_rc1": [
       "CHECKSUMS.sha256",
       "license-inventory.json",
       "platform.txt",
       "release-manifest.json",
-      "sbom.spdx.json"
+      "sbom.spdx.json",
+      "tools/nu54-builder/src/nu54_builder_impl/ozone_project.py"
     ],
     "identical_file_modes": true,
-    "runtime_payload_same_as_rc1": true,
+    "runtime_payload_same_as_rc1": false,
     "core_source_version_and_platform_version": "0.9.0"
+  },
+  "superseded_unpublished_final": {
+    "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+    "evidence_revision": "ad796ee270c34b1185b6b3806431ab2cbb72fa22",
+    "package_record_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/ad796ee270c34b1185b6b3806431ab2cbb72fa22/00_Docs/04_검증%20기록/evidence/m41-v090-final-package.json",
+    "assets": {
+      "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": {
+        "size": 547,
+        "sha256": "c02bfd77168e7c07be340b5d62bf6bfe103dc2263955051a63f87c64b6cb5b0c"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": {
+        "size": 2751,
+        "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.license-inventory.json": {
+        "size": 56578,
+        "sha256": "449abbd6207ed8d9d8f984566d0880f217d7f188719f49c0d60648b7df8eebfd"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": {
+        "size": 443505,
+        "sha256": "689a9a8ccedb9d5c545adbd8af188bf3a7cd8b5d60fb86cf0213441210971908"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.spdx.json": {
+        "size": 783322,
+        "sha256": "e1baaab68501c95e9ee6825c253d400648e02210ca4b9e95e5fb098305b61fc7"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.zip": {
+        "size": 13341273,
+        "sha256": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7"
+      },
+      "package_nucode_nu54dk_index.json": {
+        "size": 2982,
+        "sha256": "20a690cfe11171970b5c329211a737596271f1b139ff9900a3117ca588e64113"
+      }
+    },
+    "reason": "실제 Ozone 3.52a가 IDE에서 생성된 프로젝트를 error 86으로 거부한 뒤 임시 프로젝트에서만 중단점·재개가 가능했다.",
+    "replacement_source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+    "archive_members_equal": 1015,
+    "changed_members": [
+      "CHECKSUMS.sha256",
+      "release-manifest.json",
+      "sbom.spdx.json",
+      "tools/nu54-builder/src/nu54_builder_impl/ozone_project.py"
+    ],
+    "identical_member_paths_and_modes": true,
+    "previous_generator_sha256": "e9c550336dab59373918723bd19a8f1dc0be861037c8f93c288a0c1731db9420",
+    "replacement_generator_sha256": "9282fefa45f7cc5944dd4f7df8afa7d7428361835b68f489c200b417109fb1b9"
   },
   "manifest_and_sbom_verified_files": 1014,
   "spdx_version": "SPDX-2.3",
@@ -91,7 +139,7 @@
   "assets_verified_against_second_build": {
     "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": {
       "size": 547,
-      "sha256": "c02bfd77168e7c07be340b5d62bf6bfe103dc2263955051a63f87c64b6cb5b0c"
+      "sha256": "08155903270fd04c47bf44881582969e9b78e69c5767c7218f34d3e718ccc0cd"
     },
     "nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": {
       "size": 2751,
@@ -103,19 +151,19 @@
     },
     "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": {
       "size": 443505,
-      "sha256": "689a9a8ccedb9d5c545adbd8af188bf3a7cd8b5d60fb86cf0213441210971908"
+      "sha256": "a9dbe88760ee8e03f30b0175c86f774004ae1466205af98560e5c32788921852"
     },
     "nucode-nu54dk-zephyr-0.9.0.spdx.json": {
       "size": 783322,
-      "sha256": "e1baaab68501c95e9ee6825c253d400648e02210ca4b9e95e5fb098305b61fc7"
+      "sha256": "fbdd12b1736882607b280de67ae0d267aac336cecf967391e6a9e121ac753f9f"
     },
     "nucode-nu54dk-zephyr-0.9.0.zip": {
-      "size": 13341273,
-      "sha256": "e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7"
+      "size": 13341534,
+      "sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d"
     },
     "package_nucode_nu54dk_index.json": {
       "size": 2982,
-      "sha256": "20a690cfe11171970b5c329211a737596271f1b139ff9900a3117ca588e64113"
+      "sha256": "7e29b0da90e5e5b94caecbab08bd9ae79b7ceca08184b9a902d77e7a87990ddd"
     }
   },
   "public_bootstrap_downloads_verified": [

@@ -20,12 +20,12 @@
             }
           ],
           "category": "Contributed",
-          "checksum": "SHA-256:e2ade38773a9f0a5f335c0f66255aef843a290d5fbbacd4ccb759956584694d7",
+          "checksum": "SHA-256:04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
           "help": {
             "online": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/v0.9.0"
           },
           "name": "NUCODE NU54VDK Zephyr Boards",
-          "size": "13341273",
+          "size": "13341534",
           "toolsDependencies": [
             {
               "name": "nu54-python",

@@ -22,7 +22,7 @@ V081_RC = '0.8.1-rc.1'
 V081_FINAL = '0.8.1'
 V090_RC = '0.9.0-rc.1'
 V090_FINAL = '0.9.0'
-V090_RELEASE_SOURCE = '2caf79baba69250cc7140ed75af564e5f0b70833'
+V090_RELEASE_SOURCE = 'bd7805c04828bf5862070217ce109ea82cf72be3'
 V081_RELEASE_SOURCE = '7edb1be153c7851c2addb13b4ae36deceb23749c'
 V080_RELEASE_SOURCE = '6b86f242e8bf54d7641d8fdaee75775c1732502f'
 V080_CANDIDATES = (NEXT_RC, V080_FINAL)
@@ -44,7 +44,7 @@ def configure_private_package(package, version: str, source: str) -> None:
     if version not in PRIVATE_VERSIONS or version in package.PACKAGE_VERSIONS:
         raise ValueError('비공개 검증에 사용할 수 없는 package version입니다: ' + version)
     if version in FINAL_RELEASE_SOURCES and source != FINAL_RELEASE_SOURCES[version]:
-        raise ValueError(f'v{version} 패키지는 검증한 RC1 소스 커밋만 사용할 수 있습니다.')
+        raise ValueError(f'v{version} 패키지는 고정한 제품 소스 커밋만 사용할 수 있습니다.')
     if version in PRIVATE_STABLE_VERSIONS:
         package.configure_unpublished_stable(version, source)
     else:
