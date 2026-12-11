@@ -3,12 +3,12 @@
 | 하려는 일 | 읽을 순서 |
 | --- | --- |
 | 처음 보드를 연결하고 LED를 깜박이기 | [설치와 첫 업로드](../README.md#빠른-시작)에서 Boards Manager 인덱스와 보드별 프로브를 확인합니다. |
-| 기존 v0.7.0 환경 갱신하기 | [v0.8.0 설치와 갱신](05_릴리스/v0.8.0/README.md#설치와-갱신)에서 버전 확인 방법과 TF-M을 선택할 때의 저장소 조건을 확인합니다. |
-| 주변장치나 무선 예제 실행하기 | [v0.8.0 예제 목록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.8.0/libraries/EXAMPLES.md#reference--전체-205개)에서 스케치를 찾습니다. NU54VDK 배선은 [P2/P4 커넥터 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>), 코드에서 호출할 함수는 [Arduino API](<01_아두이노 코어 설계/04_Arduino_API_지원_범위.md>)를 확인합니다. |
+| 지원 버전과 공개 상태 확인하기 | [릴리스별 안내](05_릴리스/README.md)에서 0.8.1 공개 준비 상황과 이전 버전 기록을 확인합니다. |
+| 주변장치나 무선 예제 실행하기 | [0.8.1 예제 목록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/7edb1be153c7851c2addb13b4ae36deceb23749c/libraries/EXAMPLES.md) · [NU54VDK 핀맵](<01_아두이노 코어 설계/13_NU54DK_P2_P4_커넥터_핀맵.md>) |
 | 설치 또는 업로드 오류 해결하기 | [호스트별 고정 SDK 환경](<02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>)과 [프로브·UART 선택](<02_빌드 설계/05_업로드와_디버그.md>)을 확인합니다. |
-| 내 보드와 운영체제에서 확인한 범위 찾기 | [보드별 Feature set](05_릴리스/v0.8.0/SUPPORT_MATRIX.md) · [Windows·Ubuntu·macOS 설치와 갱신](05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#설치와-빌드) · [RC1 Nordic DK 실기](05_릴리스/v0.8.0/RC1.md#nordic-dk-실기) |
+| 내 보드와 운영체제에서 확인한 범위 찾기 | [0.8.1 RC1 설치와 장치 선택](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/ba3d8f3f09791bd714808323f71ebf377b0194a2/00_Docs/05_릴리스/v0.8.1/RC1.md) |
 | 개발에 참여하거나 다음 기능 찾기 | [기여 안내](../CONTRIBUTING.md), [개발 인계](HANDOFF.md), [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)를 확인합니다. |
-| 특정 버전의 장비·소스·이미지 확인하기 | [v0.8.0 공개 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>) · [v0.7.0 검증 범위](05_릴리스/v0.7.0/TESTING.md) · [검증 기록 목차](<04_검증 기록/README.md>) |
+| 이전 버전의 장비·소스·이미지 확인하기 | [0.8.0 공개 기록](<04_검증 기록/evidence/m37-v0.8.0-publication.json>) · [0.7.0 시험 기록](05_릴리스/v0.7.0/TESTING.md) · [검증 기록 목차](<04_검증 기록/README.md>) |
 
 현행 사용법은 정식판 안내에서, 특정 소스의 시험 조건과 실패·재시도는 번호별 검증 기록에서 확인하세요. 이전 버전의 TODO와 인계는 해당 버전을 재현할 때 사용합니다. [공개 버전별 문서](05_릴리스/README.md)
 

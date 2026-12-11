@@ -6,7 +6,7 @@ macOS 26.7.3과 27.2.1의 C11 실기와 C12의 macOS 27 IDE Upload를 완료했�
 
 ## 1. 보존된 C11 자료 확인
 
-1. 저장소 `EIDOSDATA/NU54VDK_Arduino_Core`의 **`Release-0.6.0`**에서 최신 배포 기록을 확인한다.
+1. 0.6.0 배포 인계 [보존 커밋](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/454e9a679c44ff716c744db58bd15fce7acc34e3)을 확인한다.
 2. 아래 읽기 순서에서 필요한 문서와 [후속 작업 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/00_Docs/MAC_START_PROMPT.txt)를 확인한다.
 3. Windows에서 준비한 **`NU54DK-Mac-handoff-20261116.zip`**을 Mac으로 옮긴다.
 4. 전달 묶음의 hash·writer 해제 기록과 실제 Mac 상태를 확인한 뒤 새 작업 폴더에서 시작한다.
@@ -16,8 +16,10 @@ macOS 26.7.3과 27.2.1의 C11 실기와 C12의 macOS 27 IDE Upload를 완료했�
 
 ```sh
 set -eu
-git clone --branch Release-0.6.0 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git "$HOME/nu54-src"
+git clone https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git "$HOME/nu54-src"
 cd "$HOME/nu54-src"
+git checkout --detach 454e9a679c44ff716c744db58bd15fce7acc34e3
+git submodule update --init --recursive
 git status --short
 git rev-parse HEAD
 git submodule status

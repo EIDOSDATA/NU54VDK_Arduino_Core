@@ -1,5 +1,7 @@
 # NU54VDK Arduino Core v0.7.0
 
+0.7.0은 지원이 종료됐습니다. 아래는 공개 당시의 기록입니다. [현재 지원 버전과 설치 상태](../README.md)
+
 2026년 12월 5일 공개한 정식 버전입니다. NCS 3.4.2와 Zephyr 4.4.2로 NU54VDK 및 Nordic nRF54L15 DK의 CPUAPP용 스케치를 빌드합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0)
 
 | 사용 단계 | 안내 |
