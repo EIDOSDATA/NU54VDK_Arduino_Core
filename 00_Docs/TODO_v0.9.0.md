@@ -105,6 +105,8 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 이전 후보에서 Ozone 3.52a의 프로젝트 구문 오류 86이 발생했다. 생성기를 수정한 후보를 Mac에 새로 설치하고 **Open in Ozone**에서 별칭으로 Blink 보드를 골랐다. 프로젝트 편집·재플래싱 없이 중단점에서 확인한 PC는 `0xBE32`다. 실행을 재개한 뒤 LED0가 다시 점멸하는 것을 사용자가 육안으로 확인했고, GPIO 출력 전환 간격 중앙값은 250.515 ms였다. 장치 시험은 macOS·Nordic DK의 Ozone 도입 평가로 수행했다. 정식 공개는 별도 승인 대기다. [새 설치본 실기](<04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) · [보드별 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 
+Windows 11 x64에서 먼저, 이어 Ubuntu x86_64에서 같은 후보와 같은 Blink 시험 보드로 Ozone 실기를 수행한다. 두 호스트 모두 현재 `NOT RUN`이다. 다음 호스트로 옮기기 전에 결과와 실패 기록을 이 브랜치에 남긴다. [호스트 간 USB 인계](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+
 ## M39부터 정식 공개까지
 
 | 단계 | 목표 | 다음 단계로 넘길 증거 |

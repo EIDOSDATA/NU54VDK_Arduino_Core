@@ -4,6 +4,39 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m41-v090-ozone-windows-ubuntu-handoff",
+      "date": "2026-12-12",
+      "reviewed_parent": "8d021e7c5f683b72fd02078e15750cebe481f8b5",
+      "scope": "같은 Blink 시험 보드를 Windows 11에서 Ubuntu로 이동하는 순서, 원본 영수증·ELF와 비공개 인계 묶음을 대조했다. 각 호스트 실기는 NOT RUN이다.",
+      "checks": {
+        "markdown_files": 594,
+        "local_references": 6589,
+        "heading_or_anchor_references": 265,
+        "unresolved_heading_or_anchor_references": 0,
+        "m12_docs_gate": "PASS",
+        "git_diff_check": "PASS",
+        "handoff_zip_sha256": "03e2e4d2844bd40d59b7d37b0980e02f4a413813feb713f627937ec32ad0d9ad",
+        "verified_installed_members": 1019
+      },
+      "documents": [
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md",
+          "bytes_utf8_lf": 7410,
+          "sha256_utf8_lf": "ad9898faa3198bc6d28f8cf5786202fdd9a72e48a7b3b98cd2a07f4d97eb081b"
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "bytes_utf8_lf": 11192,
+          "sha256_utf8_lf": "41c7fb380843ef05180d0f7e3bb77e6db4677053dab09f0ec7a09f8ade491431"
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "bytes_utf8_lf": 18767,
+          "sha256_utf8_lf": "f4d1d1ddd2560c4d193b11c43e3976ba3c9e4f3455e90048fef904311bc42d53"
+        }
+      ]
+    },
+    {
       "id": "m41-v090-ozone-project-and-package",
       "date": "2026-12-12",
       "reviewed_parent": "123d52398a8fedd9c8abfabbb469a849b73b7df3",
