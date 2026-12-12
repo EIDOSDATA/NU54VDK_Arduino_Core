@@ -130,7 +130,7 @@ try {
     $stateRoot = if ($env:NUCODE_PREREQUISITE_STATE_ROOT) {
         Resolve-FullPath $env:NUCODE_PREREQUISITE_STATE_ROOT
     } else {
-        Join-Path $applicationRoot 'prerequisites'
+        Join-Path (Join-Path (Join-Path $applicationRoot 'prerequisites') $pins.ncs.version) 'powershell'
     }
     $readyPath = Join-Path $stateRoot 'ready.json'
     $nrfutilPath = Join-Path $applicationRoot 'tools\nrfutil.exe'

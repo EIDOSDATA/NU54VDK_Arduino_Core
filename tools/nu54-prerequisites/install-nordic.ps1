@@ -3,8 +3,8 @@
 NU54DK Arduino Core가 요구하는 Nordic SDK와 Toolchain을 설치합니다.
 
 .DESCRIPTION
-고정 SHA-256의 공식 nRF Util을 내려받고 sdk-manager 1.16.1, NCS v3.4.0 및
-Toolchain dcbdc366a1을 사용자 프로필 아래에 설치합니다. 중단된 설치는 incomplete
+고정 SHA-256의 공식 nRF Util을 내려받고 sdk-manager 1.16.1, NCS v3.4.2 및
+Toolchain 5f5ef0cea0을 사용자 프로필 아래에 설치합니다. 중단된 설치는 incomplete
 marker를 남기며 다음 실행에서 같은 명령을 재개합니다.
 #>
 
@@ -208,7 +208,7 @@ try {
     $platformRoot = [IO.Path]::GetFullPath($PlatformRoot).TrimEnd('\', '/')
     $ncsRoot = [IO.Path]::GetFullPath($NcsRoot).TrimEnd('\', '/')
     $pinsPath = Join-Path $PSScriptRoot 'pins.json'
-    $platformPinsPath = Join-Path $PSScriptRoot 'platform-pins.json'
+    $platformPinsPath = Join-Path $PSScriptRoot 'platform-pins-3.4.2.json'
     $requirementsPath = Join-Path $PSScriptRoot 'nrfutil-requirements.json'
     $verifyScript = Join-Path $PSScriptRoot 'verify-nordic.ps1'
     foreach ($requiredPackageFile in @($pinsPath, $platformPinsPath, $requirementsPath, $verifyScript)) {
@@ -232,7 +232,7 @@ try {
     $stateRoot = if ($env:NUCODE_PREREQUISITE_STATE_ROOT) {
         [IO.Path]::GetFullPath($env:NUCODE_PREREQUISITE_STATE_ROOT)
     } else {
-        Join-Path $applicationRoot 'prerequisites'
+        Join-Path (Join-Path (Join-Path $applicationRoot 'prerequisites') $pins.ncs.version) 'powershell'
     }
     $toolsRoot = Join-Path $applicationRoot 'tools'
     $logsRoot = Join-Path $applicationRoot 'logs'

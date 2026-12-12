@@ -667,7 +667,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, required=True)
     parser.add_argument("--outdir", type=Path, required=True)
-    parser.add_argument("--lock", type=Path, default=SCRIPT_ROOT / "ncs-3.4.0.lock.json")
+    parser.add_argument("--lock", type=Path, default=SCRIPT_ROOT / "ncs-3.4.2.lock.json")
     parser.add_argument(
         "--group",
         choices=("all", *SUITE_GROUPS),

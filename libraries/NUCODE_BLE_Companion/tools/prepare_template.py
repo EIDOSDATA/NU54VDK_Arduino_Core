@@ -11,7 +11,7 @@ import shutil
 import subprocess
 import sys
 
-SDK_REVISION = "99553055607b2e9885fbc80ccd11fa9da81c2df0"
+SDK_REVISION = "f0b8ad4c737745efc407b294d99fbc2279ea09a1"
 BOARD = "nrf54l15dk/nrf54l15/cpuapp/nu54dk"
 KINDS = {
     "fast_pair_input": "fast_pair/input_device",
@@ -87,8 +87,8 @@ def prepare(kind: str, sdk: Path, output: Path, credential_file: Path | None,
         raise ValueError("output already exists; choose a new empty destination")
     actual = subprocess.check_output(["git", "-C", str(sdk / "nrf"), "rev-parse", "HEAD"], text=True).strip()
     if actual != SDK_REVISION:
-        raise ValueError("NCS revision differs from the fixed 3.4.0 source")
-    lock = json.loads((repository / "tools/ci/ncs-3.4.0.lock.json").read_text(encoding="utf-8"))
+        raise ValueError("NCS revision differs from the fixed 3.4.2 source")
+    lock = json.loads((repository / "tools/ci/ncs-3.4.2.lock.json").read_text(encoding="utf-8"))
     zephyr = subprocess.check_output(["git", "-C", str(sdk / "zephyr"), "rev-parse", "HEAD"], text=True).strip()
     board = subprocess.check_output(["git", "-C", str(repository / "board_package/NU54DK_Zephyr_DTS"), "rev-parse", "HEAD"], text=True).strip()
     if zephyr != lock["zephyr"]["revision"] or board != lock["board"]["revision"]:
@@ -190,8 +190,8 @@ def main() -> int:
         manifest, secrets = prepare(args.kind, args.sdk_root, args.output, args.credentials,
                                     args.allow_test_credentials, repository)
         if args.build:
-            if args.toolchain_root is None or args.toolchain_root.name != "dcbdc366a1":
-                raise ValueError("fixed toolchain dcbdc366a1 is required for build")
+            if args.toolchain_root is None or args.toolchain_root.name != "5f5ef0cea0":
+                raise ValueError("fixed toolchain 5f5ef0cea0 is required for build")
             sys.path.insert(0, str(repository / "tools/nu54-builder/src"))
             from nu54_builder_impl.environment import apply_toolchain_environment
             environment = apply_toolchain_environment(args.toolchain_root.resolve())

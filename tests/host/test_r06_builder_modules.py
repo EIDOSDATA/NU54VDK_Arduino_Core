@@ -61,7 +61,7 @@ class BuilderPackageTests(unittest.TestCase):
         self.assertTrue(patch.is_file())
         self.assertTrue(PACKAGE.include_core_path(patch.relative_to(ROOT).as_posix()))
         lock = json.loads(
-            (ROOT / 'tools/ci/ncs-3.4.0.lock.json').read_text(encoding='utf-8')
+            (ROOT / 'tools/ci/ncs-3.4.2.lock.json').read_text(encoding='utf-8')
         )
         self.assertEqual(
             lock['zephyr'],
@@ -69,7 +69,7 @@ class BuilderPackageTests(unittest.TestCase):
         )
         self.assertEqual(
             implementation.cache.patchset_sha256(ROOT),
-            '0e4474e2600229354ba8a55c6529fa88217e79b63eb44684a2f6cd3bb99049bf',
+            'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
         )
         with tempfile.TemporaryDirectory() as unrelated:
             with self.assertRaises(implementation.AdapterError):

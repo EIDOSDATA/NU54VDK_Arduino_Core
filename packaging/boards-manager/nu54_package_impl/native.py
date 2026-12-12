@@ -11,8 +11,7 @@ from . import bootstrap_archive
 
 
 BOOTSTRAP_PATH = 'tools/nu54-prerequisites/bootstrap-pins.json'
-PLATFORM_PINS_PATH = 'tools/nu54-prerequisites/platform-pins.json'
-TRANSITION_PINS_PATH = 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
+PLATFORM_PINS_PATH = 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
 TRANSITION_LOCK_PATH = 'tools/ci/ncs-3.4.2.lock.json'
 TRANSITION_PACKAGE_FILES = (TRANSITION_LOCK_PATH, 'tools/ci/verify_ci_lock.py')
 NATIVE_SOURCE_POLICY = 'exact-commit-plus-declared-native-bootstrap-recipes-and-windows-crlf-rewrites'
@@ -30,25 +29,18 @@ def is_native_version(version: str) -> bool:
 
 
 def platform_pins_path(version: str | None) -> str:
-    """! @brief NCS 3.4.2 기반 제품선의 설치 입력을 선택합니다."""
-    if version is not None and re.fullmatch(r'0\.(?:7\.0|8\.[01]|9\.0)(?:-[0-9A-Za-z.-]+)?', version):
-        return TRANSITION_PINS_PATH
+    """! @brief 기존 호출 형식을 유지하며 코어 버전과 무관하게 한 설치 입력을 사용합니다."""
     return PLATFORM_PINS_PATH
 
 
 def sdk_identity(version: str | None) -> dict[str, str]:
-    """! @brief 패키지 버전에 대응하는 고정 SDK 정보를 반환합니다."""
-    if platform_pins_path(version) == TRANSITION_PINS_PATH:
-        return {
-            'ncs_version': 'v3.4.2',
-            'ncs_revision': 'f0b8ad4c737745efc407b294d99fbc2279ea09a1',
-            'zephyr_version': '4.4.2',
-            'zephyr_revision': '9133dab6b066f9d43a04aa6f645473f499d97522',
-            'toolchain_bundle_id': '5f5ef0cea0',
-        }
+    """! @brief 모든 패키지의 SDK와 도구 식별자는 검증된 현행 계약을 따릅니다."""
     return {
-        'ncs_version': NCS_VERSION, 'ncs_revision': NCS_REVISION, 'zephyr_version': ZEPHYR_VERSION,
-        'zephyr_revision': ZEPHYR_REVISION, 'toolchain_bundle_id': TOOLCHAIN_BUNDLE_ID,
+        'ncs_version': NCS_VERSION,
+        'ncs_revision': NCS_REVISION,
+        'zephyr_version': ZEPHYR_VERSION,
+        'zephyr_revision': ZEPHYR_REVISION,
+        'toolchain_bundle_id': TOOLCHAIN_BUNDLE_ID,
     }
 
 
@@ -155,6 +147,7 @@ def transition_lock_sha256(payload: dict[str, bytes], pins: dict[str, Any]) -> s
                 or lock['ncs']['revision'] != pins['ncs']['revision']
                 or lock['ncs']['archive_sha512'] != pins['ncs']['archive']['sha512']
                 or lock['zephyr']['revision'] != pins['zephyr']['revision']
+                or lock['zephyr']['version'] != ZEPHYR_VERSION
                 or lock['board']['revision'] != pins['board_revision']
                 or lock['zephyr']['patches'] != [] or not payload[TRANSITION_PACKAGE_FILES[1]]
                 or set(lock['toolchain_archives']) != {'windows-x86_64', 'linux-x86_64', 'macos-aarch64'}):

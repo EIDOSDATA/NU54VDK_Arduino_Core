@@ -16,7 +16,7 @@ from typing import Any, Sequence
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-LOCK_PATH = Path(__file__).with_name("ncs-3.4.0.lock.json")
+LOCK_PATH = Path(__file__).with_name("ncs-3.4.2.lock.json")
 SDK_PATCH_MODULE_PATH = (
     REPOSITORY / "tools/nu54-builder/src/nu54_builder_impl/sdk_patches.py"
 )
@@ -85,8 +85,8 @@ def source_constant(source: str, name: str) -> str:
 ## @brief SDK lock과 이 저장소의 보드 gitlink를 검증합니다.
 def validate_lock(lock: dict[str, Any], *, installed_lock_path: Path | None = None) -> None:
     schema_version = lock.get("schema_version")
-    if schema_version not in (1, 2):
-        raise LockFailure("지원하지 않는 M12 lock schema입니다.")
+    if schema_version != 2:
+        raise LockFailure("NCS 3.4.2의 SDK lock schema 2가 필요합니다.")
     ncs = lock.get("ncs")
     zephyr = lock.get("zephyr")
     board = lock.get("board")
@@ -137,10 +137,7 @@ def validate_lock(lock: dict[str, Any], *, installed_lock_path: Path | None = No
         SDK_PATCH_MODULE.approved_zephyr_patches(lock)
     except SDK_PATCH_MODULE.PatchFailure as error:
         raise LockFailure(f"Zephyr patch lock이 잘못됐습니다: {error}") from error
-    if schema_version == 1:
-        validate_release_contract(lock)
-    else:
-        validate_transition_contract(lock)
+    validate_transition_contract(lock)
 
     if installed_lock_path is not None:
         package = strict_json_object(REPOSITORY / "release-manifest.json")
@@ -157,6 +154,7 @@ def validate_lock(lock: dict[str, Any], *, installed_lock_path: Path | None = No
             raise LockFailure("설치본의 board·SDK manifest와 전환 lock이 다릅니다.")
         return
 
+    validate_release_contract(lock)
     gitlink = subprocess.run(
         (
             "git",
@@ -184,7 +182,7 @@ def validate_lock(lock: dict[str, Any], *, installed_lock_path: Path | None = No
 ## @brief 공개 SDK lock을 prerequisite와 패키지의 고정 계약에 대조합니다.
 def validate_release_contract(lock: dict[str, Any]) -> None:
     ncs, zephyr, windows = lock["ncs"], lock["zephyr"], lock["windows_toolchain"]
-    if ncs.get("tag") != "v3.4.0" or zephyr != SDK_PATCH_MODULE.RUNTIME_ZEPHYR_LOCK:
+    if ncs.get("tag") != "v3.4.2" or zephyr != SDK_PATCH_MODULE.RUNTIME_ZEPHYR_LOCK:
         raise LockFailure("CI lock과 배포 builder의 SDK 또는 Zephyr patch 계약이 다릅니다.")
 
     pins = strict_json_object(PINS_PATH)
@@ -207,6 +205,7 @@ def validate_release_contract(lock: dict[str, Any]) -> None:
         ("NCS_REVISION", str(ncs["revision"])),
         ("ZEPHYR_VERSION", str(zephyr["version"])),
         ("ZEPHYR_REVISION", str(zephyr["revision"])),
+        ("TOOLCHAIN_BUNDLE_ID", str(windows["bundle_id"])),
     ):
         if source_constant(package_source, name) != expected:
             raise LockFailure(f"{name}이 M12 lock과 다릅니다.")
@@ -223,6 +222,8 @@ def validate_transition_contract(lock: dict[str, Any]) -> None:
         or ncs.get("repository") != "https://github.com/nrfconnect/sdk-nrf"
         or not re.fullmatch(r"[0-9a-f]{128}", str(ncs.get("archive_sha512", "")))
         or zephyr.get("repository") != "https://github.com/nrfconnect/sdk-zephyr"
+        or ncs.get("revision") != "f0b8ad4c737745efc407b294d99fbc2279ea09a1"
+        or zephyr != SDK_PATCH_MODULE.RUNTIME_ZEPHYR_LOCK
         or zephyr.get("version") != "4.4.2"
         or zephyr.get("patches") != []
     ):

@@ -49,7 +49,7 @@ class M10PackagingTests(unittest.TestCase):
         self.assertRegex(manifest["board_revision"], r"^[0-9a-f]{40}$")
         self.assertEqual(manifest["ncs_revision"], PACKAGE.NCS_REVISION)
         self.assertEqual(manifest["zephyr_revision"], PACKAGE.ZEPHYR_REVISION)
-        self.assertEqual(manifest["toolchain_bundle_id"], "dcbdc366a1")
+        self.assertEqual(manifest["toolchain_bundle_id"], "5f5ef0cea0")
         self.assertRegex(manifest["prerequisites_pins_sha256"], r"^[0-9a-f]{64}$")
         self.assertNotIn("runtime_payload_sha256", manifest)
 
@@ -200,7 +200,7 @@ class M10PackagingTests(unittest.TestCase):
         self.assertEqual(prerequisites["nRF Util sdk-manager"]["version"], "1.16.1")
         self.assertEqual(prerequisites["nRF Connect SDK"]["revision"], PACKAGE.NCS_REVISION)
         self.assertEqual(prerequisites["Zephyr"]["revision"], PACKAGE.ZEPHYR_REVISION)
-        self.assertEqual(prerequisites["nRF Connect SDK Toolchain"]["bundle_id"], "dcbdc366a1")
+        self.assertEqual(prerequisites["nRF Connect SDK Toolchain"]["bundle_id"], "5f5ef0cea0")
         self.assertEqual(prerequisites["pyOCD"]["version"], "0.45.1")
         self.assertFalse(prerequisites["SEGGER J-Link Software"]["required"])
         external_spdx = [package for package in sbom["packages"] if package["name"] in prerequisites]

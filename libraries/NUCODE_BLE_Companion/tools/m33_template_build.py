@@ -285,7 +285,7 @@ def execute(args: argparse.Namespace) -> dict:
     sdk = args.sdk_root.resolve()
     toolchain = args.toolchain_root.resolve()
     lock = json.loads(
-        (repository / "tools/ci/ncs-3.4.0.lock.json").read_text(encoding="utf-8")
+        (repository / "tools/ci/ncs-3.4.2.lock.json").read_text(encoding="utf-8")
     )
     require(toolchain.name == lock["windows_toolchain"]["bundle_id"],
             "template build requires the fixed Windows toolchain bundle")

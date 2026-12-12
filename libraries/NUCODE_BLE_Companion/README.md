@@ -37,14 +37,14 @@
 
 Template는 Arduino sketch처럼 보이는 성공 stub가 아니다. 고정 SDK의 실제 application source 전체를 외부 output으로 복제하고 NU54VDK board/configuration을 적용한다. upstream license는 그대로 유지한다. 재생성할 때 기존 output을 덮어쓰지 않는다.
 
-저장소 루트에서 다음 명령을 사용한다. 경로·종류는 실제 환경에 맞춘다. toolchain은 고정 `dcbdc366a1`, SDK는 3.4.0이어야 한다.
+저장소 루트에서 다음 명령을 사용한다. 경로·종류는 실제 환경에 맞춘다. toolchain은 고정 `5f5ef0cea0`, SDK는 3.4.2이어야 한다.
 
 ```powershell
 python libraries/NUCODE_BLE_Companion/tools/prepare_template.py `
-  --kind fast_pair_input --sdk-root C:/ncs/v3.4.0 `
+  --kind fast_pair_input --sdk-root C:/ncs/v3.4.2 `
   --output C:/work/FastPairInputDevice `
   --credentials C:/private/fast-pair-input.json `
-  --build --toolchain-root C:/ncs/toolchains/dcbdc366a1
+  --build --toolchain-root C:/ncs/toolchains/5f5ef0cea0
 ```
 
 `--kind`는 `fast_pair_input`, `fast_pair_locator`, `enocean`, `mds`다. `enocean`은 credential 인자가 필요 없다. `--build`를 빼면 source와 재현 명령만 준비한다. flash/erase/recover 기능은 없다. 생성물의 `template-manifest.json`은 고정 revision, upstream/생성 source hash, 명령, 실제 build 결과를 기록한다.

@@ -5,7 +5,7 @@
   "display_name": "Standalone IEEE 802.15.4 radio",
   "board": "nucode:zephyr:nu54dk",
   "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
-  "ncs_version": "v3.4.0",
+  "ncs_version": "v3.4.2",
   "conf": "prj.conf",
   "overlay": "app.overlay",
   "sysbuild": false,

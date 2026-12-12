@@ -111,7 +111,7 @@ def main(arguments=None):
     if not sdk.is_absolute():
         raise ValueError('SDK root는 절대 경로여야 합니다.')
     state_root = args.work_root/'prerequisites'
-    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins-3.4.2.json').read_text(encoding='utf-8'))
     plan = dict(source_revision=manifest['source_revision'],version=manifest['version'],host=descriptor,
         kit_manifest_sha256=L.P.sha(kit/'kit-manifest.json'),SDK_root=str(sdk),work_root=str(args.work_root),
         required_order=['install-sdk','lifecycle','build','inventory','upload','blink','serial','debug','ble-pair'],
@@ -123,7 +123,7 @@ def main(arguments=None):
     attempts.mkdir(parents=True,exist_ok=True)
     attempt = attempts/(args.operation+'-'+datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ'))
     attempt.mkdir()
-    environment = dict(os.environ,NUCODE_NCS_INSTALL_ROOT=str(sdk),NUCODE_NCS_ROOT=str(sdk/'v3.4.0'),
+    environment = dict(os.environ,NUCODE_NCS_INSTALL_ROOT=str(sdk),NUCODE_NCS_ROOT=str(sdk/'v3.4.2'),
         NUCODE_PREREQUISITE_STATE_ROOT=str(state_root),
         NUCODE_TOOLCHAIN_ROOT=str(sdk/'toolchains'/pins['platforms'][key]['toolchain']['bundle_id']),
         NUCODE_BUILD_CACHE_ROOT=str(args.work_root/'c'),NUCODE_BUILD_JOBS='2',

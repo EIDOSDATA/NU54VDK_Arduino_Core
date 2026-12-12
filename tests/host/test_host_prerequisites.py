@@ -61,8 +61,8 @@ class HostPrerequisiteTests(unittest.TestCase):
         _, pin = P.select_platform(self.manifest)
         host = BUILDER.implementation.host
         builder = BUILDER.implementation.environment
-        current = self.root / 'NUCODE' / 'NU54VDK_Arduino_Core' / 'prerequisites'
-        legacy = self.root / 'NUCODE' / 'NU54DK_Arduino_Core' / 'prerequisites'
+        current = self.root / 'NUCODE' / 'NU54VDK_Arduino_Core' / 'prerequisites' / 'v3.4.2'
+        legacy = self.root / 'NUCODE' / 'NU54DK_Arduino_Core' / 'prerequisites' / 'v3.4.2'
         with mock.patch.object(host, 'application_data_root', return_value=self.root), mock.patch.dict(os.environ):
             os.environ.pop('NUCODE_PREREQUISITE_STATE_ROOT', None)
             self.assertEqual(P.roots(pin)[0], current)
@@ -87,8 +87,8 @@ class HostPrerequisiteTests(unittest.TestCase):
             P.load_manifest(path)
 
     def test_transition_prerequisite_state_is_versioned(self):
-        """! @brief 구버전 ready 경로와 후보 ready 경로를 대조합니다."""
-        document = P.load_manifest(P.TRANSITION_MANIFEST_PATH)
+        """! @brief 기본 설치와 명시한 버전의 완료 기록 경로가 같은지 확인합니다."""
+        document = P.load_manifest(P.MANIFEST_PATH)
         _, pin = P.select_platform(document)
         host = BUILDER.implementation.host
         builder = BUILDER.implementation.environment
@@ -96,8 +96,20 @@ class HostPrerequisiteTests(unittest.TestCase):
             os.environ.pop('NUCODE_PREREQUISITE_STATE_ROOT', None)
             previous, _ = P.roots(pin)
             current, _ = P.roots(pin, ncs_version='v3.4.2')
-            self.assertEqual(current, previous / 'v3.4.2')
+            self.assertEqual(current, previous)
+            self.assertEqual(current.name, 'v3.4.2')
             self.assertEqual(current, builder.prerequisite_state_root('v3.4.2'))
+
+    def test_legacy_sdk_and_unrecognized_pins_are_rejected(self):
+        """! @brief 이전 설치 입력과 잘못된 버전으로 SDK를 준비하지 않습니다."""
+        _, pin = P.select_platform(self.manifest)
+        with self.assertRaisesRegex(P.AdapterError, 'E_HOST_SDK_PIN'):
+            P.roots(pin, ncs_version='v3.4.0')
+        old = dict(self.manifest, work_package='HOST-W04')
+        path = self.root / 'legacy.json'
+        path.write_text(json.dumps(old))
+        with self.assertRaisesRegex(P.AdapterError, 'E_HOST_PINS'):
+            P.load_manifest(path)
 
     def test_transition_lock_selects_macos_arm64_bundle(self):
         """! @brief Nordic archive 이름과 실제 macOS Host 이름을 같은 bundle에 연결합니다."""

@@ -199,8 +199,8 @@ jobs:
     timeout-minutes: 45
     env:
       NUCODE_NCS_INSTALL_ROOT: D:\ncs
-      NUCODE_NCS_ROOT: D:\ncs\v3.4.0
-      NUCODE_TOOLCHAIN_ROOT: D:\ncs\toolchains\dcbdc366a1
+      NUCODE_NCS_ROOT: D:\ncs\v3.4.2
+      NUCODE_TOOLCHAIN_ROOT: D:\ncs\toolchains\5f5ef0cea0
       NUCODE_PREREQUISITE_STATE_ROOT: D:\nu54-prerequisites
       NUCODE_BUILD_CACHE_ROOT: D:\rc2-fast-compile-cache
     steps:

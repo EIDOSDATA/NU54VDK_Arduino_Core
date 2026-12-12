@@ -275,7 +275,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     args = parser.parse_args(arguments)
     workspace = args.workspace.resolve()
     lock = LOCK_MODULE.strict_json_object(
-        REPOSITORY / "tools/ci/ncs-3.4.0.lock.json"
+        REPOSITORY / "tools/ci/ncs-3.4.2.lock.json"
     )
     LOCK_MODULE.validate_lock(lock)
     LOCK_MODULE.validate_workspace(workspace, lock)

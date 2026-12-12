@@ -13,11 +13,9 @@ if defined NUCODE_PYTHON if exist "%NUCODE_PYTHON%" set "NU54_PYTHON=%NUCODE_PYT
 
 if not defined NU54_PYTHON if defined NUCODE_TOOLCHAIN_ROOT if exist "%NUCODE_TOOLCHAIN_ROOT%\opt\bin\python.exe" set "NU54_PYTHON=%NUCODE_TOOLCHAIN_ROOT%\opt\bin\python.exe"
 
-if not defined NU54_PYTHON if defined USERPROFILE if exist "%USERPROFILE%\ncs\toolchains\dcbdc366a1\opt\bin\python.exe" set "NU54_PYTHON=%USERPROFILE%\ncs\toolchains\dcbdc366a1\opt\bin\python.exe"
+if not defined NU54_PYTHON if defined USERPROFILE if exist "%USERPROFILE%\ncs\toolchains\5f5ef0cea0\opt\bin\python.exe" set "NU54_PYTHON=%USERPROFILE%\ncs\toolchains\5f5ef0cea0\opt\bin\python.exe"
 
-if defined USERPROFILE for /d %%D in ("%USERPROFILE%\ncs\toolchains\*") do if not defined NU54_PYTHON if exist "%%~fD\opt\bin\python.exe" set "NU54_PYTHON=%%~fD\opt\bin\python.exe"
-
-for /d %%D in (C:\ncs\toolchains\*) do if not defined NU54_PYTHON if exist "%%~fD\opt\bin\python.exe" set "NU54_PYTHON=%%~fD\opt\bin\python.exe"
+if not defined NU54_PYTHON if exist "C:\ncs\toolchains\5f5ef0cea0\opt\bin\python.exe" set "NU54_PYTHON=C:\ncs\toolchains\5f5ef0cea0\opt\bin\python.exe"
 
 if not defined NU54_PYTHON if exist "%LocalAppData%\Python\bin\python.exe" set "NU54_PYTHON=%LocalAppData%\Python\bin\python.exe"
 

@@ -519,7 +519,8 @@ class M13ProfileContractTests(unittest.TestCase):
             sketch.mkdir()
             session = {"platform_root": ROOT, "build_path": root / "build", "sketch_root": sketch, "state_root": root / "build" / "nu54-zephyr", "context": root / "build" / "nu54-zephyr" / "context.json", "records": root / "build" / "nu54-zephyr" / "records"}
             context = {"cache_key": "0" * 64, "cache_root": str(root / "cache"), "board_root": str(ROOT / "board_package" / "NU54DK_Zephyr_DTS")}
-            tools = {"west": "west", "zephyr_base": ROOT, "ncs_root": ROOT, "environment": {}}
+            tools = {"west": "west", "zephyr_base": ROOT, "ncs_root": ROOT, "environment": {},
+                     "sdk_lock": json.loads((ROOT / "tools/ci/ncs-3.4.2.lock.json").read_bytes())}
             with mock.patch.object(MODULE.implementation.build, "cache_workspace", return_value=workspace), mock.patch.object(MODULE.implementation.build, "run_checked", side_effect=MODULE.AdapterError("configure boom")):
                 with self.assertRaises(MODULE.AdapterError):
                     MODULE.migrate_feature_workspace(

@@ -1,7 +1,7 @@
 {
   "ncs": {
-    "revision": "99553055607b2e9885fbc80ccd11fa9da81c2df0",
-    "version": "v3.4.0"
+    "revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "version": "v3.4.2"
   },
   "nrfutil": {
     "sha256": "22cb1bd03fc29016670c1fc8408a78bd213286ecc1156c70712485d77b097c75",
@@ -13,9 +13,9 @@
     "version": "1.16.1"
   },
   "toolchain": {
-    "bundle_id": "dcbdc366a1"
+    "bundle_id": "5f5ef0cea0"
   },
   "zephyr": {
-    "revision": "bf801e4e3d19e1ffa76164346480cb7734dd2800"
+    "revision": "9133dab6b066f9d43a04aa6f645473f499d97522"
   }
 }

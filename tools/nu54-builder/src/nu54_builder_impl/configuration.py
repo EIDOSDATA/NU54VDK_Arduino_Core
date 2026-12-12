@@ -18,8 +18,6 @@ from .common import (
     NCS_VERSION,
     PROFILE_SCHEMA_VERSION,
     TFM_BOARD,
-    NCS_342_PROFILES,
-    TRANSITION_NCS_VERSION,
     TFM_PROFILE,
     SIGNED_UPDATE_PROFILES,
     canonical_path,
@@ -108,13 +106,12 @@ def load_configuration_profile(
     fqbn_board = ":".join(fqbn_parts[:3]) if len(fqbn_parts) >= 3 else ""
     signed_update = profile_id in SIGNED_UPDATE_PROFILES
     tfm = profile_id == TFM_PROFILE or signed_update
-    expected_ncs = TRANSITION_NCS_VERSION if profile_id in NCS_342_PROFILES else NCS_VERSION
     if (
         (tfm and zephyr_board != TFM_BOARD)
         or document.get("id") != profile_id
         or document.get("board") != fqbn_board
         or document.get("zephyr_board") != zephyr_board
-        or document.get("ncs_version") != expected_ncs
+        or document.get("ncs_version") != NCS_VERSION
     ):
         raise AdapterError("[NU54:E_PROFILE_TARGET] profile target 계약이 현재 build와 다릅니다.")
     for field in ("features", "conflicts", "requires_hil"):

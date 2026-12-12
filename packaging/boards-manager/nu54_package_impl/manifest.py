@@ -51,8 +51,7 @@ def build_release_manifest(
         raise PackageError("prerequisite pin 파일이 패키지 입력에 없습니다.")
     manifest = {
         "schema_version": 1,
-        "package_name": ("NUCODE NU54VDK Zephyr Boards" if native.platform_pins_path(version)
-                         == native.TRANSITION_PINS_PATH else "NUCODE NU54DK Zephyr Boards"),
+        "package_name": "NUCODE NU54VDK Zephyr Boards",
         "vendor": VENDOR,
         "architecture": ARCHITECTURE,
         "version": version,
@@ -88,9 +87,8 @@ def build_release_manifest(
         if platform is None:
             raise PackageError('native package에 OS별 Nordic pin이 없습니다.')
         platform_pins = native.load_platform_pins(platform.data, version)
-        if pins_path == native.TRANSITION_PINS_PATH:
-            manifest['sdk_lock_sha256'] = native.transition_lock_sha256(
-                {item.path: item.data for item in files}, platform_pins)
+        manifest['sdk_lock_sha256'] = native.transition_lock_sha256(
+            {item.path: item.data for item in files}, platform_pins)
         manifest.update(source_policy=native.NATIVE_SOURCE_POLICY,
             platform_prerequisites_sha256=sha256_bytes(platform.data),
             bootstrap_pins_sha256=file_hashes[native.BOOTSTRAP_PATH],

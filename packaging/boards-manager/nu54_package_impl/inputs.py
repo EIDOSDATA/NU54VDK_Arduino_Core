@@ -180,7 +180,6 @@ def collect_source_files(repo_root: Path, commit: str, version: str) -> tuple[li
         if len(pin_objects) != 1:
             raise PackageError('native package source에 고정 초기 Python pin이 없습니다.')
         bootstrap = native.load_bootstrap(git_blob(repo_root, pin_objects[0]))
-    transition = native.platform_pins_path(version) == native.TRANSITION_PINS_PATH
     for mode, object_type, object_id, path in entries:
         if path == board_path:
             board_entry = (mode, object_type, object_id, path)
@@ -188,8 +187,6 @@ def collect_source_files(repo_root: Path, commit: str, version: str) -> tuple[li
         if path.startswith(f"{board_path}/"):
             raise PackageError("보드 패키지가 gitlink가 아닌 중첩 파일로 저장되어 있습니다.")
         if not include_core_path(path):
-            continue
-        if not transition and path in (*native.TRANSITION_PACKAGE_FILES, native.TRANSITION_PINS_PATH):
             continue
         if object_type != "blob" or mode not in {"100644", "100755"}:
             raise PackageError(f"지원하지 않는 Git object입니다: {mode} {object_type} {path}")

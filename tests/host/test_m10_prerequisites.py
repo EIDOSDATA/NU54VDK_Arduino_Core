@@ -259,10 +259,8 @@ class M10PrerequisiteContractTests(unittest.TestCase):
                 MODULE.discover_toolchain_root(self.ncs_root, exact_required=True),
                 self.toolchain.resolve(),
             )
-            self.assertEqual(
-                MODULE.discover_toolchain_root(self.ncs_root, exact_required=False),
-                wrong.resolve(),
-            )
+            with self.assertRaisesRegex(MODULE.AdapterError, "E_SDK_LOCK"):
+                MODULE.discover_toolchain_root(self.ncs_root, exact_required=False)
 
         alternate_ncs = self.root / "alternate" / MODULE.NCS_VERSION
         fallback = alternate_ncs.parent / "toolchains" / "wrong-bundle"
@@ -649,9 +647,9 @@ class M10PrerequisiteContractTests(unittest.TestCase):
         launcher = (
             REPOSITORY_ROOT / "tools" / "nu54-builder" / "nu54-builder.cmd"
         ).read_text(encoding="utf-8")
-        user_bundle = "%USERPROFILE%\\ncs\\toolchains\\dcbdc366a1\\opt\\bin\\python.exe"
+        user_bundle = "%USERPROFILE%\\ncs\\toolchains\\5f5ef0cea0\\opt\\bin\\python.exe"
         self.assertIn(user_bundle, launcher)
-        self.assertLess(launcher.index(user_bundle), launcher.index("C:\\ncs\\toolchains\\*"))
+        self.assertLess(launcher.index(user_bundle), launcher.index("C:\\ncs\\toolchains\\5f5ef0cea0"))
 
     def test_builder_launcher_isolates_embedded_python_runtime(self) -> None:
         """! @brief 외부 Python 환경이 NCS Toolchain 표준 library를 오염시키지 못하게 합니다. """

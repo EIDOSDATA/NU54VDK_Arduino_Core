@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[2]
 METADATA_PATH = ROOT / "libraries" / "example-metadata.json"
 GUIDE_PATH = ROOT / "libraries" / "EXAMPLES.md"
 READINESS_PATH = ROOT / "variants" / "nu54dk" / "m33-release-readiness.json"
-LOCK_PATH = ROOT / "tools" / "ci" / "ncs-3.4.0.lock.json"
+LOCK_PATH = ROOT / "tools" / "ci" / "ncs-3.4.2.lock.json"
 BEGIN_MARKER = "/** @nucode_example_setup_begin"
 END_MARKER = " * @nucode_example_setup_end */"
 GUIDANCE_FIELDS = (
@@ -261,8 +261,8 @@ def _materialized_record(
         ordered_candidates[(candidate_position + offset) % len(ordered_candidates)]
         for offset in range(1, min(3, len(ordered_candidates)))
     ]
-    lock_path = LOCK_PATH.with_name("ncs-3.4.2.lock.json") if library == "NUCODE_Crypto" else LOCK_PATH
-    lock = json.loads(lock_path.read_text(encoding="utf-8"))
+    lock = json.loads(LOCK_PATH.read_text(encoding="utf-8"))
+    previous = record.get("source_traceability", {})
     result.update({
         "recipe_group": _recipe_group(library, example),
         "purpose": _first_brief(source, identity),
@@ -275,9 +275,9 @@ def _materialized_record(
         "source_traceability": {
             "classification": "local_public_api_example_not_direct_upstream_copy",
             "upstream_path": None,
-            "ncs_revision": lock["ncs"]["revision"],
-            "zephyr_revision": lock["zephyr"]["revision"],
-            "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+            "ncs_revision": previous.get("ncs_revision", lock["ncs"]["revision"]),
+            "zephyr_revision": previous.get("zephyr_revision", lock["zephyr"]["revision"]),
+            "board_revision": previous.get("board_revision", lock["board"]["revision"]),
         },
         "lifecycle": {
             "termination": "예제의 stop/end/disconnect 또는 유한 완료 흐름 뒤 오류와 자원 반환을 확인합니다.",

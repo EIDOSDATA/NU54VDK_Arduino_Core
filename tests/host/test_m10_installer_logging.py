@@ -121,7 +121,7 @@ elseif ($stage -eq 'ready-marker' -and $env:NU54_TEST_SCENARIO -eq 'marker-failu
 if ($exitCode -ne 0)
 {
     [Console]::Error.WriteLine("fixture 검증 실패: $stage")
-    [Console]::Error.WriteLine("fixture 필수 file 없음: $(Join-Path $NcsRoot 'v3.4.0\nrf\west.yml')")
+    [Console]::Error.WriteLine("fixture 필수 file 없음: $(Join-Path $NcsRoot 'v3.4.2\nrf\west.yml')")
     exit $exitCode
 }
 [Console]::Out.WriteLine('{"schema_version":1,"status":"ready"}')
@@ -226,7 +226,7 @@ class M10InstallerLoggingTests(unittest.TestCase):
                 },
             }}},
         }
-        (self.package_tools / "platform-pins.json").write_text(
+        (self.package_tools / "platform-pins-3.4.2.json").write_text(
             json.dumps(platform_pins) + "\n", encoding="utf-8"
         )
         (self.package_tools / "verify-nordic.ps1").write_text(
@@ -249,8 +249,8 @@ class M10InstallerLoggingTests(unittest.TestCase):
                     (str(self.powershell.parent), str(Path(os.environ["SystemRoot"]) / "System32"))
                 ),
                 "NUCODE_PREREQUISITE_STATE_ROOT": str(self.state),
-                "NUCODE_NCS_ROOT": str(self.ncs_install / "v3.4.0"),
-                "NUCODE_TOOLCHAIN_ROOT": str(self.ncs_install / "toolchains" / "dcbdc366a1"),
+                "NUCODE_NCS_ROOT": str(self.ncs_install / "v3.4.2"),
+                "NUCODE_TOOLCHAIN_ROOT": str(self.ncs_install / "toolchains" / "5f5ef0cea0"),
                 "NU54_TEST_NATIVE_CALLS": str(self.native_calls),
                 "NU54_TEST_VERIFIER_CALLS": str(self.verifier_calls),
             }
@@ -333,7 +333,7 @@ class M10InstallerLoggingTests(unittest.TestCase):
         self.assertFalse((self.state / "incomplete.json").exists())
         native = self.native_calls.read_text(encoding="utf-8")
         self.assertIn("sdk-manager toolchain install", native)
-        self.assertIn("sdk-manager sdk install v3.4.0", native)
+        self.assertIn("sdk-manager sdk install v3.4.2", native)
 
     def assert_final_failure(self, scenario: str, phase: str, stages: list[tuple[str, int]]) -> None:
         """! @brief 복구 중 최종 검증 실패가 exit 1과 incomplete marker로 보존되는지 검사합니다. """

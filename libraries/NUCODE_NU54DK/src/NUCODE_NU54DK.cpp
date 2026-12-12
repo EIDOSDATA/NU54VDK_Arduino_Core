@@ -23,6 +23,7 @@
 #include <zephyr/settings/settings.h>
 #include <zephyr/sys/atomic.h>
 #include <zephyr/sys/poweroff.h>
+#include <ncs_version.h>
 #include <zephyr/version.h>
 
 namespace nucode::nu54dk
@@ -325,7 +326,7 @@ namespace nucode::nu54dk
 
     const char *BoardSystem::ncsVersion() const noexcept
     {
-        return "3.4.0";
+        return NCS_VERSION_STRING;
     }
 
     const char *BoardSystem::zephyrVersion() const noexcept

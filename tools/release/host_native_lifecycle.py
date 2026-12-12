@@ -79,7 +79,7 @@ def main(arguments=None):
     current,archive,index = verified_producer(args.current_producer,args.source,current_version)
     descriptor = BUILDER.require_supported_host(BUILDER.describe_host())
     key = descriptor['os']+'-'+descriptor['architecture']
-    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins-3.4.2.json').read_text(encoding='utf-8'))
     cli_pin = pins['platforms'][key]['arduino_cli']['archive']
     if args.cli_archive.stat().st_size != cli_pin['size'] or P.sha(args.cli_archive) != cli_pin['sha256']:
         raise ValueError('공식 CLI archive의 size/SHA-256이 다릅니다.')

@@ -85,7 +85,7 @@ def main():
     specification.loader.exec_module(lifecycle)
     current = lifecycle.verified_producer(args.producer,args.source,'0.6.0-rc.1')
     previous = lifecycle.verified_producer(args.previous_producer,args.previous_source,'0.6.0-host.1')
-    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins-3.4.2.json').read_text(encoding='utf-8'))
     bootstrap = json.loads((ROOT/'tools/nu54-prerequisites/bootstrap-pins.json').read_text(encoding='utf-8'))
     args.output.mkdir(parents=True)
     for name,directory,record in (('current',args.producer,current[0]),('previous',args.previous_producer,previous[0])):

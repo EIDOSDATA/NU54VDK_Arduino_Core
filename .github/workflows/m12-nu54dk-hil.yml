@@ -48,7 +48,7 @@ jobs:
         shell: powershell
         run: |
           python .\tools\ci\verify_ci_lock.py
-          python .\tools\ci\verify_ci_lock.py --workspace "$env:USERPROFILE\ncs\v3.4.0"
+          python .\tools\ci\verify_ci_lock.py --workspace "$env:USERPROFILE\ncs\v3.4.2"
       - name: Run physical pyOCD upload and UART readiness test
         shell: powershell
         run: >-

@@ -2,7 +2,7 @@
 
 ## 정식 0.9.0
 
-Boards Manager 설치본은 [NCS 3.4.2 설치 입력](platform-pins-3.4.2.json)을 사용합니다. 설치 폴더의 `release-manifest.json`에서 `ncs_version`과 `toolchain_bundle_ids`를 확인하세요. Windows x64는 `5f5ef0cea0`, Linux x64는 `197d1ad490`, macOS arm64는 `fa36dcc52a`입니다. 아래 3.4.0용 PowerShell 절차는 이전 소스 재현용입니다.
+Boards Manager 설치본은 [NCS 3.4.2 설치 입력](platform-pins-3.4.2.json)을 사용합니다. 설치 폴더의 `release-manifest.json`에서 `ncs_version`과 `toolchain_bundle_ids`를 확인하세요. Windows x64는 `5f5ef0cea0`, Linux x64는 `197d1ad490`, macOS arm64는 `fa36dcc52a`입니다. 개발 브랜치의 모든 프로필과 새 패키지도 같은 SDK를 사용합니다.
 
 이전 v0.7.0 재현은 [NCS 3.4.2 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/12_Host별_고정_Nordic_환경_설치.md), [설치 입력](platform-pins-3.4.2.json)
 
@@ -22,15 +22,15 @@ Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 
 
 Boards Manager에서 `0.7.0` 또는 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/evidence/sdk-w05-windows-public-rc1-runtime.json), [Linux 설치 확인](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/16_SDK-W05_Linux_실기_검증.md)
 
-## 소스 checkout의 Windows PowerShell 설치기 (3.4.0)
+## 소스 checkout의 Windows PowerShell 설치기 (3.4.2)
 
 저장소 루트의 `post_install.bat`은 `install-nordic.ps1`을 호출합니다. 다음 경로는 새 소스 설치 기준입니다. 기존 `NU54DK_Arduino_Core` 폴더만 있으면 설치기와 빌더가 해당 폴더를 재사용합니다.
 
-- `%USERPROFILE%\ncs\v3.4.0`
-- `%USERPROFILE%\ncs\toolchains\dcbdc366a1`
+- `%USERPROFILE%\ncs\v3.4.2`
+- `%USERPROFILE%\ncs\toolchains\5f5ef0cea0`
 - `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\tools\nrfutil.exe`
 - `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\nrfutil` command 상태
-- `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\prerequisites\ready.json`
+- `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\prerequisites\v3.4.2\powershell\ready.json`
 - `%LOCALAPPDATA%\NUCODE\NU54VDK_Arduino_Core\logs`
 
 설치 도중 종료되면 `incomplete.json`과 단계별 log를 남긴다. 같은 설치기를 다시
@@ -39,7 +39,7 @@ marker, NCS/Zephyr revision 또는 Toolchain bundle이 다르면 Build Adapter�
 build를 시작하지 않는다.
 
 공식 nRF Util 실행 파일은 버전과 빌드 식별자가 포함된 URL로 고정한다.
-후속 Host 구현에서는 `platform-pins.json`의 공식 core8.2.1 archive도 SHA-256 검증 후
+후속 Host 구현에서는 `platform-pins-3.4.2.json`의 공식 core8.2.1 archive도 SHA-256 검증 후
 bootstrap 입력으로 지정한다. launcher와 core의 별도 고정을 Windows 설치 경로에도 적용한다.
 현재 executable `1.4.1-f15ff58`의 byte와 SHA-256은 기존 pin을 유지하며,
 별도로 version을 판정하는 core `8.2.1`과 sdk-manager `1.16.1`도 유지한다.

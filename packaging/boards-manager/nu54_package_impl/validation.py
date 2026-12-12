@@ -231,9 +231,8 @@ def validate_archive(
                 'toolchain_bundle_ids': {key: value['toolchain']['bundle_id'] for key, value in sorted(platform_pins['platforms'].items())},
                 'bootstrap_runtime': {key: bootstrap['runtime'][key] for key in ('name', 'tool_version', 'python_version')},
             }
-            if pins_path == native.TRANSITION_PINS_PATH:
-                expected_native['sdk_lock_sha256'] = native.transition_lock_sha256(relative_data, platform_pins)
-                expected_native['package_name'] = 'NUCODE NU54VDK Zephyr Boards'
+            expected_native['sdk_lock_sha256'] = native.transition_lock_sha256(relative_data, platform_pins)
+            expected_native['package_name'] = 'NUCODE NU54VDK Zephyr Boards'
             if set(platform_pins['platforms']) != set(native.PLATFORMS) or any(manifest.get(key) != value for key, value in expected_native.items()):
                 raise PackageError('native release manifest의 Host·bootstrap·Nordic pin 결합이 다릅니다.')
             for path in ('post_install.bat', 'post_install.sh'):

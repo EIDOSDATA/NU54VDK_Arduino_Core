@@ -32,6 +32,13 @@ class M12CiContractTests(unittest.TestCase):
     def test_lock_matches_repository_contract(self) -> None:
         LOCK_MODULE.validate_lock(self.lock)
 
+    ## @brief 현재 저장소에서 구 SDK 입력을 사용한 실행을 차단합니다.
+    def test_current_lock_rejects_retired_sdk(self) -> None:
+        self.assertEqual(LOCK_MODULE.LOCK_PATH.name, "ncs-3.4.2.lock.json")
+        old = LOCK_MODULE.strict_json_object(LOCK_SCRIPT.with_name("ncs-3.4.0.lock.json"))
+        with self.assertRaises(LOCK_MODULE.LockFailure):
+            LOCK_MODULE.validate_lock(old)
+
     ## @brief 전환 lock에서 활성 모듈의 commit 고정을 강제합니다.
     def test_transition_lock_requires_exact_active_modules(self) -> None:
         lock = LOCK_MODULE.strict_json_object(LOCK_SCRIPT.with_name("ncs-3.4.2.lock.json"))
@@ -360,9 +367,12 @@ class M12CiContractTests(unittest.TestCase):
         path = REPOSITORY / ".github" / "workflows" / "m12-reproducible-build.yml"
         text = path.read_text(encoding="utf-8")
         linux_job, windows_job = text.split("\n  arduino-build:\n", 1)
-        self.assertIn("options: ['3.4.0', '3.4.2']", linux_job)
-        self.assertIn("NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v${{ inputs.sdk || '3.4.0' }}", linux_job)
-        self.assertIn("NCS_CI_LOCK: tools/ci/ncs-${{ inputs.sdk || '3.4.0' }}.lock.json", linux_job)
+        self.assertNotIn("inputs.sdk", text)
+        self.assertNotIn("3.4.0", text)
+        self.assertIn("NCS_CI_WORKSPACE: /tmp/nu54dk-ncs-v3.4.2", linux_job)
+        self.assertIn("NCS_CI_LOCK: tools/ci/ncs-3.4.2.lock.json", linux_job)
+        self.assertIn(r"NUCODE_NCS_ROOT: D:\ncs\v3.4.2", windows_job)
+        self.assertIn(self.lock["windows_toolchain"]["bundle_id"], windows_job)
         self.assertEqual(linux_job.count('--lock "$NCS_CI_LOCK"'), 3)
         self.assertNotIn("/../", linux_job)
         self.assertIn("NUCODE_NCS_INSTALL_ROOT: D:\\ncs", windows_job)

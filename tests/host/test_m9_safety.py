@@ -329,6 +329,8 @@ class M9SafetyContractTests(unittest.TestCase):
             },
         )
         tools: dict[str, object] = {
+            "sdk_lock": {"ncs": {"tag": "v3.4.2"}, "zephyr": {"version": "4.4.2"}},
+            "sdk_lock_sha256": "b" * 64,
             "ncs_root": self.root / "ncs",
             "zephyr_base": self.root / "ncs" / "zephyr",
             "toolchain_root": self.root / "toolchain",
@@ -380,7 +382,7 @@ class M9SafetyContractTests(unittest.TestCase):
         args, workspace, _, tools = self.prepare_fixture()
         workspace_drive = PureWindowsPath(str(workspace)).drive.casefold()
         sdk_drive = "C:" if workspace_drive == "d:" else "D:"
-        tools["ncs_root"] = Path(sdk_drive + "/ncs/v3.4.0")
+        tools["ncs_root"] = Path(sdk_drive + "/ncs/v3.4.2")
         tools["zephyr_base"] = tools["ncs_root"] / "zephyr"
         with (
             mock.patch.object(MODULE.implementation.build, "tool_environment", return_value=tools),
@@ -593,6 +595,8 @@ class M9SafetyContractTests(unittest.TestCase):
             self.assertEqual(active, ["flash-session", "flash-cache", "probe"])
 
         tools = {
+            "sdk_lock": {"ncs": {"tag": "v3.4.2"}, "zephyr": {"version": "4.4.2"}},
+            "sdk_lock_sha256": "b" * 64,
             "ncs_root": self.root / "ncs",
             "toolchain_root": self.root / "toolchain",
             "compiler": self.root / "toolchain" / "g++.exe",

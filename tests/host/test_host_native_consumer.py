@@ -78,14 +78,14 @@ class HostNativeConsumerTests(unittest.TestCase):
         sketch = self.root / 'sketch'
         build.mkdir()
         sketch.mkdir()
-        pins = json.loads((ROOT / 'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+        pins = json.loads((ROOT / 'tools/nu54-prerequisites/platform-pins-3.4.2.json').read_text(encoding='utf-8'))
         artifacts = {}
         for name, data in (('elf', arm_image()), ('hex', (ihex(0, 0, b'ABCD') + ihex(1)).encode())):
             path = build / ('app.' + name)
             path.write_bytes(data)
             artifacts[name] = {'path': str(path), 'size': len(data), 'sha256': hashlib.sha256(data).hexdigest()}
         host = B.describe_host()
-        context = {'source_revision': source, 'host': host, 'bundle_id': 'dcbdc366a1'}
+        context = {'source_revision': source, 'host': host, 'bundle_id': '5f5ef0cea0'}
         inputs = {'adapter': {'embedded_core_revision': source}, 'board_package': {'revision': pins['board_revision']},
             'ncs': {'nrf_revision': pins['ncs']['revision'], 'zephyr_revision': pins['zephyr']['revision']},
             'toolchain': {'bundle_id': context['bundle_id']}, 'host': host, 'sketch': {'root': str(sketch)},

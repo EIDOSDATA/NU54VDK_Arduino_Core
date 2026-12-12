@@ -24,7 +24,7 @@ import zipfile
 
 REPOSITORY = Path(__file__).resolve().parents[2]
 DEFAULT_LOCK = Path(__file__).with_name("m17-external-libraries.lock.json")
-M17_CI_LOCK = Path(__file__).with_name("ncs-3.4.0.lock.json")
+M17_CI_LOCK = Path(__file__).with_name("ncs-3.4.2.lock.json")
 SMOKE_PATH = REPOSITORY / "tests" / "arduino-cli" / "run_smoke.py"
 SKETCH = (
     REPOSITORY

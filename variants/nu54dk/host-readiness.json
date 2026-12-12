@@ -67,7 +67,8 @@
       "record": "00_Docs/04_검증 기록/340_v0.6.0_정식_게시와_공개_설치_검증.md"
     }
   ],
-  "platform_prerequisite_manifest": "tools/nu54-prerequisites/platform-pins.json",
+  "platform_prerequisite_manifest": "tools/nu54-prerequisites/platform-pins-3.4.2.json",
+  "archived_v0_6_platform_prerequisite_manifest": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.6.0/tools/nu54-prerequisites/platform-pins.json",
   "native_CI": {
     "status": "PASS_H12_PREREQUISITES",
     "workflow": ".github/workflows/host-native-prerequisites.yml",

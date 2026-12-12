@@ -2,12 +2,14 @@
 
 ## 버전별 설치 입력
 
+개발 브랜치는 새 버전과 RC를 포함해 NCS 3.4.2만 사용한다. [SDK 고정 파일](../../tools/ci/ncs-3.4.2.lock.json), [세 OS 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json)과 실제 체크아웃을 대조한다. 이전 SDK 결과는 해당 버전의 태그와 당시 도구에서 재현한다.
+
 | 용도 | SDK | 툴체인 bundle (Windows / Linux / macOS) | 설치 결과 |
 | --- | --- | --- | --- |
 | 정식 0.9.0 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | [정식판](../05_릴리스/v0.9.0/README.md) |
 | 이전 정식 v0.8.0 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | [후보 설치·갱신 시험](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#설치와-빌드) · [공개 설치 기록](<../04_검증 기록/evidence/m37-v0.8.0-publication.json>) |
 | 정식 v0.7.0과 공개 RC1 | [3.4.2 설치 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | `prerequisites/v3.4.2/ready.json`. [검증 기록](../05_릴리스/v0.7.0/TESTING.md) |
-| v0.6.0 재현 | [3.4.0 설치 입력](../../tools/nu54-prerequisites/platform-pins.json) | `dcbdc366a1` / `fbf7391cab` / `ccc010f809` | [당시 설치와 OS별 증거](../05_릴리스/v0.6.0/TESTING.md) |
+| v0.6.0 재현 | [3.4.0 설치 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.6.0/tools/nu54-prerequisites/platform-pins.json) | `dcbdc366a1` / `fbf7391cab` / `ccc010f809` | [당시 설치와 OS별 증거](../05_릴리스/v0.6.0/TESTING.md) |
 
 후속 개발의 기준 버전과 검증 상태는 [개발 인계](../HANDOFF.md)를 따른다. 아래 절차는 v0.6.0 당시 NCS 3.4.0 환경을 재현할 때 사용한다.
 
@@ -20,7 +22,7 @@ Windows, WSL2와 macOS의 장치별 실기 범위는 지원표에 기록한다.
 
 ## 고정 입력
 
-[OS별 manifest](../../tools/nu54-prerequisites/platform-pins.json)는 공식 URL·SHA-256·byte 크기를 고정한다.
+[OS별 manifest](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/v0.6.0/tools/nu54-prerequisites/platform-pins.json)는 공식 URL·SHA-256·byte 크기를 고정한다.
 NCS `v3.4.0`/`99553055…`, Zephyr `bf801e4e…`, board `fe65f2f0…`, core`8.2.1`,
 launcher`1.4.1-f15ff58`, sdk-manager`1.16.1`, Arduino CLI`1.5.1`을 유지한다.
 고정 core·toolchain archive를 검증한 뒤 sdk-manager에 전달하며 최신 core 자동 bootstrap을 사용하지 않는다.

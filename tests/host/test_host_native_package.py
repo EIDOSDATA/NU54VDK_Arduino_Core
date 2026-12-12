@@ -27,7 +27,7 @@ class NativePackageTests(unittest.TestCase):
         PACKAGE.configure_release_candidates(PACKAGE.RELEASE_CANDIDATE_VERSIONS + (VERSION, '0.6.0-rc.1'))
         cls.pin_data = (ROOT / N.BOOTSTRAP_PATH).read_bytes()
         cls.pins = N.load_bootstrap(cls.pin_data)
-        names = [N.BOOTSTRAP_PATH, N.PLATFORM_PINS_PATH, 'tools/nu54-prerequisites/pins.json']
+        names = [N.BOOTSTRAP_PATH, N.PLATFORM_PINS_PATH, *N.TRANSITION_PACKAGE_FILES, 'tools/nu54-prerequisites/pins.json']
         names += ['tools/nu54-prerequisites/' + row['path'] for row in cls.pins['notice_files']]
         cls.payload = {name: (ROOT / name).read_bytes() for name in names}
 
@@ -64,22 +64,37 @@ class NativePackageTests(unittest.TestCase):
                 self.assertNotIn('0.7.0', package.PACKAGE_VERSIONS)
                 self.assertNotIn('0.8.0', package.PACKAGE_VERSIONS)
 
+    def test_sdk_selection_is_independent_of_core_version(self):
+        """! @brief 새 코어 버전과 RC도 세 호스트에서 동일한 SDK를 선택해야 합니다."""
+        lock = json.loads((ROOT / 'tools/ci/ncs-3.4.2.lock.json').read_bytes())
+        for version in ('0.9.0', '0.10.0-rc.1', '0.10.0', '0.10.1', '0.11.0', '1.0.0', None):
+            with self.subTest(version=version):
+                sdk = N.sdk_identity(version)
+                self.assertEqual(sdk['ncs_version'], 'v3.4.2')
+                self.assertEqual(sdk['ncs_revision'], lock['ncs']['revision'])
+                self.assertEqual(sdk['zephyr_revision'], lock['zephyr']['revision'])
+                self.assertEqual(sdk['zephyr_version'], lock['zephyr']['version'])
+                self.assertEqual(sdk['toolchain_bundle_id'], lock['windows_toolchain']['bundle_id'])
+                self.assertEqual(N.platform_pins_path(version), 'tools/nu54-prerequisites/platform-pins-3.4.2.json')
+
     def test_sdk_transition_candidate_requires_matching_lock_and_platform_pins(self):
         """! @brief v0.7.0과 v0.8.0 후보의 고정 SDK와 세 Host bundle을 검사합니다."""
         version = '0.7.0-rc.1'
-        self.assertEqual(N.sdk_identity(VERSION)['ncs_version'], 'v3.4.0')
+        self.assertEqual(N.sdk_identity(VERSION), N.sdk_identity(version))
         self.assertEqual(N.sdk_identity(version)['ncs_version'], 'v3.4.2')
         self.assertEqual(N.sdk_identity('0.8.0-rc.1'), N.sdk_identity(version))
-        self.assertEqual(N.platform_pins_path('0.8.0-rc.1'), N.TRANSITION_PINS_PATH)
-        self.assertEqual(N.platform_pins_path('0.8.1-rc.1'), N.TRANSITION_PINS_PATH)
+        self.assertEqual(N.platform_pins_path('0.8.0-rc.1'), N.PLATFORM_PINS_PATH)
+        self.assertEqual(N.platform_pins_path('0.8.1-rc.1'), N.PLATFORM_PINS_PATH)
         self.assertEqual(N.sdk_identity('0.9.0-rc.1'), N.sdk_identity(version))
-        self.assertEqual(N.platform_pins_path('0.9.0-rc.1'), N.TRANSITION_PINS_PATH)
+        self.assertEqual(N.platform_pins_path('0.9.0-rc.1'), N.PLATFORM_PINS_PATH)
         files = {name: (ROOT / name).read_bytes() for name in N.TRANSITION_PACKAGE_FILES}
         pins = N.load_platform_pins((ROOT / N.platform_pins_path(version)).read_bytes(), version)
         self.assertEqual(N.transition_lock_sha256(files, pins),
                          hashlib.sha256(files[N.TRANSITION_LOCK_PATH]).hexdigest())
         with self.assertRaises(PACKAGE.PackageError):
-            N.load_platform_pins(self.payload[N.PLATFORM_PINS_PATH], version)
+            stale = copy.deepcopy(pins)
+            stale['ncs']['version'] = 'v3.4.0'
+            N.load_platform_pins(json.dumps(stale).encode(), version)
         pins['platforms']['linux-x86_64']['toolchain']['bundle_id'] = 'fbf7391cab'
         with self.assertRaises(PACKAGE.PackageError):
             N.transition_lock_sha256(files, pins)
@@ -134,7 +149,7 @@ class NativePackageTests(unittest.TestCase):
             origin='core', git_object=hashlib.sha1(b'blob ' + str(len(data)).encode() + b'\0' + data).hexdigest())
             for name, data in sorted(payload.items())]
         manifest = PACKAGE.build_release_manifest(files, VERSION, '1' * 40, '2' * 40)
-        self.assertEqual(manifest['toolchain_bundle_ids'], {'windows-x86_64': 'dcbdc366a1', 'linux-x86_64': 'fbf7391cab', 'macos-arm64': 'ccc010f809'})
+        self.assertEqual(manifest['toolchain_bundle_ids'], {'windows-x86_64': '5f5ef0cea0', 'linux-x86_64': '197d1ad490', 'macos-arm64': 'fa36dcc52a'})
         self.assertEqual(manifest['platform_prerequisites_sha256'], hashlib.sha256(payload[N.PLATFORM_PINS_PATH]).hexdigest())
         self.assertEqual(manifest['bootstrap_pins_sha256'], hashlib.sha256(self.pin_data).hexdigest())
         external = PACKAGE.build_external_prerequisites(files, VERSION)

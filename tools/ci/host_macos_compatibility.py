@@ -43,7 +43,7 @@ def main():
     spec = importlib.util.spec_from_file_location('macos_compat_consumer', ROOT/'tools/ci/host_native_package_consumer.py')
     consumer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(consumer)
-    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins.json').read_text(encoding='utf-8'))
+    pins = json.loads((ROOT/'tools/nu54-prerequisites/platform-pins-3.4.2.json').read_text(encoding='utf-8'))
     assets = args.root/'cli-assets'
     assets.mkdir()
     for key, item in pins['platforms'].items():

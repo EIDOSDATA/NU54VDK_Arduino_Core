@@ -42,7 +42,6 @@ from .common import (
     AdapterError,
     CACHE_SCHEMA_VERSION,
     DEFAULT_PROFILE,
-    NCS_VERSION,
     TFM_PROFILE,
     SIGNED_UPDATE_PROFILES,
     SESSION_CONTEXT_SCHEMA_VERSION,
@@ -389,7 +388,7 @@ def prepare(args: argparse.Namespace) -> BuildContext:
     product_identity = load_product_identity(platform_root)
     ensure_writable_cache_root(cache_root)
     tools = tool_environment(platform_root)
-    sdk_lock = tools.get("sdk_lock")
+    sdk_lock = tools["sdk_lock"]
     input_manifest = cache_input_manifest(session_paths, args, tools)
     target_manifest = input_manifest.get("target")
     sysbuild = bool(
@@ -539,8 +538,8 @@ def prepare(args: argparse.Namespace) -> BuildContext:
                 "board": args.board,
                 "profile": getattr(args, "profile", DEFAULT_PROFILE),
                 "sysbuild": sysbuild,
-                "ncs_version": NCS_VERSION if sdk_lock is None else sdk_lock["ncs"]["tag"],
-                "zephyr_version": "4.4.0" if sdk_lock is None else sdk_lock["zephyr"]["version"],
+                "ncs_version": sdk_lock["ncs"]["tag"],
+                "zephyr_version": sdk_lock["zephyr"]["version"],
                 "platform_root": platform_root.as_posix(),
                 "platform_build_root": platform_build_root(paths).as_posix(),
                 "board_root": board_root.resolve().as_posix(),
@@ -572,8 +571,7 @@ def prepare(args: argparse.Namespace) -> BuildContext:
                 "recovery_count": recovery_count,
                 "updated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
             }
-            if sdk_lock is not None:
-                context["sdk_lock_sha256"] = tools["sdk_lock_sha256"]
+            context["sdk_lock_sha256"] = tools["sdk_lock_sha256"]
             atomic_write_json(paths["context"], context)
             return context
 
@@ -665,7 +663,7 @@ def migrate_feature_workspace(
         configure_seconds = 0.0
         if not reusable:
             child_environment = build_environment(tools["environment"], worker_count)
-            sdk_lock = tools.get("sdk_lock")
+            sdk_lock = tools["sdk_lock"]
             child_environment.update(
                 patch_environment(session_paths["platform_root"], sdk_lock)
             )
@@ -730,7 +728,7 @@ def migrate_feature_workspace(
 def link(args: argparse.Namespace) -> None:
     session_paths = adapter_paths(args)
     tools = tool_environment(canonical_path(args.platform_root))
-    sdk_lock = tools.get("sdk_lock")
+    sdk_lock = tools["sdk_lock"]
     output_manifest = session_paths["build_path"] / f"{args.project_name}.nu54-build.json"
     worker_count = build_worker_count()
     child_environment = build_environment(tools["environment"], worker_count)
@@ -739,11 +737,10 @@ def link(args: argparse.Namespace) -> None:
 
     with build_lock(session_paths["state_root"], operation="link-session"):
         context = load_context(args, create=False)
-        if context.get("sdk_lock_sha256") != tools.get("sdk_lock_sha256") or (
-            sdk_lock is not None and (
-                context.get("ncs_root") != tools["ncs_root"].as_posix()
-                or context.get("toolchain_root") != tools["toolchain_root"].as_posix()
-            )
+        if (
+            context.get("sdk_lock_sha256") != tools["sdk_lock_sha256"]
+            or context.get("ncs_root") != tools["ncs_root"].as_posix()
+            or context.get("toolchain_root") != tools["toolchain_root"].as_posix()
         ):
             raise AdapterError("[NU54:E_SDK_LOCK] 구성 후 SDK가 변경됐습니다. 스케치를 다시 빌드하십시오.")
         rollback_context: dict[str, Any] | None = None

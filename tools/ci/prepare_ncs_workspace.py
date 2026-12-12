@@ -83,7 +83,7 @@ def prepare_workspace(workspace: Path, lock: dict[str, Any]) -> None:
 def main(arguments: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--workspace", type=Path, required=True)
-    parser.add_argument("--lock", type=Path, default=SCRIPT_ROOT / "ncs-3.4.0.lock.json")
+    parser.add_argument("--lock", type=Path, default=SCRIPT_ROOT / "ncs-3.4.2.lock.json")
     parser.add_argument("--evidence", type=Path)
     args = parser.parse_args(arguments)
     lock = LOCK_MODULE.strict_json_object(args.lock.resolve())

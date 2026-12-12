@@ -18,17 +18,16 @@ from urllib.parse import urlparse
 import urllib.request
 
 from .common import (
-    AdapterError, NCS_REVISION, NCS_VERSION, TRANSITION_NCS_VERSION, ZEPHYR_REVISION,
+    AdapterError, NCS_REVISION, NCS_VERSION, ZEPHYR_REVISION,
     atomic_write_json, canonical_path, exact_git_revision, file_sha256, release_manifest, strict_json_object,
 )
 from .host import HostDescriptor, core_application_root, describe_host, require_supported_host, resolve_toolchain_executable
 from .locking import build_lock
 
 ROOT = Path(__file__).resolve().parents[4]
-MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins.json'
-TRANSITION_MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
+MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
 TRANSITION_LOCK_PATH = ROOT / 'tools/ci/ncs-3.4.2.lock.json'
-BUNDLES = {'windows-x86_64': 'dcbdc366a1', 'linux-x86_64': 'fbf7391cab', 'macos-arm64': 'ccc010f809'}
+BUNDLES = {'windows-x86_64': '5f5ef0cea0', 'linux-x86_64': '197d1ad490', 'macos-arm64': 'fa36dcc52a'}
 
 
 def transition_toolchain_archives(lock: dict[str, Any]) -> dict[str, Any]:
@@ -69,48 +68,47 @@ def validate_asset(asset: dict[str, Any]) -> None:
 def load_manifest(path: Path = MANIFEST_PATH) -> dict[str, Any]:
     """! @brief OS별 아카이브와 지원하는 고정 SDK 계약을 확인합니다. """
     document = read_object(path)
-    transition = document.get('work_package') == 'SDK-W05'
-    require(document.get('schema_version') == 1 and (transition or document.get('work_package') == 'HOST-W04'),
+    require(document.get('schema_version') == 1 and document.get('work_package') == 'SDK-W05',
             'E_HOST_PINS', '지원하지 않는 platform pin schema입니다.')
-    bundles = BUNDLES
+    lock = read_object(TRANSITION_LOCK_PATH)
     expected = (NCS_VERSION, NCS_REVISION, ZEPHYR_REVISION)
-    if transition:
-        lock = read_object(TRANSITION_LOCK_PATH)
-        expected = (TRANSITION_NCS_VERSION, lock['ncs']['revision'], lock['zephyr']['revision'])
-        archives = transition_toolchain_archives(lock)
-        bundles = {key: value['bundle_id'] for key, value in archives.items()}
-        require(document['ncs']['archive'].get('sha512') == lock['ncs']['archive_sha512']
-                and document.get('board_revision') == lock['board']['revision'],
-                'E_HOST_SDK_PIN', 'SDK archive 또는 board가 전환 lock과 다릅니다.')
+    archives = transition_toolchain_archives(lock)
+    require((lock['ncs']['tag'], lock['ncs']['revision'], lock['zephyr']['revision']) == expected
+            and document.get('ncs', {}).get('archive', {}).get('sha512') == lock['ncs']['archive_sha512']
+            and document.get('board_revision') == lock['board']['revision'],
+            'E_HOST_SDK_PIN', 'SDK 또는 보드가 고정 정보와 다릅니다.')
+    require({key: value['bundle_id'] for key, value in archives.items()} == BUNDLES,
+            'E_HOST_TOOL_PIN', '호스트별 도구 번들이 고정 정보와 다릅니다.')
     actual = (document.get('ncs', {}).get('version'), document.get('ncs', {}).get('revision'),
               document.get('zephyr', {}).get('revision'))
     require(actual == expected, 'E_HOST_SDK_PIN', 'NCS와 Zephyr revision이 고정 SDK 계약과 다릅니다.')
-    require(set(document.get('platforms', {})) == set(bundles), 'E_HOST_PINS', '세 Host의 pin이 모두 필요합니다.')
+    require(set(document.get('platforms', {})) == set(BUNDLES), 'E_HOST_PINS', '세 Host의 pin이 모두 필요합니다.')
     validate_asset(document['ncs']['archive'])
     for key, pin in document['platforms'].items():
         require(key == pin['os'] + '-' + pin['architecture']
-                and pin['toolchain']['bundle_id'] == bundles[key]
+                and pin['toolchain']['bundle_id'] == BUNDLES[key]
                 and pin['nrfutil']['version'] == '8.2.1'
                 and pin['sdk_manager']['version'] == '1.16.1'
                 and pin['arduino_cli']['version'] == '1.5.1', 'E_HOST_TOOL_PIN', 'Host 도구의 고정 version/bundle이 다릅니다.')
         for asset in (pin['nrfutil']['executable'], pin['nrfutil']['core'],
                       pin['sdk_manager']['archive'], pin['toolchain']['archive'], pin['arduino_cli']['archive']):
             validate_asset(asset)
-        if transition:
-            artifact = pin['toolchain']['archive']
-            require(artifact.get('sha512') == archives[key]['sha512']
-                    and artifact['url'].endswith('/' + archives[key]['filename']),
-                    'E_HOST_TOOL_PIN', 'Toolchain archive가 전환 lock과 다릅니다.')
+        artifact = pin['toolchain']['archive']
+        require(artifact.get('sha512') == archives[key]['sha512']
+                and artifact['url'].endswith('/' + archives[key]['filename']),
+                'E_HOST_TOOL_PIN', 'Toolchain archive가 고정 정보와 다릅니다.')
     return document
 
 
 def transition_package_pins(package: dict[str, Any]) -> Path:
     """! @brief 배포 manifest와 3.4.2 설치 pin 및 SDK lock의 byte를 대조합니다."""
-    require(package.get('ncs_version') == TRANSITION_NCS_VERSION
-            and package.get('platform_prerequisites_sha256') == file_sha256(TRANSITION_MANIFEST_PATH)
+    require(package.get('ncs_version') == NCS_VERSION
+            and package.get('ncs_revision') == NCS_REVISION
+            and package.get('zephyr_revision') == ZEPHYR_REVISION
+            and package.get('platform_prerequisites_sha256') == file_sha256(MANIFEST_PATH)
             and package.get('sdk_lock_sha256') == file_sha256(TRANSITION_LOCK_PATH),
             'E_PACKAGE_MANIFEST', '패키지의 설치 pin 또는 SDK lock hash가 다릅니다.')
-    return TRANSITION_MANIFEST_PATH
+    return MANIFEST_PATH
 
 
 def select_platform(document: dict[str, Any], descriptor: HostDescriptor | None = None) -> tuple[str, dict[str, Any]]:
@@ -134,8 +132,8 @@ def roots(pin: dict[str, Any], state_root: Path | None = None, install_root: Pat
     """! @brief OS별 사용자 상태와 SDK 설치 경로를 계산하고 macOS 고정 경로를 지킵니다. """
     configured_state = state_root if state_root is not None else os.environ.get('NUCODE_PREREQUISITE_STATE_ROOT')
     default_state = core_application_root() / 'prerequisites'
-    if ncs_version == TRANSITION_NCS_VERSION:
-        default_state /= ncs_version
+    require(ncs_version == NCS_VERSION, 'E_HOST_SDK_PIN', '현행 SDK 버전과 다릅니다.')
+    default_state /= NCS_VERSION
     state = absolute_root(configured_state if configured_state is not None else default_state)
     default = Path('/opt/nordic/ncs') if pin['os'] == 'macos' else Path.home() / 'ncs'
     install = absolute_root(install_root or default)
@@ -345,11 +343,10 @@ def main(arguments: Sequence[str] | None = None) -> int:
     manifest_path = args.manifest or MANIFEST_PATH
     if (ROOT / 'release-manifest.json').is_file():
         package = release_manifest(ROOT)
-        if package.get('ncs_version') == TRANSITION_NCS_VERSION:
-            expected = transition_package_pins(package)
-            require(args.manifest is None or args.manifest.resolve() == expected.resolve(),
-                    'E_HOST_PINS', '설치본에 포함된 고정 SDK pin을 지정해야 합니다.')
-            manifest_path = expected
+        expected = transition_package_pins(package)
+        require(args.manifest is None or args.manifest.resolve() == expected.resolve(),
+                'E_HOST_PINS', '설치본에 포함된 고정 SDK pin을 지정해야 합니다.')
+        manifest_path = expected
     document = load_manifest(manifest_path)
     key, pin = select_platform(document)
     state, install = roots(pin, args.state_root, args.install_root, ncs_version=document['ncs']['version'])

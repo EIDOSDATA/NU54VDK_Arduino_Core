@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""! @brief NCS v3.4.0 무선 sample의 NU54DK build 적용 가능성을 기록합니다. """
+"""! @brief NCS v3.4.2 무선 sample의 NU54DK build 적용 가능성을 기록합니다. """
 
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from typing import Any, Sequence
 
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-LOCK_PATH = Path(__file__).with_name("ncs-3.4.0.lock.json")
+LOCK_PATH = Path(__file__).with_name("ncs-3.4.2.lock.json")
 LOCK_MODULE_PATH = Path(__file__).with_name("verify_ci_lock.py")
 SPEC = importlib.util.spec_from_file_location("nu54_m17_lock", LOCK_MODULE_PATH)
 assert SPEC and SPEC.loader
