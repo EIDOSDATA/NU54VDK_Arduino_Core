@@ -1,0 +1,178 @@
+{
+  "id": "m42-w02-ncs342-only",
+  "date": "2026-12-13",
+  "host": "Windows 11 x64",
+  "branch": "Dev-0.10.0",
+  "result": "PASS_LOCAL_PACKAGE_AND_BOARDINFO_ELF",
+  "scope": "로컬 패키지의 SDK 입력과 Windows 빌드 검증. 공개 RC 등록·게시, 새 SDK 설치, 실물 업로드와 시리얼 확인, Matter 통합은 수행하지 않았다.",
+  "selection_regression": {
+    "before": "45a900ed2ad988e457c88979f9469df617a48c7b",
+    "test": "test_sdk_selection_is_independent_of_core_version",
+    "original_wrong_selection": "v3.4.0",
+    "original_failure_inputs": [
+      "0.10.0-rc.1",
+      "0.10.0",
+      "0.10.1",
+      "0.11.0",
+      "1.0.0",
+      null
+    ],
+    "after_including_0_9_0": "v3.4.2",
+    "legacy_lock_rejection": "M12_LOCK_FAIL: NCS 3.4.2의 SDK lock schema 2가 필요합니다."
+  },
+  "first_attempt": {
+    "core_revision": "087003e68ac34b1f2f531ecddbc517f2fb71febf",
+    "zip_sha256": "f22bd1cf4926cfe55d7417149efe2f9b52dd419106160895f5964305595ed7b9",
+    "result": "FAIL_ARDUINO_DISCOVERY",
+    "first_error": "NUCODE_NU54DK.cpp:26:10: fatal error: ncs_version.h: No such file or directory",
+    "correction": "공개 헤더를 먼저 읽고 구현과 SDK 생성 헤더는 Arduino 라이브러리 탐색이 끝난 뒤 컴파일한다."
+  },
+  "package": {
+    "version": "0.10.0-rc.1",
+    "core_revision": "ac1083d079da31ce36eb23f2c4887f902a443efe",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "ncs_version": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_version": "4.4.2",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "toolchain_bundle_ids": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "zip_sha256": "9857fe4acf2030196b6fdc11a0fe443b57144ea720164d7704ed6d33d18de7b6",
+    "test_only": true,
+    "profiles_checked": 18,
+    "installed_library_ino_files": 205,
+    "registration": "configure_release_candidates() in the packaging process only",
+    "archive_validation": "validate_archive + index SHA-256 + ZIP CRC + installed manifest byte comparison"
+  },
+  "install": {
+    "arduino_cli": "1.6.0 (50a0e80da)",
+    "local_index": "package_nucode_nu54dk_rc_index.json",
+    "command": "core install nucode:zephyr@0.10.0-rc.1 --skip-post-install",
+    "note": "별도 Arduino 데이터·스케치·캐시 경로와 미리 저장한 도구를 사용했다. 기존 SDK를 보존하기 위해 설치 후 스크립트를 생략하고 설치본의 nu54-python으로 nordic.py verify를 실행했다.",
+    "sdk_overrides": false,
+    "verified_status": "ready",
+    "bundle": "5f5ef0cea0",
+    "sdk_archive_extracted": false
+  },
+  "build": {
+    "sketch": "libraries/NUCODE_NU54DK/examples/BoardInfo",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=standard",
+    "exit_code": 0,
+    "cache_reused": false,
+    "elf_sha256": "081b568cad49774577fdbc117b77ee3d06cf91fa512681f30cb630b6b7c171b7",
+    "cli_flash_bytes": 81612,
+    "cli_ram_bytes": 29540,
+    "linker_flash_bytes": 81624,
+    "linker_ram_bytes": 29520,
+    "warning": "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+    "generated_NCS_VERSION_STRING": "3.4.2",
+    "disassembly": {
+      "tool": "arm-zephyr-eabi-objdump.exe",
+      "call_ncsVersion": "0x000007fe",
+      "call_println": "0x00000806",
+      "ncsVersion": "0x000008ec",
+      "return_pointer": "0x00012501",
+      "rodata_c_string": "3.4.2",
+      "zephyr_return_pointer": "0x00012507",
+      "zephyr_rodata_c_string": "4.4.2"
+    },
+    "core_source_version": "0.9.0",
+    "source_version_note": "CoreIdentity.h의 기존 소스 버전과 로컬 설치판 platform.txt의 시험 버전은 독립된 값이다."
+  },
+  "coverage": {
+    "sdk_workspace": "PASS",
+    "m23_inventory_instances": 75,
+    "m24_identities": 23,
+    "m32_sdk_contract": "PASS",
+    "hardware_operations": 0,
+    "serial_output": "NOT_RUN",
+    "linux_build": "NOT_RUN",
+    "macos_build": "NOT_RUN",
+    "arduino_matter_build": "NOT_RUN",
+    "release_published": false
+  },
+  "development_environment": {
+    "old_sdk": "REJECTED_E_SDK_LOCK",
+    "old_bundle": "REJECTED_E_SDK_LOCK",
+    "nonexistent_explicit_path": "REJECTED",
+    "default_checkout_environment": {
+      "sdk": "v3.4.2",
+      "bundle": "5f5ef0cea0",
+      "lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9"
+    },
+    "test_note": "기본 개발 체크아웃의 환경을 먼저 확인한 뒤 잘못된 SDK·도구·경로를 별도로 주입했다. 최초 임시 시험에서 Windows 환경 전체를 모의 복원한 뒤 비어 있던 Git 설정값이 소실되어 Git 판정이 실패했다. 새 프로세스의 원래 환경으로 재검사했다."
+  },
+  "tests": {
+    "runner": "Python 3.12.10 isolated venv, PyYAML 6.0.3",
+    "unittest_modules": 24,
+    "passed": 304,
+    "module_pass_counts": {
+      "m10_packaging": 21,
+      "host_rc_entry": 2,
+      "host_rc_kit": 2,
+      "host_installed_platform": 2,
+      "host_artifact_semantics": 5,
+      "host_native_package": 10,
+      "host_native_consumer": 9,
+      "host_prerequisites": 21,
+      "m10_prerequisites": 25,
+      "m10_installer_logging": 7,
+      "host_sdk_patch_environment": 5,
+      "m9_cache": 24,
+      "m9_safety": 18,
+      "m8_flash": 27,
+      "m8_debug_safety": 3,
+      "r05_identity": 6,
+      "r06_builder_modules": 2,
+      "ci/m12_ci_contract": 44,
+      "ci/prepare_ncs_workspace": 1,
+      "m13_profiles": 18,
+      "m15_board_system_contract": 11,
+      "m17_feasibility": 13,
+      "m17_external_arduino": 15,
+      "build_matrix_runner": 13
+    },
+    "skipped": 3,
+    "skipped_by_module": {
+      "host_rc_kit": 2,
+      "host_native_package": 1
+    },
+    "skipped_reason": "Linux 전용 설치 묶음 실행 2건, POSIX 전용 인자와 종료 처리 1건",
+    "failed": 0,
+    "m13_cli_discovery": "Enabled with the isolated Windows Boards Manager installation",
+    "gates": [
+      "tools/ci/run_m12_gate.py docs",
+      "tools/ci/run_m12_gate.py inventory",
+      "tools/ci/run_m12_gate.py contract",
+      "tools/examples/sync_example_guidance.py --check",
+      "tools/coverage/m17_coverage.py render --check",
+      "tools/bluetooth/m31_contract.py --check",
+      "tools/bluetooth/m32_contract.py --check"
+    ],
+    "initial_environment_errors": [
+      "System Python lacked PyYAML.",
+      "Direct SDK Python on Windows failed importing ctypes. The isolated host test environment used system Python with PyYAML from the pinned toolchain."
+    ]
+  },
+  "packaging_recheck": {
+    "source": "ac1083d079da31ce36eb23f2c4887f902a443efe",
+    "packaging_revision": "13b3a439f0f42620d99a9efea1cc8f6aa8654dd9",
+    "matching_files": [
+      "nucode-nu54dk-zephyr-0.10.0-rc.1.CHECKSUMS.sha256",
+      "nucode-nu54dk-zephyr-0.10.0-rc.1.THIRD_PARTY_NOTICES.md",
+      "nucode-nu54dk-zephyr-0.10.0-rc.1.license-inventory.json",
+      "nucode-nu54dk-zephyr-0.10.0-rc.1.release-manifest.json",
+      "nucode-nu54dk-zephyr-0.10.0-rc.1.spdx.json",
+      "nucode-nu54dk-zephyr-0.10.0-rc.1.zip",
+      "package_nucode_nu54dk_rc_index.json"
+    ],
+    "before": "test_11ab_published_v020_runtime_matches_public_rc2 initially produced 8e35460f63f91a27cc8c92a990eff9f2fe10aa7b23a64cd1a08348a8cda850b4 after the CI-only verifier was included in historical file lists.",
+    "after": "The original v0.2.0 and v0.2.0-rc.2 runtime hash ec604501b2ba58b622c3490925a79c8ac716bba93f0938840e49c624a16998c8 was preserved. Rebuilding the W02 source with the corrected packager produced seven byte-identical files.",
+    "status": "PASS"
+  }
+}

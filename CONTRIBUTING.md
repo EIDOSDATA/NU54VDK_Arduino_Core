@@ -22,9 +22,11 @@ git submodule status --recursive
 
 | 작업 | SDK와 보드 |
 | --- | --- |
-| 0.9.0 유지보수 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
+| 0.9.0 유지보수 및 Dev-0.10.0 개발 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 지원 종료 v0.7.0 재현 | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [설치기 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 지원 종료 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
+
+개발 브랜치의 새 빌드와 패키지는 코어 버전과 관계없이 NCS 3.4.2만 허용합니다. `python tools/ci/verify_ci_lock.py --workspace <NCS_3.4.2_경로>`로 SDK와 보드 커밋, 패키지 고정값을 대조합니다. 구버전 재현은 해당 태그의 도구를 사용합니다.
 
 보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. 설치한 패키지와 실물 장치의 검증 범위는 버전별 지원표를 확인하세요. [v0.9.0 기능과 검증](00_Docs/05_릴리스/v0.9.0/SUPPORT_MATRIX.md) · [구버전 재현용 0.7.0 실기](00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md)
 

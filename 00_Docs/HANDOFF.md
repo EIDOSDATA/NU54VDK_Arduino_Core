@@ -6,7 +6,9 @@
 
 현재 개발 브랜치는 `Dev-0.10.0`입니다. 2026-12-13에 [main의 5be29b8a](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/5be29b8ad8d5d42e1f56321786c10fc4ff478557)에서 분기해 [v0.10.0 실행 계획](TODO_v0.10.0.md)의 M42에 착수했습니다. [Matter 사전 조사](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [개발 환경과 검사](../CONTRIBUTING.md) · [M41 완료 기록](TODO_v0.9.0.md#m39부터-정식-공개까지)
 
-**이어서 할 일은 M42-W02입니다.** `0.10.0`과 RC를 패키지 버전 선택 함수에 넣으면 SDK 3.4.0이 선택됩니다. 3.4.2를 선택하는 회귀 시험과 수정을 먼저 진행합니다. W03에서 Arduino용 보드 정의와 조명 예제의 실제 크기를 확인합니다. Nordic 예제의 기본 파티션은 기존 LittleFS·Settings와 겹치므로 그대로 쓰지 않습니다. [조사 결과](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)
+**이어서 할 일은 M42-W03입니다.** Arduino용 보드 정의에서 Matter 최소 앱과 `light_bulb`를 빌드해 플래시 슬롯, RAM, 외장 메모리와 PWM 핀을 대조합니다. Nordic 기본 파티션은 기존 LittleFS·Settings와 겹칩니다. 보존·복구 방안을 정하기 전에 이 배치로 업로드하지 않습니다. [W01 조사 결과](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)
+
+**W02에서 SDK 선택 문제를 수정했습니다.** 새 빌드는 NCS 3.4.2만 사용합니다. [Windows 11 검증 기록](<04_검증 기록/evidence/m42-ncs342-only-windows11.json>)의 `0.10.0-rc.1`은 격리된 로컬 시험판입니다. 기존 SDK를 재사용하고 설치본의 `BoardInfo`를 컴파일해 ELF를 검사했습니다. 보드 업로드와 시리얼 출력 확인은 하지 않았습니다. [0.11.0~1.0.0 제안](ROADMAP_TO_1.0.md)은 다음 제품선을 정할 때 검토합니다.
 
 ### 0.9.0 공개본을 확인할 때
 
