@@ -1,5 +1,9 @@
 # 검증 기록
 
+## 0.10.0 M42 사전 조사
+
+[Windows 11의 고정 SDK·샘플 구성·빌드 기록](evidence/m42-matter-sdk-survey-windows11.json)과 [사전 조사](<../00_사전 리서치/06_Matter_지원_사전조사.md>)는 Nordic DK 대상이다. Arduino 통합, 실물 등록, 재부팅과 OTA 복구는 [M42~M45 계획](../TODO_v0.10.0.md)에서 추적한다.
+
 ## 0.9.0 정식 공개
 
 [Windows 11 공개 설치·갱신](evidence/m41-v090-public-install-windows11.json)에서 신규, 0.8.0, 0.8.1, RC3의 네 경로를 확인했다. 네 설치본의 Standard Blink HEX와 두 디버거의 한글 오류 바이트가 각각 기존 기록과 일치했다. [지원 종료한 코어 Release와 보존한 파일](evidence/m41-v090-support.json)

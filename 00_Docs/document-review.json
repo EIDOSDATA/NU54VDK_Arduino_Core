@@ -4,6 +4,79 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m42-matter-survey",
+      "date": "2026-12-13",
+      "reviewed_parent": "5be29b8ad8d5d42e1f56321786c10fc4ff478557",
+      "scope": "Dev-0.10.0 착수. 버전별 개발 계획·인계·로드맵, 고정 SDK 샘플과 Windows 11 빌드 근거를 대조했다. 공개 자산·안정판 인덱스·제품 소스와 과거 실기 원장은 유지했다.",
+      "checks": {
+        "including_board_submodule": {
+          "markdown_files": 605,
+          "local_references": 6832,
+          "heading_or_anchor_references": 328
+        },
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "intentional_replacement_characters": "이전 v0.5.0 문제 해결 문서와 완료 TODO의 문자 깨짐 예시를 보존했다.",
+        "sdk_nrf_pinned_paths_checked_against_git_objects": 6,
+        "sdk_lock_check": "PASS",
+        "nordic_dk_template_sdk_builds": 2,
+        "imgtool_verified_demo_images": 4,
+        "arduino_matter_build": "NOT_RUN",
+        "device_tests": "NOT_RUN",
+        "passed_commands": [
+          "tools/ci/run_m12_gate.py docs",
+          "tools/ci/run_m12_gate.py inventory",
+          "tools/ci/run_m12_gate.py contract",
+          "tools/examples/sync_example_guidance.py --check",
+          "tools/coverage/m17_coverage.py render --check",
+          "tools/bluetooth/m31_contract.py --check",
+          "tools/bluetooth/m32_contract.py --check"
+        ]
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/06_Matter_지원_사전조사.md",
+          "sha256_utf8_lf": "33d07e320568f0169bae138bc56e9ee52b4d8b36596c9304242cea22ff2a1513",
+          "bytes_utf8_lf": 19540
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "40823bb3a97336ae0029236ff440442d2a98385685dcce03de6f7cecf789032d",
+          "bytes_utf8_lf": 54418
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json",
+          "sha256_utf8_lf": "7e8120e63af4c9ec321cdf027d0058dd9b99875c4fbd9b060b633e435961d7bb",
+          "bytes_utf8_lf": 22397
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "e1dac18d426f696cde2d7d791db344d2d0b5dd113f4a48421b89f7da42572653",
+          "bytes_utf8_lf": 68870
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "41d601b8594a1d1a2b6816d52326ad002de2bf1474172c8c495d6725d96d6bf6",
+          "bytes_utf8_lf": 8783
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "7d6068bf365e4350dd9edb49af92a2eb0507844db59d479f0b555e7f59b682e7",
+          "bytes_utf8_lf": 12391
+        },
+        {
+          "path": "00_Docs/TODO_v0.10.0.md",
+          "sha256_utf8_lf": "8610ff2d7f7b3954282fedf3bff4f3a6b3597aa876526c599a8e7eb233836d3a",
+          "bytes_utf8_lf": 12056
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "71fd7e696f701068e039c9fb8a644e4f124e4d945467d9be834833c075afc5b6",
+          "bytes_utf8_lf": 7708
+        }
+      ]
+    },
+    {
       "id": "m41-v090-public-main",
       "date": "2026-12-12",
       "reviewed_parent": "0fbaa58fe0a2190a5af029a831d88ae41557caa2",

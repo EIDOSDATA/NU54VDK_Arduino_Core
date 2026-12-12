@@ -4,12 +4,16 @@
 
 ## 다음 개발 작업
 
-`Dev-0.9.0`의 개발 이력을 `main`에 병합했습니다. 다음 변경은 최신 `main`에서 시작합니다. [개발 환경과 검사](../CONTRIBUTING.md) · [M41 완료 기록과 이후 계획](TODO_v0.9.0.md#m39부터-정식-공개까지)
+현재 개발 브랜치는 `Dev-0.10.0`입니다. 2026-12-13에 [main의 5be29b8a](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/5be29b8ad8d5d42e1f56321786c10fc4ff478557)에서 분기해 [v0.10.0 실행 계획](TODO_v0.10.0.md)의 M42에 착수했습니다. [Matter 사전 조사](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [개발 환경과 검사](../CONTRIBUTING.md) · [M41 완료 기록](TODO_v0.9.0.md#m39부터-정식-공개까지)
+
+**이어서 할 일은 M42-W02입니다.** `0.10.0`과 RC를 패키지 버전 선택 함수에 넣으면 SDK 3.4.0이 선택됩니다. 3.4.2를 선택하는 회귀 시험과 수정을 먼저 진행합니다. W03에서 Arduino용 보드 정의와 조명 예제의 실제 크기를 확인합니다. Nordic 예제의 기본 파티션은 기존 LittleFS·Settings와 겹치므로 그대로 쓰지 않습니다. [조사 결과](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)
+
+### 0.9.0 공개본을 확인할 때
 
 | 목적 | 확인할 기준 |
 | --- | --- |
 | 공개 ZIP 재현 | [`v0.9.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.9.0)의 제품 소스 `47a0b54e`와 보드 정의 `fe65f2f0`. [정확한 재생성 명령](05_릴리스/v0.9.0/README.md#같은-자산-재생성) |
-| 공개 후 문서·인덱스 확인 | `Release-0.9.0`은 공개 후 정리한 `main` 기준입니다. 설치본에 없는 [예제·도구 문서 링크](05_릴리스/v0.9.0/README.md#설치본의-문서-링크)는 저장소에서 엽니다. |
+| 공개 후 문서·인덱스 확인 | `Release-0.9.0`은 이력 정리 전의 커밋을 보존합니다. 분기점 `5be29b8a`와 파일 내용이 같습니다. 설치본에 없는 [예제·도구 문서 링크](05_릴리스/v0.9.0/README.md#설치본의-문서-링크)는 저장소에서 엽니다. |
 | Windows 신규 설치·이전 판 갱신 | [공개 인덱스와 CLI 검증](<04_검증 기록/evidence/m41-v090-public-install-windows11.json>)에서 새 설치와 0.8.0·0.8.1·RC3 각각에서 0.9.0으로 갱신한 결과를 확인합니다. |
 | 배포 파일과 고지 확인 | [자산 7개 다운로드 결과](<04_검증 기록/evidence/m41-v090-public-assets.json>) · [구성요소와 고지 대조](05_릴리스/v0.9.0/README.md#sdk-표시와-배포-고지) |
 | 디버거 시험 재현 | 중단점·실행 재개는 [RC3 실기](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)에서, 한글·기호는 [정식 ZIP의 Windows IDE 시험](<04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>)에서 확인했습니다. |

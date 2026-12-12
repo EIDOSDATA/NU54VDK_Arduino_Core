@@ -7,10 +7,11 @@
 | 지원 버전 설치 | `main`의 Boards Manager 인덱스는 공개된 지원 버전을 제공합니다. [설치와 첫 업로드](README.md#빠른-시작) |
 | 배포 소스 재현 | `v0.9.0` 태그의 `47a0b54e`입니다. [고정 소스와 재생성 명령](00_Docs/05_릴리스/v0.9.0/README.md#같은-자산-재생성) |
 | 정식판 유지보수 | `main`에서 최신 안내와 공개 인덱스를 확인합니다. `Release-0.9.0`은 공개 후 정리한 기준 브랜치입니다. |
-| 다음 변경 준비 | 최신 `main`에서 작업 브랜치를 만듭니다. [개발 인계](00_Docs/HANDOFF.md#다음-개발-작업) · [0.9.0 검증 및 배포 기록](00_Docs/TODO_v0.9.0.md) |
+| Matter 개발 | 최신 `Dev-0.10.0`에서 시작합니다. [0.10.0 실행 계획](00_Docs/TODO_v0.10.0.md) · [사전 조사](<00_Docs/00_사전 리서치/06_Matter_지원_사전조사.md>) |
+| 그 밖의 변경 준비 | 최신 `main`에서 작업 브랜치를 만듭니다. [개발 인계](00_Docs/HANDOFF.md#다음-개발-작업) · [0.9.0 검증 및 배포 기록](00_Docs/TODO_v0.9.0.md) |
 | 지원 종료 버전 재현 | 해당 태그와 고정 검증 기록을 사용합니다. [버전별 보관 자료](00_Docs/05_릴리스/README.md) |
 
-다음 명령으로 `main`과 해당 보드 서브모듈을 받습니다.
+다음 명령으로 `main`과 해당 보드 서브모듈을 받습니다. Matter 개발을 이어갈 때는 첫 줄의 `--branch main`을 `--branch Dev-0.10.0`으로 바꿉니다.
 
 ```powershell
 git clone --branch main --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git

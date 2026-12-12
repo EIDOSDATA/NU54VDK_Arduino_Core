@@ -1,0 +1,682 @@
+{
+  "schema_version": 1,
+  "milestone": "M42",
+  "date": "2026-12-13",
+  "branch": "Dev-0.10.0",
+  "base": "5be29b8ad8d5d42e1f56321786c10fc4ff478557",
+  "scope": "NCS v3.4.2의 샘플 정의 조사와 Windows SDK 빌드. Arduino 통합 및 실기 판정은 별도다.",
+  "sdk_lock": "tools/ci/ncs-3.4.2.lock.json",
+  "revisions": {
+    "sdk-nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "matter": "1206d45da3271670e676f2371670a30154d4429e",
+    "openthread": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+    "board": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "target": "nrf54l15dk/nrf54l15/cpuapp",
+  "toolchain_bundle": "5f5ef0cea0",
+  "sample_selection": "nrf/samples/matter/*/sample.yaml tests, exact platform_allow, sysbuild and build_only. internal is a subset of cpuapp. ZAP server list excludes endpoint 0.",
+  "samples": {
+    "closure": {
+      "cpuapp": [
+        "sample.matter.closure.debug",
+        "sample.matter.closure.release"
+      ],
+      "cpuapp_ns": [],
+      "internal": [],
+      "default_thread_role": "FTD",
+      "non_root_zap_servers": {
+        "src/default_zap/closure.zap": {
+          "1": [
+            "Identify",
+            "Descriptor",
+            "Closure Control"
+          ]
+        }
+      }
+    },
+    "contact_sensor": {
+      "outside_integration": [
+        "sample.matter.contact_sensor.debug",
+        "sample.matter.contact_sensor.release"
+      ],
+      "cpuapp": [
+        "sample.matter.contact_sensor.debug",
+        "sample.matter.contact_sensor.release"
+      ],
+      "cpuapp_ns": [],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/contact_sensor.zap": {
+          "1": [
+            "Identify",
+            "Descriptor",
+            "Boolean State"
+          ]
+        }
+      }
+    },
+    "light_bulb": {
+      "outside_integration": [
+        "sample.matter.light_bulb.debug",
+        "sample.matter.light_bulb.release"
+      ],
+      "cpuapp": [
+        "sample.matter.light_bulb.debug",
+        "sample.matter.light_bulb.release",
+        "sample.matter.light_bulb.ffs",
+        "sample.matter.light_bulb.memory_profiling"
+      ],
+      "cpuapp_ns": [
+        "sample.matter.light_bulb.tfm"
+      ],
+      "internal": [],
+      "default_thread_role": "FTD",
+      "non_root_zap_servers": {
+        "src/default_zap/light_bulb.zap": {
+          "1": [
+            "Identify",
+            "Groups",
+            "On/Off",
+            "Level Control",
+            "Descriptor"
+          ]
+        }
+      }
+    },
+    "light_switch": {
+      "outside_integration": [
+        "sample.matter.light_switch.debug",
+        "sample.matter.light_switch.release"
+      ],
+      "cpuapp": [
+        "sample.matter.light_switch.debug",
+        "sample.matter.light_switch.release",
+        "sample.matter.light_switch.lit_icd"
+      ],
+      "cpuapp_ns": [
+        "sample.matter.light_switch.tfm"
+      ],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/light_switch.zap": {
+          "1": [
+            "Identify",
+            "Groups",
+            "Descriptor",
+            "Binding"
+          ]
+        },
+        "src/lit_icd_zap/light_switch.zap": {
+          "1": [
+            "Identify",
+            "Groups",
+            "Descriptor",
+            "Binding"
+          ]
+        }
+      }
+    },
+    "manufacturer_specific": {
+      "cpuapp": [
+        "sample.matter.manufacturer_specific.debug"
+      ],
+      "cpuapp_ns": [
+        "sample.matter.manufacturer_specific.tfm"
+      ],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/manufacturer_specific.zap": {
+          "1": [
+            "Descriptor",
+            "NordicDevKit"
+          ]
+        }
+      }
+    },
+    "smoke_co_alarm": {
+      "outside_integration": [
+        "sample.matter.smoke_co_alarm.debug",
+        "sample.matter.smoke_co_alarm.release",
+        "sample.matter.smoke_co_alarm.release.power_consumption"
+      ],
+      "cpuapp": [
+        "sample.matter.smoke_co_alarm.debug",
+        "sample.matter.smoke_co_alarm.release",
+        "sample.matter.smoke_co_alarm.release.power_consumption"
+      ],
+      "cpuapp_ns": [],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/smoke_co_alarm.zap": {
+          "1": [
+            "Identify",
+            "Descriptor",
+            "Power Source",
+            "Smoke CO Alarm"
+          ]
+        }
+      }
+    },
+    "temperature_sensor": {
+      "outside_integration": [
+        "sample.matter.temperature_sensor.debug",
+        "sample.matter.temperature_sensor.release"
+      ],
+      "cpuapp": [
+        "sample.matter.temperature_sensor.debug",
+        "sample.matter.temperature_sensor.release"
+      ],
+      "cpuapp_ns": [],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/temperature_sensor.zap": {
+          "1": [
+            "Identify",
+            "Descriptor",
+            "Temperature Measurement"
+          ]
+        }
+      }
+    },
+    "template": {
+      "cpuapp": [
+        "sample.matter.template.debug",
+        "sample.matter.template.release",
+        "sample.matter.template.smp_dfu",
+        "sample.matter.template.release.internal",
+        "sample.matter.template.release.internal.smp_dfu",
+        "sample.matter.template.smp_dfu.old_ec",
+        "sample.matter.template.certification"
+      ],
+      "cpuapp_ns": [
+        "sample.matter.template.tfm",
+        "sample.matter.template.tfm.smp_dfu"
+      ],
+      "internal": [
+        "sample.matter.template.release.internal",
+        "sample.matter.template.release.internal.smp_dfu"
+      ],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/template.zap": {}
+      }
+    },
+    "thermostat": {
+      "outside_integration": [
+        "sample.matter.thermostat.debug",
+        "sample.matter.thermostat.release"
+      ],
+      "cpuapp": [
+        "sample.matter.thermostat.debug",
+        "sample.matter.thermostat.release"
+      ],
+      "cpuapp_ns": [
+        "sample.matter.thermostat.tfm"
+      ],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/thermostat.zap": {
+          "1": [
+            "Identify",
+            "Groups",
+            "Descriptor",
+            "Binding",
+            "Thermostat"
+          ]
+        }
+      }
+    },
+    "window_covering": {
+      "outside_integration": [
+        "sample.matter.window_cover.debug",
+        "sample.matter.window_cover.debug.ssed",
+        "sample.matter.window_cover.release",
+        "sample.matter.window_cover.release.ssed",
+        "sample.matter.window_cover.smp_dfu"
+      ],
+      "cpuapp": [
+        "sample.matter.window_cover.debug",
+        "sample.matter.window_cover.debug.ssed",
+        "sample.matter.window_cover.release",
+        "sample.matter.window_cover.release.ssed",
+        "sample.matter.window_cover.release.power_consumption",
+        "sample.matter.window_cover.release.power_consumption.ssed",
+        "sample.matter.window_cover.smp_dfu"
+      ],
+      "cpuapp_ns": [],
+      "internal": [],
+      "default_thread_role": "MTD",
+      "non_root_zap_servers": {
+        "src/default_zap/window-app.zap": {
+          "1": [
+            "Identify",
+            "Descriptor",
+            "Window Covering"
+          ]
+        }
+      }
+    }
+  },
+  "packaging_probe": {
+    "0.9.0": {
+      "ncs": "v3.4.2",
+      "pins": "tools/nu54-prerequisites/platform-pins-3.4.2.json"
+    },
+    "0.10.0-rc.1": {
+      "ncs": "v3.4.0",
+      "pins": "tools/nu54-prerequisites/platform-pins.json"
+    },
+    "0.10.0": {
+      "ncs": "v3.4.0",
+      "pins": "tools/nu54-prerequisites/platform-pins.json"
+    }
+  },
+  "arduino_matter_build": "NOT_RUN",
+  "device_flash": "NOT_RUN",
+  "commissioning": "NOT_RUN",
+  "runtime_memory_high_water": "NOT_RUN",
+  "ota_and_recovery": "NOT_RUN",
+  "host": "Windows 11 Pro build 26300",
+  "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+  "verify_ci_lock_exit": 0,
+  "west_active_projects": 53,
+  "sdk_builds": {
+    "sample.matter.template.release.internal": {
+      "exit_code": 0,
+      "status": "PASS",
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp",
+        "--sysbuild",
+        "-d",
+        "<build-dir>",
+        "nrf/samples/matter/template",
+        "-o=-j5",
+        "--",
+        "-DFILE_SUFFIX=internal",
+        "-Dtemplate_EXTRA_CONF_FILE=prj_release.conf"
+      ],
+      "flash_order_as_generated_only": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "sysbuild": {
+        "SB_CONFIG_MATTER_OTA": "y",
+        "SB_CONFIG_DFU_MULTI_IMAGE_PACKAGE_BUILD": "y",
+        "SB_CONFIG_MATTER_FACTORY_DATA_GENERATE": "y",
+        "SB_CONFIG_MCUBOOT_COMPRESSED_IMAGE_SUPPORT": "y",
+        "SB_CONFIG_MATTER": "y",
+        "SB_CONFIG_MATTER_FACTORY_DATA_MERGE_WITH_FIRMWARE": "y",
+        "SB_CONFIG_BOOTLOADER_MCUBOOT": "y",
+        "SB_CONFIG_MCUBOOT_MODE_OVERWRITE_ONLY": "y"
+      },
+      "application": {
+        "CONFIG_MAIN_STACK_SIZE": "6144",
+        "CONFIG_BT": "y",
+        "CONFIG_CHIP_OTA_REQUESTOR": "y",
+        "CONFIG_FLASH_SIZE": "1524",
+        "CONFIG_ROM_START_OFFSET": "0x800",
+        "CONFIG_MCUBOOT_COMPRESSED_IMAGE_SUPPORT_ENABLED": "y",
+        "CONFIG_SRAM_SIZE": "256",
+        "CONFIG_OPENTHREAD_MTD": "y",
+        "CONFIG_CHIP": "y",
+        "CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART": "y",
+        "CONFIG_CHIP_FACTORY_DATA": "y",
+        "CONFIG_CHIP_FACTORY_DATA_BUILD": "y",
+        "CONFIG_CHIP_FACTORY_DATA_USE_DEFAULT_CERTS": "y",
+        "CONFIG_MCUBOOT_BOOTLOADER_MODE_OVERWRITE_ONLY": "y",
+        "CONFIG_MCUBOOT_BOOTLOADER_MODE_HAS_NO_DOWNGRADE": "y",
+        "CONFIG_MCUBOOT_UPDATE_FOOTER_SIZE": "0x50",
+        "CONFIG_SETTINGS_ZMS": "y",
+        "CONFIG_ROM_END_OFFSET": "0xe0"
+      },
+      "mcuboot": {
+        "CONFIG_BOOT_SIGNATURE_TYPE_ED25519": "y",
+        "CONFIG_BOOT_UPGRADE_ONLY": "y",
+        "CONFIG_BOOT_DECOMPRESSION_SUPPORT": "y",
+        "CONFIG_BOOT_DECOMPRESSION": "y"
+      },
+      "factory_reset_on_key_migration_failure": false,
+      "operational_keys_migration_to_its": false,
+      "selected_build_warnings": [
+        "Experimental symbol BOOT_DECOMPRESSION is enabled.",
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT (current: ON, library: OFF)",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled."
+      ],
+      "calculated_max_sector_count": 216,
+      "partitions": {
+        "boot": {
+          "offset": "0x0",
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": "0xd000",
+          "bytes": 884736
+        },
+        "slot1": {
+          "offset": "0xe5000",
+          "bytes": 577536
+        },
+        "factory_data": {
+          "offset": "0x172000",
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": "0x173000",
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "internal_rram",
+      "linker_used_bytes": {
+        "template": {
+          "FLASH": 573500,
+          "RAM": 164828
+        },
+        "mcuboot": {
+          "FLASH": 42704,
+          "RAM": 181208
+        }
+      },
+      "artifacts": {
+        "template/zephyr/zephyr.elf": {
+          "bytes": 38841468,
+          "sha256": "ecfc3c78fd8bf768e250f1087149701d1be4969c2fb163e2b2f43ec15db0719a"
+        },
+        "template/zephyr/zephyr.dts": {
+          "bytes": 89308,
+          "sha256": "1320f9c8907ac126cbc86566b827a9521f53903258d8416f305163f87f16ac39"
+        },
+        "template/zephyr/zephyr.map": {
+          "bytes": 3423830,
+          "sha256": "57ba17e369944d21399ac7d337111f06fd94a959ac0ec0f5689d6a42bc7014c1"
+        },
+        "template/zephyr/.config": {
+          "bytes": 107096,
+          "sha256": "69b48148ac8732a69f46300dc1bb4a7b5d6920860a50d9f5f8afda678a547104"
+        },
+        "zephyr/.config": {
+          "bytes": 6486,
+          "sha256": "8d276f0cb9093eeebad14e8d34fb32d6c19d272be3660cb541539b2a94770715"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 66089,
+          "sha256": "4dec3249f2f72dcc1396af01daef27d475fbf9627e66a97275fbcb0c8505add1"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1147872,
+          "sha256": "d869137aaf32efee4044c1b625c333c19d4efeec37f09589f3911fc336b337a5"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 42704,
+          "sha256": "5acabf61e20ede9e65b2f6eedec19a739041b80825595b5072b5b640fae8b66c"
+        },
+        "template/zephyr/zephyr.bin": {
+          "bytes": 573500,
+          "sha256": "1e3fe043f734bb8a43abe988387c70a98cde1f81053a74d8f435fc8766f1f3a8"
+        },
+        "template/zephyr/zephyr.signed.bin": {
+          "bytes": 349071,
+          "sha256": "c7d9b18ca3f592afbda2dcf3959d541b90295f2c152617686ba1f0b8a94a7761"
+        },
+        "template/zephyr/zephyr.signed.hex": {
+          "bytes": 1613740,
+          "sha256": "193bd012295a176a5bbe7a4f1dae8c420a98eb3198281c880a5c6d4ce1ce50d3"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 349094,
+          "sha256": "b25f5a53502536e94ee2d5f366198dc2e5ba2978682b90c61f3f6a3691af2f98"
+        },
+        "matter.ota": {
+          "bytes": 349180,
+          "sha256": "ecdf6b2b1f187e00297afae83057180771017fb5ba0bb5b8cbbd40da5c8054f5"
+        }
+      },
+      "slot0_image": {
+        "header": 2048,
+        "payload": 571452,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "total": 573708,
+        "flags": "0x100",
+        "compressed_lzma2": false,
+        "sha256": "2144c3aaa617b7e59b933ea02a8dd37c390359a583ac7081cd11a9c0e04242b9"
+      },
+      "slot1_image": {
+        "header": 2048,
+        "payload": 346667,
+        "protected_tlv": 148,
+        "tlv": 208,
+        "total": 349071,
+        "flags": "0xd00",
+        "compressed_lzma2": true
+      },
+      "slot0_raw_gap_before_trailer_bytes": 311028,
+      "slot1_raw_gap_before_trailer_bytes": 228465,
+      "hypothetical_496_KiB_slot1_raw_gap_before_trailer_bytes": 158833,
+      "dfu_embeds_signed_bin": true,
+      "ota_embeds_dfu": true,
+      "factory_data_range_inside_partition": true,
+      "merged_hex_count": 0,
+      "factory_data_present_in_merged_hex": null,
+      "imgtool_verify_with_sdk_demo_key": {
+        "hex": 0,
+        "bin": 0
+      }
+    },
+    "sample.matter.template.release": {
+      "exit_code": 0,
+      "status": "PASS",
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp",
+        "--sysbuild",
+        "-d",
+        "<build-dir>",
+        "nrf/samples/matter/template",
+        "-o=-j5",
+        "--",
+        "-DFILE_SUFFIX=release",
+        "-DCONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS=y"
+      ],
+      "flash_order_as_generated_only": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "sysbuild": {
+        "SB_CONFIG_MATTER_OTA": "y",
+        "SB_CONFIG_DFU_MULTI_IMAGE_PACKAGE_BUILD": "y",
+        "SB_CONFIG_MATTER_FACTORY_DATA_GENERATE": "y",
+        "SB_CONFIG_MATTER": "y",
+        "SB_CONFIG_MATTER_FACTORY_DATA_MERGE_WITH_FIRMWARE": "y",
+        "SB_CONFIG_BOOTLOADER_MCUBOOT": "y",
+        "SB_CONFIG_MCUBOOT_MODE_SWAP_USING_MOVE": "y"
+      },
+      "application": {
+        "CONFIG_MAIN_STACK_SIZE": "6144",
+        "CONFIG_BT": "y",
+        "CONFIG_CHIP_OTA_REQUESTOR": "y",
+        "CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": "y",
+        "CONFIG_NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": "y",
+        "CONFIG_FLASH_SIZE": "1524",
+        "CONFIG_ROM_START_OFFSET": "0x800",
+        "CONFIG_SRAM_SIZE": "256",
+        "CONFIG_OPENTHREAD_MTD": "y",
+        "CONFIG_CHIP": "y",
+        "CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART": "y",
+        "CONFIG_CHIP_FACTORY_DATA": "y",
+        "CONFIG_CHIP_FACTORY_DATA_BUILD": "y",
+        "CONFIG_CHIP_FACTORY_DATA_USE_DEFAULT_CERTS": "y",
+        "CONFIG_MCUBOOT_BOOTLOADER_MODE_SWAP_USING_MOVE": "y",
+        "CONFIG_MCUBOOT_BOOTLOADER_MODE_HAS_NO_DOWNGRADE": "y",
+        "CONFIG_MCUBOOT_UPDATE_FOOTER_SIZE": "0x6000",
+        "CONFIG_SETTINGS_ZMS": "y",
+        "CONFIG_ROM_END_OFFSET": "0x6090"
+      },
+      "mcuboot": {
+        "CONFIG_BOOT_SIGNATURE_TYPE_ED25519": "y",
+        "CONFIG_BOOT_SWAP_USING_MOVE": "y"
+      },
+      "factory_reset_on_key_migration_failure": true,
+      "operational_keys_migration_to_its": true,
+      "selected_build_warnings": [
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT (current: ON, library: OFF)",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "Unable to determine erase size/total size of slot1 partition"
+      ],
+      "calculated_max_sector_count": 357,
+      "partitions": {
+        "boot": {
+          "offset": "0x0",
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": "0xd000",
+          "bytes": 1462272
+        },
+        "slot1": {
+          "offset": "0x0",
+          "bytes": 1462272
+        },
+        "factory_data": {
+          "offset": "0x172000",
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": "0x173000",
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "external_mx25r64",
+      "linker_used_bytes": {
+        "template": {
+          "FLASH": 573516,
+          "RAM": 164092
+        },
+        "mcuboot": {
+          "FLASH": 43464,
+          "RAM": 23680
+        }
+      },
+      "artifacts": {
+        "template/zephyr/zephyr.elf": {
+          "bytes": 39071248,
+          "sha256": "08dc96974e2811db3d02b2765ffe3b92816def413ee0c1900b3459e93b92d64e"
+        },
+        "template/zephyr/zephyr.dts": {
+          "bytes": 89601,
+          "sha256": "9f6aa4520120c85b8ccea2be15fcce8916fb23b8dddf8dd729c9b05654065535"
+        },
+        "template/zephyr/zephyr.map": {
+          "bytes": 3410608,
+          "sha256": "76e8480f0718a9305d73fdd4c1d6c0fc424d64be106bd18c6ca91b0baab13a90"
+        },
+        "template/zephyr/.config": {
+          "bytes": 107245,
+          "sha256": "df43c2c7fb5e4a4148fe690e492b6a14c548710fc8209ff572c766461f5435d2"
+        },
+        "zephyr/.config": {
+          "bytes": 6440,
+          "sha256": "66ba35d7d0bbd6a3b8c659a97d83525ea356a333372d8b0ff20969cb3d6cd04b"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 66541,
+          "sha256": "8710911f8808e3b33e8c55487c4635b5e87a054466c7ecb2817c00ab4d8961d0"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1305860,
+          "sha256": "5c5aa82be9c5f4ebd76e96225f970e9005a2ab0fd6de2cfddf3cfbabbebd34b4"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 43464,
+          "sha256": "ac53f8b32a7478c7943eebbdb9e09f3053f701c845e208e0a66dee7fa4cf89c5"
+        },
+        "template/zephyr/zephyr.bin": {
+          "bytes": 573516,
+          "sha256": "58b8f2f7159ffa5bfebb0ce23767abc630feb5f5df4563377195e55364972662"
+        },
+        "template/zephyr/zephyr.signed.bin": {
+          "bytes": 573724,
+          "sha256": "f1699d6abfb9da698fb4056104b4b52ab1d973ff2b6bdbc8234e81648a97acba"
+        },
+        "template/zephyr/zephyr.signed.hex": {
+          "bytes": 1613785,
+          "sha256": "3c5ebf8e4d1364b3d5eeb0b1a990c7cfa73098a4ecca5e889ef5aacc225159f4"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 573747,
+          "sha256": "e7355fe2180afbe80fc629bf7021100c016d91d490c4ff72fcddd649ea15e545"
+        },
+        "matter.ota": {
+          "bytes": 573833,
+          "sha256": "713e498276d3f0966319b1cca922c6c4c9d689bfe55a7ec612c31adab2d1e1bc"
+        }
+      },
+      "slot0_image": {
+        "header": 2048,
+        "payload": 571468,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "total": 573724,
+        "flags": "0x100",
+        "compressed_lzma2": false,
+        "sha256": "f1699d6abfb9da698fb4056104b4b52ab1d973ff2b6bdbc8234e81648a97acba"
+      },
+      "slot1_image": {
+        "header": 2048,
+        "payload": 571468,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "total": 573724,
+        "flags": "0x100",
+        "compressed_lzma2": false
+      },
+      "slot0_raw_gap_before_trailer_bytes": 888548,
+      "slot1_raw_gap_before_trailer_bytes": 888548,
+      "dfu_embeds_signed_bin": true,
+      "ota_embeds_dfu": true,
+      "factory_data_range_inside_partition": true,
+      "merged_hex_count": 0,
+      "factory_data_present_in_merged_hex": null,
+      "imgtool_verify_with_sdk_demo_key": {
+        "hex": 0,
+        "bin": 0
+      }
+    }
+  },
+  "sample_definition_counts": {
+    "cpuapp": 33,
+    "cpuapp_ns": 6,
+    "internal": 2
+  },
+  "matter_submodules": {
+    "third_party/jsoncpp/repo": "ca98c98457b1163cca1f7d8db62827c115fec6d1",
+    "third_party/nlassert/repo": "c5892c5ae43830f939ed660ff8ac5f1b91d336d3",
+    "third_party/nlio/repo": "0e725502c2b17bb0a0c22ddd4bcaee9090c8fb5c",
+    "third_party/pigweed/repo": "abf05216845a3708b610fe8d4905646f4c513310"
+  },
+  "reproduction": {
+    "workspace": "NCS v3.4.2",
+    "launcher": "python -m west",
+    "build_working_directory": "NCS workspace root",
+    "source": "nrf/samples/matter/template",
+    "working_environment": "tools/nu54-builder/src/nu54_builder_impl/environment.py apply_toolchain_environment() with the pinned SDK toolchain, ZEPHYR_BASE set to the pinned zephyr checkout, distinct empty build directories",
+    "arduino_patches_applied": false,
+    "signing_key_class": "SDK example only",
+    "imgtool": "SDK toolchain Python -B bootloader/mcuboot/scripts/imgtool.py verify -k <SDK demo Ed25519 key> <zephyr.signed.hex or zephyr.signed.bin>",
+    "signing_check_note": "빌드와 별도로 실행한 첫 내부 이미지 검사에서 도구 환경을 적용하지 않아 ctypes에서 AttributeError: class must define a '_type_' attribute 발생. 동일한 HEX와 BIN을 빌드 때의 SDK 환경에서 다시 검증했다.",
+    "linker_usage": "FLASH and RAM are linker usage, not runtime peaks. Slot0 counts the addressed range of signed HEX. Slot1 counts the embedded signed BIN. Raw gaps exclude any trailer, alignment or update reservations."
+  }
+}
