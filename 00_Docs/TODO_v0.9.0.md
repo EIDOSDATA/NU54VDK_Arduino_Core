@@ -109,7 +109,7 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는 디버거가 Boards Manager Python을 설치 위치에서 직접 실행하도록 수정했다. `6d0881d3`의 로컬 패키지를 Ubuntu에 설치해 첫 Start Debugging으로 Ozone 3.52a가 열리고, 대상 DK의 86행 중단점(PC `0x0000BE34`)에서 정지·재개하는 것을 확인했다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
 
-Windows 11의 로컬 `0.9.0-rc.3`에서 첫 **Start Debugging**이 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 같은 Nordic DK에서 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE32`)을 확인했다. 중단점을 지우고 재개했다. LED0 재점멸은 사용자 육안 확인 대기다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
+**Windows 11의 Ozone 실행기 오류는 로컬 `0.9.0-rc.3`에서 해결 완료.** 첫 **Start Debugging**에서 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
 
 ## M39부터 정식 공개까지
 

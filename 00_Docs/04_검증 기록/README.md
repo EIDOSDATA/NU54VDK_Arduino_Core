@@ -7,7 +7,7 @@
 
 Ozone 프로젝트 생성기를 수정한 `bd7805c0`에서 정식 번호 자산 7개를 다시 생성했다. macOS IDE의 신규 설치·두 경로 갱신, macOS·Windows·Ubuntu CLI의 설치와 Blink 빌드 9건을 확인했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
 
-Windows 11의 로컬 `0.9.0-rc.3`에서 첫 **Start Debugging**이 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 같은 Nordic DK에서 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE32`)을 확인했다. 중단점을 지우고 재개했다. LED0 재점멸은 사용자 육안 확인 대기다. [Windows 11 수정본 실기 원장](evidence/m41-v090-ozone-launcher-fix-windows11.json)
+**Windows 11 · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**으로 Boards Manager의 `python.exe`가 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 같은 세션에서 `Blink.ino` 86행의 하드웨어 중단점에 두 번 멈췄다. 두 번 모두 PC는 `0x0000BE32`였다. 두 번째 재개 후 사용자가 LED0 재점멸을 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](evidence/m41-v090-ozone-launcher-fix-windows11.json)
 
 ## v0.9.0 M41 RC1 설치
 

@@ -28,4 +28,4 @@ https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/
 
 `6d0881d3`에서 생성한 로컬 후보 `0.9.0-rc.3`을 Ubuntu와 Windows에서 동일한 ZIP으로 설치했다. Ubuntu에서는 Boards Manager의 `bin/python3.12`를 직접 실행해 Ozone 3.52a의 중단점과 재개를 확인했다. [Ubuntu 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
 
-Windows 11의 로컬 `0.9.0-rc.3`에서 첫 **Start Debugging**이 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 같은 Nordic DK에서 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE32`)을 확인했다. 중단점을 지우고 재개했다. LED0 재점멸은 사용자 육안 확인 대기다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
+**Windows 11 · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**에서 Arduino가 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드하고 같은 세션에서 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점에 두 번 멈췄다. 두 번 모두 PC는 `0x0000BE32`였다. 매번 중단점을 지우고 **Continue**로 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했다. Ozone을 종료하고 프로브 잠금이 풀린 것을 확인했다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)

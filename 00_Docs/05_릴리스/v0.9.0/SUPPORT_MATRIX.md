@@ -54,6 +54,6 @@ Ubuntu 26.04.1 LTS의 공개 RC2에서 SDK Python이 `libpython3.12.so.1.0`을 �
 
 개발 브랜치 `6d0881d3`의 디버거 실행기는 Boards Manager Python을 설치 위치에서 직접 호출한다. Ubuntu의 시험 설치본에서 임시 Python 설정 없이 **Start Debugging**으로 Ozone 3.52a를 열어 같은 시험 DK에서 86행의 하드웨어 중단점과 재개를 확인했다. [Ubuntu 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
 
-Windows 11의 로컬 `0.9.0-rc.3`에서 첫 **Start Debugging**이 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 같은 Nordic DK에서 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE32`)을 확인했다. 중단점을 지우고 재개했다. LED0 재점멸은 사용자 육안 확인 대기다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
+**Windows 11 · Nordic DK · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**에서 임시 Python 설정 없이 Boards Manager의 `python.exe`로 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
 
 두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Windows·Ubuntu의 Arduino IDE 기본 디버거 실기는 대기 중이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
