@@ -46,6 +46,12 @@ python3.12 -B "$work_dir/verify/tools/ci/host_native_package.py" \
 
 Arduino IDE의 추가 Boards Manager URL에 [정식 인덱스](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json)를 등록한다. RC 주소는 제거한다. **Boards Manager → NUCODE NU54VDK Zephyr Boards → 0.9.0**에서 새 설치는 **Install**, 기존 설치는 **Update**를 선택한다.
 
+### 공개 후 Windows 11 설치 결과
+
+Arduino IDE 2.3.11에 포함된 CLI 1.6.0에서 `main`의 공개 주소로 시험했다. **신규 설치와 0.8.0·0.8.1·RC3에서 0.9.0으로 직접 갱신한 네 경로가 통과했다.** 각 프로필에서 설치 파일 1,019개를 배포 ZIP과 대조했다. Standard Blink를 각각 빌드해 같은 HEX를 얻었다. Arduino IDE와 Ozone의 디버그 설정이 설치본의 Python을 가리켰고, 두 실행기의 한글 오류가 UTF-8로 출력됐다. [경로별 설치·빌드·실행기 기록](<../../04_검증 기록/evidence/m41-v090-public-install-windows11.json>)
+
+### 공개 전 설치 결과
+
 아래 표는 공개 전 정식 ZIP을 시험 서버로 제공해 확인한 결과다. 각 환경에서 새 프로필과 0.8.0·0.8.1이 각각 설치된 프로필을 따로 사용했다.
 
 | 환경 | 신규 설치 | 0.8.0 → 0.9.0 | 0.8.1 → 0.9.0 |

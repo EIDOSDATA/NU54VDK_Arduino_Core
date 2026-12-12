@@ -4,6 +4,254 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m41-v090-public-main",
+      "date": "2026-12-12",
+      "reviewed_parent": "0fbaa58fe0a2190a5af029a831d88ae41557caa2",
+      "comparison_start": "bc6145b1f837f0a2929ae6bc60a9ed8b3c4c66d1",
+      "scope": "0.9.0 정식 공개와 main 병합에 따라 현행 설치 안내, 지원표, SDK·디버거·CI 안내, 인계와 이전 버전 링크를 검토했다. 변경한 Markdown, 인덱스, 시험·배포 원장과 호스트 목록의 해시를 기록한다. 태그의 소스와 배포 파일은 유지했다.",
+      "checks": {
+        "markdown_files": 597,
+        "local_references": 6730,
+        "heading_or_anchor_references": 317,
+        "including_board_submodule": {
+          "markdown_files": 603,
+          "local_references": 6787,
+          "heading_or_anchor_references": 318
+        },
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "intentional_replacement_characters": "이전 v0.5.0 문제 해결 문서와 완료 TODO의 문자 깨짐 예시는 보존했다.",
+        "github_repository_links_in_markdown_changed_since_previous_main": {
+          "blob": 65,
+          "tree": 8,
+          "commit": 6
+        },
+        "unresolved_repository_links": 0,
+        "release_assets": 7,
+        "superseded_core_releases": 13,
+        "preserved_core_assets": 101,
+        "stable_versions": [
+          "0.9.0"
+        ],
+        "installed_cli_routes": [
+          "clean",
+          "0.8.0",
+          "0.8.1",
+          "0.9.0-rc.3"
+        ],
+        "installed_files_per_route": 1019,
+        "public_install_evidence": "00_Docs/04_검증 기록/evidence/m41-v090-public-install-windows11.json",
+        "first_host_ci_failure": {
+          "job_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48985057411/job/150666494561",
+          "test": "test_runtime_windows_tokens_are_owned_by_inventory",
+          "error": [
+            "debug_paths.py",
+            "ozone_project.py"
+          ],
+          "correction": "두 모듈의 OS별 실행 경로를 확인하고 host-portability-inventory.json의 runtime_token_files와 HOST-INV-003에 추가했다.",
+          "local_rerun_passed": 38
+        },
+        "m12_docs_gate": "PASS",
+        "m12_package": 21,
+        "release_host_passed": 39,
+        "release_host_skipped": 1,
+        "skip_reason": "Windows에서는 실제 POSIX argv 및 종료 시험을 건너뛴다.",
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "960c6d9a1abadc7596c58229ce88b8bf73c6568f647b834d6e0ede8d944e3f42",
+          "bytes_utf8_lf": 23823
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "f0839ec9dd8fa009f47d7a107ac9765ab3c4c31144ade05a4553707544045990",
+          "bytes_utf8_lf": 54362
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md",
+          "sha256_utf8_lf": "02b5a5860e79fc3152db96309ce35e8cd5d82a7175c212881a2252451a845486",
+          "bytes_utf8_lf": 17658
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "53181bb7842e0c6380eff3a923a36d4f38cccf1d3e40394baa6f2329e98438c1",
+          "bytes_utf8_lf": 22442
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "7489e6d732dcbd7ec538c54a02d7169bc5c67a60bfc814e5ca9a588d59e2533b",
+          "bytes_utf8_lf": 22658
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "dfa29583d793aa754975585a6c9192dcf164e0ff51d65ed347936d8d783c877b",
+          "bytes_utf8_lf": 28106
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/08_M12_CI_CD와_재현_빌드.md",
+          "sha256_utf8_lf": "a4d07734aca6f39907530bf1027eec238617aba2c263cadade5e2b7841d919b8",
+          "bytes_utf8_lf": 28014
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md",
+          "sha256_utf8_lf": "0e56e90d2cd71f0226bf3c537f216fb764648ac357de2d656b97e96ff0fe58ab",
+          "bytes_utf8_lf": 31487
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md",
+          "sha256_utf8_lf": "55f2471e2ee4c0156f60dc949e0cb65d85a1e318a065b0fe55e9d5197605da27",
+          "bytes_utf8_lf": 11212
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md",
+          "sha256_utf8_lf": "ab2b31a3d374747cdccad670a586f30c23d2ffd0bde4abafde241481bf2dad5f",
+          "bytes_utf8_lf": 14279
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/04_테스트와_검증.md",
+          "sha256_utf8_lf": "7aa378c4c367351fc74e4fa12900ca2497d65fc5e0fc7c9098a29d6f085996c5",
+          "bytes_utf8_lf": 23389
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/05_NU54DK_Board_System_API.md",
+          "sha256_utf8_lf": "2e30735edd45ce3a5612d7d06d13d17380ab969b29de8728f4198ce419af97c5",
+          "bytes_utf8_lf": 15736
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "433b12ef39bd54023569a959aa27b014a457ee20360380f417d6b8b2f12a03b8",
+          "bytes_utf8_lf": 68516
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m41-v090-public-assets.json",
+          "sha256_utf8_lf": "0c6d023cb52db71895e98764ce34bcb005114e453306438099109cb9aceee27a",
+          "bytes_utf8_lf": 3250
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m41-v090-public-install-windows11.json",
+          "sha256_utf8_lf": "69f2dc8a7e94cd1d0d3299963f024a65d8f34356022e3833fa5deef41c4133ab",
+          "bytes_utf8_lf": 5901
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m41-v090-support.json",
+          "sha256_utf8_lf": "be3ff789183adb39aa324991b6080f7d45bc6f72fdbb79566174dd5ba155e65e",
+          "bytes_utf8_lf": 2225
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "c0dcadad91ba5d24f90d91f8732cbf761a4430877b3e11636e28d933839b8573",
+          "bytes_utf8_lf": 3186
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/README.md",
+          "sha256_utf8_lf": "2c8b5e5aa9d3bfa63c41ae6ac3d27555ddb3612bfc0fcfc5f01b584e62f96b42",
+          "bytes_utf8_lf": 5448
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.8.1/RELEASE_NOTES.md",
+          "sha256_utf8_lf": "506e09284ec22661dcb04bb4355c8a77d6de983d5c533959ba3cded692e5e84d",
+          "bytes_utf8_lf": 2742
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md",
+          "sha256_utf8_lf": "a74bda00e519fd230a014640f4942d0b4d1b274c52a837fed232705314bb6369",
+          "bytes_utf8_lf": 7222
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC1.md",
+          "sha256_utf8_lf": "827526a5e079958671ef8fe9ed3dd1d6bec5c4532177da06487cc9f0efbe37f3",
+          "bytes_utf8_lf": 10238
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC2.md",
+          "sha256_utf8_lf": "a37bb02cc2599bac65f44c5e4beee7351701b67bc67470754f377d32f865341e",
+          "bytes_utf8_lf": 2240
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC3.md",
+          "sha256_utf8_lf": "87075e4b7e78b1eaedf5307afdd54466a87bc723201a0c2fe37fad287d0f99cd",
+          "bytes_utf8_lf": 3252
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/README.md",
+          "sha256_utf8_lf": "a177a510f9a15479f863d8d6f947fb9d78b9aa7f7760c4f965bcc4673675d069",
+          "bytes_utf8_lf": 14322
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RELEASE_NOTES.md",
+          "sha256_utf8_lf": "800387b558e5a428f39fbf2837dea1373c88a476d9988d5d3079eeaa87b6d9c5",
+          "bytes_utf8_lf": 2804
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/SUPPORT_MATRIX.md",
+          "sha256_utf8_lf": "cb7a3a7381e1a7852b303bde49f9e068ca76e338aa2d68111156f59015ae2f56",
+          "bytes_utf8_lf": 9275
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "c6392b1e68a05432569cd0c31a078cfeb93166e9a94ecb36b8e9593dc09ee521",
+          "bytes_utf8_lf": 7979
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "4b668cd1482de804a77d3ac64ce72babdef69f06c3622785f685d09bf7c867ac",
+          "bytes_utf8_lf": 12346
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "5632dbfe2a9467c6f4d8b9c3e2f73c7ea2b3d7ee10ca821c9103573b528c1899",
+          "bytes_utf8_lf": 20291
+        },
+        {
+          "path": "AGENTS.md",
+          "sha256_utf8_lf": "0b5ca12274952a6459299d3a093f3d1b1f430b9046d1b1434bee8bbbfbf3cade",
+          "bytes_utf8_lf": 19034
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "d736233beb33f692a6f14f1af9f97559ed381dc8ac9faac3c700ec2f5166f56b",
+          "bytes_utf8_lf": 7404
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "983866a4557296efe72ec1b98b6806ebcf6bf4a7b7ad9735189071de4fb5fd56",
+          "bytes_utf8_lf": 6140
+        },
+        {
+          "path": "package_nucode_nu54dk_index.json",
+          "sha256_utf8_lf": "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9",
+          "bytes_utf8_lf": 2982
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "e500088aabb246247b5ff58ece989c724d5f8473d1f5e794ca668a67851b6f94",
+          "bytes_utf8_lf": 10867
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "e5d5bed75c4049177014bcf016dcdce8814c407d26f9c864cad8db0707628225",
+          "bytes_utf8_lf": 92583
+        },
+        {
+          "path": "tools/nu54-builder/host-portability-inventory.json",
+          "sha256_utf8_lf": "f6ba1fd4f7b706178a67239f64d9c2a5de35e6d3ae61eb6eea35ab1c91dc5c79",
+          "bytes_utf8_lf": 6623
+        },
+        {
+          "path": "tools/nu54-prerequisites/README.md",
+          "sha256_utf8_lf": "a3a7d6bb0fc2fc2b6167f11dd3e37711056ff7ef913c6e16ebea68949dc4963d",
+          "bytes_utf8_lf": 7605
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "de68ef6ba201d863dae6e76ef1692e24640ae85d45e5d5872c288cb310339f5d",
+          "bytes_utf8_lf": 5595
+        }
+      ]
+    },
+    {
       "id": "m41-v090-documentation-and-install-links",
       "date": "2026-12-12",
       "reviewed_parent": "f61d6a718a64b0635ec3d8aa8436d91280408f10",

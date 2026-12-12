@@ -2,6 +2,8 @@
 
 ## 0.9.0 정식 공개
 
+[Windows 11 공개 설치·갱신](evidence/m41-v090-public-install-windows11.json)에서 신규, 0.8.0, 0.8.1, RC3의 네 경로를 확인했다. 네 설치본의 Standard Blink HEX와 두 디버거의 한글 오류 바이트가 각각 기존 기록과 일치했다. [지원 종료한 코어 Release와 보존한 파일](evidence/m41-v090-support.json)
+
 Windows IDE 한글 표시를 확인한 `47a0b54e`를 `v0.9.0`으로 게시했다. 공개 파일 7개를 다시 내려받아 기존 시험본과 대조했다. [공개 파일·주소·해시](evidence/m41-v090-public-assets.json) · [정식 설치와 변경 사항](../05_릴리스/v0.9.0/README.md) · [보드별 검증 범위](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 
 ## v0.9.0 M41 공개 RC3

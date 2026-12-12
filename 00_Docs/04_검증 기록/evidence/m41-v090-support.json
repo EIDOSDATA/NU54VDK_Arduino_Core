@@ -75,5 +75,17 @@
   "verified": "이전 코어 Release의 제목에 [지원 종료]를 붙였다. 변경 전후 태그 객체, Release 본문과 공개 상태, 자산 ID·URL·크기·GitHub digest를 대조했다.",
   "retirement_run": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48984407853",
   "retained_tool_release": "tools-nu54-python-3.12.16-20261026.nu54.1",
-  "unchanged_python_assets": 3
+  "unchanged_python_assets": 3,
+  "previous_branch_backup": {
+    "former_release_branch": "Release-0.8.1",
+    "tip": "cb1e31d6fa877ac86d24e26cdba11603de105ede",
+    "merged_in": "0fbaa58fe0a2190a5af029a831d88ae41557caa2",
+    "bundle": "Release-0.8.1.bundle",
+    "size": 162228818,
+    "sha256": "e2eb7aaff34a1924ee50f575ce1eec83564d1f1f1c709b6bfb6bbc998b27d879",
+    "verify": "PASS"
+  },
+  "merge_commit": "0fbaa58fe0a2190a5af029a831d88ae41557caa2",
+  "development_tip_at_merge": "3af8800a4cc96c6e8d5825de4a54b7a0a498c439",
+  "maintenance_branch": "Release-0.9.0"
 }

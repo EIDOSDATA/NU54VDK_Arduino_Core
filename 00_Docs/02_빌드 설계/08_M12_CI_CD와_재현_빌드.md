@@ -8,6 +8,8 @@
 
 문서 변경 후에는 저장소 루트에서 `python -B tools/ci/run_m12_gate.py docs`와 `git diff --check`를 실행한다. 문서 경로 검사에는 제목 앵커가 포함되지 않으므로 바뀐 제목을 참조하는 링크도 점검한다. 푸시한 커밋의 실행 내역이 비어 있으면 CI 미실행으로 기록한다.
 
+Windows 전용 실행 파일명이나 설치 경로를 추가했을 때는 [호스트별 경로 목록](../../tools/nu54-builder/host-portability-inventory.json)의 `runtime_token_files`와 해당 항목의 `sources`를 함께 확인한다. 예를 들어 `debug_paths.py`는 Arm 도구의 `.exe` 확장자를, `ozone_project.py`는 `Ozone.exe`의 설치 경로를 운영체제별로 처리한다. 저장소 루트에서 `python -B -m unittest discover -s tests/host -p test_m30_host_portability.py`로 누락을 검사한다.
+
 ## 이전 버전의 CI 재현
 
 M33-W06은 [재설계 문서](11_M33_W06_검증_파이프라인_재설계.md)와 [당시 인계](../M33_HANDOFF.md)를 따른다. 과거 빌드 결과는 당시 소스와 실행 환경에서만 유효하다.

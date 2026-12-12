@@ -4,11 +4,12 @@
 | --- | --- |
 | 문서 ID | FW-M15-BOARD-SYSTEM-001 |
 | 문서 개정 | 2.5 |
-| 문서 상태 | v0.5.0에서도 유지하는 Board/System 정식 계약 |
-| 적용 제품 버전 | `v0.3.0`~`v0.5.0`의 지원 profile |
+| 문서 상태 | Board/System API 도입 당시의 계약과 현재 버전 표시 안내 |
+| 도입 당시 제품 버전 | `v0.3.0`~`v0.5.0`의 지원 profile |
 | 최종 갱신일 | 2026-12-12 |
 | 작성자 | Quantum / NUCODE |
-| 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
+| 도입 당시 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
+| 정식 0.9.0 | NCS 3.4.2 / Zephyr 4.4.2. [설치본과 API 표시 차이](../05_릴리스/v0.9.0/README.md#sdk-표시와-배포-고지) |
 | 기준 보드 | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
 
 ---

@@ -10,6 +10,7 @@
 | --- | --- |
 | 공개 ZIP 재현 | [`v0.9.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.9.0)의 제품 소스 `47a0b54e`와 보드 정의 `fe65f2f0`. [정확한 재생성 명령](05_릴리스/v0.9.0/README.md#같은-자산-재생성) |
 | 공개 후 문서·인덱스 확인 | `Release-0.9.0`은 공개 후 정리한 `main` 기준입니다. 설치본에 없는 [예제·도구 문서 링크](05_릴리스/v0.9.0/README.md#설치본의-문서-링크)는 저장소에서 엽니다. |
+| Windows 신규 설치·이전 판 갱신 | [공개 인덱스와 CLI 검증](<04_검증 기록/evidence/m41-v090-public-install-windows11.json>)에서 새 설치와 0.8.0·0.8.1·RC3 각각에서 0.9.0으로 갱신한 결과를 확인합니다. |
 | 배포 파일과 고지 확인 | [자산 7개 다운로드 결과](<04_검증 기록/evidence/m41-v090-public-assets.json>) · [구성요소와 고지 대조](05_릴리스/v0.9.0/README.md#sdk-표시와-배포-고지) |
 | 디버거 시험 재현 | 중단점·실행 재개는 [RC3 실기](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)에서, 한글·기호는 [정식 ZIP의 Windows IDE 시험](<04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>)에서 확인했습니다. |
 | 이전 버전 재현 | [지원 종료 버전](05_릴리스/README.md)의 태그와 공개 자산을 사용합니다. 0.9.0 설치가 참조하는 별도 `nu54-python` 도구 Release를 유지합니다. |

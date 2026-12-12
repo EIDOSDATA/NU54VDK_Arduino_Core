@@ -1,6 +1,6 @@
 # 0.9.0 보드·무선 역할·디버거 지원표
 
-두 보드는 NCS 3.4.2와 Arduino 보드 메뉴 **NU54VDK (nRF54L15, Zephyr)**를 공유한다. **Tools → Feature set**의 기본값은 **Standard peripherals**다. 0.9.0 계열은 기존 16개 구성과 개발용 OpenThread 역할 2개를 제공한다. 공개 Boards Manager의 현재 지원판은 0.8.1이다. [보드 메뉴](../../../boards.txt) · [SDK 고정 정보](../../../tools/ci/ncs-3.4.2.lock.json) · [0.8.1 공개판](../v0.8.1/README.md)
+두 보드는 NCS 3.4.2와 Arduino 보드 메뉴 **NU54VDK (nRF54L15, Zephyr)**를 공유한다. **Tools → Feature set**의 기본값은 **Standard peripherals**다. Boards Manager에서 제공하는 **정식 0.9.0**에는 기존 16개 구성과 개발용 OpenThread 역할 2개가 있다. [보드 메뉴](../../../boards.txt) · [SDK 고정 정보](../../../tools/ci/ncs-3.4.2.lock.json) · [0.9.0 설치와 갱신](README.md#2-boards-manager-설치와-직접-갱신)
 
 **지원**은 메뉴와 예제에서 제공하는 기능이다. **실기**는 해당 보드에서 관찰한 결과다. M38의 두 보드 빌드와 M39·M40의 Nordic DK 실기를 구분했다. RC1에서 확인한 대표 예제 32건을 이후 후보에서 반복하지 않았다. [RC1 회귀 시험](RC1.md) · [정식 ZIP 설치·빌드](README.md)
 

@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "version": "0.9.0",
+  "tag": "v0.9.0",
+  "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "main_merge": "0fbaa58fe0a2190a5af029a831d88ae41557caa2",
+  "host": {
+    "os": "Windows 11 x64",
+    "cli": "1.6.0",
+    "ide_bundle": "Arduino IDE 2.3.11"
+  },
+  "stable_url": "https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json",
+  "stable_sha256": "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9",
+  "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+  "manifest_sha256": "731316fc9b199db98fe85842e4ab590a03fac9ede3fc23c26596676742f7068a",
+  "example": "NUCODE_NU54DK/Blink",
+  "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+  "routes": [
+    {
+      "baseline": "clean",
+      "started": "2026-12-12T14:22:57.259312Z",
+      "finished": "2026-12-12T14:25:19.816062Z",
+      "installed_version": "0.9.0",
+      "files_matched": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "61d39f044296dabeba1b6e15cb81a0fce3f2654a21c2c0c24d55f7ba11120416",
+      "compile_log_sha256": "eeb2967ed806566663b5a32e055596c609159664360d64c81c9bd90b73f98695",
+      "installed_list_sha256": "599bd53760b86ae194e8f1ef3ecc39ed78651dcdf191d892573a8b440e2a1088",
+      "debug_server_paths_and_utf8": "PASS",
+      "status": "PASS"
+    },
+    {
+      "baseline": "0.8.0",
+      "started": "2026-12-12T14:20:30.950323Z",
+      "finished": "2026-12-12T14:32:24.163289Z",
+      "installed_version": "0.9.0",
+      "files_matched": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "d436edaa817ea1ca4f6f2e00cd20235230973f832db63bbbc9c00b2ee459db88",
+      "baseline_log_sha256": "1c40f709e597c887d390d209bd4112d31459d1577adcd416f0a3a3bbc0a65127",
+      "compile_log_sha256": "f15580f7e34f095da216ea5ee51107f75bd1f9a0ac49199d2ac93bd2aa2c10e5",
+      "installed_list_sha256": "599bd53760b86ae194e8f1ef3ecc39ed78651dcdf191d892573a8b440e2a1088",
+      "debug_server_paths_and_utf8": "PASS",
+      "status": "PASS"
+    },
+    {
+      "baseline": "0.8.1",
+      "started": "2026-12-12T14:20:46.673962Z",
+      "finished": "2026-12-12T14:27:37.651646Z",
+      "installed_version": "0.9.0",
+      "files_matched": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "cb2342458f74223a9a7bddea01ab32db282bd69b850680e59f29a33a2a314531",
+      "baseline_log_sha256": "753db04ef42b4e7383bdec09464593ac4f1b0237f8f08f6350ca49207fe31edc",
+      "compile_log_sha256": "dea290416f67f6b5868c79c12ee821cb128ed6cbd679aae548618224c86d002a",
+      "installed_list_sha256": "599bd53760b86ae194e8f1ef3ecc39ed78651dcdf191d892573a8b440e2a1088",
+      "debug_server_paths_and_utf8": "PASS",
+      "status": "PASS"
+    },
+    {
+      "baseline": "0.9.0-rc.3",
+      "started": "2026-12-12T14:21:01.835689Z",
+      "finished": "2026-12-12T14:30:00.501970Z",
+      "installed_version": "0.9.0",
+      "files_matched": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "aa84dd95f39b7ea9cd7737a02de14ad978257b29fbe4f3ec7007061157c183cf",
+      "baseline_log_sha256": "c318622047847d677ab64003ba10cba296c4a626975b8d53f7dd9f5d60f4d0c3",
+      "compile_log_sha256": "042a6282fe2f42cac24cb26693032f4ea2e8c7e3198ee939453551334c74c759",
+      "installed_list_sha256": "599bd53760b86ae194e8f1ef3ecc39ed78651dcdf191d892573a8b440e2a1088",
+      "debug_server_paths_and_utf8": "PASS",
+      "status": "PASS"
+    }
+  ],
+  "first_attempts_or_retries": [
+    {
+      "route": "0.9.0-rc.3",
+      "stage": "baseline",
+      "error": "Downloading index: package_nucode_nu54dk_index.json Download failed: server returned 404 Not Found",
+      "log_sha256": "54ad969816da542dd9ff28420fde451401516c9069df5b32777acaceb1ae0ea7",
+      "cause": "시험 스크립트에서 RC3 주소에 정식 인덱스 파일명을 사용했다.",
+      "retry": "RC 전용 package_nucode_nu54dk_rc_index.json으로 교정해 RC3 설치 후 정식 인덱스로 갱신했다."
+    }
+  ],
+  "ide_evidence": "m41-v090-47a0b54e-ide-utf8-windows11.json",
+  "debug_check": "각 설치본에서 debug --info로 설치 경로를 대조했다. Python 경로·인코딩 환경 변수를 제거하고 포트 0을 지정해 연결 전 오류를 유도했다. 두 실행기의 UTF-8 오류가 IDE 검증에 사용한 빌드의 바이트 기록과 일치했다.",
+  "limits": "격리 프로필과 CLI에서 확인했다. 기본 프로필은 변경하지 않았다. IDE 화면과 중단점, 실제 보드의 업로드·재개·LED는 이번 공개 후 검사에 포함하지 않았다.",
+  "console_checks": {
+    "arduino": {
+      "encoding": "utf-8",
+      "exit_code": 2,
+      "stderr_sha256": "fd41c7deef3440c910e62311c12aa23974e93c2bd4e90f2516549df141448c68",
+      "decoded": "nu54-builder: error: [NU54:E_DEBUG_SERVER] GDB용 로컬 포트가 올바르지 않습니다."
+    },
+    "ozone": {
+      "encoding": "utf-8",
+      "exit_code": 2,
+      "stderr_sha256": "f9d4949a00d5af380bd268f537a6e0c41453e7346228ff716af01c26fb530a78",
+      "decoded": "nu54-builder: error: [NU54:E_DEBUG_SERVER] IDE 디버그 포트가 올바르지 않습니다."
+    }
+  },
+  "server_relative_to_data": "packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/python.exe",
+  "python_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "launcher_sha256": "8518268f37c0398a1a6c992ab630634b69965cc4fbae56e5a52c652f82aca3b7",
+  "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+  "status": "PASS",
+  "observed_end_utc": "2026-12-12T14:32:34.588461+00:00"
+}

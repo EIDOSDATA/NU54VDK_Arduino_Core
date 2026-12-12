@@ -1,8 +1,8 @@
 # NU54VDK Arduino Core — Windows 개발환경 설정
 
-[정식 0.9.0 설치](../../README.md#빠른-시작)에서 시작한다. NCS 3.4.2와 Windows x64 툴체인 `5f5ef0cea0`을 사용한다. IDE의 **Start Debugging**에서 한글이 깨지면 [설치 버전과 디버거 실행 경로](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#격리-프로필에서-재현할-때)를 확인한다.
+[정식 0.9.0 설치](../../README.md#빠른-시작)에서 시작한다. NCS 3.4.2와 Windows x64 툴체인 `5f5ef0cea0`을 사용한다.
 
-디버거 콘솔에서 한글이 깨지면 `gdb-server` 탭의 `--platform-root`를 확인한다. IDE에서 빌드한 버전과 별도 CLI로 시작한 디버거의 버전이 다를 수 있다. [격리 환경에서 확인한 두 설정 경로](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#격리-프로필에서-재현할-때)
+디버거의 한글이 깨지면 `gdb-server` 탭에서 `--platform-root`가 `zephyr/0.9.0`을 가리키는지 확인한다. 빌드는 정식판을 사용해도 IDE가 호출한 별도 CLI는 다른 위치의 RC3를 실행할 수 있다. [실제 실행 경로와 재시험 기록](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#격리-프로필에서-재현할-때)
 
 **이전 0.7.0 RC1의 Windows 11 검증.** 기본 Arduino 프로필에서 0.6.0을 0.7.0-rc.1로 갱신했다. 첫 SDK 압축 해제는 중단했고, 해시를 확인한 동일 아카이브를 다시 풀고 설치기를 재실행해 NCS 3.4.2와 툴체인 `5f5ef0cea0`을 등록했다. IDE 2.3.11에서 메뉴를 확인하고 내장 CLI 1.6.0으로 Nordic DK에 업로드했다. [설치와 장치 시험 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
 
