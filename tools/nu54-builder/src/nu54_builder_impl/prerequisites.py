@@ -18,7 +18,7 @@ from urllib.parse import urlparse
 import urllib.request
 
 from .common import (
-    AdapterError, NCS_REVISION, NCS_VERSION, ZEPHYR_REVISION,
+    AdapterError, NCS_REVISION, NCS_VERSION, TRANSITION_NCS_VERSION, ZEPHYR_REVISION,
     atomic_write_json, canonical_path, exact_git_revision, file_sha256, release_manifest, strict_json_object,
 )
 from .host import HostDescriptor, core_application_root, describe_host, require_supported_host, resolve_toolchain_executable
@@ -28,7 +28,6 @@ ROOT = Path(__file__).resolve().parents[4]
 MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins.json'
 TRANSITION_MANIFEST_PATH = ROOT / 'tools/nu54-prerequisites/platform-pins-3.4.2.json'
 TRANSITION_LOCK_PATH = ROOT / 'tools/ci/ncs-3.4.2.lock.json'
-TRANSITION_NCS_VERSION = 'v3.4.2'
 BUNDLES = {'windows-x86_64': 'dcbdc366a1', 'linux-x86_64': 'fbf7391cab', 'macos-arm64': 'ccc010f809'}
 
 

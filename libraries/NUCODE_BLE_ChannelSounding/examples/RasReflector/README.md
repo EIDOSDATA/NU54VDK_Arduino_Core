@@ -1,7 +1,7 @@
 # Ranging Service reflector
 
 이 예제는 정식 `v0.5.0`에 포함되며 Channel Sounding 검증을 완료했다.
-v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../../EXAMPLES.md>)
+현재 설치본에서는 스케치 머리말의 Feature set과 상대 보드 역할을 확인하세요. v0.6.0 재현 시 [당시 Feature set 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../../EXAMPLES.md>)
 아래 준비 상태는 거리 정확도·cross-vendor 상호운용 보증이 아니다.
 
 보드 **NU54VDK (nRF54L15, Zephyr)**, Feature set **BLE NUS**를 권장한다.

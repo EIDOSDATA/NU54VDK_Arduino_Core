@@ -1,0 +1,571 @@
+{
+  "schema_version": 1,
+  "branch": "Dev-0.9.0",
+  "candidate": "0.9.0",
+  "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+  "verification_revision": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+  "official_index_sha256": "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9",
+  "workflow_run_id": 48975990088,
+  "workflow_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48975990088",
+  "workflow_jobs": [
+    {
+      "name": "install / package",
+      "id": 150637449920,
+      "conclusion": "success",
+      "run_id": 48975990088
+    },
+    {
+      "name": "install / ubuntu-24.04 / upgrade",
+      "id": 150637926287,
+      "conclusion": "success",
+      "run_id": 48975990088
+    },
+    {
+      "name": "install / ubuntu-24.04 / upgrade-from-0.8.0",
+      "id": 150637926308,
+      "conclusion": "success",
+      "run_id": 48975990088
+    },
+    {
+      "name": "install / windows-2025 / clean",
+      "id": 150637926321,
+      "conclusion": "success",
+      "run_id": 48975990088
+    },
+    {
+      "name": "install / windows-2025 / upgrade",
+      "id": 150637926335,
+      "conclusion": "success",
+      "run_id": 48975990088
+    },
+    {
+      "name": "install / ubuntu-24.04 / clean",
+      "id": 150637926348,
+      "conclusion": "success",
+      "run_id": 48975990088
+    },
+    {
+      "name": "install / windows-2025 / upgrade-from-0.8.0",
+      "id": 150637926360,
+      "conclusion": "success",
+      "run_id": 48975990088
+    }
+  ],
+  "install_transport": "루프백 HTTP로 후보 ZIP과 공개 기준판을 설치했다. 갱신 시 이전 플랫폼 제거와 스케치북 보존을 확인했다.",
+  "hardware_operations": 0,
+  "windows_linux_ide_gui": "NOT_RUN",
+  "public_release_or_tag_created": false,
+  "cases": [
+    {
+      "runner": "ubuntu-24.04",
+      "route": "clean",
+      "status": "PASS",
+      "attempt": 1,
+      "started_utc": "2026-12-12T12:49:51.050120+00:00",
+      "finished_utc": "2026-12-12T12:52:28.204165+00:00",
+      "receipt_artifact": {
+        "name": "final-ubuntu-24.04-clean",
+        "id": 16617557165,
+        "digest": "sha256:9150cbb4b62d99b1aa088c23404107230709bf73e344d2377a7b9c6f3500547c",
+        "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+        "size_in_bytes": 1000107
+      },
+      "receipt_sha256": {
+        "context": "70b606894cebe2379cc327c15d8558a6177487cfa8f88035ce595df169ec51f8",
+        "result": "c9be7faf8953e6c7dd33b89f0addcae2e6b44432d8bfbd8ffbc353ff8495d1b8",
+        "stored-verification": "5865c99cd0b11358c67b582b9f2f98ee15a4feab046a9eda33dc0a4f60c87be7"
+      },
+      "host": {
+        "os": "linux",
+        "architecture": "x86_64",
+        "distribution": "ubuntu",
+        "version": "24.04",
+        "native": true,
+        "execution_environment": "native",
+        "supported": true,
+        "reason": "supported"
+      },
+      "arduino_cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "executable_sha256": "cbb47ec4742ee49854031728a0eaeb678a2b36d7a797ef833a1a5b02062149c6"
+      },
+      "initial_python": {
+        "version": "3.12.16",
+        "isolated": 1
+      },
+      "bundle_id": "197d1ad490",
+      "core_action": [
+        "install",
+        "nucode:zephyr@0.9.0"
+      ],
+      "upgrade": null,
+      "installed_before_and_after_compile": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "examples_discovered": 205,
+      "blink": {
+        "identity": "NUCODE_NU54DK/Blink",
+        "profile": "standard",
+        "outputs": {
+          "elf": {
+            "path": "targets/000/app.elf",
+            "sha256": "24b2dac23839c9e8d607c9690a85f84ef5be33f277a050f61f7dd1949baa3d9a",
+            "size": 2300932
+          },
+          "hex": {
+            "path": "targets/000/app.hex",
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+            "size": 230412
+          },
+          "manifest": {
+            "path": "targets/000/build-manifest.json",
+            "sha256": "0154cde26bdeab19a59059ff7b7ca318140e4002c46c10fef25972804191f068",
+            "size": 34471
+          }
+        },
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "route": "upgrade",
+      "status": "PASS",
+      "attempt": 1,
+      "started_utc": "2026-12-12T12:49:49.157526+00:00",
+      "finished_utc": "2026-12-12T12:53:46.506962+00:00",
+      "receipt_artifact": {
+        "name": "final-ubuntu-24.04-upgrade",
+        "id": 16617058327,
+        "digest": "sha256:0e62293dd0453671c74dcc3fd337b641f0fd7399c943332976b0b077859c5f6c",
+        "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+        "size_in_bytes": 1001956
+      },
+      "receipt_sha256": {
+        "context": "600ff2b6a5e4b888ca44834b9bb2defb3a2baf3e83c098c1efee555cb27042a4",
+        "result": "2056a6a412c9761ae2e356a3426b39e1b8356dcdb1c3d413dd8556750156ab29",
+        "stored-verification": "ac8aeedb24ede6326e4b1b58aa5138a644531275d5a9bb40b7d7a4b4b566fdff"
+      },
+      "host": {
+        "os": "linux",
+        "architecture": "x86_64",
+        "distribution": "ubuntu",
+        "version": "24.04",
+        "native": true,
+        "execution_environment": "native",
+        "supported": true,
+        "reason": "supported"
+      },
+      "arduino_cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "executable_sha256": "cbb47ec4742ee49854031728a0eaeb678a2b36d7a797ef833a1a5b02062149c6"
+      },
+      "initial_python": {
+        "version": "3.12.16",
+        "isolated": 1
+      },
+      "bundle_id": "197d1ad490",
+      "core_action": [
+        "upgrade",
+        "nucode:zephyr"
+      ],
+      "upgrade": {
+        "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+        "version": "0.8.1",
+        "verified_archive_files": 1003,
+        "git_checkout_used_as_installation": false,
+        "public_archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+        "previous_platform_removed": true,
+        "sketchbook_preserved": true
+      },
+      "installed_before_and_after_compile": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "examples_discovered": 205,
+      "blink": {
+        "identity": "NUCODE_NU54DK/Blink",
+        "profile": "standard",
+        "outputs": {
+          "elf": {
+            "path": "targets/000/app.elf",
+            "sha256": "3c9e8cbe33524526ca8bbbcef85a97bca05abf2482bc96662d4cda3aac4c2e7a",
+            "size": 2300932
+          },
+          "hex": {
+            "path": "targets/000/app.hex",
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+            "size": 230412
+          },
+          "manifest": {
+            "path": "targets/000/build-manifest.json",
+            "sha256": "199bbc02e7bcadf23c2ca93a973a917ea390c9b5745d238e2b93dc0ae4e58272",
+            "size": 34473
+          }
+        },
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      }
+    },
+    {
+      "runner": "ubuntu-24.04",
+      "route": "upgrade-from-0.8.0",
+      "status": "PASS",
+      "attempt": 1,
+      "started_utc": "2026-12-12T12:49:53.065235+00:00",
+      "finished_utc": "2026-12-12T12:52:35.541848+00:00",
+      "receipt_artifact": {
+        "name": "final-ubuntu-24.04-upgrade-from-0.8.0",
+        "id": 16617925917,
+        "digest": "sha256:0b509a5571d91efdc83289a7c02f0eae36dcbbff6e4e9f568853d4bb93cf48c3",
+        "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+        "size_in_bytes": 1001945
+      },
+      "receipt_sha256": {
+        "context": "0d6b73aa87dee6e86ca53f35704859824b9e4fb3e80a4cf0c6e0953acbb77454",
+        "result": "d66c96a5c06a0b9d01f7f564037a6d66ffe614b275a74fa31a479cea78f06f06",
+        "stored-verification": "ac8aeedb24ede6326e4b1b58aa5138a644531275d5a9bb40b7d7a4b4b566fdff"
+      },
+      "host": {
+        "os": "linux",
+        "architecture": "x86_64",
+        "distribution": "ubuntu",
+        "version": "24.04",
+        "native": true,
+        "execution_environment": "native",
+        "supported": true,
+        "reason": "supported"
+      },
+      "arduino_cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "executable_sha256": "cbb47ec4742ee49854031728a0eaeb678a2b36d7a797ef833a1a5b02062149c6"
+      },
+      "initial_python": {
+        "version": "3.12.16",
+        "isolated": 1
+      },
+      "bundle_id": "197d1ad490",
+      "core_action": [
+        "upgrade",
+        "nucode:zephyr"
+      ],
+      "upgrade": {
+        "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+        "version": "0.8.0",
+        "verified_archive_files": 999,
+        "git_checkout_used_as_installation": false,
+        "public_archive_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+        "previous_platform_removed": true,
+        "sketchbook_preserved": true
+      },
+      "installed_before_and_after_compile": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "examples_discovered": 205,
+      "blink": {
+        "identity": "NUCODE_NU54DK/Blink",
+        "profile": "standard",
+        "outputs": {
+          "elf": {
+            "path": "targets/000/app.elf",
+            "sha256": "68581a27fed6eaed4406b46afeae18e0c726f63f568887968722fabec7dbb70b",
+            "size": 2300932
+          },
+          "hex": {
+            "path": "targets/000/app.hex",
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+            "size": 230412
+          },
+          "manifest": {
+            "path": "targets/000/build-manifest.json",
+            "sha256": "1246246ab201961ba0f04e5a36bdd20b1ef8bd868d962be84c6061dc476d940f",
+            "size": 34471
+          }
+        },
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      }
+    },
+    {
+      "runner": "windows-2025",
+      "route": "clean",
+      "status": "PASS",
+      "attempt": 1,
+      "started_utc": "2026-12-12T12:50:12.184563+00:00",
+      "finished_utc": "2026-12-12T12:57:11.149453+00:00",
+      "receipt_artifact": {
+        "name": "final-windows-2025-clean",
+        "id": 16616983974,
+        "digest": "sha256:ab3742bf2779b3d304ca4fdffed1d55e2d86afe47b1fa117cef1bfce362ed435",
+        "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+        "size_in_bytes": 1000410
+      },
+      "receipt_sha256": {
+        "context": "44c0b8cabe695b80198e93ad83b5d245091453ef571da59fb71bfa5a83e62c72",
+        "result": "7458c7d5bab040df26b83cfce8d2edd10a39b8c9fc853065ec3f43cc196d4c6e",
+        "stored-verification": "54d48a9de6bf77130abbe223914e383f4ca03441036b3d60b325ec3658ab019d"
+      },
+      "host": {
+        "os": "windows",
+        "architecture": "x86_64",
+        "distribution": "windows",
+        "version": "2025Server",
+        "native": true,
+        "execution_environment": "native",
+        "supported": true,
+        "reason": "supported"
+      },
+      "arduino_cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "executable_sha256": "1017de89179c3167e6b8a38ca6cc4091fa69a3cf97aafa7810f01423003f5571"
+      },
+      "initial_python": {
+        "version": "3.12.16",
+        "isolated": 1
+      },
+      "bundle_id": "5f5ef0cea0",
+      "core_action": [
+        "install",
+        "nucode:zephyr@0.9.0"
+      ],
+      "upgrade": null,
+      "installed_before_and_after_compile": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "examples_discovered": 205,
+      "blink": {
+        "identity": "NUCODE_NU54DK/Blink",
+        "profile": "standard",
+        "outputs": {
+          "elf": {
+            "path": "targets/000/app.elf",
+            "sha256": "f66ea6d2e2f04feb89cba92403bd55bb169a107a33e9e5aab64076c31cd3835d",
+            "size": 2297884
+          },
+          "hex": {
+            "path": "targets/000/app.hex",
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+            "size": 230412
+          },
+          "manifest": {
+            "path": "targets/000/build-manifest.json",
+            "sha256": "070e52acbcc3a8371051fabb77ae702f1b794188fdb65f86de34dc6cfd1ec21b",
+            "size": 34405
+          }
+        },
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      }
+    },
+    {
+      "runner": "windows-2025",
+      "route": "upgrade",
+      "status": "PASS",
+      "attempt": 1,
+      "started_utc": "2026-12-12T12:50:22.316578+00:00",
+      "finished_utc": "2026-12-12T12:57:08.765905+00:00",
+      "receipt_artifact": {
+        "name": "final-windows-2025-upgrade",
+        "id": 16617583401,
+        "digest": "sha256:1c8bdc23b7393f04a9a8a55ef7a054948910d2193fb8be357d144641e06ffd0b",
+        "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+        "size_in_bytes": 1002197
+      },
+      "receipt_sha256": {
+        "context": "2bb8e362888859f4fb2d5f0db4943254b3f92486ba00147b20e81643b942fb6e",
+        "result": "0973753b2f2f46ea48a3956bbe6c52fcf0090a9b9baaeae437d70bf8e39f6d5f",
+        "stored-verification": "3b2fcc7ce91a8796a57c25078bdffc069491a92bd0ef301294d7c5a89ebb1130"
+      },
+      "host": {
+        "os": "windows",
+        "architecture": "x86_64",
+        "distribution": "windows",
+        "version": "2025Server",
+        "native": true,
+        "execution_environment": "native",
+        "supported": true,
+        "reason": "supported"
+      },
+      "arduino_cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "executable_sha256": "1017de89179c3167e6b8a38ca6cc4091fa69a3cf97aafa7810f01423003f5571"
+      },
+      "initial_python": {
+        "version": "3.12.16",
+        "isolated": 1
+      },
+      "bundle_id": "5f5ef0cea0",
+      "core_action": [
+        "upgrade",
+        "nucode:zephyr"
+      ],
+      "upgrade": {
+        "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+        "version": "0.8.1",
+        "verified_archive_files": 1003,
+        "git_checkout_used_as_installation": false,
+        "public_archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+        "previous_platform_removed": true,
+        "sketchbook_preserved": true
+      },
+      "installed_before_and_after_compile": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "examples_discovered": 205,
+      "blink": {
+        "identity": "NUCODE_NU54DK/Blink",
+        "profile": "standard",
+        "outputs": {
+          "elf": {
+            "path": "targets/000/app.elf",
+            "sha256": "ae6f569dd9b2020250deb7614103690ef856b1d26b16c8f062b12a91203708b2",
+            "size": 2297884
+          },
+          "hex": {
+            "path": "targets/000/app.hex",
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+            "size": 230412
+          },
+          "manifest": {
+            "path": "targets/000/build-manifest.json",
+            "sha256": "076abc34af37799f3df51a71adf998450361674ab32e2f125db54cc41cc95474",
+            "size": 34403
+          }
+        },
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      }
+    },
+    {
+      "runner": "windows-2025",
+      "route": "upgrade-from-0.8.0",
+      "status": "PASS",
+      "attempt": 1,
+      "started_utc": "2026-12-12T12:50:17.187314+00:00",
+      "finished_utc": "2026-12-12T12:58:21.582655+00:00",
+      "receipt_artifact": {
+        "name": "final-windows-2025-upgrade-from-0.8.0",
+        "id": 16617836911,
+        "digest": "sha256:2e27efa6f5caf269f848d9789e1ddb614ad9e688fea243a80cfbb748683cc5d0",
+        "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+        "size_in_bytes": 1002213
+      },
+      "receipt_sha256": {
+        "context": "1cb48686d4a9988799f65ca60dec39f3bb782cff8f2aa4f522c160c145baaa4e",
+        "result": "a48a3789e17c6cec5d81d30445674c3777a11775ce3a015cd7883274ad629393",
+        "stored-verification": "3b2fcc7ce91a8796a57c25078bdffc069491a92bd0ef301294d7c5a89ebb1130"
+      },
+      "host": {
+        "os": "windows",
+        "architecture": "x86_64",
+        "distribution": "windows",
+        "version": "2025Server",
+        "native": true,
+        "execution_environment": "native",
+        "supported": true,
+        "reason": "supported"
+      },
+      "arduino_cli": {
+        "version": "1.5.1",
+        "commit": "01f3d4f2b",
+        "executable_sha256": "1017de89179c3167e6b8a38ca6cc4091fa69a3cf97aafa7810f01423003f5571"
+      },
+      "initial_python": {
+        "version": "3.12.16",
+        "isolated": 1
+      },
+      "bundle_id": "5f5ef0cea0",
+      "core_action": [
+        "upgrade",
+        "nucode:zephyr"
+      ],
+      "upgrade": {
+        "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+        "version": "0.8.0",
+        "verified_archive_files": 999,
+        "git_checkout_used_as_installation": false,
+        "public_archive_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+        "previous_platform_removed": true,
+        "sketchbook_preserved": true
+      },
+      "installed_before_and_after_compile": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "examples_discovered": 205,
+      "blink": {
+        "identity": "NUCODE_NU54DK/Blink",
+        "profile": "standard",
+        "outputs": {
+          "elf": {
+            "path": "targets/000/app.elf",
+            "sha256": "7451b8482c84a7207a669dc6da8b7bd457b752761220ef08739ae16a5be69585",
+            "size": 2297884
+          },
+          "hex": {
+            "path": "targets/000/app.hex",
+            "sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+            "size": 230412
+          },
+          "manifest": {
+            "path": "targets/000/build-manifest.json",
+            "sha256": "8df0d670846538644c07664c5e4ae298871c3b47d2803d54f071b365912ba7d5",
+            "size": 34405
+          }
+        },
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+        "flash_bytes": 81868,
+        "ram_bytes": 29443
+      }
+    }
+  ],
+  "package_reproduction": {
+    "artifact": {
+      "name": "final-install-input",
+      "id": 16617089030,
+      "digest": "sha256:f0c3333451e231a8eb919285b64c7f688970cd97da968c24bcc04e68f6c23f96",
+      "head_sha": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+      "size_in_bytes": 74031699
+    },
+    "producer_sha256": "b06da3e7119fd00d843e130638c8f011750cf5076bd197ffc4a6a118e3c2db4d",
+    "assets_identical_to_macos": 7,
+    "bootstrap_tools_identical_to_macos": 3
+  },
+  "status": "PASS",
+  "summary": {
+    "routes_passed": 6,
+    "standard_blink_builds": 6,
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+    "flash_bytes": 81868,
+    "ram_bytes": 29443
+  }
+}

@@ -1,0 +1,20 @@
+"""Cortex-Debug's pyOCD controller invokes the packaged Python with 'gdbserver' first."""
+import os
+import sys
+
+# Windows does not implement a POSIX process overlay. Keep the process the IDE
+# monitors as the owner of the listener, probe lock, and SDK worker.
+if os.name != "nt" and not sys.flags.isolated:
+    os.execv(sys.executable, [sys.executable, "-I", "-B", "-X", "utf8", __file__, *sys.argv[1:]])
+
+if os.name == "nt":
+    prefix = os.path.normcase(os.path.realpath(sys.base_prefix)) + os.sep
+    sys.path[:] = [p for p in sys.path if p and os.path.normcase(os.path.realpath(p)).startswith(prefix)]
+
+from pathlib import Path
+from runpy import run_path
+
+entry = Path(__file__).resolve().parent / "src" / "nu54_builder.py"
+## @brief 디버거도 일반 CLI와 동일하게 표준 출력과 오류를 UTF-8로 초기화합니다.
+sys.argv.insert(1, "gdbserver")
+run_path(str(entry), run_name="__main__")

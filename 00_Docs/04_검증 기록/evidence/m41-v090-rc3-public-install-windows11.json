@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "observed_utc": "2026-12-12T09:13:19.159287Z",
+  "version": "0.9.0-rc.3",
+  "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "index_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/package_nucode_nu54dk_rc_index.json",
+  "index_sha256": "74f160076614a96e70a1cde3b66bff2bde2bcdbcc898cad58647e1bef32b1feb",
+  "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+  "manifest_sha256": "7439cffd26cebd119634dc90eb65b7667a617d7120b06ded279bcc25695e2ce6",
+  "host": "Windows 11 Pro x64 (10.0.26300)",
+  "arduino_cli": "1.6.0",
+  "ncs": "v3.4.2",
+  "toolchain_bundle_id": "5f5ef0cea0",
+  "scenario": "각 경로마다 비어 있는 Arduino 데이터·다운로드·스케치 폴더에서 시작했다. 갱신 경로에서는 먼저 해당 공개 버전을 설치하고 RC3 공개 인덱스로 교체해 직접 갱신했다. 기존 NCS와 툴체인을 사용했다.",
+  "routes": [
+    {
+      "route": "clean",
+      "status": "PASS",
+      "started_utc": "2026-12-12T09:01:29.982715Z",
+      "finished_utc": "2026-12-12T09:04:14.179139Z",
+      "installed_files_compared": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "5fbbb94310e07740af599d7495bd8ca21b8c285980a87945a59071586b5ef109",
+      "compile_log_sha256": "ed073d44c07779879fb92dee18c5255842965e636b46428116c65a1ca450fe32",
+      "installation_log_sha256": "9c770aa71c169c9cee28d5f5b4a6fa1dcd24ebdf8ead15e3c604307448d13a00"
+    },
+    {
+      "route": "0.9.0-rc.2",
+      "status": "PASS",
+      "started_utc": "2026-12-12T09:04:23.840427Z",
+      "finished_utc": "2026-12-12T09:07:17.291762Z",
+      "installed_files_compared": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "a1c7b4b22f069e042bb5b7b974a266be3788b47cc7e63a6795f38d0177c5770b",
+      "compile_log_sha256": "b3e3036cfd0d8a0e44ee3fb789687abbdee4ba0bc715dc6e629557f08d80edae",
+      "installation_log_sha256": "39c16a604be3a0d83e0ab591e4a5712eaf3d33a0b26ad2910ac86bd99ef1efab"
+    },
+    {
+      "route": "0.8.0",
+      "status": "PASS",
+      "started_utc": "2026-12-12T09:07:17.392925Z",
+      "finished_utc": "2026-12-12T09:10:06.663267Z",
+      "installed_files_compared": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "c3ec8f619a1fd66653ac4f60c4e82103bcc3f4c246941dee99a5e2fdc634fa62",
+      "compile_log_sha256": "cafb9ed3842c2a515d87d7ebd2507811078633199329a0d6f7a70cbf4b8c0e00",
+      "installation_log_sha256": "62573e5ba116a2e557fd55a3393543ca7b1576a7e49c67a866732a162b9e9988"
+    },
+    {
+      "route": "0.8.1",
+      "status": "PASS",
+      "started_utc": "2026-12-12T09:10:06.764109Z",
+      "finished_utc": "2026-12-12T09:13:04.358105Z",
+      "installed_files_compared": 1019,
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "elf_sha256": "d9d942b10bedca7fa3c9b7514f02943c88d1e68249f1d4f92cdc1d12f8da7aa9",
+      "compile_log_sha256": "9ed048eab7f8c0d53704be8ad7180db23ce959ac0d9361252168bea2e06ce4d5",
+      "installation_log_sha256": "8e448ead5fba537df1e25df29520eab91efadbee17d9a29e0fc3570d3c7d5cab"
+    }
+  ],
+  "blink": {
+    "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+    "flash_bytes": 81868,
+    "ram_bytes": 29443,
+    "all_hex_match_uploaded_blink": true
+  },
+  "cli_debug_info": {
+    "frontends": [
+      "arduino",
+      "ozone"
+    ],
+    "server": "packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/python.exe",
+    "sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+    "scope": "네 설치 경로에서 arduino-cli debug --info로 확인한 설정이다. 실물 연결 결과는 별도로 기록한다."
+  },
+  "host_tests": {
+    "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+    "modules": [
+      "test_arduino_debug",
+      "test_debug_server",
+      "test_native_debug_paths",
+      "test_ozone_handoff",
+      "test_ozone_project",
+      "test_ozone_session",
+      "test_host_native_package"
+    ],
+    "passed": 45,
+    "skipped": 1,
+    "failed": 0,
+    "skipped_test": "test_posix_post_install_preserves_literal_argv_and_child_exit",
+    "reason": "POSIX용 설치 스크립트 인자와 종료 상태는 Windows 시험 대상에서 제외된다."
+  },
+  "default_profile_upgrade": {
+    "status": "PASS",
+    "verified_utc": "2026-12-12T09:13:13.773516Z",
+    "from_version": "0.9.0-rc.2",
+    "to_version": "0.9.0-rc.3",
+    "updated_only_rc_url": true,
+    "core_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+    "verified_files": 1019,
+    "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+    "index_sha256": "74f160076614a96e70a1cde3b66bff2bde2bcdbcc898cad58647e1bef32b1feb"
+  }
+}

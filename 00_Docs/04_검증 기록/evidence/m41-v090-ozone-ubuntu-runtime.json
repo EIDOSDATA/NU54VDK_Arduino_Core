@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "status": "PASS_WITH_LOCAL_WORKAROUND",
+  "tested_on_kst": "2026-12-12",
+  "platform": {
+    "version": "0.9.0-rc.2",
+    "id": "nucode:zephyr",
+    "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "index_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/package_nucode_nu54dk_rc_index.json",
+    "index_sha256": "76f1c0a7ade673a382e7319b0ad75bac31493622930d1d26d9d180136b6c26da",
+    "archive_sha256": "d28988543b1643977bdc5b75d63c54c82d72d3e08ec302f34aff08338536ee91",
+    "manifest_sha256": "0551c8d340947e0cfc23f69495ff650a15d2fa8140d26451c1064b466382ccc2",
+    "entry": "Arduino IDE에 포함된 CLI로 IDE의 공유 Boards Manager 설정에 RC2 URL을 추가하고 0.7.0-rc.1에서 갱신했다."
+  },
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS x86_64",
+    "kernel": "7.0.0-48-generic",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "ozone_original": "3.40i",
+    "ozone": "3.52a",
+    "jlink_software_pack_installed": "9.82.0",
+    "ozone_jlink_library": "9.98.0",
+    "ncs": "v3.4.2",
+    "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "toolchain_bundle_id": "197d1ad490",
+    "gui": "Ubuntu PC의 Xvfb X11 세션에서 실제 Arduino IDE와 Ozone 창을 조작했다. SWD는 호스트에 연결된 실물 DK를 사용했다."
+  },
+  "target": {
+    "board": "Nordic nRF54L15 DK",
+    "probe_suffix": "3094",
+    "connected_dks": 2,
+    "upload_port": "/dev/ttyACM2",
+    "picker_vcom1": "/dev/ttyACM3",
+    "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "probe_match": "USB 포트 매핑과 업로드 로그, Ozone 보드 선택 및 접속 기록을 대조했다. 프로브 SHA-256은 Windows 원장과 일치했다."
+  },
+  "build": {
+    "status": "PASS",
+    "entry": "Arduino IDE Upload",
+    "sketch": "NUCODE_NU54DK/examples/Blink/Blink.ino",
+    "board_menu": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_set": "standard",
+    "upload_probe": "Nordic DK onboard J-Link (one DK / selected port)",
+    "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+    "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "elf_sha256": "51e155cfa42d6536fe2b1d1192ca34841dcdd214546da0d1c4cf1b5b802a1793",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "flash_bytes": 81868,
+    "ram_bytes": 29443
+  },
+  "upload": {
+    "status": "PASS",
+    "successful_uploads": 1,
+    "runner": "west flash / pyOCD / onboard J-Link",
+    "output": "NU54_UPLOAD_PASS",
+    "erase_mode": "sector",
+    "sectors_erased": 20,
+    "pages_programmed": 20,
+    "bytes_programmed": 81920,
+    "auto_unlock": false,
+    "recover_requested": false,
+    "driver_auto_update_disabled_before_probe_open": true,
+    "finished_at_utc": "2026-12-11T21:02:09.850259Z",
+    "receipt_sha256": "8db7a85a2a92fa57b76e36d186e81a632d20636f86f18dbf9d960ee27c9802c2",
+    "receipt_sha256_after_continue": "8db7a85a2a92fa57b76e36d186e81a632d20636f86f18dbf9d960ee27c9802c2",
+    "first_attempt": {
+      "status": "FAIL",
+      "error": "[NU54:E_LOCK_PERMISSION] lock directory의 소유권·쓰기 권한을 확인하십시오.",
+      "flash_started": false,
+      "recovery": "사용자 소유 /tmp/n54의 권한을 0775에서 0700으로 좁혀 제품의 배타 잠금을 유지했다."
+    }
+  },
+  "ozone_default": {
+    "status": "FAIL",
+    "observed_utc": "2026-12-11T21:02:20Z",
+    "entry": "Tools → Debugger → Open in Ozone → Start Debugging",
+    "first_ide_error": "PyOCD: GDB Server Quit Unexpectedly. See gdb-server output for more details.",
+    "reproduced_loader_error": "error while loading shared libraries: libpython3.12.so.1.0: cannot open shared object file: No such file or directory",
+    "reproduced_exit_code": 127,
+    "ozone_window_opened": false
+  },
+  "workaround": {
+    "scope": "스케치의 자동 생성 빌드 디렉터리와 시험용 Arduino IDE 프로세스",
+    "python": "debug-python에서 Boards Manager 설치 nu54-python 3.12.16-20261026.nu54.1의 bin 디렉터리를 가리키자 _tkinter를 찾지 못해 E_DK_PICKER가 발생했다. 패키지 내부의 실제 python3 경로를 exec하는 임시 실행기를 연결해 모듈과 보드 선택 창을 복구했다.",
+    "ozone_3_40i": "Arduino에서 실제 창이 열렸고 동일 ELF를 읽었다. Connect 시 Connection failed가 표시됐다. J-Link 9.40 로그에는 맞는 USB 프로브 열기 성공, JLINK_GetLicenses()의 0 반환 및 종료가 기록됐다. 대상 CPU 연결 실패의 원인은 확정하지 않았다.",
+    "ozone_3_52a": "SEGGER 공식 Linux 3.52a 아카이브를 임시 경로에 풀고 시험 IDE 프로세스의 NUCODE_OZONE_PATH로 선택했다. 같은 Arduino 버튼과 보드 선택 창을 통해 재시험했다.",
+    "ozone_archive_sha256": "705ed5543df5073752609a5e0b1223473cbdf14222970282376cf2f44e21c7bb",
+    "packed_core_files_changed": false,
+    "sketch_changed": false,
+    "toolchain_files_changed": false,
+    "project_manually_edited": false,
+    "additional_uploads": 0
+  },
+  "ozone": {
+    "status": "PASS",
+    "launched_from_arduino_button": true,
+    "project": "NU54.jdebug",
+    "project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+    "uploaded_elf_hash_matched": true,
+    "selected_probe_hash_matched": true,
+    "connect_mode": "CM_ATTACH",
+    "breakpoint_mode": "BP_TYPE_HARD",
+    "flash_download_disabled": true,
+    "flash_breakpoints_disabled": true,
+    "probe_firmware_update_disabled": true,
+    "load_diagnostics": "경고 186 · Zephyr 인식 비활성화. Continue로 생성 프로젝트를 그대로 열었다.",
+    "breakpoint": {
+      "observed_utc": "2026-12-11T21:06:46Z",
+      "file": "Blink.ino",
+      "line": 86,
+      "symbol": "writeBuiltinLed(bool)",
+      "pc": "0x0000BE34",
+      "elf_symbol_start": "0x0000BE32",
+      "elf_addr2line": 86,
+      "observation": "86행의 첫 주소 0x0000BE34에 Break.Set을 실행했다. 소스·디스어셈블리 하이라이트, 콘솔 PC 및 CPU halted 상태를 대조했다."
+    },
+    "resume": {
+      "observed_utc": "2026-12-11T21:07:11Z",
+      "breakpoint_cleared": true,
+      "command": "Break.Clear(0x0000BE34) 후 Ozone Continue 버튼",
+      "observation": "Continue 버튼을 누른 뒤 콘솔의 Debug.Continue()와 상태 표시줄의 CPU running을 확인했다."
+    },
+    "repeat": {
+      "reason": "LED0 사용자 응답 대기 중 첫 Xvfb 실행 세션이 종료되어 사용자 서비스의 Xvfb에서 같은 시험을 반복했다.",
+      "breakpoint_observed_utc": "2026-12-11T21:11:22Z",
+      "resume_observed_utc": "2026-12-11T21:11:28Z",
+      "file": "Blink.ino",
+      "line": 86,
+      "pc": "0x0000BE34",
+      "cpu_running": true,
+      "uploaded_elf_hash_matched": true,
+      "upload_receipt_unchanged": true
+    },
+    "visual_observation_trial": {
+      "breakpoint_observed_utc": "2026-12-11T21:13:42Z",
+      "resume_observed_utc": "2026-12-11T21:13:56Z",
+      "pc": "0x0000BE34",
+      "file": "Blink.ino",
+      "line": 86,
+      "breakpoint_cleared": true,
+      "cpu_running": true,
+      "observation": "사용자가 다시 봐 달라고 요청해 같은 세션에서 중단과 재개를 반복했다. Ozone 상태는 CPU halted에서 CPU running으로 바뀌었다.",
+      "upload_receipt_unchanged": true
+    },
+    "visual_observation_repeat": {
+      "breakpoint_observed_utc": "2026-12-11T21:14:37Z",
+      "resume_observed_utc": "2026-12-11T21:14:49Z",
+      "file": "Blink.ino",
+      "line": 86,
+      "pc": "0x0000BE34",
+      "breakpoint_cleared": true,
+      "cpu_running": true,
+      "upload_receipt_unchanged": true
+    }
+  },
+  "led0_visual": {
+    "status": "PASS",
+    "observer": "사용자",
+    "requested": true,
+    "first_confirmation_kst": "2026-12-12T06:14:28+09:00",
+    "reported_on_kst": "2026-12-12",
+    "observation": "사용자가 중단점 제거와 실행 재개 후 시험 DK의 LED0 점멸을 육안으로 확인했다."
+  },
+  "cleanup": {
+    "status": "PASS",
+    "observed_utc": "2026-12-11T21:15:10Z",
+    "observation": "사용자의 LED0 점멸 확인 후 Ozone에서 Exit와 Close this Session을 선택했다. Ozone, RC2 세션 소유 프로세스와 생성 프로젝트가 정리됐고 스케치의 debug-python 링크를 복원했다.",
+    "ozone_processes": 0,
+    "ozone_session_owner_processes": 0,
+    "temporary_ozone_projects": 0,
+    "debug_python_symlink_restored": true,
+    "upload_receipt_sha256": "8db7a85a2a92fa57b76e36d186e81a632d20636f86f18dbf9d960ee27c9802c2"
+  }
+}

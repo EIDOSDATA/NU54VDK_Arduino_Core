@@ -251,33 +251,33 @@ class M10PackagingTests(unittest.TestCase):
             PACKAGE.validate_index(broken, artifact_dir=self.output)
 
     def test_10a_checked_in_stable_index_has_current_public_identity(self) -> None:
-        """! @brief 공개 v0.8.1 catalog와 세 Host의 초기 Python pin을 검증합니다. """
+        """! @brief 공개 v0.9.0 catalog와 세 Host의 초기 Python pin을 검증합니다. """
 
         index = REPO_ROOT / PACKAGE.STABLE_INDEX_FILENAME
         data = index.read_bytes()
         self.assertEqual(len(data), 2982)
         self.assertEqual(
             hashlib.sha256(data).hexdigest(),
-            "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
+            "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9",
         )
         package, = json.loads(data)["packages"]
         platform, = package["platforms"]
         self.assertEqual(package["websiteURL"], PACKAGE.implementation.model.CATALOG_REPOSITORY_URL)
         self.assertEqual(package["name"], PACKAGE.VENDOR)
         self.assertEqual(platform["architecture"], PACKAGE.ARCHITECTURE)
-        self.assertEqual(platform["version"], "0.8.1")
+        self.assertEqual(platform["version"], "0.9.0")
         self.assertEqual(platform["name"], "NUCODE NU54VDK Zephyr Boards")
         self.assertEqual(
             platform["boards"],
             [{"name": "NU54VDK (nRF54L15, Zephyr)"}, {"name": "Nordic nRF54L15 DK"}],
         )
-        filename = PACKAGE.archive_filename("0.8.1")
+        filename = PACKAGE.archive_filename("0.9.0")
         self.assertEqual(platform["archiveFileName"], filename)
-        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.8.1/{filename}")
-        self.assertEqual(platform["size"], "13257566")
+        self.assertEqual(platform["url"], f"{PACKAGE.implementation.model.CATALOG_REPOSITORY_URL}/releases/download/v0.9.0/{filename}")
+        self.assertEqual(platform["size"], "13341359")
         self.assertEqual(
             platform["checksum"],
-            "SHA-256:3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+            "SHA-256:343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
         )
         native = PACKAGE.implementation.native
         pins = native.load_bootstrap((REPO_ROOT / native.BOOTSTRAP_PATH).read_bytes())

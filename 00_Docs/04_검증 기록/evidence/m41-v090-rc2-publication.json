@@ -1,0 +1,56 @@
+{
+  "status": "PASS",
+  "release": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.9.0-rc.2",
+  "release_id": 478737765,
+  "published_at": "2026-12-11T19:27:22Z",
+  "prerelease": true,
+  "draft": false,
+  "tag": "v0.9.0-rc.2",
+  "product": "bd7805c04828bf5862070217ce109ea82cf72be3",
+  "assets": {
+    "nucode-nu54dk-zephyr-0.9.0-rc.2.CHECKSUMS.sha256": {
+      "sha256": "45a6ef9767d6ea183fa7cf88f4ec0f927ba12ed2c822d7c81ef647dd157d2ccc",
+      "bytes": 572,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.CHECKSUMS.sha256"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.2.license-inventory.json": {
+      "sha256": "fc9d6b23a623cdab5f6d1f867583fa35d52fdfdea283a4ea7c770f6e8b4c679f",
+      "bytes": 56583,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.license-inventory.json"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.2.release-manifest.json": {
+      "sha256": "0551c8d340947e0cfc23f69495ff650a15d2fa8140d26451c1064b466382ccc2",
+      "bytes": 443535,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.release-manifest.json"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.2.spdx.json": {
+      "sha256": "76e92df3d4f9bce2ba70d066516b25e0a519eda179392e218a772fd65d53b6e6",
+      "bytes": 783347,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.spdx.json"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.2.THIRD_PARTY_NOTICES.md": {
+      "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+      "bytes": 2751,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.THIRD_PARTY_NOTICES.md"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.2.zip": {
+      "sha256": "d28988543b1643977bdc5b75d63c54c82d72d3e08ec302f34aff08338536ee91",
+      "bytes": 13351789,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.zip"
+    },
+    "package_nucode_nu54dk_rc_index.json": {
+      "sha256": "76f1c0a7ade673a382e7319b0ad75bac31493622930d1d26d9d180136b6c26da",
+      "bytes": 3007,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/package_nucode_nu54dk_rc_index.json"
+    }
+  },
+  "stable_latest": "v0.8.1",
+  "first_attempt": {
+    "workflow": 48857827597,
+    "outcome": "Package hashes matched; publish step failed before remote tag existed."
+  },
+  "retry": {
+    "workflow": 48858271175,
+    "outcome": "Pushed annotated tag from GitHub Desktop; confirmed tagged commit, rebuilt and published seven prerelease assets."
+  }
+}

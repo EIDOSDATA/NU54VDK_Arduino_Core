@@ -1,17 +1,21 @@
 # 릴리스 문서
 
-지원 버전은 **0.8.1**입니다. NCS 3.4.2 기반으로 NU54VDK와 Nordic nRF54L15 DK를 지원합니다. [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1)
+**0.9.0만 정식 지원합니다.** [Boards Manager 설치](../../README.md#빠른-시작) · [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.9.0) · [배포 파일과 고지](v0.9.0/README.md)
 
-| 버전 | 설치 상태 | 안내 |
-| --- | --- | --- |
-| **0.8.1** | Boards Manager에서 설치 가능 | [패치 내용과 검증 범위](v0.8.1/README.md) · [RC1의 macOS IDE와 Windows·Ubuntu CLI 검증](v0.8.1/RC1.md) |
+| 관심 항목 | 0.9.0 문서 |
+| --- | --- |
+| 주요 변경과 갱신 | [릴리스 노트](v0.9.0/RELEASE_NOTES.md) · [설치·빌드 결과](v0.9.0/README.md#2-boards-manager-설치와-직접-갱신) |
+| 보드별 기능과 디버깅 | [지원표](v0.9.0/SUPPORT_MATRIX.md) · [운영체제별 시험](v0.9.0/OZONE_HOST_HANDOFF.md) |
+| 설치본에서 열리지 않는 안내 | [예제·도구 문서 6개](v0.9.0/README.md#설치본의-문서-링크) |
 
 ## 이전 버전 — 지원·공급 종료
 
-아래 문서는 당시의 설치·실기 결과를 재현할 때 사용합니다.
+이전 코어 Release 13개에는 **[지원 종료]**를 표시했습니다. 보관한 태그와 다운로드 주소는 이전 설치를 재현할 때 사용합니다. 0.9.0 설치에 필요한 Python 도구는 별도 Release에서 계속 제공합니다.
 
 | 버전 | 보존 문서와 당시 특징 |
 | --- | --- |
+| v0.9.0 시험판 | [비공개 RC1](v0.9.0/RC1.md) · [RC2](v0.9.0/RC2.md) · [RC3](v0.9.0/RC3.md) |
+| v0.8.1 | [보드 선택·별칭 및 검증](v0.8.1/README.md) · [RC1 시험](v0.8.1/RC1.md) |
 | v0.8.0 | [배포·검증 기록](v0.8.0/README.md) · [Feature set과 TF-M 지원 범위](v0.8.0/SUPPORT_MATRIX.md) · [서명 업데이트와 복구](v0.8.0/SIGNING_RECOVERY.md) |
 | v0.7.0 | [당시의 배포·장치 시험](v0.7.0/README.md) · [0.8.1로 갱신한 결과](v0.8.1/README.md#sdk와-검증-범위) |
 | v0.7.0-rc.1 | [RC1 자산](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.7.0-rc.1) · [실물 호스트 3/3](v0.7.0/SUPPORT_MATRIX.md) |

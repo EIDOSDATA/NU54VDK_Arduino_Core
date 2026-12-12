@@ -81,12 +81,15 @@ class M9SafetyContractTests(unittest.TestCase):
                 raise PermissionError("injected Windows sharing violation")
             real_replace(source, target)
 
+        common = MODULE.implementation.common
         with (
-            mock.patch.object(MODULE.os, "name", "nt"),
-            mock.patch.object(MODULE.os, "replace", side_effect=transient_replace),
-            mock.patch.object(MODULE.time, "sleep"),
+            mock.patch.object(common, "os", wraps=os) as windows_os,
+            mock.patch.object(common, "wait_for_windows_file_retry") as wait,
         ):
+            windows_os.name = "nt"
+            windows_os.replace.side_effect = transient_replace
             MODULE.atomic_write_bytes(destination, b"new")
+        self.assertEqual([mock.call(0), mock.call(1)], wait.call_args_list)
         self.assertEqual(3, attempts)
         self.assertEqual(b"new", destination.read_bytes())
 
@@ -605,6 +608,8 @@ class M9SafetyContractTests(unittest.TestCase):
             mock.patch.object(MODULE.implementation.upload, "validate_runner_configuration"),
             mock.patch.object(MODULE.implementation.upload, "select_pyocd_probe", return_value="PROBE"),
             mock.patch.object(MODULE.implementation.upload, "build_flash_command", return_value=["flash"]),
+            mock.patch.object(MODULE.implementation.upload.upload_receipt, "invalidate_upload", side_effect=write),
+            mock.patch.object(MODULE.implementation.upload.upload_receipt, "remember_upload", side_effect=write),
             mock.patch.object(MODULE.implementation.upload, "run_flash_process", side_effect=write),
         ):
             MODULE.flash(args)

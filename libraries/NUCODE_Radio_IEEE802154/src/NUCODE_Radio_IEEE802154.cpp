@@ -14,6 +14,9 @@ extern "C"
 #include <nrf_802154_callouts.h>
 }
 #include <nrf_802154.h>
+#if defined(CONFIG_NRF_802154_TEMPERATURE_UPDATE)
+#include <zephyr/init.h>
+#endif
 #include <zephyr/irq.h>
 #include <zephyr/kernel.h>
 
@@ -48,8 +51,26 @@ namespace
     };
 
     BackendState state{};
-    bool driver_initialized = false;
+    bool had_session = false;
     K_MSGQ_DEFINE(rx_queue, sizeof(nucode::radio154::Packet), 8, alignof(nucode::radio154::Packet));
+
+#if defined(CONFIG_NRF_802154_TEMPERATURE_UPDATE)
+    /** @brief 온도 보정 작업이 CCA 설정을 요청하기 전에 SDK의 SWI 큐를 초기화합니다. */
+    int initBeforeTemperatureUpdates()
+    {
+        nrf_802154_init();
+        return 0;
+    }
+
+    // NCS raw driver의 초기화 순서에 맞춰 MPSL 이후, 온도 작업 이전에 실행합니다.
+#define NUCODE_RADIO154_INIT_PRIORITY 80
+    BUILD_ASSERT(NUCODE_RADIO154_INIT_PRIORITY < CONFIG_NRF_802154_TEMPERATURE_UPDATE_INIT_PRIO);
+#if defined(CONFIG_MPSL_INIT_PRIORITY)
+    BUILD_ASSERT(CONFIG_MPSL_INIT_PRIORITY < NUCODE_RADIO154_INIT_PRIORITY);
+#endif
+    SYS_INIT(initBeforeTemperatureUpdates, POST_KERNEL, NUCODE_RADIO154_INIT_PRIORITY);
+#undef NUCODE_RADIO154_INIT_PRIORITY
+#endif
 
     /** @brief byte 범위의 FNV-1a hash를 계산합니다. */
     std::uint32_t packetHash(const std::uint8_t *data, std::size_t length) noexcept
@@ -271,10 +292,12 @@ namespace nucode::radio154
         state.configuration = configuration;
         state.role = role;
         state.last_sequence = UINT32_MAX;
-        if (!driver_initialized)
+        if (!had_session)
         {
+#if !defined(CONFIG_NRF_802154_TEMPERATURE_UPDATE)
             nrf_802154_init();
-            driver_initialized = true;
+#endif
+            had_session = true;
         }
         else if (!nrf_802154_reinit())
         {

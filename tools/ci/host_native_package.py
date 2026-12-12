@@ -20,11 +20,15 @@ NEXT_RC = '0.8.0-rc.1'
 V080_FINAL = '0.8.0'
 V081_RC = '0.8.1-rc.1'
 V081_FINAL = '0.8.1'
+V090_RC = '0.9.0-rc.1'
+V090_FINAL = '0.9.0'
+V090_RELEASE_SOURCE = '47a0b54eac02b99061d90da993b53e522c1c1dde'
 V081_RELEASE_SOURCE = '7edb1be153c7851c2addb13b4ae36deceb23749c'
 V080_RELEASE_SOURCE = '6b86f242e8bf54d7641d8fdaee75775c1732502f'
 V080_CANDIDATES = (NEXT_RC, V080_FINAL)
-PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL, V081_FINAL)
-PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES, V081_RC, V081_FINAL)
+FINAL_RELEASE_SOURCES = {V080_FINAL: V080_RELEASE_SOURCE, V081_FINAL: V081_RELEASE_SOURCE, V090_FINAL: V090_RELEASE_SOURCE}
+PRIVATE_STABLE_VERSIONS = (FINAL_VERSION, '0.7.0', V080_FINAL, V081_FINAL, V090_FINAL)
+PRIVATE_VERSIONS = ('0.6.0-host.1', '0.6.0-rc.1', FINAL_VERSION, '0.7.0-rc.1', '0.7.0', *V080_CANDIDATES, V081_RC, V081_FINAL, V090_RC, V090_FINAL)
 
 
 def load_package(root: Path = ROOT):
@@ -39,10 +43,8 @@ def configure_private_package(package, version: str, source: str) -> None:
     """! @brief 현재 프로세스에서만 exact 소스의 검증용 패키지 버전을 등록합니다. """
     if version not in PRIVATE_VERSIONS or version in package.PACKAGE_VERSIONS:
         raise ValueError('비공개 검증에 사용할 수 없는 package version입니다: ' + version)
-    if version == V080_FINAL and source != V080_RELEASE_SOURCE:
-        raise ValueError('v0.8.0 패키지는 검증한 RC1 소스 커밋만 사용할 수 있습니다.')
-    if version == V081_FINAL and source != V081_RELEASE_SOURCE:
-        raise ValueError('v0.8.1 패키지는 검증한 RC1 소스 커밋만 사용할 수 있습니다.')
+    if version in FINAL_RELEASE_SOURCES and source != FINAL_RELEASE_SOURCES[version]:
+        raise ValueError(f'v{version} 패키지는 고정한 제품 소스 커밋만 사용할 수 있습니다.')
     if version in PRIVATE_STABLE_VERSIONS:
         package.configure_unpublished_stable(version, source)
     else:
@@ -130,7 +132,7 @@ def build(root: Path, source: str, output: Path, version: str) -> dict:
         raise ValueError('native archive 또는 sidecar의 독립 재생성 byte가 다릅니다.')
     manifest = package.validate_archive(first['archive'], expected_version=version, expected_commit=source)
     index = package.generate_index(output / 'package', [version])
-    if version == V081_FINAL:
+    if version in (V081_FINAL, V090_RC, V090_FINAL):
         repeated_index = package.generate_index(output / 'repeated', [version])
         if sha(index) != sha(repeated_index):
             raise ValueError('Boards Manager 인덱스의 독립 생성 SHA-256이 다릅니다.')

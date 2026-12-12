@@ -21,7 +21,7 @@ def load(name, path):
 BUILDER = load('r05_builder', 'tools/nu54-builder/src/nu54_builder.py')
 PACKAGE = load('r05_package', 'packaging/boards-manager/nu54_package.py')
 DRIFT = load('r05_drift', 'tools/ci/verify_product_identity.py')
-EXPECTED_RELEASE_VERSION = '0.8.1'
+EXPECTED_RELEASE_VERSION = '0.9.0'
 
 
 class ProductIdentityTests(unittest.TestCase):

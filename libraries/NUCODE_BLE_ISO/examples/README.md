@@ -3,8 +3,8 @@
 이 11개 역할 예제는 정식 `v0.5.0`에 포함된다. 채택한 검증 증거에서 격리 설치본 build와 실제 보드
 실행을 완료했다.
 
-v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>) 각 실행의 source·설치본 범위와 exact 증거는
-[검증 기록 목차](<../../../00_Docs/04_검증 기록/README.md>)에서 확인한다.
+현재 설치본에서는 스케치 머리말의 Feature set과 상대 보드 역할을 확인하세요. v0.6.0 재현 시 [당시 Feature set 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>) 각 실행의 source·설치본 범위와 exact 증거는
+[검증 기록 목차](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/README.md)에서 확인한다.
 
 `CISCentral`과 `CISPeripheral`은 `RawCis` 공개 API로 `.ino`에서 8-byte payload를
 만들고 검사하는 예제다. 두 보드의 16-byte `sessionId`를 같게 두고 각각 보드
@@ -33,12 +33,12 @@ Receiver는 첫 부팅에서 이전 BIG의 해제를 기다린 뒤 동기화를 
 
 11개 `.ino`는 모두 payload 생성·검사, 시작·전송·수신·오류·종료 흐름을 공개
 `RawCis`/`RawBis` API로 보여 준다. Bluetooth ISO 객체, Zephyr callback과
-buffer 관리는 라이브러리 구현 내부에 있다. [재점검 기록](<../../../00_Docs/04_검증 기록/191_M31_W02_공개_ISO_예제_재점검.md>)과
-[CIS 실기](<../../../00_Docs/04_검증 기록/192_M31_W02_공개_CIS_사용자_SDU_실기.md>),
-[일반 BIS 실기](<../../../00_Docs/04_검증 기록/193_M31_W02_공개_BIS_사용자_SDU_실기.md>),
-[암호화 BIS 실기](<../../../00_Docs/04_검증 기록/194_M31_W02_공개_암호화_BIS_사용자_SDU_실기.md>),
-[시각 동기 실기](<../../../00_Docs/04_검증 기록/195_M31_W02_공개_BIS_시각동기_사용자_SDU_실기.md>),
-[세 보드 전달 실기](<../../../00_Docs/04_검증 기록/196_M31_W02_공개_CIS_BIS_세_보드_사용자_SDU_실기.md>)에
+buffer 관리는 라이브러리 구현 내부에 있다. [재점검 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/191_M31_W02_공개_ISO_예제_재점검.md)과
+[CIS 실기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/192_M31_W02_공개_CIS_사용자_SDU_실기.md),
+[일반 BIS 실기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/193_M31_W02_공개_BIS_사용자_SDU_실기.md),
+[암호화 BIS 실기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/194_M31_W02_공개_암호화_BIS_사용자_SDU_실기.md),
+[시각 동기 실기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/195_M31_W02_공개_BIS_시각동기_사용자_SDU_실기.md),
+[세 보드 전달 실기](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/196_M31_W02_공개_CIS_BIS_세_보드_사용자_SDU_실기.md)에
 각 역할의 exact build·실행 범위를 기록했다.
 
 | 예제 | 보드 수 | 역할 |

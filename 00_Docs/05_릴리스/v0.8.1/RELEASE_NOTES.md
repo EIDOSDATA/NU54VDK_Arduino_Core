@@ -1,5 +1,7 @@
 ## 0.8.1에서 달라진 점
 
+> 0.8.1 지원 종료. [현재 설치 안내](../../../README.md#빠른-시작)에서 0.9.0을 설치하세요.
+
 NU54VDK와 Nordic nRF54L15 DK에 같은 스케치를 올릴 때, **Tools → Upload probe → NU54VDK + Nordic nRF54L15 DK (choose boards)**를 선택하세요. 보드 한 대는 자동으로 식별합니다. 여러 대를 연결하면 체크한 보드에 한 번 빌드한 이미지를 순서대로 기록합니다.
 
 - **보드별 별칭**을 쓰려면 **Manage board aliases (no flash)**를 선택하고 **Upload**를 누르세요. 이름을 저장한 뒤 **choose boards**로 돌아가면 선택 창에 별칭이 표시됩니다.
@@ -13,7 +15,7 @@ Arduino IDE 2의 **Preferences / Settings → Additional Boards Manager URLs**�
 https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json
 ```
 
-**Boards Manager**에서 `NU54VDK`를 검색해 **NUCODE NU54VDK Zephyr Boards 0.8.1**을 설치하세요. 기존 0.7.0·0.8.0 사용자는 같은 카드에서 **Update**를 선택하세요. 현재 지원 버전은 **0.8.1** 하나입니다.
+당시 신규 설치와 0.7.0·0.8.0에서 0.8.1로 갱신하는 절차를 확인했습니다. 현재 위 주소에서는 0.9.0을 제공합니다.
 
 ## 검증 범위와 버전 정보
 

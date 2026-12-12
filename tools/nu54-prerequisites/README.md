@@ -1,13 +1,17 @@
 # Nordic prerequisite 설치 계약
 
-정식 v0.7.0은 [NCS 3.4.2 설치 안내](../../00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](<../../00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md>), [설치 입력](platform-pins-3.4.2.json)
+## 정식 0.9.0
+
+Boards Manager 설치본은 [NCS 3.4.2 설치 입력](platform-pins-3.4.2.json)을 사용합니다. 설치 폴더의 `release-manifest.json`에서 `ncs_version`과 `toolchain_bundle_ids`를 확인하세요. Windows x64는 `5f5ef0cea0`, Linux x64는 `197d1ad490`, macOS arm64는 `fa36dcc52a`입니다. 아래 3.4.0용 PowerShell 절차는 이전 소스 재현용입니다.
+
+이전 v0.7.0 재현은 [NCS 3.4.2 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/12_Host별_고정_Nordic_환경_설치.md), [설치 입력](platform-pins-3.4.2.json)
 
 새 공통 설치기는 SDK archive를 안전하게 추출하고 원형 VERSION을 바꾸지 않은 채 명시 version으로 등록한다.
 읽기 전용 `host-doctor.py`는 시스템 의존 패키지와 비식별 serial·선택적 CMSIS-DAP 열거 결과를 기록한다.
-처음 실패·원인·교정 검증은 [312번](<../../00_Docs/04_검증 기록/312_HOST_W04_최초_CI_실패와_교정_검증.md>)을 따른다.
+처음 실패·원인·교정 검증은 [312번](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/312_HOST_W04_최초_CI_실패와_교정_검증.md)을 따른다.
 
 새 Windows PC에서 Git, Python, MinGW-w64, Arduino CLI와 실물 보드까지 준비하는 전체 절차는
-[Windows 개발환경 설정](<../../00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md>)을 따른다.
+[Windows 개발환경 설정](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/09_Windows_개발환경_설정.md)을 따른다.
 이 문서는 그중 Nordic prerequisite 설치기의 exact-pin 계약만 설명한다.
 
 ## Windows 공개 v0.6.0 설치본
@@ -16,7 +20,7 @@ Boards Manager가 설치한 `post_install.bat`은 동봉된 `nu54-python`으로 
 
 ## 정식 v0.7.0 및 공개 RC1 설치본
 
-Boards Manager에서 `0.7.0` 또는 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](<../../00_Docs/04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>), [Linux 설치 확인](<../../00_Docs/02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+Boards Manager에서 `0.7.0` 또는 `0.7.0-rc.1`을 설치하면 설치기가 NCS 3.4.2와 OS별 툴체인을 확인하고 `prerequisites/v3.4.2/ready.json`을 만든다. Windows 11에서는 고정 SDK 아카이브를 다시 풀고 설치기를 재실행해 완료했다. [3.4.2 설치 입력](platform-pins-3.4.2.json), [전체 SDK lock](../ci/ncs-3.4.2.lock.json), [Windows 실기 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/evidence/sdk-w05-windows-public-rc1-runtime.json), [Linux 설치 확인](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/16_SDK-W05_Linux_실기_검증.md)
 
 ## 소스 checkout의 Windows PowerShell 설치기 (3.4.0)
 
@@ -45,7 +49,7 @@ bootstrap 입력으로 지정한다. launcher와 core의 별도 고정을 Window
 실제 도구 version이나 byte를 바꾸는 경우에는 별도 검토·검증과 명시적인 pin·package version 갱신이 필요하다.
 
 Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI는
-[native package 설계](<../../00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md>)를 따른다.
+[native package 설계](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/14_native_Boards_Manager_package와_CI.md)를 따른다.
 시스템 Python/Git fallback을 허용하지 않으며 공개 allowlist는 변경하지 않는다.
 
 ## Windows PowerShell 설치기의 출력과 실패 판정
@@ -58,7 +62,7 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
   검증하지 않은 환경을 `ready`로 승인하지 않는다.
 - 아래 수동 `verify-nordic.ps1` 검증은 실패 시 기존대로 stderr와 실패 종료 code를 반환한다.
 
-이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [릴리스 안내](<../../00_Docs/05_릴리스/README.md>)에서 확인한다. 지원 종료된 이전 package와
+이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [릴리스 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/05_릴리스/README.md)에서 확인한다. 지원 종료된 이전 package와
 사용자 설치본을 교체하지 않으며, 이전 설치에 변경이 자동 적용됐다고 보지 않는다.
 
 ## Windows 소스 설치 수동 검증
@@ -72,4 +76,4 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass `
   -Json
 ```
 
-`host-check.py`는 installed build manifest와 SHA identity에 결합한 Serial·ELF debug·Blink GPIO·NUS pair 검증 진입점입니다. 장치 조작 없는 `inventory`와 실기를 구분하며 [RC1 절차](<../../00_Docs/02_빌드 설계/15_Host_RC1_실기_도구와_증거_절차.md>)를 따릅니다.
+`host-check.py`는 installed build manifest와 SHA identity에 결합한 Serial·ELF debug·Blink GPIO·NUS pair 검증 진입점입니다. 장치 조작 없는 `inventory`와 실기를 구분하며 [RC1 절차](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/15_Host_RC1_실기_도구와_증거_절차.md)를 따릅니다.

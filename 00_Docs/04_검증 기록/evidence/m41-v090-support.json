@@ -1,0 +1,79 @@
+{
+  "checked_at": "2026-12-12T14:17:07.508519+00:00",
+  "supported_core_versions": [
+    "0.9.0"
+  ],
+  "github_latest": "v0.9.0",
+  "retired_releases": [
+    {
+      "tag": "v0.9.0-rc.3",
+      "id": 479320690,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.9.0-rc.2",
+      "id": 478737765,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.8.1",
+      "id": 478097020,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.8.0",
+      "id": 477412977,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.7.0",
+      "id": 469364905,
+      "asset_count": 6
+    },
+    {
+      "tag": "v0.7.0-rc.1",
+      "id": 468111986,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.6.0",
+      "id": 455836562,
+      "asset_count": 6
+    },
+    {
+      "tag": "v0.5.0",
+      "id": 397587846,
+      "asset_count": 11
+    },
+    {
+      "tag": "v0.5.0-rc.2",
+      "id": 397534098,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.5.0-rc.1",
+      "id": 397322583,
+      "asset_count": 7
+    },
+    {
+      "tag": "v0.4.1",
+      "id": 387261845,
+      "asset_count": 11
+    },
+    {
+      "tag": "v0.4.0",
+      "id": 386897760,
+      "asset_count": 11
+    },
+    {
+      "tag": "v0.3.0",
+      "id": 381662557,
+      "asset_count": 7
+    }
+  ],
+  "unchanged_asset_count": 101,
+  "verified": "이전 코어 Release의 제목에 [지원 종료]를 붙였다. 변경 전후 태그 객체, Release 본문과 공개 상태, 자산 ID·URL·크기·GitHub digest를 대조했다.",
+  "retirement_run": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48984407853",
+  "retained_tool_release": "tools-nu54-python-3.12.16-20261026.nu54.1",
+  "unchanged_python_assets": 3
+}

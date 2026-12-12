@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Fresh native macOS Arduino CLI Boards Manager installation via the public GitHub pre-release download URL.",
+  "observed_utc": "2026-12-11T19:27:55.459543+00:00",
+  "version": "0.9.0-rc.2",
+  "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": {
+    "os": "macOS",
+    "os_version": "27.2.1",
+    "os_build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "1.6.0"
+  },
+  "fresh_profile": {
+    "utc": "2026-12-11T19:22:09.798969+00:00",
+    "normal_installation_versions": [
+      "0.8.1"
+    ],
+    "blank_arduino_data": true,
+    "blank_arduino_downloads": true,
+    "native_ncs_and_cached_nordic_prerequisites_reused": true
+  },
+  "public_index": {
+    "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/package_nucode_nu54dk_rc_index.json",
+    "sha256": "76f1c0a7ade673a382e7319b0ad75bac31493622930d1d26d9d180136b6c26da",
+    "matches_producer_bytes": true
+  },
+  "public_core_zip": {
+    "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/nucode-nu54dk-zephyr-0.9.0-rc.2.zip",
+    "sha256": "d28988543b1643977bdc5b75d63c54c82d72d3e08ec302f34aff08338536ee91",
+    "size_bytes": 13351789,
+    "catalog_size_and_sha256_match": true,
+    "matches_producer_bytes": true
+  },
+  "bootstrap": {
+    "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+    "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+    "size_bytes": 22300814,
+    "verified_against_index": true
+  },
+  "boards_manager": {
+    "platform": "nucode:zephyr",
+    "listed_version": "0.9.0-rc.2",
+    "offered_releases": [
+      "0.9.0-rc.2"
+    ],
+    "installed_files": {
+      "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+      "version": "0.9.0-rc.2",
+      "verified_archive_files": 1019,
+      "git_checkout_used_as_installation": false
+    },
+    "extra_cli_generated_file": "installed.json",
+    "release_manifest_sha256": "0551c8d340947e0cfc23f69495ff650a15d2fa8140d26451c1064b466382ccc2",
+    "installed_board": "nucode:zephyr:nu54dk",
+    "debug_option": "Open in Ozone",
+    "upload_option": "Nordic DK onboard J-Link (one DK / selected port)"
+  },
+  "sdk": {
+    "status": "ready",
+    "ncs_version": "v3.4.2",
+    "toolchain_bundle": "fa36dcc52a",
+    "pins_match_installed_platform": true
+  },
+  "comparison_to_previous_macos_hil_package": {
+    "previous_macos_hil_evidence_revision": "8d021e7c5f683b72fd02078e15750cebe481f8b5",
+    "matching_files_sha256": {
+      "tools/nu54-builder/src/nu54_builder_impl/ozone_project.py": "9282fefa45f7cc5944dd4f7df8afa7d7428361835b68f489c200b417109fb1b9",
+      "tools/nu54-builder/src/nu54_builder_impl/ozone_session.py": "5d11f5ffca85adcd74b1b8789662c4d75a9e40c3921c482cb802f66b91547061",
+      "tools/nu54-builder/src/nu54_builder_impl/upload_receipt.py": "462bc3140d5c004b4266e2e23ec0441a32c2e3c406eabd68b197711eee8feb0c",
+      "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15"
+    }
+  },
+  "commands": [
+    {
+      "action": "arduino-official-index",
+      "started_utc": "2026-12-11T19:22:09.799682+00:00",
+      "ended_utc": "2026-12-11T19:22:15.385647+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "8ffc4e1da9e85f9c4fbdba679490ea3df2bf2ea5140bdb6c408716fc630d974b"
+    },
+    {
+      "action": "before",
+      "started_utc": "2026-12-11T19:22:15.386391+00:00",
+      "ended_utc": "2026-12-11T19:22:15.460532+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "254355ff94dcf05258914c6b516342ed90681d48c5468e40913ab2c173ddf17d"
+    },
+    {
+      "action": "public-rc2-index",
+      "started_utc": "2026-12-11T19:27:41.509778+00:00",
+      "ended_utc": "2026-12-11T19:27:43.138029+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "32211f685efcb1b44278604ee148f9644d86626ebbafea57cd44f007ee0dc568"
+    },
+    {
+      "action": "rc2-offered",
+      "started_utc": "2026-12-11T19:27:43.138991+00:00",
+      "ended_utc": "2026-12-11T19:27:43.217628+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "683374b46958bf7900901eec2d14e613d12de086287da5f1e0e1e4e8157596d8"
+    },
+    {
+      "action": "before-rc2",
+      "started_utc": "2026-12-11T19:27:43.218373+00:00",
+      "ended_utc": "2026-12-11T19:27:43.294673+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "254355ff94dcf05258914c6b516342ed90681d48c5468e40913ab2c173ddf17d"
+    },
+    {
+      "action": "rc2-install",
+      "started_utc": "2026-12-11T19:27:43.295462+00:00",
+      "ended_utc": "2026-12-11T19:27:55.127949+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "c3a8bab8277287452d88d14299ea1ceae8ef91d104711f17684aec00101a9a88"
+    },
+    {
+      "action": "rc2-installed",
+      "started_utc": "2026-12-11T19:27:55.128695+00:00",
+      "ended_utc": "2026-12-11T19:27:55.202058+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "c905fc18c4e5485f553fde9b4df4a27c7db4ba68e47a6d27812809d24d2fd123"
+    },
+    {
+      "action": "board-details",
+      "started_utc": "2026-12-11T19:27:55.380711+00:00",
+      "ended_utc": "2026-12-11T19:27:55.458201+00:00",
+      "attempt": 1,
+      "exit_code": 0,
+      "log_sha256": "967f3c371782dc6a05f80efcbddc9f8fab69c4e1ed04acc79528b8d7adaa1636"
+    }
+  ],
+  "normal_user_installation_versions_after": [
+    "0.8.1"
+  ],
+  "device_uploads": 0,
+  "hardware_debug": "NOT_RUN",
+  "windows11_hardware": "NOT_RUN",
+  "ubuntu_hardware": "NOT_RUN"
+}

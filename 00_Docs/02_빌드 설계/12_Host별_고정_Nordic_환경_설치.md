@@ -4,7 +4,8 @@
 
 | 용도 | SDK | 툴체인 bundle (Windows / Linux / macOS) | 설치 결과 |
 | --- | --- | --- | --- |
-| 정식 v0.8.0 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | [후보 설치·갱신 시험](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#설치와-빌드) · [공개 설치 기록](<../04_검증 기록/evidence/m37-v0.8.0-publication.json>) |
+| 정식 0.9.0 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | [정식판](../05_릴리스/v0.9.0/README.md) |
+| 이전 정식 v0.8.0 | [3.4.2 설치 입력](../../tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | [후보 설치·갱신 시험](../05_릴리스/v0.8.0/RELEASE_CANDIDATE.md#설치와-빌드) · [공개 설치 기록](<../04_검증 기록/evidence/m37-v0.8.0-publication.json>) |
 | 정식 v0.7.0과 공개 RC1 | [3.4.2 설치 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) | `5f5ef0cea0` / `197d1ad490` / `fa36dcc52a` | `prerequisites/v3.4.2/ready.json`. [검증 기록](../05_릴리스/v0.7.0/TESTING.md) |
 | v0.6.0 재현 | [3.4.0 설치 입력](../../tools/nu54-prerequisites/platform-pins.json) | `dcbdc366a1` / `fbf7391cab` / `ccc010f809` | [당시 설치와 OS별 증거](../05_릴리스/v0.6.0/TESTING.md) |
 

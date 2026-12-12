@@ -85,6 +85,10 @@ PUBLISHED_STABLE_ROOT_INDEX_IDENTITIES = {
         2982,
         "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a",
     ),
+    "0.9.0": (
+        2982,
+        "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9",
+    ),
 }
 EXPECTED_PINS = {
     "NCS_VERSION": "v3.4.0",
