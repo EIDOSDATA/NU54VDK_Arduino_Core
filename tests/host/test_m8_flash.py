@@ -7,6 +7,7 @@ import argparse
 import importlib.util
 import json
 import os
+import shutil
 from pathlib import Path
 import sys
 import tempfile
@@ -58,16 +59,34 @@ class M8FlashContractTests(unittest.TestCase):
         self.platform = self.root / "platform"
         self.build = self.root / "arduino-build"
         self.cache_root = self.root / "cache"
-        self.input_manifest = {"schema_version": MODULE.CACHE_SCHEMA_VERSION, "fixture": "m8"}
+        self.platform.mkdir()
+        self.build.mkdir()
+        self.create_build("standard")
+
+    def create_build(self, profile: str) -> None:
+        """! @brief 프로필에 맞는 캐시와 매니페스트를 만듭니다."""
+        source = Path(__file__).resolve().parents[2] / "variants/nu54dk/profiles" / profile
+        shutil.copytree(source, self.platform / "variants/nu54dk/profiles" / profile)
+        self.input_manifest = {
+            "schema_version": MODULE.CACHE_SCHEMA_VERSION, "fixture": "m8",
+            "target": {"profile": profile, "board": MODULE.DEFAULT_BOARD, "sysbuild": profile == "secure_ble_dfu"},
+        }
         self.cache_key = MODULE.cache_key_for_manifest(self.input_manifest)
         self.workspace = MODULE.cache_workspace(self.cache_key, root=self.cache_root)
         self.zephyr_build = self.workspace / "build"
-        self.platform.mkdir()
-        self.build.mkdir()
         (self.zephyr_build / "zephyr").mkdir(parents=True)
         (self.zephyr_build / "CMakeCache.txt").write_text("fixture\n", encoding="utf-8")
         (self.zephyr_build / "build.ninja").write_text("fixture\n", encoding="utf-8")
-        self.hex_content = b":020000040000FA\n:00000001FF\n"
+        self.hex_content = b":020000040000FA\n:0100000001FE\n:00000001FF\n"
+        self.exported_bin = self.build / "Blink.ino.bin"
+        self.exported_bin.write_bytes(b"\x01")
+        output = self.zephyr_build / "zephyr"
+        (output / ".config").write_text(
+            "CONFIG_USE_DT_CODE_PARTITION=y\nCONFIG_FLASH_USES_MAPPED_PARTITION=y\n", encoding="utf-8")
+        (output / "zephyr.dts").write_text(
+            "zephyr,code-partition = &slot0_partition;\nslot0_partition: partition@0 {\n"
+            'compatible = "zephyr,mapped-partition";\nreg = <0x0 0x16c000>;\n};\n', encoding="utf-8")
+        (output / "zephyr.map").write_text("FLASH 0x0 0x16c000 xr\n", encoding="utf-8")
         self.elf_content = b"ELF-M8-FIXTURE"
         self.exported_hex = self.build / "Blink.ino.hex"
         self.exported_elf = self.build / "Blink.ino.elf"
@@ -116,6 +135,7 @@ class M8FlashContractTests(unittest.TestCase):
             "board": MODULE.DEFAULT_BOARD,
             "sysbuild": False,
             "context": {
+                "profile": profile,
                 "schema_version": MODULE.SESSION_CONTEXT_SCHEMA_VERSION,
                 "adapter_version": MODULE.ADAPTER_VERSION,
                 "state": "built",
@@ -138,6 +158,7 @@ class M8FlashContractTests(unittest.TestCase):
             },
             "artifacts": {
                 "hex": self.artifact_record(self.exported_hex),
+                "bin": self.artifact_record(self.exported_bin),
                 "elf": self.artifact_record(self.exported_elf),
             },
         }
@@ -219,17 +240,21 @@ class M8FlashContractTests(unittest.TestCase):
     def configure_sysbuild_fixture(self) -> None:
         """! @brief MCUboot과 signed application domain fixture를 구성합니다. """
 
+        self.create_build("secure_ble_dfu")
         runners = (self.zephyr_build / "zephyr" / "runners.yaml").read_bytes()
         application = self.zephyr_build / "app" / "zephyr"
         bootloader = self.zephyr_build / "mcuboot" / "zephyr"
         application.mkdir(parents=True)
         bootloader.mkdir(parents=True)
-        (application / "zephyr.signed.hex").write_bytes(self.hex_content)
+        signed = b":020000040001F9\n:0100000001FE\n:00000001FF\n"
+        self.exported_hex.write_bytes(signed)
+        self.manifest["artifacts"]["hex"] = self.artifact_record(self.exported_hex)
+        (application / "zephyr.signed.hex").write_bytes(signed)
         (application / "zephyr.elf").write_bytes(self.elf_content)
-        (application / "runners.yaml").write_bytes(runners)
-        boot_content = b":020000040001F9\n:00000001FF\n"
+        (application / "runners.yaml").write_bytes(runners + b"config:\n  hex_file: zephyr.signed.hex\n")
+        boot_content = b":0100000002FD\n:00000001FF\n"
         (bootloader / "zephyr.hex").write_bytes(boot_content)
-        (bootloader / "runners.yaml").write_bytes(runners)
+        (bootloader / "runners.yaml").write_bytes(runners + b"config:\n  hex_file: zephyr.hex\n")
         exported_boot = self.build / "Blink.ino.boot.hex"
         exported_update = self.build / "Blink.ino.update.bin"
         exported_boot.write_bytes(boot_content)
@@ -262,6 +287,125 @@ class M8FlashContractTests(unittest.TestCase):
             result["runner_builds"],
             [self.zephyr_build / "mcuboot", self.zephyr_build / "app"],
         )
+
+    def test_loaderless_rejects_leftover_sysbuild_before_discovery(self) -> None:
+        """! @brief 일반 빌드에 남은 도메인이 프로브 선택과 쓰기까지 도달하지 않습니다."""
+        upload = MODULE.implementation.upload
+        (self.zephyr_build / "domains.yaml").write_text(
+            "flash_order: [mcuboot, matter_factory_data, app]\n", encoding="utf-8")
+        with (
+            mock.patch.object(upload, "tool_environment", return_value={}),
+            mock.patch.object(upload, "flash_environment", return_value={}),
+            mock.patch.object(upload, "load_context", return_value=self.manifest["context"]),
+            mock.patch.object(upload, "validate_flash_tool_identity"),
+            mock.patch.object(upload, "resolve_upload_targets") as targets,
+            mock.patch.object(upload, "run_flash_process") as process,
+        ):
+            with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_SYSBUILD_DOMAINS"):
+                upload.flash(self.args)
+            targets.assert_not_called()
+            process.assert_not_called()
+
+    def test_extra_factory_record_with_valid_manifest_is_rejected(self) -> None:
+        """! @brief 양쪽 HEX 해시가 일치해도 앱 BIN에 없는 공장 데이터 레코드를 거부합니다."""
+        extra = b":020000040016E4\n:0110000001EE\n"
+        merged = self.hex_content.replace(b":00000001FF", extra + b":00000001FF")
+        self.exported_hex.write_bytes(merged)
+        (self.zephyr_build / "zephyr/zephyr.hex").write_bytes(merged)
+        self.manifest["artifacts"]["hex"] = self.artifact_record(self.exported_hex)
+        self.write_manifest()
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_IMAGE_RANGE"):
+            MODULE.validate_flash_manifest(self.args)
+
+    def test_rejects_malformed_and_out_of_range_hex(self) -> None:
+        """! @brief 주소 범위 초과, 잘못된 체크섬, 누락된 EOF, EOF 뒤 데이터를 거부합니다."""
+        check = MODULE.implementation.artifacts.validate_hex_span
+        for bad in (b":020000040016E4\n:01C00000013E\n:00000001FF\n",
+                    self.hex_content.replace(b"01FE", b"01FF"),
+                    self.hex_content[:-12], self.hex_content + b":0100000001FE\n"):
+            with self.subTest(bad=bad):
+                self.exported_hex.write_bytes(bad)
+                with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_IMAGE_RANGE"):
+                    check(self.exported_hex, 0, 0x16c000)
+
+    def test_sysbuild_boot_cannot_reach_factory_data(self) -> None:
+        """! @brief 일치하는 부트로더 해시가 있어도 주소가 공장 영역이면 중단합니다."""
+        self.configure_sysbuild_fixture()
+        merged = b":0100000002FD\n:020000040016E4\n:0110000001EE\n:00000001FF\n"
+        boot = self.build / "Blink.ino.boot.hex"
+        boot.write_bytes(merged)
+        (self.zephyr_build / "mcuboot/zephyr/zephyr.hex").write_bytes(merged)
+        self.manifest["artifacts"]["boot.hex"] = self.artifact_record(boot)
+        self.write_manifest()
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_IMAGE_RANGE"):
+            MODULE.validate_flash_manifest(self.args)
+
+    def test_changed_profile_or_missing_profile_definition_is_rejected(self) -> None:
+        """! @brief 캐시 생성 후 선택이 바뀌거나 프로필 근거가 없으면 쓰지 않습니다."""
+        self.args.profile = "secure_ble_dfu"
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_CONTEXT"):
+            MODULE.validate_flash_manifest(self.args)
+        self.args.profile = "standard"
+        (self.platform / "variants/nu54dk/profiles/standard/profile.json").unlink()
+        with self.assertRaises(MODULE.AdapterError):
+            MODULE.validate_flash_manifest(self.args)
+
+    def test_missing_layout_is_rejected_before_upload(self) -> None:
+        """! @brief 도메인이 없어도 기존 배치가 확인되지 않으면 쓰기를 거부합니다."""
+        (self.zephyr_build / "zephyr/zephyr.dts").unlink()
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_MEMORY_LAYOUT"):
+            MODULE.validate_flash_manifest(self.args)
+
+    def test_domain_cannot_redirect_to_factory_hex(self) -> None:
+        """! @brief 도메인 이름과 해시가 맞아도 러너가 다른 HEX를 가리키면 거부합니다."""
+        self.configure_sysbuild_fixture()
+        path = self.zephyr_build / "app/zephyr/runners.yaml"
+        path.write_text(path.read_text(encoding="utf-8").replace(
+            "zephyr.signed.hex", "factory_data.hex"), encoding="utf-8")
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_RUNNER_IMAGE"):
+            MODULE.validate_flash_manifest(self.args)
+
+    def test_factory_domain_cannot_be_the_application(self) -> None:
+        """! @brief 도메인 수와 순서를 맞춘 공장 이미지도 일반 앱으로 인정하지 않습니다."""
+        self.configure_sysbuild_fixture()
+        domains = self.zephyr_build / "domains.yaml"
+        (self.zephyr_build / "app").rename(self.zephyr_build / "matter_factory_data")
+        domains.write_text(domains.read_text(encoding="utf-8").replace(
+            "app", "matter_factory_data"), encoding="utf-8")
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_SYSBUILD_DOMAINS"):
+            MODULE.implementation.artifacts.validate_sysbuild_domains(self.zephyr_build)
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_MATTER"):
+            MODULE.validate_flash_manifest(self.args)
+
+    def test_factory_settings_require_a_separate_upload_path(self) -> None:
+        """! @brief 도메인 파일을 제거해도 앱과 보드 정의에 남은 Matter 설정을 거부합니다."""
+        for name, value in ((".config", "CONFIG_CHIP_FACTORY_DATA=y"),
+                            ("zephyr.dts", "factory_data_partition: partition@161000 { };")):
+            with self.subTest(name=name):
+                path = self.zephyr_build / "zephyr" / name
+                path.write_text(value + "\n", encoding="utf-8")
+                with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_MATTER"):
+                    MODULE.validate_flash_manifest(self.args)
+                path.unlink()
+
+    def test_runner_rejects_alternate_file_configuration(self) -> None:
+        """! @brief J-Link에서 명시한 파일보다 먼저 선택될 수 있는 별도 설정을 거부합니다."""
+        path = self.zephyr_build / "zephyr/runners.yaml"
+        with path.open("a", encoding="utf-8") as settings:
+            settings.write("config:\n  file: factory_data.hex\n")
+        with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_UNSAFE_OPTION"):
+            MODULE.validate_runner_configuration(self.zephyr_build, "jlink")
+
+    def test_runner_rejects_image_substitution(self) -> None:
+        """! @brief 러너 옵션으로 일반 업로드의 검증된 파일을 바꾸지 못합니다."""
+        path = self.zephyr_build / "zephyr/runners.yaml"
+        original = path.read_text(encoding="utf-8")
+        for option in ("--file=factory_data.hex", "--hex-file=merged.hex", "--file-type=hex",
+                       "-ffactory.hex", "-t", "--flash-opt=-e=chip", "--tool-opt=-Ochip_erase=chip"):
+            with self.subTest(option=option):
+                path.write_text(original + "    - " + option + "\n", encoding="utf-8")
+                with self.assertRaisesRegex(MODULE.AdapterError, "E_FLASH_UNSAFE_OPTION"):
+                    MODULE.validate_runner_configuration(self.zephyr_build, "pyocd")
 
     def test_rejects_reversed_sysbuild_flash_order(self) -> None:
         """! @brief application을 bootloader보다 먼저 기록하는 sysbuild를 거부합니다. """
@@ -326,6 +470,7 @@ class M8FlashContractTests(unittest.TestCase):
         self.assertEqual(sdk.call_args.args[3]["NUCODE_REQUIRE_JLINK_BACKEND"], "1")
         flash_process.assert_called_once()
         self.assertEqual(flash_process.call_args.kwargs["probe_id"], serial)
+        self.assertEqual(flash_process.call_args.args[0][-2:], ["--hex-file", self.exported_hex])
 
     def test_dk_selection_propagates_exact_serial_to_guarded_runner(self) -> None:
         upload = MODULE.implementation.upload

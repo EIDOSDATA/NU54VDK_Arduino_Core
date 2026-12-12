@@ -1,0 +1,746 @@
+{
+  "schema_version": 1,
+  "milestone": "M42-W04",
+  "source": "m42-matter-layout-windows11.json",
+  "base_revision": "82abcfe1b7b6bc1830f85eca86618e3a71058045",
+  "toolchain_bundle": "5f5ef0cea0",
+  "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "source_files_lf_sha256": {
+    "tools/ci/m42_matter_storage.py": "9910fe423571131193e6b1de8c9da9bb2d34483290a4492d47b11494a8fbfc6e",
+    "tools/nu54-builder/src/nu54_builder_impl/artifacts.py": "8c7009a2bb1aa95d90c36f42af58f331175d549fae347e0402cac8c2c4f1de48",
+    "tools/nu54-builder/src/nu54_builder_impl/upload.py": "d20d4f3966466074ba7732a80d4a298a9d718fc2544a89c59913406eb0ef7aaf"
+  },
+  "source_lf_sha256": "6f780ecc964407225b7e6419be7c29ab42ac6b4d21ef48c0acf7fb5d23da2e46",
+  "scope": "W02·W03 Windows 산출물 대조, 일반 업로드 거부 및 가상 RRAM 변경 범위 검사",
+  "standard": {
+    "manifest_guard": "PASS",
+    "hex_sha256": "3c6bd6b3c6d75fa9b1766922e4202174029446302d30d9a547fc5125ef72beed",
+    "segments": [
+      [
+        0,
+        71604
+      ],
+      [
+        71616,
+        81624
+      ]
+    ],
+    "layout": {
+      "code_partition": "slot0_partition",
+      "flash_origin": 0,
+      "flash_size": 1490944,
+      "flash_end": 1490944
+    },
+    "overlap_with_matter_data": [
+      1445888,
+      1490944
+    ],
+    "board_layout_detection": "NOT_RUN"
+  },
+  "protected_ranges_end_exclusive": {
+    "factory": [
+      1445888,
+      1449984
+    ],
+    "matter_zms": [
+      1449984,
+      1490944
+    ],
+    "littlefs": [
+      1490944,
+      1523712
+    ],
+    "arduino_settings": [
+      1523712,
+      1560576
+    ]
+  },
+  "blocked_model_transitions": [
+    [
+      "ext",
+      "off"
+    ],
+    [
+      "ext",
+      "secure_ble_dfu"
+    ],
+    [
+      "ext",
+      "standard"
+    ],
+    [
+      "ext",
+      "tfm_dfu_ble"
+    ],
+    [
+      "ext",
+      "tfm_dfu_spi_nor"
+    ],
+    [
+      "ext",
+      "tfm_dfu_uart"
+    ],
+    [
+      "ext",
+      "tfm_minimal"
+    ],
+    [
+      "ext",
+      "unknown"
+    ],
+    [
+      "ext",
+      "zip"
+    ],
+    [
+      "off",
+      "ext"
+    ],
+    [
+      "off",
+      "secure_ble_dfu"
+    ],
+    [
+      "off",
+      "standard"
+    ],
+    [
+      "off",
+      "tfm_dfu_ble"
+    ],
+    [
+      "off",
+      "tfm_dfu_spi_nor"
+    ],
+    [
+      "off",
+      "tfm_dfu_uart"
+    ],
+    [
+      "off",
+      "tfm_minimal"
+    ],
+    [
+      "off",
+      "unknown"
+    ],
+    [
+      "off",
+      "zip"
+    ],
+    [
+      "secure_ble_dfu",
+      "ext"
+    ],
+    [
+      "secure_ble_dfu",
+      "off"
+    ],
+    [
+      "secure_ble_dfu",
+      "zip"
+    ],
+    [
+      "standard",
+      "ext"
+    ],
+    [
+      "standard",
+      "off"
+    ],
+    [
+      "standard",
+      "zip"
+    ],
+    [
+      "tfm_dfu_ble",
+      "ext"
+    ],
+    [
+      "tfm_dfu_ble",
+      "off"
+    ],
+    [
+      "tfm_dfu_ble",
+      "zip"
+    ],
+    [
+      "tfm_dfu_spi_nor",
+      "ext"
+    ],
+    [
+      "tfm_dfu_spi_nor",
+      "off"
+    ],
+    [
+      "tfm_dfu_spi_nor",
+      "zip"
+    ],
+    [
+      "tfm_dfu_uart",
+      "ext"
+    ],
+    [
+      "tfm_dfu_uart",
+      "off"
+    ],
+    [
+      "tfm_dfu_uart",
+      "zip"
+    ],
+    [
+      "tfm_minimal",
+      "ext"
+    ],
+    [
+      "tfm_minimal",
+      "off"
+    ],
+    [
+      "tfm_minimal",
+      "zip"
+    ],
+    [
+      "unknown",
+      "ext"
+    ],
+    [
+      "unknown",
+      "off"
+    ],
+    [
+      "unknown",
+      "zip"
+    ],
+    [
+      "zip",
+      "ext"
+    ],
+    [
+      "zip",
+      "off"
+    ],
+    [
+      "zip",
+      "secure_ble_dfu"
+    ],
+    [
+      "zip",
+      "standard"
+    ],
+    [
+      "zip",
+      "tfm_dfu_ble"
+    ],
+    [
+      "zip",
+      "tfm_dfu_spi_nor"
+    ],
+    [
+      "zip",
+      "tfm_dfu_uart"
+    ],
+    [
+      "zip",
+      "tfm_minimal"
+    ],
+    [
+      "zip",
+      "unknown"
+    ]
+  ],
+  "cases": {
+    "toff": {
+      "sample": "template",
+      "mode": "off",
+      "source_domain_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "regular_upload_guard": {
+        "root": "E_FLASH_MATTER",
+        "app": "E_FLASH_MATTER"
+      },
+      "boot_pages_end": 36864,
+      "factory_hex_inside_page": true,
+      "factory_boot_key_migration": "KMU_ENCRYPTED",
+      "settings_reset": "ZMS_CLEAR",
+      "last_fabric_removed_reboot": true,
+      "simulation": {
+        "synthetic_factory_only_unchanged": {
+          "factory": false,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_erase_span": [
+          "rram",
+          53248,
+          622592
+        ],
+        "signed_app_sha256": "752c51c52e7f9d0ec6340a707ddf3d0dd5510b09f3c463a2d8ddbbe7e6b674bc",
+        "app_unchanged": {
+          "factory": true,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_protected_region_sha256": {
+          "factory": {
+            "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+            "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+          },
+          "matter_zms": {
+            "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+            "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+          },
+          "littlefs": {
+            "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+            "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+          },
+          "arduino_settings": {
+            "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+            "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+          }
+        },
+        "synthetic_reset_unchanged": {
+          "factory": true,
+          "matter_zms": false,
+          "littlefs": true,
+          "arduino_settings": true
+        }
+      },
+      "dfu": {
+        "slot": [
+          "rram",
+          745472,
+          1441792
+        ],
+        "payload_limit": [
+          "rram",
+          749568,
+          1429504
+        ],
+        "ota_device_test": "NOT_RUN",
+        "receiver_base_instruction": 144162,
+        "receiver_base": 745472,
+        "blocked": "저장 장치 또는 시작 주소 불일치",
+        "decision": "BLOCK_WRONG_OFFSET"
+      }
+    },
+    "loff": {
+      "sample": "light_bulb",
+      "mode": "off",
+      "source_domain_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "light_bulb"
+      ],
+      "regular_upload_guard": {
+        "root": "E_FLASH_MATTER",
+        "app": "E_FLASH_MATTER"
+      },
+      "boot_pages_end": 36864,
+      "factory_hex_inside_page": true,
+      "factory_boot_key_migration": "KMU_ENCRYPTED",
+      "settings_reset": "ZMS_CLEAR",
+      "last_fabric_removed_reboot": true,
+      "simulation": {
+        "synthetic_factory_only_unchanged": {
+          "factory": false,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_erase_span": [
+          "rram",
+          53248,
+          692224
+        ],
+        "signed_app_sha256": "349a10ec41a1132bf4d72e3781d22dfb4052013d48a9d34ddac84bc5e8c6f622",
+        "app_unchanged": {
+          "factory": true,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_protected_region_sha256": {
+          "factory": {
+            "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+            "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+          },
+          "matter_zms": {
+            "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+            "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+          },
+          "littlefs": {
+            "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+            "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+          },
+          "arduino_settings": {
+            "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+            "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+          }
+        },
+        "synthetic_reset_unchanged": {
+          "factory": true,
+          "matter_zms": false,
+          "littlefs": true,
+          "arduino_settings": true
+        }
+      },
+      "dfu": {
+        "slot": [
+          "rram",
+          745472,
+          1441792
+        ],
+        "payload_limit": [
+          "rram",
+          749568,
+          1429504
+        ],
+        "ota_device_test": "NOT_RUN",
+        "receiver_base_instruction": 170722,
+        "receiver_base": 745472,
+        "blocked": "저장 장치 또는 시작 주소 불일치",
+        "decision": "BLOCK_WRONG_OFFSET"
+      }
+    },
+    "tzip": {
+      "sample": "template",
+      "mode": "zip",
+      "source_domain_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "regular_upload_guard": {
+        "root": "E_FLASH_MATTER",
+        "app": "E_FLASH_MATTER"
+      },
+      "boot_pages_end": 45056,
+      "factory_hex_inside_page": true,
+      "factory_boot_key_migration": "KMU_ENCRYPTED",
+      "settings_reset": "ZMS_CLEAR",
+      "last_fabric_removed_reboot": true,
+      "simulation": {
+        "synthetic_factory_only_unchanged": {
+          "factory": false,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_erase_span": [
+          "rram",
+          53248,
+          622592
+        ],
+        "signed_app_sha256": "1a6231567567b6d7eba98b66a106e0a5ed51b82dd8ed51b415d9740488543950",
+        "app_unchanged": {
+          "factory": true,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_protected_region_sha256": {
+          "factory": {
+            "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+            "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+          },
+          "matter_zms": {
+            "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+            "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+          },
+          "littlefs": {
+            "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+            "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+          },
+          "arduino_settings": {
+            "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+            "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+          }
+        },
+        "synthetic_reset_unchanged": {
+          "factory": true,
+          "matter_zms": false,
+          "littlefs": true,
+          "arduino_settings": true
+        }
+      },
+      "dfu": {
+        "slot": [
+          "rram",
+          937984,
+          1445888
+        ],
+        "payload_limit": [
+          "rram",
+          937984,
+          1441792
+        ],
+        "ota_device_test": "NOT_RUN",
+        "receiver_base_instruction": 144162,
+        "receiver_base": 937984,
+        "model_erase_span": [
+          "rram",
+          937984,
+          1286144
+        ],
+        "decision": "HOLD_RECOVERY"
+      }
+    },
+    "lzip": {
+      "sample": "light_bulb",
+      "mode": "zip",
+      "source_domain_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "light_bulb"
+      ],
+      "regular_upload_guard": {
+        "root": "E_FLASH_MATTER",
+        "app": "E_FLASH_MATTER"
+      },
+      "boot_pages_end": 45056,
+      "factory_hex_inside_page": true,
+      "factory_boot_key_migration": "KMU_ENCRYPTED",
+      "settings_reset": "ZMS_CLEAR",
+      "last_fabric_removed_reboot": true,
+      "simulation": {
+        "synthetic_factory_only_unchanged": {
+          "factory": false,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_erase_span": [
+          "rram",
+          53248,
+          692224
+        ],
+        "signed_app_sha256": "b5f9b74dd18bf12db63ba2ad9d57ae96d66d0c7c15ca8dc07c4029f06e92230d",
+        "app_unchanged": {
+          "factory": true,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_protected_region_sha256": {
+          "factory": {
+            "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+            "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+          },
+          "matter_zms": {
+            "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+            "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+          },
+          "littlefs": {
+            "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+            "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+          },
+          "arduino_settings": {
+            "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+            "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+          }
+        },
+        "synthetic_reset_unchanged": {
+          "factory": true,
+          "matter_zms": false,
+          "littlefs": true,
+          "arduino_settings": true
+        }
+      },
+      "dfu": {
+        "slot": [
+          "rram",
+          937984,
+          1445888
+        ],
+        "payload_limit": [
+          "rram",
+          937984,
+          1441792
+        ],
+        "ota_device_test": "NOT_RUN",
+        "receiver_base_instruction": 170722,
+        "receiver_base": 937984,
+        "model_erase_span": [
+          "rram",
+          937984,
+          1323008
+        ],
+        "decision": "HOLD_RECOVERY"
+      }
+    },
+    "text": {
+      "sample": "template",
+      "mode": "ext",
+      "source_domain_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "regular_upload_guard": {
+        "root": "E_FLASH_MATTER",
+        "app": "E_FLASH_MATTER"
+      },
+      "boot_pages_end": 45056,
+      "factory_hex_inside_page": true,
+      "factory_boot_key_migration": "KMU_ENCRYPTED",
+      "settings_reset": "ZMS_CLEAR",
+      "last_fabric_removed_reboot": true,
+      "simulation": {
+        "synthetic_factory_only_unchanged": {
+          "factory": false,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_erase_span": [
+          "rram",
+          53248,
+          630784
+        ],
+        "signed_app_sha256": "60926b855351043160589426e2e294d833281aad518995facf7922dc10c00241",
+        "app_unchanged": {
+          "factory": true,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_protected_region_sha256": {
+          "factory": {
+            "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+            "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+          },
+          "matter_zms": {
+            "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+            "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+          },
+          "littlefs": {
+            "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+            "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+          },
+          "arduino_settings": {
+            "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+            "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+          }
+        },
+        "synthetic_reset_unchanged": {
+          "factory": true,
+          "matter_zms": false,
+          "littlefs": true,
+          "arduino_settings": true
+        }
+      },
+      "dfu": {
+        "slot": [
+          "mx25r64",
+          0,
+          1392640
+        ],
+        "payload_limit": [
+          "mx25r64",
+          0,
+          1368064
+        ],
+        "ota_device_test": "NOT_RUN",
+        "model_erase_span": [
+          "mx25r64",
+          0,
+          577536
+        ],
+        "decision": "HOLD_EXTERNAL_GEOMETRY"
+      }
+    },
+    "lext": {
+      "sample": "light_bulb",
+      "mode": "ext",
+      "source_domain_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "light_bulb"
+      ],
+      "regular_upload_guard": {
+        "root": "E_FLASH_MATTER",
+        "app": "E_FLASH_MATTER"
+      },
+      "boot_pages_end": 45056,
+      "factory_hex_inside_page": true,
+      "factory_boot_key_migration": "KMU_ENCRYPTED",
+      "settings_reset": "ZMS_CLEAR",
+      "last_fabric_removed_reboot": true,
+      "simulation": {
+        "synthetic_factory_only_unchanged": {
+          "factory": false,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_erase_span": [
+          "rram",
+          53248,
+          700416
+        ],
+        "signed_app_sha256": "ae3b193c4657b65f55406ea053fbea30dd1364c29cad98b1a58983c0fb46715c",
+        "app_unchanged": {
+          "factory": true,
+          "matter_zms": true,
+          "littlefs": true,
+          "arduino_settings": true
+        },
+        "app_protected_region_sha256": {
+          "factory": {
+            "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+            "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+          },
+          "matter_zms": {
+            "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+            "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+          },
+          "littlefs": {
+            "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+            "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+          },
+          "arduino_settings": {
+            "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+            "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+          }
+        },
+        "synthetic_reset_unchanged": {
+          "factory": true,
+          "matter_zms": false,
+          "littlefs": true,
+          "arduino_settings": true
+        }
+      },
+      "dfu": {
+        "slot": [
+          "mx25r64",
+          0,
+          1392640
+        ],
+        "payload_limit": [
+          "mx25r64",
+          0,
+          1368064
+        ],
+        "ota_device_test": "NOT_RUN",
+        "model_erase_span": [
+          "mx25r64",
+          0,
+          647168
+        ],
+        "decision": "HOLD_EXTERNAL_GEOMETRY"
+      }
+    }
+  },
+  "result": "PASS_HOST_ONLY",
+  "production_matter_upload": "DISABLED",
+  "first_boot_and_kmu": "NOT_RUN",
+  "device_flash_and_readback": "NOT_RUN",
+  "ota_install": "NOT_RUN",
+  "power_loss_and_recovery": "NOT_RUN"
+}

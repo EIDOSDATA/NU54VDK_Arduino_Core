@@ -133,7 +133,13 @@ def validate_runner_configuration(zephyr_build: Path, runner: str) -> Path:
         raise AdapterError(
             f"[NU54:E_RUNNER_UNAVAILABLE] 선택 runner가 build에 없습니다: {runner}; available: {names}"
         )
-    runner_arguments = document.get("args", {}).get(runner, [])
+    config = document.get("config", {})
+    if not isinstance(config, dict) or config.get("file") is not None:
+        raise AdapterError("[NU54:E_FLASH_UNSAFE_OPTION] 별도 파일을 지정한 러너 설정을 거부합니다.")
+    arguments = document.get("args", {})
+    if not isinstance(arguments, dict):
+        raise AdapterError("[NU54:E_RUNNER_UNAVAILABLE] 러너 인자 목록이 잘못되었습니다.")
+    runner_arguments = arguments.get(runner, [])
     if not isinstance(runner_arguments, list):
         raise AdapterError(f"[NU54:E_RUNNER_UNAVAILABLE] {runner} runner argument 형식이 잘못되었습니다.")
     normalized_arguments = [str(value).casefold() for value in runner_arguments]
@@ -142,12 +148,17 @@ def validate_runner_configuration(zephyr_build: Path, runner: str) -> Path:
         for value in normalized_arguments
         if value in {"--erase", "--recover", "-e"}
         or value.startswith(("--erase=", "--recover="))
+        or value.startswith(("-f", "-t"))
+        or value.split("=", 1)[0] in {
+            "--file", "--file-type", "--hex-file", "--elf-file", "--bin-file", "--mot-file",
+            "--flash-opt", "--tool-opt",
+        }
         or "mass-erase" in value
         or "chip-erase" in value
     ]
     if unsafe_runner_arguments:
         raise AdapterError(
-            "[NU54:E_FLASH_UNSAFE_OPTION] runners.yaml에 destructive option이 있습니다: "
+            "[NU54:E_FLASH_UNSAFE_OPTION] runners.yaml에 지우기 또는 파일 변경 옵션이 있습니다. "
             + ", ".join(unsafe_runner_arguments)
         )
     if runner == "pyocd" and "--target=nrf54l" not in runner_arguments:
@@ -626,9 +637,10 @@ def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[s
         swd_frequency=args.swd_frequency,
         connect_mode=args.connect_mode,
     )
-    if args.board == TFM_BOARD:
-        # /ns app의 기본 ELF·BIN 대신 검증된 Secure+Non-secure HEX만 전달합니다.
-        command += ["--hex-file", inputs["hex"]]
+    if args.board == TFM_BOARD or inputs["manifest"].get("sysbuild") is False:
+        ## @brief 단일 이미지 업로드는 검증된 HEX를 명시해 러너의 기본 파일 선택을 피합니다.
+        option = "--file" if args.runner == "jlink" else "--hex-file"
+        command += [option, inputs["hex"]]
     target_environment = dict(environment, NUCODE_SELECTED_PROBE_SHA256=probe_id_sha256(probe_id))
     with probe_lock(probe_id):
         if recheck:

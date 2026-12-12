@@ -4,6 +4,79 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m42-storage-guard",
+      "date": "2026-12-13",
+      "reviewed_parent": "82abcfe1b7b6bc1830f85eca86618e3a71058045",
+      "scope": "M42-W04 일반 업로드의 도메인 및 이미지 검사, W03 여섯 구성의 가상 RRAM 전후 비교, 내장 비압축 OTA 시작 주소 불일치와 W05 인계를 기록했다.",
+      "checks": {
+        "including_board_submodule": {
+          "markdown_files": 608,
+          "local_references": 6906,
+          "heading_or_anchor_references": 336
+        },
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "intentional_replacement_characters": "v0.5.0 문제 해결 문서와 완료 TODO의 문자 깨짐 예시를 보존했다.",
+        "device_tests": "NOT_RUN",
+        "passed_commands": [
+          "tools/ci/run_m12_gate.py docs",
+          "tools/ci/run_m12_gate.py inventory",
+          "tools/ci/run_m12_gate.py contract",
+          "tools/examples/sync_example_guidance.py --check",
+          "tools/coverage/m17_coverage.py render --check",
+          "tools/bluetooth/m31_contract.py --check",
+          "tools/bluetooth/m32_contract.py --check"
+        ]
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/06_Matter_지원_사전조사.md",
+          "sha256_utf8_lf": "22f60c92fc249b9fa4d17d358600f188ed10d95ce9732302e048d9704189ead2",
+          "bytes_utf8_lf": 20333
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "a55b6b8425cc8ca38f73e7426e230ef69bdcda53ecac5bce5b5c591178bfb4c9",
+          "bytes_utf8_lf": 23050
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/17_M42_Matter_메모리_실측.md",
+          "sha256_utf8_lf": "bb3aa81e27834bb9d190a13e4f3f3b15f1a93cfe82a5808c11d99808fb53efa8",
+          "bytes_utf8_lf": 10778
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/18_M42_Matter_사용자_데이터_보호.md",
+          "sha256_utf8_lf": "ff034a5dca56191f8ab0ba34eba57ae88a2d873b9b607df90a3af3225ef2615a",
+          "bytes_utf8_lf": 11324
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m42-matter-storage-windows11.json",
+          "sha256_utf8_lf": "e479d5aaf47b98feffcc9b0ec66866cd10f5069eff19205ee3e5558d1a001284",
+          "bytes_utf8_lf": 19335
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "aba973e1a7486acf0af93e3a7bfaf39a16ffed701a69d71d6701fa7eeeff495d",
+          "bytes_utf8_lf": 69911
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "1d7ba60f8093c09cbe2306b5e4012da5554c052260831f4aa24f1151363c2e3d",
+          "bytes_utf8_lf": 9775
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "ec5d011e00929c25d645222cc192b3d946095abeafe1f5e70093e55b268f5977",
+          "bytes_utf8_lf": 12677
+        },
+        {
+          "path": "00_Docs/TODO_v0.10.0.md",
+          "sha256_utf8_lf": "8b2258a973f5cdd61041f35fad9e4c8326713545f99c11e708d237c203f6ec5f",
+          "bytes_utf8_lf": 12022
+        }
+      ]
+    },
+    {
       "id": "m42-memory-layout",
       "date": "2026-12-13",
       "reviewed_parent": "2f5412ce5b58996687923158cd215c5529d0dd7f",

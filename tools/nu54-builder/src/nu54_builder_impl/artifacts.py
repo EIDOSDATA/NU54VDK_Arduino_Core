@@ -32,6 +32,7 @@ from .common import (
     path_key,
     run_checked,
 )
+from .configuration import load_configuration_profile
 from .paths import adapter_paths, paths_from_context
 
 
@@ -664,7 +665,10 @@ def validate_sysbuild_domains(zephyr_build: Path, *, tfm: bool = False) -> tuple
     expected_order = [default_domain] if tfm else ["mcuboot", default_domain]
     if (
         not isinstance(default_domain, str)
-        or default_domain == "mcuboot"
+        or default_domain in {"mcuboot", "matter_factory_data", ".", ".."}
+        or not default_domain
+        or "/" in default_domain
+        or "\\" in default_domain
         or not isinstance(domains, list)
         or len(domains) != len(expected_order)
         or flash_order != expected_order
@@ -754,6 +758,81 @@ def validate_tfm_image(output: Path, memory_layout: dict[str, int | str]) -> Non
         raise AdapterError("[NU54:E_TFM_HEX] TF-M HEX를 읽거나 병합하지 못했습니다.") from error
 
 
+def reject_matter_flash(build: Path, *, sysbuild: bool) -> None:
+    """! @brief 일반 업로드에 남은 sysbuild 순서와 Matter 공장 데이터 쓰기 경로를 거부합니다."""
+    if not sysbuild and (build / "domains.yaml").exists():
+        raise AdapterError("[NU54:E_FLASH_SYSBUILD_DOMAINS] 일반 빌드에 예상하지 않은 domains.yaml이 있습니다.")
+    output = build / "zephyr"
+    config = output / ".config"
+    dts = output / "zephyr.dts"
+    try:
+        present = (build / "matter_factory_data").exists()
+        if config.is_file():
+            settings = set(config.read_text(encoding="utf-8").splitlines())
+            present |= bool(settings & {"SB_CONFIG_MATTER_FACTORY_DATA_GENERATE=y", "CONFIG_CHIP_FACTORY_DATA=y"})
+        if dts.is_file():
+            present |= bool(re.search(r"\bfactory_data_partition\s*:", dts.read_text(encoding="utf-8")))
+    except (OSError, UnicodeError) as error:
+        raise AdapterError("[NU54:E_FLASH_MATTER] 업로드 대상의 공장 데이터 설정을 읽지 못했습니다.") from error
+    if present:
+        raise AdapterError("[NU54:E_FLASH_MATTER] 일반 업로드로 Matter 공장 데이터를 기록할 수 없습니다.")
+
+
+def validate_hex_span(path: Path, start: int, end: int, *, binary: Path | None = None) -> None:
+    """! @brief Intel HEX의 모든 데이터 주소와 선택한 앱 BIN의 대응 바이트를 대조합니다.
+    @details 일반 설치본의 초기 Python에는 IntelHex가 없어 표준 라이브러리로 주소 레코드를 처리합니다.
+    """
+    try:
+        raw = binary.read_bytes() if binary is not None else None
+        base = 0
+        low, high = end, start
+        finished = False
+        for line in path.read_bytes().splitlines():
+            if finished or not line.startswith(b":"):
+                raise ValueError
+            record = bytes.fromhex(line[1:].decode("ascii"))
+            if len(record) < 5 or len(record) != record[0] + 5 or sum(record) & 0xff:
+                raise ValueError
+            offset = int.from_bytes(record[1:3], "big")
+            kind, payload = record[3], record[4:-1]
+            if kind == 0:
+                address = base + offset
+                limit = address + len(payload)
+                if not (start <= address < limit <= end) or offset + len(payload) > 0x10000:
+                    raise ValueError
+                if raw is not None and raw[address - start:limit - start] != payload:
+                    raise ValueError
+                low, high = min(low, address), max(high, limit)
+            elif offset:
+                raise ValueError
+            elif kind in (2, 4) and len(payload) == 2:
+                base = int.from_bytes(payload, "big") << (4 if kind == 2 else 16)
+            elif kind in (3, 5) and len(payload) == 4:
+                continue
+            elif kind == 1 and not payload:
+                finished = True
+            else:
+                raise ValueError
+        if not finished or low != start or (raw is not None and high - start != len(raw)):
+            raise ValueError
+    except (OSError, ValueError) as error:
+        raise AdapterError("[NU54:E_FLASH_IMAGE_RANGE] HEX의 주소, 형식 또는 앱 BIN과의 대조에 실패했습니다.") from error
+
+
+def validate_domain_hex(image: Path) -> None:
+    """! @brief 부트로더와 앱을 함께 올릴 때 각 도메인이 검증한 HEX를 지정하는지 확인합니다."""
+    import yaml
+
+    try:
+        data = yaml.safe_load((image.parent / "runners.yaml").read_text(encoding="utf-8"))
+        name = data["config"]["hex_file"]
+        if isinstance(name, str) and name and path_key(image.parent / name) == path_key(image):
+            return
+    except (OSError, UnicodeError, KeyError, TypeError, yaml.YAMLError) as error:
+        raise AdapterError("[NU54:E_FLASH_RUNNER_IMAGE] 도메인의 HEX 경로를 확인하지 못했습니다.") from error
+    raise AdapterError("[NU54:E_FLASH_RUNNER_IMAGE] 러너가 선택한 파일과 검증된 도메인 HEX가 다릅니다.")
+
+
 ## @brief M8 upload가 사용할 manifest와 native Zephyr artifact를 검증합니다.
 def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
     build_path = canonical_path(args.build_path)
@@ -838,8 +917,19 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
         raise AdapterError("[NU54:E_FLASH_CONTEXT] Zephyr build directory가 cache context와 다릅니다.")
     if not (zephyr_build / "CMakeCache.txt").is_file() or not (zephyr_build / "build.ninja").is_file():
         raise AdapterError(f"[NU54:E_FLASH_CONTEXT] 유효한 Zephyr build directory가 아닙니다: {zephyr_build}")
+    reject_matter_flash(zephyr_build, sysbuild=sysbuild)
     runner_builds = [zephyr_build]
-    profile = input_manifest.get("target", {}).get("profile")
+    target = input_manifest.get("target")
+    if not isinstance(target, dict) or not isinstance(target.get("profile"), str) or not target["profile"]:
+        raise AdapterError("[NU54:E_FLASH_CONTEXT] 빌드 프로필을 확인하지 못했습니다.")
+    profile = target["profile"]
+    if (target.get("board") != args.board or target.get("sysbuild") is not sysbuild
+            or context.get("profile") != profile or getattr(args, "profile", profile) != profile):
+        raise AdapterError("[NU54:E_FLASH_CONTEXT] 빌드와 업로드의 보드 또는 프로필이 다릅니다.")
+    installed = load_configuration_profile(canonical_path(args.platform_root), profile,
+                                           fqbn=args.fqbn, zephyr_board=args.board)
+    if installed["sysbuild"] is not sysbuild:
+        raise AdapterError("[NU54:E_FLASH_SYSBUILD] 설치된 프로필과 sysbuild 설정이 다릅니다.")
     flash_build = zephyr_build
     if args.board == TFM_BOARD and profile in SIGNED_UPDATE_PROFILES:
         from .signed_update import validate_install
@@ -886,10 +976,15 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
                 "[NU54:E_FLASH_ARTIFACT_HASH] native boot HEX와 export artifact가 다릅니다."
             )
         native_hex = application_build / "zephyr" / "zephyr.signed.hex"
+        validate_domain_hex(native_boot)
+        validate_domain_hex(native_hex)
         native_elf = application_build / "zephyr" / "zephyr.elf"
     else:
         native_hex = zephyr_build / "zephyr" / "zephyr.hex"
         native_elf = zephyr_build / "zephyr" / "zephyr.elf"
+    if sysbuild:
+        for domain in runner_builds:
+            reject_matter_flash(domain, sysbuild=False)
     for extension, native, exported_hash in (
         ("hex", native_hex, hex_hash),
         ("elf", native_elf, elf_hash),
@@ -900,6 +995,14 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
             raise AdapterError(
                 f"[NU54:E_FLASH_ARTIFACT_HASH] native {extension}와 export artifact가 다릅니다."
             )
+    if not sysbuild:
+        layout = validate_linked_code_partition(zephyr_build / "zephyr", loaderless=True)
+        binary, _ = validate_manifest_artifact(manifest, "bin", build_path)
+        validate_hex_span(exported_hex, 0, int(layout["flash_end"]), binary=binary)
+    elif args.board != TFM_BOARD:
+        ## @brief 기존 secure_ble_dfu의 MCUboot와 서명 앱만 허용하고 보조 슬롯에 쓰지 않습니다.
+        validate_hex_span(native_boot, 0, 0xf800)
+        validate_hex_span(native_hex, 0x10000, 0xc2000)
     return {
         "manifest": manifest,
         "manifest_path": manifest_path,

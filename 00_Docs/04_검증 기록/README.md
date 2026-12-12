@@ -8,6 +8,8 @@
 
 [W03 · 메모리와 핀 검증](<../02_빌드 설계/17_M42_Matter_메모리_실측.md>)과 [산출물별 해시 및 여유](evidence/m42-matter-layout-windows11.json)에 두 샘플과 세 배치의 결과를 남겼다. 첫 조명 링크 실패, NFC 출력 제외, 외장 슬롯 경고를 포함한다. 보드 업로드는 수행하지 않았다.
 
+[W04 · 사용자 데이터 보호](<../02_빌드 설계/18_M42_Matter_사용자_데이터_보호.md>)와 [영역별 전후 비교](evidence/m42-matter-storage-windows11.json)에서 앱 단독 기록을 모의 시험했다. 여섯 빌드에서 일반 업로드를 거부했으며, 내장 비압축 OTA 수신 주소와 부트로더의 불일치를 확인했다. 장치에 쓰지 않았다.
+
 ## 0.9.0 정식 공개
 
 [Windows 11 공개 설치·갱신](evidence/m41-v090-public-install-windows11.json)에서 신규, 0.8.0, 0.8.1, RC3의 네 경로를 확인했다. 네 설치본의 Standard Blink HEX와 두 디버거의 한글 오류 바이트가 각각 기존 기록과 일치했다. [지원 종료한 코어 Release와 보존한 파일](evidence/m41-v090-support.json)
