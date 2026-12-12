@@ -4,7 +4,9 @@
 
 `main`의 푸시는 [M12 소프트웨어 검사](../../.github/workflows/m12-software-gates.yml)에서 변경 범위에 맞춰 검사한다. 정식 인덱스의 버전·크기·해시는 `python -B tools/ci/run_m12_gate.py package`로 확인한다.
 
-[0.9.0 후보 설치 워크플로](../../.github/workflows/v090-final-install.yml)는 `Dev-0.9.0`에서 수동 실행하거나 지정한 파일을 바꿔 푸시할 때 실행된다. 대상은 두 설치 워크플로, `m41-v090-final-package.json`, `host_native_package.py`, `host_native_package_consumer.py`다. [배포 자산·설치 결과](../05_릴리스/v0.9.0/README.md)를 먼저 확인한다.
+`Dev-0.10.0` 푸시는 M12 소프트웨어 검사의 자동 실행 대상에 없다. 이 워크플로는 `main`과 `0.5.0-RC2` 푸시, PR 또는 수동 실행에 반응한다. 현행 [재현 빌드](../../.github/workflows/m12-reproducible-build.yml)는 [NCS 3.4.2](../../tools/ci/ncs-3.4.2.lock.json)를 사용한다.
+
+[0.9.0 후보 설치 워크플로](../../.github/workflows/v090-final-install.yml)는 당시 `Dev-0.9.0` 경로 필터와 수동 실행을 사용했다. 해당 브랜치는 삭제됐다. [기존 배포 결과](../05_릴리스/v0.9.0/README.md)와 이후 개발판의 설치 검증을 구분한다.
 
 문서 변경 후에는 저장소 루트에서 `python -B tools/ci/run_m12_gate.py docs`와 `git diff --check`를 실행한다. 문서 경로 검사에는 제목 앵커가 포함되지 않으므로 바뀐 제목을 참조하는 링크도 점검한다. 푸시한 커밋의 실행 내역이 비어 있으면 CI 미실행으로 기록한다.
 
@@ -94,7 +96,7 @@ python tools/ci/run_m12_gate.py examples --arduino-cli <exact-path>
 
 ### 2.1 Linux / pinned Nordic container
 
-1. `ncs-3.4.0.lock.json`과 workflow pin을 검증한다.
+1. 현행 빌드는 `ncs-3.4.2.lock.json`과 워크플로의 컨테이너 해시를 대조한다.
 2. exact west workspace를 준비하고 cache key를 lock에서 계산한다.
 3. `run_zephyr_build.py --group <버전>`으로 아래 build-only suite를 다섯 job에서 동시에 실행한다.
 4. `v0.2.0` job에서만 `run_m17_feasibility.py`와 `run_m14_qemu.py`를 실행한다.
@@ -219,11 +221,9 @@ NCS `v3.4.0`에 고정한다. upstream 최신 branch를 CI에서 암묵적으로
 
 ## 4. Exact dependency lock
 
-단일 원본은
-[`ncs-3.4.0.lock.json`](../../tools/ci/ncs-3.4.0.lock.json)과
-[`m17-external-libraries.lock.json`](../../tools/ci/m17-external-libraries.lock.json)이다.
+현행 입력은 [NCS 3.4.2와 OS별 툴체인](../../tools/ci/ncs-3.4.2.lock.json), [외부 라이브러리](../../tools/ci/m17-external-libraries.lock.json)에서 확인한다. 아래는 M17 데이터셋 등의 과거 결과를 재현할 때 참조하는 [당시 SDK 고정값](../../tools/ci/ncs-3.4.0.lock.json)이다.
 
-| 항목 | 현재 고정 값 |
+| 항목 | 과거 3.4.0 기준값 |
 | --- | --- |
 | NCS | tag `v3.4.0`, revision `99553055607b2e9885fbc80ccd11fa9da81c2df0` |
 | Zephyr | `4.4.0`, revision `bf801e4e3d19e1ffa76164346480cb7734dd2800` |

@@ -4,11 +4,15 @@
 
 ## 다음 개발 작업
 
-현재 개발 브랜치는 `Dev-0.10.0`입니다. 2026-12-13에 [main의 5be29b8a](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/5be29b8ad8d5d42e1f56321786c10fc4ff478557)에서 분기해 [v0.10.0 실행 계획](TODO_v0.10.0.md)의 M42에 착수했습니다. [Matter 사전 조사](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [개발 환경과 검사](../CONTRIBUTING.md) · [M41 완료 기록](TODO_v0.9.0.md#m39부터-정식-공개까지)
+| 확인할 항목 | 현재 기준 |
+| --- | --- |
+| 작업 브랜치 | `Dev-0.10.0` · [분기점 5be29b8a](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/5be29b8ad8d5d42e1f56321786c10fc4ff478557) · [개발 환경과 검사](../CONTRIBUTING.md) |
+| 목표 | Nordic nRF54L15 DK를 BLE로 등록하고 Thread에서 조명을 제어한다. [0.10.0 실행 계획](TODO_v0.10.0.md) |
+| 완료한 조사 | [W01 · 원본 SDK와 파티션](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [W02 · NCS 3.4.2 고정과 BoardInfo ELF](<04_검증 기록/evidence/m42-ncs342-only-windows11.json>) |
+| 다음 작업 | **M42-W03** · Arduino용 보드 정의로 최소 앱과 조명 예제의 메모리 배치와 핀을 비교한다. [작업 순서](TODO_v0.10.0.md#메모리-실측-순서) |
+| 향후 방향 | [0.11.0부터 1.0.0까지의 제안과 채택 조건](ROADMAP_TO_1.0.md) |
 
-**이어서 할 일은 M42-W03입니다.** Arduino용 보드 정의에서 Matter 최소 앱과 `light_bulb`를 빌드해 플래시 슬롯, RAM, 외장 메모리와 PWM 핀을 대조합니다. Nordic 기본 파티션은 기존 LittleFS·Settings와 겹칩니다. 보존·복구 방안을 정하기 전에 이 배치로 업로드하지 않습니다. [W01 조사 결과](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)
-
-**W02에서 SDK 선택 문제를 수정했습니다.** 새 빌드는 NCS 3.4.2만 사용합니다. [Windows 11 검증 기록](<04_검증 기록/evidence/m42-ncs342-only-windows11.json>)의 `0.10.0-rc.1`은 격리된 로컬 시험판입니다. 기존 SDK를 재사용하고 설치본의 `BoardInfo`를 컴파일해 ELF를 검사했습니다. 보드 업로드와 시리얼 출력 확인은 하지 않았습니다. [0.11.0~1.0.0 제안](ROADMAP_TO_1.0.md)은 다음 제품선을 정할 때 검토합니다.
+**업로드 전 주의** — [W01의 Nordic 기본 배치](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)는 기존 LittleFS·Settings와 겹친다. W03은 빌드와 산출물 비교 단계다. W04에서 보존·복구 방안을 결정한다. W02의 `0.10.0-rc.1`은 격리 시험 입력이다. 공개 인덱스는 0.9.0을 유지한다.
 
 ### 0.9.0 공개본을 확인할 때
 

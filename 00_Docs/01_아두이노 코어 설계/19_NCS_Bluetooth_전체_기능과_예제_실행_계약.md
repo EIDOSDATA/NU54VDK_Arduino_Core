@@ -2,7 +2,7 @@
 
 | 항목 | 계약 |
 | --- | --- |
-| 목표 | 고정 NCS `v3.4.0`에서 nRF54L15에 적용 가능한 Bluetooth 기능·예제를 NU54VDK Arduino 환경에서 사용할 수 있게 한다 |
+| 당시 검증 기준 | M31~M33의 NCS `v3.4.0` Bluetooth 기능·예제 검증. 현행 개발은 [NCS 3.4.2](../../tools/ci/ncs-3.4.2.lock.json)를 사용한다. |
 | 대상 | stable/source `v0.5.0`의 M31 Windows 릴리스와 `v0.6.0` 계획의 M32·M33, M34~M45 인계 의존성 |
 | M33-W06 수락 당시 | **M31 8/8 완료, M32 12/12 완료, M33 수락 6/8·기술 5/8**. M33-W01~W05 기술 완료와 W06 수락 예외를 구분 |
 | 장비 입력 | M31~M33의 3보드 역할 시험. v0.7.0 SDK 회귀의 장비와 역할은 [SDK-W04](../TODO_v0.7.0.md#sdk-w04-fixture)에서 확인 |
@@ -557,9 +557,7 @@ mass erase/recover, 전체 flash 초기화, 임의 GPIO, 전원 차단은 자동
 
 ## 12. M34~M45로 넘길 산출물
 
-다음 표는 M31~M33에서 넘긴 입력이다. v0.7.0 SDK 전환과 v0.8.0 M34~M37을 마쳤다. M38~M41은 0.8.1 이후의 v0.9.0 무선·네트워크 계획, M42~M45는 후속 v0.10.0 Matter에 배정했다. [M34~M37 결과](../TODO_v0.8.0.md) · [M38~M41 실행 계획](../TODO_v0.9.0.md)
-다음 표의 입력을 각 착수 계약에서 받아 무선 기능과 보안·저장·network의
-누락을 막는다. M31~M33에서 필요한 최소 기능을 전부 미래 마일스톤으로 미루는 의미는 아니다.
+다음 표는 M31~M33에서 넘긴 기술 요구사항이다. [M34~M37 보안·업데이트](../TODO_v0.8.0.md)와 [M38~M41 무선·네트워크](../TODO_v0.9.0.md)는 공개를 마쳤다. [M42~M45](../TODO_v0.10.0.md)에서 BLE 등록과 Thread 제어를 결합한다. M40의 망 가입과 UDP 시험만으로 Matter 등록이나 접근 권한을 판정하지 않는다.
 
 | 후속 | M31~M33에서 넘길 구체적 입력 |
 | --- | --- |
@@ -571,7 +569,7 @@ mass erase/recover, 전체 flash 초기화, 임의 GPIO, 전원 차단은 자동
 | M39 802.15.4·ESB 제품화 | M32 단독 TX/RX·선택 공존 증거, 확대 PHY/channel/topology·예제·negative 목록 |
 | M40 OpenThread | 최소 802.15.4 및 BLE 공존 예산, join/UDP/persistence/recovery·commissioning 연결 요구 |
 | M41 Radio/Network 공개 | profile 전환·설치·예제 parity, network/공존 적용 조합과 Host matrix |
-| M42 Matter provisioning | BLE commissioning transport·보안, Thread 선택 시 M40 근거, partition/factory-data/credential 예산 |
+| M42 Matter 등록 준비 | BLE 등록과 보안, M40의 Thread 가입·복구 근거, 파티션·공장 데이터·기기 자격 증명의 저장 공간 |
 | M43 Matter template·Arduino UX | wrapper/direct/template 경계, NCS 예제 metadata·license·자동 실행·계정 입력 방식 재사용 |
 | M44 Matter runtime HIL | controller·fabric/network·reset persistence와 BLE 공존의 실제 peer·장비 matrix |
 | M45 Matter 공개 | Bluetooth 기능을 포함한 실제 지원 profile·미실행 interoperability·qualification/certification 경계 |

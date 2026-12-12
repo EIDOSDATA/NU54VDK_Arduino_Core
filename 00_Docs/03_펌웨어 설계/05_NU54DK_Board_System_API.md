@@ -73,7 +73,7 @@ NU54DK.boardModel();
 | `boardModel()` | NU54VDK board package와 일치하도록 Core가 고정한 모델 문자열 |
 | `boardTarget()` | build에 사용한 Zephyr board target |
 | `socName()` | build의 SoC 이름 |
-| `ncsVersion()` | 0.9.0에서도 고정 문자열 `3.4.0`을 반환한다. 실제 SDK 버전은 설치 폴더의 `release-manifest.json`에서 `ncs_version`과 `ncs_revision`으로 확인한다. |
+| `ncsVersion()` | 개발판은 SDK가 생성한 `NCS_VERSION_STRING`을 반환한다. [Windows 설치본 ELF 확인](<../04_검증 기록/evidence/m42-ncs342-only-windows11.json>)에서 `3.4.2`를 확인했다. 공개 0.9.0은 `3.4.0`을 고정 표시하므로 실제 버전은 `release-manifest.json`의 `ncs_version`과 `ncs_revision`으로 확인한다. |
 | `zephyrVersion()` | 빌드한 Zephyr의 `KERNEL_VERSION_STRING`을 반환한다. |
 | `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION`을 반환한다. RC와 정식 번호 후보를 구분하려면 `platform.txt`의 `version`과 매니페스트의 `core_revision`을 함께 확인한다. |
 | `deviceId()` | `hwinfo_get_device_id()`의 raw 값을 16진 문자열로 복사 |

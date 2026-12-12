@@ -2,7 +2,7 @@
 
 ## 0.9.0 배포 검증
 
-[정식 자산과 재현 명령](../../00_Docs/05_릴리스/v0.9.0/README.md)에서 소스 리비전과 파일 해시를 확인하세요. [생성기](../ci/host_native_package.py)와 [설치 검증기](../ci/host_native_package_consumer.py)가 사용하는 버전은 [설치 워크플로](../../.github/workflows/v090-final-install.yml)에 연결됩니다. 이 워크플로는 후보를 시험하며 정식판을 게시하지 않습니다.
+[정식 자산과 재현 명령](../../00_Docs/05_릴리스/v0.9.0/README.md)에서 소스 리비전과 파일 해시를 확인하세요. [생성기](../ci/host_native_package.py)와 [설치 검증기](../ci/host_native_package_consumer.py)가 사용하는 버전은 [설치 워크플로](../../.github/workflows/v090-final-install.yml)에 연결됩니다. 이 워크플로의 푸시 조건은 과거 0.9.0 후보용입니다. [개발판의 실행 조건](<../../00_Docs/02_빌드 설계/08_M12_CI_CD와_재현_빌드.md#정식판과-설치-시험의-실행-조건>)을 별도로 확인하세요. 설치 시험에서 정식판을 게시하지 않습니다.
 
 제품 태그는 `v0.9.0`, 소스는 `47a0b54e`입니다. [공개 파일 대조](<../../00_Docs/04_검증 기록/evidence/m41-v090-public-assets.json>)와 [정식 공개 기록](../../00_Docs/05_릴리스/v0.9.0/README.md#정식-공개-기록)을 확인하세요. 이전 코어 Release의 자산과 설치에 필요한 Python 도구의 다운로드 URL을 유지합니다.
 

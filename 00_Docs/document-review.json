@@ -4,6 +4,109 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m42-roadmap-review",
+      "date": "2026-12-13",
+      "reviewed_parent": "e8cddded87b0a257acc646c425188e1c06b58afe",
+      "scope": "0.10.0 확정 과제와 1.0.0까지의 후속 제안을 분리했다. SDK·CI·보드 API와 완료한 무선 단계의 안내를 바로잡고 W03 측정 범위를 명시했다.",
+      "checks": {
+        "including_board_submodule": {
+          "markdown_files": 606,
+          "local_references": 6867,
+          "heading_or_anchor_references": 335
+        },
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "intentional_replacement_characters": "v0.5.0 문제 해결 문서와 완료 TODO의 문자 깨짐 예시를 보존했다.",
+        "device_tests": "NOT_RUN",
+        "passed_commands": [
+          "tools/ci/run_m12_gate.py docs",
+          "tools/ci/run_m12_gate.py inventory",
+          "tools/ci/run_m12_gate.py contract",
+          "tools/examples/sync_example_guidance.py --check",
+          "tools/coverage/m17_coverage.py render --check",
+          "tools/bluetooth/m31_contract.py --check",
+          "tools/bluetooth/m32_contract.py --check"
+        ]
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "5616c52bed97c02f7a1e25be340bc7d313aedf8638b6a1592b94b199325c0fbf",
+          "bytes_utf8_lf": 23959
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "712f466b1c881988145cc08b081b649c243471e8a265fa08d610373207017825",
+          "bytes_utf8_lf": 54561
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "121b0eaec7e271266ca95bf328166d9e4048924990a1ff6bebaa137825dd2b35",
+          "bytes_utf8_lf": 22066
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/19_NCS_Bluetooth_전체_기능과_예제_실행_계약.md",
+          "sha256_utf8_lf": "fda0073c0749eec2516b56e071a75e5f742d9808e0bbb4498425237ace2054cc",
+          "bytes_utf8_lf": 70940
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "3bd6eb6c84a530c3c7f05736657a2884af9f3dac0f4f2091fa5d2d59f3b95d6b",
+          "bytes_utf8_lf": 28282
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/08_M12_CI_CD와_재현_빌드.md",
+          "sha256_utf8_lf": "b6aedbe3b465a33658398e67753ea2a4ecb0c2b198b4fb40f0fb2fc1a4b03929",
+          "bytes_utf8_lf": 28426
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md",
+          "sha256_utf8_lf": "984d5fb306c02487e397f80dd43ad9b481553ae8a1f6ee10f5a0dc9fc4ff1921",
+          "bytes_utf8_lf": 14289
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/05_NU54DK_Board_System_API.md",
+          "sha256_utf8_lf": "6231337a57be7d66f50833e679e8f50fceb89058c3a0f0033ad2e7c31b453e38",
+          "bytes_utf8_lf": 15898
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "25d7f99d5746543a9172a2db26ca37ac8ab55e29bc0c5e1e62df53417f8e948e",
+          "bytes_utf8_lf": 9079
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "c0de9eb6b2f054954bafdf4e0a0e868d7c3b94196d371d4ad89d97dfb3884b21",
+          "bytes_utf8_lf": 12498
+        },
+        {
+          "path": "00_Docs/ROADMAP_TO_1.0.md",
+          "sha256_utf8_lf": "41bc83ef18f96077f55ee8dc30c6ed95fabe9632e533bc2b4b8fdf97c5fc08db",
+          "bytes_utf8_lf": 7930
+        },
+        {
+          "path": "00_Docs/TODO_v0.10.0.md",
+          "sha256_utf8_lf": "3099182fe98b1bb9a2677cdc6d0d55d431509dc9df46d7f4a3a5d6e3464c322b",
+          "bytes_utf8_lf": 11372
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "1a80abe9a39a7c4b2226ed0d1babf43f990a9cf2d7cbd9c31881b241b00c0902",
+          "bytes_utf8_lf": 8232
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "97f3adafe63515d3c1a1d790e6391c8d5d3767d80d78ad89d86b23262299fb21",
+          "bytes_utf8_lf": 6075
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "08e374eae0abd2e8b1fe84e6f787bb7b61d44024e5693732d36eab725cf90b5e",
+          "bytes_utf8_lf": 5812
+        }
+      ]
+    },
+    {
       "id": "m42-sdk342-only",
       "date": "2026-12-13",
       "reviewed_parent": "13b3a439f0f42620d99a9efea1cc8f6aa8654dd9",

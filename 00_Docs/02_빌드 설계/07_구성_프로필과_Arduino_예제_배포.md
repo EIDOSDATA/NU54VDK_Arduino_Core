@@ -165,12 +165,12 @@ Sketch root의 `prj.conf`와 `app.overlay`는 전문가용 마지막 override로
 
 ### 4.2 상위 정책 preset과 전문가 직접 지정
 
-사용자 선택은 다음 세 층으로 구분한다.
+0.9.0에서는 Feature set에서 `Standard peripherals` 또는 실험용 `Adaptive capabilities` 등 기존 프로필을 고른다. 아래 상위 정책 메뉴는 [후속 제안](../ROADMAP_TO_1.0.md)이다. 컨트롤러와 안테나 선택은 지원 조합과 시험 장비를 정한 뒤 검토한다.
 
 | 층 | 대상 사용자 | 입력 | 책임 |
 | --- | --- | --- | --- |
 | 자동 구성 | 일반 사용자 | `Adaptive capabilities` + Sketch/API/library/role 선언 | resolver가 Kconfig·Devicetree·source·capacity를 최소 합성 |
-| 상위 정책 preset | 기능 조합을 명시하려는 사용자 | 향후 `Radio disabled`, `BLE`, `802.15.4`, `BLE + 802.15.4`와 controller/안테나 같은 Tools 메뉴 | 서로 배타적인 전역 정책과 검증된 조합을 선택하고, 세부 구성은 resolver에 위임 |
+| 상위 정책 메뉴 제안 | 무선 사용 범위를 지정할 사용자 | 무선 끔, BLE, 802.15.4, 검증된 동시 사용 조합 | 허용 범위를 정하고 선택한 API와 충돌하면 원인을 표시 |
 | 전문가 override | Zephyr/NCS 설정을 직접 조정하는 사용자 | Sketch root의 `prj.conf`, 필요할 때 `app.overlay` | 자동 결과 뒤에 명시 설정을 병합하되 최종 gate를 통과해야 함 |
 
 상위 정책 preset은 `.conf`·overlay 조각을 무조건 넓게 켜는 두 번째 full profile이 아니다. 예를 들어
