@@ -174,6 +174,8 @@ def collect_source_files(repo_root: Path, commit: str, version: str) -> tuple[li
     board_entry: tuple[str, str, str, str] | None = None
     files: list[SourceFile] = []
     entries = git_tree_entries(repo_root, commit)
+    ## @brief SDK 고정 파일 도입 전에는 검증 스크립트가 CI 전용이어서 과거 배포 파일 목록에서 제외합니다.
+    has_sdk_lock = any(row[3] == native.TRANSITION_LOCK_PATH for row in entries)
     bootstrap = None
     if native.is_native_version(version):
         pin_objects = [row[2] for row in entries if row[3] == native.BOOTSTRAP_PATH and row[1] == 'blob']
@@ -187,6 +189,8 @@ def collect_source_files(repo_root: Path, commit: str, version: str) -> tuple[li
         if path.startswith(f"{board_path}/"):
             raise PackageError("보드 패키지가 gitlink가 아닌 중첩 파일로 저장되어 있습니다.")
         if not include_core_path(path):
+            continue
+        if not has_sdk_lock and path in native.TRANSITION_PACKAGE_FILES:
             continue
         if object_type != "blob" or mode not in {"100644", "100755"}:
             raise PackageError(f"지원하지 않는 Git object입니다: {mode} {object_type} {path}")
