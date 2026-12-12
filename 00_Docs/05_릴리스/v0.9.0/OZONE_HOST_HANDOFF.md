@@ -22,4 +22,10 @@ https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/
 | Windows 11 · Nordic DK | RC2 기본 런처는 `_socket` 오류로 종료. 디버거 Python 경로를 임시로 바꿔 Ozone 3.50a 연결·하드웨어 중단점·재개를 확인. 사용자 LED0 점멸 확인 및 Ozone 종료 확인. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) |
 | Ubuntu 26.04.1 LTS · 같은 Nordic DK | 첫 업로드는 잠금 디렉터리 권한 오류로 중단됐다. 권한을 고친 뒤 Blink를 한 번 업로드했다. 기본 실행은 SDK Python의 `libpython3.12.so.1.0` 로딩 오류로 종료됐고, 임시 Python 실행기로 창을 연 Ozone 3.40i는 대상 연결에 실패했다. Ozone 3.52a에서는 같은 ELF로 연결해 86행의 하드웨어 중단점(PC `0x0000BE34`)과 재개를 확인했다. 사용자가 LED0 점멸을 확인한 뒤 Ozone을 종료했다. [Ubuntu 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>) |
 
-각 PC의 결과는 `Dev-0.9.0`의 `00_Docs/04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json` 또는 `m41-v090-ozone-ubuntu-runtime.json`에 기록한다. 두 호스트에서 실제로 확인한 항목만 이 표와 지원표에 반영한다. [보드별 지원표](SUPPORT_MATRIX.md)
+공개 RC2의 각 PC 결과는 `Dev-0.9.0`의 `00_Docs/04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json` 또는 `m41-v090-ozone-ubuntu-runtime.json`에 기록한다. 두 호스트에서 실제로 확인한 항목만 이 표와 지원표에 반영한다. [보드별 지원표](SUPPORT_MATRIX.md)
+
+## Ozone 실행기 수정본 실기
+
+`6d0881d3`에서 생성한 로컬 후보 `0.9.0-rc.3`을 Ubuntu와 Windows에서 동일한 ZIP으로 설치했다. Ubuntu에서는 Boards Manager의 `bin/python3.12`를 직접 실행해 Ozone 3.52a의 중단점과 재개를 확인했다. [Ubuntu 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
+
+Windows 11의 로컬 `0.9.0-rc.3`에서 첫 **Start Debugging**이 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 같은 Nordic DK에서 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE32`)을 확인했다. 중단점을 지우고 재개했다. LED0 재점멸은 사용자 육안 확인 대기다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)

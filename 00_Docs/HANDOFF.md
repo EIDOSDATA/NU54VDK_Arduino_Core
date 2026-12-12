@@ -25,7 +25,9 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **Ubuntu RC2 Ozone 실기를 마쳤습니다.** Ubuntu 26.04.1 LTS에서 같은 시험 DK에 Blink를 한 번 업로드했습니다. 기본 실행의 SDK Python 로딩 오류를 기록했습니다. 임시 Python 실행기와 Ozone 3.52a를 사용해 같은 ELF로 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. 사용자가 LED0 점멸을 육안으로 확인한 뒤 Ozone을 종료했습니다. [Ubuntu 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>) · [호스트별 현장 인계](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
-**개발 브랜치의 Arduino 디버거는 Boards Manager Python을 설치 위치에서 직접 실행합니다.** 수정 소스 `6d0881d3`의 시험 설치본에서 **Start Debugging**을 한 번 눌러 Ubuntu의 Ozone 3.52a를 열었습니다. 시험 DK의 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. Windows 실행 경로는 패키지 명세와 대조했고 수정본의 Windows 실기는 남아 있습니다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
+**개발 브랜치의 Arduino 디버거는 Boards Manager Python을 설치 위치에서 직접 실행합니다.** 수정 소스 `6d0881d3`의 시험 설치본에서 **Start Debugging**을 한 번 눌러 Ubuntu의 Ozone 3.52a를 열었습니다. 시험 DK의 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
+
+Windows 11에서도 같은 로컬 후보를 설치했습니다. 첫 **Start Debugging**에서 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었습니다. 시험 DK의 `Blink.ino` 86행에서 정지(PC `0x0000BE32`)하고 재개했습니다. 사용자의 LED0 육안 확인을 기다리고 있습니다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
 
 ### v0.8.1 업로드 개선 기록
 
