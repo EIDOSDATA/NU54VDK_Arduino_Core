@@ -1,8 +1,8 @@
-# 0.9.0 RC1 보드·무선 역할·디버거 지원표
+# 0.9.0 보드·무선 역할·디버거 지원표
 
-두 보드는 NCS 3.4.2와 Arduino 보드 메뉴 **NU54VDK (nRF54L15, Zephyr)**를 공유한다. **Tools → Feature set**의 기본값은 **Standard peripherals**다. RC1은 기존 16개 구성에 개발용 OpenThread 역할 2개를 더한다. 공개 Boards Manager의 현재 지원판은 0.8.1이다. [보드 메뉴](../../../boards.txt) · [SDK 고정 정보](../../../tools/ci/ncs-3.4.2.lock.json) · [0.8.1 공개판](../v0.8.1/README.md)
+두 보드는 NCS 3.4.2와 Arduino 보드 메뉴 **NU54VDK (nRF54L15, Zephyr)**를 공유한다. **Tools → Feature set**의 기본값은 **Standard peripherals**다. 0.9.0 계열은 기존 16개 구성과 개발용 OpenThread 역할 2개를 제공한다. 공개 Boards Manager의 현재 지원판은 0.8.1이다. [보드 메뉴](../../../boards.txt) · [SDK 고정 정보](../../../tools/ci/ncs-3.4.2.lock.json) · [0.8.1 공개판](../v0.8.1/README.md)
 
-표의 **지원**은 지정한 예제·역할의 제공 범위다. **실기**는 해당 보드와 소프트웨어에서 직접 관측한 결과다. 무선 표는 M38의 두 보드 메뉴 빌드와 M39·M40의 Nordic DK 실기, RC1의 프로파일 전환과 대표 예제 빌드를 기준으로 한다. 디버거 표에는 RC1 이후 정식 번호 후보의 Ozone 평가 범위를 함께 적었다. [RC1 설치·회귀](RC1.md) · [정식 번호 후보](README.md)
+**지원**은 메뉴와 예제에서 제공하는 기능이다. **실기**는 해당 보드에서 관찰한 결과다. M38의 두 보드 빌드와 M39·M40의 Nordic DK 실기를 구분했다. RC1에서 확인한 대표 예제 32건을 이후 후보에서 반복하지 않았다. [RC1 회귀 시험](RC1.md) · [후보 설치·빌드](README.md)
 
 ## 무선 Feature set
 
@@ -42,26 +42,16 @@ NU54VDK 회로의 BQ25186과 VBAT_MON은 Nordic DK의 지원 범위에서 제외
 
 ## Tools → Debugger
 
-**공개 RC3 시험 대상은 Nordic nRF54L15 DK다.** NU54VDK 실물 검증은 사용자 요청으로 보류했다. 정식 번호 후보 `47a0b54e`에서는 [설치·갱신과 Blink 빌드](README.md)를 확인했다. 아래 실기는 각 항목에 명시한 버전에서 수행했다. [RC3 설치 안내](RC3.md) · [공개 원장](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>)
+[공개 RC3](RC3.md)와 미공개 0.9.0 후보에는 두 디버거 메뉴가 있다. 기본값은 **Arduino IDE (default)**다. 정식 지원판 0.8.1에서는 수동 GDB를 사용한다.
 
-| 디버거와 확인 항목 | Nordic nRF54L15 DK · 온보드 J-Link | NU54VDK · 온보드 CMSIS-DAP |
+| 기능 | Nordic nRF54L15 DK · 온보드 J-Link | NU54VDK · 온보드 CMSIS-DAP |
 | --- | --- | --- |
-| **Arduino IDE (default)** | Windows 11 공개 RC3에서 업로드한 원본 Blink의 86행(PC `0x0000BE32`), 변수·스택·한 줄 실행·재개·LED0 점멸과 프로브 반환을 확인했다. 다른 경로의 사본에 건 중단점은 적중하지 않았다. [Windows 실기](<../../04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) macOS의 IDE 2.3.11, Standard Blink 실기. 연결된 DK 두 대 중 한 대를 골라 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0xbe32`), 변수·호출 스택, 한 줄 실행·재개, 종료 후 LED0 전환(중앙값 250.54 ms)과 프로브 반환을 확인했다. | SDK pyOCD 경로와 보드별 ELF 선택은 호스트 모의 시험. NU54VDK 실물 중단점·재개는 미실행이다. |
-| **Open in Ozone** · IDE 실행기 | macOS IDE에서 별칭으로 DK를 골라 선택한 J-Link와 마지막 업로드 ELF를 전달한다. | 보드별 ELF 선택과 로컬 pyOCD GDB 서버 연결 설정은 호스트 모의 시험 통과. |
-| **Ozone 3.52a** · 보드 연결과 하드웨어 중단점 | 이전 후보 `bd7805c0` 설치본의 도입 평가에서 프로젝트 편집·재플래싱 없이 연결했다. `writeBuiltinLed(bool)`의 하드웨어 중단점에서 PC·명령을 ELF와 대조했고, 재개 후 사용자가 LED0 점멸을 육안으로 확인했다. GPIO 출력 전환 간격의 중앙값은 250.515 ms였다. [실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) | 실물 미실행 |
+| Arduino IDE 기본 디버거 | 공개 RC3에서 Windows·Ubuntu·macOS의 원본 Blink 중단점, 변수·호출 스택, 한 줄 실행과 재개 확인 | 보드별 ELF 선택과 SDK pyOCD 연결을 모의 시험. 실물 검증 보류 |
+| Open in Ozone | Ubuntu·macOS 공개 RC3와 Windows 로컬 RC3(동일 ZIP)에서 중단점과 재개 확인 | 보드별 ELF 선택과 로컬 pyOCD 서버 설정을 모의 시험. 실물 검증 보류 |
+| Windows 디버그 콘솔 | RC3에서 한글 깨짐 재현. `47a0b54e` 후보에서 한글 안내와 `확인(✓, Verify)` 표시 확인 | 실물 검증 보류 |
 
-Windows 11의 공개 RC2에서 기본 런처가 `_socket` 모듈을 읽지 못했다. 디버그 빌드 경로를 Boards Manager의 Python으로 임시 연결한 뒤 Arduino에서 Ozone 3.50a를 열었다. Windows에서 한 번 업로드한 Standard Blink의 하드웨어 중단점(86행, PC `0xBE32`)과 재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>)
+[호스트별 버전·중단점 PC와 종료 결과](OZONE_HOST_HANDOFF.md#호스트별-결과) · [Windows 화면 및 실행 경로](<../../04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>) · [실행기 출력 바이트](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
 
-Ubuntu 26.04.1 LTS의 공개 RC2에서 SDK Python이 `libpython3.12.so.1.0`을 불러오지 못했다. 스케치의 임시 Python 실행기를 사용해 Arduino에서 창을 열었다. Ozone 3.40i는 대상 연결에 실패했고, Ozone 3.52a에서는 같은 업로드 ELF로 `Blink.ino` 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0x0000BE34`)과 재개를 확인했다. 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>)
-
-개발 브랜치 `6d0881d3`의 디버거 실행기는 Boards Manager Python을 설치 위치에서 직접 호출한다. Ubuntu의 시험 설치본에서 임시 Python 설정 없이 **Start Debugging**으로 Ozone 3.52a를 열어 같은 시험 DK에서 86행의 하드웨어 중단점과 재개를 확인했다. [Ubuntu 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
-
-**Windows 11 · Nordic DK · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**에서 임시 Python 설정 없이 Boards Manager의 `python.exe`로 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
-
-Windows의 공개 RC3에서 `gdb-server` 탭의 한글이 깨졌다. `47a0b54e`에서 실행기의 UTF-8 초기화를 수정하고 두 디버거의 출력 바이트를 검증했다. Windows 11의 Arduino IDE 2.3.11에서 0.9.0 후보로 보드 선택 안내와 `E_DEBUG_IMAGE`의 한글·체크 표시(✓)를 확인했다. 이 시험에서는 업로드나 중단점 시험을 반복하지 않았다. [Windows IDE 한글 표시 검증](<../../04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>) · [출력 바이트 검증](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
-
-**Ubuntu 26.04.1 LTS · 공개 RC3.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
-
-**macOS 27.2.1 arm64 · 공개 RC3.** Nordic DK(3094)의 Standard Blink를 한 번 업로드했다. Arduino IDE 2.3.11은 원본 86행(PC `0x0000BE32`)에서 `high=true`와 `writeBuiltinLed → loop → main`을 표시했다. Step Over 후 `wiring_digital.cpp:1084`(PC `0x0000F10E`)에서 재개했다. Ozone 3.52a는 같은 ELF의 86행(PC `0x0000BE34`)에서 두 차례 정지했다. 사용자가 두 번째 재개 후 LED0 점멸을 확인했다. 두 디버거 모두 설치된 Python을 직접 실행했고 종료 후 각각 프로브 잠금을 반환했다. [macOS 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
+후보 설치·표시 확인에서는 펌웨어를 새로 쓰거나 하드웨어 중단점을 다시 시험하지 않았다. 공개 RC2의 Python 로딩 오류와 이전 후보의 Ozone 평가는 [이전 실기 기록](OZONE_HOST_HANDOFF.md#기존-공개-rc2-및-mac-기준선)에 보존했다.
 
 두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)

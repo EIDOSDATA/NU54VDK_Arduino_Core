@@ -10,10 +10,10 @@ profile·역할 예제는 build와 합성 PCM/payload의 보드 간 데이터·�
 연결 예제이지만, 외장 PDM/I2S 장치의 실물 입출력·음질·전기적 호환성은
 사용자 후속 `NOT RUN`이다.
 
-v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>)
+현재 설치본에서는 스케치 머리말의 Feature set과 상대 보드 역할을 확인하세요. v0.6.0 재현 시 [당시 Feature set 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>)
 
 세부 판정은
-[검증 기록 목차](<../../../00_Docs/04_검증 기록/README.md>)에서 확인한다.
+[검증 기록 목차](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/README.md)에서 확인한다.
 
 RAM 사용량은 선택한 역할·Core revision·buffer 설정에 따라 달라진다. 빌드가 표시하는 정적
 RAM에는 Audio buffer뿐 아니라 공통 Core 저장소도 포함되므로 Audio 기능만의 요구량으로

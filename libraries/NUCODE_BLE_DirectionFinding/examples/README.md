@@ -5,8 +5,8 @@ nRF54L15 제품 SDC는 connectionless AoA CTE 송신만 지원하며 IQ 수신�
 `UNSUPPORTED`다. 제품 SDC 수신 구현은 P2·W04 범위에서 제외하며 SDK/controller 변경을
 요구하지 않는다. 채택한 기능 검증 증거는 공개 `CteBeacon` start/stop·오류 거부 20/20과
 별도 opt-in Zephyr LL 연결 응답·IQ report 20/20을 검증해 완료했다. 상세 판정은
-[263번 완료 기록](<../../../00_Docs/04_검증 기록/263_M31_W04_Direction_Finding_완료.md>)을 따른다.
-v0.6.0에서 이 예제를 실행할 때는 [Feature set 선택 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>)
+[263번 완료 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/04_검증%20기록/263_M31_W04_Direction_Finding_완료.md)을 따른다.
+현재 설치본에서는 스케치 머리말의 Feature set과 상대 보드 역할을 확인하세요. v0.6.0 재현 시 [당시 Feature set 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/main/00_Docs/05_릴리스/v0.6.0/FEATURE_SETS.md)에서 필요한 설정을 확인하세요. [설치본 예제 색인](<../../EXAMPLES.md>)
 
 [`CteBeacon.ino`](CteBeacon/CteBeacon.ino)는 기본 안테나에서 connectionless AoA CTE를
 송신하는 공개 Arduino 예제다. 일반 C++로 `BeaconConfig`를 설정하고 `Beacon::begin()`,

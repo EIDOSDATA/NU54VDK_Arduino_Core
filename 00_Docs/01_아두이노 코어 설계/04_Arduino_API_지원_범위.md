@@ -6,6 +6,8 @@ v0.8.0에서 앱 설정과 PSA·KMU 암호 기능을 사용할 수 있는 Featur
 
 ## 판정 기준
 
+0.8.1에서 IEEE 802.15.4·ESB와 지정된 BLE 공존 조합을 사용할 수 있습니다. 0.9.0 계열은 개발용 OpenThread FTD·MTD 메뉴를 추가합니다. [0.9.0 무선 역할별 범위](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md#무선-feature-set)에서 실기와 빌드를 구분해 확인하세요.
+
 아래 API 표는 v0.5.0까지 검증한 기준선을 설명합니다. M28~M31의 지원 조건은 [M31 TODO](../TODO_M31.md), 이후 추가된 역할과 예제의 검증은 [M32 TODO](../TODO_M32.md)와 [M33 TODO](../TODO_M33.md)에 기록했습니다.
 
 | 상태 | 의미 |
@@ -197,7 +199,7 @@ RAM-only 승인, register policy와 사용자 전원·배터리 조건의 별도
 | Channel Sounding | 지원된 범위 | Connected ACL CS initiator/reflector·RAS·유효 raw/거리 산출·보안·복구; 정밀 거리 정확도 보증 제외 |
 | Secure BLE DFU | 선택 profile 지원 | `secure_ble_dfu`의 고정 MCUboot layout·서명·인증 update·rollback·전원 복구; 기본 loaderless와 분리 |
 | Mesh·최신 LE 추가 기능·multiprotocol | v0.6.0에서 제공 | 역할별 예제와 실기 범위는 [Feature set 안내](../05_릴리스/v0.6.0/FEATURE_SETS.md)와 [M32 TODO](../TODO_M32.md) 참조 |
-| 802.15.4/OpenThread/Matter | 미지원 | 과거 build feasibility는 runtime 지원 아님 |
+| 802.15.4/OpenThread/Matter | v0.5.0 기준 미지원 | 과거 build feasibility는 runtime 지원 아님 |
 
 BLE 검증은 기능별 두·세 NU54VDK와 기록된 Windows 상호운용 범위이며 Bluetooth qualification,
 보안 인증 또는 모든 OS/상용 peer interoperability를 뜻하지 않습니다. 세부 계약은
@@ -221,12 +223,14 @@ GPIO, Serial, Wire, SPI와 Analog backend의 `invalid_context`, `invalid_argumen
 
 Full Zephyr 구조이므로 expert Sketch가 공개 Zephyr/NCS API를 직접 사용할 수 있지만 portable
 Arduino 계약은 아닙니다. 외부 sensor library compile, crypto sample build와
-802.15.4/OpenThread/Matter feasibility 결과도 runtime 지원으로 확대하지 않습니다.
+v0.5.0 당시 802.15.4·OpenThread·Matter 빌드 가능성 조사만으로 실행 지원을 판단하지 않습니다.
 공개 배포 `.ino`는 사용자가 읽고 수정할 수 있는 C++/NUCODE API 흐름을 제공하며, Zephyr 직접
 호출과 개발 마일스톤 표시는 내부 구현·시험에 둡니다. 전문가 override의 존재와 공개 예제의
 작성 규칙은 별개입니다.
 
 ## 명시적 미지원 범위
+
+아래 목록의 기준은 **v0.5.0 당시**입니다. 이후 추가된 Mesh·무선·저장소·서명 업데이트는 [0.8.0 지원표](../05_릴리스/v0.8.0/SUPPORT_MATRIX.md)와 [0.9.0 보드별 지원표](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md)에서 확인하세요.
 
 - Loader/LLEXT, native USB device, UF2와 선택 `secure_ble_dfu` 외의 일반 OTA/DFU
 - 일반 Arduino Wire API의 `Wire1`, target/slave와 no-STOP read. Fabric의 TWIS는 별도 지원

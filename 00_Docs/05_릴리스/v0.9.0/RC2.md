@@ -1,5 +1,7 @@
 # 0.9.0-rc.2 프리릴리스
 
+> 이전 버전의 오류를 재현할 때 사용하는 기록이다. 지금 디버거를 시험하려면 [공개 RC3](RC3.md)를 설치한다. 두 RC 주소의 인덱스 파일명은 같으므로 사용할 주소 하나만 등록한다.
+
 Arduino IDE에서 **Tools → Debugger → Open in Ozone**을 선택해 선택한 보드에 마지막으로 업로드한 ELF를 열 수 있다. 이 후보는 Ozone 3.52a에서 발생한 프로젝트 구문 오류 86을 수정한 소스 `bd7805c04828bf5862070217ce109ea82cf72be3`로 만들었다. 기본 디버거는 Arduino IDE, 기본 Feature set은 Standard peripherals다.
 
 **Preferences → Additional Boards Manager URLs**에 아래 주소를 추가하고 **Boards Manager → NUCODE NU54VDK Zephyr Boards → 0.9.0-rc.2 → Install**을 선택한다.

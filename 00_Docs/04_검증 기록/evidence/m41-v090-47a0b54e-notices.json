@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "checked_on_kst": "2026-12-12",
+  "scope": "0.9.0 후보의 배포 파일과 고정 원장의 크기·해시 및 고지 동봉 확인",
+  "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+  "technical_check": "PASS",
+  "public_release_approved": false,
+  "legal_review_status_in_zip": "required-before-final-public-release",
+  "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+  "release_assets_matched": 7,
+  "archive_members": 1019,
+  "identical_sidecars_sha256": {
+    "license-inventory.json": "449abbd6207ed8d9d8f984566d0880f217d7f188719f49c0d60648b7df8eebfd",
+    "THIRD_PARTY_NOTICES.md": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+    "sbom.spdx.json": "3768ad6d0ce00b1cb8ac238019160b1910ff8e279cf7e5cf2d8fe060f725307f",
+    "release-manifest.json": "731316fc9b199db98fe85842e4ab590a03fac9ede3fc23c26596676742f7068a"
+  },
+  "license_files": [
+    {
+      "component": "NUCODE NU54DK Arduino Core",
+      "license_expression": "MIT",
+      "path": "LICENSE",
+      "sha256": "9c670bc406567c9a4b002537b1056cf63b7c60560451677a99bed7ff90ecdc6a",
+      "size": 1073
+    },
+    {
+      "component": "ArduinoCore-API 1.5.2",
+      "license_expression": "LGPL-2.1-or-later AND MIT",
+      "path": "third_party/ArduinoCore-API/LICENSE",
+      "sha256": "5749785c8bdefafcb5d798270ed0a967036fe2ca63dcedade1627565dfef81d2",
+      "size": 26001
+    },
+    {
+      "component": "NU54DK Zephyr DTS repository",
+      "license_expression": "MIT",
+      "path": "board_package/NU54DK_Zephyr_DTS/LICENSE",
+      "sha256": "d74a486179782720ac0d9bc6f13560110d5b03b7670c8dd00b410fdbd061141e",
+      "size": 1073
+    },
+    {
+      "component": "NU54DK Zephyr derived board definition",
+      "license_expression": "Apache-2.0",
+      "path": "board_package/NU54DK_Zephyr_DTS/LICENSES/Apache-2.0.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "size": 11357
+    }
+  ],
+  "notice_files": [
+    {
+      "component": "ArduinoCore-API",
+      "path": "third_party/THIRD_PARTY_NOTICES.md",
+      "sha256": "b9360db1689b4dec26b2ae5bfe73e64b0f0a397cbc7f1a2b8ba05d2431a2d757",
+      "size": 1493
+    },
+    {
+      "component": "NU54DK Zephyr derived board definition",
+      "path": "board_package/NU54DK_Zephyr_DTS/NOTICE",
+      "sha256": "0d9f22ab8375a2aac3cd2a1231323edc30e6361ffd0f809a483043e1db82022e",
+      "size": 494
+    }
+  ],
+  "python_tools": [
+    {
+      "platform": "linux-x86_64",
+      "archive": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+      "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+      "notices_matched": 20,
+      "provenance_present": true
+    },
+    {
+      "platform": "macos-arm64",
+      "archive": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+      "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+      "notices_matched": 20,
+      "provenance_present": true
+    },
+    {
+      "platform": "windows-x86_64",
+      "archive": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+      "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+      "notices_matched": 20,
+      "provenance_present": true
+    }
+  ],
+  "reference": "m41-v090-final-package.json",
+  "limitations": "기존 후보의 파일과 배포 고지를 대조했다. 설치 전제조건과 별도 설치 도구의 이용 허가를 판단하거나 정식 배포를 승인한 기록이 아니다."
+}

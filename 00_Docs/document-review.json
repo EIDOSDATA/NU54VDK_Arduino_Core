@@ -4,6 +4,307 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m41-v090-documentation-and-install-links",
+      "date": "2026-12-12",
+      "reviewed_parent": "f61d6a718a64b0635ec3d8aa8436d91280408f10",
+      "scope": "저장소와 보드 서브모듈의 Markdown 경로·제목·UTF-8을 검사했다. 0.8.1 정식판, 공개 RC3, 47a0b54e 후보의 설치·무선·디버거 안내와 개발 인계, Windows 한글 표시 근거, 배포 고지, 예제 및 도구 문서를 정비했다. 완료 TODO와 과거 실기 판정은 보존했다.",
+      "checks": {
+        "markdown_files": 596,
+        "local_references": 6713,
+        "heading_or_anchor_references": 301,
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "including_board_submodule": {
+          "revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+          "markdown_files": 602,
+          "local_references": 6770,
+          "heading_or_anchor_references": 302,
+          "unresolved_local_references": 0,
+          "duplicate_markdown_contents": 0
+        },
+        "encoding": "UTF-8. v0.5.0/TROUBLESHOOTING.md와 TODO_v0.5.0-RC2.md의 대체 문자는 당시 화면 깨짐을 설명하는 예시로 보존했다.",
+        "github_repository_links": {
+          "blob": 61,
+          "tree": 6,
+          "commit": 6,
+          "unresolved": 0,
+          "method": "수정한 Markdown에서 이 저장소를 가리키는 링크의 대상과 제목을 로컬 Git 객체에서 대조했다. 외부 사이트의 응답은 검사하지 않았다."
+        },
+        "installed_documentation": {
+          "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+          "archive": {
+            "markdown": 21,
+            "local_links": 488,
+            "pinned": 0,
+            "unresolved": 21,
+            "affected_files": 6
+          },
+          "working_documents_on_archive_paths": {
+            "markdown": 21,
+            "local_links": 468,
+            "pinned": 21,
+            "unresolved": 0,
+            "affected_files": 0
+          },
+          "affected_paths": [
+            "libraries/NUCODE_BLE_Audio/examples/README.md",
+            "libraries/NUCODE_BLE_DirectionFinding/examples/ConnectedCteResponder/README.md",
+            "libraries/NUCODE_BLE_DirectionFinding/examples/README.md",
+            "libraries/NUCODE_BLE_ISO/examples/README.md",
+            "libraries/NUCODE_BLE_Mesh_Update/extras/외부_flash_적용_안내.md",
+            "tools/nu54-prerequisites/README.md"
+          ],
+          "linked_revision": "f61d6a718a64b0635ec3d8aa8436d91280408f10",
+          "method": "후보 ZIP의 Markdown을 검사한 뒤 동일한 파일 목록에 개발 브랜치의 문서를 대입해 검사했다. 기존 ZIP과 공개 자산은 변경하지 않았다."
+        },
+        "distribution_notices": {
+          "evidence": "00_Docs/04_검증 기록/evidence/m41-v090-47a0b54e-notices.json",
+          "technical_check": "PASS",
+          "legal_review_status_in_zip": "required-before-final-public-release",
+          "public_release_approved": false
+        },
+        "m12_docs_gate": "PASS",
+        "example_guidance_count": 205,
+        "local_gates": {
+          "tools/ci/run_m12_gate.py docs": "PASS",
+          "tools/ci/run_m12_gate.py inventory": "PASS",
+          "tools/ci/run_m12_gate.py contract": "PASS",
+          "tools/examples/sync_example_guidance.py --check": "PASS",
+          "tools/coverage/m17_coverage.py render --check": "PASS",
+          "tools/bluetooth/m31_contract.py --check": "PASS",
+          "tools/bluetooth/m32_contract.py --check": "PASS"
+        },
+        "host_tests": {
+          "suites": [
+            "test_rc2_example_guidance",
+            "test_m32_mesh_update",
+            "test_m31_example_public_boundary",
+            "test_arduino_debug",
+            "test_ozone_handoff",
+            "test_ozone_project",
+            "test_ozone_session"
+          ],
+          "first_attempt": "C++ 컴파일러가 PATH에 없어 M31 Audio 실행 시험 1건이 실패했다.",
+          "retry": "Windows 11에서 PYTHONUTF8=1과 설치된 MSYS2 UCRT64 g++ 16.2.0을 시험 프로세스에 지정했다.",
+          "passed": 57,
+          "failed": 0
+        },
+        "git_diff_check": "PASS"
+      },
+      "documents": [
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/01_저장소_폴더_구조.md",
+          "sha256_utf8_lf": "d6d39d7033d3eee88d808d4212047a6f6147f88fc8762e103e908135e8c7e206",
+          "bytes_utf8_lf": 23842
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "5d88e9bb107b544901965bbd52b7a36b5fc6b1a6bb88f9a28890d9ce262b6dd0",
+          "bytes_utf8_lf": 54563
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/04_Arduino_API_지원_범위.md",
+          "sha256_utf8_lf": "6a6d66a59d2096101cc3dc5af7ad71e9b24547925d0889b8e4727eb486ca7caf",
+          "bytes_utf8_lf": 17674
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/18_문서_전면검토와_개선_마일스톤.md",
+          "sha256_utf8_lf": "5b3e3a6e4360bf9ba6380960167a537932ee5c3a244267c71e12e90541011da1",
+          "bytes_utf8_lf": 22533
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "62c6b58a95eb96ae586a7b2428192f6472ec3423ed71eb1a7b5fd1df47abaa9f",
+          "bytes_utf8_lf": 22743
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/07_구성_프로필과_Arduino_예제_배포.md",
+          "sha256_utf8_lf": "171f712dce69b920c620cb85c969ba61c0ef3966373d1a3e04cfee13d84e4a49",
+          "bytes_utf8_lf": 28216
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/08_M12_CI_CD와_재현_빌드.md",
+          "sha256_utf8_lf": "81e0815ac6e63b52e4ecf534be9cd52606cf248f971f5b9eeed646d5bd7839a6",
+          "bytes_utf8_lf": 27226
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/09_Windows_개발환경_설정.md",
+          "sha256_utf8_lf": "ceac3f0f8f4b55fb16b0b828f5a4b139018a96449f5a2fb102c4a7d42b8395db",
+          "bytes_utf8_lf": 31601
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/12_Host별_고정_Nordic_환경_설치.md",
+          "sha256_utf8_lf": "6b0949a124323e8ffd410d3dcf1679293f9675b7a77fb199a26235769ddf61ba",
+          "bytes_utf8_lf": 11331
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/14_native_Boards_Manager_package와_CI.md",
+          "sha256_utf8_lf": "b738b65517932d92074a504621b9295ef931019efcf99b11ea72b340d0358466",
+          "bytes_utf8_lf": 14310
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/04_테스트와_검증.md",
+          "sha256_utf8_lf": "1e59b035c6ec7f280dcd9b4b26d6cf2a4b64bc019cda85d1c9ed0ddc2c69d361",
+          "bytes_utf8_lf": 23398
+        },
+        {
+          "path": "00_Docs/03_펌웨어 설계/05_NU54DK_Board_System_API.md",
+          "sha256_utf8_lf": "1b6374872a08c95c863b7b8696cd642e245a0947ea67d0d6e1dd87af04824e83",
+          "bytes_utf8_lf": 15573
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "bec7cdc16a8bfc5f41fcd703b7c854d38fc8a983df9cc0c2cb74853c0efb3197",
+          "bytes_utf8_lf": 67759
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m41-v090-47a0b54e-notices.json",
+          "sha256_utf8_lf": "23eb4200564d95c8e8fcf6345611afdeb2486e0e67858936d9384c79adb546eb",
+          "bytes_utf8_lf": 3555
+        },
+        {
+          "path": "00_Docs/05_릴리스/README.md",
+          "sha256_utf8_lf": "2f993ae0fc8d7129993b81f57b22574073100040193710e717412e13ef469909",
+          "bytes_utf8_lf": 3203
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md",
+          "sha256_utf8_lf": "d111941cbc8753cdf061cda9d5faf7c6939c1bc424db4e08f622d93f0fdf538b",
+          "bytes_utf8_lf": 6911
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC1.md",
+          "sha256_utf8_lf": "40a29a265faef7c93c1c4d025acc6162a70b5d00fcb1557371ebb9c809d5d683",
+          "bytes_utf8_lf": 10251
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC2.md",
+          "sha256_utf8_lf": "6d004400055d5fe5fd7286ea3d0f6c98e8853275ac490c7fb23beff619e56d3d",
+          "bytes_utf8_lf": 2608
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/RC3.md",
+          "sha256_utf8_lf": "ebea055cb3323344edc18354dabbb005e9130c39544474000253bd5e74b6765d",
+          "bytes_utf8_lf": 3249
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/README.md",
+          "sha256_utf8_lf": "f5456c20da4f77fe9f85809995d37eb7618c2e389a5d0fd1c4f9a7ca3b1a178f",
+          "bytes_utf8_lf": 14201
+        },
+        {
+          "path": "00_Docs/05_릴리스/v0.9.0/SUPPORT_MATRIX.md",
+          "sha256_utf8_lf": "63b47b3be82a8413bed23813d5924625c810f9e0a7b9c3c964f1216b1a057b27",
+          "bytes_utf8_lf": 9237
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "8740067d965bbb839885be74c0a6b739e0c50c62daab7fa8380640e6277cca50",
+          "bytes_utf8_lf": 8064
+        },
+        {
+          "path": "00_Docs/MAC_START_PROMPT.txt",
+          "sha256_utf8_lf": "a2f7e8b9abd806a9bacbb1c77cc4c86c8b790eee6505486d46309f28e5fd35f5",
+          "bytes_utf8_lf": 1193
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "e7c2742b05a3ba433d21c3012f9a189580eb7631a86f6eb6fcccea6293e2903c",
+          "bytes_utf8_lf": 12211
+        },
+        {
+          "path": "00_Docs/TODO_v0.9.0.md",
+          "sha256_utf8_lf": "b473830de2fdf0d622ff4412c4a1f85f82a83376b1670c52fa5880b9e6e528f8",
+          "bytes_utf8_lf": 19854
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "sha256_utf8_lf": "4013d48801631041a132930f95e39f87cb9ed7b670dab9872ec7062dd7f57385",
+          "bytes_utf8_lf": 7437
+        },
+        {
+          "path": "README.md",
+          "sha256_utf8_lf": "6c311d4ba9b8439bf581963c1b1876c8b75c374cfb9a69bc99ed3373e31fb4c3",
+          "bytes_utf8_lf": 6094
+        },
+        {
+          "path": "libraries/EXAMPLES.md",
+          "sha256_utf8_lf": "6844798691aa44f5d6cc6556c0a445d2bd6d2d1713dc64473141f03e2e1dd8b1",
+          "bytes_utf8_lf": 72813
+        },
+        {
+          "path": "libraries/NUCODE_BLE_Audio/examples/README.md",
+          "sha256_utf8_lf": "867f478cb42ccdc58b4326836052e9b0cb151ff918ac29244efbcf698b0ebba7",
+          "bytes_utf8_lf": 24475
+        },
+        {
+          "path": "libraries/NUCODE_BLE_ChannelSounding/examples/RasInitiator/README.md",
+          "sha256_utf8_lf": "1dd6b7dbccdb6fa94a214ae6328e4e9a9684ddf81b7ca2c6aac6eea05fe54223",
+          "bytes_utf8_lf": 2348
+        },
+        {
+          "path": "libraries/NUCODE_BLE_ChannelSounding/examples/RasReflector/README.md",
+          "sha256_utf8_lf": "55314d8fa6e7113aca6f41afa6f9439c5de74fe15abf2ed87636abf892ba1827",
+          "bytes_utf8_lf": 1949
+        },
+        {
+          "path": "libraries/NUCODE_BLE_Companion/README.md",
+          "sha256_utf8_lf": "23c00235abb29192adb42985ca5ade13c651ab1851b7ef70dfa49ead1c1e1c95",
+          "bytes_utf8_lf": 15867
+        },
+        {
+          "path": "libraries/NUCODE_BLE_DFU/examples/README.md",
+          "sha256_utf8_lf": "497ab62f0dd869f6150f1d79cad4063a206b5a500ab31abb270e8c7349242f84",
+          "bytes_utf8_lf": 2200
+        },
+        {
+          "path": "libraries/NUCODE_BLE_DirectionFinding/examples/ConnectedCteResponder/README.md",
+          "sha256_utf8_lf": "99a0477673310cac7afb91cdda7e73a1353b94b1bdfdaf40d9cdb5890f643df7",
+          "bytes_utf8_lf": 2833
+        },
+        {
+          "path": "libraries/NUCODE_BLE_DirectionFinding/examples/README.md",
+          "sha256_utf8_lf": "249f84ce773945c68dde12785a482bc945b537fc084faf1878be0d58b39c81af",
+          "bytes_utf8_lf": 2684
+        },
+        {
+          "path": "libraries/NUCODE_BLE_ISO/examples/README.md",
+          "sha256_utf8_lf": "45d84ef910f94aa7b8f767027a65800ab8ca313c7c219f868ccf6bc9ed9978ed",
+          "bytes_utf8_lf": 5692
+        },
+        {
+          "path": "libraries/NUCODE_BLE_Mesh_Update/extras/외부_flash_적용_안내.md",
+          "sha256_utf8_lf": "80dd045da1f15fecf0bf222b0fb09ab377d4fcdbc5f7ea182309da20aa7f905e",
+          "bytes_utf8_lf": 1727
+        },
+        {
+          "path": "packaging/boards-manager/README.md",
+          "sha256_utf8_lf": "a339e1ffadbc86b2fd7007b26f45c6677c4bb03fad3ee5d72d41bb9f4906640c",
+          "bytes_utf8_lf": 10902
+        },
+        {
+          "path": "tests/hil/nu54dk/README.md",
+          "sha256_utf8_lf": "0b93c77448dfa135a63701968a4c237745ddcdf0edfd9f68b2efa88492d029f0",
+          "bytes_utf8_lf": 92589
+        },
+        {
+          "path": "tools/examples/sync_example_guidance.py",
+          "sha256_utf8_lf": "53b3e21a35ad509d2218848d407ae0bb71826f8767125fc230c4b2ae3dc187d0",
+          "bytes_utf8_lf": 35176
+        },
+        {
+          "path": "tools/nu54-prerequisites/README.md",
+          "sha256_utf8_lf": "0753ae279f8de2f0bd16aec891177e41ed252b31d5ac3fca1fa85895b8e5fb97",
+          "bytes_utf8_lf": 7614
+        },
+        {
+          "path": "tools/release/README.md",
+          "sha256_utf8_lf": "702fc3f540968875069220c7a9b58373fc7bd4a97c797fa161202f1606e8e570",
+          "bytes_utf8_lf": 5464
+        }
+      ]
+    },
+    {
       "id": "m41-v090-public-rc2-native-blink-debug",
       "date": "2026-12-12",
       "reviewed_parent": "977f8f22f78708b4ca9aa03b7b0c25c660dc9fd9",

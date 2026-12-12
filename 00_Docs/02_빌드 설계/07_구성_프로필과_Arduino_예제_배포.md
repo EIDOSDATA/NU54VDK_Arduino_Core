@@ -4,6 +4,15 @@
 
 0.8.1은 예제 205개와 Feature set 16개를 제공한다. [0.8.1 예제 목록](../../libraries/EXAMPLES.md) · [보드 선택과 시험 범위](../05_릴리스/v0.8.1/README.md)
 
+[공개 RC3](../05_릴리스/v0.9.0/RC3.md)와 [미공개 0.9.0 후보](../05_릴리스/v0.9.0/README.md)에는 25개 라이브러리와 예제 205개가 있다. Feature set은 다음 두 구성을 더해 18개다. 두 역할은 **BareMinimum**을 사용하며 예제 이름으로 따로 검색하지 않는다.
+
+| IDE 메뉴 | CLI `feature_set` | Nordic DK에서 확인한 역할 |
+| --- | --- | --- |
+| OpenThread router (FTD) (development) | `openthread_ftd` | 네트워크 생성과 라우터·부모 역할 |
+| OpenThread sleepy child (MTD) (development) | `openthread_mtd` | 수면형 자식 가입, 폴링과 UDP 수신 |
+
+두 역할에서 UART20은 OpenThread CLI가 사용한다. [준비물과 UART 사용법](../TODO_v0.9.0.md#m40-openthread-실기-결과) · [보드별 범위](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md#무선-feature-set)
+
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는
 [M13](<../04_검증 기록/15_M13_구성_프로필_검증.md>),

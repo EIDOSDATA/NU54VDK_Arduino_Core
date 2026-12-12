@@ -87,4 +87,4 @@ Mac에서 0.8.0을 RC1으로 갱신한 뒤 그 설치 폴더의 예제 16종을 
 
 이번 설치 시험에서는 두 보드에 펌웨어를 쓰거나 무선 상대에 연결하지 않았다. IEEE 802.15.4·ESB 양방향 통신, Mac을 상대로 한 BLE 공존, OpenThread 라우터·자식의 재가입은 M39~M40에서 Nordic DK 두 대로 확인했다. Arduino 기본 디버거의 중단점·재개는 macOS의 Nordic DK 한 대에서 확인했다. NU54VDK의 CMSIS-DAP와 선택형 Ozone 실행기는 지원표에 실물, 호스트 모의 시험, 미실행 범위를 각각 표시했다. [보드·역할별 검증 범위](SUPPORT_MATRIX.md)
 
-이 RC1의 소스는 `2caf79ba`다. 이후 정식 번호 후보 `bd7805c0`에서 Ozone 프로젝트 생성기를 수정했다. 해당 후보의 자산 해시, 설치 결과와 Ozone 시험 범위는 정식 번호 검증 기록에 있다. [0.9.0 후보와 공개 승인 상태](README.md)
+RC1의 소스는 `2caf79ba`다. 이후 `bd7805c0`에서 Ozone 프로젝트 생성기를 수정했다. [당시 후보의 자산·설치·Ozone 평가](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/05_릴리스/v0.9.0) · [현재 0.9.0 후보](README.md)

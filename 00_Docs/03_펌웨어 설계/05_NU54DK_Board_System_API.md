@@ -3,10 +3,10 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | FW-M15-BOARD-SYSTEM-001 |
-| 문서 개정 | 2.4 |
+| 문서 개정 | 2.5 |
 | 문서 상태 | v0.5.0에서도 유지하는 Board/System 정식 계약 |
 | 적용 제품 버전 | `v0.3.0`~`v0.5.0`의 지원 profile |
-| 최종 갱신일 | 2026-12-03 |
+| 최종 갱신일 | 2026-12-12 |
 | 작성자 | Quantum / NUCODE |
 | 기준 SDK | nRF Connect SDK v3.4.0 / Zephyr 4.4.0 |
 | 기준 보드 | `nrf54l15dk/nrf54l15/cpuapp/nu54dk` |
@@ -72,8 +72,9 @@ NU54DK.boardModel();
 | `boardModel()` | NU54VDK board package와 일치하도록 Core가 고정한 모델 문자열 |
 | `boardTarget()` | build에 사용한 Zephyr board target |
 | `socName()` | build의 SoC 이름 |
-| `ncsVersion()` / `zephyrVersion()` | 고정 compatibility identity |
-| `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION` 반환; 정식 v0.7.0에서 `0.7.0` 반환. 설치한 패키지 버전과 원본 커밋은 `platform.txt`와 `release-manifest.json`에서 확인 |
+| `ncsVersion()` | 0.9.0 후보에서도 고정 문자열 `3.4.0`을 반환한다. 실제 SDK 버전은 설치 폴더의 `release-manifest.json`에서 `ncs_version`과 `ncs_revision`으로 확인한다. |
+| `zephyrVersion()` | 빌드한 Zephyr의 `KERNEL_VERSION_STRING`을 반환한다. |
+| `coreVersion()` | `CoreIdentity.h`의 `NUCODE_CORE_SOURCE_VERSION`을 반환한다. RC와 정식 번호 후보를 구분하려면 `platform.txt`의 `version`과 매니페스트의 `core_revision`을 함께 확인한다. |
 | `deviceId()` | `hwinfo_get_device_id()`의 raw 값을 16진 문자열로 복사 |
 | `resetReport()` | reset cause와 하드웨어 지원 mask를 함께 반환 |
 | `clearResetCause()` | 누적 reset cause latch 제거 |

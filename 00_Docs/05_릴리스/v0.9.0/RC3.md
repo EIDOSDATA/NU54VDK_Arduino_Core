@@ -13,9 +13,19 @@ https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/
 
 ## Nordic nRF54L15 DK에서 확인한 범위
 
-이 ZIP으로 Windows 11과 Ubuntu 26.04.1 LTS에 각각 시험 설치했다. 두 환경에서 임시 Python 설정 없이 Ozone을 열고 Standard Blink의 `writeBuiltinLed(bool)` 86행에 하드웨어 중단점을 걸어 정지와 재개를 확인했다. Windows에서는 두 번째 재개 후 LED0 재점멸도 육안으로 확인했다. [Windows 11 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/c0fd6541b890905b3f1a47b924bc4913c09ae43f/00_Docs/04_검증%20기록/evidence/m41-v090-ozone-launcher-fix-windows11.json) · [Ubuntu 기록](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/7afd8f1b77546234ac51f03161fa354f41c54b7e/00_Docs/04_검증%20기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json)
+보드 메뉴는 **NU54VDK (nRF54L15, Zephyr)**, Feature set은 **Standard peripherals**, Upload probe는 **Nordic DK onboard J-Link (one DK / selected port)**다. 설치본의 Blink를 검증하고 대상 DK에 한 번 업로드한다. 여러 DK가 연결돼 있다면 포트가 어느 보드의 것인지 확인한다.
 
-기본 디버거는 Arduino IDE다. Ozone은 별도로 설치한 뒤 **Tools → Debugger → Open in Ozone**으로 선택한다. NU54VDK 실물 보드의 디버깅 검증은 보류했다.
+- **Arduino IDE (default)**에서 업로드한 원본 `Blink.ino`의 `writeBuiltinLed(bool)` 안 `digitalWrite(...)` 줄(86행)에 중단점을 설정한다. **Start Debugging**으로 해당 보드를 선택하고 **Continue**로 중단점까지 실행한다.
+- **Open in Ozone**은 별도 설치한 Ozone에서 같은 업로드 ELF를 연다. 기본 디버거를 종료하고 **Tools → Debugger → Open in Ozone**을 고른 뒤 **Start Debugging**을 누른다. 시험이 끝나면 Ozone을 닫는다.
+- **Windows 11에서 한글이 깨지면** `gdb-server` 탭의 오류 코드를 확인한다. `E_DEBUG_IMAGE`와 `Verify`가 함께 보이고 ELF가 사용 중이면 세션을 종료하고 원본에서 **Verify → Start Debugging**을 실행한다. 공개 RC3의 한글 출력 문제는 [미공개 0.9.0 후보](README.md)에서 수정했다.
+
+Windows 11의 기본 디버거는 공개 RC3에서, Ozone은 공개 ZIP과 해시가 같은 로컬 RC3에서 확인했다. Ubuntu와 macOS는 공개 RC3에서 두 디버거를 모두 확인했다. NU54VDK 실물 시험은 보류했다. [운영체제별 실기](OZONE_HOST_HANDOFF.md) · [설치·문제 해결](<../../02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
+
+## 정식 지원판으로 돌아가기
+
+추가 URL 목록에서 RC 주소를 제거하고 [정식 인덱스](../../../README.md#빠른-시작)를 등록한다. Boards Manager에서 `0.8.1`을 선택해 설치한 뒤 카드의 설치 버전을 확인한다. 0.8.1에서는 IDE 디버거 메뉴를 제공하지 않는다.
+
+## 공개 파일 대조
 
 | RC3 자산 | SHA-256 |
 | --- | --- |

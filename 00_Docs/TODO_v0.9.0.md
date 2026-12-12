@@ -1,6 +1,8 @@
 # v0.9.0 무선·네트워크 개발 계획
 
-**목표**는 기존 Arduino IEEE 802.15.4·ESB 예제의 사용 범위를 넓히고, OpenThread에서 실제 상대와 네트워크에 가입해 IPv6/UDP 데이터를 주고받을 수 있는 구성을 제공하는 것이다. 공개 지원판은 0.8.1이다. `Dev-0.9.0`에서 `main`의 `cb1e31d6`을 기준으로 M38의 예제·자원 대조와 두 보드의 대표 빌드를 시작했다. SDK는 NCS 3.4.2, 보드 정의는 `fe65f2f0`이다. [SDK 고정 정보](../tools/ci/ncs-3.4.2.lock.json) · [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
+**현재 상태** · M38에서 두 보드의 대표 빌드를 마쳤고, M39·M40에서 Nordic DK 두 대로 무선 통신을 검증했다. M41의 [공개 시험판은 RC3](05_릴리스/v0.9.0/RC3.md)이며, [0.9.0 후보](05_릴리스/v0.9.0/README.md)는 정식 공개 승인 대기 중이다. [남은 결정과 배포 순서](#m39부터-정식-공개까지)
+
+**목표**는 기존 Arduino IEEE 802.15.4·ESB 예제의 사용 범위를 넓히고, OpenThread에서 실제 상대와 네트워크에 가입해 IPv6/UDP 데이터를 주고받을 수 있는 구성을 제공하는 것이다. 공개 지원판은 0.8.1이다. `Dev-0.9.0`에서 `main`의 `cb1e31d6`을 기준으로 M38의 예제·자원 대조와 두 보드의 대표 빌드를 진행했다. SDK는 NCS 3.4.2, 보드 정의는 `fe65f2f0`이다. [SDK 고정 정보](../tools/ci/ncs-3.4.2.lock.json) · [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
 
 ## v0.8.0에서 이어받는 기능
 
@@ -103,32 +105,23 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 제품 소스를 `47a0b54e`로 갱신했다. Mac의 IDE와 macOS·Windows·Ubuntu CLI에서 신규 설치 및 0.8.0·0.8.1 직접 갱신을 확인했다. Mac IDE의 0.8.1 갱신은 같은 프로필에서 재시도해 통과했다. 세 호스트의 Standard Blink 빌드 9건에서 HEX와 ELF 로드 구간 해시가 일치했다. 이후 Windows 11에서 후보로 디버거 오류 표시를 확인했다. 후보를 보드에 업로드하거나 중단점을 재시험하지 않았다. [자산·설치·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 원장](<04_검증 기록/evidence/m41-v090-final-package.json>) · [이전 후보 `bd7805c0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/05_릴리스/v0.9.0)
 
-공개 전 라이선스 검토와 별도 게시 승인이 남았다. 이후 태그·Release 게시, 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 마감한다.
+
+[고지 파일 대조](<04_검증 기록/evidence/m41-v090-47a0b54e-notices.json>)에서 배포 파일 7개와 Python 도구 3개를 확인했다. 파일 대조, 배포 조건에 대한 판단, 소유자의 정식 게시 승인을 구분한다. [검사 항목 및 담당자](05_릴리스/v0.9.0/README.md#sdk-표시와-배포-고지)
 
 ## M41 Ozone 프로젝트 수정과 재검증
 
-이전 후보에서 Ozone 3.52a의 프로젝트 구문 오류 86이 발생했다. 생성기를 수정한 후보를 Mac에 새로 설치하고 **Open in Ozone**에서 별칭으로 Blink 보드를 골랐다. 프로젝트 편집·재플래싱 없이 중단점에서 확인한 PC는 `0xBE32`다. 실행을 재개한 뒤 LED0가 다시 점멸하는 것을 사용자가 육안으로 확인했고, GPIO 출력 전환 간격 중앙값은 250.515 ms였다. 장치 시험은 macOS·Nordic DK의 Ozone 도입 평가로 수행했다. 정식 공개는 별도 승인 대기다. [새 설치본 실기](<04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) · [보드별 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
-
-공개 프리릴리스 `0.9.0-rc.2`는 `bd7805c0`에서 만들었다. Windows 11에서 Standard Blink를 빌드해 시험 DK에 한 번 업로드했다. RC2 기본 런처는 `_socket` 오류로 종료됐다. 디버거 Python 경로를 임시로 바꾸고 같은 ELF로 Ozone 3.50a 연결·하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했고 Ozone 종료도 확인했다. Ubuntu는 같은 DK에 Blink를 한 번 업로드했다. 기본 런처의 SDK Python 로딩 오류 및 Ozone 3.40i의 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a에서 같은 ELF로 86행 중단점(PC `0x0000BE34`)과 재개를 확인했다. 사용자 LED0 점멸 확인 후 Ozone을 종료했다. [Ubuntu 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-ubuntu-runtime.json>) · [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) [새 PC에 붙여 넣을 메시지](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md) · [공개 RC2의 macOS 설치](<04_검증 기록/evidence/m41-v090-rc2-public-install-macos.json>)
-
-Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는 디버거가 Boards Manager Python을 설치 위치에서 직접 실행하도록 수정했다. `6d0881d3`의 로컬 패키지를 Ubuntu에 설치해 첫 Start Debugging으로 Ozone 3.52a가 열리고, 대상 DK의 86행 중단점(PC `0x0000BE34`)에서 정지·재개하는 것을 확인했다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
-
-**Windows 11의 Ozone 실행기 오류는 로컬 `0.9.0-rc.3`에서 해결 완료.** 첫 **Start Debugging**에서 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
-
-**RC3 공개 완료.** 수정 소스 `6d0881d3`에 `v0.9.0-rc.3` 태그를 달고 프리릴리스를 게시했다. 공개 자산 7개의 크기와 SHA-256을 모두 대조했다. Nordic nRF54L15 DK를 기준으로 검증을 이어간다. 사용자 요청에 따라 NU54VDK 실물 검증은 보류한다. [RC3 설치 안내](05_릴리스/v0.9.0/RC3.md) · [패키지 원장](<04_검증 기록/evidence/m41-v090-rc3-package.json>) · [공개 원장](<04_검증 기록/evidence/m41-v090-rc3-publication.json>)
-
-**M41 · Ubuntu 공개 RC3 실기 완료.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
-
-**M41 · macOS 공개 RC3 실기 완료.** Nordic DK(3094)에 한 번 업로드한 Standard Blink로 Arduino IDE 기본 디버거와 Ozone 3.52a의 86행 중단점·재개와 프로브 반환을 확인했다. 격리 프로필에서 디버그 CLI도 IDE와 같은 설정 파일을 읽도록 연결했다. 두 디버거 모두 임시 Python 설정 없이 실행됐다. Ozone에서 두 번째로 재개한 뒤 사용자가 LED0 점멸을 확인했다. [macOS 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
-
-**M41 · Windows 11 IDE에서 0.9.0 후보의 한글 표시 확인 완료.** RC3의 `gdbserver`가 CLI의 UTF-8 초기화를 건너뛰어 Windows에서 오류와 안내가 CP949로 출력됐다. Arduino IDE와 Ozone의 공통 진입점을 수정했다. 두 경로에서 표준 출력과 오류의 UTF-8 회귀 시험을 통과했다. Arduino IDE 2.3.11에서 공개 RC3의 깨짐을 재현하고, 수정 후보의 `gdb-server` 탭에서 보드 선택 안내와 `E_DEBUG_IMAGE`의 한글 및 `확인(✓, Verify)`을 확인했다. [Windows IDE 한글 표시 검증](<04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>)
+| 버전 | 변경과 관찰 결과 | 근거 |
+| --- | --- | --- |
+| RC1 이후 후보 `bd7805c0` | Ozone 3.52a 프로젝트 구문 오류 86 수정. Mac에서 Nordic DK의 중단점과 재개 확인 | [Mac 도입 평가](<04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) |
+| 공개 RC2 | Windows `_socket` 및 Ubuntu `libpython3.12.so.1.0` 로딩 실패. 우회 후 결과와 최초 오류를 보존 | [RC2 원장과 재시험](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#기존-공개-rc2-및-mac-기준선) |
+| RC3 `6d0881d3` | Boards Manager Python 직접 실행. Windows·Ubuntu·macOS의 Nordic DK에서 두 디버거와 LED0 재점멸 확인 | [공개 자산](<04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [호스트별 실제 패키지와 결과](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#호스트별-결과) |
+| 미공개 0.9.0 `47a0b54e` | Windows 디버거 한글 출력 수정. IDE에서 `확인(✓, Verify)`까지 확인 | [RC3와 후보 비교](<04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>) |
 
 ## M39부터 정식 공개까지
 
-| 단계 | 목표 | 다음 단계로 넘길 증거 |
-| --- | --- | --- |
-| M39 · IEEE 802.15.4·ESB | 실제 송수신 상대와 채널·주소 필터·페이로드·ACK/재시도, 시간 초과 뒤 복구 및 stop/restart를 확인한다. 변경한 공존 조합에서 BLE 서비스도 확인한다. | 단독 짝 예제는 송수신 2대, 지정 내부 공존 예제는 DUT·무선 상대·BLE 상대의 세 역할을 기준으로 양방향 데이터와 오류·복구 결과를 기록한다. |
-| M40 · OpenThread | 지원할 역할(FTD/MTD, 라우터/자식)과 구성을 선정한다. 실제 상대와 데이터셋 생성·가입·탈퇴, IPv6/UDP 통신, 상대 단절·재부팅 후 복구 및 저전력 동작을 검증한다. | 역할별 네트워크와 저장 조건, 교환한 패킷·재가입 결과. 외부망 연결을 제공하는 구성은 Border Router 장비와 경로를 명시한다. |
-| M41 · 릴리스 | 보드·Feature set·역할별 지원표를 확정한다. 후보 패키지의 신규 설치와 v0.8.0·현재 공개판 v0.8.1에서의 갱신, 기존 프로파일 전환 및 대표 예제를 검증한다. | Windows·Ubuntu·macOS 설치 결과, 실기 조건, 자산 해시와 제한을 정리한다. 별도 공개 승인 후 태그·Release 게시, 공개 해시·stable 인덱스 설치 확인, main 병합·CI 및 배포 브랜치 확인 순서로 마감한다. |
+- **M39·M40 완료 범위**는 [무선 실기](#m39-무선-실기-결과)와 [OpenThread 실기](#m40-openthread-실기-결과)에 있다. 지정 역할과 시험 구성별 지원 범위는 [지원표](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)를 따른다.
+- **M41 문서 정비**에서 설치·디버거·지원표와 배포 고지, 도구 안내 및 설치본 링크를 대조했다. [기존 후보 ZIP에서 열리지 않는 링크 21개](05_릴리스/v0.9.0/README.md#후보-zip의-문서-링크)를 개발 브랜치에서 고쳤다. 변경 파일과 검사 결과는 [문서 감사 원장](document-review.json)에 기록했다.
+- **공개 전** 배포 조건 검토 결과와 게시할 소스·자산을 확정하고 프로젝트 소유자의 명시적 승인을 받는다. NU54VDK 실물 검증은 보류한다.
+- **승인 후** 태그·Release 게시 → 공개 파일 해시 대조 → stable 인덱스 갱신 및 실제 설치 확인 → `main` 병합과 CI·배포 브랜치 확인 순으로 진행한다.
 
 v0.10.0은 M42~M45에서 Matter를 다룬다. Thread를 전송 경로로 선택하면 M40의 실제 네트워크 근거를 사용한다. M42에서 보드별 메모리·저장 영역과 자격 증명, 업데이트 경로를 정한 뒤 예제, 실제 커미셔너 시험, 배포 순으로 진행한다. 독립 API 개선과 v0.11.0 이후 버전의 배정은 별도 결정 사항이다. [후속 버전과 의존성](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
