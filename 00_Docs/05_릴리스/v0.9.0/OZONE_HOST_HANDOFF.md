@@ -12,7 +12,13 @@ Windows 11의 공개 RC3는 신규 설치와 세 갱신 경로를 통과했다. 
 macOS에서 Ozone과 프로브 소유 프로세스가 종료되고 잠금을 다시 획득해 반환한 뒤에도 Arduino IDE의 **Threads**에는 `(debug_ui=ozone) RUNNING`이 남았다. **Stop**을 누른 뒤에도 표시가 남아 격리 IDE를 종료했다. 표시가 남는 원인은 확인하지 못했다. 재현 시 Ozone 프로세스와 실제 잠금 상태를 함께 기록한다.
 - **NU54VDK 실물 검증은 보류**한다. Arduino 메뉴의 보드 이름은 두 보드가 공유한다. 실제 대상은 시험용 Nordic nRF54L15 DK 한 대다.
 
+## Windows 11에서 0.9.0 후보의 한글 표시 확인
+
+Arduino IDE 2.3.11에서 각 설치본의 Blink를 새 경로로 복사해 **Verify**만 했다. 마지막 업로드 ELF와 사본의 디버그 ELF가 다른 상태로 **Start Debugging**을 눌러 3094를 선택했다. Windows에서 GDB가 열어 둔 ELF의 교체가 거부되면 `gdb-server` 탭에 `E_DEBUG_IMAGE`가 표시된다. 공개 RC3에서는 한글이 깨졌고, 후보에서는 보드 선택 안내와 `확인(✓, Verify)`을 포함한 오류 문장이 정상으로 보였다. 이 시험은 안내를 확인하고 종료했다. [Windows IDE 한글 표시 검증](<../../04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>)
+
 ## 격리 프로필에서 재현할 때
+
+Windows에서 IDE 설정만 후보로 바꾸면 빌드는 후보를 쓰고 디버그 버튼은 기본 RC3를 실행할 수 있다. 실제로 첫 실행의 `--platform-root`가 RC3여서 보드 선택을 취소했다. 이 PC에서는 `%LOCALAPPDATA%\Arduino15\arduino-cli.yaml`이 없었다. 그 경로에 `%USERPROFILE%\.arduinoIDE\arduino-cli.yaml`과 같은 후보 설정을 임시로 두고 `core list`와 `debug -I`로 확인했다. 재시도에서는 실행 중인 Python 경로와 `--platform-root`가 모두 후보 설치 폴더를 가리켰다. 시험 뒤 기존 설정을 복원했다.
 
 Mac의 첫 Start Debugging에서 `Unknown FQBN: unknown package nucode`가 표시됐다. 같은 격리 HOME에서 내장 CLI의 `core list`와 `debug -I`를 실행해 보드 패키지를 찾지 못하는 것을 확인했다. 격리 HOME 안의 `Library/Arduino15/arduino-cli.yaml`을 해당 프로필의 `.arduinoIDE/arduino-cli.yaml`에 연결해 해결했다. 재시험에는 업로드 때 만든 ELF를 그대로 썼다.
 

@@ -50,8 +50,8 @@ class OzoneHandoffTests(unittest.TestCase):
                         bridge.own_session(ROOT, "a" * 64, "J-Link")
 
     def test_ozone_requires_explicit_menu_selection(self):
-        boards = (ROOT / "boards.txt").read_text()
-        platform = (ROOT / "platform.txt").read_text()
+        boards = (ROOT / "boards.txt").read_text(encoding="utf-8")
+        platform = (ROOT / "platform.txt").read_text(encoding="utf-8")
         self.assertLess(boards.index("menu.debug_ui.arduino="), boards.index("menu.debug_ui.ozone="))
         self.assertIn("nu54.debug.frontend=arduino\n", platform)
         self.assertIn("menu.debug_ui.ozone.nu54.debug.frontend=ozone", boards)

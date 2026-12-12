@@ -2,7 +2,7 @@
 
 **공개 승인 대기.** 현재 Boards Manager에서 지원하는 버전은 **0.8.1**이다. 0.9.0 후보는 제품 소스 `47a0b54e`에서 생성했다. 디버거가 Boards Manager의 Python을 직접 실행하도록 하고 Windows 디버그 콘솔의 한글 출력을 수정했다. 기존 IEEE 802.15.4·ESB의 송수신과 BLE 공존을 보강하고, Nordic DK 두 대에서 OpenThread 라우터·자식 간 통신과 재가입을 확인했다. 두 보드에서 검증한 역할과 디버거는 지원표에 정리했다. 기본 Feature set은 **Standard peripherals**, 기본 디버거는 **Arduino IDE**다. [현재 공개판](../v0.8.1/README.md) · [두 보드의 기능·실기 지원표](SUPPORT_MATRIX.md)
 
-**공개 RC3**는 디버거가 Boards Manager의 Python을 직접 실행하도록 수정한 `6d0881d3`에서 생성했다. 아래 0.9.0 후보는 설치·갱신과 빌드를 시험했다. Nordic DK의 디버거 실기 결과는 각 시험에 사용한 버전에만 해당한다. Windows 11 IDE에서 새 후보의 한글 오류 표시는 아직 확인하지 않았다. [RC3 설치](RC3.md) · [RC3 공개 원장](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [실기 절차](OZONE_HOST_HANDOFF.md) · [기존 RC2](RC2.md)
+**공개 RC3**는 디버거가 Boards Manager의 Python을 직접 실행하도록 수정한 `6d0881d3`에서 생성했다. 아래 0.9.0 후보는 설치·갱신과 빌드를 시험했다. Nordic DK의 디버거 실기 결과는 각 시험에 사용한 버전에만 해당한다. Windows 11의 Arduino IDE 2.3.11에서 공개 RC3의 한글 깨짐을 재현했다. 같은 조건에서 0.9.0 후보는 한글 오류와 `확인(✓, Verify)`을 정상 표시했다. [Windows IDE 한글 표시 검증](<../../04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>) · [RC3 설치](RC3.md) · [RC3 공개 원장](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [실기 절차](OZONE_HOST_HANDOFF.md) · [기존 RC2](RC2.md)
 
 ## 1. 자산 생성과 해시
 

@@ -58,7 +58,7 @@ Ubuntu 26.04.1 LTS의 공개 RC2에서 SDK Python이 `libpython3.12.so.1.0`을 �
 
 **Windows 11 · Nordic DK · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**에서 임시 Python 설정 없이 Boards Manager의 `python.exe`로 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
 
-Windows의 공개 RC3에서 `gdb-server` 탭의 한글이 깨졌다. `47a0b54e`에서 실행기의 UTF-8 초기화를 수정하고 두 디버거의 출력 바이트를 검증했다. 다음 패키지의 IDE 화면 확인은 남아 있다. [진단 원장](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
+Windows의 공개 RC3에서 `gdb-server` 탭의 한글이 깨졌다. `47a0b54e`에서 실행기의 UTF-8 초기화를 수정하고 두 디버거의 출력 바이트를 검증했다. Windows 11의 Arduino IDE 2.3.11에서 0.9.0 후보로 보드 선택 안내와 `E_DEBUG_IMAGE`의 한글·체크 표시(✓)를 확인했다. 이 시험에서는 업로드나 중단점 시험을 반복하지 않았다. [Windows IDE 한글 표시 검증](<../../04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>) · [출력 바이트 검증](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
 
 **Ubuntu 26.04.1 LTS · 공개 RC3.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
 

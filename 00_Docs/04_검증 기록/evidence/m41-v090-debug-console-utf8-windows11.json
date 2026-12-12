@@ -63,6 +63,8 @@
     "skipped_test": "test_posix_post_install_preserves_literal_argv_and_child_exit",
     "failed": 0
   },
-  "fixed_package_ide_visual": "NOT_RUN",
+  "initial_fixed_package_ide_visual": "NOT_RUN",
+  "fixed_package_ide_visual": "PASS",
+  "fixed_package_ide_evidence": "m41-v090-47a0b54e-ide-utf8-windows11.json",
   "public_rc3_unchanged": true
 }

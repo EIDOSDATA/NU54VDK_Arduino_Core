@@ -12,6 +12,8 @@ macOS 27.2.1에서 공개 RC3를 격리 설치하고 Nordic DK(3094)에 한 번 
 
 ## v0.9.0 M41 정식 번호 패키지
 
+Windows 11에서 공개 RC3와 0.9.0 후보로 같은 디버그 오류를 유도했다. Arduino IDE 2.3.11의 `gdb-server` 탭에서 후보의 보드 안내와 `확인(✓, Verify)`을 포함한 오류가 정상 표시됐다. 보드에 다시 쓰지 않았다. [IDE 화면 대조·실행 경로](evidence/m41-v090-47a0b54e-ide-utf8-windows11.json)
+
 0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. Windows 11에서는 RC2 기본 런처의 `_socket` 오류를 재현했다. 디버거 Python 경로를 임시로 바꿔 실제 Ozone 3.50a 연결·Blink 하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 26.04.1 LTS에서는 SDK Python 로딩 오류와 Ozone 3.40i 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a로 같은 업로드 ELF의 하드웨어 중단점과 재개를 확인했고, 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](evidence/m41-v090-ozone-ubuntu-runtime.json) · [Windows 11 실기 원장](evidence/m41-v090-ozone-windows11-runtime.json) [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 
