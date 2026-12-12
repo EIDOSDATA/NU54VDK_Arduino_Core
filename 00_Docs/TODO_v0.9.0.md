@@ -117,6 +117,8 @@ Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는
 
 **M41 · Ubuntu 공개 RC3 실기 완료.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
 
+**M41 · macOS 공개 RC3 실기 완료.** Nordic DK(3094)에 한 번 업로드한 Standard Blink로 Arduino IDE 기본 디버거와 Ozone 3.52a의 86행 중단점·재개와 프로브 반환을 확인했다. 격리 프로필에서 디버그 CLI도 IDE와 같은 설정 파일을 읽도록 연결했다. 두 디버거 모두 임시 Python 설정 없이 실행됐다. Ozone에서 두 번째로 재개한 뒤 사용자가 LED0 점멸을 확인했다. [macOS 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
+
 **M41 · Windows 디버그 콘솔 한글 출력은 개발 소스에서 해결 완료.** RC3의 `gdbserver`가 CLI의 UTF-8 초기화를 건너뛰어 Windows에서 오류와 안내가 CP949로 출력됐다. Arduino IDE와 Ozone의 공통 진입점을 수정했다. 두 경로에서 표준 출력과 오류의 UTF-8 회귀 시험을 통과했다. 공개 RC3에는 이 수정이 없다. 다음 패키지로 IDE의 오류 표시를 재확인한다.
 
 ## M39부터 정식 공개까지

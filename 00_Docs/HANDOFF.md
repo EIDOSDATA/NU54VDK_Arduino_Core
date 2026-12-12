@@ -17,7 +17,7 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 현재 개발 브랜치는 `Dev-0.9.0`이고, `main`과 `Release-0.8.1`은 공개판 기준입니다. 이전 지원 브랜치의 마지막 커밋과 복원 번들 해시는 [브랜치 정리 기록](<04_검증 기록/evidence/v0.8.1-support-branches.json>)에 있습니다.
 
-**공개 시험판은 [0.9.0-rc.3](05_릴리스/v0.9.0/RC3.md)입니다.** 디버거 실행기를 수정한 `6d0881d3`에서 생성했습니다. Windows와 Ubuntu에서 시험한 ZIP과 공개 ZIP의 SHA-256이 같습니다. [공개 자산 7개 확인](<04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [Ubuntu·Mac에서 이어서 확인하기](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+**공개 시험판은 [0.9.0-rc.3](05_릴리스/v0.9.0/RC3.md)입니다.** 디버거 실행기를 수정한 `6d0881d3`에서 생성했습니다. Windows와 Ubuntu에서 시험한 ZIP과 공개 ZIP의 SHA-256이 같습니다. [공개 자산 7개 확인](<04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [호스트별 디버거 실기와 재현 절차](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 Nordic nRF54L15 DK에서 검증을 이어가고 NU54VDK 실물 검증은 보류합니다. 정식 패키징에는 아직 아래 후보가 고정돼 있습니다. 수정 소스로 갱신한 뒤 설치·갱신 시험을 다시 진행합니다.
 
@@ -36,6 +36,8 @@ Nordic nRF54L15 DK에서 검증을 이어가고 NU54VDK 실물 검증은 보류�
 **Windows 11에서 로컬 `0.9.0-rc.3`의 Ozone 실기를 통과했습니다.** 첫 **Start Debugging**에서 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었습니다. Standard Blink를 한 번 업로드하고 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했습니다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했습니다. Ozone을 종료하고 프로브 잠금 해제를 확인했습니다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
 
 **Ubuntu 26.04.1 LTS에서 공개 RC3의 두 디버거 실기를 통과했습니다.** 공개 인덱스에서 신규 설치해 시험 DK(3094)에 Standard Blink를 한 번 업로드했습니다. 기본 디버거는 86행(PC `0x0000BE32`)에서 정지해 변수·호출 스택·Step Over·재개를 확인했습니다. Ozone 3.52a는 같은 ELF로 86행(PC `0x0000BE34`)에 멈춘 뒤 재개했습니다. 사용자가 LED0 재점멸을 확인했고, 두 세션의 프로브 잠금 반환도 확인했습니다. [Ubuntu 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
+
+**macOS 27.2.1에서 공개 RC3의 두 디버거 실기를 통과했습니다.** 연결한 Nordic DK 두 대 중 3094에 Standard Blink를 한 번 업로드했습니다. Arduino IDE 2.3.11에서 원본 86행(PC `0x0000BE32`), `high=true`와 호출 스택을 확인했습니다. Step Over로 `digitalWrite`에 멈춘 뒤 재개했습니다. Ozone 3.52a에서는 같은 ELF로 86행(PC `0x0000BE34`)에 두 번 멈췄습니다. 두 번째 재개 후 사용자가 LED0 재점멸을 확인했습니다. 두 세션 모두 종료 후 프로브 잠금을 반환했습니다. [macOS 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
 
 ### v0.8.1 업로드 개선 기록
 

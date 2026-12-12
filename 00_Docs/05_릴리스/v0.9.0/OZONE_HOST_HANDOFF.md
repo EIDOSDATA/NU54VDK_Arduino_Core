@@ -4,11 +4,15 @@
 
 Windows 11의 공개 RC3는 신규 설치와 세 갱신 경로를 통과했다. 기본 디버거는 **마지막 업로드에 사용한 스케치 원본**에서 중단점을 확인했다. 내용이 같은 다른 폴더의 사본에 설정한 중단점은 적중하지 않았다. `gdb-server`의 한글 출력 수정은 `47a0b54e`부터 적용되며 공개 RC3에는 없다. [Windows 설치·갱신](<../../04_검증 기록/evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<../../04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
 
-## Ubuntu와 Mac에서 이어서 확인할 항목
+## Ubuntu와 macOS의 공개 RC3 실기 결과
 
 - **Ubuntu 26.04.1 LTS · PASS.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
-- **Mac**에서는 이전 정식 번호 후보로 Ozone을 확인했다. 공개 RC3의 Python 실행 경로와 중단점·재개를 다시 확인한다. 기본 디버거도 같은 ELF로 회귀 시험한다.
+- **macOS 27.2.1 arm64 · PASS.** Nordic DK(3094)에 Standard Blink를 한 번 업로드했다. Arduino IDE 2.3.11은 원본 86행에서 `high=true`와 PC `0x0000BE32`를 표시했다. Step Over 후 `digitalWrite`(PC `0x0000F10E`)에서 재개했다. Ozone 3.52a는 같은 ELF의 86행에 두 번 멈췄고 두 번 모두 PC는 `0x0000BE34`였다. 두 번째 Continue 후 사용자가 LED0 재점멸을 확인했다. 두 디버거 모두 Boards Manager Python을 직접 실행했고 종료 후 프로브 잠금을 반환했다. [macOS 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
 - **NU54VDK 실물 검증은 보류**한다. Arduino 메뉴의 보드 이름은 두 보드가 공유한다. 실제 대상은 시험용 Nordic nRF54L15 DK 한 대다.
+
+## 격리 프로필에서 재현할 때
+
+Mac의 첫 Start Debugging에서 `Unknown FQBN: unknown package nucode`가 표시됐다. 같은 격리 HOME에서 내장 CLI의 `core list`와 `debug -I`를 실행해 보드 패키지를 찾지 못하는 것을 확인했다. 격리 HOME 안의 `Library/Arduino15/arduino-cli.yaml`을 해당 프로필의 `.arduinoIDE/arduino-cli.yaml`에 연결해 해결했다. 재시험에는 업로드 때 만든 ELF를 그대로 썼다.
 
 ## 각 PC의 Codex에 붙여 넣기
 
