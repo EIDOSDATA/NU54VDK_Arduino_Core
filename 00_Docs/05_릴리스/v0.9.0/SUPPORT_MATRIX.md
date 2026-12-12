@@ -60,4 +60,6 @@ Ubuntu 26.04.1 LTS의 공개 RC2에서 SDK Python이 `libpython3.12.so.1.0`을 �
 
 Windows의 공개 RC3에서 `gdb-server` 탭의 한글이 깨졌다. `47a0b54e`에서 실행기의 UTF-8 초기화를 수정하고 두 디버거의 출력 바이트를 검증했다. 다음 패키지의 IDE 화면 확인은 남아 있다. [진단 원장](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
 
-두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Ubuntu의 Arduino IDE 기본 디버거 실기는 대기 중이다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
+**Ubuntu 26.04.1 LTS · 공개 RC3.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
+
+두 디버거는 선택한 보드에 마지막으로 업로드한 ELF를 사용한다. Ozone 자체는 사용자가 별도 설치한다. 학습·도입 평가와 회사 제품의 출시 검수에는 각 용도에 맞는 사용권 조건이 적용된다. [Arduino IDE 실기 원장](<../../04_검증 기록/evidence/v090-arduino-native-debug.json>) · [기존 Ozone 실행기 시험](<../../04_검증 기록/evidence/v090-ozone-optional.json>) · [설치·사용 조건](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)

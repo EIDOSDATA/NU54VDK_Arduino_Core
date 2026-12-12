@@ -23,7 +23,7 @@ Nordic nRF54L15 DK에서 검증을 이어가고 NU54VDK 실물 검증은 보류�
 
 **M41의 정식 번호 후보는 `bd7805c0`입니다.** Ozone 3.52a가 이전 후보 `2caf79ba`의 프로젝트 문법을 거부해 생성기를 수정했습니다. 수정 후보로 Mac의 IDE에서 신규 설치와 0.8.0·0.8.1 직접 갱신을 확인했고, macOS·Windows·Ubuntu CLI 세 경로씩 설치본 Blink 빌드 9건이 통과했습니다. 두 보드 예제 회귀 32건은 RC1으로 수행했습니다. 정식 공개는 결과 보고 후 별도 승인으로 진행합니다. [수정 후보의 자산·설치](05_릴리스/v0.9.0/README.md) · [RC1 회귀](05_릴리스/v0.9.0/RC1.md) · [두 보드의 지원 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 
-**Arduino IDE 기본 디버거**는 macOS의 IDE 2.3.11에서 확인했습니다. 연결한 Nordic DK 두 대 중 한 대를 별칭으로 골라 온보드 J-Link로 Blink 소스 중단점, 한 줄 실행, 변수 확인, 실행 재개를 검증했습니다. IDE에 열린 스케치 사본과 보드에 마지막으로 업로드한 ELF가 다르면, 디버그 버튼을 한 번 더 눌러 선택한 보드의 심볼과 소스를 엽니다. Ubuntu의 기본 디버거 실기는 남아 있습니다. NU54VDK 실물 검증은 보류했습니다. [디버그 사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>) · [IDE 실기 원장](<04_검증 기록/evidence/v090-arduino-native-debug.json>)
+**Arduino IDE 기본 디버거**는 macOS의 IDE 2.3.11에서 확인했습니다. 연결한 Nordic DK 두 대 중 한 대를 별칭으로 골라 온보드 J-Link로 Blink 소스 중단점, 한 줄 실행, 변수 확인, 실행 재개를 검증했습니다. IDE에 열린 스케치 사본과 보드에 마지막으로 업로드한 ELF가 다르면, 디버그 버튼을 한 번 더 눌러 선택한 보드의 심볼과 소스를 엽니다. NU54VDK 실물 검증은 보류했습니다. [디버그 사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>) · [IDE 실기 원장](<04_검증 기록/evidence/v090-arduino-native-debug.json>)
 
 **Windows 11에서 공개 RC3의 Arduino IDE 기본 디버거 실기를 통과했습니다.** 업로드에 쓴 원본 Blink에서 86행 중단점(PC `0x0000BE32`), 변수·호출 스택, 한 줄 실행과 재개를 확인했습니다. 사용자가 LED0 재점멸을 확인한 뒤 세션을 종료하고 프로브 잠금을 반환했습니다. 내용이 같아도 다른 경로의 사본에 건 중단점은 적중하지 않았습니다. RC3의 한글 출력 문제를 고친 `47a0b54e`는 개발 소스입니다. 다음 패키지에서 IDE의 한글 표시를 확인합니다. [Windows 설치·갱신](<04_검증 기록/evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
 
@@ -34,6 +34,8 @@ Nordic nRF54L15 DK에서 검증을 이어가고 NU54VDK 실물 검증은 보류�
 **개발 브랜치의 Arduino 디버거는 Boards Manager Python을 설치 위치에서 직접 실행합니다.** 수정 소스 `6d0881d3`의 시험 설치본에서 **Start Debugging**을 한 번 눌러 Ubuntu의 Ozone 3.52a를 열었습니다. 시험 DK의 `Blink.ino` 86행에서 정지(PC `0x0000BE34`)하고 재개했습니다. [Ubuntu 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-ubuntu.json>)
 
 **Windows 11에서 로컬 `0.9.0-rc.3`의 Ozone 실기를 통과했습니다.** 첫 **Start Debugging**에서 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었습니다. Standard Blink를 한 번 업로드하고 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했습니다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했습니다. Ozone을 종료하고 프로브 잠금 해제를 확인했습니다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
+
+**Ubuntu 26.04.1 LTS에서 공개 RC3의 두 디버거 실기를 통과했습니다.** 공개 인덱스에서 신규 설치해 시험 DK(3094)에 Standard Blink를 한 번 업로드했습니다. 기본 디버거는 86행(PC `0x0000BE32`)에서 정지해 변수·호출 스택·Step Over·재개를 확인했습니다. Ozone 3.52a는 같은 ELF로 86행(PC `0x0000BE34`)에 멈춘 뒤 재개했습니다. 사용자가 LED0 재점멸을 확인했고, 두 세션의 프로브 잠금 반환도 확인했습니다. [Ubuntu 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
 
 ### v0.8.1 업로드 개선 기록
 

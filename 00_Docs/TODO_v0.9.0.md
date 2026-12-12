@@ -115,6 +115,8 @@ Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는
 
 **RC3 공개 완료.** 수정 소스 `6d0881d3`에 `v0.9.0-rc.3` 태그를 달고 프리릴리스를 게시했다. 공개 자산 7개의 크기와 SHA-256을 모두 대조했다. Nordic nRF54L15 DK를 기준으로 검증을 이어간다. 사용자 요청에 따라 NU54VDK 실물 검증은 보류한다. [RC3 설치 안내](05_릴리스/v0.9.0/RC3.md) · [패키지 원장](<04_검증 기록/evidence/m41-v090-rc3-package.json>) · [공개 원장](<04_검증 기록/evidence/m41-v090-rc3-publication.json>)
 
+**M41 · Ubuntu 공개 RC3 실기 완료.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
+
 **M41 · Windows 디버그 콘솔 한글 출력은 개발 소스에서 해결 완료.** RC3의 `gdbserver`가 CLI의 UTF-8 초기화를 건너뛰어 Windows에서 오류와 안내가 CP949로 출력됐다. Arduino IDE와 Ozone의 공통 진입점을 수정했다. 두 경로에서 표준 출력과 오류의 UTF-8 회귀 시험을 통과했다. 공개 RC3에는 이 수정이 없다. 다음 패키지로 IDE의 오류 표시를 재확인한다.
 
 ## M39부터 정식 공개까지

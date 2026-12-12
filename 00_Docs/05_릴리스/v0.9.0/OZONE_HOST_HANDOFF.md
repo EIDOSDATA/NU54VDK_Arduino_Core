@@ -6,7 +6,7 @@ Windows 11의 공개 RC3는 신규 설치와 세 갱신 경로를 통과했다. 
 
 ## Ubuntu와 Mac에서 이어서 확인할 항목
 
-- **Ubuntu**에서는 동일 ZIP으로 Ozone 3.52a의 정지와 재개까지 확인했다. 공개 URL 설치, 재개 후 LED0 육안 확인, Arduino IDE 기본 디버거 실기를 이어간다.
+- **Ubuntu 26.04.1 LTS · PASS.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
 - **Mac**에서는 이전 정식 번호 후보로 Ozone을 확인했다. 공개 RC3의 Python 실행 경로와 중단점·재개를 다시 확인한다. 기본 디버거도 같은 ELF로 회귀 시험한다.
 - **NU54VDK 실물 검증은 보류**한다. Arduino 메뉴의 보드 이름은 두 보드가 공유한다. 실제 대상은 시험용 Nordic nRF54L15 DK 한 대다.
 

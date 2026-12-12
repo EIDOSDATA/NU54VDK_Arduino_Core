@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tested_on_kst": "2026-12-12",
+  "platform": {
+    "version": "0.9.0-rc.3",
+    "installation": "Arduino IDE의 내장 CLI와 격리된 데이터 디렉터리를 사용해 공개 인덱스에서 신규 설치했다.",
+    "index_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/package_nucode_nu54dk_rc_index.json",
+    "index_sha256": "74f160076614a96e70a1cde3b66bff2bde2bcdbcc898cad58647e1bef32b1feb",
+    "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+    "public_manifest_sha256": "7439cffd26cebd119634dc90eb65b7667a617d7120b06ded279bcc25695e2ce6",
+    "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+  },
+  "host": {
+    "os": "Ubuntu 26.04.1 LTS x86_64",
+    "kernel": "7.0.0-48-generic",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "cortex_debug": "1.5.1",
+    "ozone": "3.52a",
+    "ozone_selection": "시험 IDE 프로세스의 NUCODE_OZONE_PATH로 Ozone 3.52a를 지정했다.",
+    "gui": "이 Ubuntu PC의 임시 X11 세션에서 실제 Arduino IDE와 Ozone GUI를 조작했다.",
+    "ncs": "v3.4.2",
+    "toolchain_bundle_id": "197d1ad490"
+  },
+  "target": {
+    "board": "Nordic nRF54L15 DK",
+    "probe_suffix": "3094",
+    "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "connected_dks": 2,
+    "upload_port": "/dev/ttyACM2",
+    "picker_vcom1": "/dev/ttyACM3",
+    "nu54vdk_physical": "NOT_RUN"
+  },
+  "build_and_upload": {
+    "status": "PASS",
+    "entry": "Arduino IDE Upload",
+    "sketch": "NUCODE_NU54DK/examples/Blink/Blink.ino",
+    "feature_set": "standard",
+    "upload_probe": "Nordic DK onboard J-Link (one DK / selected port)",
+    "first_attempt": {
+      "started_utc": "2026-12-12T09:30:48Z",
+      "error": "[NU54:E_PLATFORM_COPY_STALE] 설치 package bytes가 cache key 계산 이후 변경됐습니다. 다시 compile하십시오.",
+      "cause": "IDE 줄 탐색 중 설치본 Blink 주석에 임시 입력이 생겼다.",
+      "flash_started": false,
+      "recovery": "원본 스케치 SHA-256을 복원한 뒤 다시 빌드했다."
+    },
+    "probe_lock_root": "누락된 /tmp/n54를 업로드 전에 사용자 소유 0700으로 만들었다.",
+    "successful_uploads": 1,
+    "flash_finished_utc": "2026-12-12T09:33:55.297701Z",
+    "sector_erase_count": 20,
+    "bytes_programmed": 81920,
+    "auto_unlock": false,
+    "recover_requested": false,
+    "driver_auto_update_disabled_before_probe_open": true,
+    "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "elf_sha256": "11951e53d941e53ce847cb46dea108cd6d8e096428933ecc5d3f55bfe88cd54c",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "receipt_sha256_after_upload": "ba0997db936f3e2ca48c7c6858a2d4ed05c2bdae9784a066c7b86abc39f27de0",
+    "receipt_sha256_after_both_debuggers": "ba0997db936f3e2ca48c7c6858a2d4ed05c2bdae9784a066c7b86abc39f27de0",
+    "additional_uploads": 0
+  },
+  "arduino_ide_debugger": {
+    "status": "PASS",
+    "start_debugging_utc": "2026-12-12T09:34:02Z",
+    "python_process": {
+      "python": "packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/bin/python3.12",
+      "isolated": true,
+      "python_overrides": [],
+      "frontend": "arduino"
+    },
+    "backend": "SDK Arm GDB, pyOCD, Nordic DK onboard J-Link",
+    "connect_mode": "attach",
+    "first_attach_stop": "__enable_irq · cmsis_gcc.h:800",
+    "breakpoint": {
+      "first_hit_utc": "2026-12-12T09:34:20Z",
+      "second_hit_utc": "2026-12-12T09:35:01Z",
+      "file": "Blink.ino",
+      "line": 86,
+      "symbol": "writeBuiltinLed(bool)",
+      "pc": "0x0000BE32",
+      "hardware_evidence": "GDB가 읽기 전용 주소에 하드웨어 중단점을 자동으로 사용한다고 표시했다.",
+      "high_at_first_hit": true,
+      "backtrace": [
+        "writeBuiltinLed (Blink.ino:86)",
+        "loop (Blink.ino:74)",
+        "main"
+      ],
+      "gdb_warning": "warning: (Internal error: pc 0x0 in read in CU, but not in symtab.)"
+    },
+    "step_over": {
+      "observed_utc": "2026-12-12T09:34:47Z",
+      "state": "PAUSED ON STEP",
+      "symbol": "digitalWrite",
+      "file": "wiring_digital.cpp",
+      "line": 1084,
+      "pc": "0x0000F10E"
+    },
+    "resumed_utc": "2026-12-12T09:35:07Z",
+    "breakpoint_removed": true,
+    "after_continue": "RUNNING",
+    "closed_utc": "2026-12-12T09:35:18Z",
+    "probe_lock_reacquired_and_released": true
+  },
+  "ozone": {
+    "status": "PASS",
+    "start_debugging_utc": "2026-12-12T09:35:34Z",
+    "start_debugging_clicks": 1,
+    "window_observed_utc": "2026-12-12T09:35:49Z",
+    "python_process": {
+      "python": "packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/bin/python3.12",
+      "isolated": true,
+      "python_overrides": [],
+      "frontend": "ozone"
+    },
+    "attach_utc": "2026-12-12T09:36:00Z",
+    "project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+    "uploaded_elf_sha256_matches": true,
+    "connect_mode": "CM_ATTACH",
+    "breakpoint_mode": "BP_TYPE_HARD",
+    "flash_download_and_flash_breakpoints_disabled": true,
+    "probe_firmware_auto_update_disabled": true,
+    "load_warning": 186,
+    "breakpoint": {
+      "observed_utc": "2026-12-12T09:36:06Z",
+      "file": "Blink.ino",
+      "line": 86,
+      "symbol": "writeBuiltinLed(bool)",
+      "pc": "0x0000BE34",
+      "state": "CPU halted"
+    },
+    "resumed_utc": "2026-12-12T09:36:23Z",
+    "breakpoint_removed": true,
+    "after_continue": "CPU running",
+    "repeat_for_visual_observation": {
+      "breakpoint_utc": "2026-12-12T09:55:29Z",
+      "resumed_utc": "2026-12-12T09:55:42Z",
+      "pc": "0x0000BE34",
+      "after_continue": "CPU running",
+      "additional_uploads": 0
+    },
+    "led0_visual": {
+      "status": "PASS",
+      "observer": "사용자",
+      "reported_at_kst": "2026-12-12T18:56:03+09:00",
+      "observation": "Ozone에서 중단점을 제거하고 Continue를 누른 뒤 시험 DK의 LED0 재점멸을 육안으로 확인했다."
+    },
+    "closed_utc": "2026-12-12T09:56:04Z",
+    "probe_lock_reacquired_and_released": true,
+    "process_and_temp_project_removed": true
+  }
+}
