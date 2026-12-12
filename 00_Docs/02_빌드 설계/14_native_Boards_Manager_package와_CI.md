@@ -1,8 +1,16 @@
 # Native Boards Manager package와 CI
 
+## 현재 배포 경로
+
+- [정식 0.9.0](../05_릴리스/v0.9.0/README.md)은 `main`의 [stable 인덱스](../../package_nucode_nu54dk_index.json)로 설치한다.
+- [정식 0.9.0 재현](../05_릴리스/v0.9.0/README.md#같은-자산-재생성)에서는 제품 소스와 검증 도구의 리비전을 분리한다. [생성기](../../tools/ci/host_native_package.py)와 [설치 시험](../../tools/ci/host_native_package_consumer.py)은 기존 ZIP과 동일한 버전·소스·해시를 확인해야 한다.
+- Windows·Ubuntu의 자동 설치 검사는 [실행 조건](08_M12_CI_CD와_재현_빌드.md#정식판과-설치-시험의-실행-조건)을 따른다. 호스트 CLI 설치와 디버거 실기는 별도 검증이다.
+
+## 과거 패키지 재현
+
 v0.6.0은 Windows, Linux, macOS용 초기 Python으로 SDK를 준비하고 같은 Core ZIP을 설치합니다. 이 문서는 그 패키지를 검증한 CI와 후보 구성의 설계를 설명합니다. 세 OS의 전체 예제 빌드 기준선은 C5입니다. [지원표](../05_릴리스/v0.6.0/SUPPORT_MATRIX.md), [공개 설치 결과](../05_릴리스/v0.6.0/RELEASE_CHECKLIST.md)
 
-공개 `0.7.0-rc.1`은 NCS 3.4.2를 설치한다. 초기 후보의 전수 빌드, 공개 자산의 CI, 실물 호스트별 결과는 [SDK-W05](../TODO_v0.7.0.md#sdk-w05-package)에 있다. 다음 실물 호스트는 [Linux PC](<16_SDK-W05_Linux_실기_검증.md>)다.
+공개 `0.7.0-rc.1`은 NCS 3.4.2를 설치한다. 초기 후보의 전수 빌드, 공개 자산의 CI, 실물 호스트별 결과는 [SDK-W05](../TODO_v0.7.0.md#sdk-w05-package)에 있다. [당시 Linux 실기 절차](<16_SDK-W05_Linux_실기_검증.md>)
 
 ## 초기 실행 환경
 

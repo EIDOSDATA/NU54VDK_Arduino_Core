@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "release": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.9.0-rc.3",
+  "release_id": 479320690,
+  "published_at": "2026-12-12T09:00:13Z",
+  "prerelease": true,
+  "draft": false,
+  "tag": "v0.9.0-rc.3",
+  "tag_object": "fcd74353a176543d7ac3d3353981a979b2431ef0",
+  "product": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "assets": {
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.CHECKSUMS.sha256": {
+      "sha256": "ee0f0fe4ecee150e8ed711f34e4352e9f94f8fe5880e06fad40bdab8c8573b90",
+      "bytes": 572,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/nucode-nu54dk-zephyr-0.9.0-rc.3.CHECKSUMS.sha256"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.THIRD_PARTY_NOTICES.md": {
+      "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+      "bytes": 2751,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/nucode-nu54dk-zephyr-0.9.0-rc.3.THIRD_PARTY_NOTICES.md"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.license-inventory.json": {
+      "sha256": "484edc55266f75719a30e0ba38657ed0b0afe77f1d9d9702d593d3a89df889f8",
+      "bytes": 56583,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/nucode-nu54dk-zephyr-0.9.0-rc.3.license-inventory.json"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.release-manifest.json": {
+      "sha256": "7439cffd26cebd119634dc90eb65b7667a617d7120b06ded279bcc25695e2ce6",
+      "bytes": 443535,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/nucode-nu54dk-zephyr-0.9.0-rc.3.release-manifest.json"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.spdx.json": {
+      "sha256": "861d393c19747799729bf1d4190df979074598a3b3f01c35b6cc2e9454b6c408",
+      "bytes": 783347,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/nucode-nu54dk-zephyr-0.9.0-rc.3.spdx.json"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.zip": {
+      "sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+      "bytes": 13351529,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/nucode-nu54dk-zephyr-0.9.0-rc.3.zip"
+    },
+    "package_nucode_nu54dk_rc_index.json": {
+      "sha256": "74f160076614a96e70a1cde3b66bff2bde2bcdbcc898cad58647e1bef32b1feb",
+      "bytes": 3007,
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/package_nucode_nu54dk_rc_index.json"
+    }
+  },
+  "verified_utc": "2026-12-12T09:02:44.520719Z",
+  "stable_latest": "v0.8.1",
+  "workflow": {
+    "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48955226983",
+    "head_sha": "e1be8190fc32e0cda34b8be188d3d312a57c96b8",
+    "conclusion": "success"
+  },
+  "validation": "원격 태그의 제품 커밋을 확인했다. GitHub Actions가 고정 소스에서 재생성한 자산 7개를 원장과 대조한 뒤 게시했다. 공개 URL에서 7개를 내려받아 각각의 크기와 SHA-256을 원장 및 GitHub 메타데이터와 대조했다."
+}

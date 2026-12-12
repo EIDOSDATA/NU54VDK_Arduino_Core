@@ -1,0 +1,23 @@
+{
+  "schema_version": 3,
+  "capability_mode": "compatibility",
+  "id": "openthread_mtd",
+  "display_name": "OpenThread sleepy child (MTD)",
+  "board": "nucode:zephyr:nu54dk",
+  "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "ncs_version": "v3.4.2",
+  "conf": "prj.conf",
+  "overlay": "app.overlay",
+  "sysbuild": false,
+  "sysbuild_files": [],
+  "signing_key_env": null,
+  "features": [
+    "gpio",
+    "time",
+    "openthread"
+  ],
+  "conflicts": [],
+  "requires_hil": [
+    "openthread_router_child"
+  ]
+}

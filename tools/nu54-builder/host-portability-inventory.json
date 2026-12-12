@@ -33,11 +33,13 @@
     "tools/nu54-builder/src/nu54_builder_impl/capabilities.py",
     "tools/nu54-builder/src/nu54_builder_impl/common.py",
     "tools/nu54-builder/src/nu54_builder_impl/configuration.py",
+    "tools/nu54-builder/src/nu54_builder_impl/debug_paths.py",
     "tools/nu54-builder/src/nu54_builder_impl/environment.py",
     "tools/nu54-builder/src/nu54_builder_impl/host.py",
     "tools/nu54-builder/src/nu54_builder_impl/host_diagnostics.py",
     "tools/nu54-builder/src/nu54_builder_impl/installed_platform.py",
     "tools/nu54-builder/src/nu54_builder_impl/locking.py",
+    "tools/nu54-builder/src/nu54_builder_impl/ozone_project.py",
     "tools/nu54-builder/src/nu54_builder_impl/prerequisites.py",
     "tools/nu54-builder/src/nu54_builder_impl/probe_guard.py",
     "tools/nu54-builder/src/nu54_builder_impl/source_graph.py",
@@ -64,7 +66,14 @@
     {
       "id": "HOST-INV-003",
       "category": "executable",
-      "sources": ["tools/nu54-builder/src/nu54_builder_impl/artifacts.py", "tools/nu54-builder/src/nu54_builder_impl/environment.py", "tools/nu54-builder/src/nu54_builder_impl/host.py"],
+      "sources": [
+        "tools/nu54-builder/src/nu54_builder_impl/artifacts.py",
+        "tools/nu54-builder/src/nu54_builder_impl/debug_paths.py",
+        "tools/nu54-builder/src/nu54_builder_impl/environment.py",
+        "tools/nu54-builder/src/nu54_builder_impl/host.py",
+        "tools/nu54-builder/src/nu54_builder_impl/ozone_project.py"
+      ],
+      "debug_tools": "Windows에서만 Arm GDB·objdump·nm의 .exe 접미사와 Ozone.exe 설치 경로를 사용한다. Linux는 실행 경로와 /opt/SEGGER, macOS는 앱 번들을 확인한다.",
       "assumption": "python/west/git/compiler/size/ccache가 .exe와 Windows bundle layout에 고정됨",
       "disposition": "central_host_resolver",
       "status": "resolved"

@@ -1,8 +1,17 @@
 # 구성 프로필과 Arduino 예제 배포 — 정식 지원과 개발 경로
 
-0.8.1의 기본 Feature set은 **Standard peripherals**다. **File → Examples → NUCODE NU54VDK**에서 Blink를 열고, 다른 예제는 스케치 머리말에서 필요한 Feature set과 장비를 확인한다. [현재 설치와 보드 선택](../../README.md#빠른-시작)
+0.9.0의 기본 Feature set은 **Standard peripherals**다. **File → Examples → NUCODE NU54VDK**에서 Blink를 열고, 다른 예제는 스케치 머리말에서 필요한 Feature set과 장비를 확인한다. [현재 설치와 보드 선택](../../README.md#빠른-시작)
 
-0.8.1은 예제 205개와 Feature set 16개를 제공한다. [0.8.1 예제 목록](../../libraries/EXAMPLES.md) · [보드 선택과 시험 범위](../05_릴리스/v0.8.1/README.md)
+0.9.0은 25개 라이브러리의 [예제 205개](../../libraries/EXAMPLES.md)와 Feature set 18개를 제공한다. [보드별 기능과 시험 범위](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
+
+0.8.1 이후 추가한 OpenThread 개발용 구성은 다음 두 가지다. 두 역할 모두 **BareMinimum**을 사용한다. 별도의 OpenThread 스케치를 검색할 필요가 없다.
+
+| IDE 메뉴 | CLI `feature_set` | Nordic DK에서 확인한 역할 |
+| --- | --- | --- |
+| OpenThread router (FTD) (development) | `openthread_ftd` | 네트워크 생성과 라우터·부모 역할 |
+| OpenThread sleepy child (MTD) (development) | `openthread_mtd` | 수면형 자식 가입, 폴링과 UDP 수신 |
+
+두 역할에서 UART20은 OpenThread CLI가 사용한다. [준비물과 UART 사용법](../TODO_v0.9.0.md#m40-openthread-실기-결과) · [보드별 범위](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md#무선-feature-set)
 
 Profile은 사용자가 먼저 선택하는 보드 수준 구성이고 feature는 Arduino가 실제 선택한 bundled
 library에서 자동 해석하는 추가 구성이다. 실행 결과와 실기 증거는

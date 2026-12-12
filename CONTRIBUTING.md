@@ -5,25 +5,27 @@
 | 목적 | 브랜치 또는 태그 |
 | --- | --- |
 | 지원 버전 설치 | `main`의 Boards Manager 인덱스는 공개된 지원 버전을 제공합니다. [설치와 첫 업로드](README.md#빠른-시작) |
-| v0.8.1 재현 및 유지보수 | 공개 제품 소스는 `v0.8.1` 태그에 있고 후속 변경은 `Dev-0.8.1`에서 진행합니다. [개발 인계](00_Docs/HANDOFF.md#다음-개발-작업) · [후속 무선 계획](00_Docs/TODO_v0.9.0.md) |
+| 배포 소스 재현 | `v0.9.0` 태그의 `47a0b54e`입니다. [고정 소스와 재생성 명령](00_Docs/05_릴리스/v0.9.0/README.md#같은-자산-재생성) |
+| 정식판 유지보수 | `main`에서 최신 안내와 공개 인덱스를 확인합니다. `Release-0.9.0`은 공개 후 정리한 기준 브랜치입니다. |
+| 다음 변경 준비 | 최신 `main`에서 작업 브랜치를 만듭니다. [개발 인계](00_Docs/HANDOFF.md#다음-개발-작업) · [0.9.0 검증 및 배포 기록](00_Docs/TODO_v0.9.0.md) |
 | 지원 종료 버전 재현 | 해당 태그와 고정 검증 기록을 사용합니다. [버전별 보관 자료](00_Docs/05_릴리스/README.md) |
 
-다음 명령으로 0.8.1 개발 브랜치와 해당 보드 서브모듈을 받습니다.
+다음 명령으로 `main`과 해당 보드 서브모듈을 받습니다.
 
 ```powershell
-git clone --branch Dev-0.8.1 --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
-cd NU54VDK_Arduino_Core
+git clone --branch main --recurse-submodules https://github.com/EIDOSDATA/NU54VDK_Arduino_Core.git
+Set-Location NU54VDK_Arduino_Core
 git status --short --branch
 git submodule status --recursive
 ```
 
 | 작업 | SDK와 보드 |
 | --- | --- |
-| v0.8.1 패치 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
+| 0.9.0 유지보수 | NCS 3.4.2와 OS별 툴체인. [SDK 리비전](tools/ci/ncs-3.4.2.lock.json) · [호스트별 설치 입력](tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 지원 종료 v0.7.0 재현 | NCS 3.4.2 및 OS별 대응 툴체인. 빌더가 실제 SDK와 보드 리비전을 확인합니다. [3.4.2 lock](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/ci/ncs-3.4.2.lock.json), [설치기 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json) |
 | 지원 종료 v0.6.0 재현 | NCS 3.4.0과 당시 툴체인. [3.4.0 lock](tools/ci/ncs-3.4.0.lock.json), [공개 설치 안내](<00_Docs/05_릴리스/v0.6.0/README.md>) |
 
-보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. 설치한 패키지와 실물 장치의 검증 범위는 버전별 지원표를 확인하세요. [v0.8.1 패치와 검증](00_Docs/05_릴리스/v0.8.1/README.md) · [구버전 재현용 0.7.0 실기](00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md)
+보드 정의는 `board_package/NU54DK_Zephyr_DTS` 서브모듈을 사용합니다. 설치한 패키지와 실물 장치의 검증 범위는 버전별 지원표를 확인하세요. [v0.9.0 기능과 검증](00_Docs/05_릴리스/v0.9.0/SUPPORT_MATRIX.md) · [구버전 재현용 0.7.0 실기](00_Docs/05_릴리스/v0.7.0/SUPPORT_MATRIX.md)
 
 실기 writer와 무거운 로컬 빌드는 하나씩 실행하고 병렬 검토는 읽기 전용으로 진행합니다. 변경할 때는 담당 계약, 예제와 관련 검사를 함께 확인합니다.
 
@@ -35,7 +37,8 @@ git submodule status --recursive
 driver로 직접 사용했을 때 `ctypes` 문제가 관측됐으며 내부 west만 고정 NCS/toolchain 환경을 사용합니다.
 
 ```powershell
-python tools/ci/run_m12_gate.py docs
+python -B tools/ci/run_m12_gate.py docs
+python -B tools/examples/sync_example_guidance.py --check
 python tools/peripheral/verify_generated.py
 python tools/coverage/m17_coverage.py render --check
 git diff --check
@@ -43,7 +46,7 @@ git diff --check
 
 | 변경 | 추가 검사 |
 | --- | --- |
-| 문서·링크 | 영향받은 계약/예제와 내용 대조, 문서 감사 원장 hash 갱신 |
+| 문서·링크 | 영향받은 계약/예제와 내용 대조, [감사 원장](00_Docs/document-review.json)의 `follow_up_reviews`에 변경 문서의 UTF-8·LF 해시와 실행한 검사 기록 |
 | builder·공개 API·자원 | 관련 Host suite, 영향받은 profile/예제 target build |
 | Bluetooth 원장·예제 | 해당 M31/M32 contract `--check`, 관련 Host·공개 예제 검사 |
 | package·release | version별 계약·재현성·격리 설치·수명주기 검사 |
@@ -71,7 +74,7 @@ Host·compile·실물 검증 결과를 각각 기록하고 실행하지 않은 �
 
 M32·M33 이전 체크아웃을 복구할 때는 당시 소스와 보관한 Git bundle의 SHA를 먼저 대조합니다. [이력 보관과 복구 방법](00_Docs/M33_HANDOFF.md#m33-원본-이력-보관--2026-10-07-squash)
 
-기존 `main` checkout은 작업 트리가 깨끗한 상태에서 다음 명령으로 갱신할 수 있습니다.
+공개판을 확인하려는 경우에만 다음 절차를 사용합니다. 기존 `main` checkout은 작업 트리가 깨끗한 상태에서 다음 명령으로 갱신할 수 있습니다.
 
 ```powershell
 git fetch origin

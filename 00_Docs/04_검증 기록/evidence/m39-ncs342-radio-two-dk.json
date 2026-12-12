@@ -1,0 +1,4067 @@
+{
+  "ncs": "v3.4.2",
+  "ncs_nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+  "toolchain_bundle": "fa36dcc52a",
+  "base_revision": "da7f9339b63b645803b3faf9191e37a43ab028d3",
+  "board_variant_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": {
+    "system": "27.2.1",
+    "build": "26B131",
+    "architecture": "arm64",
+    "arduino_cli": "1.6.0",
+    "bleak": "3.1.0",
+    "pyserial": "3.5"
+  },
+  "board_roles": {
+    "A": {
+      "model": "PCA10156",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "uart20_vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "usb_mapping": "nrfutil serialPorts vcom=1 + IOUSB/IOService, interface 3",
+      "restored_original_prefix": {
+        "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+        "original_sha256": "fbb03ac97349ecb300dc66c87985531f464504d1d898ca7ae68399e84e617c3c",
+        "restored_sha256": "fbb03ac97349ecb300dc66c87985531f464504d1d898ca7ae68399e84e617c3c",
+        "range_end_exclusive": "0x60000",
+        "changed_sector_count": 88,
+        "utc": "2026-12-11T13:58:06.517026+00:00"
+      }
+    },
+    "B": {
+      "model": "PCA10156",
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "uart20_vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "usb_mapping": "nrfutil serialPorts vcom=1 + IOUSB/IOService, interface 3",
+      "restored_original_prefix": {
+        "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+        "original_sha256": "08854fc6e87d2aaf170dd79653bff50b86ee22a4a4f5d4049203deac55bcd9e5",
+        "restored_sha256": "08854fc6e87d2aaf170dd79653bff50b86ee22a4a4f5d4049203deac55bcd9e5",
+        "range_end_exclusive": "0x60000",
+        "changed_sector_count": 25,
+        "utc": "2026-12-11T13:55:48.765661+00:00"
+      }
+    }
+  },
+  "artifacts": [
+    {
+      "profile": "coexistence_ble_154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+      "compile_log_sha256": "1b7e3fab1b9e9eb10d16a19ce2aebb37cfd65cd26faa52f22ffa8d934063ff28",
+      "elf_sha256": "dd72b64931b24f88de28f1e62ea69a375932cbf7b9fef0cfd4f2a63c94a31b93",
+      "hex_sha256": "3cb93828912e4edf58e77cde8782185abb5dc969e4370307b9fa48f3fb4b26fb",
+      "sketch": "M39Coexistence154",
+      "flash_bytes": 359563,
+      "ram_bytes": 143620
+    },
+    {
+      "profile": "coexistence_ble_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=dk_jlink",
+      "compile_log_sha256": "da8991b642d4148c58675b591ef4db8ab9ca634ae2fa3749e9c513c2989aa06f",
+      "elf_sha256": "3572ff3c03bf7be43ac2d789bf1abeca3c0037cb47262dd222a9c01efa48a0c6",
+      "hex_sha256": "3764f7e6205e59133a243a2677b97815acb9ae4f3ec1dca05c2f1d50ffd6689a",
+      "sketch": "M39CoexistenceEsb",
+      "flash_bytes": 338696,
+      "ram_bytes": 135867
+    },
+    {
+      "profile": "radio_ieee802154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "compile_log_sha256": "2b6fd9b30241945405b0aea8df4adc82c296d47acfb0812d9e5b48a37ab11d68",
+      "elf_sha256": "1bbac1c46695a3ce85a16da22bd8d35d997c3608e9f6b8110ef84b88881cc81c",
+      "hex_sha256": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057",
+      "sketch": "standalone154",
+      "flash_bytes": 99150,
+      "ram_bytes": 38857
+    },
+    {
+      "profile": "radio_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "compile_log_sha256": "69199b19169ff172ed9d2ed4a93f15085901345371b7c7ad97d363872dc24eb2",
+      "elf_sha256": "95e30c946c2c1b1c08a38bedc01fd5a1f73a2d184a8c36e34473a672c365b7bf",
+      "hex_sha256": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842",
+      "sketch": "standaloneesb",
+      "flash_bytes": 68760,
+      "ram_bytes": 27985
+    }
+  ],
+  "source_files": {
+    "tests/hil/nu54dk/m39/M39Coexistence154/M39Coexistence154.ino": "d423e09897ce196065bd607a34ce361a4ea40ce3171cfb843a52244dba224d0c",
+    "tests/hil/nu54dk/m39/M39CoexistenceEsb/M39CoexistenceEsb.ino": "8dffb1c9aac887e67727b219d2d93940af52dcaff580656dca55c2b144c9fe7d",
+    "tests/hil/nu54dk/m39/M39CoexistenceFixture/library.properties": "d03457ab4a5a41681047cca766c60a739edeab42acd55b14f992e4a941f6260b",
+    "tests/hil/nu54dk/m39/M39CoexistenceFixture/src/M39CoexistenceFixture.h": "ec7524eafdfc1cd2621fd5b82154e2a48aa07c4493addb6524300dc1edd9a8f1",
+    "tests/hil/nu54dk/m39/coexistence.py": "7c3a6ff28e16a6513bdc299560c00c22261fa5a84729095975add9a46cb79cb1",
+    "tests/hil/nu54dk/m39/standalone154/standalone154.ino": "4918bb5528dda3e5945ead0e9bb64a9e4a2fbe295de21fe132b278d3c73f7167",
+    "tests/hil/nu54dk/m39/standalone_common/library.properties": "c21e2d8de221a3e5c34c2ecd10ec17f60f4deb4af0d221669ffd9c5d4bed62c2",
+    "tests/hil/nu54dk/m39/standalone_common/src/M39Standalone.h": "784ee2633037ee9186a8a9938083b3ea14d3e5df6c982bb498f87841b02b3e9d",
+    "tests/hil/nu54dk/m39/standalone_run.py": "c953677246fe70c0c29eadc1a34708a10b10ee6efadd28c370f6e3b84d34b628",
+    "tests/hil/nu54dk/m39/standaloneesb/standaloneesb.ino": "b25c027c506303b38c8fc1e8ada2c410ae8b3f885e16d3916817266d8574e582",
+    "libraries/NUCODE_Radio_ESB/src/NUCODE_Radio_ESB.cpp": "848f8defc1e70c367e22909842e45a3d682f252e6edcfd81aef6072d694b45c0",
+    "libraries/NUCODE_Radio_IEEE802154/src/NUCODE_Radio_IEEE802154.cpp": "2827aec7d00d5252ecfefdbb472adfc9e7fd9e3708ddce49e86d3e62f69cc6ec"
+  },
+  "uploads": [
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "radio_ieee802154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "sketch": "standalone154",
+      "hex_sha256": "2b6db39f4a12d38d0f26faef00d3abd4635f3cc016e8ab88f4b1baa1e76a467a",
+      "elf_sha256": "e67ee015dec8677c67098eae4d0d83a7bd8618e7d0ad98c1340cbebf28dd69ca",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x1577c"
+        ],
+        [
+          "0x15780",
+          "0x1793a"
+        ],
+        [
+          "0x1793c",
+          "0x18348"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:41:43.670370+00:00",
+      "finished_utc": "2026-12-11T13:42:16.542707+00:00"
+    },
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "radio_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "sketch": "standaloneesb",
+      "hex_sha256": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842",
+      "elf_sha256": "95e30c946c2c1b1c08a38bedc01fd5a1f73a2d184a8c36e34473a672c365b7bf",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x10c98"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:44:09.510958+00:00",
+      "finished_utc": "2026-12-11T13:44:32.684052+00:00"
+    },
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "coexistence_ble_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=dk_jlink",
+      "sketch": "M39CoexistenceEsb",
+      "hex_sha256": "cb1740cd06dc78e4c7f465520b56b18156ca7f34e90f51023918ba8674759731",
+      "elf_sha256": "7dcf4ab95c316c13bc5ebdb5293e7a9d3bb5c298425e2e07b0679a765d6129cc",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x4c044"
+        ],
+        [
+          "0x4c050",
+          "0x5299c"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:45:28.206492+00:00",
+      "finished_utc": "2026-12-11T13:47:02.679995+00:00"
+    },
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "radio_ieee802154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "sketch": "standalone154",
+      "hex_sha256": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057",
+      "elf_sha256": "1bbac1c46695a3ce85a16da22bd8d35d997c3608e9f6b8110ef84b88881cc81c",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x1578c"
+        ],
+        [
+          "0x15790",
+          "0x1794a"
+        ],
+        [
+          "0x1794c",
+          "0x18358"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:47:14.469374+00:00",
+      "finished_utc": "2026-12-11T13:47:45.919357+00:00"
+    },
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "coexistence_ble_154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+      "sketch": "M39Coexistence154",
+      "hex_sha256": "fcd516eddd72b45e05b1cfaf557a5506bc46d200879e28a925971edd8dd3e4c8",
+      "elf_sha256": "d386e258802583d4a12b13640c67b7c9328ac1ba5d9b70e264f6aa31eb6cd12c",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x508f8"
+        ],
+        [
+          "0x50900",
+          "0x56d3f"
+        ],
+        [
+          "0x56d40",
+          "0x57b18"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:48:17.108723+00:00",
+      "finished_utc": "2026-12-11T13:49:55.831249+00:00"
+    },
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "coexistence_ble_154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_154,upload_probe=dk_jlink",
+      "sketch": "M39Coexistence154",
+      "hex_sha256": "3cb93828912e4edf58e77cde8782185abb5dc969e4370307b9fa48f3fb4b26fb",
+      "elf_sha256": "dd72b64931b24f88de28f1e62ea69a375932cbf7b9fef0cfd4f2a63c94a31b93",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x50a78"
+        ],
+        [
+          "0x50a80",
+          "0x56ebf"
+        ],
+        [
+          "0x56ec0",
+          "0x57c98"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:50:07.773233+00:00",
+      "finished_utc": "2026-12-11T13:51:47.303032+00:00"
+    },
+    {
+      "role": "A",
+      "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "vcom1_sha256": "a8930a75a7152d7babeafb30bead9f0ef79f6e70ac8ff310b0c49447902617b5",
+      "profile": "coexistence_ble_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=coexistence_ble_esb,upload_probe=dk_jlink",
+      "sketch": "M39CoexistenceEsb",
+      "hex_sha256": "3764f7e6205e59133a243a2677b97815acb9ae4f3ec1dca05c2f1d50ffd6689a",
+      "elf_sha256": "3572ff3c03bf7be43ac2d789bf1abeca3c0037cb47262dd222a9c01efa48a0c6",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x4c1c4"
+        ],
+        [
+          "0x4c1d0",
+          "0x52b18"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:52:14.051671+00:00",
+      "finished_utc": "2026-12-11T13:53:48.737025+00:00"
+    },
+    {
+      "role": "B",
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "profile": "radio_ieee802154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "sketch": "standalone154",
+      "hex_sha256": "2b6db39f4a12d38d0f26faef00d3abd4635f3cc016e8ab88f4b1baa1e76a467a",
+      "elf_sha256": "e67ee015dec8677c67098eae4d0d83a7bd8618e7d0ad98c1340cbebf28dd69ca",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x1577c"
+        ],
+        [
+          "0x15780",
+          "0x1793a"
+        ],
+        [
+          "0x1793c",
+          "0x18348"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:42:17.704793+00:00",
+      "finished_utc": "2026-12-11T13:42:46.086651+00:00"
+    },
+    {
+      "role": "B",
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "profile": "radio_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "sketch": "standaloneesb",
+      "hex_sha256": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842",
+      "elf_sha256": "95e30c946c2c1b1c08a38bedc01fd5a1f73a2d184a8c36e34473a672c365b7bf",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x10c98"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:44:33.821353+00:00",
+      "finished_utc": "2026-12-11T13:44:54.962274+00:00"
+    },
+    {
+      "role": "B",
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "profile": "radio_ieee802154",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_ieee802154,upload_probe=dk_jlink",
+      "sketch": "standalone154",
+      "hex_sha256": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057",
+      "elf_sha256": "1bbac1c46695a3ce85a16da22bd8d35d997c3608e9f6b8110ef84b88881cc81c",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x47c"
+        ],
+        [
+          "0x480",
+          "0x1578c"
+        ],
+        [
+          "0x15790",
+          "0x1794a"
+        ],
+        [
+          "0x1794c",
+          "0x18358"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:47:47.067383+00:00",
+      "finished_utc": "2026-12-11T13:48:15.026772+00:00"
+    },
+    {
+      "role": "B",
+      "probe_sha256": "ab45e0c571c7ff0681611d6a0bffeb2207a2bb80696ec2142d52dbbad52d1668",
+      "vcom1_sha256": "5b2b01d6273f50222f91079928b2a78ee4e6a5db2183cd4e5ac1afcd261cde43",
+      "profile": "radio_esb",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=radio_esb,upload_probe=dk_jlink",
+      "sketch": "standaloneesb",
+      "hex_sha256": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842",
+      "elf_sha256": "95e30c946c2c1b1c08a38bedc01fd5a1f73a2d184a8c36e34473a672c365b7bf",
+      "hex_segments": [
+        [
+          "0x0",
+          "0x10c98"
+        ]
+      ],
+      "exact_readback": true,
+      "cli_exit_code": 0,
+      "guarded": true,
+      "started_utc": "2026-12-11T13:51:51.210878+00:00",
+      "finished_utc": "2026-12-11T13:52:12.866593+00:00"
+    }
+  ],
+  "runs": {
+    "standalone-154": [
+      {
+        "protocol": "154",
+        "started_utc": "2026-12-11T13:42:46.209687+00:00",
+        "retry_limit": 3,
+        "status": "FAIL",
+        "cases": [],
+        "uart": [
+          {
+            "ms": 7,
+            "board": "A",
+            "command": "HELLO"
+          }
+        ],
+        "error": "A did not reply to HELLO",
+        "elapsed_s": 3.076,
+        "capture_sha256": "324167c2ed4c695faedf4fa8c5ec78fe0cc11d57b807f1bed79d82fa2b7e8c97",
+        "flashed_hex_sha256": {
+          "A": "2b6db39f4a12d38d0f26faef00d3abd4635f3cc016e8ab88f4b1baa1e76a467a",
+          "B": "2b6db39f4a12d38d0f26faef00d3abd4635f3cc016e8ab88f4b1baa1e76a467a"
+        }
+      },
+      {
+        "protocol": "154",
+        "started_utc": "2026-12-11T13:48:15.146166+00:00",
+        "retry_limit": 3,
+        "status": "PASS",
+        "cases": [
+          {
+            "case": "A_to_B",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 309367793,
+            "payload": "m39-47e1cf21-0",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 42,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 309367793 1 14 m39-47e1cf21-0",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "wrong_channel",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 309367794,
+            "payload": "m39-47e1cf21-1",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 42,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "retry": 3,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "wrong_destination",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 309367795,
+            "payload": "m39-47e1cf21-2",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 42,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "retry": 3,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 3,
+              "busy": 0
+            }
+          },
+          {
+            "case": "wrong_pan",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 309367796,
+            "payload": "m39-47e1cf21-3",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 40,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "retry": 3,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 3,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 3,
+              "busy": 0
+            }
+          },
+          {
+            "case": "absent_receiver_retry_timeout",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 309367797,
+            "payload": "m39-47e1cf21-4",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 40,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "retry": 3,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": 5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 1,
+              "error": 0,
+              "driver": 3,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 1,
+              "error": 0,
+              "driver": 3,
+              "busy": 0
+            }
+          },
+          {
+            "case": "restart_after_timeout",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 309367798,
+            "payload": "m39-47e1cf21-5",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 40,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 309367798 1 14 m39-47e1cf21-5",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "B_to_A",
+            "tx": "B",
+            "rx": "A",
+            "sequence": 309367799,
+            "payload": "m39-47e1cf21-6",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 42,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 309367799 1 14 m39-47e1cf21-6",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "retry": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "uart": [
+          {
+            "ms": 8,
+            "board": "A",
+            "command": "HELLO",
+            "reply": "M39 HELLO 154"
+          },
+          {
+            "ms": 12,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 0"
+          },
+          {
+            "ms": 14,
+            "board": "B",
+            "command": "HELLO",
+            "reply": "M39 HELLO 154"
+          },
+          {
+            "ms": 16,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 0"
+          },
+          {
+            "ms": 19,
+            "board": "B",
+            "command": "BEGIN RX 20 20053 2 1 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 22,
+            "board": "A",
+            "command": "BEGIN TX 20 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 27,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 38,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 50,
+            "board": "A",
+            "command": "SEND 309367793 m39-47e1cf21-0",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 55,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 81,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 92,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 READ 309367793 1 14 m39-47e1cf21-0"
+          },
+          {
+            "ms": 97,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 108,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 111,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 122,
+            "board": "A",
+            "command": "BEGIN TX 21 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 126,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 138,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 149,
+            "board": "A",
+            "command": "SEND 309367794 m39-47e1cf21-1",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 154,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=5 busy=1"
+          },
+          {
+            "ms": 180,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=5 busy=0"
+          },
+          {
+            "ms": 192,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 194,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 205,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 208,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=5 busy=0"
+          },
+          {
+            "ms": 219,
+            "board": "A",
+            "command": "BEGIN TX 20 20053 1 3 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 224,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 235,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 247,
+            "board": "A",
+            "command": "SEND 309367795 m39-47e1cf21-2",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 251,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=1 busy=1"
+          },
+          {
+            "ms": 278,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=5 busy=0"
+          },
+          {
+            "ms": 289,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 291,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=3 busy=0"
+          },
+          {
+            "ms": 302,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 305,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=5 busy=0"
+          },
+          {
+            "ms": 316,
+            "board": "A",
+            "command": "BEGIN TX 20 20054 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 321,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=3 busy=0"
+          },
+          {
+            "ms": 333,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 344,
+            "board": "A",
+            "command": "SEND 309367796 m39-47e1cf21-3",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 349,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=5 busy=1"
+          },
+          {
+            "ms": 372,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=5 busy=0"
+          },
+          {
+            "ms": 384,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 386,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=3 busy=0"
+          },
+          {
+            "ms": 397,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 400,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=5 busy=0"
+          },
+          {
+            "ms": 411,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 413,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=3 busy=0"
+          },
+          {
+            "ms": 424,
+            "board": "A",
+            "command": "BEGIN TX 20 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 429,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=3 busy=0"
+          },
+          {
+            "ms": 440,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 452,
+            "board": "A",
+            "command": "SEND 309367797 m39-47e1cf21-4",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 457,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=5 busy=1"
+          },
+          {
+            "ms": 480,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=5 busy=0"
+          },
+          {
+            "ms": 492,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 495,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=3 busy=0"
+          },
+          {
+            "ms": 506,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 508,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 retry=3 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=5 busy=0"
+          },
+          {
+            "ms": 519,
+            "board": "B",
+            "command": "BEGIN RX 20 20053 2 1 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 524,
+            "board": "A",
+            "command": "BEGIN TX 20 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 527,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 539,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 550,
+            "board": "A",
+            "command": "SEND 309367798 m39-47e1cf21-5",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 555,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 578,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 590,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 READ 309367798 1 14 m39-47e1cf21-5"
+          },
+          {
+            "ms": 595,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 606,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 609,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 620,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 622,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 633,
+            "board": "A",
+            "command": "BEGIN RX 20 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 638,
+            "board": "B",
+            "command": "BEGIN TX 20 20053 2 1 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 641,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 652,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 663,
+            "board": "B",
+            "command": "SEND 309367799 m39-47e1cf21-6",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 668,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 694,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 705,
+            "board": "A",
+            "command": "READ",
+            "reply": "M39 READ 309367799 1 14 m39-47e1cf21-6"
+          },
+          {
+            "ms": 710,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 723,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 725,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 736,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 738,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          }
+        ],
+        "elapsed_s": 0.754,
+        "capture_sha256": "1787992a0670c155065b5a395b14347f56a50e40b3ed1e522ed97bd2c351daf9",
+        "flashed_hex_sha256": {
+          "A": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057",
+          "B": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057"
+        }
+      }
+    ],
+    "standalone-ESB": [
+      {
+        "protocol": "ESB",
+        "started_utc": "2026-12-11T13:44:55.087078+00:00",
+        "retry_limit": 3,
+        "status": "FAIL",
+        "cases": [
+          {
+            "case": "A_to_B",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 463933960,
+            "payload": "m39-4dd09912-0",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 18,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 463933960 1 14 m39-4dd09912-0",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "wrong_channel",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 463933961,
+            "payload": "m39-4dd09912-1",
+            "expected_ack": false,
+            "status": "FAIL",
+            "elapsed_ms_including_uart": 18,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "uart": [
+          {
+            "ms": 10,
+            "board": "A",
+            "command": "HELLO",
+            "reply": "M39 HELLO ESB"
+          },
+          {
+            "ms": 13,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 0"
+          },
+          {
+            "ms": 16,
+            "board": "B",
+            "command": "HELLO",
+            "reply": "M39 HELLO ESB"
+          },
+          {
+            "ms": 19,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 0"
+          },
+          {
+            "ms": 21,
+            "board": "B",
+            "command": "BEGIN RX 40 20053 2 1 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 26,
+            "board": "A",
+            "command": "BEGIN TX 40 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 32,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 45,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 59,
+            "board": "A",
+            "command": "SEND 463933960 m39-4dd09912-0",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 64,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 77,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 READ 463933960 1 14 m39-4dd09912-0"
+          },
+          {
+            "ms": 82,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 95,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 98,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 111,
+            "board": "A",
+            "command": "BEGIN TX 41 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 116,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 130,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 144,
+            "board": "A",
+            "command": "SEND 463933961 m39-4dd09912-1",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 148,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          }
+        ],
+        "error": "wrong_channel: acknowledgment count",
+        "elapsed_s": 0.165,
+        "capture_sha256": "96915612e56b2c9ebdc21aa2eec5a3501bf6271d908c457b0c5f19eaa91eb398",
+        "flashed_hex_sha256": {
+          "A": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842",
+          "B": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842"
+        }
+      },
+      {
+        "protocol": "ESB",
+        "started_utc": "2026-12-11T13:45:26.358111+00:00",
+        "retry_limit": 3,
+        "status": "PASS",
+        "cases": [
+          {
+            "case": "A_to_B",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 664901993,
+            "payload": "m39-91d46b8e-0",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 18,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 664901993 1 14 m39-91d46b8e-0",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "wrong_channel",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 664901994,
+            "payload": "m39-91d46b8e-1",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 47,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "attempts": 4,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": -5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "wrong_pipe",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 664901995,
+            "payload": "m39-91d46b8e-2",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 44,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "attempts": 4,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": -5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "absent_receiver_retry_timeout",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 664901996,
+            "payload": "m39-91d46b8e-3",
+            "expected_ack": false,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 43,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 0,
+              "failed": 1,
+              "attempts": 4,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 5,
+              "driver": -5,
+              "busy": 0
+            },
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 1,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 1,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "restart_after_timeout",
+            "tx": "A",
+            "rx": "B",
+            "sequence": 664901997,
+            "payload": "m39-91d46b8e-4",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 18,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 664901997 1 14 m39-91d46b8e-4",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "case": "B_to_A",
+            "tx": "B",
+            "rx": "A",
+            "sequence": 664901998,
+            "payload": "m39-91d46b8e-5",
+            "expected_ack": true,
+            "status": "PASS",
+            "elapsed_ms_including_uart": 18,
+            "tx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "tx_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "received": "M39 READ 664901998 1 14 m39-91d46b8e-5",
+            "rx_before": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            },
+            "rx_after": {
+              "requested": 0,
+              "ack": 0,
+              "failed": 0,
+              "attempts": 0,
+              "timeslot_failures": 0,
+              "rx": 1,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "uart": [
+          {
+            "ms": 9,
+            "board": "A",
+            "command": "HELLO",
+            "reply": "M39 HELLO ESB"
+          },
+          {
+            "ms": 12,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 0"
+          },
+          {
+            "ms": 15,
+            "board": "B",
+            "command": "HELLO",
+            "reply": "M39 HELLO ESB"
+          },
+          {
+            "ms": 18,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 0"
+          },
+          {
+            "ms": 20,
+            "board": "B",
+            "command": "BEGIN RX 40 20053 2 1 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 25,
+            "board": "A",
+            "command": "BEGIN TX 40 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 29,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 43,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 57,
+            "board": "A",
+            "command": "SEND 664901993 m39-91d46b8e-0",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 61,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 75,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 READ 664901993 1 14 m39-91d46b8e-0"
+          },
+          {
+            "ms": 80,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 93,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 96,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 109,
+            "board": "A",
+            "command": "BEGIN TX 70 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 114,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 127,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 140,
+            "board": "A",
+            "command": "SEND 664901994 m39-91d46b8e-1",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 145,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+          },
+          {
+            "ms": 173,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+          },
+          {
+            "ms": 187,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 190,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 203,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 206,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=-5 busy=0"
+          },
+          {
+            "ms": 219,
+            "board": "A",
+            "command": "BEGIN TX 40 20053 1 2 1",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 224,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 237,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 250,
+            "board": "A",
+            "command": "SEND 664901995 m39-91d46b8e-2",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 255,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+          },
+          {
+            "ms": 280,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+          },
+          {
+            "ms": 294,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 296,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 309,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 312,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=-5 busy=0"
+          },
+          {
+            "ms": 325,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 327,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 340,
+            "board": "A",
+            "command": "BEGIN TX 40 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 345,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 358,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 371,
+            "board": "A",
+            "command": "SEND 664901996 m39-91d46b8e-3",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 376,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+          },
+          {
+            "ms": 400,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+          },
+          {
+            "ms": 414,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 EMPTY"
+          },
+          {
+            "ms": 416,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 429,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 431,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=-5 busy=0"
+          },
+          {
+            "ms": 445,
+            "board": "B",
+            "command": "BEGIN RX 40 20053 2 1 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 450,
+            "board": "A",
+            "command": "BEGIN TX 40 20053 1 2 0",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 455,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 469,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 482,
+            "board": "A",
+            "command": "SEND 664901997 m39-91d46b8e-4",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 487,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 500,
+            "board": "B",
+            "command": "READ",
+            "reply": "M39 READ 664901997 1 14 m39-91d46b8e-4"
+          },
+          {
+            "ms": 504,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 517,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 520,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 533,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 535,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 548,
+            "board": "A",
+            "command": "BEGIN RX 40 20053 1 2 1",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 552,
+            "board": "B",
+            "command": "BEGIN TX 40 20053 2 1 1",
+            "reply": "M39 BEGIN 1"
+          },
+          {
+            "ms": 557,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 570,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 584,
+            "board": "B",
+            "command": "SEND 664901998 m39-91d46b8e-5",
+            "reply": "M39 SEND 1"
+          },
+          {
+            "ms": 589,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 602,
+            "board": "A",
+            "command": "READ",
+            "reply": "M39 READ 664901998 1 14 m39-91d46b8e-5"
+          },
+          {
+            "ms": 607,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 620,
+            "board": "B",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 622,
+            "board": "B",
+            "command": "STATS",
+            "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          },
+          {
+            "ms": 635,
+            "board": "A",
+            "command": "STOP",
+            "reply": "M39 STOP 1"
+          },
+          {
+            "ms": 638,
+            "board": "A",
+            "command": "STATS",
+            "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=1 duplicate=0 corrupt=0 dropped=0 stops=1 error=0 driver=0 busy=0"
+          }
+        ],
+        "elapsed_s": 0.654,
+        "capture_sha256": "69a919bfe5fccd43d0f7b9a3625424a7915acd39653b7cf447d1e3b5d65e346e",
+        "flashed_hex_sha256": {
+          "A": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842",
+          "B": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842"
+        }
+      }
+    ],
+    "coexistence-154": [
+      {
+        "protocol": "154",
+        "status": "PASS",
+        "observed_utc": "2026-12-11T13:49:56.001303+00:00",
+        "bleak": "3.1.0",
+        "uart_events": [
+          {
+            "t_ms": 9,
+            "uart": "peer",
+            "tx": "HELLO"
+          },
+          {
+            "t_ms": 21,
+            "uart": "peer",
+            "rx": "M39 HELLO 154"
+          },
+          {
+            "t_ms": 21,
+            "uart": "dut",
+            "tx": "B"
+          },
+          {
+            "t_ms": 141,
+            "uart": "dut",
+            "rx": "M39 COEX BLE 1"
+          },
+          {
+            "t_ms": 141,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 153,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 1730,
+            "uart": "peer",
+            "tx": "BEGIN TX 20 20053 1 2 0"
+          },
+          {
+            "t_ms": 1741,
+            "uart": "peer",
+            "rx": "M39 BEGIN 1"
+          },
+          {
+            "t_ms": 1741,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1753,
+            "uart": "peer",
+            "rx": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 1794,
+            "uart": "peer",
+            "tx": "SEND 11961915 R9af4bc7a90"
+          },
+          {
+            "t_ms": 1807,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 1807,
+            "uart": "dut",
+            "rx": "M39 COEX RX 11961915 1 0 1 5239616634626337613930"
+          },
+          {
+            "t_ms": 1854,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1867,
+            "uart": "peer",
+            "rx": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 1911,
+            "uart": "peer",
+            "tx": "SEND 6082608 R366738e475"
+          },
+          {
+            "t_ms": 1922,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 1922,
+            "uart": "dut",
+            "rx": "M39 COEX RX 6082608 1 0 1 5233363637333865343735"
+          },
+          {
+            "t_ms": 1971,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1982,
+            "uart": "peer",
+            "rx": "M39 STATS requested=2 ack=2 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 1982,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 1995,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=2 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=1"
+          },
+          {
+            "t_ms": 1995,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2007,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2062,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 2075,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 2123,
+            "uart": "peer",
+            "tx": "SEND 117967 R230dfb1401"
+          },
+          {
+            "t_ms": 2136,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2136,
+            "uart": "dut",
+            "rx": "M39 COEX RX 117967 1 0 1 5232333064666231343031"
+          },
+          {
+            "t_ms": 2182,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2194,
+            "uart": "peer",
+            "rx": "M39 STATS requested=3 ack=3 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2194,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2208,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=1 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2208,
+            "uart": "peer",
+            "tx": "STOP"
+          },
+          {
+            "t_ms": 2221,
+            "uart": "peer",
+            "rx": "M39 STOP 1"
+          },
+          {
+            "t_ms": 2221,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2234,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2235,
+            "uart": "dut",
+            "tx": "E"
+          },
+          {
+            "t_ms": 2247,
+            "uart": "dut",
+            "rx": "M39 COEX END connected=1"
+          }
+        ],
+        "samples": [
+          {
+            "sequence": 11961915,
+            "radio_payload_hex": "5239616634626337613930",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41396166346263376139300a",
+                "write_ms": 1753,
+                "rx_hex": "41396166346263376139300a",
+                "notify_ms": 1794
+              },
+              {
+                "tx_hex": "42396166346263376139300a",
+                "write_ms": 1807,
+                "rx_hex": "42396166346263376139300a",
+                "notify_ms": 1854
+              }
+            ],
+            "peer_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 6082608,
+            "radio_payload_hex": "5233363637333865343735",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41333636373338653437350a",
+                "write_ms": 1867,
+                "rx_hex": "41333636373338653437350a",
+                "notify_ms": 1911
+              },
+              {
+                "tx_hex": "42333636373338653437350a",
+                "write_ms": 1922,
+                "rx_hex": "42333636373338653437350a",
+                "notify_ms": 1971
+              }
+            ],
+            "peer_after": {
+              "requested": 2,
+              "ack": 2,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 117967,
+            "radio_payload_hex": "5232333064666231343031",
+            "after_radio_restart": true,
+            "ble": [
+              {
+                "tx_hex": "41323330646662313430310a",
+                "write_ms": 2075,
+                "rx_hex": "41323330646662313430310a",
+                "notify_ms": 2123
+              },
+              {
+                "tx_hex": "42323330646662313430310a",
+                "write_ms": 2136,
+                "rx_hex": "42323330646662313430310a",
+                "notify_ms": 2182
+              }
+            ],
+            "peer_after": {
+              "requested": 3,
+              "ack": 3,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "advertised_name": "NU54-M39-154",
+        "radio_config": {
+          "channel": 20,
+          "pan_id": 20053,
+          "peer_address": 1,
+          "dut_address": 2
+        },
+        "ble_peer_sha256": "777723e870b9ef865ab7cb903af2f644a90d510eb184858acd52438a98d54da4",
+        "peer_before": {
+          "requested": 0,
+          "ack": 0,
+          "failed": 0,
+          "retry": 0,
+          "rx": 0,
+          "duplicate": 0,
+          "corrupt": 0,
+          "dropped": 0,
+          "stops": 0,
+          "error": 0,
+          "driver": 0,
+          "busy": 0
+        },
+        "ble_while_radio_stopped": [
+          {
+            "tx_hex": "50643066646634353836380a",
+            "write_ms": 2007,
+            "rx_hex": "50643066646634353836380a",
+            "notify_ms": 2062
+          }
+        ],
+        "dut_end_disconnected_mac": true,
+        "capture_sha256": "fb5a5b075576d2c4e96cf0f01e3c5b57af34273845d7d01bbd07754fcb87a0b2",
+        "flashed_hex_sha256": {
+          "A": "fcd516eddd72b45e05b1cfaf557a5506bc46d200879e28a925971edd8dd3e4c8",
+          "B": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057"
+        }
+      },
+      {
+        "protocol": "154",
+        "status": "PASS",
+        "observed_utc": "2026-12-11T13:51:47.475933+00:00",
+        "bleak": "3.1.0",
+        "uart_events": [
+          {
+            "t_ms": 8,
+            "uart": "peer",
+            "tx": "HELLO"
+          },
+          {
+            "t_ms": 19,
+            "uart": "peer",
+            "rx": "M39 HELLO 154"
+          },
+          {
+            "t_ms": 19,
+            "uart": "dut",
+            "tx": "B"
+          },
+          {
+            "t_ms": 135,
+            "uart": "dut",
+            "rx": "M39 COEX BLE 1 monitor=1"
+          },
+          {
+            "t_ms": 135,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 148,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 2006,
+            "uart": "peer",
+            "tx": "BEGIN TX 20 20053 1 2 0"
+          },
+          {
+            "t_ms": 2018,
+            "uart": "peer",
+            "rx": "M39 BEGIN 1"
+          },
+          {
+            "t_ms": 2018,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2031,
+            "uart": "peer",
+            "rx": "M39 STATS requested=0 ack=0 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2067,
+            "uart": "peer",
+            "tx": "SEND 4663493 Ra75e2aa181"
+          },
+          {
+            "t_ms": 2079,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2079,
+            "uart": "dut",
+            "rx": "M39 COEX RX 4663493 1 0 1 5261373565326161313831"
+          },
+          {
+            "t_ms": 2128,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2153,
+            "uart": "peer",
+            "rx": "M39 STATS requested=1 ack=1 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2219,
+            "uart": "peer",
+            "tx": "SEND 2761857 R6bcdde602a"
+          },
+          {
+            "t_ms": 2232,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2232,
+            "uart": "dut",
+            "rx": "M39 COEX RX 2761857 1 0 1 5236626364646536303261"
+          },
+          {
+            "t_ms": 2278,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2290,
+            "uart": "peer",
+            "rx": "M39 STATS requested=2 ack=2 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2290,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2302,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=2 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2302,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2315,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2366,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 2381,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 2429,
+            "uart": "peer",
+            "tx": "SEND 2367989 R07f3afd3a3"
+          },
+          {
+            "t_ms": 2441,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2441,
+            "uart": "dut",
+            "rx": "M39 COEX RX 2367989 1 0 1 5230376633616664336133"
+          },
+          {
+            "t_ms": 2486,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2499,
+            "uart": "peer",
+            "rx": "M39 STATS requested=3 ack=3 failed=0 retry=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2499,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2511,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=1 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2511,
+            "uart": "peer",
+            "tx": "STOP"
+          },
+          {
+            "t_ms": 2523,
+            "uart": "peer",
+            "rx": "M39 STOP 1"
+          },
+          {
+            "t_ms": 2523,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2536,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2536,
+            "uart": "dut",
+            "tx": "E"
+          },
+          {
+            "t_ms": 2548,
+            "uart": "dut",
+            "rx": "M39 COEX END monitor=1"
+          }
+        ],
+        "samples": [
+          {
+            "sequence": 4663493,
+            "radio_payload_hex": "5261373565326161313831",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41613735653261613138310a",
+                "write_ms": 2031,
+                "rx_hex": "41613735653261613138310a",
+                "notify_ms": 2067
+              },
+              {
+                "tx_hex": "42613735653261613138310a",
+                "write_ms": 2079,
+                "rx_hex": "42613735653261613138310a",
+                "notify_ms": 2128
+              }
+            ],
+            "peer_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 2761857,
+            "radio_payload_hex": "5236626364646536303261",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41366263646465363032610a",
+                "write_ms": 2153,
+                "rx_hex": "41366263646465363032610a",
+                "notify_ms": 2219
+              },
+              {
+                "tx_hex": "42366263646465363032610a",
+                "write_ms": 2232,
+                "rx_hex": "42366263646465363032610a",
+                "notify_ms": 2277
+              }
+            ],
+            "peer_after": {
+              "requested": 2,
+              "ack": 2,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 2367989,
+            "radio_payload_hex": "5230376633616664336133",
+            "after_radio_restart": true,
+            "ble": [
+              {
+                "tx_hex": "41303766336166643361330a",
+                "write_ms": 2381,
+                "rx_hex": "41303766336166643361330a",
+                "notify_ms": 2429
+              },
+              {
+                "tx_hex": "42303766336166643361330a",
+                "write_ms": 2441,
+                "rx_hex": "42303766336166643361330a",
+                "notify_ms": 2486
+              }
+            ],
+            "peer_after": {
+              "requested": 3,
+              "ack": 3,
+              "failed": 0,
+              "retry": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "advertised_name": "NU54-M39-154",
+        "radio_config": {
+          "channel": 20,
+          "pan_id": 20053,
+          "peer_address": 1,
+          "dut_address": 2
+        },
+        "ble_peer_sha256": "753eec4751089dafba755441e14a3779c2af8e0949871690df853dce4840f025",
+        "peer_before": {
+          "requested": 0,
+          "ack": 0,
+          "failed": 0,
+          "retry": 0,
+          "rx": 0,
+          "duplicate": 0,
+          "corrupt": 0,
+          "dropped": 0,
+          "stops": 0,
+          "error": 0,
+          "driver": 0,
+          "busy": 0
+        },
+        "ble_while_radio_stopped": [
+          {
+            "tx_hex": "50323430313765306437320a",
+            "write_ms": 2315,
+            "rx_hex": "50323430313765306437320a",
+            "notify_ms": 2366
+          }
+        ],
+        "dut_end_disconnected_mac": true,
+        "capture_sha256": "aa8ef26176f324fa7d070d0c09e4d824b69e07fdd08c049a6f6b9a117c22ad2e",
+        "flashed_hex_sha256": {
+          "A": "3cb93828912e4edf58e77cde8782185abb5dc969e4370307b9fa48f3fb4b26fb",
+          "B": "dfa5cef55e728e3c9f561db5e3876ba773dbd7bc7231b1965f28df977dc11057"
+        }
+      }
+    ],
+    "coexistence-ESB": [
+      {
+        "protocol": "ESB",
+        "status": "PASS",
+        "observed_utc": "2026-12-11T13:47:02.850147+00:00",
+        "bleak": "3.1.0",
+        "uart_events": [
+          {
+            "t_ms": 7,
+            "uart": "peer",
+            "tx": "HELLO"
+          },
+          {
+            "t_ms": 19,
+            "uart": "peer",
+            "rx": "M39 HELLO ESB"
+          },
+          {
+            "t_ms": 19,
+            "uart": "dut",
+            "tx": "B"
+          },
+          {
+            "t_ms": 148,
+            "uart": "dut",
+            "rx": "M39 COEX BLE 1"
+          },
+          {
+            "t_ms": 148,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 160,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 1811,
+            "uart": "peer",
+            "tx": "BEGIN TX 40 20053 1 2 0"
+          },
+          {
+            "t_ms": 1823,
+            "uart": "peer",
+            "rx": "M39 BEGIN 1"
+          },
+          {
+            "t_ms": 1823,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1849,
+            "uart": "peer",
+            "rx": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 1903,
+            "uart": "peer",
+            "tx": "SEND 2188719 R502f2078b5"
+          },
+          {
+            "t_ms": 1916,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 1916,
+            "uart": "dut",
+            "rx": "M39 COEX RX 2188719 1 0 1 5235303266323037386235"
+          },
+          {
+            "t_ms": 1962,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1976,
+            "uart": "peer",
+            "rx": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2022,
+            "uart": "peer",
+            "tx": "SEND 16075995 Reefaa7e4f1"
+          },
+          {
+            "t_ms": 2033,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2033,
+            "uart": "dut",
+            "rx": "M39 COEX RX 16075995 1 0 1 5265656661613765346631"
+          },
+          {
+            "t_ms": 2083,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2107,
+            "uart": "peer",
+            "rx": "M39 STATS requested=2 ack=2 failed=0 attempts=2 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2107,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2119,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=2 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2119,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2132,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2172,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 2183,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 2231,
+            "uart": "peer",
+            "tx": "SEND 1503343 R416e97feb0"
+          },
+          {
+            "t_ms": 2244,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2244,
+            "uart": "dut",
+            "rx": "M39 COEX RX 1503343 1 0 1 5234313665393766656230"
+          },
+          {
+            "t_ms": 2293,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2317,
+            "uart": "peer",
+            "rx": "M39 STATS requested=3 ack=3 failed=0 attempts=3 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2317,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2330,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=1 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2330,
+            "uart": "peer",
+            "tx": "STOP"
+          },
+          {
+            "t_ms": 2342,
+            "uart": "peer",
+            "rx": "M39 STOP 1"
+          },
+          {
+            "t_ms": 2342,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2355,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2355,
+            "uart": "dut",
+            "tx": "E"
+          },
+          {
+            "t_ms": 2367,
+            "uart": "dut",
+            "rx": "M39 COEX END connected=1"
+          }
+        ],
+        "samples": [
+          {
+            "sequence": 2188719,
+            "radio_payload_hex": "5235303266323037386235",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41353032663230373862350a",
+                "write_ms": 1849,
+                "rx_hex": "41353032663230373862350a",
+                "notify_ms": 1903
+              },
+              {
+                "tx_hex": "42353032663230373862350a",
+                "write_ms": 1916,
+                "rx_hex": "42353032663230373862350a",
+                "notify_ms": 1962
+              }
+            ],
+            "peer_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 16075995,
+            "radio_payload_hex": "5265656661613765346631",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41656566616137653466310a",
+                "write_ms": 1976,
+                "rx_hex": "41656566616137653466310a",
+                "notify_ms": 2021
+              },
+              {
+                "tx_hex": "42656566616137653466310a",
+                "write_ms": 2033,
+                "rx_hex": "42656566616137653466310a",
+                "notify_ms": 2083
+              }
+            ],
+            "peer_after": {
+              "requested": 2,
+              "ack": 2,
+              "failed": 0,
+              "attempts": 2,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 1503343,
+            "radio_payload_hex": "5234313665393766656230",
+            "after_radio_restart": true,
+            "ble": [
+              {
+                "tx_hex": "41343136653937666562300a",
+                "write_ms": 2183,
+                "rx_hex": "41343136653937666562300a",
+                "notify_ms": 2231
+              },
+              {
+                "tx_hex": "42343136653937666562300a",
+                "write_ms": 2244,
+                "rx_hex": "42343136653937666562300a",
+                "notify_ms": 2293
+              }
+            ],
+            "peer_after": {
+              "requested": 3,
+              "ack": 3,
+              "failed": 0,
+              "attempts": 3,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "advertised_name": "NU54-M39-ESB",
+        "radio_config": {
+          "channel": 40,
+          "pipe": 0
+        },
+        "ble_peer_sha256": "a4df33a997dd4459ae7ff5194905b9526bcd234f088d17b0962a1e80a407de1f",
+        "peer_before": {
+          "requested": 0,
+          "ack": 0,
+          "failed": 0,
+          "attempts": 0,
+          "timeslot_failures": 0,
+          "rx": 0,
+          "duplicate": 0,
+          "corrupt": 0,
+          "dropped": 0,
+          "stops": 0,
+          "error": 0,
+          "driver": 0,
+          "busy": 0
+        },
+        "ble_while_radio_stopped": [
+          {
+            "tx_hex": "50356536626465346336360a",
+            "write_ms": 2132,
+            "rx_hex": "50356536626465346336360a",
+            "notify_ms": 2172
+          }
+        ],
+        "dut_end_disconnected_mac": true,
+        "capture_sha256": "112081a20cef860e7f48120c1ec737d1e9142ea3eb7e1a109b499512f05d5a7d",
+        "flashed_hex_sha256": {
+          "A": "cb1740cd06dc78e4c7f465520b56b18156ca7f34e90f51023918ba8674759731",
+          "B": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842"
+        }
+      },
+      {
+        "protocol": "ESB",
+        "status": "PASS",
+        "observed_utc": "2026-12-11T13:53:48.902268+00:00",
+        "bleak": "3.1.0",
+        "uart_events": [
+          {
+            "t_ms": 9,
+            "uart": "peer",
+            "tx": "HELLO"
+          },
+          {
+            "t_ms": 21,
+            "uart": "peer",
+            "rx": "M39 HELLO ESB"
+          },
+          {
+            "t_ms": 21,
+            "uart": "dut",
+            "tx": "B"
+          },
+          {
+            "t_ms": 142,
+            "uart": "dut",
+            "rx": "M39 COEX BLE 1 monitor=1"
+          },
+          {
+            "t_ms": 142,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 154,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 1722,
+            "uart": "peer",
+            "tx": "BEGIN TX 40 20053 1 2 0"
+          },
+          {
+            "t_ms": 1736,
+            "uart": "peer",
+            "rx": "M39 BEGIN 1"
+          },
+          {
+            "t_ms": 1736,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1762,
+            "uart": "peer",
+            "rx": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 1812,
+            "uart": "peer",
+            "tx": "SEND 13313502 Rf12fde10a6"
+          },
+          {
+            "t_ms": 1825,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 1825,
+            "uart": "dut",
+            "rx": "M39 COEX RX 13313502 1 0 1 5266313266646531306136"
+          },
+          {
+            "t_ms": 1874,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 1899,
+            "uart": "peer",
+            "rx": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 1964,
+            "uart": "peer",
+            "tx": "SEND 478071 R7ae445a026"
+          },
+          {
+            "t_ms": 1977,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 1977,
+            "uart": "dut",
+            "rx": "M39 COEX RX 478071 1 0 1 5237616534343561303236"
+          },
+          {
+            "t_ms": 2022,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2045,
+            "uart": "peer",
+            "rx": "M39 STATS requested=2 ack=2 failed=0 attempts=2 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2045,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2058,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=2 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2058,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2068,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2113,
+            "uart": "dut",
+            "tx": "R"
+          },
+          {
+            "t_ms": 2126,
+            "uart": "dut",
+            "rx": "M39 COEX START 1"
+          },
+          {
+            "t_ms": 2174,
+            "uart": "peer",
+            "tx": "SEND 3750895 R458e06380f"
+          },
+          {
+            "t_ms": 2186,
+            "uart": "peer",
+            "rx": "M39 SEND 1"
+          },
+          {
+            "t_ms": 2186,
+            "uart": "dut",
+            "rx": "M39 COEX RX 3750895 1 0 1 5234353865303633383066"
+          },
+          {
+            "t_ms": 2232,
+            "uart": "peer",
+            "tx": "STATS"
+          },
+          {
+            "t_ms": 2257,
+            "uart": "peer",
+            "rx": "M39 STATS requested=3 ack=3 failed=0 attempts=3 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+          },
+          {
+            "t_ms": 2257,
+            "uart": "dut",
+            "tx": "?"
+          },
+          {
+            "t_ms": 2269,
+            "uart": "dut",
+            "rx": "M39 COEX STATS rx=1 duplicate=0 corrupt=0 dropped=0 timeslot_failures=0 ble_dropped_bytes=0 driver=0"
+          },
+          {
+            "t_ms": 2269,
+            "uart": "peer",
+            "tx": "STOP"
+          },
+          {
+            "t_ms": 2282,
+            "uart": "peer",
+            "rx": "M39 STOP 1"
+          },
+          {
+            "t_ms": 2282,
+            "uart": "dut",
+            "tx": "S"
+          },
+          {
+            "t_ms": 2294,
+            "uart": "dut",
+            "rx": "M39 COEX STOP 1"
+          },
+          {
+            "t_ms": 2294,
+            "uart": "dut",
+            "tx": "E"
+          },
+          {
+            "t_ms": 2306,
+            "uart": "dut",
+            "rx": "M39 COEX END monitor=1"
+          }
+        ],
+        "samples": [
+          {
+            "sequence": 13313502,
+            "radio_payload_hex": "5266313266646531306136",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41663132666465313061360a",
+                "write_ms": 1762,
+                "rx_hex": "41663132666465313061360a",
+                "notify_ms": 1812
+              },
+              {
+                "tx_hex": "42663132666465313061360a",
+                "write_ms": 1825,
+                "rx_hex": "42663132666465313061360a",
+                "notify_ms": 1874
+              }
+            ],
+            "peer_after": {
+              "requested": 1,
+              "ack": 1,
+              "failed": 0,
+              "attempts": 1,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 478071,
+            "radio_payload_hex": "5237616534343561303236",
+            "after_radio_restart": false,
+            "ble": [
+              {
+                "tx_hex": "41376165343435613032360a",
+                "write_ms": 1899,
+                "rx_hex": "41376165343435613032360a",
+                "notify_ms": 1964
+              },
+              {
+                "tx_hex": "42376165343435613032360a",
+                "write_ms": 1977,
+                "rx_hex": "42376165343435613032360a",
+                "notify_ms": 2022
+              }
+            ],
+            "peer_after": {
+              "requested": 2,
+              "ack": 2,
+              "failed": 0,
+              "attempts": 2,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          },
+          {
+            "sequence": 3750895,
+            "radio_payload_hex": "5234353865303633383066",
+            "after_radio_restart": true,
+            "ble": [
+              {
+                "tx_hex": "41343538653036333830660a",
+                "write_ms": 2126,
+                "rx_hex": "41343538653036333830660a",
+                "notify_ms": 2174
+              },
+              {
+                "tx_hex": "42343538653036333830660a",
+                "write_ms": 2186,
+                "rx_hex": "42343538653036333830660a",
+                "notify_ms": 2232
+              }
+            ],
+            "peer_after": {
+              "requested": 3,
+              "ack": 3,
+              "failed": 0,
+              "attempts": 3,
+              "timeslot_failures": 0,
+              "rx": 0,
+              "duplicate": 0,
+              "corrupt": 0,
+              "dropped": 0,
+              "stops": 0,
+              "error": 0,
+              "driver": 0,
+              "busy": 0
+            }
+          }
+        ],
+        "advertised_name": "NU54-M39-ESB",
+        "radio_config": {
+          "channel": 40,
+          "pipe": 0
+        },
+        "ble_peer_sha256": "17887d9a0d9380f27db3af57f4ea2e6b4da691e7a78df1e4c84da3b5c086f45c",
+        "peer_before": {
+          "requested": 0,
+          "ack": 0,
+          "failed": 0,
+          "attempts": 0,
+          "timeslot_failures": 0,
+          "rx": 0,
+          "duplicate": 0,
+          "corrupt": 0,
+          "dropped": 0,
+          "stops": 0,
+          "error": 0,
+          "driver": 0,
+          "busy": 0
+        },
+        "ble_while_radio_stopped": [
+          {
+            "tx_hex": "50313966303133376434650a",
+            "write_ms": 2069,
+            "rx_hex": "50313966303133376434650a",
+            "notify_ms": 2113
+          }
+        ],
+        "dut_end_disconnected_mac": true,
+        "capture_sha256": "43c2a4fe8f0fe6918c11abbbb806be5b2ca4b1649140e1144aab46833796c16d",
+        "flashed_hex_sha256": {
+          "A": "3764f7e6205e59133a243a2677b97815acb9ae4f3ec1dca05c2f1d50ffd6689a",
+          "B": "e3be038ce4343f308dbcd067650b07ccc3fd09d2fb9d18e60c39907181ad6842"
+        }
+      }
+    ]
+  },
+  "attempt_notes": [
+    {
+      "stage": "USB inventory",
+      "first_error": "E_DK_DISCOVERY",
+      "resolution": "Selected the fixed NCS toolchain's nrfutil/home before grouping both probes and UARTs in IOUSB and IOService."
+    },
+    {
+      "stage": "Build coexistence fixture",
+      "first_error": "fatal error: cstring: No such file or directory",
+      "resolution": "Removed the unused include and used C library headers in the standalone fixture. The four Arduino CLI builds then linked."
+    },
+    {
+      "stage": "First 802.15.4 standalone run",
+      "first_error": "A did not reply to HELLO on UART20 after verified programming on both DKs",
+      "diagnosis": "Guarded application reset with both UARTs open on DK A reproduced a fatal assertion on VCOM1. PC 0x118de resolved to nrf_802154_assert_handler and LR 0x11ee9 to swi_cca_cfg_update. SWD halted at arch_system_halt, 0x14244.",
+      "first_hex_sha256": "2b6db39f4a12d38d0f26faef00d3abd4635f3cc016e8ab88f4b1baa1e76a467a",
+      "resolution": "The fixed SDK schedules the temperature worker at POST_KERNEL priority 91. The raw driver now initializes after MPSL at priority 80 when temperature correction is enabled. A new standalone image booted on both DKs and passed all seven traffic and recovery cases."
+    },
+    {
+      "stage": "Standalone ESB off-channel control",
+      "first_error": "With the receiving DK on channel 40, the second DK on channel 41 received an ACK and the receiver read the exact payload.",
+      "follow_up": "On the same firmware and setup, channel 70 produced 4 attempts, zero ACKs and no received payload. Channels 41 and 40 both delivered in the repeat. Channel 70 is the separated-channel negative control. Adjacent-channel rejection is not claimed.",
+      "observations": [
+        {
+          "ms": 0,
+          "board": "B",
+          "command": "READ",
+          "reply": "M39 READ 463933961 1 14 m39-4dd09912-1"
+        },
+        {
+          "ms": 10,
+          "board": "B",
+          "command": "STATS",
+          "reply": "M39 STATS requested=0 ack=0 failed=0 attempts=0 timeslot_failures=0 rx=2 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+        },
+        {
+          "ms": 25,
+          "board": "A",
+          "command": "STOP",
+          "reply": "M39 STOP 1"
+        },
+        {
+          "ms": 28,
+          "board": "A",
+          "command": "BEGIN TX 70 20053 1 2 0",
+          "reply": "M39 BEGIN 1"
+        },
+        {
+          "ms": 32,
+          "board": "A",
+          "command": "SEND 7370 diag-70",
+          "reply": "M39 SEND 1"
+        },
+        {
+          "ms": 123,
+          "board": "A",
+          "command": "STATS",
+          "reply": "M39 STATS requested=1 ack=0 failed=1 attempts=4 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=5 driver=-5 busy=0"
+        },
+        {
+          "ms": 134,
+          "board": "B",
+          "command": "READ",
+          "reply": "M39 EMPTY"
+        },
+        {
+          "ms": 139,
+          "board": "A",
+          "command": "STOP",
+          "reply": "M39 STOP 1"
+        },
+        {
+          "ms": 141,
+          "board": "A",
+          "command": "BEGIN TX 41 20053 1 2 0",
+          "reply": "M39 BEGIN 1"
+        },
+        {
+          "ms": 145,
+          "board": "A",
+          "command": "SEND 7341 diag-41",
+          "reply": "M39 SEND 1"
+        },
+        {
+          "ms": 231,
+          "board": "A",
+          "command": "STATS",
+          "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+        },
+        {
+          "ms": 243,
+          "board": "B",
+          "command": "READ",
+          "reply": "M39 READ 7341 1 7 diag-41"
+        },
+        {
+          "ms": 249,
+          "board": "A",
+          "command": "STOP",
+          "reply": "M39 STOP 1"
+        },
+        {
+          "ms": 252,
+          "board": "A",
+          "command": "BEGIN TX 40 20053 1 2 0",
+          "reply": "M39 BEGIN 1"
+        },
+        {
+          "ms": 257,
+          "board": "A",
+          "command": "SEND 7340 diag-40",
+          "reply": "M39 SEND 1"
+        },
+        {
+          "ms": 350,
+          "board": "A",
+          "command": "STATS",
+          "reply": "M39 STATS requested=1 ack=1 failed=0 attempts=1 timeslot_failures=0 rx=0 duplicate=0 corrupt=0 dropped=0 stops=0 error=0 driver=0 busy=0"
+        },
+        {
+          "ms": 361,
+          "board": "B",
+          "command": "READ",
+          "reply": "M39 READ 7340 1 7 diag-40"
+        },
+        {
+          "ms": 367,
+          "board": "A",
+          "command": "STOP",
+          "reply": "M39 STOP 1"
+        },
+        {
+          "ms": 367,
+          "board": "B",
+          "command": "STOP",
+          "reply": "M39 STOP 1"
+        }
+      ]
+    },
+    {
+      "stage": "Restore original application sectors on DK B",
+      "first_error": "Immediate state sample after halt was not HALTED. The helper stopped before restoring any sectors.",
+      "retry": "Wait for the asynchronous halt, requiring HALTED before writes. A software reset/halt is available if the bounded wait expires. Verify the entire preserved prefix after restore."
+    }
+  ],
+  "last_run_status": {
+    "standalone-154": "PASS",
+    "standalone-ESB": "PASS",
+    "coexistence-154": "PASS",
+    "coexistence-ESB": "PASS"
+  },
+  "coexistence_observations": {
+    "coexistence-154": {
+      "peer_payloads_matched": 3,
+      "echoes_matched": 7,
+      "radio_stopped_ble_echoes": 1,
+      "max_between_radio_uart_receipts_ms_including_planned_stop": 209,
+      "max_between_ble_notifications_ms_including_planned_stop": 91,
+      "max_ble_echo_round_trip_ms": 66
+    },
+    "coexistence-ESB": {
+      "peer_payloads_matched": 3,
+      "echoes_matched": 7,
+      "radio_stopped_ble_echoes": 1,
+      "max_between_radio_uart_receipts_ms_including_planned_stop": 209,
+      "max_between_ble_notifications_ms_including_planned_stop": 91,
+      "max_ble_echo_round_trip_ms": 65
+    }
+  },
+  "recorded_utc": "2026-12-11T13:58:13.681900+00:00"
+}

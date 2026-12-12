@@ -1,6 +1,31 @@
 # 개발 인계
 
-지원 버전은 **0.8.1 하나**입니다. 공개 제품 소스는 `v0.8.1` 태그의 `7edb1be1`이며, 공개 stable 인덱스는 `main`에 있습니다. 기존 0.7.0과 0.8.0은 0.8.1 갱신 시험의 출발 버전이며, 과거 동작은 각 버전의 태그와 배포 기록으로 재현합니다. [0.8.1 안내](05_릴리스/v0.8.1/README.md) · [이전 버전 기록](05_릴리스/README.md)
+**정식 지원 버전은 0.9.0입니다.** Arduino Boards Manager의 [stable 인덱스](../package_nucode_nu54dk_index.json)는 한 버전만 제공합니다. RC 주소를 쓰던 경우 [설치 안내](../README.md#빠른-시작)에 따라 주소를 교체합니다.
+
+## 다음 개발 작업
+
+`Dev-0.9.0`의 개발 이력을 `main`에 병합했습니다. 다음 변경은 최신 `main`에서 시작합니다. [개발 환경과 검사](../CONTRIBUTING.md) · [M41 완료 기록과 이후 계획](TODO_v0.9.0.md#m39부터-정식-공개까지)
+
+| 목적 | 확인할 기준 |
+| --- | --- |
+| 공개 ZIP 재현 | [`v0.9.0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.9.0)의 제품 소스 `47a0b54e`와 보드 정의 `fe65f2f0`. [정확한 재생성 명령](05_릴리스/v0.9.0/README.md#같은-자산-재생성) |
+| 공개 후 문서·인덱스 확인 | `Release-0.9.0`은 공개 후 정리한 `main` 기준입니다. 설치본에 없는 [예제·도구 문서 링크](05_릴리스/v0.9.0/README.md#설치본의-문서-링크)는 저장소에서 엽니다. |
+| Windows 신규 설치·이전 판 갱신 | [공개 인덱스와 CLI 검증](<04_검증 기록/evidence/m41-v090-public-install-windows11.json>)에서 새 설치와 0.8.0·0.8.1·RC3 각각에서 0.9.0으로 갱신한 결과를 확인합니다. |
+| 배포 파일과 고지 확인 | [자산 7개 다운로드 결과](<04_검증 기록/evidence/m41-v090-public-assets.json>) · [구성요소와 고지 대조](05_릴리스/v0.9.0/README.md#sdk-표시와-배포-고지) |
+| 디버거 시험 재현 | 중단점·실행 재개는 [RC3 실기](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)에서, 한글·기호는 [정식 ZIP의 Windows IDE 시험](<04_검증 기록/evidence/m41-v090-47a0b54e-ide-utf8-windows11.json>)에서 확인했습니다. |
+| 이전 버전 재현 | [지원 종료 버전](05_릴리스/README.md)의 태그와 공개 자산을 사용합니다. 0.9.0 설치가 참조하는 별도 `nu54-python` 도구 Release를 유지합니다. |
+
+### 실기 범위와 제외 항목
+
+- Nordic nRF54L15 DK에서 M39의 무선 송수신·BLE 공존과 M40의 OpenThread 가입·복구를 시험했습니다. [무선 결과](TODO_v0.9.0.md#m39-무선-실기-결과) · [OpenThread 결과](TODO_v0.9.0.md#m40-openthread-실기-결과)
+- Windows 11에서는 빌드와 디버거가 서로 다른 버전을 사용할 수 있습니다. 콘솔의 `--platform-root`까지 확인합니다. [Windows 설정 경로와 첫 시도](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#격리-프로필에서-재현할-때)
+- **NU54VDK 실물 검증은 보류**합니다. macOS에서 Ozone 종료 후 남은 `RUNNING` 표시는 [당시 관찰 기록](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)만 보존하며 추가 조사와 재시험은 제외합니다.
+
+## 개발 환경과 결과 기록
+
+NCS v3.4.2와 보드 서브모듈 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`이 기준입니다. 후속 실기는 실제 보드·프로브와 이미지 해시를 확인한 뒤 진행합니다. [SDK 고정 정보](../tools/ci/ncs-3.4.2.lock.json) · [HIL 안내](../tests/hil/nu54dk/README.md)
+
+v0.7.0 공개 RC1의 USB 실기는 Windows 11, Ubuntu 26.04.1, macOS 27.2.1에서 확인했습니다. Mac·Linux의 SEGGER 라이브러리, SDK GDB 서버, UART 재시험 조건은 해당 버전의 절차를 참조하세요. [v0.7.0 검증 근거](05_릴리스/v0.7.0/TESTING.md) · [macOS 실기 원장](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) · [Linux 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
 
 ## v0.8.0 마감 기록
 
@@ -13,27 +38,9 @@
 
 M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대에서 수행했습니다. 마지막으로 확인한 DK 이미지는 시험 키 B·보안 카운터 2를 사용한 확정판입니다. v0.8.0의 Windows·Linux 실물 USB 시험과 NU54VDK 재실기는 `NOT_RUN`입니다. [RC1 실기](05_릴리스/v0.8.0/RC1.md) · [시험 키와 유선 복구](05_릴리스/v0.8.0/SIGNING_RECOVERY.md)
 
-## 다음 개발 작업
+### v0.8.1 업로드 개선 기록
 
-로컬과 원격의 유지보수 브랜치는 `main`과 `Dev-0.8.1`입니다. 정리한 다섯 브랜치의 마지막 커밋과 복원 번들 해시는 [브랜치 정리 기록](<04_검증 기록/evidence/v0.8.1-support-branches.json>)에 있습니다.
-
-**현재 개발 브랜치는 `Dev-0.8.1`입니다.** Nordic DK 한 대의 자동 식별, 여러 대의 포트 선택, 분리·불일치 시 업로드 중단을 패치 범위로 합니다. macOS에서 실물 DK 한 대의 자동 선택과 두 대를 동시에 연결한 상태의 포트 선택을 확인했습니다. 네 VCOM 모두 해당 보드의 J-Link를 선택했고, 기존 단일 대상 메뉴에서 두 대를 연결한 채 포트를 생략하거나 다른 DK의 프로브를 지정하면 기록 전에 중단했습니다. 두 보드의 펌웨어를 유지했습니다. Windows·Linux의 실물 USB 검증은 남아 있습니다. [업로드 방법](<02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>) · [대상 선택 검증 기록](<04_검증 기록/evidence/v0.8.1-dk-upload-selection.json>)
-
-**여러 대에 같은 스케치를 올릴 때는** Upload probe에서 **NU54VDK + Nordic nRF54L15 DK (choose boards)**를 선택합니다. Mac의 IDE 메뉴와 두 실물 DK의 개별·전체 선택 및 취소를 확인했습니다. Standard Blink는 한 번 빌드했고, 동일 HEX의 순차 호출과 첫 오류·연결 분리 시 중단은 모의 기록기로 검증했습니다. 모의 시험에서는 두 보드에 같은 HEX를 전달하고 보드별 CMSIS-DAP·J-Link 보호 설정을 확인했습니다. NU54VDK 단독과 혼합 USB 실기, 실제 순차 쓰기, Windows·Linux 실물 USB 시험은 남아 있습니다. [혼합 보드 검증](<04_검증 기록/evidence/v0.8.1-mixed-board-upload.json>) [여러 DK 실기 및 모의 기록](<04_검증 기록/evidence/v0.8.1-dk-multi-upload.json>)
-
-**별칭과 선택 재시도**를 구현했습니다. Mac에서 실물 Nordic DK 두 대의 별칭 저장·복원·삭제와 개별·동시 선택을 확인했습니다. 모의 기록기에서는 A 완료 후 B가 실패하면 B와 미시도 C만 재선택할 수 있고, 같은 이미지로 재시도해도 A는 한 번만 기록됐습니다. 일부만 마치면 IDE에 부분 완료로 표시합니다. [실물·모의 시험 기록](<04_검증 기록/evidence/v0.8.1-board-aliases-retry.json>)
-
-**0.8.1 RC1**은 소스 `7edb1be1`의 비공개 후보입니다. macOS에서는 IDE와 CLI에서 신규 설치·공개 0.8.0 갱신을 확인했고, IDE의 별칭 창과 선택 창에 연결된 두 DK가 한 줄씩 표시됐습니다. Windows Server 2025와 Ubuntu 24.04 러너에서도 같은 ZIP으로 CLI 신규 설치·갱신을 검증했습니다. 네 설치본에서 빌드한 Standard Blink의 HEX가 일치했습니다. [macOS 검증 원장](<04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json>) · [Windows·Ubuntu 검증 원장](<04_검증 기록/evidence/v0.8.1-rc1-windows-linux-install.json>)
-
-**0.8.1 정식 공개**를 완료했습니다. 승인된 `7edb1be1`에 태그를 붙이고 Release에 게시한 자산 7개의 해시를 검증한 후 stable 인덱스를 0.8.1 단일 버전으로 전환했습니다. 공개 인덱스를 사용한 Mac 신규 설치와 0.7.0·0.8.0에서의 갱신에 모두 성공했습니다. IDE 2.3.11에서도 새 프로필로 설치해 **0.8.1 installed**를 확인했습니다. [IDE 신규 설치](<04_검증 기록/evidence/v0.8.1-public-ide.json>) · [공개 설치·갱신 검증](<04_검증 기록/evidence/v0.8.1-public-install.json>) · [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [공개 다운로드 검증](<04_검증 기록/evidence/v0.8.1-public-assets.json>)
-
-v0.9.0 M38~M41의 기존 계획은 패치 이후로 보류합니다. [무선·네트워크 계획](TODO_v0.9.0.md) · [제품 로드맵](<01_아두이노 코어 설계/02_구현_로드맵.md#후속-버전의-착수와-인계>)
-
-## 개발 환경과 결과 기록
-
-NCS v3.4.2와 보드 서브모듈 `fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3`이 기준입니다. 후속 실기는 실제 보드·프로브와 이미지 해시를 확인한 뒤 진행합니다. [SDK 고정 정보](../tools/ci/ncs-3.4.2.lock.json) · [HIL 안내](../tests/hil/nu54dk/README.md)
-
-v0.7.0 공개 RC1의 USB 실기는 Windows 11, Ubuntu 26.04.1, macOS 27.2.1에서 확인했습니다. Mac·Linux의 SEGGER 라이브러리, SDK GDB 서버, UART 재시험 조건은 해당 버전의 절차를 참조하세요. [v0.7.0 검증 근거](05_릴리스/v0.7.0/TESTING.md) · [macOS 실기 원장](<04_검증 기록/evidence/sdk-w05-macos-public-rc1-runtime.json>) · [Linux 절차](<02_빌드 설계/16_SDK-W05_Linux_실기_검증.md>)
+한 대 자동 식별과 여러 대 선택, 별칭 및 실패한 대상의 재시도는 [0.8.1 릴리스 문서](05_릴리스/v0.8.1/README.md)에 정리했습니다. Mac에서 실물 DK를 골랐고 여러 보드에 같은 HEX를 차례로 쓰는 동작은 모의 기록기로 확인했습니다. [보드 선택](<04_검증 기록/evidence/v0.8.1-dk-upload-selection.json>) · [혼합 보드](<04_검증 기록/evidence/v0.8.1-mixed-board-upload.json>) · [여러 DK](<04_검증 기록/evidence/v0.8.1-dk-multi-upload.json>) · [별칭과 재시도](<04_검증 기록/evidence/v0.8.1-board-aliases-retry.json>)
 
 ## 과거 결과 찾기
 

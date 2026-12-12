@@ -1,0 +1,22 @@
+name: Staged 0.9.0 Boards Manager installation
+
+on:
+  push:
+    branches: [Dev-0.9.0]
+    paths:
+      - '.github/workflows/v090-final-install.yml'
+      - '.github/workflows/v081-rc1-install.yml'
+      - '00_Docs/04_검증 기록/evidence/m41-v090-final-package.json'
+      - 'tools/ci/host_native_package.py'
+      - 'tools/ci/host_native_package_consumer.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    if: github.ref_name == 'Dev-0.9.0'
+    uses: ./.github/workflows/v081-rc1-install.yml
+    with:
+      stage_final: true

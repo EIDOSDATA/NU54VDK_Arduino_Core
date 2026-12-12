@@ -21,8 +21,8 @@ from .common import (
     DEFAULT_BUILD_CACHE_MAX_ENTRIES,
     DEFAULT_PROFILE,
     NCS_VERSION,
-    TFM_NCS_VERSION,
-    TFM_PROFILE,
+    NCS_342_PROFILES,
+    TRANSITION_NCS_VERSION,
     SIGNED_UPDATE_PROFILES,
     atomic_write_json,
     canonical_path,
@@ -101,10 +101,10 @@ def cache_input_manifest(
         if profile_path.is_file()
         else None
     )
-    if (profile_id == TFM_PROFILE or profile_id in SIGNED_UPDATE_PROFILES) and (
-        sdk_lock is None or sdk_lock["ncs"]["tag"] != TFM_NCS_VERSION
+    if profile_id in NCS_342_PROFILES and (
+        sdk_lock is None or sdk_lock["ncs"]["tag"] != TRANSITION_NCS_VERSION
     ):
-        raise AdapterError("[NU54:E_PROFILE_TARGET] TF-M /ns 구성을 사용하려면 고정 NCS v3.4.2가 필요합니다.")
+        raise AdapterError(f"[NU54:E_PROFILE_TARGET] {profile_id} 구성을 사용하려면 고정 NCS v3.4.2가 필요합니다.")
     features = resolve_library_features(platform_root, profile, selected_library_names) if profile is not None else []
     signing_key = (
         resolve_profile_signing_key(platform_root, profile)

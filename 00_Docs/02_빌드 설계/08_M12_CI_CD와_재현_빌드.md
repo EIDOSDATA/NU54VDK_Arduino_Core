@@ -1,11 +1,18 @@
-# CI/CD와 재현 빌드 — v0.5.0 지원과 개발 main 회귀
+# CI/CD와 재현 빌드
 
-W06 전용 build/artifact/개발 smoke/최종 검증의 다음 구조는
-[재설계 문서](11_M33_W06_검증_파이프라인_재설계.md)에서 관리한다. 현재 실행 범위는
-[M33 인계](../M33_HANDOFF.md)를 따르며 기존 workflow·stable gate와 구분한다.
-문서 commit/push 뒤에도 해당 exact SHA의 Software gates를 확인한다. 문서 전용 분류에 따른
-대표 target build 생략은 성공한 실행과 구분하며 기존 C5 전체 빌드 실적을 새 커밋의 실적으로 옮기지 않는다.
-문서 수정만으로 CI shard 수나 캐시 계약을 바꾸지 않는다.
+## 정식판과 설치 시험의 실행 조건
+
+`main`의 푸시는 [M12 소프트웨어 검사](../../.github/workflows/m12-software-gates.yml)에서 변경 범위에 맞춰 검사한다. 정식 인덱스의 버전·크기·해시는 `python -B tools/ci/run_m12_gate.py package`로 확인한다.
+
+[0.9.0 후보 설치 워크플로](../../.github/workflows/v090-final-install.yml)는 `Dev-0.9.0`에서 수동 실행하거나 지정한 파일을 바꿔 푸시할 때 실행된다. 대상은 두 설치 워크플로, `m41-v090-final-package.json`, `host_native_package.py`, `host_native_package_consumer.py`다. [배포 자산·설치 결과](../05_릴리스/v0.9.0/README.md)를 먼저 확인한다.
+
+문서 변경 후에는 저장소 루트에서 `python -B tools/ci/run_m12_gate.py docs`와 `git diff --check`를 실행한다. 문서 경로 검사에는 제목 앵커가 포함되지 않으므로 바뀐 제목을 참조하는 링크도 점검한다. 푸시한 커밋의 실행 내역이 비어 있으면 CI 미실행으로 기록한다.
+
+Windows 전용 실행 파일명이나 설치 경로를 추가했을 때는 [호스트별 경로 목록](../../tools/nu54-builder/host-portability-inventory.json)의 `runtime_token_files`와 해당 항목의 `sources`를 함께 확인한다. 예를 들어 `debug_paths.py`는 Arm 도구의 `.exe` 확장자를, `ozone_project.py`는 `Ozone.exe`의 설치 경로를 운영체제별로 처리한다. 저장소 루트에서 `python -B -m unittest discover -s tests/host -p test_m30_host_portability.py`로 누락을 검사한다.
+
+## 이전 버전의 CI 재현
+
+M33-W06은 [재설계 문서](11_M33_W06_검증_파이프라인_재설계.md)와 [당시 인계](../M33_HANDOFF.md)를 따른다. 과거 빌드 결과는 당시 소스와 실행 환경에서만 유효하다.
 
 2026-09-26 사용자 승인으로 M31-W08 Windows RC 검증은 GitHub Actions에서 8개 설치 예제 shard와
 별도 lifecycle job을 병렬 실행했다. 과거 문서·이력 정리 때의 CI 생략은 당시 이력으로 보존하며

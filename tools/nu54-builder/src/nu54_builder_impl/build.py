@@ -64,6 +64,8 @@ from .configuration import (
     resolve_profile_signing_key,
     resolve_library_features,
 )
+from .debug_paths import prepare_debug_paths
+from .upload_receipt import seed_debug_symbols
 from .environment import tool_environment
 from .locking import build_lock
 from .paths import (
@@ -1045,6 +1047,14 @@ def link(args: argparse.Namespace) -> None:
                             dt.timezone.utc
                         ).isoformat(),
                     }
+                    # Both cache-hit and clean Arduino builds export through this branch.
+                    try:
+                        prepare_debug_paths(paths["state_root"], session_paths["sketch_root"], args.fqbn,
+                                            tools["toolchain_root"], tools["compiler"])
+                        seed_debug_symbols(paths["state_root"] / "debug-sketch" / "session.elf",
+                                           Path(exported["elf"]["path"]), exported["elf"]["sha256"])
+                    except (AdapterError, OSError) as error:
+                        print(f"[NU54:E_DEBUG_PATH] IDE 디버그 경로를 준비하지 못했습니다: {error}", file=sys.stderr)
                     # Artifact와 context가 모두 완성된 뒤 manifest를 마지막으로 공개합니다.
                     atomic_write_json(output_manifest, manifest)
                     transition_cache_state(

@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "candidate": "0.9.0",
+  "observed_utc": "2026-12-12T12:42:17.669472+00:00",
+  "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "public_release_or_tag_created": false,
+  "package": {
+    "reproducible_bytes": true,
+    "source_date_epoch": 1797067475,
+    "archive": {
+      "filename": "nucode-nu54dk-zephyr-0.9.0.zip",
+      "sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+      "size": 13341359
+    },
+    "index": {
+      "filename": "package_nucode_nu54dk_index.json",
+      "sha256": "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9"
+    },
+    "sidecar_sha256": {
+      "nucode-nu54dk-zephyr-0.9.0.license-inventory.json": "449abbd6207ed8d9d8f984566d0880f217d7f188719f49c0d60648b7df8eebfd",
+      "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": "731316fc9b199db98fe85842e4ab590a03fac9ede3fc23c26596676742f7068a",
+      "nucode-nu54dk-zephyr-0.9.0.zip": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+      "nucode-nu54dk-zephyr-0.9.0.spdx.json": "3768ad6d0ce00b1cb8ac238019160b1910ff8e279cf7e5cf2d8fe060f725307f",
+      "nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+      "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": "66e56503b7e152051c49a6e9c8d64416a3968c862e3aa9112de18a5f326a0707"
+    },
+    "platform_prerequisites_sha256": "6ba28375cc792cecccb5e42c640d8f89e2b143c4fa50473d8451c9dec3f8cc9f",
+    "bootstrap_pins_sha256": "f7aedbb03d22b77faa9759c2c704b9df0b78dc384f92a850b72158b738381348",
+    "runtime_payload_sha256": "844bbfab09a21f437f9de189cda715b7d54ae44e035408df2a069cf5eae92c27",
+    "toolchain_bundle_ids": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "bootstrap_tools": {
+      "linux-x86_64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "size": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 4536,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      },
+      "macos-arm64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "size": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 1665,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      },
+      "windows-x86_64": {
+        "filename": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "size": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+        "layout": "USTAR_PARENTS_FIRST_BZIP2_9_V1",
+        "upstream_members_unchanged": 3348,
+        "added_notice_files": 20,
+        "executable_bytes_modified": false
+      }
+    },
+    "bootstrap_tools_publication": "PUBLISHED"
+  },
+  "support_versions": [
+    "0.9.0"
+  ],
+  "rc3_comparison": {
+    "rc3_archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+    "archive_files": 1019,
+    "matching_rc3_bytes": 1013,
+    "paths_changed_from_rc3": [
+      "CHECKSUMS.sha256",
+      "license-inventory.json",
+      "platform.txt",
+      "release-manifest.json",
+      "sbom.spdx.json",
+      "tools/nu54-builder/gdbserver"
+    ],
+    "identical_file_modes": true
+  },
+  "superseded_unpublished_final": {
+    "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+    "evidence_revision": "3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67",
+    "package_record_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/04_검증%20기록/evidence/m41-v090-final-package.json",
+    "assets": {
+      "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": {
+        "size": 547,
+        "sha256": "08155903270fd04c47bf44881582969e9b78e69c5767c7218f34d3e718ccc0cd"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": {
+        "size": 2751,
+        "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.license-inventory.json": {
+        "size": 56578,
+        "sha256": "449abbd6207ed8d9d8f984566d0880f217d7f188719f49c0d60648b7df8eebfd"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": {
+        "size": 443505,
+        "sha256": "a9dbe88760ee8e03f30b0175c86f774004ae1466205af98560e5c32788921852"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.spdx.json": {
+        "size": 783322,
+        "sha256": "fbdd12b1736882607b280de67ae0d267aac336cecf967391e6a9e121ac753f9f"
+      },
+      "nucode-nu54dk-zephyr-0.9.0.zip": {
+        "size": 13341534,
+        "sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d"
+      },
+      "package_nucode_nu54dk_index.json": {
+        "size": 2982,
+        "sha256": "7e29b0da90e5e5b94caecbab08bd9ae79b7ceca08184b9a902d77e7a87990ddd"
+      }
+    },
+    "reason": "Boards Manager Python 직접 실행과 Windows 디버거 한글 진단 수정을 함께 반영했다.",
+    "replacement_source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde"
+  },
+  "manifest_and_sbom_verified_files": 1014,
+  "spdx_version": "SPDX-2.3",
+  "license_and_notice_verified_files": 6,
+  "zip_checksum_entries_verified": 1018,
+  "external_checksum_entries_verified": 5,
+  "asset_checksums_verified_against_second_build": true,
+  "assets_verified_against_second_build": {
+    "nucode-nu54dk-zephyr-0.9.0.CHECKSUMS.sha256": {
+      "size": 547,
+      "sha256": "66e56503b7e152051c49a6e9c8d64416a3968c862e3aa9112de18a5f326a0707"
+    },
+    "nucode-nu54dk-zephyr-0.9.0.THIRD_PARTY_NOTICES.md": {
+      "size": 2751,
+      "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40"
+    },
+    "nucode-nu54dk-zephyr-0.9.0.license-inventory.json": {
+      "size": 56578,
+      "sha256": "449abbd6207ed8d9d8f984566d0880f217d7f188719f49c0d60648b7df8eebfd"
+    },
+    "nucode-nu54dk-zephyr-0.9.0.release-manifest.json": {
+      "size": 443505,
+      "sha256": "731316fc9b199db98fe85842e4ab590a03fac9ede3fc23c26596676742f7068a"
+    },
+    "nucode-nu54dk-zephyr-0.9.0.spdx.json": {
+      "size": 783322,
+      "sha256": "3768ad6d0ce00b1cb8ac238019160b1910ff8e279cf7e5cf2d8fe060f725307f"
+    },
+    "nucode-nu54dk-zephyr-0.9.0.zip": {
+      "size": 13341359,
+      "sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed"
+    },
+    "package_nucode_nu54dk_index.json": {
+      "size": 2982,
+      "sha256": "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9"
+    }
+  },
+  "public_bootstrap_downloads_verified": [
+    {
+      "archiveFileName": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+      "checksum": "SHA-256:8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595",
+      "host": "x86_64-linux-gnu",
+      "size": "30937948",
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2"
+    },
+    {
+      "archiveFileName": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+      "checksum": "SHA-256:a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e",
+      "host": "arm64-apple-darwin",
+      "size": "22300814",
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2"
+    },
+    {
+      "archiveFileName": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+      "checksum": "SHA-256:d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4",
+      "host": "x86_64-mingw32",
+      "size": "18977684",
+      "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2"
+    }
+  ],
+  "ncs_version": "v3.4.2",
+  "zephyr_version": "4.4.2",
+  "license_review_status": "required-before-final-public-release",
+  "stable_index_sha256": "ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a"
+}

@@ -1,6 +1,10 @@
 # NU54VDK Arduino Core — Windows 개발환경 설정
 
-**공개 RC1의 Windows 11 검증.** 기본 Arduino 프로필에서 0.6.0을 0.7.0-rc.1로 갱신했다. 첫 SDK 압축 해제는 중단했고, 해시를 확인한 동일 아카이브를 다시 풀고 설치기를 재실행해 NCS 3.4.2와 툴체인 `5f5ef0cea0`을 등록했다. IDE 2.3.11에서 메뉴를 확인하고 내장 CLI 1.6.0으로 Nordic DK에 업로드했다. [설치와 장치 시험 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
+[정식 0.9.0 설치](../../README.md#빠른-시작)에서 시작한다. NCS 3.4.2와 Windows x64 툴체인 `5f5ef0cea0`을 사용한다.
+
+디버거의 한글이 깨지면 `gdb-server` 탭에서 `--platform-root`가 `zephyr/0.9.0`을 가리키는지 확인한다. 빌드는 정식판을 사용해도 IDE가 호출한 별도 CLI는 다른 위치의 RC3를 실행할 수 있다. [실제 실행 경로와 재시험 기록](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md#격리-프로필에서-재현할-때)
+
+**이전 0.7.0 RC1의 Windows 11 검증.** 기본 Arduino 프로필에서 0.6.0을 0.7.0-rc.1로 갱신했다. 첫 SDK 압축 해제는 중단했고, 해시를 확인한 동일 아카이브를 다시 풀고 설치기를 재실행해 NCS 3.4.2와 툴체인 `5f5ef0cea0`을 등록했다. IDE 2.3.11에서 메뉴를 확인하고 내장 CLI 1.6.0으로 Nordic DK에 업로드했다. [설치와 장치 시험 기록](<../04_검증 기록/evidence/sdk-w05-windows-public-rc1-runtime.json>)
 
 개발 소스에서 별도 SDK를 쓸 때는 `NUCODE_NCS_ROOT`와 `NUCODE_TOOLCHAIN_ROOT`에 SDK 및 툴체인 경로를 지정한다. [3.4.2 설치 입력](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/4c2400979576fc0d864fef2aabf47bb389c68e2a/tools/nu54-prerequisites/platform-pins-3.4.2.json)
 
@@ -9,11 +13,11 @@
 | 항목 | 내용 |
 | --- | --- |
 | 문서 ID | BUILD-WINDOWS-DEV-001 |
-| 문서 개정 | 1.18 |
+| 문서 개정 | 1.19 |
 | 문서 상태 | Windows 도구 설치와 버전별 환경 안내 |
 | 아래 재현 절차 | v0.5.0 Windows 개발 소스 |
 | 지원 host | Windows 10/11 x64 |
-| 최종 갱신일 | 2026-12-03 |
+| 최종 갱신일 | 2026-12-12 |
 | 작성자 | Quantum / NUCODE |
 
 이 문서는 새 Windows PC에서 NU54VDK Arduino Core의 source를 수정하고 로컬 gate와 실물 보드

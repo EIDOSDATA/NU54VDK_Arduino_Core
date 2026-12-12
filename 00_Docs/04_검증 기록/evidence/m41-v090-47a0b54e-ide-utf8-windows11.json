@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "tested_on_kst": "2026-12-12",
+  "scope": "Windows 11 Arduino IDE의 gdb-server 한글 안내와 오류, 확인 기호 표시. 오류 유도 후 세션 종료까지 확인했다.",
+  "host": {
+    "os": "Windows 11 Pro x64 (10.0.26300)",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "ncs": "v3.4.2",
+    "toolchain_bundle_id": "5f5ef0cea0"
+  },
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "python_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "package_check": "Windows에서 47a0b54e와 고정 보드로 두 번 생성한 후보의 자산 7개가 Mac·CI 원장과 일치했다. 로컬 인덱스와 캐시를 사용해 Arduino CLI로 별도 데이터 디렉터리에 설치했다.",
+  "byte_check": "각 설치본에서 자체 nu54-python으로 Arduino와 Ozone의 --port 0 거부를 확인했다. 네 stderr 해시가 기존 바이트 시험 원장과 일치했다.",
+  "setup": {
+    "board": "Nordic nRF54L15 DK",
+    "probe_suffix": "3094",
+    "ide_port": "COM21",
+    "picker_vcom1": "COM22",
+    "connected_dks": 2,
+    "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+    "sketch": "Standard Blink",
+    "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "retained_elf_sha256": "cd626636618bc692eb00bf4f9c0563a043903aa6420cec6d2eb3ce13553f3341",
+    "upload_receipt_before_and_after_sha256": "bc0b706887ca98b065dcd6501b94786fefc75a7d1bb8fb9d0685ca3ffb79d820"
+  },
+  "method": "설치본별 새 경로의 Blink를 Verify하고 보관 ELF와 다른 session.elf로 Start Debugging을 눌렀다. 3094를 선택한 뒤 GDB가 열어 둔 ELF를 교체하지 못하는 조건에서 콘솔을 읽었다. IDE의 연결 종료 알림은 이 오류로 발생했다.",
+  "public_rc3": {
+    "version": "0.9.0-rc.3",
+    "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+    "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+    "manifest_sha256": "7439cffd26cebd119634dc90eb65b7667a617d7120b06ded279bcc25695e2ce6",
+    "installed_files_matched": 1019,
+    "launcher_sha256": "5cd7b970250d2a8523c0034ce4e1b83415dbe32e7cab1a2bb33018d1b12287f1",
+    "arduino_and_ozone_stderr_encoding": "cp949",
+    "session_elf_sha256": "7b82d0de6b1ce677de36175e3d61163bbac56e62020d3b8d65b4c3d9b19377d3",
+    "awaiting_verify": true,
+    "local_screenshot_sha256": "dd8240727d4a22ee43b0a61a1e1791638700453726be6d1bb5c4bb35dba9964b",
+    "result": "REPRODUCED",
+    "console": "보드 선택 안내와 E_DEBUG_IMAGE에 대체 문자(�)가 나타났고 체크 표시가 리터럴 \\u2713으로 출력됐다."
+  },
+  "first_candidate_attempt": {
+    "result": "CANCELLED_BEFORE_SELECTION",
+    "actual_platform": "0.9.0-rc.3",
+    "observation": "IDE에서 후보로 빌드했지만 디버거의 --platform-root와 Python은 기본 Arduino15의 RC3였다. 보드 선택 안내가 깨져 선택을 취소했다.",
+    "retry": "비어 있던 %LOCALAPPDATA%/Arduino15/arduino-cli.yaml 경로에 IDE와 같은 임시 설정을 적용했다. 별도 CLI의 core list와 debug -I, 실제 프로세스 경로로 후보를 확인하고 동일한 ELF로 재시도했다. Python 설정은 변경하지 않았다."
+  },
+  "candidate": {
+    "version": "0.9.0",
+    "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+    "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+    "manifest_sha256": "731316fc9b199db98fe85842e4ab590a03fac9ede3fc23c26596676742f7068a",
+    "installed_files_matched": 1019,
+    "launcher_sha256": "8518268f37c0398a1a6c992ab630634b69965cc4fbae56e5a52c652f82aca3b7",
+    "arduino_and_ozone_stderr_encoding": "utf-8",
+    "session_elf_sha256": "fde5794c2af5c9b412aa9d1862ec56e9fa64e83076ce9fe2224b45f13fd90bdc",
+    "awaiting_verify": true,
+    "local_screenshot_sha256": "bdc23379c79cfa1473f5587aba4a39300a9944e4f9c25cac615b6550f320cd3e",
+    "result": "PASS",
+    "session_started_utc": "2026-12-12T13:22:53.308Z",
+    "session_closed_utc": "2026-12-12T13:23:12.172Z",
+    "server": "candidate/data/packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/python.exe",
+    "platform_root": "candidate/data/packages/nucode/hardware/zephyr/0.9.0",
+    "frontend": "arduino",
+    "console_lines": [
+      "[NU54] Arduino 디버그 대상 · 보드 2대",
+      "nu54-builder: error: [NU54:E_DEBUG_IMAGE] Windows 디버거가 사용 중인 ELF입니다. 디버그를 종료하고 확인(✓, Verify)을 누른 다음 디버그를 다시 누르세요."
+    ],
+    "replacement_character": false,
+    "literal_unicode_escape": false,
+    "check_mark": "✓"
+  },
+  "regression": {
+    "host_python": "3.12.10",
+    "default_encoding": "cp949",
+    "utf8_mode": false,
+    "first_error": "test_ozone_requires_explicit_menu_selection: UnicodeDecodeError: 'cp949' codec can't decode byte 0xec in position 53: illegal multibyte sequence",
+    "resolution": "호스트 테스트에서 boards.txt와 platform.txt를 UTF-8로 읽도록 명시했다. 후보 제품 소스와 ZIP은 변경하지 않았다.",
+    "modules": [
+      "test_arduino_debug",
+      "test_debug_server",
+      "test_native_debug_paths",
+      "test_ozone_handoff",
+      "test_ozone_project",
+      "test_ozone_session",
+      "test_host_native_package",
+      "test_r06_builder_modules"
+    ],
+    "passed": 48,
+    "skipped": 1,
+    "skipped_test": "test_posix_post_install_preserves_literal_argv_and_child_exit",
+    "failed": 0
+  },
+  "cleanup": {
+    "debug_session_ended": true,
+    "ide_closed": true,
+    "default_config_byte_identical": true,
+    "temporary_cli_config_removed": true,
+    "restored_version": "0.9.0-rc.3",
+    "additional_uploads": 0
+  },
+  "exclusions": "후보의 SWD 연결·중단점·LED0와 Ozone GUI는 재시험하지 않았다. NU54VDK 실물 검증은 보류했다. 화면 원본은 로컬에 보관한다.",
+  "related": [
+    "m41-v090-debug-console-utf8-windows11.json",
+    "m41-v090-final-package.json",
+    "m41-v090-rc3-arduino-debug-windows11.json"
+  ]
+}

@@ -1,0 +1,539 @@
+{
+  "status": "PASS",
+  "version": "0.9.0",
+  "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "archive_sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
+  "official_index_sha256": "7e29b0da90e5e5b94caecbab08bd9ae79b7ceca08184b9a902d77e7a87990ddd",
+  "host": {
+    "system": "macOS 27.2.1 (26B131) Apple Silicon",
+    "arduino_ide": "2.3.11",
+    "debugger": "SEGGER Ozone 3.52a arm64",
+    "physical_board": "Nordic nRF54L15 DK",
+    "installed_source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3"
+  },
+  "target": {
+    "alias": "Blink 시험 보드",
+    "inventory_size": 2,
+    "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "pre_post_upload_receipt_sha256": "fa7914cb0832c3fd5eff7befd310a45e8b3c9da5c4814c2aee262b77723ff8fc",
+    "elf_sha256": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+  },
+  "previous_package": {
+    "source_revision": "2caf79baba69250cc7140ed75af564e5f0b70833",
+    "stock_project_sha256": "0d09b76e4d9a1651a1cb276cc025f63a711e4509a75fe7f0d5cc2c24305182c9",
+    "stock_error": "Ozone V3.52a Project Load Diagnostics error (86): Script interpretation failure: expected a value or an identifier at line 6, column 11. The target device has not been specified.",
+    "manual_workaround_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898"
+  },
+  "new_unedited_project": {
+    "status": "PASS",
+    "automation_ozone_elf_and_project_verified": true,
+    "fresh_generator_matches_previous_manual_reproduction": true,
+    "generator_verification": {
+      "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+      "archive_sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
+      "owner_platform": "macOS Arduino IDE isolated Boards Manager install 0.9.0",
+      "verified_builder_files": 41,
+      "installed_generator_sha256": "9282fefa45f7cc5944dd4f7df8afa7d7428361835b68f489c200b417109fb1b9",
+      "exported_generator_sha256": "9282fefa45f7cc5944dd4f7df8afa7d7428361835b68f489c200b417109fb1b9",
+      "independently_generated_project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+      "live_project_matches_fresh_archive_generator": true,
+      "manual_project_modifications": 0,
+      "active_process_arguments_reference_live_project": true
+    }
+  },
+  "active_ozone_session": {
+    "scope": "Unmodified generated project from a freshly installed 0.9.0 package on macOS, using the previously uploaded Blink",
+    "started_utc": "2026-12-11T18:10:31.765291+00:00",
+    "identity": {
+      "package_provenance": {
+        "source_revision": "bd7805c04828bf5862070217ce109ea82cf72be3",
+        "archive_sha256": "04aae706658669add0939258e4a50c608daf17c8d2ac3d7a0d1b4c44f066b03d",
+        "owner_platform": "macOS Arduino IDE isolated Boards Manager install 0.9.0",
+        "verified_builder_files": 41,
+        "installed_generator_sha256": "9282fefa45f7cc5944dd4f7df8afa7d7428361835b68f489c200b417109fb1b9",
+        "exported_generator_sha256": "9282fefa45f7cc5944dd4f7df8afa7d7428361835b68f489c200b417109fb1b9",
+        "independently_generated_project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+        "live_project_matches_fresh_archive_generator": true,
+        "manual_project_modifications": 0,
+        "active_process_arguments_reference_live_project": true
+      },
+      "automation_ozone_pid": 8886,
+      "executable_arch": "Mach-O 64-bit executable arm64",
+      "executable_sha256": "46f83fb43f773a578e0dee1821330c1ab76cc9203a3d57f916406205a48db138",
+      "project_sha256": "f5a51c460abb536a517803b4abb5d6eeacf8ff9805c6c953e4c3ee55c25a2898",
+      "selected_probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+      "exact_selected_probe_matches_upload_receipt": true,
+      "source_elf_sha256": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+      "attach_only": true,
+      "protected_options": [
+        "Debug.SetConnectMode(CM_ATTACH)",
+        "Project.SetBPType(BP_TYPE_HARD)",
+        "DisableFlashDL",
+        "DisableFlashBPs",
+        "DisableAutoUpdateFW",
+        "Project.SetTargetIF(\"SWD\")"
+      ],
+      "firmware_operations_requested": 0
+    },
+    "expected": {
+      "symbol": "writeBuiltinLed(bool)",
+      "file_line_at_entry": "Blink.ino:85",
+      "symbol_address": "0xbe32",
+      "first_four_bytes": "01460020"
+    },
+    "initially_halted": 0,
+    "hardware_breakpoint": {
+      "address": "0xbe32",
+      "implementation": "BP_TYPE_HARD",
+      "pc": "0xbe32",
+      "actual_target_bytes": "01460020",
+      "halted": true,
+      "pass": true
+    },
+    "breakpoint_removed": true,
+    "continued": true,
+    "running_after_continue": true,
+    "led0": {
+      "method": "Ozone automation non-halting GPIO OUT reads",
+      "port_pin": "P2.09",
+      "direction_output": true,
+      "duration_s": 3.509,
+      "samples": 76,
+      "transitions": 14,
+      "edge_times_s": [
+        0.21956,
+        0.45821,
+        0.72963,
+        0.99999,
+        1.21003,
+        1.47958,
+        1.70965,
+        1.96017,
+        2.24009,
+        2.47048,
+        2.74012,
+        2.98056,
+        3.20965,
+        3.49023
+      ],
+      "intervals_ms": [
+        238.657,
+        271.419,
+        270.358,
+        210.036,
+        269.55,
+        230.076,
+        250.515,
+        279.917,
+        230.389,
+        269.642,
+        240.444,
+        229.087,
+        280.581
+      ],
+      "median_ms": 250.515,
+      "pass": true
+    },
+    "status": "PASS",
+    "finished_utc": "2026-12-11T18:10:36.525145+00:00",
+    "console_transcript": [
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Debug.IsHalted(); // returns 0x0"
+      },
+      {
+        "command": "Debug.Halt()",
+        "output": "Debug.Halt();"
+      },
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Startup complete (PC=0x0000C74C)\nDebug.IsHalted(); // returns 0x1"
+      },
+      {
+        "command": "Target.ReadU8(0xbe32)",
+        "output": "Target.ReadU8 (0xbe32); // returns 0x1, data is 0x1"
+      },
+      {
+        "command": "Target.ReadU8(0xbe33)",
+        "output": "Target.ReadU8 (0xbe33); // returns 0x1, data is 0x46"
+      },
+      {
+        "command": "Target.ReadU8(0xbe34)",
+        "output": "Target.ReadU8 (0xbe34); // returns 0x1, data is 0x0"
+      },
+      {
+        "command": "Target.ReadU8(0xbe35)",
+        "output": "Target.ReadU8 (0xbe35); // returns 0x1, data is 0x20"
+      },
+      {
+        "command": "Break.SetEx(0xBE32, BP_TYPE_HARD)",
+        "output": "Break.SetEx (0xBE32, BP_TYPE_HARD);"
+      },
+      {
+        "command": "Debug.Continue()",
+        "output": "Debug.Continue();\nMemory map 'after startup completion point' is active"
+      },
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Debug.IsHalted(); // returns 0x1"
+      },
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Debug.IsHalted(); // returns 0x1"
+      },
+      {
+        "command": "Target.GetReg(\"PC\")",
+        "output": "Target.GetReg (\"PC\"); // returns 0xBE32"
+      },
+      {
+        "command": "Target.ReadU8(0xbe32)",
+        "output": "Target.ReadU8 (0xbe32); // returns 0x1, data is 0x1"
+      },
+      {
+        "command": "Target.ReadU8(0xbe33)",
+        "output": "Target.ReadU8 (0xbe33); // returns 0x1, data is 0x46"
+      },
+      {
+        "command": "Target.ReadU8(0xbe34)",
+        "output": "Target.ReadU8 (0xbe34); // returns 0x1, data is 0x0"
+      },
+      {
+        "command": "Target.ReadU8(0xbe35)",
+        "output": "Target.ReadU8 (0xbe35); // returns 0x1, data is 0x20"
+      },
+      {
+        "command": "Break.Clear(0xBE32)",
+        "output": "Break.Clear (0xBE32);"
+      },
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Debug.IsHalted(); // returns 0x1"
+      },
+      {
+        "command": "Debug.Continue()",
+        "output": "Debug.Continue();"
+      },
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Debug.IsHalted(); // returns 0x0"
+      },
+      {
+        "command": "Target.ReadU32(0x50050410)",
+        "output": "Target.ReadU32 (0x50050410); // returns 0x4, data is 0x200"
+      }
+    ]
+  },
+  "disconnect": {
+    "started_utc": "2026-12-11T18:10:52.446383+00:00",
+    "finished_utc": "2026-12-11T18:10:52.505764+00:00",
+    "pid": 8886,
+    "state_before_disconnect": "RUNNING",
+    "detached": true,
+    "history": [
+      {
+        "command": "Debug.IsHalted()",
+        "output": "Debug.IsHalted(); // returns 0x0"
+      },
+      {
+        "command": "Target.ReadU8(0xbe32)",
+        "output": "Target.ReadU8 (0xbe32); // returns 0x1, data is 0x1"
+      },
+      {
+        "command": "Debug.Disconnect()",
+        "output": "Debug.Disconnect();"
+      },
+      {
+        "command": "Target.ReadU8(0xbe32)",
+        "output": "Target.ReadU8 (0xbe32); // returns -1\nTarget.ReadU8 (0xbe32): Could not read target memory."
+      }
+    ]
+  },
+  "board_before": {
+    "status": "PASS",
+    "phase": "pre",
+    "started_utc": "2026-12-11T17:56:09.062775+00:00",
+    "finished_utc": "2026-12-11T17:56:21.433051+00:00",
+    "nordic_dks_connected": 2,
+    "target_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "receipt_sha256": "fa7914cb0832c3fd5eff7befd310a45e8b3c9da5c4814c2aee262b77723ff8fc",
+    "elf_sha256": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "all_hex_segments_match": true,
+    "verified_flash_segments": [
+      {
+        "start_hex": "0x0",
+        "end_exclusive_hex": "0x47c",
+        "bytes": 1148,
+        "sha256": "ec81c88229a6c5b1473a760e0835677285ea3f9e954095e95202884984c7645d"
+      },
+      {
+        "start_hex": "0x480",
+        "end_exclusive_hex": "0x11a44",
+        "bytes": 71108,
+        "sha256": "04a420650157d444d03c03c505e1f88ea90b7a9bf7d7f427bebbe7d526a2ccb0"
+      },
+      {
+        "start_hex": "0x11a50",
+        "end_exclusive_hex": "0x13fdc",
+        "bytes": 9612,
+        "sha256": "129c16abed4c43c621cd641f92db570e0d16193bcf4d2f55d99bc37bacf2fae4"
+      }
+    ],
+    "breakpoint_code": {
+      "address": "0x0000BE32",
+      "bytes": "01 46 00 20"
+    },
+    "target_states_before_and_after_sampling": [
+      "SLEEPING",
+      "SLEEPING"
+    ],
+    "led0_gpio": "P2.09",
+    "pin_direction_output": true,
+    "output_register": "0x50050400",
+    "samples": 216,
+    "edge_count": 13,
+    "edges": [
+      {
+        "s": 0.24827,
+        "out": 1
+      },
+      {
+        "s": 0.509015,
+        "out": 0
+      },
+      {
+        "s": 0.752852,
+        "out": 1
+      },
+      {
+        "s": 1.003194,
+        "out": 0
+      },
+      {
+        "s": 1.257873,
+        "out": 1
+      },
+      {
+        "s": 1.501979,
+        "out": 0
+      },
+      {
+        "s": 1.750284,
+        "out": 1
+      },
+      {
+        "s": 2.001458,
+        "out": 0
+      },
+      {
+        "s": 2.254034,
+        "out": 1
+      },
+      {
+        "s": 2.498406,
+        "out": 0
+      },
+      {
+        "s": 2.760058,
+        "out": 1
+      },
+      {
+        "s": 3.006874,
+        "out": 0
+      },
+      {
+        "s": 3.246142,
+        "out": 1
+      }
+    ],
+    "intervals_ms": [
+      260.75,
+      243.84,
+      250.34,
+      254.68,
+      244.11,
+      248.31,
+      251.17,
+      252.58,
+      244.37,
+      261.65,
+      246.82,
+      239.27
+    ],
+    "median_ms": 249.325,
+    "connect_mode": "attach",
+    "auto_unlock": false,
+    "reset_requested": false,
+    "firmware_written": false
+  },
+  "board_after": {
+    "status": "PASS",
+    "phase": "post",
+    "started_utc": "2026-12-11T18:11:27.628448+00:00",
+    "finished_utc": "2026-12-11T18:11:39.139856+00:00",
+    "nordic_dks_connected": 2,
+    "target_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "receipt_sha256": "fa7914cb0832c3fd5eff7befd310a45e8b3c9da5c4814c2aee262b77723ff8fc",
+    "elf_sha256": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "all_hex_segments_match": true,
+    "verified_flash_segments": [
+      {
+        "start_hex": "0x0",
+        "end_exclusive_hex": "0x47c",
+        "bytes": 1148,
+        "sha256": "ec81c88229a6c5b1473a760e0835677285ea3f9e954095e95202884984c7645d"
+      },
+      {
+        "start_hex": "0x480",
+        "end_exclusive_hex": "0x11a44",
+        "bytes": 71108,
+        "sha256": "04a420650157d444d03c03c505e1f88ea90b7a9bf7d7f427bebbe7d526a2ccb0"
+      },
+      {
+        "start_hex": "0x11a50",
+        "end_exclusive_hex": "0x13fdc",
+        "bytes": 9612,
+        "sha256": "129c16abed4c43c621cd641f92db570e0d16193bcf4d2f55d99bc37bacf2fae4"
+      }
+    ],
+    "breakpoint_code": {
+      "address": "0x0000BE32",
+      "bytes": "01 46 00 20"
+    },
+    "target_states_before_and_after_sampling": [
+      "SLEEPING",
+      "SLEEPING"
+    ],
+    "led0_gpio": "P2.09",
+    "pin_direction_output": true,
+    "output_register": "0x50050400",
+    "samples": 215,
+    "edge_count": 13,
+    "edges": [
+      {
+        "s": 0.10803,
+        "out": 1
+      },
+      {
+        "s": 0.366748,
+        "out": 0
+      },
+      {
+        "s": 0.611998,
+        "out": 1
+      },
+      {
+        "s": 0.867206,
+        "out": 0
+      },
+      {
+        "s": 1.109179,
+        "out": 1
+      },
+      {
+        "s": 1.356041,
+        "out": 0
+      },
+      {
+        "s": 1.613035,
+        "out": 1
+      },
+      {
+        "s": 1.854852,
+        "out": 0
+      },
+      {
+        "s": 2.104108,
+        "out": 1
+      },
+      {
+        "s": 2.357614,
+        "out": 0
+      },
+      {
+        "s": 2.615072,
+        "out": 1
+      },
+      {
+        "s": 2.867754,
+        "out": 0
+      },
+      {
+        "s": 3.108584,
+        "out": 1
+      }
+    ],
+    "intervals_ms": [
+      258.72,
+      245.25,
+      255.21,
+      241.97,
+      246.86,
+      256.99,
+      241.82,
+      249.26,
+      253.51,
+      257.46,
+      252.68,
+      240.83
+    ],
+    "median_ms": 250.97,
+    "connect_mode": "attach",
+    "auto_unlock": false,
+    "reset_requested": false,
+    "firmware_written": false
+  },
+  "checks": {
+    "hardware_breakpoint": true,
+    "breakpoint_removed": true,
+    "cpu_resumed": true,
+    "post_release_flash_segments_verified": 3,
+    "post_release_flash_bytes_verified": 81868,
+    "target_flash_operations": 0,
+    "target_reset_operations": 0,
+    "gpio": "P2.09",
+    "method": "Ozone non-halting reads after Continue; independent guarded SWD reads after disconnect",
+    "human_visual_confirmation": {
+      "status": "PASS",
+      "observer": "보드 앞의 사용자",
+      "after": "hardware breakpoint cleared and execution resumed",
+      "observation": "Blink 시험 보드의 LED0가 다시 점멸하는 것을 육안으로 확인했다.",
+      "interval_measurement": "P2.09 GPIO"
+    }
+  },
+  "collected_utc": "2026-12-11T18:12:07.276259+00:00",
+  "purpose": "macOS Apple Silicon에서 사용자가 설치한 SEGGER Ozone과 Arduino 실행기의 도입 평가",
+  "arduino_ui": {
+    "sketch": "Blink",
+    "board": "NU54VDK (nRF54L15, Zephyr)",
+    "feature_set": "Standard peripherals",
+    "upload_probe": "Nordic DK onboard J-Link (one DK / selected port)",
+    "debugger_menu_default": "Arduino IDE (default)",
+    "debugger_menu_selected": "Open in Ozone",
+    "action": "Start Debugging",
+    "target_picker_title": "NUCODE · Arduino 디버그 대상",
+    "selected_alias": "Blink 시험 보드",
+    "ide_install_profile": "clean",
+    "normal_user_installation_preserved": true
+  },
+  "project_load_diagnostics": {
+    "errors": 0,
+    "warnings": [
+      {
+        "number": 186,
+        "reason": "Zephyr-awareness plug-in is not enabled."
+      }
+    ],
+    "selected_action": "Continue",
+    "applied_fixups": 0,
+    "edited_project": false,
+    "reloaded_project": false
+  },
+  "scope_limits": [
+    "Windows와 Ubuntu의 Ozone GUI 실기 및 NU54VDK의 CMSIS-DAP·pyOCD Ozone 실기는 이번 평가에 포함되지 않았다."
+  ]
+}

@@ -1,6 +1,6 @@
 # NU54VDK Arduino Core 0.8.1
 
-0.8.1은 NU54VDK와 Nordic nRF54L15 DK의 업로드 대상 선택을 개선한 패치입니다. Boards Manager에서 제공하는 버전은 0.8.1 하나입니다. [v0.8.1 릴리스 노트](RELEASE_NOTES.md) · [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [Boards Manager 설치 안내](../../../README.md#빠른-시작)
+0.8.1은 NU54VDK와 Nordic nRF54L15 DK의 업로드 대상 선택을 개선한 패치입니다. 현재 지원이 종료됐습니다. [0.9.0으로 갱신](../v0.9.0/README.md)하세요. [v0.8.1 릴리스 노트](RELEASE_NOTES.md) · [GitHub Release](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/tag/v0.8.1) · [Boards Manager 설치 안내](../../../README.md#빠른-시작)
 
 ## 업로드할 보드 선택
 
@@ -13,13 +13,13 @@
 | 보드에 이름 붙이기 | **Manage board aliases (no flash)**에서 보드별 별칭을 이 컴퓨터에 저장합니다. |
 | 업로드 도중 오류가 난 경우 | 같은 이미지로 다시 시도하면 실패·미시도 보드 중에서 대상을 고를 수 있습니다. 이미 성공한 보드에는 다시 쓰지 않습니다. |
 
-0.7.0에서 Nordic DK를 사용하며 매번 J-Link 일련번호를 지정했다면, 0.8.1에서는 보드 한 대만 연결하고 **choose boards**를 선택할 수 있습니다. 특정 J-Link를 지정하거나 여러 종류의 보드를 연결하는 방법은 업로드 안내를 확인하세요. [보드 선택과 재시도](<../../02_빌드 설계/05_업로드와_디버그.md#v081-보드-선택>)
+0.7.0에서 Nordic DK를 사용하며 매번 J-Link 일련번호를 지정했다면, 0.8.1에서는 보드 한 대만 연결하고 **choose boards**를 선택할 수 있습니다. 특정 J-Link를 지정하거나 여러 종류의 보드를 연결하는 방법은 업로드 안내를 확인하세요. [보드 선택과 재시도](<../../02_빌드 설계/05_업로드와_디버그.md#보드-선택>)
 
 ## 공개 패키지와 인덱스
 
 RC1에서 검증한 코어 소스 `7edb1be1`로 0.8.1 ZIP을 두 번 생성해 같은 SHA-256을 확인했습니다. 코어 ZIP은 13,257,566바이트이며 SHA-256은 `3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7`입니다. ZIP의 1,003개 파일 중 RC1과 다른 것은 버전 표시와 생성 메타데이터 5개입니다. [패키지 재현·해시 원장](<../../04_검증 기록/evidence/v0.8.1-final-package.json>)
 
-GitHub Release에서 코어 ZIP, 체크섬, 매니페스트, SPDX SBOM, 라이선스 목록, 제3자 고지와 인덱스를 내려받아 공개 전 기록한 크기·SHA-256과 대조했습니다. stable 인덱스는 0.8.1만 제공하며 Release에 첨부한 인덱스와 같은 파일입니다. [공개 자산 7개 검증](<../../04_검증 기록/evidence/v0.8.1-public-assets.json>) · [Boards Manager stable 인덱스](https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/main/package_nucode_nu54dk_index.json)
+GitHub Release에서 코어 ZIP, 체크섬, 매니페스트, SPDX SBOM, 라이선스 목록, 제3자 고지와 인덱스를 내려받아 공개 전 기록한 크기·SHA-256과 대조했습니다. 당시 stable 인덱스는 0.8.1만 제공했으며 Release에 첨부한 인덱스와 일치했습니다. [공개 자산 7개 검증](<../../04_검증 기록/evidence/v0.8.1-public-assets.json>) · [당시 0.8.1 인덱스](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.1/package_nucode_nu54dk_index.json)
 
 검증 도구는 커밋 `5fefe90d`가 포함된 체크아웃에서 실행하고, 제품 파일은 아래처럼 별도 디렉터리에 고정합니다. `--output`에는 새 디렉터리 경로를 지정합니다.
 

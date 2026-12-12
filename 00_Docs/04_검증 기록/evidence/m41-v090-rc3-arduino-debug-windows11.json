@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Windows 11 · 공개 RC3 · Nordic nRF54L15 DK · Arduino IDE 기본 디버거로 마지막 업로드의 원본 스케치에서 중단·한 줄 실행·재개",
+  "tested_on_kst": "2026-12-12",
+  "version": "0.9.0-rc.3",
+  "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+  "host": {
+    "os": "Windows 11 Pro x64 (10.0.26300)",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "ncs": "v3.4.2",
+    "toolchain_bundle_id": "5f5ef0cea0"
+  },
+  "cortex_debug": "1.5.1",
+  "target": {
+    "board": "Nordic nRF54L15 DK",
+    "connected_dks": 2,
+    "probe_suffix": "3094",
+    "probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "upload_port": "COM21",
+    "picker_vcom1": "COM22"
+  },
+  "firmware": {
+    "sketch": "Standard Blink",
+    "sketch_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "elf_sha256": "cd626636618bc692eb00bf4f9c0563a043903aa6420cec6d2eb3ce13553f3341",
+    "upload_receipt_sha256": "bc0b706887ca98b065dcd6501b94786fefc75a7d1bb8fb9d0685ca3ffb79d820",
+    "additional_uploads": 0,
+    "origin": "동일 ZIP을 시험 설치했을 때 이 PC에서 업로드한 ELF를 사용했다. RC3 공개 인덱스로 설치한 뒤 다시 플래싱하지 않았다."
+  },
+  "launcher": {
+    "entry": "Tools → Debugger → Arduino IDE (default) → Start Debugging",
+    "process_observed_utc": "2026-12-12T09:20:57.3207173Z",
+    "parent": "Arduino IDE.exe",
+    "server": "packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/python.exe",
+    "python_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+    "frontend": "arduino",
+    "backend": "SDK Arm GDB, pyOCD, Nordic DK onboard J-Link",
+    "mode": "attach"
+  },
+  "restored_sketch_copy": {
+    "status": "PARTIAL",
+    "observation": "기본 IDE가 RC2 시험 때 쓰던 Blink 사본을 복원했다. 소스 해시는 같지만 마지막 업로드 경로와 ELF가 달랐다.",
+    "first_attempt_utc": "2026-12-12T09:14:23.805Z",
+    "initial_elf_sha256": "0d24a4ab5c21f8706ba4f048a70212ed9a7d2ccb960c867ee63673d43466f382",
+    "first_error": "Failed to launch GDB: Remote communication error. Target disconnected.: error while reading: Arg list too long. (from target-select extended-remote localhost:50000)",
+    "server_code": "[NU54:E_DEBUG_IMAGE]",
+    "console": "Windows의 gdb-server 탭에서 한글이 깨지고 확인 기호가 \\u2713으로 보였다.",
+    "retry_awaiting_verify": true,
+    "verify_clicked_utc": "2026-12-12T09:15:17.712Z",
+    "elf_after_verify_sha256": "cd626636618bc692eb00bf4f9c0563a043903aa6420cec6d2eb3ce13553f3341",
+    "reconnect": "Verify 후 Start Debugging으로 연결해 __enable_irq에서 정지했다. 실행을 재개했으나 다른 폴더의 사본에 지정한 86행에서는 정지하지 않았다. 이 사본의 중단점을 지우고 세션을 종료했다."
+  },
+  "uploaded_sketch": {
+    "status": "PASS",
+    "initial_halt": "__enable_irq · cmsis_gcc.h:800 · 0x0000C74C",
+    "breakpoint": "Blink.ino:86 · writeBuiltinLed(bool)",
+    "gdb_message": "Note: automatically using hardware breakpoints for read-only addresses.",
+    "first_hit": {
+      "observed_utc": "2026-12-12T09:19:52.815Z",
+      "thread": "PAUSED ON BREAKPOINT",
+      "pc": "0x0000BE32",
+      "high": false,
+      "stack": [
+        "writeBuiltinLed",
+        "loop (Blink.ino:76)",
+        "main (main.cpp:44)"
+      ]
+    },
+    "step_over": {
+      "observed_utc": "2026-12-12T09:20:11.599Z",
+      "thread": "PAUSED ON STEP",
+      "pc": "0x0000F10E",
+      "symbol": "digitalWrite",
+      "location": "wiring_digital.cpp:1084"
+    },
+    "second_hit": {
+      "observed_utc": "2026-12-12T09:20:15.600Z",
+      "thread": "PAUSED ON BREAKPOINT",
+      "pc": "0x0000BE32",
+      "high": true,
+      "stack": [
+        "writeBuiltinLed",
+        "loop (Blink.ino:74)",
+        "main (main.cpp:44)"
+      ]
+    },
+    "first_resume_utc": "2026-12-12T09:20:28.901Z",
+    "gdb_warning": "warning: (Internal error: pc 0x0 in read in CU, but not in symtab.)",
+    "repeat": {
+      "reason": "사용자가 첫 재개 시 자리를 비워 같은 세션에서 다시 확인했다.",
+      "halt_observed_utc": "2026-12-12T09:22:22.769Z",
+      "thread": "PAUSED ON BREAKPOINT",
+      "line": 86,
+      "breakpoint_removed": true,
+      "resumed_utc": "2026-12-12T09:22:40.942Z",
+      "after_continue": "Thread RUNNING"
+    }
+  },
+  "led0_visual": {
+    "status": "PASS",
+    "observer": "사용자",
+    "reported_on_kst": "2026-12-12",
+    "observation": "반복 시험에서 86행에 약 20초간 정지한 뒤 재개하자 LED0가 다시 점멸하는 것을 사용자가 육안으로 확인했다."
+  },
+  "cleanup": {
+    "status": "PASS",
+    "stop_clicked_utc": "2026-12-12T09:23:27.356Z",
+    "observed_utc": "2026-12-12T09:23:44.032812Z",
+    "gdb_and_both_python_processes_exited": true,
+    "probe_lock_reacquired_and_released": true,
+    "receipt_after_close_sha256": "bc0b706887ca98b065dcd6501b94786fefc75a7d1bb8fb9d0685ca3ffb79d820",
+    "extra_uploads": 0
+  }
+}

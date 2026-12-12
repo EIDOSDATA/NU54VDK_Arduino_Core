@@ -48,7 +48,20 @@ PUBLIC_V080 = {
     'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.0/nucode-nu54dk-zephyr-0.8.0.zip',
               'size': 13_220_987, 'sha256': 'e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9'},
 }
-RC1_REFERENCE = ROOT / '00_Docs/04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json'
+PUBLIC_V081 = {
+    'version': '0.8.1',
+    'source': '7edb1be153c7851c2addb13b4ae36deceb23749c',
+    'index': {'url': 'https://raw.githubusercontent.com/EIDOSDATA/NU54VDK_Arduino_Core/'
+                     '5fefe90d0349a2c2dee52c2b8e08e4e55715e84a/package_nucode_nu54dk_index.json',
+              'size': 2982, 'sha256': 'ee0f6549bd4647d2d54bc972f710b74a8f66ec35c80ec6f9f862ed72637e7c7a'},
+    'asset': {'url': 'https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.8.1/nucode-nu54dk-zephyr-0.8.1.zip',
+              'size': 13_257_566, 'sha256': '3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7'},
+}
+PACKAGE_REFERENCES = {
+    '0.8.1-rc.1': ROOT / '00_Docs/04_검증 기록/evidence/v0.8.1-rc1-boards-manager.json',
+    '0.9.0-rc.1': ROOT / '00_Docs/04_검증 기록/evidence/m41-v090-rc1-package.json',
+    '0.9.0': ROOT / '00_Docs/04_검증 기록/evidence/m41-v090-final-package.json',
+}
 
 
 
@@ -218,10 +231,10 @@ def setup(args, base: Path) -> tuple:
         raise ValueError('native consumer verification checkout 진입 거부: '+json.dumps(preflight,ensure_ascii=False))
     release_root = args.repository.resolve()
     reference = None
-    if args.version == P.V081_RC:
-        reference = json.loads(RC1_REFERENCE.read_bytes())
+    if args.version in PACKAGE_REFERENCES:
+        reference = json.loads(PACKAGE_REFERENCES[args.version].read_bytes())
         if release_root == ROOT or args.source != reference['source_revision']:
-            raise ValueError('0.8.1 RC1은 macOS에서 검증한 소스의 별도 체크아웃을 사용해야 합니다.')
+            raise ValueError(f'{args.version}은 macOS에서 검증한 소스의 별도 체크아웃을 사용해야 합니다.')
     elif args.version == P.V080_FINAL:
         if release_root == ROOT or args.source != P.V080_RELEASE_SOURCE:
             raise ValueError('v0.8.0 consumer는 별도 checkout의 검증한 RC1 source를 요구합니다.')
@@ -243,7 +256,7 @@ def setup(args, base: Path) -> tuple:
     if P.sha(archive) != producer['archive']['sha256'] or P.sha(index) != producer['index']['sha256']:
         raise ValueError('전달한 private archive·index SHA-256이 다릅니다.')
     if reference and any(producer[key] != reference['package'][key] for key in ('archive', 'index')):
-        raise ValueError('RC1 ZIP 또는 공식 인덱스가 macOS 실기에서 검증한 자산과 다릅니다.')
+        raise ValueError(f'{args.version} ZIP 또는 공식 인덱스가 macOS 실기에서 검증한 자산과 다릅니다.')
     manifest = package.validate_archive(archive, expected_version=args.version, expected_commit=source)
     package.validate_index(index, artifact_dir=package_dir)
     builder = load_module('native_consumer_host_descriptor', ROOT / 'tools/nu54-builder/src/nu54_builder.py')
@@ -293,8 +306,8 @@ def setup(args, base: Path) -> tuple:
         shutil.copyfile(tool_archive, mirror / filename)
         system['url'] = address + '/' + filename
     previous_archive = None
-    baseline = PUBLIC_V080 if args.upgrade_from_v080 else PUBLIC_V070
-    if args.upgrade_from_v070 or args.upgrade_from_v080:
+    baseline = args.upgrade_baseline
+    if baseline is not None:
         previous_archive = download(baseline['asset'], base / 'stable-download')
         previous_index = download(baseline['index'], base / 'stable-index-download')
         stable_index = json.loads(previous_index.read_bytes())
@@ -326,7 +339,7 @@ def setup(args, base: Path) -> tuple:
                 '--config-file', str(config), '--additional-urls', url], environment, base / f"logs/install-public-{baseline['version']}.log")
             previous_platform = data / 'packages/nucode/hardware/zephyr' / baseline['version']
             upgrade = check_installed(previous_platform, previous_archive, baseline['version'], baseline['source'])
-        action = ['upgrade', 'nucode:zephyr'] if args.upgrade_from_v080 else ['install', 'nucode:zephyr@' + args.version]
+        action = ['upgrade', 'nucode:zephyr'] if baseline in (PUBLIC_V080, PUBLIC_V081) else ['install', 'nucode:zephyr@' + args.version]
         run([str(cli), 'core', *action, '--run-post-install',
             '--config-file', str(config), '--additional-urls', url], environment, base / 'logs/core-install.log')
     finally:
@@ -545,13 +558,18 @@ def main() -> int:
     parser.add_argument('--jobs', type=int, choices=(1,), default=1)
     parser.add_argument('--compile-timeout', type=int, default=1200)
     baseline = parser.add_mutually_exclusive_group()
-    baseline.add_argument('--upgrade-from-v070', action='store_true')
-    baseline.add_argument('--upgrade-from-v080', action='store_true')
+    baseline.add_argument('--upgrade-from-v070', dest='upgrade_baseline', action='store_const', const=PUBLIC_V070)
+    baseline.add_argument('--upgrade-from-v080', dest='upgrade_baseline', action='store_const', const=PUBLIC_V080)
+    baseline.add_argument('--upgrade-from-v081', dest='upgrade_baseline', action='store_const', const=PUBLIC_V081)
     args = parser.parse_args()
-    if args.upgrade_from_v070 and (args.version not in P.V080_CANDIDATES or args.mode != 'smoke'):
-        parser.error('--upgrade-from-v070 is scoped to the v0.8.0 candidate smoke run')
-    if args.upgrade_from_v080 and (args.version != P.V081_RC or args.mode != 'smoke'):
-        parser.error('--upgrade-from-v080 requires the 0.8.1 RC1 smoke run')
+    if args.upgrade_baseline is not None:
+        allowed_candidates = {
+            '0.7.0': P.V080_CANDIDATES,
+            '0.8.0': (P.V081_RC, P.V090_RC, P.V090_FINAL),
+            '0.8.1': (P.V090_RC, P.V090_FINAL),
+        }
+        if args.version not in allowed_candidates[args.upgrade_baseline['version']] or args.mode != 'smoke':
+            parser.error('지정한 공개 버전에서 해당 후보로 갱신하는 smoke 경로가 아닙니다.')
     base = args.work_root
     if (not base.is_absolute() or base == Path(base.anchor) or base.resolve().is_relative_to(ROOT.resolve())
             or not 0 <= args.shard_index < SHARDS or args.compile_timeout <= 0):
@@ -564,7 +582,7 @@ def main() -> int:
     try:
         cli, config, platform, environment, context, archive, builder, runtime = setup(args, base)
         result['context'] = context
-        expected_examples = 205 if args.version in (*P.V080_CANDIDATES, P.V081_RC) else EXAMPLES.EXPECTED_EXAMPLES
+        expected_examples = 205 if args.version in (*P.V080_CANDIDATES, P.V081_RC, P.V090_RC, P.V090_FINAL) else EXAMPLES.EXPECTED_EXAMPLES
         catalog = EXAMPLES.load_catalog(platform, expected_count=expected_examples)
         result['discovery'] = discover(cli, config, platform, catalog, environment, base)
         ordered = sorted(catalog, key=str.casefold)

@@ -1,0 +1,228 @@
+{
+  "source_parent": "26acbb77ccd3cfeb676c7f80cb5cb1bcf04387ee",
+  "host": {
+    "os": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64"
+  },
+  "arduino_ide": "2.3.11",
+  "cortex_debug": "1.5.1",
+  "arduino_cli": "1.6.0",
+  "gdb": "16.2",
+  "pyocd": "0.42.0",
+  "ncs": "3.4.2",
+  "toolchain": "fa36dcc52a",
+  "independent_gdb": {
+    "target_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "number_of_connected_nordic_dks": 2,
+    "original_blink_matched_before_upload": true,
+    "same_hex_verified_after_upload": true,
+    "elf_sha256": "ce0e2c282e20c70f6b3fdb2e03b845b812e0a27c8df0663d3b13232c3692d297",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "upload_receipt_used": true,
+    "debugger": "Arm GDB + SDK pyOCD GDBServer + onboard J-Link",
+    "breakpoint": "writeBuiltinLed(bool)",
+    "type": "hardware",
+    "pc": "0xbe32",
+    "instruction_bytes": "01 46 00 20",
+    "removed": true,
+    "detached_and_resumed": true,
+    "led0_gpio_transitions": 10,
+    "led0_median_interval_ms": 246.21,
+    "led0_sampled_intervals_ms": [
+      244.9,
+      251.84,
+      246.21,
+      244.62,
+      264.33,
+      253.13,
+      241.88,
+      241.0,
+      264.91
+    ],
+    "second_dk_written": false,
+    "started_utc": "2026-12-11T14:39:13.345372+00:00",
+    "finished_utc": "2026-12-11T14:39:16.851232+00:00"
+  },
+  "gui": {
+    "board_inventory": {
+      "nordic_dk": 2,
+      "nu54vdk": 0
+    },
+    "feature_set": "standard",
+    "toolbar_observed": "Start Debugging",
+    "target_picker": "Two mutually exclusive alias rows observed",
+    "firmware": "Blink",
+    "elf_sha256": "0096724be1b93124d869b344544540d6e5b840e728b36485ed7502393701dde3",
+    "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "status": "PASS",
+    "session_started_utc": "2026-12-11T14:54:11.133Z",
+    "session_closed_utc": "2026-12-11T14:55:20.071Z",
+    "entry": "Arduino IDE 2 toolbar Start Debugging",
+    "selection": "Two real DK aliases; selected the second radio row with Down, Down, Return.",
+    "debug_adapter_request": "attach",
+    "debugger": "Arduino IDE bundled Cortex-Debug, SDK Arm GDB + SDK pyOCD GDBServer",
+    "initial_halt": "__enable_irq, cmsis_gcc.h",
+    "source_breakpoint_file": "Blink.ino",
+    "source_line": 86,
+    "symbol": "writeBuiltinLed(bool)",
+    "first_continue": {
+      "thread": "PAUSED ON BREAKPOINT",
+      "pc": "0x0000be32",
+      "high": false,
+      "stack": [
+        "writeBuiltinLed",
+        "loop",
+        "main"
+      ]
+    },
+    "step_over": {
+      "thread": "PAUSED ON STEP",
+      "symbol": "digitalWrite",
+      "pc": "0x0000f10e",
+      "line": "wiring_digital.cpp:1084"
+    },
+    "second_continue": {
+      "thread": "PAUSED ON BREAKPOINT",
+      "pc": "0x0000be32",
+      "high": true
+    },
+    "remove_breakpoints_and_continue": "Thread RUNNING",
+    "stop": "IDE showed not connected; owned GDB and backend exited.",
+    "after_stop": {
+      "observed_utc": "2026-12-11T14:55:50.167140+00:00",
+      "probe_reopened_after_ide_stop": true,
+      "all_hex_segments_matched": true,
+      "target_state": "SLEEPING",
+      "led0_gpio": "P2.09",
+      "direction_output": true,
+      "transitions": 10,
+      "median_ms": 250.54,
+      "intervals_ms": [
+        261.01,
+        243.15,
+        250.54,
+        247.03,
+        250.01,
+        252.18,
+        257.69,
+        244.11,
+        251.38
+      ],
+      "elf_sha256": "0096724be1b93124d869b344544540d6e5b840e728b36485ed7502393701dde3",
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+    }
+  },
+  "coverage": {
+    "NU54VDK CMSIS-DAP": "host tests only",
+    "Windows/Ubuntu IDE hardware": "NOT RUN",
+    "Windows open ELF on Verify": "simulated sharing violation and retry only"
+  },
+  "attempts": [
+    {
+      "scope": "IDE configuration",
+      "observation": "Before reloading the development board definitions the toolbar reported debugging unsupported. Tools > Reload Board Data enabled Start Debugging."
+    },
+    {
+      "scope": "macOS board picker",
+      "observation": "The first session was cancelled while navigating a Tk selector without accessible radio nodes. Added arrow-key selection and explicit Return and Escape, then verified the second DK row with the keyboard in the actual IDE session."
+    }
+  ],
+  "log_sha256": {
+    "independent_gdb": "5c19a6f2c8f37ee3d03a3d78e360d077a568864f0b13d3144d1e7182dc3be610",
+    "first_upload": "036369762f4f09b249159b2fc2062cc41430d3da71fe27c1ea26538f1b29c330",
+    "gui_sketch_compile": "3c2064b99120bc375573d9aa50357203c057e741868bd93c2d0aaece8df37865",
+    "gui_sketch_upload": "67608aaa038edba098b65790e1872393dbfcca960ac5e1b061c3049d758eedfb",
+    "different_elf_compile": "0eaa3deef93599923acaabe8b22a67dc847ec8ae6a446d687870886c5c924a03",
+    "different_elf_upload": "7c569fd824ce5d51bf2da7103f8db17806cb5059adc3d95683e3fdf197dabf36",
+    "different_elf_post_stop": "791f5a7a4508279d55b80bc2c9d19c2a784b9d2eaa79eba4aee53332a032fb56"
+  },
+  "board_submodule": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "physical_scope": "macOS arm64, NCS 3.4.2, Arduino Standard Blink. Two Nordic DKs connected, one hardware target tested.",
+  "different_elf_selection": {
+    "status": "PASS",
+    "method": "Same Blink built from two different source directories, producing different DWARF paths and identical HEX.",
+    "first_ide_elf": "088627ee4d13538bcb8d60832533b911146eaae5b041a9c7db94260298b0091c",
+    "selected_board_elf": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "same_hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "fresh_readback_pre_upload": true,
+    "other_board_written": false,
+    "utc": "2026-12-11T15:01:54.564212+00:00",
+    "ide_sketch": "Private working copy of Blink.ino",
+    "first_start": "Selected the Blink DK alias; IDE server displayed the request to restart after preparing its uploaded ELF.",
+    "second_start": "Started once more without another selection or upload. IDE halted, then Continue hit the function breakpoint in the uploaded source.",
+    "selected_elf_sha256_after_stop": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "source_in_ide": "libraries/NUCODE_NU54DK/examples/Blink/Blink.ino",
+    "source_line": 86,
+    "function": "writeBuiltinLed(bool)",
+    "pc": "0x0000be32",
+    "high": true,
+    "thread": "PAUSED ON BREAKPOINT",
+    "hardware_breakpoint_message": "automatically using hardware breakpoints for read-only addresses",
+    "after_breakpoint_removal": "Thread RUNNING",
+    "after_stop": "not connected",
+    "retry_consumed": true,
+    "after_stop_readback": {
+      "observed_utc": "2026-12-11T15:06:00.721657+00:00",
+      "probe_reopened_after_ide_stop": true,
+      "all_hex_segments_matched": true,
+      "target_state": "SLEEPING",
+      "led0_gpio": "P2.09",
+      "direction_output": true,
+      "transitions": 11,
+      "median_ms": 248.2,
+      "intervals_ms": [
+        246.19,
+        248.19,
+        247.33,
+        253.98,
+        250.97,
+        247.3,
+        252.25,
+        244.49,
+        250.81,
+        248.22
+      ],
+      "hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+    },
+    "temporary_aliases_restored": true
+  },
+  "host_tests": {
+    "native_ide_broker": {
+      "status": "PASS",
+      "tests": 3
+    },
+    "guarded_gdb_transport": {
+      "status": "PASS",
+      "tests": 6
+    },
+    "paths_receipts_retries_and_locks": {
+      "status": "PASS",
+      "tests": 10
+    },
+    "m8_flash": {
+      "status": "PASS",
+      "tests": 27
+    },
+    "m9_safety": {
+      "status": "PASS",
+      "tests": 42
+    },
+    "m12_contract": {
+      "status": "PASS",
+      "tests": 48
+    },
+    "upload_worker": {
+      "status": "PASS",
+      "tests": 8
+    },
+    "board_selection": {
+      "status": "PASS",
+      "tests": 15
+    },
+    "macos_tk_widgets": {
+      "status": "PASS",
+      "tests": 1
+    }
+  }
+}

@@ -24,7 +24,7 @@ from .host import canonical_host_os, resolve_toolchain_executable
 from .locking import build_lock, probe_lock
 from .paths import adapter_paths, paths_from_context
 from .probe_guard import canonical_serial
-from . import dk_picker
+from . import dk_picker, upload_receipt
 from .dk_upload import DkTarget, choose_upload_dks, connected_boards, port_property, read_dk_inventory, read_nu54vdks, select_dk
 from .owned_process import finite_timeout, OwnedExecutionError, OwnedInterrupted, OwnedTimeout, run_owned
 
@@ -430,7 +430,7 @@ def classify_flash_failure(output: str, runner: str, return_code: int) -> ChildC
 def run_flash_process(
     command: Sequence[str | Path], *, cwd: Path, environment: dict[str, str], log_path: Path,
     runner: str, probe_id: str, hex_path: Path, hex_sha256: str, timeout_seconds: float = 180
-) -> None:
+) -> str | None:
     normalized = [str(value) for value in command]
     timeout_seconds = finite_timeout(timeout_seconds)
     started = dt.datetime.now(dt.timezone.utc)
@@ -459,7 +459,8 @@ def run_flash_process(
         failure = error
         outcome = "START_OR_CLEANUP_FAILURE"
         raw_output = redact_probe_identity(str(error), probe_id).encode("utf-8")
-    output = redact_probe_identity(decode_child_output(raw_output), probe_id)
+    decoded_output = decode_child_output(raw_output)
+    output = redact_probe_identity(decoded_output, probe_id)
     if output:
         print(output, end="" if output.endswith("\n") else "\n")
     finished = dt.datetime.now(dt.timezone.utc)
@@ -506,6 +507,22 @@ def run_flash_process(
         raise AdapterError(f"[NU54:{code}] runner 시작 또는 자식 정리 실패. flash.log를 확인하십시오.") from None
     if returncode != 0:
         raise classify_flash_failure(output, runner, returncode)
+
+    # The optional CLI backend may be either type. Use the guard's proof of the
+    # actual connection so numerically named CMSIS-DAP probes remain distinct.
+    if (runner == "pyocd" and environment.get("NUCODE_ALLOW_JLINK_BACKEND") == "1"
+            and environment.get("NUCODE_REQUIRE_JLINK_BACKEND") != "1"):
+        marker = "NU54_PROBE_GUARD="
+        for line in decoded_output.splitlines():
+            if marker not in line:
+                continue
+            try:
+                proof = json.loads(line.partition(marker)[2])
+                if isinstance(proof, dict) and proof.get("probe_sha256") == probe_id_sha256(probe_id):
+                    return {"J-Link-via-pyOCD": "J-Link", "CMSIS-DAP": "CMSIS-DAP"}.get(proof.get("backend"))
+            except ValueError:
+                continue
+    return None
 
 
 ## @brief build context와 현재 NCS/toolchain identity가 같은지 확인합니다.
@@ -624,7 +641,15 @@ def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[s
             f"runner={args.runner} probe={mask_probe_id(probe_id)} board={args.board} "
             f"hex_sha256={inputs['hex_sha256']}"
         )
-        run_flash_process(
+        if args.runner == "jlink" or target_environment.get("NUCODE_REQUIRE_JLINK_BACKEND") == "1":
+            backends = ["J-Link"]
+        elif target_environment.get("NUCODE_ALLOW_JLINK_BACKEND") == "1":
+            backends = ["J-Link", "CMSIS-DAP"]
+        else:
+            backends = ["CMSIS-DAP"]
+        for backend in backends:
+            upload_receipt.invalidate_upload(DkTarget(probe_id, "", backend))
+        observed_backend = run_flash_process(
             command,
             cwd=tools["ncs_root"],
             environment=target_environment,
@@ -635,6 +660,11 @@ def flash_target(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[s
             hex_sha256=inputs["hex_sha256"],
             timeout_seconds=timeout_seconds,
         )
+        backend = backends[0] if len(backends) == 1 else observed_backend
+        if backend in backends:
+            upload_receipt.remember_upload(DkTarget(probe_id, "", backend), inputs)
+        else:
+            print("[NU54:E_DEBUG_IMAGE] 업로드 완료. 프로브 종류를 확인할 수 없어 디버그 ELF 기록을 생략했습니다.", file=sys.stderr)
     print(f"NU54_UPLOAD_PASS runner={args.runner} probe={mask_probe_id(probe_id)}")
 
 

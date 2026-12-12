@@ -73,6 +73,10 @@ if(CONFIG_NUCODE_ARDUINO_CORE)
     zephyr_library_sources(tfm_key_clients.c)
   endif()
   zephyr_library_sources(${NUCODE_ARDUINO_CORE_SOURCES})
+  if(CONFIG_NUCODE_ARDUINO_OPENTHREAD)
+    zephyr_library_sources(openthread_resume.c)
+    zephyr_linker_sources(SECTIONS openthread_storage.ld)
+  endif()
   zephyr_library_sources_ifdef(CONFIG_NUCODE_ARDUINO_TFM_DFU_BLE tfm_dfu_ble.c)
   zephyr_include_directories(
     "${NUCODE_ARDUINO_CORE_ROOT}/cores/arduino"

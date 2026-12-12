@@ -1,5 +1,63 @@
 # 검증 기록
 
+## 0.9.0 정식 공개
+
+[Windows 11 공개 설치·갱신](evidence/m41-v090-public-install-windows11.json)에서 신규, 0.8.0, 0.8.1, RC3의 네 경로를 확인했다. 네 설치본의 Standard Blink HEX와 두 디버거의 한글 오류 바이트가 각각 기존 기록과 일치했다. [지원 종료한 코어 Release와 보존한 파일](evidence/m41-v090-support.json)
+
+Windows IDE 한글 표시를 확인한 `47a0b54e`를 `v0.9.0`으로 게시했다. 공개 파일 7개를 다시 내려받아 기존 시험본과 대조했다. [공개 파일·주소·해시](evidence/m41-v090-public-assets.json) · [정식 설치와 변경 사항](../05_릴리스/v0.9.0/README.md) · [보드별 검증 범위](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
+
+## v0.9.0 M41 공개 RC3
+
+수정 소스 `6d0881d3`에서 만든 `0.9.0-rc.3`을 공개했다. GitHub Actions에서 재생성한 배포 자산 7개를 게시한 뒤 공개 URL에서 파일을 내려받아 해시와 크기를 검증했다. [RC3 패키지](evidence/m41-v090-rc3-package.json) · [공개 검증](evidence/m41-v090-rc3-publication.json) · [설치 안내](../05_릴리스/v0.9.0/RC3.md)
+
+Windows 11에서 공개 RC3 신규 설치와 0.8.0·0.8.1·RC2 갱신을 확인했다. 네 경로의 Standard Blink HEX가 같았다. 기본 환경을 갱신한 뒤 업로드 원본의 86행 중단점, 변수, 호출 스택, 한 줄 실행, 재개와 LED0 재점멸을 확인했다. RC3의 한글 출력 오류는 이후 개발 소스 `47a0b54e`에서 수정했다. [Windows 설치·갱신](<evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<evidence/m41-v090-debug-console-utf8-windows11.json>)
+
+Ubuntu 26.04.1 LTS에서 공개 RC3를 신규 설치하고 Nordic DK(3094)에서 기본 디버거와 Ozone 3.52a의 중단점·재개를 확인했다. 기본 디버거의 변수·호출 스택·한 줄 실행과 Ozone 재개 후 사용자 LED0 재점멸도 기록했다. [Ubuntu 공개 RC3 실기](evidence/m41-v090-rc3-debug-ubuntu.json)
+
+macOS 27.2.1에서 공개 RC3를 격리 설치하고 Nordic DK(3094)에 한 번 업로드했다. 같은 ELF에서 Arduino IDE의 86행 중단점·변수·스택·Step Over와 Ozone의 86행 중단점 두 차례, 재개 후 사용자 LED0 확인과 두 세션의 잠금 반환을 기록했다. [macOS 공개 RC3 실기](evidence/m41-v090-rc3-debug-macos.json)
+
+## v0.9.0 M41 정식 번호 패키지
+
+최종 후보 `47a0b54e`로 정식 번호 자산을 재생성했다. Mac의 IDE와 세 운영체제의 CLI에서 신규 설치·직접 갱신을 각각 확인했다. CLI 빌드 9건의 Blink HEX와 ELF 로드 구간 해시가 일치했다. Mac IDE의 0.8.1 갱신은 같은 프로필에서 재시도해 통과했다. [설치·재현 절차](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-47a0b54e-install-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-47a0b54e-install-windows-linux.json)
+
+Windows 11에서 공개 RC3와 0.9.0 후보로 같은 디버그 오류를 유도했다. Arduino IDE 2.3.11의 `gdb-server` 탭에서 후보의 보드 안내와 `확인(✓, Verify)`을 포함한 오류가 정상 표시됐다. 보드에 다시 쓰지 않았다. [IDE 화면 대조·실행 경로](evidence/m41-v090-47a0b54e-ide-utf8-windows11.json)
+
+코어 ZIP의 라이선스 원문 4개·고지 2개와 별도 Python 도구에 동봉한 고지 60개를 고정 해시와 대조했다. [파일 대조 기록](evidence/m41-v090-47a0b54e-notices.json) · [배포 승인 범위](../05_릴리스/v0.9.0/README.md#sdk-표시와-배포-고지)
+
+### 이전 후보와 실행기 수정 이력
+
+이전 후보 `bd7805c0`은 Ozone 프로젝트 생성기 수정 당시의 기록이다. [당시 자산 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/04_검증%20기록/evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
+
+0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. Windows 11에서는 RC2 기본 런처의 `_socket` 오류를 재현했다. 디버거 Python 경로를 임시로 바꿔 실제 Ozone 3.50a 연결·Blink 하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 26.04.1 LTS에서는 SDK Python 로딩 오류와 Ozone 3.40i 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a로 같은 업로드 ELF의 하드웨어 중단점과 재개를 확인했고, 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](evidence/m41-v090-ozone-ubuntu-runtime.json) · [Windows 11 실기 원장](evidence/m41-v090-ozone-windows11-runtime.json) [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
+
+**Windows 11 · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**으로 Boards Manager의 `python.exe`가 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 같은 세션에서 `Blink.ino` 86행의 하드웨어 중단점에 두 번 멈췄다. 두 번 모두 PC는 `0x0000BE32`였다. 두 번째 재개 후 사용자가 LED0 재점멸을 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](evidence/m41-v090-ozone-launcher-fix-windows11.json)
+
+## v0.9.0 M41 RC1 설치
+
+후보의 ZIP·인덱스를 두 번 생성해 대조했다. macOS에서 실제 IDE 카드의 신규 설치·0.8.1 갱신과 독립 CLI 설치본의 Blink 빌드를 확인했다. Windows·Ubuntu 러너에서도 신규·갱신 4개 경로 모두 설치 파일 검증과 Blink 빌드가 통과했다. [RC1 결과](../05_릴리스/v0.9.0/RC1.md) · [지원표](../05_릴리스/v0.9.0/SUPPORT_MATRIX.md) · [자산 해시](evidence/m41-v090-rc1-package.json) · [macOS IDE·CLI](evidence/m41-v090-rc1-boards-manager.json) · [Windows·Ubuntu](evidence/m41-v090-rc1-windows-linux.json)
+
+같은 RC1으로 공개 0.8.0에서 직접 갱신한 결과는 macOS IDE·CLI, Windows·Ubuntu 러너 CLI에서 확인했다. Mac의 갱신 설치본에서 9개 Feature set의 기존 대표 예제 16종을 두 보드 메뉴로 빌드한 결과는 32/32 통과다. [0.8.0 직접 갱신](evidence/m41-v090-rc1-direct-080.json) · [설치본 예제별 결과](evidence/m41-v090-rc1-installed-examples.json)
+
+## v0.9.0 개발판 Arduino IDE 디버깅
+
+macOS의 Arduino IDE 2.3.11이 Nordic DK 두 대를 선택 창에 표시했다. 한 대를 골라 온보드 J-Link로 연결했고, Blink 86행 중단점에서 프로그램 카운터가 `0xbe32`인 것을 확인했다. **Step Over**로 한 줄을 실행하고 변수 `high`의 `false`와 `true`를 관측했다. **Continue**로 재개한 뒤 LED0의 전환 간격 중앙값은 250.54 ms였다.
+
+IDE에서 Blink 사본을 연 상태로 다른 ELF가 올라간 보드를 선택한 시험도 진행했다. 두 번째로 디버그 버튼을 누르자, IDE가 해당 보드에 마지막으로 업로드한 ELF에 기록된 저장소의 Blink 소스를 열었다. 버튼을 두 번 누르는 동안 펌웨어 쓰기는 없었다. NU54VDK 실물과 Windows·Linux 호스트의 디버그 실기는 미실행이다. [IDE 실기 원장](evidence/v090-arduino-native-debug.json) · [사용 방법](<../02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
+
+**Ozone에서 열기.** 최초 실행기 검증에서는 macOS IDE에서 별칭으로 선택한 Nordic DK의 ELF를 시험용 프로그램이 읽는 데까지 확인했다. 이후 같은 보드에서 실제 Ozone 3.52a가 `2caf79ba` 프로젝트를 읽을 때 오류 86이 발생했고 임시 프로젝트를 수동 보정하면 디버깅이 가능했다. 수정 후보에서 별칭으로 같은 보드를 고르자 프로젝트 편집과 재플래싱 없이 중단점에서 멈췄고, 재개 뒤 사용자가 LED0 점멸을 확인했다. 핀 전환 간격 중앙값은 250.515 ms였다. [수정 설치본 Ozone 실기 원장](evidence/m41-v090-ozone-fixed-runtime.json) · [최초 실행기 원장](evidence/v090-ozone-optional.json) · [릴리스 문서의 실기 범위](../05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
+
+## v0.9.0 M40 OpenThread
+
+Nordic DK 두 대에서 FTD 부모와 수면형 MTD 자식이 망을 구성했다. 부모 연결 단절, 자식 재부팅, 부모 재부팅 뒤의 복구와 양방향 IPv6/UDP를 확인했다. [결과와 사용 범위](../TODO_v0.9.0.md#m40-openthread-실기-결과) · [역할·폴링·UDP·이미지 원장](evidence/m40-ncs342-thread-two-dk.json)
+
+## v0.9.0 M39 무선 송수신과 BLE 공존
+
+Nordic DK 두 대에서 IEEE 802.15.4·ESB 양방향 송수신, 필터, 무응답 재시도와 재시작을 확인했다. 두 BLE 공존 조합에서 Mac은 각각 7개 NUS 응답의 전체 바이트를 확인했다. [실기 결과와 제한](../TODO_v0.9.0.md#m39-무선-실기-결과) · [장치별 기록과 이미지 해시](evidence/m39-ncs342-radio-two-dk.json)
+
+## v0.9.0 M38 무선 빌드
+
+NCS 3.4.2에서 두 보드 메뉴로 24회 빌드에 성공했고, 호환되지 않는 조합 4회가 예상 사유로 거부됐다. Standard Blink와 0.8.0 대조 결과, 무선 예제별 Flash·RAM 및 프로파일 복귀 시 재사용한 캐시 키를 기록했다. [결과표와 재현 명령](../TODO_v0.9.0.md#두-보드의-빌드-결과) · [검증 원장](evidence/m38-radio-builds-ncs342.json)
+
 ## v0.8.1 정식 공개
 
 GitHub Release의 자산 7개를 내려받아 공개 전 기록한 SHA-256·크기와 대조했고 `main`의 stable 인덱스는 0.8.1만 제공한다. Apple Silicon Mac에서 신규 설치와 이전 두 버전에서의 갱신을 확인했고 세 설치본의 Standard Blink HEX가 일치했다. IDE 2.3.11의 빈 프로필에서도 0.8.1 설치를 확인했다. [공개 IDE 설치 원장](evidence/v0.8.1-public-ide.json) · [공개 설치·갱신 원장](evidence/v0.8.1-public-install.json) · [공개 자산 검증 원장](evidence/v0.8.1-public-assets.json)

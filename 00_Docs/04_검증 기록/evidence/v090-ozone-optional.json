@@ -1,0 +1,99 @@
+{
+  "feature": "Dev-0.9.0 / optional Ozone launcher",
+  "parent_revision": "be6010cbd36d3fb82b96161037ce98bc451f82ed",
+  "tested_local_date": "2026-12-12",
+  "timezone": "Asia/Seoul",
+  "host": {
+    "os": "macOS 27.2.1",
+    "arch": "arm64",
+    "ncs": "3.4.2"
+  },
+  "scope": "The real Arduino UI, Cortex-Debug, Arm GDB and connected Nordic DK inventory were used. The external executable was a purpose-built recorder; it read the generated project and ELF without opening hardware.",
+  "arduino_ide_toolbar": {
+    "status": "PASS",
+    "ide": "2.3.11",
+    "initial_debugger": "Arduino IDE (default)",
+    "chosen_debugger": "Open in Ozone",
+    "feature_set": "Standard peripherals",
+    "toolbar": "Start Debugging",
+    "number_of_connected_nordic_dks": 2,
+    "selection": "second alias row for the Blink DK",
+    "after_launch": "IDE returned to not connected. Tools > Debugger was set back to Arduino IDE (default).",
+    "sketch_verified": "OzoneOptionBlink.ino",
+    "open_sketch_build_elf_sha256": "7aec36bf8344a13b6a04b45aa2718ef3acbdbdfdc5c8f50b197cfee99271bea1",
+    "original_aliases_restored": true,
+    "project_sha256": "0d09b76e4d9a1651a1cb276cc025f63a711e4509a75fe7f0d5cc2c24305182c9",
+    "opened_elf_sha256": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "exact_usb": true,
+    "attach": true,
+    "firmware_update_disabled": true,
+    "simulation": true
+  },
+  "bundled_debug_adapter": {
+    "status": "PASS",
+    "utc": "2026-12-11T15:26:16.954974+00:00",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "cortex_debug": "1.5.1",
+    "sdk_gdb": "16.2",
+    "mode": "Actual bundled IDE DAP adapter, actual resolved CLI configuration, fake Ozone executable (no SEGGER Ozone runtime).",
+    "cli_modes_verified": [
+      "default → Arduino",
+      "Arduino → Arduino",
+      "Open in Ozone → external handoff"
+    ],
+    "number_of_connected_dks": 2,
+    "selected_probe_sha256": "8a4c00b5a0704eca306d1ec781c43c82d675424c636cb0ce09a12b93483bbfb4",
+    "receipt_and_opened_elf_sha256": "bb5b317a9e62b0191d749ae504aff3c28c0b2854d66bb7924230e459575619c1",
+    "second_board_serial_absent_from_project": true,
+    "dk_transport_in_generated_project": "exact J-Link serial over USB/SWD",
+    "hardware_opened_by_standin": false,
+    "firmware_written": false,
+    "dap_attach_success": true,
+    "dap_configuration_done_success": true,
+    "dap_terminated": true,
+    "mi_errors": 0,
+    "gui_process_alive_after_dap_end": true,
+    "probe_lock_held_after_dap_end": true,
+    "temporary_project_removed_after_viewer_exit": true,
+    "probe_lock_reacquired_after_viewer_exit": true,
+    "unsolicited_stack_requests": 0,
+    "cli_info_sha256": {
+      "default": "a33bb4b71c4174fd0f056ad63ed325e362a6b001542f08388ddd904237990e0f",
+      "arduino": "a33bb4b71c4174fd0f056ad63ed325e362a6b001542f08388ddd904237990e0f",
+      "ozone": "67cc1e16b54aa7258af9c39d19d7b09c05f55d7a25535a9dcbfacaeae3fa6c88"
+    },
+    "private_dap_trace_sha256": "2d713a79929609177701da657a340039e2e5894fed6945b50e97cb29a5930750"
+  },
+  "host_tests": {
+    "ozone_project_session_and_handoff": {
+      "status": "PASS",
+      "tests": 15
+    },
+    "guarded_pyocd_server": {
+      "status": "PASS",
+      "tests": 6
+    },
+    "native_arduino_broker": {
+      "status": "PASS",
+      "tests": 3
+    },
+    "debug_image_receipts": {
+      "status": "PASS",
+      "tests": 10
+    },
+    "m12_contract": {
+      "status": "PASS",
+      "tests": 48
+    }
+  },
+  "transports": {
+    "Nordic nRF54L15 DK": "Physical inventory, alias selection, serial binding in the project, matching ELF and launcher lifecycle PASS; Ozone SWD session NOT RUN.",
+    "NU54VDK": "Host simulation PASS for CMSIS-DAP selection and guarded loopback pyOCD server with repeat connections and lease cleanup. Physical Ozone session NOT RUN."
+  },
+  "vendor_runtime": "NOT RUN (no commercial entitlement for company release QA). Project script and command arguments reviewed against UM08025 3.52a.",
+  "windows_linux_hardware": "NOT RUN",
+  "firmware_written_to_either_DK": false,
+  "manual": "https://www.segger.com/downloads/jlink/UM08025",
+  "licensing": "https://www.segger.com/purchase/licensing/license-sfl/"
+}

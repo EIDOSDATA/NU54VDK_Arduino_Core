@@ -243,6 +243,10 @@ namespace nucode::esb
         {
             result = esb_set_prefixes(prefixes, sizeof(prefixes));
         }
+        if (result == 0 && role == Role::primary_receiver)
+        {
+            result = esb_enable_pipes(static_cast<std::uint8_t>(1U << configuration.pipe));
+        }
         if (result == 0)
         {
             result = esb_set_rf_channel(configuration.channel);

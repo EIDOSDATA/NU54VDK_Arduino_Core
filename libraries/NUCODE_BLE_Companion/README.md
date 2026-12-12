@@ -1,6 +1,8 @@
 # NUCODE BLE Companion
 
-NCS 3.4.0 고정 환경에서 Apple ANCS/AMS의 실제 보안 연결·GATT 데이터 경로와 외부 ecosystem용 독립 application template를 제공한다. SDK·board submodule은 수정하지 않는다. Google/Apple 인증, 실제 휴대전화 상호운용, 외장 센서와 cloud 업로드를 build 성공으로 대체하지 않는다.
+이 라이브러리는 Apple ANCS로 알림을 읽고 AMS로 미디어를 제어하는 Arduino API를 제공한다. Google Fast Pair 등은 독립 애플리케이션 템플릿으로 제공한다. 아래 표에서 예제별로 필요한 기기와 자격 증명을 먼저 확인한다.
+
+기존 시험에는 NCS 3.4.0을 사용했다. 0.8.1과 0.9.0 계열의 SDK는 NCS 3.4.2다. 실제 휴대전화, 외장 센서, 클라우드 연동은 아래 시험표의 결과를 따른다. 예제 빌드만으로 Google 또는 Apple 인증 여부를 판단할 수 없다.
 
 ## 먼저 고를 예제
 
@@ -117,12 +119,12 @@ python tools/bluetooth/m33_ecosystem_hil.py build --role client --sdk C:/ncs/v3.
 
 실물 runner는 `tests/zephyr/m33_ecosystem_hil/README.md`를 따른다. fixed revision+source hash, image readback, nonce, 2회 재연결, 다른 peer nonce, malformed packet, STOP을 요구한다. 45초 lease/5초 hardware watchdog이 있으며 flash·mass erase·unlock·recover를 실행하지 않는다.
 
-고정 SDK 위험 기록의 Fast Pair 광고/인증 경계 및 DULT start/stop·motion 중단 위험을 실제 Google 후속 시험에 포함한다. malformed·인증 거부·disconnect/재연결·start/stop을 각각 분리해 기록하며 근거 없이 SDK 문제로 실패 원인을 단정하지 않는다. SDK 3.4.2 전체 전환은 v0.7.0이 담당하며 DULT v2 확장은 별도 기능 범위다.
+고정 SDK 위험 기록의 Fast Pair 광고/인증 경계 및 DULT start/stop·motion 중단 위험을 실제 Google 후속 시험에 포함한다. malformed·인증 거부·disconnect/재연결·start/stop을 각각 분리해 기록하며 근거 없이 SDK 문제로 실패 원인을 단정하지 않는다. v0.7.0에서 SDK를 3.4.2로 전환했다. DULT v2 확장은 별도 기능 범위다.
 
 | peer/OS | 적용 기능 | 현재 분류 |
 |---|---|---|
 | iOS/iPadOS의 실제 ANCS/AMS provider | 알림 공유·title/action·media subscription/control·bond/reconnect | 사용자 후속 `NOT_RUN` |
-| macOS | ANCS/AMS service 지원성을 먼저 발견으로 확인; 일반 BLE pairing/HID UX 별도 | 자동으로 iOS와 동등 지원이라 가정하지 않음, `NOT_RUN` |
+| macOS | 서비스 탐색으로 ANCS/AMS 지원 확인. 일반 BLE 페어링과 HID는 별도 시험 | 자동으로 iOS와 동등 지원이라 가정하지 않음, `NOT_RUN` |
 | Android Fast Pair/Find Hub | input HID·GFPS·FHN/DULT·account-key lifecycle | 사용자 후속 `NOT_RUN` |
 | Windows/Linux/일반 Android/macOS BLE Host | Fast Pair input의 discoverable 모드에서 일반 HID pairing/bond/control | GFPS/FHN 또는 Apple service 제공을 가정하지 않음, `NOT_RUN` |
 | EnOcean 장치·Memfault gateway/cloud·외부 audio receiver | 각 실제 외장 기능 | 사용자 후속 `NOT_RUN` |

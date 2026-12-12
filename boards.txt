@@ -15,6 +15,14 @@ nu54dk.upload.tool.default=nu54_pyocd
 
 menu.upload_probe=Upload probe
 menu.feature_set=Feature set
+menu.debug_ui=Debugger
+nu54dk.menu.debug_ui.arduino=Arduino IDE (default)
+nu54dk.menu.debug_ui.ozone=Open in Ozone
+nu54dk.menu.debug_ui.ozone.nu54.debug.frontend=ozone
+# Cortex-Debug finishes its local handoff after the external GUI owns the session.
+nu54dk.menu.debug_ui.ozone.debug.cortex-debug.custom.overrideAttachCommands.0=echo Open in Ozone
+nu54dk.menu.debug_ui.ozone.debug.cortex-debug.custom.overrideLaunchCommands.0=echo Open in Ozone
+nu54dk.menu.debug_ui.ozone.debug.cortex-debug.custom.postStartSessionCommands.0=-gdb-exit
 nu54dk.menu.feature_set.standard=Standard peripherals
 nu54dk.menu.feature_set.standard.build.nu54_profile=standard
 nu54dk.menu.feature_set.adaptive=Adaptive capabilities (experimental)
@@ -55,6 +63,10 @@ nu54dk.menu.feature_set.ble_audio_io=BLE Audio external I/O (DAP UART disconnect
 nu54dk.menu.feature_set.ble_audio_io.build.nu54_profile=ble_audio_io
 nu54dk.menu.feature_set.radio_ieee802154=Standalone IEEE 802.15.4 radio
 nu54dk.menu.feature_set.radio_ieee802154.build.nu54_profile=radio_ieee802154
+nu54dk.menu.feature_set.openthread_ftd=OpenThread router (FTD) (development)
+nu54dk.menu.feature_set.openthread_ftd.build.nu54_profile=openthread_ftd
+nu54dk.menu.feature_set.openthread_mtd=OpenThread sleepy child (MTD) (development)
+nu54dk.menu.feature_set.openthread_mtd.build.nu54_profile=openthread_mtd
 nu54dk.menu.feature_set.radio_esb=Standalone Enhanced ShockBurst radio
 nu54dk.menu.feature_set.radio_esb.build.nu54_profile=radio_esb
 nu54dk.menu.feature_set.coexistence_ble_mesh=BLE + Bluetooth Mesh coexistence
