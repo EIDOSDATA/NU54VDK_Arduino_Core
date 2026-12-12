@@ -15,5 +15,6 @@ from pathlib import Path
 from runpy import run_path
 
 entry = Path(__file__).resolve().parent / "src" / "nu54_builder.py"
-builder = run_path(str(entry))
-raise SystemExit(builder["main"](["gdbserver", *sys.argv[1:]]))
+## @brief 디버거도 일반 CLI와 동일하게 표준 출력과 오류를 UTF-8로 초기화합니다.
+sys.argv.insert(1, "gdbserver")
+run_path(str(entry), run_name="__main__")

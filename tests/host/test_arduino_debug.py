@@ -2,6 +2,7 @@
 from contextlib import ExitStack, contextmanager
 from pathlib import Path
 import socket
+import subprocess
 import sys
 import tempfile
 import threading
@@ -19,6 +20,34 @@ from nu54_builder_impl.dk_upload import DkTarget
 class ArduinoDebugTests(unittest.TestCase):
     jlink = DkTarget("123456789", "COM5")
     dap = DkTarget("5415" + "f" * 28, "COM7", "CMSIS-DAP")
+
+    def test_debug_launcher_uses_utf8_for_both_ide_pipes(self):
+        """! @brief Windows 기본 인코딩에서도 두 디버거의 진행 안내와 오류가 UTF-8로 전달되는지 확인합니다. """
+        launcher = ROOT / "tools/nu54-builder/gdbserver"
+        script = """
+import runpy
+import sys
+
+for stream in (sys.stdout, sys.stderr):
+    stream.reconfigure(encoding="cp949", errors="backslashreplace")
+sys.argv = sys.argv[1:]
+try:
+    runpy.run_path(sys.argv[0], run_name="__main__")
+except SystemExit:
+    print("확인(✓, Verify)")
+    raise
+"""
+        for frontend, message in (("arduino", "GDB용 로컬 포트"), ("ozone", "IDE 디버그 포트")):
+            with self.subTest(frontend=frontend):
+                result = subprocess.run(
+                    [sys.executable, "-I", "-B", "-c", script, str(launcher),
+                     "--platform-root", str(ROOT), "--elf", "session.elf",
+                     "--frontend", frontend, "--port", "0"],
+                    capture_output=True, timeout=30, check=False,
+                )
+                self.assertEqual(result.returncode, 2, result.stderr)
+                self.assertIn(f"[NU54:E_DEBUG_SERVER] {message}".encode("utf-8"), result.stderr)
+                self.assertEqual(result.stdout.strip(), "확인(✓, Verify)".encode("utf-8"))
 
     def test_selection_requires_one_connected_target(self):
         boards = {b.identity: b for b in (self.jlink, self.dap)}
