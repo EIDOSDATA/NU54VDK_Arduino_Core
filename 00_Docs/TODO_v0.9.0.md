@@ -111,7 +111,7 @@ Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는
 
 **Windows 11의 Ozone 실행기 오류는 로컬 `0.9.0-rc.3`에서 해결 완료.** 첫 **Start Debugging**에서 Boards Manager의 `python.exe`를 직접 실행해 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 `Blink.ino` 86행의 하드웨어 중단점에서 두 차례 정지(PC `0x0000BE32`)하고 재개했다. 두 번째 재개 후 사용자가 LED0 재점멸을 육안으로 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-launcher-fix-windows11.json>)
 
-**RC3 공개 준비.** 수정 소스 `6d0881d3`에서 `0.9.0-rc.3` 배포 자산 7개를 재생성해 시험본과 대조했다. Nordic nRF54L15 DK를 기준으로 검증을 이어간다. 사용자 요청에 따라 NU54VDK 실물 검증을 보류한다. [RC3 설치 안내](05_릴리스/v0.9.0/RC3.md) · [RC3 패키지 원장](<04_검증 기록/evidence/m41-v090-rc3-package.json>)
+**RC3 공개 완료.** 수정 소스 `6d0881d3`에 `v0.9.0-rc.3` 태그를 달고 프리릴리스를 게시했다. 공개 자산 7개의 크기와 SHA-256을 모두 대조했다. Nordic nRF54L15 DK를 기준으로 검증을 이어간다. 사용자 요청에 따라 NU54VDK 실물 검증은 보류한다. [RC3 설치 안내](05_릴리스/v0.9.0/RC3.md) · [패키지 원장](<04_검증 기록/evidence/m41-v090-rc3-package.json>) · [공개 원장](<04_검증 기록/evidence/m41-v090-rc3-publication.json>)
 
 ## M39부터 정식 공개까지
 

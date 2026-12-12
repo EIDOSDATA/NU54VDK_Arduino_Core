@@ -42,6 +42,8 @@ NU54VDK 회로의 BQ25186과 VBAT_MON은 Nordic DK의 지원 범위에서 제외
 
 ## Tools → Debugger
 
+**공개 RC3 시험 대상은 Nordic nRF54L15 DK다.** NU54VDK 실물 검증은 사용자 요청으로 보류했다. 기존 모의 시험과 실물 결과는 구분한다. [RC3 설치 안내](RC3.md) · [공개 원장](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>)
+
 | 디버거와 확인 항목 | Nordic nRF54L15 DK · 온보드 J-Link | NU54VDK · 온보드 CMSIS-DAP |
 | --- | --- | --- |
 | **Arduino IDE (default)** | macOS의 IDE 2.3.11, Standard Blink 실기. 연결된 DK 두 대 중 한 대를 골라 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0xbe32`), 변수·호출 스택, 한 줄 실행·재개, 종료 후 LED0 전환(중앙값 250.54 ms)과 프로브 반환을 확인했다. | SDK pyOCD 경로와 보드별 ELF 선택은 호스트 모의 시험. NU54VDK 실물 중단점·재개는 미실행이다. |

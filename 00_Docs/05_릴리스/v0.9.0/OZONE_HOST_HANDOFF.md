@@ -1,20 +1,33 @@
-# Windows 11 → Ubuntu에서 Open in Ozone 확인하기
+# 공개 RC3 디버깅 확인 · Nordic nRF54L15 DK
 
-**합격 기준은 Arduino IDE의 디버그 버튼으로 실제 Ozone이 열리고, Blink의 하드웨어 중단점에서 멈춘 뒤 실행을 재개하면 LED0가 다시 점멸하는 것이다.** Windows 11에서 먼저 수행하고 같은 Nordic nRF54L15 DK를 Ubuntu로 옮긴다. 각 PC에서 Blink를 한 번 업로드하면 그 PC의 코어가 ELF와 업로드 기록을 자동으로 보관한다. 시험용 DK 한 대와 데이터 USB 케이블이면 된다.
+공개 [0.9.0-rc.3](RC3.md)의 제품 소스는 `6d0881d3809efe6fbed01ab24db834fa4f1ab695`다. Windows와 Ubuntu 실기에 사용한 로컬 ZIP과 공개 ZIP의 SHA-256은 `0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e`로 같다. [패키지 원장](<../../04_검증 기록/evidence/m41-v090-rc3-package.json>) · [공개 자산 확인](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>)
 
-## 새 PC의 Codex에 붙여 넣기
+## Ubuntu와 Mac에서 이어서 확인할 항목
 
-> 현재 PC에서 공개 0.9.0-rc.2의 Open in Ozone을 실기로 검증해. Arduino Boards Manager에 아래 RC2 URL을 추가하고 시험용 Nordic nRF54L15 DK 한 대에 이 PC에서 Standard Blink를 빌드·업로드해. Tools → Debugger → Open in Ozone을 선택하고 Start Debugging을 눌러 실제 Ozone 창이 열리는지, Blink 하드웨어 중단점에서 멈추는지 확인해. 중단점을 지우고 재개한 뒤 LED0가 다시 점멸하는지 나에게 물어봐. 결과를 Dev-0.9.0에 커밋·푸시해. Windows가 끝나면 Ozone을 종료하고 Ubuntu로 보드를 옮길 때 알려줘. Ubuntu에서 같은 절차를 반복해. 정식 공개는 별도 승인이다.
+- **Ubuntu**에서는 동일 ZIP으로 Ozone 3.52a의 정지와 재개까지 확인했다. 공개 URL 설치, 재개 후 LED0 육안 확인, Arduino IDE 기본 디버거 실기를 이어간다.
+- **Mac**에서는 이전 정식 번호 후보로 Ozone을 확인했다. 공개 RC3의 Python 실행 경로와 중단점·재개를 다시 확인한다. 기본 디버거도 같은 ELF로 회귀 시험한다.
+- **NU54VDK 실물 검증은 보류**한다. Arduino 메뉴의 보드 이름은 두 보드가 공유한다. 실제 대상은 시험용 Nordic nRF54L15 DK 한 대다.
+
+## 각 PC의 Codex에 붙여 넣기
+
+> EIDOSDATA/NU54VDK_Arduino_Core의 Dev-0.9.0 최신 인계와 RC3 원장을 읽고, 이 PC에서 아래 공개 RC3를 격리 설치해. 코어 ZIP과 매니페스트의 소스를 대조하고 Nordic nRF54L15 DK(J-Link 끝자리 3094)에서만 Standard Blink를 한 번 빌드·업로드해. Arduino IDE 기본 디버거와 Open in Ozone을 하나씩 시험해. 임시 Python 설정 없이 실제 실행 경로, Blink.ino 86행 하드웨어 중단점, PC, 재개를 기록해. 재개 후 LED0 육안 확인을 나에게 요청해. 아래 절차대로 세션 종료와 프로브 반환까지 확인하고 첫 오류와 재시험도 기록해. 이 PC의 결과와 지원표·인계를 Dev-0.9.0에 커밋·푸시해. NU54VDK 실물 검증은 보류하고 정식 공개는 진행하지 마.
 
 ```text
-https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.2/package_nucode_nu54dk_rc_index.json
+https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/package_nucode_nu54dk_rc_index.json
 ```
 
-## 각 PC에서 확인할 세 단계
+## 실기 절차
 
-1. **설치·업로드.** 해당 OS용 Arduino IDE 2, Ozone과 J-Link Software Pack을 준비한다. 위 주소로 **NUCODE NU54VDK Zephyr Boards 0.9.0-rc.2**를 설치한다. 설치본의 **Blink**를 열고 **Board → NU54VDK (nRF54L15, Zephyr)**, **Feature set → Standard peripherals**, **Upload probe → Nordic DK onboard J-Link (one DK / selected port)**를 골라 시험용 보드에 업로드한다. LED0가 점멸하는지 본다. [Arduino IDE](https://www.arduino.cc/en/software/) · [SEGGER 설치 파일](https://www.segger.com/downloads/jlink/) · [RC2 설치 안내](RC2.md)
-2. **Ozone 열기·중단.** **Tools → Debugger → Open in Ozone**을 선택하고 Arduino 툴바의 **Start Debugging**을 누른다. DK 한 대면 자동 선택된다. 두 대 이상이면 방금 Blink를 올린 보드를 고른다. 실제 Ozone 창에서 `Blink.ino`의 `writeBuiltinLed(bool)`에 하드웨어 중단점을 걸고 실행해 그 줄에서 멈추는지 확인한다. [디버거 메뉴와 사용법](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
-3. **재개·기록.** 중단점을 지우고 **Continue**를 누른다. 사용자가 시험 보드의 LED0 재점멸을 확인하면 OS·IDE·Ozone 버전과 창 열림·중단점·재개·LED 관측을 기록한다. 실패하면 첫 오류와 재시험 결과를 남긴다. Windows 결과를 저장하고 Ozone을 종료한 뒤에 보드를 Ubuntu로 옮긴다.
+1. **설치와 업로드**
+   RC2 주소가 있으면 RC3 주소로 바꾼다. **NUCODE NU54VDK Zephyr Boards 0.9.0-rc.3**의 Blink 예제를 열고 **Board → NU54VDK (nRF54L15, Zephyr)**, **Feature set → Standard peripherals**, **Upload probe → Nordic DK onboard J-Link (one DK / selected port)**를 선택한다. 이 PC에서 업로드한 ELF와 HEX 해시를 기록한다. 재시험에는 같은 ELF를 사용한다.
+2. **기본 디버거**
+   **Tools → Debugger → Arduino IDE (default)**에서 **Start Debugging**을 누른다. `Blink.ino`의 `writeBuiltinLed(bool)` 86행에서 정지하면 PC, 변수, 호출 스택과 한 줄 실행을 확인한다. 중단점을 지운 뒤 실행을 재개하고 디버거를 종료한다.
+3. **Ozone**
+   **Tools → Debugger → Open in Ozone**에서 **Start Debugging**을 누른다. Boards Manager Python의 실제 경로와 Ozone 창이 열리는지 확인한다. 같은 중단점에 정지하면 PC를 기록하고 중단점을 지운 뒤 **Continue**를 누른다. 사용자가 LED0 재점멸을 확인하면 Ozone을 닫고 프로브 잠금 반환을 확인한다.
+4. **결과**
+   OS·Arduino IDE·Ozone 버전, 공개 ZIP·소스·보드, 실제 관찰과 실패·재시험을 호스트별로 기록한다. 기존 로컬 시험과 RC2 기록을 보존한다. [디버거 사용법](<../../02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>)
+
+## 기존 공개 RC2 및 Mac 기준선
 
 | 환경 | Ozone 실물 결과 |
 | --- | --- |
