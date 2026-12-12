@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "kind": "M41_V090_RC3_REPRODUCIBLE_BOARDS_MANAGER_PACKAGE",
+  "status": "PASS",
+  "observed_utc": "2026-12-12T08:58:11.837833Z",
+  "version": "0.9.0-rc.3",
+  "source_revision": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "release_tag": "v0.9.0-rc.3",
+  "index_url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/v0.9.0-rc.3/package_nucode_nu54dk_rc_index.json",
+  "archive_sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e",
+  "manifest_sha256": "7439cffd26cebd119634dc90eb65b7667a617d7120b06ded279bcc25695e2ce6",
+  "index_sha256": "74f160076614a96e70a1cde3b66bff2bde2bcdbcc898cad58647e1bef32b1feb",
+  "ncs_version": "v3.4.2",
+  "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+  "zephyr_version": "4.4.2",
+  "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+  "toolchain_bundle_ids": {
+    "linux-x86_64": "197d1ad490",
+    "macos-arm64": "fa36dcc52a",
+    "windows-x86_64": "5f5ef0cea0"
+  },
+  "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+  "runtime_payload_sha256": "4dfdf307429003a55fd2155493e35cf7b649662c4194fd8acc0a6dcb720dac77",
+  "assets": {
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.CHECKSUMS.sha256": {
+      "size": 572,
+      "sha256": "ee0f0fe4ecee150e8ed711f34e4352e9f94f8fe5880e06fad40bdab8c8573b90"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.THIRD_PARTY_NOTICES.md": {
+      "size": 2751,
+      "sha256": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.license-inventory.json": {
+      "size": 56583,
+      "sha256": "484edc55266f75719a30e0ba38657ed0b0afe77f1d9d9702d593d3a89df889f8"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.release-manifest.json": {
+      "size": 443535,
+      "sha256": "7439cffd26cebd119634dc90eb65b7667a617d7120b06ded279bcc25695e2ce6"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.spdx.json": {
+      "size": 783347,
+      "sha256": "861d393c19747799729bf1d4190df979074598a3b3f01c35b6cc2e9454b6c408"
+    },
+    "nucode-nu54dk-zephyr-0.9.0-rc.3.zip": {
+      "size": 13351529,
+      "sha256": "0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e"
+    },
+    "package_nucode_nu54dk_rc_index.json": {
+      "size": 3007,
+      "sha256": "74f160076614a96e70a1cde3b66bff2bde2bcdbcc898cad58647e1bef32b1feb"
+    }
+  },
+  "validation": {
+    "identical_release_assets": 7,
+    "archive_members": 1019,
+    "manifest_and_archive_validation": "PASS",
+    "index_and_local_archive_validation": "PASS",
+    "reproduction": "제품 소스와 보드 정의를 고정한 별도 체크아웃에서 재생성해 Windows 시험 패키지의 공개용 자산 7개와 바이트 단위로 대조했다. Windows와 Ubuntu 실기에 사용한 ZIP의 SHA-256도 일치했다."
+  },
+  "published_bootstrap_downloads": {
+    "verified_utc": "2026-12-12T08:58:11.837833Z",
+    "tools": [
+      {
+        "host": "x86_64-linux-gnu",
+        "asset": "nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-linux-x86_64.tar.bz2",
+        "bytes": 30937948,
+        "sha256": "8afcd33bc77a094b678905eae791bce1a5b7672a3ba03e40c1eb9771b6279595"
+      },
+      {
+        "host": "arm64-apple-darwin",
+        "asset": "nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-macos-arm64.tar.bz2",
+        "bytes": 22300814,
+        "sha256": "a671849578714176940ffcac2de852474c20301f6a5cc3d53e4f12d1ff9b902e"
+      },
+      {
+        "host": "x86_64-mingw32",
+        "asset": "nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "url": "https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/releases/download/tools-nu54-python-3.12.16-20261026.nu54.1/nu54-python-3.12.16-20261026.nu54.1-windows-x86_64.tar.bz2",
+        "bytes": 18977684,
+        "sha256": "d6e1a280b2a743ca03323c603ed7ed2612941318c4b36bddb2a7f0bb913d38a4"
+      }
+    ]
+  }
+}

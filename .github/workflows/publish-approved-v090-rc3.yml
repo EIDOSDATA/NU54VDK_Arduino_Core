@@ -1,0 +1,44 @@
+name: Publish verified v0.9.0-rc.3 prerelease
+
+on:
+  push:
+    branches: [Dev-0.9.0]
+    paths: ['.github/workflows/publish-approved-v090-rc3.yml']
+
+permissions:
+  contents: read
+
+concurrency: publish-approved-v090-rc3
+
+jobs:
+  publish:
+    if: github.repository == 'EIDOSDATA/NU54VDK_Arduino_Core' && !github.event.deleted
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+    env:
+      SOURCE: 6d0881d3809efe6fbed01ab24db834fa4f1ab695
+      TAG: v0.9.0-rc.3
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: 6d0881d3809efe6fbed01ab24db834fa4f1ab695
+          submodules: recursive
+          path: product
+          persist-credentials: false
+      - name: Rebuild the seven approved assets and verify their digests
+        run: python3 -B tools/ci/verify_v090_rc2.py --candidate rc3 product "$RUNNER_TEMP/verified"
+      - name: Verify the source tag and publish the prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$SOURCE"
+          gh release create "$TAG" "$RUNNER_TEMP"/verified/* --repo "$GITHUB_REPOSITORY" \
+            --verify-tag --prerelease --latest=false --title 'NU54VDK Arduino Core 0.9.0-rc.3' \
+            --notes-file '00_Docs/05_릴리스/v0.9.0/RC3.md'
