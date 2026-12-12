@@ -4,6 +4,8 @@
 
 **권장 시작점은 Nordic nRF54L15 DK에서 BLE로 등록하고 Thread로 동작하는 기기다.** 먼저 공장 데이터, 사용자 저장소, 펌웨어 갱신 공간이 함께 들어가는지 확인한다. 그 다음 `template`을 Arduino 실행 구조에 결합하고 `light_bulb`로 양방향 제어를 검증한다. NU54VDK는 메모리와 빌드 적합성부터 판정하며 실물 시험은 보류한다. 0.9.0에 Matter 메뉴는 없다.
 
+**후속 결과** — [W03에서 Arduino용 보드 정의로 빌드한 여섯 구성](<../02_빌드 설계/17_M42_Matter_메모리_실측.md>)은 아래 W01의 원본 SDK 배치를 조정했다. 기존 사용자 영역 68 KiB를 남긴 뒤 서명 이미지가 들어가는지 확인했다. 일반 앱과의 전환, OTA와 실기 판정은 여전히 남아 있다.
+
 ## 확인한 기준선
 
 - `main` `5be29b8a`의 SDK 검증 도구로 이 PC의 활성 West 프로젝트 53개와 매니페스트를 대조했다. NCS 3.4.2 `f0b8ad4c`, Zephyr 4.4.2 `9133dab6`, Matter `1206d45d`, OpenThread `0fe68ff2`, 보드 `fe65f2f0`, Windows 도구 번들 `5f5ef0cea0`을 사용한다.
@@ -29,7 +31,7 @@ CPUAPP의 RRAM은 1,524 KiB, RAM은 256 KiB다. 아래는 3.4.2 [Matter 파티�
 - **NU54VDK** — 외장 NOR가 없다. `template/sysbuild_internal.conf`는 `OVERWRITE_ONLY`와 압축을 함께 켠다. [Nordic MCUboot 압축 설명](https://nrfconnectdocs.nordicsemi.com/ncs/latest/nrf/app_dev/bootloaders_dfu/mcuboot_image_compression.html)에 따라 설치 후 이전 이미지 자동 복귀는 지원되지 않는다. 서명 불일치 거부, 전원 중단 후 복구, 새 펌웨어 최초 부팅 실패 후 복구는 각각 별도 판정한다.
 - **프로필 전환** — 일반 앱은 0번 주소에서 시작하고 Matter 부트로더·데이터 영역을 모른다. 양방향 전환에서 대상 섹터와 기존 레이아웃을 확인하고, 앱·부트로더·공장 데이터 각각의 쓰기를 분리한다. 영역 중첩, 크기 초과, 복구 경로 미확인 시 업로드를 차단하는 설계를 먼저 검토한다.
 
-**비압축 비교안** — 내부 압축 빌드에서 얻은 `template`의 실행용 서명 이미지는 573,708 B다. 이 크기라면 내부에서 시험 부팅과 복귀를 지원하는 구성도 검토할 가치가 있다. 예를 들어 1,360 KiB 중 실행 676 KiB와 갱신 680 KiB를 배치하면 4 KiB가 남는다. [MCUboot의 offset 교환 방식](https://docs.mcuboot.com/design.html)은 같은 섹터 크기와 갱신 쪽의 추가 섹터를 사용할 수 있다. 이 값은 산술 비교용이다. 부트로더 크기·트레일러·이전 작업 공간, 실제 Arduino·FTD 조명 이미지, 전원 차단 복구를 다시 검증해야 한다. DK 원본 외장 구성의 교환 방식과 구분한다.
+**비압축 비교안** — 내부 압축 빌드에서 얻은 `template`의 실행용 서명 이미지는 573,708 B다. 이 크기라면 내부에서 시험 부팅과 복귀를 지원하는 구성도 검토할 가치가 있다. 예를 들어 1,360 KiB 중 실행 676 KiB와 갱신 680 KiB를 배치하면 4 KiB가 남는다. [MCUboot의 offset 교환 방식](https://docs.mcuboot.com/design.html)은 같은 섹터 크기와 갱신 쪽의 추가 섹터를 사용할 수 있다. W03은 이 계산안으로 부트로더·트레일러·교환 공간을 포함해 FTD 조명 샘플까지 대조했다. Arduino 통합 후 크기와 전원 차단 복구는 후속 검증 항목이다. DK 원본 외장 구성의 교환 방식과 구분한다.
 
 ## 윈도우에서 실행한 SDK 빌드
 
@@ -52,7 +54,7 @@ Windows 11 Pro 빌드 26300에서 Nordic의 `nrf54l15dk/nrf54l15/cpuapp` 대상�
 **빌드 경고와 판정 범위**
 
 - 내부 구성에서 `BOOT_DECOMPRESSION`이 실험 단계라는 경고가 있었다. 두 구성 모두 MCUboot 개발 키를 사용했고 사전 빌드한 Thread 라이브러리와 assertion 옵션이 달랐다.
-- 외장 구성에서는 `Unable to determine erase size/total size of slot1 partition` 경고가 나왔다. 계산된 최대 섹터 수 357은 외장 플래시 실측 근거로 사용할 수 없다. M42에서 실제 지우기·쓰기 단위, 섹터 수와 슬롯 끝 주소를 대조한다.
+- 외장 구성에서는 `Unable to determine erase size/total size of slot1 partition` 경고가 나왔다. 계산된 최대 섹터 수 357은 외장 플래시 실측 근거로 사용할 수 없다. W03에서 변경한 배치의 섹터 수와 슬롯 끝 주소를 설정과 대조했다. 외장 칩의 지우기·쓰기는 실기에서 확인해야 한다.
 - 빌드 이후 첫 별도 서명 검사에서 SDK 실행 환경이 빠져 Python `ctypes` 오류가 났다. 빌드 때와 같은 도구 환경을 적용해 동일 산출물을 `imgtool verify`로 재검사했다. 내부·외장 두 구성의 서명 HEX와 BIN 네 파일이 모두 통과했다.
 
 ### 빌드 재현

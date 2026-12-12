@@ -1,0 +1,1482 @@
+{
+  "schema_version": 1,
+  "milestone": "M42-W03",
+  "date": "2026-12-13",
+  "branch": "Dev-0.10.0",
+  "base": "2f5412ce5b58996687923158cd215c5529d0dd7f",
+  "scope": "Windows 11에서 고정 SDK의 두 Matter 샘플을 Arduino용 보드 정의와 시험 오버레이로 빌드하고 산출물과 보수적인 슬롯 예산을 대조했다.",
+  "host": "Windows 11 Pro build 26300",
+  "target": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "board_root": "board_package/NU54DK_Zephyr_DTS",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "3.4.2",
+  "toolchain_bundle": "5f5ef0cea0",
+  "sdk_python": "3.12.4",
+  "west": "1.5.0",
+  "sdk_lock": "tools/ci/ncs-3.4.2.lock.json",
+  "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+  "verify_ci_lock_exit": 0,
+  "sdk_local_state": "고정한 프로젝트 HEAD와 매니페스트를 대조했다. 이 Windows 작업 사본에는 로컬 차이가 있다. git diff --numstat HEAD의 경로를 집계했으며 깨끗한 환경에서의 재현성은 미판정이다.",
+  "sdk_revisions_and_local_diff": {
+    "nrf": {
+      "revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "tracked_diff_paths": 63,
+      "no_line_difference_count": 48,
+      "nonempty_changes_by_directory": {
+        "doc": 15
+      }
+    },
+    "zephyr": {
+      "revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+      "tracked_diff_paths": 1158,
+      "no_line_difference_count": 1155,
+      "nonempty_changes_by_directory": {
+        "doc": 3
+      }
+    },
+    "modules/lib/matter": {
+      "revision": "1206d45da3271670e676f2371670a30154d4429e",
+      "tracked_diff_paths": 842,
+      "no_line_difference_count": 708,
+      "nonempty_changes_by_directory": {
+        "examples": 129,
+        "scripts": 3,
+        "src": 2
+      }
+    },
+    "modules/lib/openthread": {
+      "revision": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+      "tracked_diff_paths": 652,
+      "no_line_difference_count": 652,
+      "nonempty_changes_by_directory": {}
+    },
+    "bootloader/mcuboot": {
+      "revision": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde",
+      "tracked_diff_paths": 33,
+      "no_line_difference_count": 33,
+      "nonempty_changes_by_directory": {}
+    }
+  },
+  "inspection_tool": "tools/ci/m42_matter_layout.py",
+  "inspection_tool_lf_sha256": "ad96c3886117d44c5bffbcef29ca37d34859e60c3e532c8cf7c4d77c5e4704c1",
+  "procedure": "west build만 실행했다. toff는 선행 빌드의 인수와 두 오버레이를 대조하고 같은 검사기로 재검사했다. 로그·산출물 해시는 이 PC의 해당 실행을 가리킨다.",
+  "first_failures": [
+    {
+      "case": "loff",
+      "code": 1,
+      "seconds": 808.0,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/light_bulb",
+        "-o=-j5",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=release",
+        "-Dlight_bulb_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp_internal.conf",
+        "-Dlight_bulb_CONF_FILE=<ncs>/nrf/samples/matter/light_bulb/prj_release.conf",
+        "-DSB_CONFIG_MCUBOOT_MODE_SWAP_USING_OFFSET=y"
+      ],
+      "build_log_sha256": "06a2f171f7882bfceb9abd9e34e47e70f66735aaff02ef64d742baf806c43a96",
+      "first_link_error": "nfc_t2t_lib_al.c:(.text.nrfx_nfct_evt_handler+0x6): undefined reference to `nfc_platform_event_handler'",
+      "build_log_line": 914,
+      "app_config_sha256": "f6ed8099fdbcc25d2f7e2c52de74ab6e0a985b1fd1ea858c0e50cf206aa6f7c8",
+      "diagnosis": "CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD=y, 보드의 nfct는 disabled",
+      "retry": "-Dlight_bulb_CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD=n"
+    }
+  ],
+  "constraints": {
+    "reserved_arduino_regions_end_exclusive": {
+      "littlefs": [
+        "0x16c000",
+        "0x174000"
+      ],
+      "settings": [
+        "0x174000",
+        "0x17d000"
+      ]
+    },
+    "standard_app_end_exclusive": "0x16c000",
+    "normal_upload_guard": "PENDING_W04",
+    "signing": "MCUboot example Ed25519 key, no image encryption",
+    "spi_nor_dk_only": {
+      "part": "MX25R64",
+      "jedec": "c2 28 17",
+      "clock_hz": 8000000,
+      "bus": "SPI00",
+      "sck": "P2.01",
+      "mosi": "P2.02",
+      "miso": "P2.04",
+      "cs_active_low": "P2.05",
+      "reset_active_low": "P2.00",
+      "page_layout_bytes": 4096,
+      "driver_write_block_bytes": 1,
+      "hardware_probe": "NOT_RUN"
+    },
+    "light_bulb_pwm": {
+      "device": "PWM20",
+      "channel": 0,
+      "gpio": "P1.10",
+      "period_ns": 20000000,
+      "owner_check": "PENDING_M43"
+    }
+  },
+  "arduino_core_link": "NOT_RUN",
+  "arduino_sketch": "NOT_RUN",
+  "device_flash": "NOT_RUN",
+  "ble_commissioning": "NOT_RUN",
+  "thread_control": "NOT_RUN",
+  "runtime_peak_ram": "NOT_RUN",
+  "ota_install_and_rollback": "NOT_RUN",
+  "power_loss": "NOT_RUN",
+  "builds": {
+    "toff": {
+      "code": 0,
+      "seconds": 1206.3,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/template",
+        "-o=-j12",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=release",
+        "-Dtemplate_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp_internal.conf",
+        "-Dtemplate_CONF_FILE=<ncs>/nrf/samples/matter/template/prj_release.conf",
+        "-DSB_CONFIG_MCUBOOT_MODE_SWAP_USING_OFFSET=y"
+      ],
+      "build_log_sha256": "1be984dbef1f16fa2ec9a3f680690d2c0b660afd8a9de716ad9c2a1ce4a76924",
+      "sample": "template",
+      "thread_role": "MTD",
+      "mode": "SWAP_USING_OFFSET",
+      "linker_bytes": {
+        "template": {
+          "FLASH": 566940,
+          "RAM": 163860
+        },
+        "mcuboot": {
+          "FLASH": 33280,
+          "RAM": 20160
+        }
+      },
+      "linker_maps": {
+        "template": {
+          "flash_origin": 53248,
+          "flash_length": 683888,
+          "rom_end_offset": 8336,
+          "ram_length": 262144
+        },
+        "mcuboot": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        }
+      },
+      "decompressed_payload_and_tlvs_verified": false,
+      "features": {
+        "BOOTLOADER_MCUBOOT": true,
+        "CHIP_FACTORY_DATA": true,
+        "CHIP_OTA_REQUESTOR": true,
+        "BT": true,
+        "CHIP_ENABLE_PAIRING_AUTOSTART": true,
+        "SETTINGS_ZMS": true,
+        "OPENTHREAD_MTD": true,
+        "SPI_NOR": false,
+        "CHIP_NFC_ONBOARDING_PAYLOAD": false,
+        "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": false,
+        "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": false,
+        "NCS_SAMPLE_MATTER_LEDS": true
+      },
+      "partitions": {
+        "boot": {
+          "offset": 0,
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": 53248,
+          "bytes": 692224
+        },
+        "slot1": {
+          "offset": 745472,
+          "bytes": 696320
+        },
+        "factory_data": {
+          "offset": 1445888,
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": 1449984,
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "rram",
+      "signed_hex_image": {
+        "header": 2048,
+        "payload": 564892,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 567148,
+        "lzma2": false,
+        "sha256": "752c51c52e7f9d0ec6340a707ddf3d0dd5510b09f3c463a2d8ddbbe7e6b674bc"
+      },
+      "signed_bin_image": {
+        "header": 2048,
+        "payload": 564892,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 567148,
+        "lzma2": false,
+        "sha256": "752c51c52e7f9d0ec6340a707ddf3d0dd5510b09f3c463a2d8ddbbe7e6b674bc"
+      },
+      "capacity": {
+        "page_bytes": 4096,
+        "write_alignment_budget": 16,
+        "calculated_max_sectors": 170,
+        "primary_pages": 169,
+        "secondary_pages": 170,
+        "trailer_budget_per_slot": 12288,
+        "exchange_page_bytes": 4096,
+        "primary_footer_budget": 12288,
+        "usable_bytes": [
+          679936,
+          679936
+        ],
+        "remaining_bytes": [
+          112784,
+          112784
+        ],
+        "fits": true,
+        "app_update_footer_bytes": 8192
+      },
+      "signatures_verified": [
+        "hex",
+        "bin"
+      ],
+      "ota_contains_dfu_and_signed_bin": true,
+      "ota_sha256_verified": true,
+      "dfu_image_id": 0,
+      "factory_inside_partition": true,
+      "flash_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "merged_hex_count": 0,
+      "factory_in_merged_hex": null,
+      "selected_warnings": [
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "warning: PRINTK",
+        "clang-format may not be the right version"
+      ],
+      "artifacts": {
+        "domains.yaml": {
+          "bytes": 392,
+          "sha256": "340a58d8346a08b9f14214b1251b5600c4c2c65e2ab765e76ea69ad463ce5c9b"
+        },
+        "template/zephyr/zephyr.elf": {
+          "bytes": 38694992,
+          "sha256": "cfa06455b78a8169874797140bc3ac38380b3513602c3857de33dd5258fedd04"
+        },
+        "template/zephyr/zephyr.map": {
+          "bytes": 3461604,
+          "sha256": "74651c1464284e3e0e102631f167ce1d6ec37d49b67c01863ef5b7ba2cf5c0bb"
+        },
+        "template/zephyr/zephyr.dts": {
+          "bytes": 93709,
+          "sha256": "f422379a46dd270c18b90d5b81b642d14efb7edbc49ca9d639e5ca115a447079"
+        },
+        "template/zephyr/.config": {
+          "bytes": 105731,
+          "sha256": "41f78d4c6d00a311117e06824a3b84a1d94377a82c431cd8697ec7ed0a21eab4"
+        },
+        "template/zephyr/zephyr.bin": {
+          "bytes": 566940,
+          "sha256": "9204c0c3b17910b11091502c59c4670e5fa067f93649faa557cb76f4b6082994"
+        },
+        "template/zephyr/zephyr.signed.hex": {
+          "bytes": 1595290,
+          "sha256": "743349b155eef4950de056ccc872bdfb6ff884a149f53493531ec74570c5ee5b"
+        },
+        "template/zephyr/zephyr.signed.bin": {
+          "bytes": 567148,
+          "sha256": "752c51c52e7f9d0ec6340a707ddf3d0dd5510b09f3c463a2d8ddbbe7e6b674bc"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1059440,
+          "sha256": "82dd5a1e9bd06363be08690c4633d53103dfa3e99139f8b04a76e694952c5abb"
+        },
+        "mcuboot/zephyr/zephyr.map": {
+          "bytes": 355479,
+          "sha256": "f59c884565f70ece4fce0a3ed81c7cafa9ac519243a8f153d11236214f8adb22"
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "bytes": 93719,
+          "sha256": "8fa8cf3dfafbeb5d5534ed1390bae652dc36c8739a7c37822b1e272474e47eba"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 33280,
+          "sha256": "bdb02dca21b034ec5d95f097cef4ba008a752651a918a3a5cd285ddfc72556f0"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 64961,
+          "sha256": "05d75cd67251a3313ebd348139fa36cccb9f41963bb81df6ca7354b6446df64c"
+        },
+        "zephyr/.config": {
+          "bytes": 6454,
+          "sha256": "0c45322efb178a714f7e434b944059e8dff3beac9cbbb30827b8c6bfa4ae09ee"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 567171,
+          "sha256": "3e1891a7bef2c3beae74219edbf85e6af3f3bc7532a6a9a0515617a5b1531795"
+        },
+        "matter.ota": {
+          "bytes": 567257,
+          "sha256": "f7cf2c9e3907bd39cbadebdec90f8f2d9312124844aff41f794d498dfdd7e38d"
+        },
+        "inputs/app.overlay": {
+          "bytes": 1151,
+          "sha256": "319163e164b8bb067da18f785d7428f526b679ebec9244ba5c68b4e78d66a9a6"
+        },
+        "inputs/boot.overlay": {
+          "bytes": 1140,
+          "sha256": "85cf67bfbe9e35d5f9c45455b4de9136c6ee2c12cb012f9ede07c210f5b4f096"
+        }
+      }
+    },
+    "loff": {
+      "code": 0,
+      "seconds": 889.5,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/light_bulb",
+        "-o=-j5",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=release",
+        "-Dlight_bulb_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp_internal.conf",
+        "-Dlight_bulb_CONF_FILE=<ncs>/nrf/samples/matter/light_bulb/prj_release.conf",
+        "-Dlight_bulb_CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD=n",
+        "-DSB_CONFIG_MCUBOOT_MODE_SWAP_USING_OFFSET=y"
+      ],
+      "build_log_sha256": "feaa0478a12a10fee34eec53069cc87828fe1d6530c0498948853f5679cbb4c5",
+      "sample": "light_bulb",
+      "thread_role": "FTD",
+      "mode": "SWAP_USING_OFFSET",
+      "linker_bytes": {
+        "light_bulb": {
+          "FLASH": 637032,
+          "RAM": 178916
+        },
+        "mcuboot": {
+          "FLASH": 33280,
+          "RAM": 20160
+        }
+      },
+      "linker_maps": {
+        "light_bulb": {
+          "flash_origin": 53248,
+          "flash_length": 683888,
+          "rom_end_offset": 8336,
+          "ram_length": 262144
+        },
+        "mcuboot": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        }
+      },
+      "decompressed_payload_and_tlvs_verified": false,
+      "features": {
+        "BOOTLOADER_MCUBOOT": true,
+        "CHIP_FACTORY_DATA": true,
+        "CHIP_OTA_REQUESTOR": true,
+        "BT": true,
+        "CHIP_ENABLE_PAIRING_AUTOSTART": true,
+        "SETTINGS_ZMS": true,
+        "OPENTHREAD_FTD": true,
+        "PWM": true,
+        "SPI_NOR": false,
+        "CHIP_NFC_ONBOARDING_PAYLOAD": false,
+        "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": false,
+        "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": false,
+        "NCS_SAMPLE_MATTER_LEDS": true
+      },
+      "partitions": {
+        "boot": {
+          "offset": 0,
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": 53248,
+          "bytes": 692224
+        },
+        "slot1": {
+          "offset": 745472,
+          "bytes": 696320
+        },
+        "factory_data": {
+          "offset": 1445888,
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": 1449984,
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "rram",
+      "signed_hex_image": {
+        "header": 2048,
+        "payload": 634984,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 637240,
+        "lzma2": false,
+        "sha256": "349a10ec41a1132bf4d72e3781d22dfb4052013d48a9d34ddac84bc5e8c6f622"
+      },
+      "signed_bin_image": {
+        "header": 2048,
+        "payload": 634984,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 637240,
+        "lzma2": false,
+        "sha256": "349a10ec41a1132bf4d72e3781d22dfb4052013d48a9d34ddac84bc5e8c6f622"
+      },
+      "capacity": {
+        "page_bytes": 4096,
+        "write_alignment_budget": 16,
+        "calculated_max_sectors": 170,
+        "primary_pages": 169,
+        "secondary_pages": 170,
+        "trailer_budget_per_slot": 12288,
+        "exchange_page_bytes": 4096,
+        "primary_footer_budget": 12288,
+        "usable_bytes": [
+          679936,
+          679936
+        ],
+        "remaining_bytes": [
+          42688,
+          42688
+        ],
+        "fits": true,
+        "app_update_footer_bytes": 8192
+      },
+      "signatures_verified": [
+        "hex",
+        "bin"
+      ],
+      "ota_contains_dfu_and_signed_bin": true,
+      "ota_sha256_verified": true,
+      "dfu_image_id": 0,
+      "factory_inside_partition": true,
+      "flash_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "light_bulb"
+      ],
+      "merged_hex_count": 0,
+      "factory_in_merged_hex": null,
+      "selected_warnings": [
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "warning: PRINTK",
+        "clang-format may not be the right version"
+      ],
+      "artifacts": {
+        "domains.yaml": {
+          "bytes": 424,
+          "sha256": "e8fb2d77c628f0b4acf61732336e630b0939ff13e9456116b16093239b024c1b"
+        },
+        "light_bulb/zephyr/zephyr.elf": {
+          "bytes": 41753692,
+          "sha256": "3f141d519e05ddf17849efc9d6abf4cb0fd845f3dc6f0d0ccea6d04fe10f5866"
+        },
+        "light_bulb/zephyr/zephyr.map": {
+          "bytes": 3714269,
+          "sha256": "36472f27fd80038a620ea5c36423b40d2d8664aaaff2c59fffa725463e6d38f1"
+        },
+        "light_bulb/zephyr/zephyr.dts": {
+          "bytes": 93957,
+          "sha256": "695062a2879e81c6e7694f3f9f2ab9c66857034bb30044597d929977efed4363"
+        },
+        "light_bulb/zephyr/.config": {
+          "bytes": 106196,
+          "sha256": "490f18597adb265a18cf48c42bada099d5e3e6eea8b4f3e6c4cace2bbbef22d0"
+        },
+        "light_bulb/zephyr/zephyr.bin": {
+          "bytes": 637032,
+          "sha256": "93151d6c2510736a3d43e695fd7f2caaeaf150aef54de903fc8fdcd3c864ec2d"
+        },
+        "light_bulb/zephyr/zephyr.signed.hex": {
+          "bytes": 1792444,
+          "sha256": "ca3c2e86973a9b109a01bb4cbfd76300e265ec47878ec1097a03ea933e24e671"
+        },
+        "light_bulb/zephyr/zephyr.signed.bin": {
+          "bytes": 637240,
+          "sha256": "349a10ec41a1132bf4d72e3781d22dfb4052013d48a9d34ddac84bc5e8c6f622"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1059536,
+          "sha256": "b24ea23fe9d135b05e2dbd8221f1554e8748a0451160f9cc40df27bc7e18cdfc"
+        },
+        "mcuboot/zephyr/zephyr.map": {
+          "bytes": 355479,
+          "sha256": "9260333e5d087ab71d9af91046a1c479e3d483c2a5679cfcb6ddb7a1e2b287df"
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "bytes": 93869,
+          "sha256": "b846c9fb39a3f946d2a93ff93567cba4355b44aa857743a60d5b3c7316e043ed"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 33280,
+          "sha256": "bdb02dca21b034ec5d95f097cef4ba008a752651a918a3a5cd285ddfc72556f0"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 64961,
+          "sha256": "05d75cd67251a3313ebd348139fa36cccb9f41963bb81df6ca7354b6446df64c"
+        },
+        "zephyr/.config": {
+          "bytes": 6454,
+          "sha256": "0c45322efb178a714f7e434b944059e8dff3beac9cbbb30827b8c6bfa4ae09ee"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 637263,
+          "sha256": "6eee347022379f88e724fdc7e7205c2ba25e3a35aa939b8ce3bdccd869a6019c"
+        },
+        "matter.ota": {
+          "bytes": 637349,
+          "sha256": "634212029e51e1608a9ff188b4c83af5fd00a6754362b02d99bea9d278de3a0f"
+        },
+        "inputs/app.overlay": {
+          "bytes": 1172,
+          "sha256": "2e26f7e596435d60a43b49f1a4042aacc3a24def2fc8d8b40bfcf7cff59bab46"
+        },
+        "inputs/boot.overlay": {
+          "bytes": 1140,
+          "sha256": "85cf67bfbe9e35d5f9c45455b4de9136c6ee2c12cb012f9ede07c210f5b4f096"
+        }
+      }
+    },
+    "tzip": {
+      "code": 0,
+      "seconds": 1058.4,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/template",
+        "-o=-j5",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=internal",
+        "-Dtemplate_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp_internal.conf",
+        "-Dtemplate_CONF_FILE=<ncs>/nrf/samples/matter/template/prj_release.conf"
+      ],
+      "build_log_sha256": "407b7bdd82ca3fbeac802c35e012f1742d1821c95aba9a232d3371bdd6de20d2",
+      "sample": "template",
+      "thread_role": "MTD",
+      "mode": "OVERWRITE_ONLY",
+      "linker_bytes": {
+        "template": {
+          "FLASH": 566940,
+          "RAM": 163860
+        },
+        "mcuboot": {
+          "FLASH": 42784,
+          "RAM": 181208
+        }
+      },
+      "linker_maps": {
+        "template": {
+          "flash_origin": 53248,
+          "flash_length": 884512,
+          "rom_end_offset": 224,
+          "ram_length": 262144
+        },
+        "mcuboot": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        }
+      },
+      "decompressed_payload_and_tlvs_verified": true,
+      "features": {
+        "BOOTLOADER_MCUBOOT": true,
+        "CHIP_FACTORY_DATA": true,
+        "CHIP_OTA_REQUESTOR": true,
+        "BT": true,
+        "CHIP_ENABLE_PAIRING_AUTOSTART": true,
+        "SETTINGS_ZMS": true,
+        "OPENTHREAD_MTD": true,
+        "SPI_NOR": false,
+        "CHIP_NFC_ONBOARDING_PAYLOAD": false,
+        "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": false,
+        "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": false,
+        "NCS_SAMPLE_MATTER_LEDS": true
+      },
+      "partitions": {
+        "boot": {
+          "offset": 0,
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": 53248,
+          "bytes": 884736
+        },
+        "slot1": {
+          "offset": 937984,
+          "bytes": 507904
+        },
+        "factory_data": {
+          "offset": 1445888,
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": 1449984,
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "rram",
+      "signed_hex_image": {
+        "header": 2048,
+        "payload": 564892,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 567148,
+        "lzma2": false,
+        "sha256": "1a6231567567b6d7eba98b66a106e0a5ed51b82dd8ed51b415d9740488543950"
+      },
+      "signed_bin_image": {
+        "header": 2048,
+        "payload": 342402,
+        "protected_tlv": 148,
+        "tlv": 208,
+        "bytes": 344806,
+        "lzma2": true,
+        "sha256": "633538c9a3050ea9c9a82df4104e424de343c876af9ad0591221af4daf0089d4"
+      },
+      "capacity": {
+        "page_bytes": 4096,
+        "write_alignment_budget": 16,
+        "calculated_max_sectors": 216,
+        "primary_pages": 216,
+        "secondary_pages": 124,
+        "trailer_budget_per_slot": 4096,
+        "exchange_page_bytes": 0,
+        "primary_footer_budget": 4096,
+        "usable_bytes": [
+          880640,
+          503808
+        ],
+        "remaining_bytes": [
+          313488,
+          158992
+        ],
+        "fits": true,
+        "app_update_footer_bytes": 80
+      },
+      "signatures_verified": [
+        "hex",
+        "bin"
+      ],
+      "ota_contains_dfu_and_signed_bin": true,
+      "ota_sha256_verified": true,
+      "dfu_image_id": 0,
+      "factory_inside_partition": true,
+      "flash_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "merged_hex_count": 0,
+      "factory_in_merged_hex": null,
+      "selected_warnings": [
+        "Experimental symbol BOOT_DECOMPRESSION is enabled.",
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "warning: PRINTK",
+        "clang-format may not be the right version"
+      ],
+      "artifacts": {
+        "domains.yaml": {
+          "bytes": 416,
+          "sha256": "20b65976f48cabedaebb6e7b335ff5961e44fb72b3959a8bc7726d2cecbf9a5f"
+        },
+        "template/zephyr/zephyr.elf": {
+          "bytes": 38673776,
+          "sha256": "713297371776ad5f2286ce60335e8f09f1defef81352438b5efbcd67d6c40fe9"
+        },
+        "template/zephyr/zephyr.map": {
+          "bytes": 3461540,
+          "sha256": "34d5ae81a5eebce4dd607f0de9c469639b3d14a1a69ca4eb5b22f3569c8244f7"
+        },
+        "template/zephyr/zephyr.dts": {
+          "bytes": 93865,
+          "sha256": "183fc6f66ed5a0efa49279b4d8a3bf960077ce2bf277c9eb6c6408700ea2930d"
+        },
+        "template/zephyr/.config": {
+          "bytes": 105930,
+          "sha256": "42082c987fcda4e3cff5bc371fada89e8a529f7c005ba52af32c1e701a22d2d6"
+        },
+        "template/zephyr/zephyr.bin": {
+          "bytes": 566940,
+          "sha256": "703765bccd61573bfdf494739d6f399a658b50eaf78a73d929469480b1b6f8d9"
+        },
+        "template/zephyr/zephyr.signed.hex": {
+          "bytes": 1595290,
+          "sha256": "35747702419a65f18ce0ed43206ee5fb532f2d296ce0dd0ce9b08f98bfd40926"
+        },
+        "template/zephyr/zephyr.signed.bin": {
+          "bytes": 344806,
+          "sha256": "633538c9a3050ea9c9a82df4104e424de343c876af9ad0591221af4daf0089d4"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1148244,
+          "sha256": "f824bc6ef05c225fb0f6cd15c42893b0186db9cb57b0396e53c62a8f658629df"
+        },
+        "mcuboot/zephyr/zephyr.map": {
+          "bytes": 372312,
+          "sha256": "eddfc8e01fb11e8a6f51ffa0e4a07b0af473bb2b49ed9ad0e97f81ea79f38736"
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "bytes": 93869,
+          "sha256": "02c44416adb9b282d65ff15d040d68ed208ca87f1c115dd14938d1bc6c1e8643"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 42784,
+          "sha256": "5609739f25fa6221c9fd4578c25e6567bf35c8c6588dee74e09838ffae65902a"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 65925,
+          "sha256": "c3c8c8bb7e93b06fe4d3d26d673246a4bf627df5171d8da7724e06440707c7d8"
+        },
+        "zephyr/.config": {
+          "bytes": 6500,
+          "sha256": "c710a20e8f67819a75776f71294f05b8892c0072e37623031469ad56934cc9ea"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 344829,
+          "sha256": "9e609201266ab63ffc895be38e8be51a1cee90f7494b5bf65963cc55225997c0"
+        },
+        "matter.ota": {
+          "bytes": 344915,
+          "sha256": "6a3fc13648df640cf4459605fc288dfb96ac6505953023132715196d8756b255"
+        },
+        "inputs/app.overlay": {
+          "bytes": 1151,
+          "sha256": "e3e5632250fe1b1306f4e5e499cbd690a4beaeddde074f3fc08301356c0157b3"
+        },
+        "inputs/boot.overlay": {
+          "bytes": 1140,
+          "sha256": "28249e4991a22f873446f0449bd4106dffe3d4d0b20df3a7d1ca599ac2544880"
+        }
+      }
+    },
+    "lzip": {
+      "code": 0,
+      "seconds": 967.5,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/light_bulb",
+        "-o=-j5",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=internal",
+        "-Dlight_bulb_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp_internal.conf",
+        "-Dlight_bulb_CONF_FILE=<ncs>/nrf/samples/matter/light_bulb/prj_release.conf",
+        "-Dlight_bulb_CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD=n"
+      ],
+      "build_log_sha256": "eadac9b4b82b29815e7104c90f81cd9191d248b417b359ed67c25cf3585fd899",
+      "sample": "light_bulb",
+      "thread_role": "FTD",
+      "mode": "OVERWRITE_ONLY",
+      "linker_bytes": {
+        "light_bulb": {
+          "FLASH": 637032,
+          "RAM": 178916
+        },
+        "mcuboot": {
+          "FLASH": 42784,
+          "RAM": 181208
+        }
+      },
+      "linker_maps": {
+        "light_bulb": {
+          "flash_origin": 53248,
+          "flash_length": 884512,
+          "rom_end_offset": 224,
+          "ram_length": 262144
+        },
+        "mcuboot": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        }
+      },
+      "decompressed_payload_and_tlvs_verified": true,
+      "features": {
+        "BOOTLOADER_MCUBOOT": true,
+        "CHIP_FACTORY_DATA": true,
+        "CHIP_OTA_REQUESTOR": true,
+        "BT": true,
+        "CHIP_ENABLE_PAIRING_AUTOSTART": true,
+        "SETTINGS_ZMS": true,
+        "OPENTHREAD_FTD": true,
+        "PWM": true,
+        "SPI_NOR": false,
+        "CHIP_NFC_ONBOARDING_PAYLOAD": false,
+        "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": false,
+        "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": false,
+        "NCS_SAMPLE_MATTER_LEDS": true
+      },
+      "partitions": {
+        "boot": {
+          "offset": 0,
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": 53248,
+          "bytes": 884736
+        },
+        "slot1": {
+          "offset": 937984,
+          "bytes": 507904
+        },
+        "factory_data": {
+          "offset": 1445888,
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": 1449984,
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "rram",
+      "signed_hex_image": {
+        "header": 2048,
+        "payload": 634984,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 637240,
+        "lzma2": false,
+        "sha256": "b5f9b74dd18bf12db63ba2ad9d57ae96d66d0c7c15ca8dc07c4029f06e92230d"
+      },
+      "signed_bin_image": {
+        "header": 2048,
+        "payload": 382486,
+        "protected_tlv": 148,
+        "tlv": 208,
+        "bytes": 384890,
+        "lzma2": true,
+        "sha256": "2fa15cdd84b155c8e0568590567e909bd361f0f6e1634f6ec20cd1ad1f2fc625"
+      },
+      "capacity": {
+        "page_bytes": 4096,
+        "write_alignment_budget": 16,
+        "calculated_max_sectors": 216,
+        "primary_pages": 216,
+        "secondary_pages": 124,
+        "trailer_budget_per_slot": 4096,
+        "exchange_page_bytes": 0,
+        "primary_footer_budget": 4096,
+        "usable_bytes": [
+          880640,
+          503808
+        ],
+        "remaining_bytes": [
+          243392,
+          118912
+        ],
+        "fits": true,
+        "app_update_footer_bytes": 80
+      },
+      "signatures_verified": [
+        "hex",
+        "bin"
+      ],
+      "ota_contains_dfu_and_signed_bin": true,
+      "ota_sha256_verified": true,
+      "dfu_image_id": 0,
+      "factory_inside_partition": true,
+      "flash_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "light_bulb"
+      ],
+      "merged_hex_count": 0,
+      "factory_in_merged_hex": null,
+      "selected_warnings": [
+        "Experimental symbol BOOT_DECOMPRESSION is enabled.",
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "warning: PRINTK",
+        "clang-format may not be the right version"
+      ],
+      "artifacts": {
+        "domains.yaml": {
+          "bytes": 424,
+          "sha256": "466da86f50db0c1ef40c0d5c6c30473813d70c33f6a26ff0c4b15f679c64945d"
+        },
+        "light_bulb/zephyr/zephyr.elf": {
+          "bytes": 41749304,
+          "sha256": "58a653e049dea36a8b3aa6cf5034d71392658f3ecc989a70c08b778c00d70185"
+        },
+        "light_bulb/zephyr/zephyr.map": {
+          "bytes": 3714205,
+          "sha256": "bc5775a9a936e9cfd94854d582f858bbaa7fe5ab177b73ab522345e00de87d53"
+        },
+        "light_bulb/zephyr/zephyr.dts": {
+          "bytes": 93957,
+          "sha256": "6f55c79de9eefaedf351388f0216e852bf9c71f64d288d7e0289a1f8eb8cbde9"
+        },
+        "light_bulb/zephyr/.config": {
+          "bytes": 106395,
+          "sha256": "45c5a858f74797892a1308e7e215b6ba275ce442c53566b610cc3d6f29d972f4"
+        },
+        "light_bulb/zephyr/zephyr.bin": {
+          "bytes": 637032,
+          "sha256": "cfd9e603520f8bb0a070bca51d38c39fb0d9568d06da94e55d349ad06142d328"
+        },
+        "light_bulb/zephyr/zephyr.signed.hex": {
+          "bytes": 1792444,
+          "sha256": "9b8e3638861ae163b2f532c18e7bc12b17e8460fb9feac3b37da3855e93cd4e4"
+        },
+        "light_bulb/zephyr/zephyr.signed.bin": {
+          "bytes": 384890,
+          "sha256": "2fa15cdd84b155c8e0568590567e909bd361f0f6e1634f6ec20cd1ad1f2fc625"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1148244,
+          "sha256": "8f29fec1f4ec609dd4094a781fc5d16c77ef87d9f459b9e75c8db86661116c0a"
+        },
+        "mcuboot/zephyr/zephyr.map": {
+          "bytes": 372312,
+          "sha256": "742d843df5abf469193020304e898a20ec11b7fad13e9b7caad8db347c685ead"
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "bytes": 93869,
+          "sha256": "d4ba0ba469fe3d92ebd8b9a9050cf0453010ec052c4967fbdd08b7a5bed5027d"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 42784,
+          "sha256": "5609739f25fa6221c9fd4578c25e6567bf35c8c6588dee74e09838ffae65902a"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 65925,
+          "sha256": "c3c8c8bb7e93b06fe4d3d26d673246a4bf627df5171d8da7724e06440707c7d8"
+        },
+        "zephyr/.config": {
+          "bytes": 6500,
+          "sha256": "50aa6e5464b631f7b9d15596c1051f9e4d5cdec36376248dbc822ae144c7d4dc"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 384913,
+          "sha256": "c5f6c94316b38a068fc7e4018d8355ec7e370be2461fd53cba27ced4632ce6e5"
+        },
+        "matter.ota": {
+          "bytes": 384999,
+          "sha256": "224cc8ee0a29b0f8ef220ff29295486dbf409e323672bb9a64b09a8ba7931029"
+        },
+        "inputs/app.overlay": {
+          "bytes": 1172,
+          "sha256": "a470ebad8cfd513d972c401e860ac47f238c2bcad76ecae04b547fc935d00bca"
+        },
+        "inputs/boot.overlay": {
+          "bytes": 1140,
+          "sha256": "28249e4991a22f873446f0449bd4106dffe3d4d0b20df3a7d1ca599ac2544880"
+        }
+      }
+    },
+    "text": {
+      "code": 0,
+      "seconds": 950.0,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/template",
+        "-o=-j5",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=release",
+        "-Dtemplate_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp.conf",
+        "-Dtemplate_CONF_FILE=<ncs>/nrf/samples/matter/template/prj_release.conf",
+        "-Dtemplate_CONFIG_SPI_NOR_FLASH_LAYOUT_PAGE_SIZE=4096",
+        "-Dtemplate_CONFIG_SPI_NOR_SFDP_DEVICETREE=y"
+      ],
+      "build_log_sha256": "1a0f9eb3883d7f72a0cc03caa936882c8314fb200d624aacf2e4a13ec27195d3",
+      "sample": "template",
+      "thread_role": "MTD",
+      "mode": "SWAP_USING_MOVE",
+      "linker_bytes": {
+        "template": {
+          "FLASH": 573560,
+          "RAM": 164100
+        },
+        "mcuboot": {
+          "FLASH": 43544,
+          "RAM": 23408
+        }
+      },
+      "linker_maps": {
+        "template": {
+          "flash_origin": 53248,
+          "flash_length": 1367920,
+          "rom_end_offset": 24720,
+          "ram_length": 262144
+        },
+        "mcuboot": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        }
+      },
+      "decompressed_payload_and_tlvs_verified": false,
+      "features": {
+        "BOOTLOADER_MCUBOOT": true,
+        "CHIP_FACTORY_DATA": true,
+        "CHIP_OTA_REQUESTOR": true,
+        "BT": true,
+        "CHIP_ENABLE_PAIRING_AUTOSTART": true,
+        "SETTINGS_ZMS": true,
+        "OPENTHREAD_MTD": true,
+        "SPI_NOR": true,
+        "CHIP_NFC_ONBOARDING_PAYLOAD": false,
+        "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": false,
+        "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": false,
+        "NCS_SAMPLE_MATTER_LEDS": true
+      },
+      "partitions": {
+        "boot": {
+          "offset": 0,
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": 53248,
+          "bytes": 1392640
+        },
+        "slot1": {
+          "offset": 0,
+          "bytes": 1392640
+        },
+        "factory_data": {
+          "offset": 1445888,
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": 1449984,
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "mx25r64",
+      "signed_hex_image": {
+        "header": 2048,
+        "payload": 571512,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 573768,
+        "lzma2": false,
+        "sha256": "60926b855351043160589426e2e294d833281aad518995facf7922dc10c00241"
+      },
+      "signed_bin_image": {
+        "header": 2048,
+        "payload": 571512,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 573768,
+        "lzma2": false,
+        "sha256": "60926b855351043160589426e2e294d833281aad518995facf7922dc10c00241"
+      },
+      "capacity": {
+        "page_bytes": 4096,
+        "write_alignment_budget": 16,
+        "calculated_max_sectors": 340,
+        "primary_pages": 340,
+        "secondary_pages": 340,
+        "trailer_budget_per_slot": 20480,
+        "exchange_page_bytes": 4096,
+        "primary_footer_budget": 24576,
+        "usable_bytes": [
+          1368064,
+          1368064
+        ],
+        "remaining_bytes": [
+          794288,
+          794288
+        ],
+        "fits": true,
+        "app_update_footer_bytes": 24576
+      },
+      "signatures_verified": [
+        "hex",
+        "bin"
+      ],
+      "ota_contains_dfu_and_signed_bin": true,
+      "ota_sha256_verified": true,
+      "dfu_image_id": 0,
+      "factory_inside_partition": true,
+      "flash_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "template"
+      ],
+      "merged_hex_count": 0,
+      "factory_in_merged_hex": null,
+      "selected_warnings": [
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "Unable to determine erase size/total size of slot1 partition",
+        "warning: PRINTK",
+        "clang-format may not be the right version"
+      ],
+      "artifacts": {
+        "domains.yaml": {
+          "bytes": 416,
+          "sha256": "467ac703baab030e00dfdc1cd90572acabd64615194212d00c4c563e9415c655"
+        },
+        "template/zephyr/zephyr.elf": {
+          "bytes": 38834428,
+          "sha256": "18bbb89f52c0389fa5beee8a69fe0068f623ceedb0fe8f2d819fb4b46782cf91"
+        },
+        "template/zephyr/zephyr.map": {
+          "bytes": 3483765,
+          "sha256": "8ffc85ecc0768395f5b2fc848e8182bdded9922e176f0d4d9a418470e02dae85"
+        },
+        "template/zephyr/zephyr.dts": {
+          "bytes": 98346,
+          "sha256": "1ef1cd9d3a314572842d6a76658a5924417ace5573d571128fd9feb5e2f53e11"
+        },
+        "template/zephyr/.config": {
+          "bytes": 107092,
+          "sha256": "13f92cd936699be8e7059c4a7ead2d83020b0fcc434c82c8b47e54d5adaf447a"
+        },
+        "template/zephyr/zephyr.bin": {
+          "bytes": 573560,
+          "sha256": "197caa3310ef1d0d08b378b326f2276a7e2ca7d14321f1c79fc07f549dabcaff"
+        },
+        "template/zephyr/zephyr.signed.hex": {
+          "bytes": 1613912,
+          "sha256": "5339b99fb58ec587b457b2588e9dea821d95673f2987dde13ba612c706f24e01"
+        },
+        "template/zephyr/zephyr.signed.bin": {
+          "bytes": 573768,
+          "sha256": "60926b855351043160589426e2e294d833281aad518995facf7922dc10c00241"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1309236,
+          "sha256": "0314d91f5225feacd0171ce4b60a675679b634ff038c08f3856e90c2d6a206fa"
+        },
+        "mcuboot/zephyr/zephyr.map": {
+          "bytes": 387717,
+          "sha256": "7cac68901df43b3887e6a44cc55f98b7b06c8d0520b0c1fe9c90f9814cda61f6"
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "bytes": 98374,
+          "sha256": "71b20565792d0c86deeb4a7bf3340a435bdeb2aba3fb78290ce864308f41fa7f"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 43544,
+          "sha256": "af23582ee6ebe95a24e893b8e84d6dd8ff19d8e786ce324903b5de441db673a4"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 66444,
+          "sha256": "6feae5725114e482b0f9e3d97f28ae0f6471352327dbe9de8a4b8e78849f0e1a"
+        },
+        "zephyr/.config": {
+          "bytes": 6454,
+          "sha256": "d6695f50908d500ef70d4bb7aee62ea21cf1e564c9ea5db27716f238f150c337"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 573791,
+          "sha256": "fa535dbb433ee6bcb8096697414ce4f445fc04d2daab50098f2aa479ee48ebb1"
+        },
+        "matter.ota": {
+          "bytes": 573877,
+          "sha256": "bfacc190931c79856270db7cea5fe148f9aede7da232be255ec66c4e02342e20"
+        },
+        "inputs/app.overlay": {
+          "bytes": 1984,
+          "sha256": "b31adf83ab7e1c90771d60f3db05963e8fa22a20d793e6ec92345615f050010b"
+        },
+        "inputs/boot.overlay": {
+          "bytes": 1973,
+          "sha256": "f14493d64298b0c725072f576c90b160158c0836d3c36d4e56f11ccaccc4ca3c"
+        }
+      }
+    },
+    "lext": {
+      "code": 0,
+      "seconds": 981.3,
+      "west_args": [
+        "build",
+        "-b",
+        "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+        "--sysbuild",
+        "-d",
+        "<build>",
+        "<ncs>/nrf/samples/matter/light_bulb",
+        "-o=-j5",
+        "--",
+        "-DBOARD_ROOT=<repo>/board_package/NU54DK_Zephyr_DTS",
+        "-DFILE_SUFFIX=release",
+        "-Dlight_bulb_DTC_OVERLAY_FILE=<build>/inputs/app.overlay",
+        "-Dmcuboot_DTC_OVERLAY_FILE=<build>/inputs/boot.overlay",
+        "-Dmcuboot_EXTRA_CONF_FILE=<ncs>/nrf/samples/matter/template/sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp.conf",
+        "-Dlight_bulb_CONF_FILE=<ncs>/nrf/samples/matter/light_bulb/prj_release.conf",
+        "-Dlight_bulb_CONFIG_CHIP_NFC_ONBOARDING_PAYLOAD=n",
+        "-Dlight_bulb_CONFIG_SPI_NOR_FLASH_LAYOUT_PAGE_SIZE=4096",
+        "-Dlight_bulb_CONFIG_SPI_NOR_SFDP_DEVICETREE=y"
+      ],
+      "build_log_sha256": "58bbf865a53cf1690e28d5a81f623cd86b5ecff43fbe2b666af31570dd03edbd",
+      "sample": "light_bulb",
+      "thread_role": "FTD",
+      "mode": "SWAP_USING_MOVE",
+      "linker_bytes": {
+        "mcuboot": {
+          "FLASH": 43544,
+          "RAM": 23408
+        },
+        "light_bulb": {
+          "FLASH": 643100,
+          "RAM": 179164
+        }
+      },
+      "linker_maps": {
+        "light_bulb": {
+          "flash_origin": 53248,
+          "flash_length": 1367920,
+          "rom_end_offset": 24720,
+          "ram_length": 262144
+        },
+        "mcuboot": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        }
+      },
+      "decompressed_payload_and_tlvs_verified": false,
+      "features": {
+        "BOOTLOADER_MCUBOOT": true,
+        "CHIP_FACTORY_DATA": true,
+        "CHIP_OTA_REQUESTOR": true,
+        "BT": true,
+        "CHIP_ENABLE_PAIRING_AUTOSTART": true,
+        "SETTINGS_ZMS": true,
+        "OPENTHREAD_FTD": true,
+        "PWM": true,
+        "SPI_NOR": true,
+        "CHIP_NFC_ONBOARDING_PAYLOAD": false,
+        "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS": false,
+        "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE": false,
+        "NCS_SAMPLE_MATTER_LEDS": true
+      },
+      "partitions": {
+        "boot": {
+          "offset": 0,
+          "bytes": 53248
+        },
+        "slot0": {
+          "offset": 53248,
+          "bytes": 1392640
+        },
+        "slot1": {
+          "offset": 0,
+          "bytes": 1392640
+        },
+        "factory_data": {
+          "offset": 1445888,
+          "bytes": 4096
+        },
+        "storage": {
+          "offset": 1449984,
+          "bytes": 40960
+        }
+      },
+      "slot1_storage": "mx25r64",
+      "signed_hex_image": {
+        "header": 2048,
+        "payload": 641052,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 643308,
+        "lzma2": false,
+        "sha256": "ae3b193c4657b65f55406ea053fbea30dd1364c29cad98b1a58983c0fb46715c"
+      },
+      "signed_bin_image": {
+        "header": 2048,
+        "payload": 641052,
+        "protected_tlv": 0,
+        "tlv": 208,
+        "bytes": 643308,
+        "lzma2": false,
+        "sha256": "ae3b193c4657b65f55406ea053fbea30dd1364c29cad98b1a58983c0fb46715c"
+      },
+      "capacity": {
+        "page_bytes": 4096,
+        "write_alignment_budget": 16,
+        "calculated_max_sectors": 340,
+        "primary_pages": 340,
+        "secondary_pages": 340,
+        "trailer_budget_per_slot": 20480,
+        "exchange_page_bytes": 4096,
+        "primary_footer_budget": 24576,
+        "usable_bytes": [
+          1368064,
+          1368064
+        ],
+        "remaining_bytes": [
+          724752,
+          724752
+        ],
+        "fits": true,
+        "app_update_footer_bytes": 24576
+      },
+      "signatures_verified": [
+        "hex",
+        "bin"
+      ],
+      "ota_contains_dfu_and_signed_bin": true,
+      "ota_sha256_verified": true,
+      "dfu_image_id": 0,
+      "factory_inside_partition": true,
+      "flash_order": [
+        "mcuboot",
+        "matter_factory_data",
+        "light_bulb"
+      ],
+      "merged_hex_count": 0,
+      "factory_in_merged_hex": null,
+      "selected_warnings": [
+        "Using default MCUboot signing key file",
+        "CONFIG_ASSERT -> OT_ASSERT",
+        "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+        "Unable to determine erase size/total size of slot1 partition",
+        "warning: PRINTK",
+        "clang-format may not be the right version"
+      ],
+      "artifacts": {
+        "domains.yaml": {
+          "bytes": 424,
+          "sha256": "9b60e8922d9c1e136715217479a1bafed223f5f2708554ad99b173a5d9dfe577"
+        },
+        "light_bulb/zephyr/zephyr.elf": {
+          "bytes": 41889068,
+          "sha256": "a663e5f466459ac491ac619f62e7c6e8945ce31c953524f0aa7afc543277df4c"
+        },
+        "light_bulb/zephyr/zephyr.map": {
+          "bytes": 3748173,
+          "sha256": "3dcb337ae7841a2631482f5e5741409b4f3ada6881d7d82945152e77df76c599"
+        },
+        "light_bulb/zephyr/zephyr.dts": {
+          "bytes": 98438,
+          "sha256": "39f3b90316674ed324cfd4fa7b8edf9ab3e94484e4af4628ecb8d791c9ea2ddb"
+        },
+        "light_bulb/zephyr/.config": {
+          "bytes": 107357,
+          "sha256": "ebda413335888353987cad2ab8e40cac7c07557bef6ce6394e8fa80c61c91084"
+        },
+        "light_bulb/zephyr/zephyr.bin": {
+          "bytes": 643100,
+          "sha256": "b1b8a578dd966cc3754847662157c4c3d9bff6f415c989dfad2b1edb06b57e98"
+        },
+        "light_bulb/zephyr/zephyr.signed.hex": {
+          "bytes": 1809507,
+          "sha256": "5884b5a4dd9f15727d109ee57f43be5467ae00565e208e72d5c0cfe436d08a89"
+        },
+        "light_bulb/zephyr/zephyr.signed.bin": {
+          "bytes": 643308,
+          "sha256": "ae3b193c4657b65f55406ea053fbea30dd1364c29cad98b1a58983c0fb46715c"
+        },
+        "mcuboot/zephyr/zephyr.elf": {
+          "bytes": 1309236,
+          "sha256": "d591d16cad66dfcb5ca3bdc6e34f24939943c2281c1f1e032bb8ce7d96d4b9a7"
+        },
+        "mcuboot/zephyr/zephyr.map": {
+          "bytes": 387717,
+          "sha256": "c9f05241bc26388f48658208472d96dc99ca51c1b3cc9c51a91bb78a93727cbe"
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "bytes": 98374,
+          "sha256": "1d69686e87a41149ba25be9c53424351ae1f94412ca36775e06565123e66e4a3"
+        },
+        "mcuboot/zephyr/zephyr.bin": {
+          "bytes": 43544,
+          "sha256": "af23582ee6ebe95a24e893b8e84d6dd8ff19d8e786ce324903b5de441db673a4"
+        },
+        "mcuboot/zephyr/.config": {
+          "bytes": 66444,
+          "sha256": "6feae5725114e482b0f9e3d97f28ae0f6471352327dbe9de8a4b8e78849f0e1a"
+        },
+        "zephyr/.config": {
+          "bytes": 6454,
+          "sha256": "d6695f50908d500ef70d4bb7aee62ea21cf1e564c9ea5db27716f238f150c337"
+        },
+        "dfu_multi_image.bin": {
+          "bytes": 643331,
+          "sha256": "2da7e36625e82ab0017c6715ff086edecda3d7ca37dccb70989f49fe78e1e60c"
+        },
+        "matter.ota": {
+          "bytes": 643417,
+          "sha256": "f42db04342a60b0887607fcea12d19924998c509d1194713e00d733d71c07d80"
+        },
+        "inputs/app.overlay": {
+          "bytes": 2005,
+          "sha256": "4fac3c4bccc64a1470b3aec29bf7e85951b29de9daa32ea62255a5865c77095b"
+        },
+        "inputs/boot.overlay": {
+          "bytes": 1973,
+          "sha256": "f14493d64298b0c725072f576c90b160158c0836d3c36d4e56f11ccaccc4ca3c"
+        }
+      }
+    }
+  }
+}

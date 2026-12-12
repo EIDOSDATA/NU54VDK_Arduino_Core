@@ -8,11 +8,11 @@
 | --- | --- |
 | 작업 브랜치 | `Dev-0.10.0` · [분기점 5be29b8a](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/5be29b8ad8d5d42e1f56321786c10fc4ff478557) · [개발 환경과 검사](../CONTRIBUTING.md) |
 | 목표 | Nordic nRF54L15 DK를 BLE로 등록하고 Thread에서 조명을 제어한다. [0.10.0 실행 계획](TODO_v0.10.0.md) |
-| 완료한 조사 | [W01 · 원본 SDK와 파티션](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [W02 · NCS 3.4.2 고정과 BoardInfo ELF](<04_검증 기록/evidence/m42-ncs342-only-windows11.json>) |
-| 다음 작업 | **M42-W03** · Arduino용 보드 정의로 최소 앱과 조명 예제의 메모리 배치와 핀을 비교한다. [작업 순서](TODO_v0.10.0.md#메모리-실측-순서) |
+| 완료한 조사 | [W01 · 원본 SDK와 파티션](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [W02 · NCS 3.4.2 고정과 BoardInfo ELF](<04_검증 기록/evidence/m42-ncs342-only-windows11.json>) · [W03 · 메모리와 핀 실측](<02_빌드 설계/17_M42_Matter_메모리_실측.md>) |
+| 다음 작업 | **M42-W04** · [영역별 쓰기 조건](<02_빌드 설계/17_M42_Matter_메모리_실측.md#w04에서-보호할-데이터>)을 바탕으로 일반 앱과 Matter의 양방향 전환과 공장 데이터 보존 방법을 정한다. |
 | 향후 방향 | [0.11.0부터 1.0.0까지의 제안과 채택 조건](ROADMAP_TO_1.0.md) |
 
-**업로드 전 주의** — [W01의 Nordic 기본 배치](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)는 기존 LittleFS·Settings와 겹친다. W03은 빌드와 산출물 비교 단계다. W04에서 보존·복구 방안을 결정한다. W02의 `0.10.0-rc.1`은 격리 시험 입력이다. 공개 인덱스는 0.9.0을 유지한다.
+**업로드 전 주의** — [W01의 Nordic 기본 배치](<04_검증 기록/evidence/m42-matter-sdk-survey-windows11.json>)는 기존 LittleFS·Settings와 겹친다. W03의 여섯 빌드는 기존 사용자 영역 68 KiB를 비워 뒀다. 일반 앱 주소 범위는 여전히 Matter 데이터와 겹치고, 생성된 `flash_order`에는 공장 데이터가 들어 있다. W04에서 보호·복구 절차를 검증하기 전까지 업로드를 보류한다. W02의 `0.10.0-rc.1`은 격리 시험 입력이다. 공개 인덱스는 0.9.0을 유지한다.
 
 ### 0.9.0 공개본을 확인할 때
 

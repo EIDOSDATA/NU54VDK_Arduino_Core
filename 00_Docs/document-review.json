@@ -4,6 +4,74 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m42-memory-layout",
+      "date": "2026-12-13",
+      "reviewed_parent": "2f5412ce5b58996687923158cd215c5529d0dd7f",
+      "scope": "M42-W03의 보드 정의 기반 6개 빌드와 메모리·핀·공장 데이터 영역을 대조하고 W04 인계 및 0.11.0 SPI 개선 이유를 보완했다.",
+      "checks": {
+        "including_board_submodule": {
+          "markdown_files": 607,
+          "local_references": 6884,
+          "heading_or_anchor_references": 336
+        },
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "intentional_replacement_characters": "v0.5.0 문제 해결 문서와 완료 TODO의 문자 깨짐 예시를 보존했다.",
+        "device_tests": "NOT_RUN",
+        "passed_commands": [
+          "tools/ci/run_m12_gate.py docs",
+          "tools/ci/run_m12_gate.py inventory",
+          "tools/ci/run_m12_gate.py contract",
+          "tools/examples/sync_example_guidance.py --check",
+          "tools/coverage/m17_coverage.py render --check",
+          "tools/bluetooth/m31_contract.py --check",
+          "tools/bluetooth/m32_contract.py --check"
+        ]
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/06_Matter_지원_사전조사.md",
+          "sha256_utf8_lf": "ea7b7e56c2ec1ce6a358a917d43a644e612c8b1518a78e6714b384544ec85227",
+          "bytes_utf8_lf": 20190
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/17_M42_Matter_메모리_실측.md",
+          "sha256_utf8_lf": "ce41733c63701d461a694ceb74263e83495533d87e24f164a5c197a284dcade9",
+          "bytes_utf8_lf": 10668
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m42-matter-layout-windows11.json",
+          "sha256_utf8_lf": "6f780ecc964407225b7e6419be7c29ab42ac6b4d21ef48c0acf7fb5d23da2e46",
+          "bytes_utf8_lf": 49159
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "7b47b87d7b0cca8f60002af4fcd8fe75e8c23a0b45be3f1cf813079b1798f9c9",
+          "bytes_utf8_lf": 69520
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "c023f7ea761fe47de3502c48485e7ccd836ee059003771085e25d30dfa5f764d",
+          "bytes_utf8_lf": 9425
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "3c4f2aaff644eaba2700d290820122906f53b8caf5b7813ee42d0220b71f2a23",
+          "bytes_utf8_lf": 12581
+        },
+        {
+          "path": "00_Docs/ROADMAP_TO_1.0.md",
+          "sha256_utf8_lf": "a8b0185a4460aa1cac75ead68c3aac841071228ae7326783de505fc6087a6262",
+          "bytes_utf8_lf": 8633
+        },
+        {
+          "path": "00_Docs/TODO_v0.10.0.md",
+          "sha256_utf8_lf": "dd69aa61512a5f0d59f06ff4527641f78e18659a7722a27dd65ebf64a4f0709f",
+          "bytes_utf8_lf": 11657
+        }
+      ]
+    },
+    {
       "id": "m42-roadmap-review",
       "date": "2026-12-13",
       "reviewed_parent": "e8cddded87b0a257acc646c425188e1c06b58afe",

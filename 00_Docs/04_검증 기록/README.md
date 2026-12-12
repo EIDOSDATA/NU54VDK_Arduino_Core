@@ -1,10 +1,12 @@
 # 검증 기록
 
-## 0.10.0 M42 사전 조사
+## 0.10.0 M42 조사와 배치 검증
 
 [Windows 11의 고정 SDK·샘플 구성·빌드 기록](evidence/m42-matter-sdk-survey-windows11.json)과 [사전 조사](<../00_사전 리서치/06_Matter_지원_사전조사.md>)는 Nordic DK 대상이다. Arduino 통합, 실물 등록, 재부팅과 OTA 복구는 [M42~M45 계획](../TODO_v0.10.0.md)에서 추적한다.
 
 [W02 · NCS 3.4.2 고정과 설치본 BoardInfo 빌드](evidence/m42-ncs342-only-windows11.json)는 Windows 11에서 코어 버전별 선택, 이전 SDK 거부, 로컬 시험 ZIP과 ELF를 대조한 결과다. 첫 빌드의 헤더 탐색 실패와 수정 후 결과를 함께 기록했다.
+
+[W03 · 메모리와 핀 검증](<../02_빌드 설계/17_M42_Matter_메모리_실측.md>)과 [산출물별 해시 및 여유](evidence/m42-matter-layout-windows11.json)에 두 샘플과 세 배치의 결과를 남겼다. 첫 조명 링크 실패, NFC 출력 제외, 외장 슬롯 경고를 포함한다. 보드 업로드는 수행하지 않았다.
 
 ## 0.9.0 정식 공개
 
