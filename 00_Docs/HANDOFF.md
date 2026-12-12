@@ -19,13 +19,13 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **공개 시험판은 [0.9.0-rc.3](05_릴리스/v0.9.0/RC3.md)입니다.** 디버거 실행기를 수정한 `6d0881d3`에서 생성했습니다. Windows와 Ubuntu에서 시험한 ZIP과 공개 ZIP의 SHA-256이 같습니다. [공개 자산 7개 확인](<04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [호스트별 디버거 실기와 재현 절차](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
-Nordic nRF54L15 DK에서 검증을 이어가고 NU54VDK 실물 검증은 보류합니다. 정식 패키징에는 아직 아래 후보가 고정돼 있습니다. 수정 소스로 갱신한 뒤 설치·갱신 시험을 다시 진행합니다.
+실물 시험 대상은 Nordic nRF54L15 DK입니다. NU54VDK 실물 검증은 보류합니다. 다음 확인 항목은 Windows 11 IDE에서 새 후보의 한글 오류 표시와 macOS에서 Ozone 종료 뒤 IDE에 남는 세션 표시입니다. 공개 전 라이선스 검토와 별도 게시 승인이 남았습니다.
 
-**M41의 정식 번호 후보는 `bd7805c0`입니다.** Ozone 3.52a가 이전 후보 `2caf79ba`의 프로젝트 문법을 거부해 생성기를 수정했습니다. 수정 후보로 Mac의 IDE에서 신규 설치와 0.8.0·0.8.1 직접 갱신을 확인했고, macOS·Windows·Ubuntu CLI 세 경로씩 설치본 Blink 빌드 9건이 통과했습니다. 두 보드 예제 회귀 32건은 RC1으로 수행했습니다. 정식 공개는 결과 보고 후 별도 승인으로 진행합니다. [수정 후보의 자산·설치](05_릴리스/v0.9.0/README.md) · [RC1 회귀](05_릴리스/v0.9.0/RC1.md) · [두 보드의 지원 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
+**M41의 정식 번호 후보는 `47a0b54e`입니다.** Boards Manager Python 직접 실행과 Windows 한글 진단 수정을 반영했습니다. Mac과 GitHub Actions의 자산 7개와 Python 도구 3개가 일치합니다. Mac의 IDE와 세 운영체제의 CLI에서 신규 설치와 0.8.0·0.8.1 직접 갱신을 통과했습니다. Mac IDE의 0.8.1 갱신은 첫 시도가 대기 상태에 머물러 같은 프로필에서 재시도했습니다. 세 운영체제의 CLI 빌드 9건 모두 Blink HEX가 같았습니다. 두 보드 예제 회귀 32건은 RC1에서 수행했습니다. [후보 자산·설치 결과](05_릴리스/v0.9.0/README.md) · [설치 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48975990088) · [RC1 회귀](05_릴리스/v0.9.0/RC1.md) · [두 보드의 지원 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 
 **Arduino IDE 기본 디버거**는 macOS의 IDE 2.3.11에서 확인했습니다. 연결한 Nordic DK 두 대 중 한 대를 별칭으로 골라 온보드 J-Link로 Blink 소스 중단점, 한 줄 실행, 변수 확인, 실행 재개를 검증했습니다. IDE에 열린 스케치 사본과 보드에 마지막으로 업로드한 ELF가 다르면, 디버그 버튼을 한 번 더 눌러 선택한 보드의 심볼과 소스를 엽니다. NU54VDK 실물 검증은 보류했습니다. [디버그 사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>) · [IDE 실기 원장](<04_검증 기록/evidence/v090-arduino-native-debug.json>)
 
-**Windows 11에서 공개 RC3의 Arduino IDE 기본 디버거 실기를 통과했습니다.** 업로드에 쓴 원본 Blink에서 86행 중단점(PC `0x0000BE32`), 변수·호출 스택, 한 줄 실행과 재개를 확인했습니다. 사용자가 LED0 재점멸을 확인한 뒤 세션을 종료하고 프로브 잠금을 반환했습니다. 내용이 같아도 다른 경로의 사본에 건 중단점은 적중하지 않았습니다. RC3의 한글 출력 문제를 고친 `47a0b54e`는 개발 소스입니다. 다음 패키지에서 IDE의 한글 표시를 확인합니다. [Windows 설치·갱신](<04_검증 기록/evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
+**Windows 11에서 공개 RC3의 Arduino IDE 기본 디버거 실기를 통과했습니다.** 업로드에 쓴 원본 Blink에서 86행 중단점(PC `0x0000BE32`), 변수·호출 스택, 한 줄 실행과 재개를 확인했습니다. 사용자가 LED0 재점멸을 확인한 뒤 세션을 종료하고 프로브 잠금을 반환했습니다. 내용이 같아도 다른 경로의 사본에 건 중단점은 적중하지 않았습니다. RC3의 한글 출력 문제를 고친 `47a0b54e`는 새 후보에 반영했습니다. [Windows 설치·갱신](<04_검증 기록/evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
 
 **Ozone 선택 기능**은 **Tools → Debugger → Open in Ozone**에서 켭니다. 새 패키지를 설치한 Mac에서 **Blink 시험 보드**를 골랐고, 마지막 업로드 ELF와 자동 생성 프로젝트로 다시 플래싱하지 않고 하드웨어 중단점과 재개를 확인했습니다. LED0 핀 출력을 계측했고 사용자가 실제 점멸을 육안으로 확인했습니다. NU54VDK의 CMSIS-DAP·pyOCD 연결은 호스트 모의 시험을 통과했습니다. Windows 11의 RC2 기본 런처는 `_socket` 오류로 종료됐습니다. 디버거 Python 경로를 임시로 바꿔 Ozone 3.50a에서 Standard Blink 중단점과 재개를 확인했습니다. 사용자가 실행 재개 후 시험 DK의 LED0 점멸을 육안으로 확인했습니다. [Windows 11 실기 원장](<04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>) · [설치·사용 조건](<02_빌드 설계/05_업로드와_디버그.md#ozone에서-열기>) · [Nordic DK의 도입 평가](05_릴리스/v0.9.0/README.md#ozone-프로젝트-수정과-실기-범위)
 
@@ -37,7 +37,7 @@ Nordic nRF54L15 DK에서 검증을 이어가고 NU54VDK 실물 검증은 보류�
 
 **Ubuntu 26.04.1 LTS에서 공개 RC3의 두 디버거 실기를 통과했습니다.** 공개 인덱스에서 신규 설치해 시험 DK(3094)에 Standard Blink를 한 번 업로드했습니다. 기본 디버거는 86행(PC `0x0000BE32`)에서 정지해 변수·호출 스택·Step Over·재개를 확인했습니다. Ozone 3.52a는 같은 ELF로 86행(PC `0x0000BE34`)에 멈춘 뒤 재개했습니다. 사용자가 LED0 재점멸을 확인했고, 두 세션의 프로브 잠금 반환도 확인했습니다. [Ubuntu 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
 
-**macOS 27.2.1에서 공개 RC3의 두 디버거 실기를 통과했습니다.** 연결한 Nordic DK 두 대 중 3094에 Standard Blink를 한 번 업로드했습니다. Arduino IDE 2.3.11에서 원본 86행(PC `0x0000BE32`), `high=true`와 호출 스택을 확인했습니다. Step Over로 `digitalWrite`에 멈춘 뒤 재개했습니다. Ozone 3.52a에서는 같은 ELF로 86행(PC `0x0000BE34`)에 두 번 멈췄습니다. 두 번째 재개 후 사용자가 LED0 재점멸을 확인했습니다. 두 세션 모두 종료 후 프로브 잠금을 반환했습니다. [macOS 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
+**macOS 27.2.1에서 공개 RC3의 두 디버거 실기를 통과했습니다.** 연결한 Nordic DK 두 대 중 3094에 Standard Blink를 한 번 업로드했습니다. Arduino IDE 2.3.11에서 원본 86행(PC `0x0000BE32`), `high=true`와 호출 스택을 확인했습니다. Step Over로 `digitalWrite`에 멈춘 뒤 재개했습니다. Ozone 3.52a에서는 같은 ELF로 86행(PC `0x0000BE34`)에 두 번 멈췄습니다. 두 번째 재개 후 사용자가 LED0 재점멸을 확인했습니다. 두 세션 모두 종료 후 프로브 잠금을 반환했습니다. Ozone 종료 뒤 IDE의 Threads에는 Stop을 눌러도 `RUNNING`이 남아 격리 IDE를 종료했습니다. [macOS 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
 
 ### v0.8.1 업로드 개선 기록
 

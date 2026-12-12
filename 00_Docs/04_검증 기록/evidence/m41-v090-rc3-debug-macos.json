@@ -189,7 +189,13 @@
     "closed_utc": "2026-12-12T12:38:28.595Z",
     "process_and_temp_project_removed": true,
     "probe_lock_reacquired_and_released": true,
-    "probe_lock_checked_utc": "2026-12-12T12:38:56Z"
+    "probe_lock_checked_utc": "2026-12-12T12:38:56Z",
+    "ide_after_ozone_exit": {
+      "threads_label": "(debug_ui=ozone) RUNNING",
+      "label_still_visible_after_stop_click": true,
+      "probe_lock_already_reacquired_and_released": true,
+      "action": "Ozone과 프로브 소유 프로세스가 종료되고 잠금이 반환된 뒤에도 IDE의 Threads 표시가 남아 있었다. Stop을 클릭한 뒤에도 표시가 남아 격리 IDE를 종료했다. 원인은 미확인이다."
+    }
   },
   "probe_lock_check": "설치본 probe_lock에 같은 J-Link 식별자와 timeout_seconds=0을 전달했다. 두 세션 중 각각 E_PROBE_BUSY가 발생했고 각 세션 종료 후에는 즉시 획득하고 반환했다.",
   "scope": "Nordic nRF54L15 DK의 공개 RC3 실기다. NU54VDK 실물은 보류했다. 후속 개발 소스의 검증과 정식 게시는 포함하지 않는다."

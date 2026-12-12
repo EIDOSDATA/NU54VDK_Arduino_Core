@@ -1,0 +1,318 @@
+{
+  "schema_version": 1,
+  "kind": "M41_V090_STAGED_MACOS_BOARDS_MANAGER",
+  "status": "PASS",
+  "candidate_version": "0.9.0",
+  "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "verification_revision": "d3aec53ef27991ec422d3fb9256deb6da958221a",
+  "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+  "canonical_index_sha256": "04d3191c66f5dedd8b27f61796a536e08d93134795397f5d746d631aec36e9c9",
+  "host": {
+    "macos": "27.2.1",
+    "build": "26B131",
+    "arch": "arm64",
+    "arduino_ide": "2.3.11",
+    "arduino_cli": "1.6.0",
+    "arduino_cli_commit": "50a0e80da"
+  },
+  "catalog_delivery": "후보 ZIP과 공개 Python 도구, 두 공개 기준판을 SHA-256 대조 후 루프백 HTTP로 제공했다. CLI는 세 버전, IDE 갱신 시에는 후보 버전만 인덱스에 넣었다. IDE의 초기 0.8.x 설치는 CLI로 준비했다.",
+  "isolation": "각 경로의 HOME, Arduino 데이터, 다운로드, 스케치북과 빌드 디렉터리를 분리했다. 호스트에 준비한 NCS v3.4.2와 선행 도구 상태를 재사용했다.",
+  "cli_catalog_sha256": "501477d8755d7586d115f3f17c0b6bdd6b24bfe4dfff3d090e7a031c27435afe",
+  "ide_catalog_sha256": "e73d70f6fa6055b3051dde22bc43deeba2c1e18630a73c368b9c6efdff5c4ecc",
+  "routes": [
+    {
+      "tool": "cli",
+      "route": "clean",
+      "status": "PASS",
+      "before": {
+        "only_installed_nucode_version": null,
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "after": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+        "only_installed_nucode_version": "0.9.0",
+        "verified_utc": "2026-12-12T12:46:05.372529+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "user_sketch_preserved": true,
+      "action": "core install nucode:zephyr@0.9.0 --run-post-install",
+      "standard_blink": {
+        "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+        "observed_utc": "2026-12-12T12:47:02.649983+00:00",
+        "source_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "artifacts": {
+          "Blink.ino.elf": "912d8d03c4778d0c6d267d66834b7492241eb921bfc854e1738ec686da922226",
+          "Blink.ino.hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+        },
+        "output": [
+          "Sketch uses 81868 bytes (5%) of program storage space. Maximum is 1490944 bytes.",
+          "Global variables use 29443 bytes (11%) of dynamic memory, leaving 232701 bytes for local variables. Maximum is 262144 bytes."
+        ],
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407"
+      }
+    },
+    {
+      "tool": "cli",
+      "route": "upgrade-from-0.8.0",
+      "status": "PASS",
+      "before": {
+        "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+        "version": "0.8.0",
+        "verified_archive_files": 999,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+        "only_installed_nucode_version": "0.8.0",
+        "verified_utc": "2026-12-12T12:47:14.136213+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "after": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+        "only_installed_nucode_version": "0.9.0",
+        "verified_utc": "2026-12-12T12:47:19.144631+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "user_sketch_preserved": true,
+      "previous_platform_removed": true,
+      "action": "core upgrade nucode:zephyr --run-post-install",
+      "standard_blink": {
+        "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+        "observed_utc": "2026-12-12T12:48:16.558946+00:00",
+        "source_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "artifacts": {
+          "Blink.ino.elf": "0c0627742b993f1887ad695e239ba7322dc915707f5d83b2ee3e4e92bc037fa7",
+          "Blink.ino.hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+        },
+        "output": [
+          "Sketch uses 81868 bytes (5%) of program storage space. Maximum is 1490944 bytes.",
+          "Global variables use 29443 bytes (11%) of dynamic memory, leaving 232701 bytes for local variables. Maximum is 262144 bytes."
+        ],
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407"
+      }
+    },
+    {
+      "tool": "cli",
+      "route": "upgrade-from-0.8.1",
+      "status": "PASS",
+      "before": {
+        "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+        "version": "0.8.1",
+        "verified_archive_files": 1003,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+        "only_installed_nucode_version": "0.8.1",
+        "verified_utc": "2026-12-12T12:48:28.281023+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "after": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+        "only_installed_nucode_version": "0.9.0",
+        "verified_utc": "2026-12-12T12:48:33.604882+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "user_sketch_preserved": true,
+      "previous_platform_removed": true,
+      "action": "core upgrade nucode:zephyr --run-post-install",
+      "standard_blink": {
+        "fqbn": "nucode:zephyr:nu54dk:upload_probe=dk_jlink,feature_set=standard,debug_ui=arduino",
+        "observed_utc": "2026-12-12T12:49:30.588081+00:00",
+        "source_sha256": "358f386d7b323808d53fb8262d05c490611d3ce17dcd4a03e42e1d588959ea15",
+        "artifacts": {
+          "Blink.ino.elf": "797b8003828f6f64bcf1d9f6941a0c1f23155495cc1e668a372757da2630a38b",
+          "Blink.ino.hex": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d"
+        },
+        "output": [
+          "Sketch uses 81868 bytes (5%) of program storage space. Maximum is 1490944 bytes.",
+          "Global variables use 29443 bytes (11%) of dynamic memory, leaving 232701 bytes for local variables. Maximum is 262144 bytes."
+        ],
+        "elf_load_sha256": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407"
+      }
+    },
+    {
+      "tool": "ide",
+      "route": "clean",
+      "status": "PASS",
+      "before": {
+        "only_installed_nucode_version": null,
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "after": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+        "only_installed_nucode_version": "0.9.0",
+        "verified_utc": "2026-12-12T12:50:44.583285+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+        "events": [
+          {
+            "time_utc": "2026-12-12T12:50:28.540Z",
+            "event": "Platform installed",
+            "platform": "nucode:zephyr@0.9.0"
+          }
+        ]
+      },
+      "user_sketch_preserved": true,
+      "boards_manager": {
+        "previous_display": null,
+        "offered": "0.9.0",
+        "activated": "INSTALL",
+        "observed_result": "0.9.0 installed"
+      }
+    },
+    {
+      "tool": "ide",
+      "route": "upgrade-from-0.8.0",
+      "status": "PASS",
+      "before": {
+        "source_revision": "6b86f242e8bf54d7641d8fdaee75775c1732502f",
+        "version": "0.8.0",
+        "verified_archive_files": 999,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "e8bfbc7d5ccf2e5aabea3f7905b626a8c8da5580e8e844e8f92cc6f0ea00c3e9",
+        "only_installed_nucode_version": "0.8.0",
+        "verified_utc": "2026-12-12T12:49:45.225011+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "after": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+        "only_installed_nucode_version": "0.9.0",
+        "verified_utc": "2026-12-12T12:51:28.353429+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+        "events": [
+          {
+            "time_utc": "2026-12-12T12:51:15.001Z",
+            "event": "Platform uninstalled",
+            "platform": "nucode:zephyr@0.8.0"
+          },
+          {
+            "time_utc": "2026-12-12T12:51:19.960Z",
+            "event": "Platform installed",
+            "platform": "nucode:zephyr@0.9.0"
+          }
+        ]
+      },
+      "user_sketch_preserved": true,
+      "previous_platform_removed": true,
+      "boards_manager": {
+        "previous_display": "0.8.0 installed",
+        "offered": "0.9.0",
+        "activated": "UPDATE",
+        "observed_result": "0.9.0 installed"
+      }
+    },
+    {
+      "tool": "ide",
+      "route": "upgrade-from-0.8.1",
+      "status": "PASS",
+      "before": {
+        "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+        "version": "0.8.1",
+        "verified_archive_files": 1003,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+        "only_installed_nucode_version": "0.8.1",
+        "verified_utc": "2026-12-12T12:49:57.239906+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+      },
+      "after": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false,
+        "archive_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+        "only_installed_nucode_version": "0.9.0",
+        "verified_utc": "2026-12-12T12:53:42.169389+00:00",
+        "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a",
+        "events": [
+          {
+            "time_utc": "2026-12-12T12:53:21.307Z",
+            "event": "Platform uninstalled",
+            "platform": "nucode:zephyr@0.8.1"
+          },
+          {
+            "time_utc": "2026-12-12T12:53:25.736Z",
+            "event": "Platform installed",
+            "platform": "nucode:zephyr@0.9.0"
+          }
+        ]
+      },
+      "user_sketch_preserved": true,
+      "previous_platform_removed": true,
+      "boards_manager": {
+        "previous_display": "0.8.1 installed",
+        "offered": "0.9.0",
+        "activated": "UPDATE",
+        "observed_result": "0.9.0 installed"
+      },
+      "first_attempt_and_retry": {
+        "initial_display": "Processing NUCODE NU54VDK Zephyr Boards:0.9.0",
+        "first_log_sha256": "91a6d687eb48b1b7d2f85b52e82e1de8c4604277688016ddb170edcb9d48a1de",
+        "first_attempt": "첫 실행에서 기본 라이브러리 설치 출력과 함께 약 1분 동안 Processing이 남았다. IDE에 0.8.1 installed가 표시됐고, 루프백 서버에는 후보 ZIP 요청이 없었다. 원인은 확인하지 못했다.",
+        "rechecked_before_retry": {
+          "source_revision": "7edb1be153c7851c2addb13b4ae36deceb23749c",
+          "version": "0.8.1",
+          "verified_archive_files": 1003,
+          "git_checkout_used_as_installation": false,
+          "archive_sha256": "3675110d5cf5e39242977f1225b331a90e0e3f17a91228a571dcb54e5060faf7",
+          "only_installed_nucode_version": "0.8.1",
+          "verified_utc": "2026-12-12T12:53:03.570177+00:00",
+          "user_sketch_sha256": "e16477fe0db639568e97cec3d11f8bb5bd41d91413582c8fbb2e36df4a5f1c2a"
+        },
+        "retry": "격리 IDE 종료 후 0.8.1 설치본과 스케치를 다시 대조하고 같은 프로필과 인덱스에서 UPDATE를 다시 눌렀다."
+      }
+    }
+  ],
+  "hardware_operations": 0,
+  "public_release_or_tag_created": false,
+  "summary": {
+    "routes_passed": 6,
+    "standard_blink_cli_builds": 3,
+    "standard_blink_hex_sha256": "d1c4bba331d3ead05cfd38741dc3cac6c33c74de5918e279132a0d78a7cf693d",
+    "flash_bytes": 81868,
+    "ram_bytes": 29443,
+    "elf_sha256_identical": false,
+    "elf_load_sha256_same_as_uploaded_rc3": "e66b1c74f33f9751cd3252d36b3dc2c8d9959110ed1c0d99ba5f2cc2eba9e407",
+    "macos_candidate_debug_session": false
+  },
+  "installed_launcher_diagnostics": {
+    "launcher_sha256": "8518268f37c0398a1a6c992ab630634b69965cc4fbae56e5a52c652f82aca3b7",
+    "python": "packages/nucode/tools/nu54-python/3.12.16-20261026.nu54.1/bin/python3.12",
+    "observed_utc": "2026-12-12T12:57:02.429990+00:00",
+    "hardware_operations": 0,
+    "trigger": "--port 0",
+    "expected_exit_code": 2,
+    "windows_ide_visual_check": "NOT_RUN",
+    "checks": {
+      "arduino": {
+        "exit_code": 2,
+        "stderr_utf8": "nu54-builder: error: [NU54:E_DEBUG_SERVER] GDB용 로컬 포트가 올바르지 않습니다.",
+        "stderr_sha256": "a9010ba343f4d2616587014f6038b24a174490c43f6a08e1604479f486f40448",
+        "same_decoded_message_as_windows_source_test": true
+      },
+      "ozone": {
+        "exit_code": 2,
+        "stderr_utf8": "nu54-builder: error: [NU54:E_DEBUG_SERVER] IDE 디버그 포트가 올바르지 않습니다.",
+        "stderr_sha256": "2724dacd1105632abf2610a224a9de278d1fa5303222c199b8d660f97ff56e1a",
+        "same_decoded_message_as_windows_source_test": true
+      }
+    }
+  }
+}

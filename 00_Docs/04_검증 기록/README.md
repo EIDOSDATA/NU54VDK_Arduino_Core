@@ -15,7 +15,9 @@ macOS 27.2.1에서 공개 RC3를 격리 설치하고 Nordic DK(3094)에 한 번 
 0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. Windows 11에서는 RC2 기본 런처의 `_socket` 오류를 재현했다. 디버거 Python 경로를 임시로 바꿔 실제 Ozone 3.50a 연결·Blink 하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 26.04.1 LTS에서는 SDK Python 로딩 오류와 Ozone 3.40i 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a로 같은 업로드 ELF의 하드웨어 중단점과 재개를 확인했고, 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](evidence/m41-v090-ozone-ubuntu-runtime.json) · [Windows 11 실기 원장](evidence/m41-v090-ozone-windows11-runtime.json) [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
 
-Ozone 프로젝트 생성기를 수정한 `bd7805c0`에서 정식 번호 자산 7개를 다시 생성했다. macOS IDE의 신규 설치·두 경로 갱신, macOS·Windows·Ubuntu CLI의 설치와 Blink 빌드 9건을 확인했다. [정식 번호 패키지와 설치](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
+현재 후보 `47a0b54e`로 정식 번호 자산을 재생성했다. Mac의 IDE와 세 운영체제의 CLI에서 신규 설치·직접 갱신을 각각 확인했다. CLI 빌드 9건의 Blink HEX와 ELF 로드 구간 해시가 일치했다. Mac IDE의 0.8.1 갱신은 같은 프로필에서 재시도해 통과했다. [후보 설명](../05_릴리스/v0.9.0/README.md) · [자산 원장](evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-47a0b54e-install-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-47a0b54e-install-windows-linux.json)
+
+이전 후보 `bd7805c0`은 Ozone 프로젝트 생성기 수정 당시의 기록이다. [당시 자산 원장](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/04_검증%20기록/evidence/m41-v090-final-package.json) · [macOS IDE·CLI](evidence/m41-v090-final-macos.json) · [Windows·Ubuntu CLI](evidence/m41-v090-final-windows-linux.json)
 
 **Windows 11 · 로컬 `0.9.0-rc.3` · PASS.** 첫 **Start Debugging**으로 Boards Manager의 `python.exe`가 Ozone 3.50a를 열었다. Standard Blink를 한 번 업로드한 뒤 같은 세션에서 `Blink.ino` 86행의 하드웨어 중단점에 두 번 멈췄다. 두 번 모두 PC는 `0x0000BE32`였다. 두 번째 재개 후 사용자가 LED0 재점멸을 확인했고 Ozone을 종료했다. [Windows 11 수정본 실기 원장](evidence/m41-v090-ozone-launcher-fix-windows11.json)
 

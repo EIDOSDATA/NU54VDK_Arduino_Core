@@ -42,13 +42,13 @@ NU54VDK 회로의 BQ25186과 VBAT_MON은 Nordic DK의 지원 범위에서 제외
 
 ## Tools → Debugger
 
-**공개 RC3 시험 대상은 Nordic nRF54L15 DK다.** NU54VDK 실물 검증은 사용자 요청으로 보류했다. 기존 모의 시험과 실물 결과는 구분한다. [RC3 설치 안내](RC3.md) · [공개 원장](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>)
+**공개 RC3 시험 대상은 Nordic nRF54L15 DK다.** NU54VDK 실물 검증은 사용자 요청으로 보류했다. 정식 번호 후보 `47a0b54e`에서는 [설치·갱신과 Blink 빌드](README.md)를 확인했다. 아래 실기는 각 항목에 명시한 버전에서 수행했다. [RC3 설치 안내](RC3.md) · [공개 원장](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>)
 
 | 디버거와 확인 항목 | Nordic nRF54L15 DK · 온보드 J-Link | NU54VDK · 온보드 CMSIS-DAP |
 | --- | --- | --- |
 | **Arduino IDE (default)** | Windows 11 공개 RC3에서 업로드한 원본 Blink의 86행(PC `0x0000BE32`), 변수·스택·한 줄 실행·재개·LED0 점멸과 프로브 반환을 확인했다. 다른 경로의 사본에 건 중단점은 적중하지 않았다. [Windows 실기](<../../04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) macOS의 IDE 2.3.11, Standard Blink 실기. 연결된 DK 두 대 중 한 대를 골라 86행 `writeBuiltinLed(bool)`의 하드웨어 중단점(PC `0xbe32`), 변수·호출 스택, 한 줄 실행·재개, 종료 후 LED0 전환(중앙값 250.54 ms)과 프로브 반환을 확인했다. | SDK pyOCD 경로와 보드별 ELF 선택은 호스트 모의 시험. NU54VDK 실물 중단점·재개는 미실행이다. |
 | **Open in Ozone** · IDE 실행기 | macOS IDE에서 별칭으로 DK를 골라 선택한 J-Link와 마지막 업로드 ELF를 전달한다. | 보드별 ELF 선택과 로컬 pyOCD GDB 서버 연결 설정은 호스트 모의 시험 통과. |
-| **Ozone 3.52a** · 보드 연결과 하드웨어 중단점 | 수정 후보 `bd7805c0` 설치본의 도입 평가에서 프로젝트 편집·재플래싱 없이 연결했다. `writeBuiltinLed(bool)`의 하드웨어 중단점에서 PC·명령을 ELF와 대조했고, 재개 후 사용자가 LED0 점멸을 육안으로 확인했다. GPIO 출력 전환 간격의 중앙값은 250.515 ms였다. [실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) | 실물 미실행 |
+| **Ozone 3.52a** · 보드 연결과 하드웨어 중단점 | 이전 후보 `bd7805c0` 설치본의 도입 평가에서 프로젝트 편집·재플래싱 없이 연결했다. `writeBuiltinLed(bool)`의 하드웨어 중단점에서 PC·명령을 ELF와 대조했고, 재개 후 사용자가 LED0 점멸을 육안으로 확인했다. GPIO 출력 전환 간격의 중앙값은 250.515 ms였다. [실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-fixed-runtime.json>) | 실물 미실행 |
 
 Windows 11의 공개 RC2에서 기본 런처가 `_socket` 모듈을 읽지 못했다. 디버그 빌드 경로를 Boards Manager의 Python으로 임시 연결한 뒤 Arduino에서 Ozone 3.50a를 열었다. Windows에서 한 번 업로드한 Standard Blink의 하드웨어 중단점(86행, PC `0xBE32`)과 재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. [Windows 11 실기 원장](<../../04_검증 기록/evidence/m41-v090-ozone-windows11-runtime.json>)
 

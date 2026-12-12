@@ -101,7 +101,9 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 ## M41 정식 번호 패키지 검증
 
-이전 정식 번호 후보 `2caf79ba`는 세 호스트의 신규 설치와 공개 0.8.0·0.8.1 직접 갱신을 통과했다. 후속 Ozone 시험에서 생성기를 수정해 `bd7805c0`을 현재 제품 소스로 고정했다. 수정 후보도 macOS IDE와 macOS·Windows·Ubuntu CLI에서 각각 신규 설치·0.8.0 갱신·0.8.1 갱신을 통과했다. 세 호스트의 Blink 빌드 9건에서 HEX가 일치했다. 공개 승인 후 태그·Release 게시, 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 마감한다. [새 후보의 자산·설치·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 원장](<04_검증 기록/evidence/m41-v090-final-package.json>)
+제품 소스를 `47a0b54e`로 갱신했다. Mac의 IDE와 macOS·Windows·Ubuntu CLI에서 신규 설치 및 0.8.0·0.8.1 직접 갱신을 확인했다. Mac IDE의 0.8.1 갱신은 같은 프로필에서 재시도해 통과했다. 세 호스트의 Standard Blink 빌드 9건에서 HEX와 ELF 로드 구간 해시가 일치했다. 이번 후보로 보드에 쓰거나 디버깅하지 않았다. [자산·설치·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 원장](<04_검증 기록/evidence/m41-v090-final-package.json>) · [이전 후보 `bd7805c0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/05_릴리스/v0.9.0)
+
+Windows 11 IDE에서 후보의 한글 오류 표시를 확인하고 macOS에서 Ozone 종료 뒤 IDE의 Threads에 `RUNNING`이 남는 현상을 추적한다. 공개 전 라이선스 검토와 별도 게시 승인이 남았다. 이후 태그·Release 게시, 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 마감한다.
 
 ## M41 Ozone 프로젝트 수정과 재검증
 
@@ -119,7 +121,7 @@ Windows의 `_socket` 오류와 Ubuntu의 `libpython3.12.so.1.0` 로딩 오류는
 
 **M41 · macOS 공개 RC3 실기 완료.** Nordic DK(3094)에 한 번 업로드한 Standard Blink로 Arduino IDE 기본 디버거와 Ozone 3.52a의 86행 중단점·재개와 프로브 반환을 확인했다. 격리 프로필에서 디버그 CLI도 IDE와 같은 설정 파일을 읽도록 연결했다. 두 디버거 모두 임시 Python 설정 없이 실행됐다. Ozone에서 두 번째로 재개한 뒤 사용자가 LED0 점멸을 확인했다. [macOS 공개 RC3 실기](<04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
 
-**M41 · Windows 디버그 콘솔 한글 출력은 개발 소스에서 해결 완료.** RC3의 `gdbserver`가 CLI의 UTF-8 초기화를 건너뛰어 Windows에서 오류와 안내가 CP949로 출력됐다. Arduino IDE와 Ozone의 공통 진입점을 수정했다. 두 경로에서 표준 출력과 오류의 UTF-8 회귀 시험을 통과했다. 공개 RC3에는 이 수정이 없다. 다음 패키지로 IDE의 오류 표시를 재확인한다.
+**M41 · Windows 디버그 콘솔 한글 출력은 개발 소스에서 해결 완료.** RC3의 `gdbserver`가 CLI의 UTF-8 초기화를 건너뛰어 Windows에서 오류와 안내가 CP949로 출력됐다. Arduino IDE와 Ozone의 공통 진입점을 수정했다. 두 경로에서 표준 출력과 오류의 UTF-8 회귀 시험을 통과했다. 공개 RC3 이후 0.9.0 후보에 이 수정을 포함했다. Windows IDE의 표시는 아직 미확인이다.
 
 ## M39부터 정식 공개까지
 
