@@ -103,7 +103,7 @@ macOS IDE·CLI와 Windows·Ubuntu 러너 CLI에서 공개 0.8.0 → 같은 RC1 �
 
 제품 소스를 `47a0b54e`로 갱신했다. Mac의 IDE와 macOS·Windows·Ubuntu CLI에서 신규 설치 및 0.8.0·0.8.1 직접 갱신을 확인했다. Mac IDE의 0.8.1 갱신은 같은 프로필에서 재시도해 통과했다. 세 호스트의 Standard Blink 빌드 9건에서 HEX와 ELF 로드 구간 해시가 일치했다. 이후 Windows 11에서 후보로 디버거 오류 표시를 확인했다. 후보를 보드에 업로드하거나 중단점을 재시험하지 않았다. [자산·설치·재현 명령](05_릴리스/v0.9.0/README.md) · [자산 원장](<04_검증 기록/evidence/m41-v090-final-package.json>) · [이전 후보 `bd7805c0`](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/tree/3fa2141795c9e32c3cff5c3c48bc7cfedb9c1b67/00_Docs/05_릴리스/v0.9.0)
 
-macOS에서 Ozone 종료 뒤 IDE의 Threads에 `RUNNING`이 남는 현상을 추적한다. 공개 전 라이선스 검토와 별도 게시 승인이 남았다. 이후 태그·Release 게시, 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 마감한다.
+공개 전 라이선스 검토와 별도 게시 승인이 남았다. 이후 태그·Release 게시, 공개 해시 대조, stable 인덱스 갱신·설치, main 병합·CI 순으로 마감한다.
 
 ## M41 Ozone 프로젝트 수정과 재검증
 

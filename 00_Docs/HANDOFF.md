@@ -19,7 +19,7 @@ M37의 설치본 장치 실기는 비공개 RC1을 사용해 Nordic DK 한 대�
 
 **공개 시험판은 [0.9.0-rc.3](05_릴리스/v0.9.0/RC3.md)입니다.** 디버거 실행기를 수정한 `6d0881d3`에서 생성했습니다. Windows와 Ubuntu에서 시험한 ZIP과 공개 ZIP의 SHA-256이 같습니다. [공개 자산 7개 확인](<04_검증 기록/evidence/m41-v090-rc3-publication.json>) · [호스트별 디버거 실기와 재현 절차](05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)
 
-실물 시험 대상은 Nordic nRF54L15 DK입니다. NU54VDK 실물 검증은 보류합니다. Windows 11 IDE에서 0.9.0 후보의 한글 안내와 확인 표시(✓)를 검증했습니다. macOS에서는 Ozone 종료 뒤 IDE에 세션 표시가 남는 현상을 추가로 확인해야 합니다. 공개 전 라이선스 검토와 별도 게시 승인이 남았습니다.
+실물 시험 대상은 Nordic nRF54L15 DK입니다. NU54VDK 실물 검증은 보류합니다. Windows 11 IDE에서 0.9.0 후보의 한글 안내와 확인 표시(✓)를 검증했습니다. macOS에서 Ozone 종료 뒤 IDE에 남는 세션 표시는 관찰 기록만 보존합니다. 추가 조사와 재시험은 0.9.0 공개 범위에서 제외했습니다. 공개 전 라이선스 검토와 별도 게시 승인이 남았습니다.
 
 **M41의 정식 번호 후보는 `47a0b54e`입니다.** Boards Manager Python 직접 실행과 Windows 한글 진단 수정을 반영했습니다. Mac과 GitHub Actions의 자산 7개와 Python 도구 3개가 일치합니다. Mac의 IDE와 세 운영체제의 CLI에서 신규 설치와 0.8.0·0.8.1 직접 갱신을 통과했습니다. Mac IDE의 0.8.1 갱신은 첫 시도가 대기 상태에 머물러 같은 프로필에서 재시도했습니다. 세 운영체제의 CLI 빌드 9건 모두 Blink HEX가 같았습니다. 두 보드 예제 회귀 32건은 RC1에서 수행했습니다. [후보 자산·설치 결과](05_릴리스/v0.9.0/README.md) · [설치 CI](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/actions/runs/48975990088) · [RC1 회귀](05_릴리스/v0.9.0/RC1.md) · [두 보드의 지원 범위](05_릴리스/v0.9.0/SUPPORT_MATRIX.md)
 

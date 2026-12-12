@@ -9,7 +9,7 @@ Windows 11의 공개 RC3는 신규 설치와 세 갱신 경로를 통과했다. 
 - **Ubuntu 26.04.1 LTS · PASS.** 공개 인덱스에서 RC3를 신규 설치하고 Standard Blink를 Nordic DK(3094)에 한 번 업로드했다. Arduino IDE 기본 디버거에서 86행 하드웨어 중단점(PC `0x0000BE32`), 변수·호출 스택, Step Over와 재개를 확인했다. 같은 ELF를 Ozone 3.52a에서 열어 86행 중단점(PC `0x0000BE34`)부터 실행을 재개했고 사용자가 LED0 재점멸을 확인했다. 두 디버거는 Boards Manager Python을 설치 위치에서 직접 실행했고, 종료 후 각각 프로브 잠금 반환을 확인했다. [Ubuntu 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-ubuntu.json>)
 - **macOS 27.2.1 arm64 · PASS.** Nordic DK(3094)에 Standard Blink를 한 번 업로드했다. Arduino IDE 2.3.11은 원본 86행에서 `high=true`와 PC `0x0000BE32`를 표시했다. Step Over 후 `digitalWrite`(PC `0x0000F10E`)에서 재개했다. Ozone 3.52a는 같은 ELF의 86행에 두 번 멈췄고 두 번 모두 PC는 `0x0000BE34`였다. 두 번째 Continue 후 사용자가 LED0 재점멸을 확인했다. 두 디버거 모두 Boards Manager Python을 직접 실행했고 종료 후 프로브 잠금을 반환했다. [macOS 공개 RC3 실기](<../../04_검증 기록/evidence/m41-v090-rc3-debug-macos.json>)
 
-macOS에서 Ozone과 프로브 소유 프로세스가 종료되고 잠금을 다시 획득해 반환한 뒤에도 Arduino IDE의 **Threads**에는 `(debug_ui=ozone) RUNNING`이 남았다. **Stop**을 누른 뒤에도 표시가 남아 격리 IDE를 종료했다. 표시가 남는 원인은 확인하지 못했다. 재현 시 Ozone 프로세스와 실제 잠금 상태를 함께 기록한다.
+macOS에서 Ozone과 프로브 소유 프로세스가 종료되고 잠금을 다시 획득해 반환한 뒤에도 Arduino IDE의 **Threads**에는 `(debug_ui=ozone) RUNNING`이 남았다. **Stop**을 누른 뒤에도 표시가 남아 격리 IDE를 종료했다. 표시가 남는 원인은 확인하지 못했다. 이 현상은 관찰 기록만 보존하며 0.9.0 공개를 위한 추가 조사나 재시험은 진행하지 않는다.
 - **NU54VDK 실물 검증은 보류**한다. Arduino 메뉴의 보드 이름은 두 보드가 공유한다. 실제 대상은 시험용 Nordic nRF54L15 DK 한 대다.
 
 ## Windows 11에서 0.9.0 후보의 한글 표시 확인
