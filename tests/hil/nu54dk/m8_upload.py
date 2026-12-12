@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 from pathlib import PurePosixPath
 import re
+import runpy
 import shlex
 import signal
 import shutil
@@ -72,43 +73,6 @@ def probe_selection_summary(
         "probe_selection_mode": "explicit" if explicit else "auto-single",
         "upload_probe": upload_probe,
     }
-
-
-## @brief 복사한 source tree를 상위 저장소와 독립적인 Git snapshot으로 고정합니다.
-def initialize_snapshot_repository(root: Path, label: str) -> None:
-    git = shutil.which("git")
-    if git is None:
-        raise UploadHilFailure("source snapshot 회귀에는 Git이 필요합니다.")
-    (root / ".git").mkdir()
-    commands = (
-        (git, "init", "--quiet"),
-        (git, "add", "--all"),
-        (
-            git,
-            "-c",
-            "user.name=NUCODE HIL",
-            "-c",
-            "user.email=hil@nucode.invalid",
-            "commit",
-            "--quiet",
-            "-m",
-            f"{label} 회귀 snapshot",
-        ),
-    )
-    for command in commands:
-        result = subprocess.run(
-            command,
-            cwd=root,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.STDOUT,
-            encoding="utf-8",
-            errors="replace",
-            check=False,
-        )
-        if result.returncode != 0:
-            raise UploadHilFailure(
-                f"{label} Git snapshot 생성이 실패했습니다: {result.stdout.strip()}"
-            )
 
 
 ## @brief exact checkout의 Git blob byte를 line-ending 변환 없이 SHA-256으로 고정합니다.
@@ -237,30 +201,11 @@ def run(
 
 ## @brief repository를 격리된 Arduino hardware package로 복사합니다.
 def stage_platform(repository: Path, user_root: Path) -> Path:
-    platform = user_root / "hardware" / "nucode" / "zephyr"
-    platform.mkdir(parents=True)
-    for name in ("boards.txt", "platform.txt", "LICENSE"):
-        shutil.copy2(repository / name, platform / name)
-    for name in (
-        "board_package",
-        "cores",
-        "dts",
-        "libraries",
-        "third_party",
-        "tools",
-        "variants",
-        "zephyr",
-    ):
-        shutil.copytree(
-            repository / name,
-            platform / name,
-            ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
-        )
-    initialize_snapshot_repository(
-        platform / "board_package" / "NU54DK_Zephyr_DTS", "NU54DK board"
-    )
-    initialize_snapshot_repository(platform, "NU54DK Arduino Core")
-    return platform
+    smoke = runpy.run_path(str(repository / "tests/arduino-cli/run_smoke.py"))
+    try:
+        return smoke["stage_platform"](repository, user_root)
+    except smoke["SmokeFailure"] as error:
+        raise UploadHilFailure(str(error)) from error
 
 
 ## @brief 파일 SHA-256을 계산합니다.

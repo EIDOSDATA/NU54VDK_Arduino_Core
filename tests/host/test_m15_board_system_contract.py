@@ -22,6 +22,16 @@ STANDARD_PROFILE = (
 class M15BoardSystemContractTests(unittest.TestCase):
     """! @brief API 누락, 자동 전원 동작과 위험한 PMIC raw 접근을 차단합니다. """
 
+    def test_board_info_uses_the_sdk_generated_version_after_discovery(self) -> None:
+        """! @brief 라이브러리 탐색을 마친 뒤 생성된 NCS 버전을 표시하는지 검사합니다. """
+        source = SOURCE.read_text(encoding="utf-8")
+        self.assertLess(source.index('#include "NUCODE_NU54DK.h"'),
+                        source.index("#if !defined(ARDUINO_LIBRARY_DISCOVERY_PHASE)"))
+        self.assertLess(source.index("#if !defined(ARDUINO_LIBRARY_DISCOVERY_PHASE)"),
+                        source.index("#include <ncs_version.h>"))
+        self.assertRegex(source, r"BoardSystem::ncsVersion\(\) const noexcept\s*\{\s*return NCS_VERSION_STRING;")
+        self.assertTrue(source.rstrip().endswith("#endif"))
+
     def test_public_surface_contains_board_system_contract(self) -> None:
         """! @brief M15 승인 API와 안정 오류 타입이 단일 전역 객체에 노출되는지 검사합니다. """
 

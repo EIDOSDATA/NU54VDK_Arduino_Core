@@ -460,7 +460,9 @@ def run_gate(cli: Path, lock_path: Path, evidence_path: Path, log_path: Path) ->
         exact_source = temporary / "exact-source"
         materialize_exact_snapshot(exact_source, identity)
         user_root = temporary / "user"
-        smoke.stage_platform(exact_source, user_root)
+        smoke.stage_platform(
+            exact_source, user_root, board_repository=REPOSITORY / "board_package/NU54DK_Zephyr_DTS"
+        )
         config = temporary / "arduino-cli.yaml"
         smoke.write_cli_config(config, user_root, temporary / "data", temporary / "downloads")
         libraries_root = temporary / "external-libraries"

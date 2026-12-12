@@ -274,13 +274,15 @@ def initialize_snapshot_repository(root: Path, label: str) -> None:
 
 
 ## @brief source repository를 임시 Arduino hardware 개발 checkout으로 복사합니다.
-def stage_platform(repository: Path, user_root: Path) -> Path:
+def stage_platform(
+    repository: Path, user_root: Path, *, board_repository: Path | None = None
+) -> Path:
     platform = user_root / "hardware" / "nucode" / "zephyr"
     platform.mkdir(parents=True)
     for name in (".gitattributes", "boards.txt", "platform.txt", "post_install.bat", "LICENSE"):
         shutil.copy2(repository / name, platform / name)
     for name in (
-        "board_package",
+        "packaging",
         "cores",
         "dts",
         "libraries",
@@ -294,9 +296,21 @@ def stage_platform(repository: Path, user_root: Path) -> Path:
             platform / name,
             ignore=shutil.ignore_patterns(".git", "__pycache__", "*.pyc"),
         )
-    initialize_snapshot_repository(
-        platform / "board_package" / "NU54DK_Zephyr_DTS", "NU54DK board"
-    )
+    ## @brief 보드의 커밋을 그대로 가져와 부모 저장소의 gitlink와 SDK 고정값을 대조할 수 있게 합니다.
+    board = Path("board_package/NU54DK_Zephyr_DTS")
+    source = board_repository or repository / board
+    target = platform / board
+    if not (source / ".git").exists():
+        raise SmokeFailure(f"보드 Git 저장소가 없습니다: {source}")
+    if run(("git", "-C", source, "status", "--porcelain"))[1].strip():
+        raise SmokeFailure(f"보드 저장소에 커밋되지 않은 변경이 있습니다: {source}")
+    revision = json.loads((platform / "tools/ci/ncs-3.4.2.lock.json").read_text(encoding="utf-8"))["board"]["revision"]
+    if run(("git", "-C", source, "rev-parse", "HEAD"))[1].strip() != revision:
+        raise SmokeFailure("보드 커밋이 NCS 3.4.2 고정 파일과 다릅니다.")
+    target.mkdir(parents=True)
+    run(("git", "-C", target, "init", "--quiet"))
+    run(("git", "-C", target, "fetch", "--quiet", "--no-tags", "--depth=1", source.resolve(), revision))
+    run(("git", "-C", target, "checkout", "--quiet", "--detach", revision))
     initialize_snapshot_repository(platform, "NU54DK Arduino Core")
     return platform
 

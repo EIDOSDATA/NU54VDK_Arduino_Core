@@ -6,6 +6,9 @@
  */
 
 #include "NUCODE_NU54DK.h"
+
+#if !defined(ARDUINO_LIBRARY_DISCOVERY_PHASE)
+
 #include "internal/CoreIdentity.h"
 
 #include <ctype.h>
@@ -1045,3 +1048,5 @@ namespace
 }
 
 nucode::nu54dk::BoardSystem &NU54DK = board_system_instance;
+
+#endif

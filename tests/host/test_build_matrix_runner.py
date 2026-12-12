@@ -43,6 +43,18 @@ class BuildMatrixRunnerTests(unittest.TestCase):
     """! @brief 릴리스 기능군 범위·명령·진단 경계를 검증합니다. """
 
     ## @brief Zephyr 210개 시나리오가 중복·누락 없이 제품군별로 분리됩니다.
+    @unittest.skipUnless((REPOSITORY / "board_package/NU54DK_Zephyr_DTS/.git").exists(),
+                         "보드 서브모듈을 포함한 개발 체크아웃에서만 실행합니다.")
+    def test_staged_platform_retains_board_gitlink_and_sdk_contract(self) -> None:
+        """! @brief 임시 개발 저장소도 패키지 정의와 실제 보드 커밋으로 SDK 검사를 통과해야 합니다. """
+        with tempfile.TemporaryDirectory(prefix="nu54-stage-") as folder:
+            platform = ARDUINO.stage_platform(REPOSITORY, Path(folder))
+            result = subprocess.run(
+                (sys.executable, "-B", platform / "tools/ci/verify_ci_lock.py"),
+                capture_output=True, text=True, encoding="utf-8", errors="replace", check=False,
+            )
+            self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_zephyr_groups_partition_every_suite_once(self) -> None:
         self.assertEqual(
             {name: len(suites) for name, suites in ZEPHYR.SUITE_GROUPS.items()},
