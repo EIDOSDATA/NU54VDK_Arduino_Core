@@ -2,6 +2,8 @@
 
 공개 [0.9.0-rc.3](RC3.md)의 제품 소스는 `6d0881d3809efe6fbed01ab24db834fa4f1ab695`다. Windows와 Ubuntu 실기에 사용한 로컬 ZIP과 공개 ZIP의 SHA-256은 `0509c623823bb1d77e5dd3b090fe73ecd42c513704f30a53584f44612628d79e`로 같다. [패키지 원장](<../../04_검증 기록/evidence/m41-v090-rc3-package.json>) · [공개 자산 확인](<../../04_검증 기록/evidence/m41-v090-rc3-publication.json>)
 
+Windows 11의 공개 RC3는 신규 설치와 세 갱신 경로를 통과했다. 기본 디버거는 **마지막 업로드에 사용한 스케치 원본**에서 중단점을 확인했다. 내용이 같은 다른 폴더의 사본에 설정한 중단점은 적중하지 않았다. `gdb-server`의 한글 출력 수정은 `47a0b54e`부터 적용되며 공개 RC3에는 없다. [Windows 설치·갱신](<../../04_검증 기록/evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<../../04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<../../04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
+
 ## Ubuntu와 Mac에서 이어서 확인할 항목
 
 - **Ubuntu**에서는 동일 ZIP으로 Ozone 3.52a의 정지와 재개까지 확인했다. 공개 URL 설치, 재개 후 LED0 육안 확인, Arduino IDE 기본 디버거 실기를 이어간다.

@@ -4,6 +4,8 @@
 
 수정 소스 `6d0881d3`에서 만든 `0.9.0-rc.3`을 공개했다. GitHub Actions에서 재생성한 배포 자산 7개를 게시한 뒤 공개 URL에서 파일을 내려받아 해시와 크기를 검증했다. [RC3 패키지](evidence/m41-v090-rc3-package.json) · [공개 검증](evidence/m41-v090-rc3-publication.json) · [설치 안내](../05_릴리스/v0.9.0/RC3.md)
 
+Windows 11에서 공개 RC3 신규 설치와 0.8.0·0.8.1·RC2 갱신을 확인했다. 네 경로의 Standard Blink HEX가 같았다. 기본 환경을 갱신한 뒤 업로드 원본의 86행 중단점, 변수, 호출 스택, 한 줄 실행, 재개와 LED0 재점멸을 확인했다. RC3의 한글 출력 오류는 이후 개발 소스 `47a0b54e`에서 수정했다. [Windows 설치·갱신](<evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<evidence/m41-v090-debug-console-utf8-windows11.json>)
+
 ## v0.9.0 M41 정식 번호 패키지
 
 0.9.0-rc.2를 공개 RC 인덱스로 macOS Arduino CLI에 신규 설치했다. Windows 11에서는 RC2 기본 런처의 `_socket` 오류를 재현했다. 디버거 Python 경로를 임시로 바꿔 실제 Ozone 3.50a 연결·Blink 하드웨어 중단점·재개를 확인했다. 사용자가 재개 후 LED0 점멸을 육안으로 확인했다. Ubuntu 26.04.1 LTS에서는 SDK Python 로딩 오류와 Ozone 3.40i 대상 연결 실패를 기록했다. 임시 Python 실행기와 Ozone 3.52a로 같은 업로드 ELF의 하드웨어 중단점과 재개를 확인했고, 사용자가 LED0 점멸을 육안으로 확인했다. [Ubuntu 실기 원장](evidence/m41-v090-ozone-ubuntu-runtime.json) · [Windows 11 실기 원장](evidence/m41-v090-ozone-windows11-runtime.json) [공개 RC2 설치 원장](evidence/m41-v090-rc2-public-install-macos.json) · [새 PC에서 실기 시작](../05_릴리스/v0.9.0/OZONE_HOST_HANDOFF.md)

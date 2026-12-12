@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "scope": "Windows 11 · gdbserver 표준 출력과 오류 바이트 · 하드웨어 접근 없음",
+  "public_source": "6d0881d3809efe6fbed01ab24db834fa4f1ab695",
+  "fixed_source": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+  "python_sha256": "246221b571e7a692a8b26818b628cac4c163e836de9897812eaebc2a8e1efa90",
+  "trigger": "공개 RC3에서 Arduino IDE의 gdb-server 창에 한글이 깨지고 확인 표시가 이스케이프 문자열로 나타났다.",
+  "cause": "run_path가 빌더를 기본 이름으로 불러와 __main__의 UTF-8 초기화를 건너뛰었다.",
+  "method": "같은 Boards Manager Python에서 각 실행기에 --port 0을 전달해 장치 연결 전에 한국어 오류를 유도했다. Python 인코딩 환경 변수는 지정하지 않았다. 종료 코드 2는 잘못된 포트에 대한 정상 거부다.",
+  "comparison": {
+    "public_rc3": {
+      "sha256": "5cd7b970250d2a8523c0034ce4e1b83415dbe32e7cab1a2bb33018d1b12287f1",
+      "checks": {
+        "arduino": {
+          "encoding": "cp949",
+          "exit_code": 2,
+          "stderr_sha256": "dd8ee906512bb835ed4cea80a9e89f45e1aef4ce0361376d81c8262eb86b65fa",
+          "decoded": "nu54-builder: error: [NU54:E_DEBUG_SERVER] GDB용 로컬 포트가 올바르지 않습니다."
+        },
+        "ozone": {
+          "encoding": "cp949",
+          "exit_code": 2,
+          "stderr_sha256": "5ee9fc9697cd7913006966fd166549f269e7888556699a0885dd08a187072715",
+          "decoded": "nu54-builder: error: [NU54:E_DEBUG_SERVER] IDE 디버그 포트가 올바르지 않습니다."
+        }
+      }
+    },
+    "development": {
+      "sha256": "8518268f37c0398a1a6c992ab630634b69965cc4fbae56e5a52c652f82aca3b7",
+      "checks": {
+        "arduino": {
+          "encoding": "utf-8",
+          "exit_code": 2,
+          "stderr_sha256": "fd41c7deef3440c910e62311c12aa23974e93c2bd4e90f2516549df141448c68",
+          "decoded": "nu54-builder: error: [NU54:E_DEBUG_SERVER] GDB용 로컬 포트가 올바르지 않습니다."
+        },
+        "ozone": {
+          "encoding": "utf-8",
+          "exit_code": 2,
+          "stderr_sha256": "f9d4949a00d5af380bd268f537a6e0c41453e7346228ff716af01c26fb530a78",
+          "decoded": "nu54-builder: error: [NU54:E_DEBUG_SERVER] IDE 디버그 포트가 올바르지 않습니다."
+        }
+      }
+    }
+  },
+  "regression": {
+    "test": "ArduinoDebugTests.test_debug_launcher_uses_utf8_for_both_ide_pipes",
+    "before": "Arduino와 Ozone 모두 CP949 강제 환경에서 실패했다.",
+    "after": "두 경로 모두 한국어 오류와 확인(✓, Verify) 출력의 UTF-8 바이트를 확인했다.",
+    "modules": [
+      "test_arduino_debug",
+      "test_debug_server",
+      "test_native_debug_paths",
+      "test_ozone_handoff",
+      "test_ozone_project",
+      "test_ozone_session",
+      "test_host_native_package",
+      "test_r06_builder_modules"
+    ],
+    "passed": 48,
+    "skipped": 1,
+    "skipped_test": "test_posix_post_install_preserves_literal_argv_and_child_exit",
+    "failed": 0
+  },
+  "fixed_package_ide_visual": "NOT_RUN",
+  "public_rc3_unchanged": true
+}

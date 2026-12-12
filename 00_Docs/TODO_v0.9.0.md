@@ -85,6 +85,8 @@ NCS 3.4.2에서 Arduino의 `OpenThread` FTD와 MTD Feature set을 추가했다. 
 
 ## Arduino IDE 기본 디버거
 
+Windows 11에서 공개 RC3의 신규 설치와 0.8.0·0.8.1·RC2 직접 갱신을 확인했다. 네 경로의 Blink HEX가 동일했다. 기본 환경을 RC3로 갱신해 시험 DK에서 마지막 업로드 원본의 중단점과 한 줄 실행·재개·LED0 점멸을 확인했다. 다른 경로의 스케치 사본은 심볼 교체 후 연결됐지만 사본의 중단점에는 멈추지 않았다. [Windows 설치·갱신](<04_검증 기록/evidence/m41-v090-rc3-public-install-windows11.json>) · [IDE 실기](<04_검증 기록/evidence/m41-v090-rc3-arduino-debug-windows11.json>) · [한글 출력 수정 검증](<04_검증 기록/evidence/m41-v090-debug-console-utf8-windows11.json>)
+
 macOS의 Arduino IDE 2.3.11에서 Nordic DK 두 대 중 한 대를 골라 Standard Blink를 디버깅했다. 86행 중단점에서 변수와 호출 스택을 확인했고, 한 줄 실행·재개·연결 종료 후 LED0 전환과 프로브 반환을 확인했다. 보드에 올린 ELF가 IDE에 열린 스케치 사본과 다른 경우에도 해당 보드의 소스와 줄을 다시 열었다. [실기 원장](<04_검증 기록/evidence/v090-arduino-native-debug.json>)
 
 NU54VDK의 CMSIS-DAP 연결은 호스트 모의 시험을 통과했다. M41 지원표에는 NU54VDK 실물과 Windows·Ubuntu IDE에서의 디버그 검증 여부를 따로 표시한다. [사용 방법](<02_빌드 설계/05_업로드와_디버그.md#arduino-ide-2에서-스케치-디버깅>)
