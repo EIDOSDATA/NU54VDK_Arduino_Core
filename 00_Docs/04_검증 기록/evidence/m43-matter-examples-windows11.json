@@ -1,0 +1,1301 @@
+{
+  "schema_version": 1,
+  "stage": "M43-W03/W04/W05",
+  "date": "2026-12-14",
+  "branch": "Dev-0.10.0",
+  "base_commit": "3e210063c736d047d8875c415d695bd6af85eba0",
+  "release_eligible": false,
+  "result": "PASS_WINDOWS_INSTALLED_CLI_BUILD_ONLY",
+  "host": {
+    "os": "Windows 11 Pro x64",
+    "cli": "1.6.0 (50a0e80da)",
+    "sdk_python": "3.12.4",
+    "host_python": "3.12.10",
+    "host_compiler": "MSYS2 UCRT64 GCC 16.2.0"
+  },
+  "source": {
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+    "ncs": "v3.4.2",
+    "toolchain": "5f5ef0cea0",
+    "nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "sdk_local_modifications": {
+      "tracked_status_counts": {
+        "sdk-nrf": 63,
+        "zephyr": 1158,
+        "sdk-connectedhomeip": 842,
+        "mcuboot": 33,
+        "openthread": 652
+      },
+      "clean_ci_reproduction": "NOT_RUN"
+    },
+    "sdk_inputs": {
+      "boot": "sha256:bf306f59370fb27214911b87fee0866dbd69f6b74195e804bbfba52bd280fc2c",
+      "common": "sha256:b7c60fbe1d87c8d26282d74704c38644638f43de869a312c5c3ecbd6c713c1c7",
+      "generators": "sha256:c2fe5ca436c452080abb5053762a63f5b886b9e8b3a3468bf5dd7ca09fa9c7cc",
+      "revisions": {
+        "matter": "1206d45da3271670e676f2371670a30154d4429e",
+        "mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde"
+      },
+      "template": "sha256:966c3fa50f24fd260df3fd1f47d5c2316b5ff62c4a686a8a981c1fcf26e5386e"
+    },
+    "ci_for_317cf0e7_and_78e40be2": {
+      "push_workflows": 0,
+      "combined_statuses": 0
+    }
+  },
+  "local_candidate_policy": "Private index only. Two independent builds compared for each ZIP, index and accompanying files. Existing NCS verified read-only. No automatic SDK installation.",
+  "development_pilots": {
+    "template": {
+      "cli_flash": 570736,
+      "signed_bytes": 570952,
+      "cli_ram": 221536,
+      "ram_free": 40608
+    },
+    "light_bulb": {
+      "cli_flash": 599196,
+      "signed_bytes": 599416,
+      "cli_ram": 226613,
+      "ram_free": 35531
+    },
+    "failure": "duplicate_model was accepted in the initial inspection. After requiring the exact model macro set and checking PWM default pin, all 40 negative cases rejected."
+  },
+  "rc2": {
+    "version": "0.10.0-rc.2",
+    "commit": "317cf0e71e99df8c769e0bedb3ba66ff33512f9c",
+    "reproduced": true,
+    "sha256": {
+      "nucode-nu54dk-zephyr-0.10.0-rc.2.CHECKSUMS.sha256": "592eab919e126b507ab220fb288a7a6d4d21e1b681e2ba707a14dffd9fc28934",
+      "nucode-nu54dk-zephyr-0.10.0-rc.2.license-inventory.json": "d2586e4d01caaaad106e2510ab98248ece478badf34bc04d46c8efbf9879ffa1",
+      "nucode-nu54dk-zephyr-0.10.0-rc.2.release-manifest.json": "35f3a9d6aef9499f0c7b2d0f4df9de4d9bbf2f382f7a374319f65402b471c33c",
+      "nucode-nu54dk-zephyr-0.10.0-rc.2.spdx.json": "895eebad92adb6827c7bc226494532ef588a044fcfe78e6456ed12824f5cf403",
+      "nucode-nu54dk-zephyr-0.10.0-rc.2.THIRD_PARTY_NOTICES.md": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+      "nucode-nu54dk-zephyr-0.10.0-rc.2.zip": "e58c7e57c8c91ae2d7fec9d30fb6b2273833e5c49dcbafd52c11748c8febd090",
+      "package_nucode_nu54dk_rc_index.json": "1101c9a47277120e88203ce7577f387e6715bf8b95198c0fe7518d87111ab4c6"
+    },
+    "archive": "nucode-nu54dk-zephyr-0.10.0-rc.2.zip",
+    "index": "package_nucode_nu54dk_rc_index.json",
+    "ncs": "v3.4.2",
+    "toolchains": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "board": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "fresh": {
+      "action": "fresh",
+      "cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:44Z",
+      "post_install": "SKIPPED_VERIFY_ONLY",
+      "new": {
+        "source_revision": "317cf0e71e99df8c769e0bedb3ba66ff33512f9c",
+        "version": "0.10.0-rc.2",
+        "verified_archive_files": 1060,
+        "git_checkout_used_as_installation": false
+      },
+      "verify": "ready",
+      "time": "2026-12-13T14:32:01.307570+00:00"
+    },
+    "upgrade": {
+      "action": "upgrade",
+      "cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:44Z",
+      "post_install": "SKIPPED_VERIFY_ONLY",
+      "old": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "preserved_sketch": true,
+      "new": {
+        "source_revision": "317cf0e71e99df8c769e0bedb3ba66ff33512f9c",
+        "version": "0.10.0-rc.2",
+        "verified_archive_files": 1060,
+        "git_checkout_used_as_installation": false
+      },
+      "verify": "ready",
+      "time": "2026-12-13T14:32:30.757362+00:00"
+    },
+    "cli_discovered": {
+      "libraries": 26,
+      "examples": 215
+    },
+    "successful_builds": [
+      {
+        "sketch": "MatterTemplate.ino",
+        "model": "template",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 570736,
+          "signed_bytes": 570952,
+          "signed_free_aligned": 108976,
+          "cli_ram": 221572,
+          "ram_free": 40572,
+          "mcuboot": 33280
+        },
+        "negative_tests": 38,
+        "cache_key": "cbd775618ca9bbd46d750b194d9ef79b0686f9a3bae363a724e1c52f1aca9b44",
+        "sketch_sha256": "8a2583724fde3f3a5ae3e595a909fccb101417fc08aa2a01a01a205ffbef4848",
+        "model_sha256": "sha256:35092bd615943cc1fb53949899c87534fc64df735a7e36b47f69a84f70dd3146",
+        "written_range_if_eligible": [
+          53248,
+          624200
+        ],
+        "signed_app_sha256": "376e62ae6fb62cbc5f6a31f6e3c1dc3641fedab00b8d163e12864ac7cefd7123",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "1d7481cdde3760693a3e35845af7287633afcef47abd321172b8f38313336e99",
+          "map": "51f112392f3d9246bbf8eda4bd3c2aa93928c61affb750dd8fc09570afbca5ed",
+          "hex": "376e62ae6fb62cbc5f6a31f6e3c1dc3641fedab00b8d163e12864ac7cefd7123",
+          "bin": "beb35c18a2033d99a1687513bc0eef715cae930570d28a69ef9add4e4c0c5256"
+        },
+        "hardware": "NOT_RUN"
+      },
+      {
+        "sketch": "MatterLightBulb.ino",
+        "model": "light_bulb",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 599196,
+          "signed_bytes": 599416,
+          "signed_free_aligned": 80512,
+          "cli_ram": 226613,
+          "ram_free": 35531,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "770c6cf1d6aa1e5fd30e1376c00fc91772e643fbf33a1edbc1fb487af820d940",
+        "sketch_sha256": "4a77300f6d15e55d0e7c58cf12d05cecdb14ebfd09adaab9858d69503702b3c5",
+        "model_sha256": "sha256:0745e7e54fa11eb56de6497e5f1836125398cb5e634f893fe20d3eac666d4a1c",
+        "written_range_if_eligible": [
+          53248,
+          652664
+        ],
+        "signed_app_sha256": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "eeaf01e2b3492edc7befd179de3163ffccac073e23461379fa5461e57661d67e",
+          "map": "31a21b00df6371c8fddd918a2e4f0c82bcd73e7cd467cdc0e160110f896f0273",
+          "hex": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+          "bin": "6b758ab53abbd9e2ddd03ec1b06b9d2971fe2f6cc86b5a3161970bf56ab90649"
+        },
+        "hardware": "NOT_RUN"
+      },
+      {
+        "sketch": "MatterLightSwitch.ino",
+        "model": "light_switch",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 603960,
+          "signed_bytes": 604180,
+          "signed_free_aligned": 75744,
+          "cli_ram": 227196,
+          "ram_free": 34948,
+          "mcuboot": 33280
+        },
+        "negative_tests": 38,
+        "cache_key": "efd47dd75e800b191e6e006a7de53c8f431cf2bdc53aa17f5684061cd0e70ab6",
+        "sketch_sha256": "b5de2a5e6894e37875fbd5e365b2fcc292a2fdff9fc74c9961948c226fdd8be6",
+        "model_sha256": "sha256:693c82f94b0ac484b637f03841c472e731f1d5ae5e95b454bcf97e3a914b45b6",
+        "written_range_if_eligible": [
+          53248,
+          657428
+        ],
+        "signed_app_sha256": "224f9bf77cfc88f0d0c9782451354db7f03bb5f7e68ccfcd69b478a1b1396331",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "8fb15f4d582d0adcd12726539a2c418e792e31711945c62c63a8535aa37da0e0",
+          "map": "acd5dde71b3e0f8bf1e140a5ca9b9a34811754361995f1d6294f19de18c4035a",
+          "hex": "224f9bf77cfc88f0d0c9782451354db7f03bb5f7e68ccfcd69b478a1b1396331",
+          "bin": "121813327d8ad7a2f836b1b769c3772c54b0a4ab15ab775fa2f8dc16fb1ab8f6"
+        },
+        "hardware": "NOT_RUN"
+      },
+      {
+        "sketch": "MatterClosure.ino",
+        "model": "closure",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 592948,
+          "signed_bytes": 593168,
+          "signed_free_aligned": 86768,
+          "cli_ram": 226499,
+          "ram_free": 35645,
+          "mcuboot": 33280
+        },
+        "negative_tests": 38,
+        "cache_key": "fcb0f5a17ef04d677f4e17d9c541c277b5b23b6ee23e12be20f7d3da2896b8e0",
+        "sketch_sha256": "06cc117b0c6ca41bf0d6429c30140c06ff29fdbc4e0269afbedb41646c7a0315",
+        "model_sha256": "sha256:f4dda6d331194061e9925b0f29600b0a845951d2f7acbddeac0d7b81b2f95fae",
+        "written_range_if_eligible": [
+          53248,
+          646416
+        ],
+        "signed_app_sha256": "fd96909949719a46fcd7213e62d53afa14a71cfacb61493ad69ab096fbae56bc",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "f53b486466d421b55a4e62a771ab06abd0b6a41515a24c61f60794d32c34ba12",
+          "map": "9cc3344c3122aefaaf9b42c8ca3ff0760c30a92f1e950182067d8a30fd0f1f75",
+          "hex": "fd96909949719a46fcd7213e62d53afa14a71cfacb61493ad69ab096fbae56bc",
+          "bin": "96caa76739da7bceba07ee9964822284a90a7566e54ac1db42e7263a54ed9780"
+        },
+        "hardware": "NOT_RUN"
+      },
+      {
+        "sketch": "MatterThermostat.ino",
+        "model": "thermostat",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 600172,
+          "signed_bytes": 600400,
+          "signed_free_aligned": 79536,
+          "cli_ram": 227132,
+          "ram_free": 35012,
+          "mcuboot": 33280
+        },
+        "negative_tests": 38,
+        "cache_key": "98529bf7e41799c3cb13a25eef703c25a712bab0330442e0b55497a09d4c52ca",
+        "sketch_sha256": "3ca5bd7e6d6f236d23c6d159d1278dd23d9006bd7d3da03fca074a128e8b3b8a",
+        "model_sha256": "sha256:8a30a09395f759618b8cde746788036b3f609696b79219f41a8b846a6ee9108b",
+        "written_range_if_eligible": [
+          53248,
+          653648
+        ],
+        "signed_app_sha256": "3f6c971422dcd7b2702e43e2ca6ae0e8a2319209afddcbe7957b6b1b197dacad",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "3f294df5d7a8921c9a6a84dbfec7f0fdc1495fb5b3e985c1123672e9609c1d1e",
+          "map": "592ffd44bcddfac1b9c69f0bc274f11d071132e9cdb714b127f6fb48fb7d1f6a",
+          "hex": "3f6c971422dcd7b2702e43e2ca6ae0e8a2319209afddcbe7957b6b1b197dacad",
+          "bin": "604ae4c2abf68129ef370e2425cff31a13a7f47833e4422c888f27652cbe3c0e"
+        },
+        "hardware": "NOT_RUN"
+      },
+      {
+        "sketch": "MatterWindowCovering.ino",
+        "model": "window_covering",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 589368,
+          "signed_bytes": 589592,
+          "signed_free_aligned": 90336,
+          "cli_ram": 226456,
+          "ram_free": 35688,
+          "mcuboot": 33280
+        },
+        "negative_tests": 38,
+        "cache_key": "73690e57f43dabab1f069d6d2395db4b987f58caad0e38a6ac25290f02e04da7",
+        "sketch_sha256": "f20ba287b3ffaa8acafbe2469edc4bca9227eb0b6e8f7558a9dea3f9c2a31b54",
+        "model_sha256": "sha256:b68febfa2c8df309d8a4495e59bff5f69b3432c97fce94236242ffd5ee58da1f",
+        "written_range_if_eligible": [
+          53248,
+          642840
+        ],
+        "signed_app_sha256": "fb6c888792a954015079cfa598811f28731741bc52cbea6530f4950cc3ee980f",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "0c50ac9092865e4de6f7740910ec23157d5aba12559d59d615ea9d6c5f7ce34c",
+          "map": "8ef574aa95696e0208e35792fbe0377d642b037da3b90daeddac189cf05f134e",
+          "hex": "fb6c888792a954015079cfa598811f28731741bc52cbea6530f4950cc3ee980f",
+          "bin": "63b6b61f7713eb2f0bfbaa2fd0819fa90b8b464c1e400b449d4f5831c6497c7b"
+        },
+        "hardware": "NOT_RUN"
+      }
+    ],
+    "failed_builds": [
+      {
+        "model": "manufacturer_specific",
+        "phase": "GN archive",
+        "reason": "GNU ar reported a missing libClusterObjects.cluster-objects.cpp.o at 275 UTF-16 units. File existed (14382560 bytes)."
+      },
+      {
+        "model": "smoke_co_alarm",
+        "phase": "zephyr_pre0 link",
+        "reason": "Undefined ICD RegisterClient and UnregisterClient callbacks."
+      },
+      {
+        "model": "temperature_sensor",
+        "phase": "zephyr_pre0 link",
+        "reason": "Undefined ICD RegisterClient and UnregisterClient callbacks."
+      }
+    ],
+    "not_run": [
+      "contact_sensor"
+    ],
+    "install_first_check": "E_HOST_JSON. An isolated, empty prerequisite state directory did not contain ready.json. Removed the test process override and verified the existing SDK state with the installed runtime."
+  },
+  "rc3": {
+    "version": "0.10.0-rc.3",
+    "commit": "78e40be2acc114574a70e264e4880f1e359833cb",
+    "reproduced": true,
+    "sha256": {
+      "nucode-nu54dk-zephyr-0.10.0-rc.3.CHECKSUMS.sha256": "2bbe2322c70a9bc5e00da7904c19013943d5bd390808b8039743be99e68d2229",
+      "nucode-nu54dk-zephyr-0.10.0-rc.3.license-inventory.json": "5d6f4695b53c8294c792a66b533ceee988d052ae091e243e9ed1dbf9442c86dc",
+      "nucode-nu54dk-zephyr-0.10.0-rc.3.release-manifest.json": "cfed41fb793fb62232ed63e2f8f61bba977013ad439857e547e0b11ecb3b79f6",
+      "nucode-nu54dk-zephyr-0.10.0-rc.3.spdx.json": "1db462cd3518760f71cf32bc9473519205a51294f177cccb85c0f94781f5d368",
+      "nucode-nu54dk-zephyr-0.10.0-rc.3.THIRD_PARTY_NOTICES.md": "b60bdd0795d18af4610ca4cf8eb597ad678bb06a1e6dfa42b41e30e256c74f40",
+      "nucode-nu54dk-zephyr-0.10.0-rc.3.zip": "88e5693e7fe13eb4b1e25502da810417966753f2f9a2ae22b9ec5e69788272bb",
+      "package_nucode_nu54dk_rc_index.json": "8b0fa736466855691118d9c7e79e262f03096b54443d5ac31b93c02e709afad2"
+    },
+    "archive": "nucode-nu54dk-zephyr-0.10.0-rc.3.zip",
+    "index": "package_nucode_nu54dk_rc_index.json",
+    "ncs": "v3.4.2",
+    "toolchains": {
+      "linux-x86_64": "197d1ad490",
+      "macos-arm64": "fa36dcc52a",
+      "windows-x86_64": "5f5ef0cea0"
+    },
+    "board": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "fresh": {
+      "action": "fresh",
+      "cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:44Z",
+      "post_install": "SKIPPED_VERIFY_ONLY",
+      "new": {
+        "source_revision": "78e40be2acc114574a70e264e4880f1e359833cb",
+        "version": "0.10.0-rc.3",
+        "verified_archive_files": 1060,
+        "git_checkout_used_as_installation": false
+      },
+      "verify": "ready",
+      "time": "2026-12-13T17:27:02.647165+00:00"
+    },
+    "upgrade": {
+      "action": "upgrade",
+      "cli": "arduino-cli  Version: 1.6.0 Commit: 50a0e80da Date: 2026-11-10T15:30:44Z",
+      "post_install": "SKIPPED_VERIFY_ONLY",
+      "old": {
+        "source_revision": "47a0b54eac02b99061d90da993b53e522c1c1dde",
+        "version": "0.9.0",
+        "verified_archive_files": 1019,
+        "git_checkout_used_as_installation": false
+      },
+      "preserved_sketch": true,
+      "new": {
+        "source_revision": "78e40be2acc114574a70e264e4880f1e359833cb",
+        "version": "0.10.0-rc.3",
+        "verified_archive_files": 1060,
+        "git_checkout_used_as_installation": false
+      },
+      "verify": "ready",
+      "time": "2026-12-13T17:28:10.655383+00:00"
+    },
+    "cli_discovered": {
+      "libraries": 26,
+      "examples": 215
+    },
+    "successful_builds": [
+      {
+        "sketch": "MatterTemplate.ino",
+        "model": "template",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 570736,
+          "signed_bytes": 570952,
+          "signed_free_aligned": 108976,
+          "cli_ram": 221572,
+          "ram_free": 40572,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "a77a11ba6f43df8416dc1aca771041e8d363935bcaaeab1413f282f833341cf1",
+        "sketch_sha256": "8a2583724fde3f3a5ae3e595a909fccb101417fc08aa2a01a01a205ffbef4848",
+        "model_sha256": "sha256:35092bd615943cc1fb53949899c87534fc64df735a7e36b47f69a84f70dd3146",
+        "written_range_if_eligible": [
+          53248,
+          624200
+        ],
+        "signed_app_sha256": "376e62ae6fb62cbc5f6a31f6e3c1dc3641fedab00b8d163e12864ac7cefd7123",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "c7557c56e217261f22f4de3b64239d4af62a03f10f0accbcf56f3ac999a4a65e",
+          "map": "82bc431b2810384aae1c513214d909cc47aa1f83c710690bffa4be11a5a38727",
+          "hex": "376e62ae6fb62cbc5f6a31f6e3c1dc3641fedab00b8d163e12864ac7cefd7123",
+          "bin": "beb35c18a2033d99a1687513bc0eef715cae930570d28a69ef9add4e4c0c5256"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T20:00:45.571770+00:00",
+        "initial_build_seconds": 1187.8,
+        "icd": false
+      },
+      {
+        "sketch": "MatterLightBulb.ino",
+        "model": "light_bulb",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 599196,
+          "signed_bytes": 599416,
+          "signed_free_aligned": 80512,
+          "cli_ram": 226613,
+          "ram_free": 35531,
+          "mcuboot": 33280
+        },
+        "negative_tests": 42,
+        "cache_key": "7898530f01d00dd5056717e2979682b02d184a5b01272e11d3ec73bcf4119643",
+        "sketch_sha256": "4a77300f6d15e55d0e7c58cf12d05cecdb14ebfd09adaab9858d69503702b3c5",
+        "model_sha256": "sha256:0745e7e54fa11eb56de6497e5f1836125398cb5e634f893fe20d3eac666d4a1c",
+        "written_range_if_eligible": [
+          53248,
+          652664
+        ],
+        "signed_app_sha256": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "a238f9151d0c01871a38965cba37a5446bb20d49c7b24f94a5a04d6d36b2998e",
+          "map": "3d3f64f4d4ef5f4725076e02d70cb13a9dfa8bb3e1852c42f9ab8f79e74ca5d6",
+          "hex": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+          "bin": "6b758ab53abbd9e2ddd03ec1b06b9d2971fe2f6cc86b5a3161970bf56ab90649"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T19:37:15.729968+00:00",
+        "initial_build_seconds": 1296.6,
+        "icd": false
+      },
+      {
+        "sketch": "MatterContactSensor.ino",
+        "model": "contact_sensor",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 596888,
+          "signed_bytes": 597104,
+          "signed_free_aligned": 82832,
+          "cli_ram": 229293,
+          "ram_free": 32851,
+          "mcuboot": 33280
+        },
+        "negative_tests": 42,
+        "cache_key": "7657e33f9166d7e4e3f725219ad8a3db6d17b22908e969fb8f186d1f2c91410d",
+        "sketch_sha256": "a96b4a81dbf849b1af55790158938139c4728403dc062c7a84e9ff29709d9c77",
+        "model_sha256": "sha256:f8828e9e2165b3c66f1135b1119edf50bfc9f1f9076868de72fddb49d2efea3e",
+        "written_range_if_eligible": [
+          53248,
+          650352
+        ],
+        "signed_app_sha256": "1eceb01228d5ff48e7c5e4d8545967bfcb13b8085a86e1d4afddae1ae59397b1",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "8c69aa2bda6f43cf44fc5ffb2787475ed86382a25ec9a44e316771ad22511ac1",
+          "map": "a1a35f6761698e2321dee8d05198eabfd84dca382bb63b4d1f7031c73ae50974",
+          "hex": "1eceb01228d5ff48e7c5e4d8545967bfcb13b8085a86e1d4afddae1ae59397b1",
+          "bin": "3aead750ff2643047f17eeaaed452fa63dcabd6e8a278cc20adf3ded336567fa"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T19:12:20.894076+00:00",
+        "initial_build_seconds": 1429.7,
+        "icd": true
+      },
+      {
+        "sketch": "MatterTemperatureSensor.ino",
+        "model": "temperature_sensor",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 596472,
+          "signed_bytes": 596692,
+          "signed_free_aligned": 83232,
+          "cli_ram": 229264,
+          "ram_free": 32880,
+          "mcuboot": 33280
+        },
+        "negative_tests": 42,
+        "cache_key": "94c6c11ed17ffe51ed6b19529931112a4423820707728047a6dbaf7053e71af4",
+        "sketch_sha256": "43c9da3b440365d8aed072deb1f605dd9d76b279ac0218d2b6c441967ee4e2f7",
+        "model_sha256": "sha256:a45cd2f4077d992882e18df4fed67cd8845b11f045a66b4831197479c2897401",
+        "written_range_if_eligible": [
+          53248,
+          649940
+        ],
+        "signed_app_sha256": "ad080c8d299c9829efd0475fc9a79851f21b59dbec9de13daa4829d9f48fec40",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "560236f887dbe7415398c1180840d724cb527c367d52199a88e2b448bebb26ba",
+          "map": "0ee347e208e26b23228be9d3aa359ec7a1468a708a71eda93a253121813102b8",
+          "hex": "ad080c8d299c9829efd0475fc9a79851f21b59dbec9de13daa4829d9f48fec40",
+          "bin": "f35da2e9e193435d2c82eba6840740db02245445f27639f0af04e3464a85d65c"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T18:45:00.438958+00:00",
+        "initial_build_seconds": 1203.8,
+        "icd": true
+      },
+      {
+        "sketch": "MatterLightSwitch.ino",
+        "model": "light_switch",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 603964,
+          "signed_bytes": 604180,
+          "signed_free_aligned": 75744,
+          "cli_ram": 227196,
+          "ram_free": 34948,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "774c2f4609f7fd13013544082a1b38147599ae7f9285524755b9166af21ca6e7",
+        "sketch_sha256": "b5de2a5e6894e37875fbd5e365b2fcc292a2fdff9fc74c9961948c226fdd8be6",
+        "model_sha256": "sha256:693c82f94b0ac484b637f03841c472e731f1d5ae5e95b454bcf97e3a914b45b6",
+        "written_range_if_eligible": [
+          53248,
+          657428
+        ],
+        "signed_app_sha256": "478d478b56269f8b5085c24319cf912a87ff914043eef43fc03ac7754ddf16dd",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "6d6fc4951ddde7e2d91d6619631c4702a4675d18dd803b7ac22df1a8e08dc415",
+          "map": "7620c610be345717625eb1727f7c32d4e7221101f5cf90c7b73321ea35f3206b",
+          "hex": "478d478b56269f8b5085c24319cf912a87ff914043eef43fc03ac7754ddf16dd",
+          "bin": "93f5e281de51a6f1f11a4c811c9ea7b820e79c9c7a9ef6fae048568fd766f281"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T20:27:03.426454+00:00",
+        "initial_build_seconds": 1289.9,
+        "icd": false
+      },
+      {
+        "sketch": "MatterThermostat.ino",
+        "model": "thermostat",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 600172,
+          "signed_bytes": 600400,
+          "signed_free_aligned": 79536,
+          "cli_ram": 227132,
+          "ram_free": 35012,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "15f286af4c254c650f3b10e5249017705b7f19d1fd05b20e29195ad85a5c6f75",
+        "sketch_sha256": "3ca5bd7e6d6f236d23c6d159d1278dd23d9006bd7d3da03fca074a128e8b3b8a",
+        "model_sha256": "sha256:8a30a09395f759618b8cde746788036b3f609696b79219f41a8b846a6ee9108b",
+        "written_range_if_eligible": [
+          53248,
+          653648
+        ],
+        "signed_app_sha256": "3322459cb4734b2f3f0a17f4c14619ec126c4d023400745ec3261a7a3833326f",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "5c557fd0cbbee564b6256b71130810bd9e40549bb57c6e1f9a0c8c2ba3add02b",
+          "map": "e9cac1eb174702809526ca8d51dc7da9c32cff8a8f6167a89f7f2553fc07fde5",
+          "hex": "3322459cb4734b2f3f0a17f4c14619ec126c4d023400745ec3261a7a3833326f",
+          "bin": "fa3622af15d6c2a03aa1e106612c87aff071be407f8f844b4e4d1d1c7b926450"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T20:52:36.346033+00:00",
+        "initial_build_seconds": 1344.3,
+        "icd": false
+      },
+      {
+        "sketch": "MatterWindowCovering.ino",
+        "model": "window_covering",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 589376,
+          "signed_bytes": 589592,
+          "signed_free_aligned": 90336,
+          "cli_ram": 226456,
+          "ram_free": 35688,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "5bd1d2dd006c20537502e8eb8e2b47a4aa2575130ff2930d47f3e5ed5d5143c7",
+        "sketch_sha256": "f20ba287b3ffaa8acafbe2469edc4bca9227eb0b6e8f7558a9dea3f9c2a31b54",
+        "model_sha256": "sha256:b68febfa2c8df309d8a4495e59bff5f69b3432c97fce94236242ffd5ee58da1f",
+        "written_range_if_eligible": [
+          53248,
+          642840
+        ],
+        "signed_app_sha256": "4aa6108a71761ed530f3c545218904a8dd74fcbd693a1d26a12db2396cf4dab0",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "60f9b1fd8fa1c7a2a8a221a2430c424c4d0e07e27d33db1d5dc01510b5a599eb",
+          "map": "fcce61ef3d305d19a00294feed3b713058f21243c8521041b0943b4e876021cb",
+          "hex": "4aa6108a71761ed530f3c545218904a8dd74fcbd693a1d26a12db2396cf4dab0",
+          "bin": "0ff7f20a0354e7cc3333f05c5f46af990cf2924b52e137cac5503b06bd0648f9"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T21:17:02.896434+00:00",
+        "initial_build_seconds": 1283.2,
+        "icd": false
+      },
+      {
+        "sketch": "MatterClosure.ino",
+        "model": "closure",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 592952,
+          "signed_bytes": 593168,
+          "signed_free_aligned": 86768,
+          "cli_ram": 226499,
+          "ram_free": 35645,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "87371a0ef2c836c88ec07cc367fceb35c0501de1ee4da47f74e15bf83a12b28b",
+        "sketch_sha256": "06cc117b0c6ca41bf0d6429c30140c06ff29fdbc4e0269afbedb41646c7a0315",
+        "model_sha256": "sha256:f4dda6d331194061e9925b0f29600b0a845951d2f7acbddeac0d7b81b2f95fae",
+        "written_range_if_eligible": [
+          53248,
+          646416
+        ],
+        "signed_app_sha256": "4d7209a4e42197bcb5bb9a06534986950ab5203f9fe380257b0363c395e0ee4b",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "debdbd56ac2bc636e8a048d3b5c7b4b3661b80ad95eba83adf0f79b8118b23c2",
+          "map": "bf7ded7b75638de50c714293d1f0f4367813b4dd2e14e0d15af1063db07449ff",
+          "hex": "4d7209a4e42197bcb5bb9a06534986950ab5203f9fe380257b0363c395e0ee4b",
+          "bin": "784d7daee49dc0aa3dc6780f248ec590ff576af45afaaae1b94933ababca9e3e"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T21:43:55.839939+00:00",
+        "initial_build_seconds": 1268.5,
+        "icd": false
+      },
+      {
+        "sketch": "MatterManufacturer.ino",
+        "model": "manufacturer_specific",
+        "attempt": 2,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 577844,
+          "signed_bytes": 578068,
+          "signed_free_aligned": 101856,
+          "cli_ram": 226392,
+          "ram_free": 35752,
+          "mcuboot": 33280
+        },
+        "negative_tests": 40,
+        "cache_key": "33fb87e263ad0ceae8abcae50b720c4e40ea013384dc4500a93b236e47693215",
+        "sketch_sha256": "0e15319ad35c5b073dab92981b95a07eb9bda530b3209396e0e43212a11fd4a4",
+        "model_sha256": "sha256:78638b01bd329ee18442eae5c590e0b6440554d9788c24deda92cca6eeece0f7",
+        "written_range_if_eligible": [
+          53248,
+          631316
+        ],
+        "signed_app_sha256": "49667d405e8e45bf5da05048552fb1a9839559c0f3a398febbf3dba8bd612f10",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "94773facf045b8d81e2fccd9251332f7079eaf2026a605ccdbb02064571034f3",
+          "map": "4bf8515ea4ec5d93fa4d166f1fd64bee690cf6738ac4f58a8527ab8924bd9abf",
+          "hex": "49667d405e8e45bf5da05048552fb1a9839559c0f3a398febbf3dba8bd612f10",
+          "bin": "8b02ca2ff44208fc7a2e487681ae8e229df6160a9f1a4a8ecf3e3e1cf89ea8f2"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T18:22:10.133130+00:00",
+        "initial_build_seconds": 863.7,
+        "icd": false
+      },
+      {
+        "sketch": "MatterSmokeCOAlarm.ino",
+        "model": "smoke_co_alarm",
+        "attempt": 1,
+        "result": "PASS_BUILD_ONLY",
+        "memory_bytes": {
+          "cli_flash": 598344,
+          "signed_bytes": 598572,
+          "signed_free_aligned": 81360,
+          "cli_ram": 229461,
+          "ram_free": 32683,
+          "mcuboot": 33280
+        },
+        "negative_tests": 42,
+        "cache_key": "cfbbf82165efa9952c667cd430af00212315b088f3b6522ba91551a35f33db49",
+        "sketch_sha256": "a9b1b28922f95a42ece4f4d8516b21ebc711dfc9703bc7ddc7d6a51f0bd72128",
+        "model_sha256": "sha256:37b55dd4bb1cb9470109ff3cab8f86d9c3899f5f7a3cbeef773411d187fa76e8",
+        "written_range_if_eligible": [
+          53248,
+          651820
+        ],
+        "signed_app_sha256": "133a91678e8168048adfa7e8e7057e650b61c857dc24718ea95965a6bcfc8540",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+        "artifact_sha256": {
+          "elf": "1fdb96805fc8cd178ca0c741b5b76ab2b0c06221978b2d7cf539e7a533f05061",
+          "map": "50edc8b1d9190fbb07379c1af7fef6e8353f988838ecd7ec183244a9f9b7766b",
+          "hex": "133a91678e8168048adfa7e8e7057e650b61c857dc24718ea95965a6bcfc8540",
+          "bin": "f2abd5a6cf604ec681a5cddee10e22794d952816e5a9480a6a4a8bc09a1a760b"
+        },
+        "hardware": "NOT_RUN",
+        "initial_build_utc": "2026-12-13T18:04:47.146554+00:00",
+        "initial_build_seconds": 1278.5,
+        "icd": true
+      }
+    ],
+    "negative_tests_passed": 408,
+    "manufacturer_path_test": {
+      "first": "E_MATTER_PATH, 275 units, Korean diagnostic requests 16 fewer before configuring",
+      "isolated_gnu_ar": [
+        {
+          "length": 259,
+          "exit_code": 0
+        },
+        {
+          "length": 260,
+          "exit_code": 1
+        },
+        {
+          "length": 275,
+          "exit_code": 1
+        }
+      ],
+      "retry": "Dedicated 10-character local build cache root. Original SDK and installed ZIP unchanged.",
+      "retry_object_length": 257
+    },
+    "rejected_inputs": {
+      "default": [
+        "ota_magic",
+        "ota_total",
+        "ota_header_size",
+        "ota_digest",
+        "ota_payload",
+        "ota_number",
+        "ota_label",
+        "dfu_image",
+        "dfu_length",
+        "factory_as_app",
+        "boot_as_app",
+        "app_magic",
+        "app_origin",
+        "app_header",
+        "app_length",
+        "app_flags",
+        "app_version",
+        "oversize",
+        "wrong_model",
+        "duplicate_model",
+        "boot_protection",
+        "huk_write",
+        "key_import",
+        "model_path",
+        "serial",
+        "auto_window",
+        "erase_all_settings",
+        "dac_slot",
+        "thread_auto_start",
+        "missing_mtd",
+        "conflicting_ftd",
+        "duplicate_thread",
+        "last_fabric_reset",
+        "test_triggers",
+        "factory_merge",
+        "boot_storage",
+        "app_storage",
+        "early_confirm",
+        "early_start",
+        "unbounded"
+      ],
+      "light_bulb": [
+        "ota_magic",
+        "ota_total",
+        "ota_header_size",
+        "ota_digest",
+        "ota_payload",
+        "ota_number",
+        "ota_label",
+        "dfu_image",
+        "dfu_length",
+        "factory_as_app",
+        "boot_as_app",
+        "app_magic",
+        "app_origin",
+        "app_header",
+        "app_length",
+        "app_flags",
+        "app_version",
+        "oversize",
+        "wrong_model",
+        "duplicate_model",
+        "gpio_conflict",
+        "pwm_pin",
+        "boot_protection",
+        "huk_write",
+        "key_import",
+        "model_path",
+        "serial",
+        "auto_window",
+        "erase_all_settings",
+        "dac_slot",
+        "thread_auto_start",
+        "missing_mtd",
+        "conflicting_ftd",
+        "duplicate_thread",
+        "last_fabric_reset",
+        "test_triggers",
+        "factory_merge",
+        "boot_storage",
+        "app_storage",
+        "early_confirm",
+        "early_start",
+        "unbounded"
+      ],
+      "icd": [
+        "ota_magic",
+        "ota_total",
+        "ota_header_size",
+        "ota_digest",
+        "ota_payload",
+        "ota_number",
+        "ota_label",
+        "dfu_image",
+        "dfu_length",
+        "factory_as_app",
+        "boot_as_app",
+        "app_magic",
+        "app_origin",
+        "app_header",
+        "app_length",
+        "app_flags",
+        "app_version",
+        "oversize",
+        "wrong_model",
+        "chip_icd_check_in_support",
+        "chip_icd_uat_support",
+        "duplicate_model",
+        "boot_protection",
+        "huk_write",
+        "key_import",
+        "model_path",
+        "serial",
+        "auto_window",
+        "erase_all_settings",
+        "dac_slot",
+        "thread_auto_start",
+        "missing_mtd",
+        "conflicting_ftd",
+        "duplicate_thread",
+        "last_fabric_reset",
+        "test_triggers",
+        "factory_merge",
+        "boot_storage",
+        "app_storage",
+        "early_confirm",
+        "early_start",
+        "unbounded"
+      ]
+    },
+    "initial_negative_tests_passed": 388,
+    "recheck": "Rechecked the same artifacts, adding missing MTD and conflicting FTD for every model. The final count includes the original cases."
+  },
+  "tests": {
+    "modules": [
+      "test_m43_matter",
+      "test_m13_profiles",
+      "test_arduino_debug",
+      "test_ozone_handoff",
+      "test_native_debug_paths",
+      "test_m8_debug_safety",
+      "test_debug_server",
+      "test_m9_cache",
+      "test_m42_matter_security",
+      "test_m42_matter_storage",
+      "test_m42_matter_layout",
+      "test_m8_flash",
+      "test_m9_safety",
+      "test_ac03_storage_contract",
+      "test_dk_upload_selection",
+      "test_host_upload_process",
+      "test_host_validation",
+      "test_r06_builder_modules",
+      "test_rc2_build_progress",
+      "test_host_artifact_semantics",
+      "test_host_installed_platform",
+      "test_r06_windows_recipe",
+      "test_r13_manifest_revision",
+      "test_r13_package_modules",
+      "test_m43_matter_runtime",
+      "test_m16_ble_contract",
+      "test_m31_example_public_boundary",
+      "test_rc2_example_guidance",
+      "test_m22_package_examples",
+      "test_m43_matter_examples",
+      "test_m32_mesh_management"
+    ],
+    "attempts": [
+      "84/84 selected regressions",
+      "New example tests 7/8. Mock SDK fixture was created after the existence check.",
+      "8/8 on retry with fixture prepared before sdk_inputs().",
+      "318/318 before rc.2",
+      "319/319 before rc.3"
+    ],
+    "host_passed": 319,
+    "host_skipped": 0,
+    "coverage": "Mock GPIO and PWM, debounce and rollover, missing temperature, level and boolean change events, bound command expiry, generation inputs, profile, path length and wrong model diagnostics.",
+    "example_guidance": 215,
+    "public_example_audit": {
+      "libraries": 26,
+      "examples": 215,
+      "issues": 0
+    }
+  },
+  "package_checks": {
+    "before": {
+      "version": "0.9.0",
+      "zip_sha256": "343744ac89943d8fdbc8c6882a2151ab04cd5fd7b3139dff4bac52c0bc75faed",
+      "markdown": 21,
+      "local": 488,
+      "missing": 21
+    },
+    "rc3": {
+      "files": 1061,
+      "profiles": [
+        "adaptive",
+        "ble",
+        "ble_audio_io",
+        "coexistence_ble_154",
+        "coexistence_ble_esb",
+        "coexistence_ble_mesh",
+        "external_coexistence",
+        "fabric",
+        "matter",
+        "openthread_ftd",
+        "openthread_mtd",
+        "radio_esb",
+        "radio_ieee802154",
+        "secure_ble_dfu",
+        "standard",
+        "tfm_dfu_ble",
+        "tfm_dfu_spi_nor",
+        "tfm_dfu_uart",
+        "tfm_minimal"
+      ],
+      "libraries": 26,
+      "metadata": 215,
+      "sketches": 215,
+      "matter": 10,
+      "bad_arch": [],
+      "markdown": 21,
+      "local": 488,
+      "pinned": 21,
+      "pinned_files": {
+        "libraries/NUCODE_BLE_Audio/examples/README.md": 1,
+        "libraries/NUCODE_BLE_DirectionFinding/examples/README.md": 1,
+        "libraries/NUCODE_BLE_DirectionFinding/examples/ConnectedCteResponder/README.md": 1,
+        "libraries/NUCODE_BLE_ISO/examples/README.md": 7,
+        "libraries/NUCODE_BLE_Mesh_Update/extras/외부_flash_적용_안내.md": 2,
+        "tools/nu54-prerequisites/README.md": 9
+      },
+      "missing": [],
+      "suspects": []
+    },
+    "scope": "Relative paths, same-page headings, pinned Git objects, library architecture, selected secret file suffixes and PEM private key headers. installed.json is created by CLI. No full secret audit.",
+    "legacy_unchanged": {
+      "sketch_bytes": 205,
+      "metadata_records": 205
+    },
+    "legacy_file_comparison": {
+      "libraries/": {
+        "previous_files": 357,
+        "suffixes": [
+          ".c",
+          ".cpp",
+          ".ino",
+          ".h",
+          ".hpp",
+          ".S",
+          ".cxx",
+          ".tpp",
+          ".properties"
+        ],
+        "changed": [
+          "libraries/NUCODE_BLE_Mesh_Management/library.properties",
+          "libraries/NUCODE_NU54DK/src/NUCODE_NU54DK.cpp"
+        ]
+      },
+      "cores/": {
+        "previous_files": 92,
+        "suffixes": [
+          ".c",
+          ".cpp",
+          ".ino",
+          ".h",
+          ".hpp",
+          ".S",
+          ".cxx",
+          ".tpp",
+          ".properties"
+        ],
+        "changed": []
+      },
+      "variants/": {
+        "previous_files": 13,
+        "suffixes": [
+          ".c",
+          ".cpp",
+          ".ino",
+          ".h",
+          ".hpp",
+          ".S",
+          ".cxx",
+          ".tpp",
+          ".properties"
+        ],
+        "changed": []
+      }
+    }
+  },
+  "limits_bytes": {
+    "signed": 679936,
+    "ram": 262144,
+    "boot": 53248
+  },
+  "protection": {
+    "target_layout": "unknown",
+    "pending_update": "unknown",
+    "upload": false,
+    "ota_reception": false,
+    "confirmation": "blocked",
+    "credentials": "sdk-development-only",
+    "factory_data": "digest only, separate from application",
+    "huk_auto_write": false,
+    "operational_key_migration": false
+  },
+  "physical_board": {
+    "writes": "NOT_RUN",
+    "ble": "NOT_RUN",
+    "thread": "NOT_RUN",
+    "actuator_and_subscriptions": "NOT_RUN",
+    "ota_rollback": "NOT_RUN",
+    "ram_high_water": "NOT_RUN",
+    "custom_board": "ON_HOLD"
+  },
+  "controller": {
+    "windows_path_missing": [
+      "chip-tool",
+      "otbr-agent",
+      "ot-ctl",
+      "chip-ota-provider-app",
+      "docker"
+    ],
+    "wsl2": "Ubuntu 24.04 and 26.04 stopped; no changes",
+    "ubuntu_pc": "NOT_RUN"
+  },
+  "warnings": [
+    "Static memory warning on all Matter builds. Runtime peak not measured.",
+    "SDK working copies contain local changes.",
+    "Development credentials only. No radio or provisioning tests."
+  ],
+  "legacy_changed_library_builds": {
+    "BoardInfo": {
+      "profile": "standard",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,matter_model=light_bulb",
+      "result": "PASS_BUILD_ONLY",
+      "installed_library": "NUCODE_NU54DK",
+      "matter_linked": false,
+      "flash_bytes": 81612,
+      "ram_bytes": 29540,
+      "elf_sha256": "6658a7831dea0f0e655e04d2c47695fa3fba255d5ec37e2b5aec180548665f69",
+      "objdump": {
+        "tool": "arm-zephyr-eabi-objdump.exe",
+        "ncs_version_function": "0x8ec",
+        "return_pointer": "0x12501",
+        "rodata_c_string": "3.4.2",
+        "zephyr_version_function": "0x8f4",
+        "zephyr_version_return_pointer": "0x12507",
+        "zephyr_rodata_c_string": "4.4.2"
+      }
+    },
+    "MeshLargeCompositionDataClient": {
+      "profile": "ble",
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,matter_model=light_bulb",
+      "result": "PASS_BUILD_ONLY",
+      "installed_library": "NUCODE_BLE_Mesh_Management",
+      "matter_linked": false,
+      "flash_bytes": 372968,
+      "ram_bytes": 101638,
+      "elf_sha256": "9467d72b34dfe68f424e8a8eb9cc49b18523d79c9d77cb88a336856dc5d31ab4"
+    }
+  },
+  "installed_runtime_host_recheck": {
+    "source": "NUCODE_Matter and matter profile from installed rc.3",
+    "suite": "tests/host/test_m43_matter_runtime.py",
+    "scope": "Native host with SDK and flash substitutes, repeated subset of 319",
+    "passed": 15,
+    "skipped": 0,
+    "duplicate_begin": "already_started",
+    "restart": "one server initialization"
+  },
+  "installed_input_tests": {
+    "arm_wrong_model": "rejected (ko)",
+    "isolated_changes": [
+      {
+        "file": "light_bulb.zap",
+        "changed_key": "76c96eaa681744d09032b7652cfe44f37647beccf484739627fd605f76f64620"
+      },
+      {
+        "file": "light_bulb.matter",
+        "changed_key": "01f4468f69fc043344a3dadf36cb2e31d7d7de71e77509a5ed6f933ef75af115"
+      },
+      {
+        "file": "callback-stub.cpp",
+        "changed_key": "99939468e5513d2c2b465c66c1bed043fb8a721fe3b591654c2d41366979d727"
+      },
+      {
+        "file": "endpoint_config.h",
+        "changed_key": "34863b9616ace54e90496846b2a6a6da05a25930a6ce6b09719f520c179c9057"
+      }
+    ],
+    "rejected_inputs": [
+      "prj.conf",
+      "app.overlay",
+      "sysbuild.conf",
+      "sysbuild",
+      "nucode-build.json"
+    ],
+    "restored_key": "7898530f01d00dd5056717e2979682b02d184a5b01272e11d3ec73bcf4119643",
+    "cli_app_overlay": "E_MATTER_OVERRIDE, Korean diagnostic, exit 1"
+  },
+  "additional_host_regression": {
+    "modules": [
+      "test_host_prerequisites",
+      "test_host_native_package",
+      "test_m14_core_contract",
+      "test_m14_variant_contract",
+      "test_m15_board_system_contract",
+      "test_m15_lfxo_contract"
+    ],
+    "passed": 56,
+    "skipped": 1,
+    "reason": "POSIX post-install argv and child exit require native Ubuntu/macOS"
+  },
+  "isolation": {
+    "standard": {
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard,matter_model=light_bulb",
+      "sketch": "Blink",
+      "installed_example": true,
+      "result": "PASS_STANDARD_ISOLATION",
+      "elf_sha256": "8120c1d998855855c8bc2e5c5d613ee4a4461687855e111ff67e6cabbe3e967e",
+      "flash": {
+        "data_bytes": 5068,
+        "headroom_bytes": 1409076,
+        "region_bytes": 1490944,
+        "text_bytes": 76800,
+        "used_bytes": 81868,
+        "used_percent": 5.491
+      },
+      "ram": {
+        "bss_bytes": 24375,
+        "data_bytes": 5068,
+        "headroom_bytes": 232701,
+        "region_bytes": 262144,
+        "used_bytes": 29443,
+        "used_percent": 11.2316
+      },
+      "cache_key": "da5ba1f22135b471e8a3d63c09fad5d086855d2c0309f3a233f3a5e3dfa267b2"
+    },
+    "ble": {
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=ble,matter_model=light_bulb",
+      "sketch": "NUSPeripheral",
+      "installed_example": true,
+      "result": "PASS_BLE_ISOLATION",
+      "elf_sha256": "d304672f686fe0e9206eb78846ac0910b96245b68dc57b283cf329790f5b1016",
+      "flash": {
+        "data_bytes": 13316,
+        "headroom_bytes": 1142436,
+        "region_bytes": 1490944,
+        "text_bytes": 335192,
+        "used_bytes": 348508,
+        "used_percent": 23.375
+      },
+      "ram": {
+        "bss_bytes": 125619,
+        "data_bytes": 13316,
+        "headroom_bytes": 123209,
+        "region_bytes": 262144,
+        "used_bytes": 138935,
+        "used_percent": 52.9995
+      },
+      "cache_key": "7b5391a57a3e616b85589eefb325649451d24517ceb8b28fc0f6de43369fdaea"
+    },
+    "openthread_mtd": {
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=openthread_mtd,matter_model=light_bulb",
+      "sketch": "ThreadCliHil",
+      "installed_example": false,
+      "result": "PASS_OPENTHREAD_MTD_ISOLATION",
+      "elf_sha256": "81959416cf4e17fe12fea032e6793d5a0884dd6d95b110fe9b459919e9656c3f",
+      "flash": {
+        "data_bytes": 5329,
+        "headroom_bytes": 1197515,
+        "region_bytes": 1490944,
+        "text_bytes": 288100,
+        "used_bytes": 293429,
+        "used_percent": 19.6808
+      },
+      "ram": {
+        "bss_bytes": 76565,
+        "data_bytes": 5329,
+        "headroom_bytes": 180250,
+        "region_bytes": 262144,
+        "used_bytes": 81894,
+        "used_percent": 31.2401
+      },
+      "cache_key": "4585394783c8740435fd9e3e71020ab822a338eba6106c7e9d5bae9314503c36"
+    }
+  },
+  "warm_rebuild": {
+    "template": {
+      "build_seconds": 9.3,
+      "cache_reused": true,
+      "same_cache_key": true,
+      "same_sha256": [
+        "ELF",
+        "MAP",
+        "HEX",
+        "BIN",
+        "factory_data.hex"
+      ]
+    },
+    "light_bulb": {
+      "build_seconds": 7.8,
+      "cache_reused": true,
+      "same_cache_key": true,
+      "same_sha256": [
+        "ELF",
+        "MAP",
+        "HEX",
+        "BIN",
+        "factory_data.hex"
+      ]
+    }
+  },
+  "arduino_ide": {
+    "version": "2.3.11",
+    "bundled_cli": "1.6.0",
+    "isolation": "Process-local USERPROFILE, AppData and CLI data. No change to the normal Arduino configuration.",
+    "loaded_platform": "nucode:zephyr@0.10.0-rc.3",
+    "loaded_example": "libraries/NUCODE_Matter/examples/MatterTemplate/MatterTemplate.ino",
+    "korean_example_header": "VISIBLE",
+    "first_run": [
+      "Arduino IDE automatically ran the unrelated arduino:avr@1.8.8 post-install. Driver elevation was not authorized by the assistant. IDE displayed an invalid UTF-8 gRPC diagnostic for AVR, daemon subsequently reported AVR installed. Driver status not verified.",
+      "Windows network access prompt for mdns-discovery.exe blocked IDE interaction. No firewall permission granted by the assistant."
+    ],
+    "verify": "BLOCKED_BEFORE_SELECTION",
+    "upload": "NOT_RUN"
+  }
+}

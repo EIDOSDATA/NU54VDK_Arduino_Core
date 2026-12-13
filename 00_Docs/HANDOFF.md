@@ -11,7 +11,8 @@
 | 완료한 조사 | [W01 · 원본 SDK와 파티션](<00_사전 리서치/06_Matter_지원_사전조사.md>) · [W02 · NCS 3.4.2 고정과 BoardInfo ELF](<04_검증 기록/evidence/m42-ncs342-only-windows11.json>) · [W03 · 메모리와 핀 실측](<02_빌드 설계/17_M42_Matter_메모리_실측.md>) · [W04 · 업로드와 보호 영역](<02_빌드 설계/18_M42_Matter_사용자_데이터_보호.md>) · [W05 · 보안과 시험 장비](<02_빌드 설계/19_M42_Matter_보안과_시험_장비.md>) |
 | Windows 빌드 완료 | [M43-W01 · Arduino와 Matter](<02_빌드 설계/20_M43_Matter_Arduino_빌드.md>) · [검사 결과](<04_검증 기록/evidence/m43-matter-build-windows11.json>) · 전용 프로필에서 `template`을 링크하고 Standard Blink의 분리를 확인했다. |
 | 런타임 완료 | [M43-W02 · 스케치 API와 큐](<02_빌드 설계/21_M43_Matter_런타임.md>) · [검증 원장](<04_검증 기록/evidence/m43-matter-runtime-windows11.json>) · Windows 호스트 292/292, 거부 시험 34/34. 서명 앱 562,692 B, 정적 RAM 218,987 B. Standard·BLE·Thread 회귀 빌드 완료. |
-| 다음 작업 | **M43-W03** · `template`의 초기화·등록 상태와 `light_bulb`의 endpoint 1 조명·버튼·구독 예제를 작성한다. [P1.10의 GPIO·PWM 중복](<02_빌드 설계/17_M42_Matter_메모리_실측.md>)을 먼저 해소하고 예제 검사에서 `NUCODE_Matter NO_EXAMPLES`가 해소되는지 확인한다. |
+| 예제·설치 | [M43-W03~W05 · 예제와 설치](<02_빌드 설계/22_M43_Matter_예제와_설치.md>) · [후보별 원장](<04_검증 기록/evidence/m43-matter-examples-windows11.json>) · [소스 78e40be2](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/78e40be2acc114574a70e264e4880f1e359833cb)에서 만든 로컬 후보 3으로 Windows CLI 10/10, 호스트 319/319, 잘못된 입력 거부 408/408. 설치 예제 215개를 발견했고 공개 예제 검사 문제는 0건이다. |
+| 다음 작업 | W05에서 Windows의 `mdns-discovery.exe` 권한 창이 닫히면 포트 선택 없이 설치본 MatterTemplate을 IDE로 검증한다. W03의 실제 조명 출력은 M44-W02에서 확인한다. [M44 컨트롤러 준비](<02_빌드 설계/23_M44_Matter_컨트롤러와_실기_준비.md>)와 [M45 지원표 초안](<02_빌드 설계/24_M45_Matter_지원_범위.md>)을 참조한다. 보드 기록·키 변경·자동 확정·OTA 수신과 공개는 계속 보류한다. |
 | 향후 방향 | [0.11.0부터 1.0.0까지의 제안과 채택 조건](ROADMAP_TO_1.0.md) |
 
 **장비** — Windows에서 DK 두 대와 BLE 중앙 역할을 확인했다. 두 번째 DK는 RCP 후보로 사용 가능하다. 기존 앱·설정 보존을 확인하기 전에는 기록하지 않는다. [Windows 우선 점검](<02_빌드 설계/19_M42_Matter_보안과_시험_장비.md#windows에서-먼저-확인할-것>) 후 필요한 경우에만 Ubuntu를 검토한다.
