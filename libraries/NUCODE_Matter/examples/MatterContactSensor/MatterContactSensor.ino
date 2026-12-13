@@ -16,7 +16,7 @@
  * @par Upload probe
  * 빌드 전용입니다. 프로브와 장치 기록을 사용하지 않습니다.
  * @par 추가 조건
- * P1.09 버튼으로 접점 모의 입력
+ * P1.09 버튼으로 접점 모의 입력; P1.08 버튼으로 ICD 활성 모드를 요청합니다.
  * @par 준비물
  * - NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다.
  * @par 설정
@@ -49,7 +49,7 @@
  * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `f0b8ad4c737745efc407b294d99fbc2279ea09a1`, Zephyr `9133dab6b066f9d43a04aa6f645473f499d97522`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_Matter/MatterContactSensor`, sha256 `06d7a6db54b1e52fd4cc7377b4bb385b56ccfd9f56a6e7c34ab1908337630916`
+ * identity `NUCODE_Matter/MatterContactSensor`, sha256 `52f785c3c39f52de9c15a9dd076090231427ead9b4abdaac813c7bb3293bb57f`
  * @nucode_example_setup_end */
 
 /**
@@ -64,6 +64,8 @@ using nucode::Matter;
 using namespace nucode::matter;
 
 static bool running;
+static Button activeButton;
+static bool activeButtonReady;
 static Button button;
 static bool buttonReady;
 
@@ -103,6 +105,11 @@ void setup()
 {
     Serial.begin(115200);
     pinMode(LED_BUILTIN, OUTPUT);
+    activeButtonReady = activeButton.begin(PIN_BUTTON2);
+    if (!activeButtonReady)
+    {
+        Serial.println("ICD button error");
+    }
 
     buttonReady = button.begin(PIN_BUTTON1);
     if (!buttonReady)
@@ -131,6 +138,19 @@ void loop()
     }
     const auto &device = status.endpoint;
     digitalWrite(LED_BUILTIN, device.identifying && (millis() / 250U) % 2U ? HIGH : LOW);
+    if (activeButtonReady)
+    {
+        const auto input = activeButton.poll();
+        if (input == ButtonEvent::error)
+        {
+            activeButtonReady = false;
+            Serial.println("ICD button read error");
+        }
+        else if (input == ButtonEvent::pressed)
+        {
+            accepted(Matter::request(Command::user_active));
+        }
+    }
     const int key = Serial.available() ? Serial.read() : -1;
     if (key == 'c')
     {

@@ -270,6 +270,18 @@ namespace nucode::matter::internal
     {
         network = networkState();
         auto &server = chip::Server::GetInstance();
+#if defined(CONFIG_CHIP_ICD_UAT_SUPPORT)
+        /** @brief 사용자 입력은 CHIP 스레드에서만 ICD의 활성 모드를 요청합니다. */
+        if (command == Command::user_active)
+        {
+            if (now() >= deadline)
+            {
+                return Error::timeout;
+            }
+            server.GetICDManager().OnNetworkActivity();
+            return Error::none;
+        }
+#endif
         if (command != Command::refresh && command != Command::check_image &&
             command != Command::open_commissioning)
         {

@@ -260,7 +260,7 @@ namespace nucode
         if (command != Command::refresh && command != Command::check_image &&
             command != Command::open_commissioning && command != Command::toggle &&
             command != Command::self_test_complete && command != Command::stop &&
-            command != Command::advance)
+            command != Command::advance && command != Command::user_active)
         {
             if (backend::caller())
             {
@@ -293,8 +293,11 @@ namespace nucode
                 reject(Error::not_started);
                 return 0;
             }
-            const bool common = command == Command::refresh || command == Command::check_image ||
-                                command == Command::open_commissioning;
+            bool common = command == Command::refresh || command == Command::check_image ||
+                          command == Command::open_commissioning;
+#if defined(CONFIG_CHIP_ICD_UAT_SUPPORT)
+            common = common || command == Command::user_active;
+#endif
             if (timeoutMs == 0 || (common ? value != 0 : !backend::supports(command, value)))
             {
                 reject(Error::invalid_argument);

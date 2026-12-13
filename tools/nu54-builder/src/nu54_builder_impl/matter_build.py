@@ -21,6 +21,24 @@ MODELS = (
 )
 
 
+ICD_MODELS = ("contact_sensor", "temperature_sensor", "smoke_co_alarm")
+
+
+def validate_windows_archive_path(build: Path, sdk: Path, model: str) -> None:
+    """! @brief 고정 GN의 제조사 오브젝트가 Windows GNU ar의 260자 경계에 닿는지 확인합니다."""
+    if model != "manufacturer_specific":
+        return
+    generated = (sdk / "nrf" / zap_path(model)).parent / "zap-generated"
+    folder = build / "app/modules/connectedhomeip/obj/ABS_PATH" / generated.as_posix().replace(":", "")
+    obj = folder / "app-common/zap-generated/libClusterObjects.cluster-objects.cpp.o"
+    length = len(obj.as_posix().encode("utf-16-le")) // 2
+    if length >= 260:
+        raise AdapterError(
+            f"[NU54:E_MATTER_PATH] 제조사 모델의 GNU ar 입력 경로가 {length}자입니다. "
+            f"NUCODE_BUILD_CACHE_ROOT에 현재보다 {length - 259}자 이상 짧은 로컬 전용 폴더를 지정해 주세요."
+        )
+
+
 def selected_model(fqbn: str) -> str:
     """! @brief Arduino 메뉴가 생략된 기존 스케치는 템플릿을 사용합니다."""
     options = fqbn.split(":", 3)
@@ -79,6 +97,9 @@ def materialize(app: Path, sketch: Path, template: Path, profile: dict, model: s
                     "    nucode,policy = <NUCODE_PIN_POLICY_SYSTEM_RESERVED>;\n};\n")
     if model == "manufacturer_specific":
         conf += f'CONFIG_CHIP_APP_ZAP_DIR="${{ZEPHYR_NRF_MODULE_DIR}}/{Path(zap).parent.as_posix()}/zap-generated"\n'
+    if model in ICD_MODELS:
+        conf += ("CONFIG_CHIP_ENABLE_ICD_SUPPORT=y\nCONFIG_CHIP_ICD_LIT_SUPPORT=y\n"
+                 "CONFIG_CHIP_ICD_SIT_SLOW_POLL_LIMIT=5000\nCONFIG_CHIP_ICD_REPORT_ON_ACTIVE_MODE=y\n")
     if model == "light_switch":
         conf += "CONFIG_CHIP_ENABLE_READ_CLIENT=y\n"
     atomic_write_bytes_if_changed(app / "prj.conf", conf.encode("utf-8"))
@@ -265,6 +286,13 @@ def validate_configuration(build: Path, sdk: Path, model: str = "template") -> N
                 {f"-DNUCODE_MATTER_{model.upper()}=1", f"-DNUCODE_MATTER_MODEL={MODELS.index(model)}"}
             and f"{model}/src/default_zap/zap-generated/callback-stub.cpp" in graph.replace("\\", "/"),
             "선택한 Matter 모델과 생성 코드 또는 PWM 설정이 다릅니다.")
+    require((cfg.get("CONFIG_CHIP_ENABLE_ICD_SUPPORT") == "y") == (model in ICD_MODELS),
+            "선택한 모델과 ICD 서버 설정이 다릅니다.")
+    if model in ICD_MODELS:
+        require(all(cfg.get("CONFIG_" + name) == "y" for name in (
+            "CHIP_ICD_LIT_SUPPORT", "CHIP_ICD_CHECK_IN_SUPPORT", "CHIP_ICD_UAT_SUPPORT",
+            "CHIP_ICD_REPORT_ON_ACTIVE_MODE", "OPENTHREAD_MTD_SED",
+        )) and cfg.get("CONFIG_CHIP_ICD_SIT_SLOW_POLL_LIMIT") == "5000", "ICD 등록과 사용자 활성화 설정이 다릅니다.")
     if model == "manufacturer_specific":
         require(cfg.get("CONFIG_CHIP_APP_ZAP_DIR") ==
                 f'"${{ZEPHYR_NRF_MODULE_DIR}}/{Path(zap).parent.as_posix()}/zap-generated"'

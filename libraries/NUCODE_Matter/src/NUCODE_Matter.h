@@ -74,7 +74,8 @@ namespace nucode::matter
         level,
         tilt,
         advance,
-        obstruction
+        obstruction,
+        user_active
     };
 
     /** @brief 센서 값이 없음을 나타냅니다. 0 °C와 구분해 전송합니다. */

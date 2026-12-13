@@ -12506,7 +12506,8 @@
       "serial_baud": 115200,
       "sidecars": [],
       "conditions": [
-        "P1.09 버튼으로 접점 모의 입력"
+        "P1.09 버튼으로 접점 모의 입력",
+        "P1.08 버튼으로 ICD 활성 모드를 요청합니다."
       ],
       "recipe_group": "matter_over_thread",
       "purpose": "버튼을 접점 입력으로 사용해 Boolean State와 구독 대상 값을 갱신합니다.",
@@ -12762,7 +12763,8 @@
       "serial_baud": 115200,
       "sidecars": [],
       "conditions": [
-        "모의 경보만 사용, 실제 안전 감지 용도로 사용 금지"
+        "모의 경보만 사용, 실제 안전 감지 용도로 사용 금지",
+        "P1.08 버튼으로 ICD 활성 모드를 요청합니다."
       ],
       "recipe_group": "matter_over_thread",
       "purpose": "연기·일산화탄소 경보와 자가 시험을 모의 입력으로만 처리합니다. 실제 감지용으로 사용할 수 없습니다.",
@@ -12826,7 +12828,8 @@
       "serial_baud": 115200,
       "sidecars": [],
       "conditions": [
-        "모의 온도 입력, 범위 -10~30 °C"
+        "모의 온도 입력, 범위 -10~30 °C",
+        "P1.08 버튼으로 ICD 활성 모드를 요청합니다."
       ],
       "recipe_group": "matter_over_thread",
       "purpose": "온도 측정값의 경계와 결측을 모의 입력으로 전송합니다.",

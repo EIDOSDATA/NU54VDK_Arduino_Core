@@ -11,7 +11,7 @@
 
 ## 사용 방법과 이식 범위
 
-Arduino IDE의 보드는 NU54VDK (nRF54L15, Zephyr), **Feature set**은 **Matter over Thread (build only)**, **Matter model**은 예제별 두 번째 열의 값으로 선택한다. SDK의 원본 모델·공통 초기화·클러스터 구현을 그대로 빌드 입력으로 사용한다. 코어 패키지에는 Arduino 스케치와 연결 코드가 들어간다. [원본 모델별 Thread 역할](<../00_사전 리서치/06_Matter_지원_사전조사.md#샘플별-이식-순서>)과 달리 열 가지 모두 비절전 MTD 구성이다. 라우터·ICD, 외부 플래시와 압축 업데이트는 시험 대상에서 제외했다.
+Arduino IDE의 보드는 NU54VDK (nRF54L15, Zephyr), **Feature set**은 **Matter over Thread (build only)**, **Matter model**은 예제별 두 번째 열의 값으로 선택한다. SDK의 원본 모델·공통 초기화·클러스터 구현을 그대로 빌드 입력으로 사용한다. 코어 패키지에는 Arduino 스케치와 연결 코드가 들어간다. [원본 모델별 Thread 역할](<../00_사전 리서치/06_Matter_지원_사전조사.md#샘플별-이식-순서>)과 달리 열 가지 모두 MTD 구성이다. 접점·온도·모의 경보 세 모델은 생성 코드가 요구하는 ICD 서버와 LIT, Check-In, 사용자 활성화(UAT)를 사용하고 나머지는 상시 대기한다. 라우터, 외부 플래시와 압축 업데이트, 실물 절전과 소비 전력 검증은 제외했다.
 
 [설치 예제 목록](../../libraries/EXAMPLES.md)에서 각 스케치를 열 수 있다. 시리얼은 115200 baud이며 `c`는 등록 창을 요청한다. 진입 조건을 만족하지 못하면 시작 실패가 정상이다. 컨트롤러 없이 등록 창 상태나 이벤트 출력만으로 패브릭 가입을 판정할 수 없다. 등록·페어링 정보는 출력하지 않는다.
 
@@ -28,6 +28,8 @@ Arduino IDE의 보드는 NU54VDK (nRF54L15, Zephyr), **Feature set**은 **Matter
 | MatterManufacturer | `manufacturer_specific` | NordicDevKit의 SetLED, UserLED·UserButton, UserButtonChanged. 별도 ZAP 헤더와 기기 정보 확장 사용 | P1.09 버튼과 P1.10 GPIO. 동일 확장을 해석하는 컨트롤러 필요 |
 | MatterSmokeCOAlarm | `smoke_co_alarm` | SmokeState, COState, 우선순위에 따른 ExpressedState 및 자가 시험 요청·종료 | 시리얼 `0/1/2`와 `3/4/5` 모의 상태만 사용. 실제 감지·경보·안전 용도로 사용할 수 없음 |
 
+ICD 모델은 P1.08(PIN_BUTTON2)을 눌러 활성 모드를 요청한다. 동작은 CHIP 스레드에서 처리한다. SIT의 느린 폴링 상한은 SDK 예제와 같은 5초다. 등록된 클라이언트 확인과 실제 수면·복귀 시험은 남아 있다.
+
 템플릿을 제외한 각 모델은 endpoint 1을 사용한다. Identify가 있는 모델에서는 LED_BUILTIN(P2.09)으로 식별 중임을 표시한다. 제조사 모델에는 별도의 Identify 서버를 추가하지 않는다. 센서나 모터가 필요한 동작은 소프트웨어로만 모의한다. DK B를 RCP로 사용하는 동안에는 같은 DK를 바인딩 상대 조명으로 사용할 수 없다.
 
 ### 조명과 비동기 처리
@@ -41,6 +43,10 @@ Arduino IDE의 보드는 NU54VDK (nRF54L15, Zephyr), **Feature set**은 **Matter
 ### 소스와 라이선스
 
 열 가지 모두 새 Arduino 코드에는 [저장소 MIT 라이선스](../../LICENSE)를 적용한다. SDK 샘플과 공통 코드에는 [Nordic 5-Clause](https://github.com/nrfconnect/sdk-nrf/blob/f0b8ad4c737745efc407b294d99fbc2279ea09a1/LICENSE), Matter 구현과 생성 파일에는 해당 파일의 [Apache 2.0 고지](https://github.com/nrfconnect/sdk-connectedhomeip/blob/1206d45da3271670e676f2371670a30154d4429e/LICENSE)를 확인한다. 제조사 확장의 `basic_information_extension.cpp`도 Nordic 원본을 SDK에서 참조한다. 개발용 시험 인증서와 서명 키는 제품 자격 증명이 아니다. 실제 배포 전에는 부트로더, 링크한 모듈과 도구를 포함해 파일별 고지를 재검토한다.
+
+### Windows 제조사 확장 경로
+
+고정한 GNU ar에서 동일 오브젝트로 절대 경로 259자 성공, 260자와 275자 실패를 재현했다. 제조사 확장만 GN이 SDK의 절대 경로를 `obj/ABS_PATH` 아래 다시 포함한다. Windows 빌더는 이 모델을 구성하기 전에 UTF-16 경로 길이를 계산한다. `E_MATTER_PATH`가 나오면 오류에서 안내하는 만큼 짧은 **로컬 빌드 전용** 디렉터리를 `NUCODE_BUILD_CACHE_ROOT`에 지정해 CLI 또는 IDE를 다시 시작한다. SDK 경로, 서명 키나 생성 소스는 바꾸지 않는다. 이 PC의 SDK 경로에서는 캐시 루트 길이 상한이 12자였다. 사용자 데이터나 DK의 이동식 드라이브는 캐시로 사용하지 않는다.
 
 ## 검증 방식
 

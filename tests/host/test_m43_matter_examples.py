@@ -44,6 +44,8 @@ class MatterExamplesTests(unittest.TestCase):
                 self.assertEqual(item["recommended_profile"], "matter")
                 self.assertIn("Matter::begin<Model::" + ("basic" if model == "template" else model) + ">", source)
                 self.assertIn("Matter::poll()", source)
+                self.assertEqual("activeButton.begin(PIN_BUTTON2)" in source, model in matter_build.ICD_MODELS)
+                self.assertEqual("Matter::request(Command::user_active)" in source, model in matter_build.ICD_MODELS)
                 self.assertNotRegex(source, r"chip::|zephyr/|k_msgq|CHIP_ERROR")
                 self.assertEqual(matter_build.selected_model(BOARD + ":feature_set=matter,matter_model=" + model), model)
 
@@ -77,11 +79,23 @@ class MatterExamplesTests(unittest.TestCase):
                 self.assertIn(f"set(nu54_model_id {i})", (app / "CMakeLists.txt").read_text(encoding="utf-8"))
                 self.assertEqual(conf.count("CONFIG_NCS_SAMPLE_MATTER_ZAP_FILE_PATH="), 1)
                 self.assertIn(matter_build.zap_path(model), conf)
+                icd = model in ("contact_sensor", "temperature_sensor", "smoke_co_alarm")
+                self.assertEqual("CONFIG_CHIP_ENABLE_ICD_SUPPORT=y" in conf, icd)
+                self.assertEqual("CONFIG_CHIP_ICD_LIT_SUPPORT=y" in conf, icd)
                 self.assertEqual("CONFIG_PWM=y" in conf, model == "light_bulb")
                 self.assertEqual("&arduino_p1_10" in overlay, model == "light_bulb")
                 self.assertNotIn("&arduino_p1_10", (app / "boot.overlay").read_text(encoding="utf-8"))
                 self.assertEqual("CONFIG_CHIP_APP_ZAP_DIR=" in conf, model == "manufacturer_specific")
                 self.assertEqual("CONFIG_CHIP_ENABLE_READ_CLIENT=y" in conf, model == "light_switch")
+
+    def test_windows_archive_path(self):
+        """! @brief GNU ar의 제조사 모델 입력 길이가 259자에서 260자로 늘어날 때만 거부합니다."""
+        sdk = Path("C:/Users/alice/ncs/v3.4.2")
+        build = Path("v1/9f/9f4865414daff04b1a8f87c971e628de/build")
+        matter_build.validate_windows_archive_path(Path("C:/123456789") / build, sdk, "manufacturer_specific")
+        with self.assertRaisesRegex(AdapterError, "260자"):
+            matter_build.validate_windows_archive_path(Path("C:/1234567890") / build, sdk, "manufacturer_specific")
+        matter_build.validate_windows_archive_path(Path("C:/1234567890") / build, sdk, "template")
 
     def test_generated_inputs(self):
         """! @brief 입력을 하나씩 바꿀 때 선택한 모델의 생성 파일 지문만 바뀌어야 합니다."""

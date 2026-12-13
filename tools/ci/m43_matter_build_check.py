@@ -216,6 +216,14 @@ def check_rejections(path: Path) -> list[str]:
         matter_build.validate_configuration(root, sdk, model)
         alternative = "template" if model != "template" else "light_bulb"
         reject("wrong_model", matter_build.validate_configuration, root, sdk, alternative)
+        if model in matter_build.ICD_MODELS:
+            config = root / "app/zephyr/.config"
+            original = config.read_text(encoding="utf-8")
+            for flag in ("CHIP_ICD_CHECK_IN_SUPPORT", "CHIP_ICD_UAT_SUPPORT"):
+                config.write_text(original.replace(f"CONFIG_{flag}=y", f"# CONFIG_{flag} is not set"),
+                                  encoding="utf-8", newline="\n")
+                reject(flag.lower(), matter_build.validate_configuration, root, sdk, model)
+            config.write_text(original, encoding="utf-8", newline="\n")
         graph = root / "app/build.ninja"
         ninja = graph.read_text(encoding="utf-8")
         graph.write_text(ninja + f"\nDEFINES = -DNUCODE_MATTER_{alternative.upper()}=1\n", encoding="utf-8")

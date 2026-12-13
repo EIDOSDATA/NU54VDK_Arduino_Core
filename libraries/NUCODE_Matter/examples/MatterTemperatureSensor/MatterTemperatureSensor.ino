@@ -16,7 +16,7 @@
  * @par Upload probe
  * 빌드 전용입니다. 프로브와 장치 기록을 사용하지 않습니다.
  * @par 추가 조건
- * 모의 온도 입력, 범위 -10~30 °C
+ * 모의 온도 입력, 범위 -10~30 °C; P1.08 버튼으로 ICD 활성 모드를 요청합니다.
  * @par 준비물
  * - NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다.
  * @par 설정
@@ -49,7 +49,7 @@
  * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `f0b8ad4c737745efc407b294d99fbc2279ea09a1`, Zephyr `9133dab6b066f9d43a04aa6f645473f499d97522`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_Matter/MatterTemperatureSensor`, sha256 `0ee8938609fab891c8239ca198d9cdd8be0fc50b7572579cb3abbdc5da2f22ba`
+ * identity `NUCODE_Matter/MatterTemperatureSensor`, sha256 `9bbc7e2c9c2e6c03156697ef3566872937083a742dfac87ca1a3d031abeb7c6c`
  * @nucode_example_setup_end */
 
 /**
@@ -58,11 +58,14 @@
  * @details 빌드 전용입니다. 등록 창은 시리얼에서 c를 요청할 때만 엽니다.
  */
 #include <NUCODE_Matter.h>
+#include <NUCODE_MatterButton.h>
 
 using nucode::Matter;
 using namespace nucode::matter;
 
 static bool running;
+static Button activeButton;
+static bool activeButtonReady;
 
 /** @brief 즉시 거부와 비동기 완료를 구분합니다. */
 static void accepted(uint32_t id)
@@ -108,6 +111,11 @@ void setup()
 {
     Serial.begin(115200);
     pinMode(LED_BUILTIN, OUTPUT);
+    activeButtonReady = activeButton.begin(PIN_BUTTON2);
+    if (!activeButtonReady)
+    {
+        Serial.println("ICD button error");
+    }
 
     running = Matter::begin<Model::temperature_sensor>();
     if (!running)
@@ -131,6 +139,19 @@ void loop()
     }
     const auto &device = status.endpoint;
     digitalWrite(LED_BUILTIN, device.identifying && (millis() / 250U) % 2U ? HIGH : LOW);
+    if (activeButtonReady)
+    {
+        const auto input = activeButton.poll();
+        if (input == ButtonEvent::error)
+        {
+            activeButtonReady = false;
+            Serial.println("ICD button read error");
+        }
+        else if (input == ButtonEvent::pressed)
+        {
+            accepted(Matter::request(Command::user_active));
+        }
+    }
     const int key = Serial.available() ? Serial.read() : -1;
     if (key == 'c')
     {

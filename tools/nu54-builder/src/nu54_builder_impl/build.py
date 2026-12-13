@@ -172,7 +172,9 @@ def configure_command(
             )
         )
     if profile_id == "matter":
-        from .matter_build import configure
+        from .matter_build import configure, selected_model, validate_windows_archive_path
+        if sys.platform == "win32":
+            validate_windows_archive_path(paths["zephyr_build"], tools["ncs_root"], selected_model(args.fqbn))
         return command + configure(paths["app"], tools["ncs_root"], build_platform)
     overlay = paths["app"] / "app.overlay"
     if overlay.is_file():

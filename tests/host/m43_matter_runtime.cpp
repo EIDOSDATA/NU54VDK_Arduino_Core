@@ -69,6 +69,7 @@ namespace
         startSketch();
         assert(!Matter::write(Command::refresh, 1));
         assert(!Matter::write(Command::contact, 2));
+        assert(!Matter::request(Command::user_active));
         const auto id = Matter::write(Command::temperature, missingTemperature);
         assert(id);
         deliver(id);

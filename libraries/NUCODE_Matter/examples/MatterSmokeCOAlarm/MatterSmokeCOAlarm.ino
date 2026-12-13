@@ -16,7 +16,7 @@
  * @par Upload probe
  * 빌드 전용입니다. 프로브와 장치 기록을 사용하지 않습니다.
  * @par 추가 조건
- * 모의 경보만 사용, 실제 안전 감지 용도로 사용 금지
+ * 모의 경보만 사용, 실제 안전 감지 용도로 사용 금지; P1.08 버튼으로 ICD 활성 모드를 요청합니다.
  * @par 준비물
  * - NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다.
  * @par 설정
@@ -49,7 +49,7 @@
  * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `f0b8ad4c737745efc407b294d99fbc2279ea09a1`, Zephyr `9133dab6b066f9d43a04aa6f645473f499d97522`입니다.
  * build `clean_installed_compile_required`, runtime `procedure_documented_not_physical_pass`
  * @par Metadata
- * identity `NUCODE_Matter/MatterSmokeCOAlarm`, sha256 `f20fdd073e96f5d21ad000b976a6ce97979253f62ea976abd62d7e361b1fb180`
+ * identity `NUCODE_Matter/MatterSmokeCOAlarm`, sha256 `0e189a74463ad6eaa3f73fed539e257356314bd6dc0122a4bff032afc726c360`
  * @nucode_example_setup_end */
 
 /**
@@ -58,11 +58,14 @@
  * @details 빌드 전용입니다. 등록 창은 시리얼에서 c를 요청할 때만 엽니다.
  */
 #include <NUCODE_Matter.h>
+#include <NUCODE_MatterButton.h>
 
 using nucode::Matter;
 using namespace nucode::matter;
 
 static bool running;
+static Button activeButton;
+static bool activeButtonReady;
 static bool testing;
 static uint32_t started;
 
@@ -107,6 +110,11 @@ void setup()
 {
     Serial.begin(115200);
     pinMode(LED_BUILTIN, OUTPUT);
+    activeButtonReady = activeButton.begin(PIN_BUTTON2);
+    if (!activeButtonReady)
+    {
+        Serial.println("ICD button error");
+    }
 
     running = Matter::begin<Model::smoke_co_alarm>();
     if (!running)
@@ -130,6 +138,19 @@ void loop()
     }
     const auto &device = status.endpoint;
     digitalWrite(LED_BUILTIN, device.identifying && (millis() / 250U) % 2U ? HIGH : LOW);
+    if (activeButtonReady)
+    {
+        const auto input = activeButton.poll();
+        if (input == ButtonEvent::error)
+        {
+            activeButtonReady = false;
+            Serial.println("ICD button read error");
+        }
+        else if (input == ButtonEvent::pressed)
+        {
+            accepted(Matter::request(Command::user_active));
+        }
+    }
     const int key = Serial.available() ? Serial.read() : -1;
     if (key == 'c')
     {
