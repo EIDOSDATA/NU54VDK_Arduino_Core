@@ -77,6 +77,7 @@ def create_parser() -> argparse.ArgumentParser:
     debugger = subparsers.add_parser("gdbserver")
     debugger.add_argument("--platform-root", required=True)
     debugger.add_argument("--elf", required=True)
+    debugger.add_argument("--profile", default=DEFAULT_PROFILE)
     debugger.add_argument("--frontend", choices=("arduino", "ozone"), default="arduino")
     debugger.add_argument("--port", type=int, required=True)
     # Cortex-Debug's pyOCD controller also allocates a semihosting console port.
@@ -166,7 +167,7 @@ def main(arguments: Sequence[str] | None = None) -> int:
     try:
         validate_passthrough(args.command, passthrough)
         if args.command in {"prepare", "link", "flash"} and (
-            args.profile in (TFM_PROFILE, "secure_ble_dfu") or args.profile in SIGNED_UPDATE_PROFILES
+            args.profile in (TFM_PROFILE, "secure_ble_dfu", "matter") or args.profile in SIGNED_UPDATE_PROFILES
         ):
             # Installed recipes start with the dependency-free Arduino bootstrap Python.
             tools = tool_environment(canonical_path(args.platform_root))
@@ -198,6 +199,8 @@ def main(arguments: Sequence[str] | None = None) -> int:
             manage_board_aliases(canonical_path(args.platform_root))
         elif args.command == "gdbserver":
             root = canonical_path(args.platform_root)
+            if args.profile == "matter":
+                raise AdapterError("[NU54:E_DEBUG_MATTER] Matter 빌드 전용 이미지의 디버깅은 보류합니다.")
             if args.frontend == "ozone":
                 from .ozone_handoff import handoff
                 handoff(root, args.port, args.target_sha256)

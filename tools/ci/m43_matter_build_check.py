@@ -1,0 +1,240 @@
+#!/usr/bin/env python3
+"""! @brief M43-W01의 Arduino CLI 빌드를 다시 읽어 서명과 생성 모델, 이미지 분리를 확인합니다.
+@details 빌드 캐시가 보존된 개발 PC에서 고정 SDK의 Python으로 실행합니다. 장치와 통신하지 않습니다.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import re
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "tools/nu54-builder/src"))
+sys.path.insert(0, str(ROOT / "tools/ci"))
+from m42_matter_layout import linker_map, parse_dts
+from m42_matter_security import check_factory
+from nu54_builder_impl import artifacts, matter_build
+from nu54_builder_impl.cache import cache_key_for_manifest
+from nu54_builder_impl.common import AdapterError, file_sha256, optional_file_sha256
+from nu54_builder_impl.environment import tool_environment
+
+
+def expect(condition: bool, reason: str) -> None:
+    """! @brief 검증 실패 시 설정 원문을 출력하지 않습니다."""
+    if not condition:
+        raise ValueError(reason)
+
+
+def load(path: Path, profile: str) -> tuple[dict, Path]:
+    """! @brief 현재 빌드에 연결된 캐시, 실제 소스와 내보낸 네 파일을 대조합니다."""
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    context = manifest["context"]
+    cache = manifest["cache"]
+    target = cache["input_manifest"]["target"]
+    expect(context["profile"] == target["profile"] == profile and context["state"] == "built",
+           "선택한 Feature set 또는 빌드 완료 상태 불일치")
+    expect(context["sysbuild"] is manifest["sysbuild"] is target["sysbuild"] is (profile == "matter"),
+           "sysbuild 활성 상태 불일치")
+    expect(context["fqbn"] == target["fqbn"] == manifest["fqbn"], "Arduino 보드 선택 불일치")
+    expect(context["ncs_version"] == "v3.4.2", "SDK 버전 불일치")
+    expect(context["cache_key"] == cache["key"] == cache_key_for_manifest(cache["input_manifest"]),
+           "캐시 키 불일치")
+    build = Path(context["zephyr_build_dir"])
+    expect(build.resolve() == Path(cache["cache_dir"]).resolve() / "build", "캐시 디렉터리 불일치")
+    expect(optional_file_sha256(Path(context["app_dir"]) / "sources.cmake") == cache["source_manifest_sha256"],
+           "소스 목록 불일치")
+    for source in manifest["source_inputs"]["sources"]:
+        expect(file_sha256(Path(source["compiled_path"])) == source["sha256"], "컴파일 소스 변경")
+    expect(set(manifest["artifacts"]) == {"elf", "map", "bin", "hex"}, "내보내기 목록 불일치")
+    for extension in manifest["artifacts"]:
+        artifacts.validate_manifest_artifact(manifest, extension, path.parent)
+    return manifest, build
+
+
+def linked_images(build: Path) -> dict:
+    """! @brief 두 이미지의 최종 메모리 배치와 부트로더 보호를 앱과 별도로 대조합니다."""
+    results = {}
+    for image, label in (("app", "slot0"), ("mcuboot", "boot")):
+        directory = build / image / "zephyr"
+        parts = parse_dts((directory / "zephyr.dts").read_text(encoding="utf-8"), label, "off")
+        config = matter_build.settings(directory / ".config")
+        layout = (directory / "zephyr.map").read_text(encoding="utf-8", errors="replace")
+        end = re.search(r"(0x[0-9a-f]+)\s+_image_ram_end = ", layout)
+        expect(end is not None, "RAM 끝 주소 누락")
+        used = {"RAM": int(end[1], 16) - 0x20000000, "FLASH": (directory / "zephyr.bin").stat().st_size}
+        expect(0 < used["RAM"] <= 262144, "RAM 영역 초과")
+        results[image] = {
+            "map": linker_map(directory, config, parts[label], used),
+            "bin_bytes": used["FLASH"], "ram_extent_bytes": used["RAM"],
+            "boot_write_protection": config.get("CONFIG_FPROTECT") == "y",
+        }
+    return results
+
+
+def check_matter(path: Path) -> dict:
+    """! @brief 개발용 인증서와 산출물, SDK 단일 진입점, 수신 제한의 적용 대상을 확인합니다."""
+    data, build = load(path, "matter")
+    tools = tool_environment(ROOT)
+    sdk = tools["ncs_root"]
+    recorded = data["cache"]["input_manifest"]["ncs"]["matter"]
+    expect(recorded == matter_build.sdk_inputs(sdk, tools["sdk_lock"], tools["git"]), "데이터 모델 또는 SDK 변경")
+    files, report = matter_build.inspect(build, tools)
+    expect(report == data["matter"], "빌드 직후의 검증 원장과 다름")
+    for key, file in files.items():
+        expect(file_sha256(file) == data["artifacts"][key]["sha256"], "내보낸 앱과 캐시 산출물 불일치")
+    check_factory(build / "matter_factory_data/zephyr/factory_data.hex",
+                  sdk / "modules/lib/matter/credentials", 0x8000)
+    commands = json.loads((build / "app/compile_commands.json").read_text(encoding="utf-8"))
+    sources = [Path(item["file"]).as_posix() for item in commands]
+    for name in ("cores/arduino/main.cpp", "MatterBuild.ino.cpp", "NUCODE_Matter.cpp",
+                 "samples/matter/common/src/app/matter_init.cpp", "default_zap/zap-generated/callback-stub.cpp"):
+        expect(sum(source.endswith("/" + name) for source in sources) == 1, "소스 누락 또는 중복 " + name)
+    for option, target in (("Nu54DeferConfirmation", "matter_init.cpp"),
+                           ("Nu54DeferRequestor", "matter_event_handler.cpp"),
+                           ("matter_stream.h", "dfu_target_mcuboot.c")):
+        matches = [Path(item["file"]).name for item in commands if option in item["command"]]
+        expect(matches == [target], "소스별 보호 옵션 불일치 " + option)
+    dts = (build / "app/zephyr/zephyr.dts").read_text(encoding="utf-8")
+    pins = re.findall(r"^\s*arduino_p[012]_\d\d:", dts, re.M)
+    expect(len(pins) == 31, "Arduino 핀 개수 불일치")
+    expect(all(marker in dts for marker in ("pwm-led0 = &pwm_led1;", "pwms = < &pwm20 0x0 0x1312d00 0x0 >;",
+                                            "pinctrl-0 = < &pwm20_default >;", "psels = < 0x1600002a >;",
+                                            "arduino_p1_10: pin-p1-10", "gpios = < &gpio1 0xa 0x0 >;")),
+           "보드의 LED1과 PWM20 채널 배치 불일치")
+    expect(matter_build.settings(build / "app/zephyr/.config").get("CONFIG_PWM") != "y", "템플릿의 PWM 점유")
+    expect(data["context"]["selected_libraries"] == ["NUCODE_Matter"], "라이브러리 선택 불일치")
+    return {
+        "result": "PASS_BUILD_ONLY", "matter": report, "sdk_inputs": recorded, "pin_count": len(pins),
+        "linked_images": linked_images(build), "led1": {"pwm": "PWM20.0", "gpio": "P1.10", "pwm_driver": False},
+        "development_dac_challenge": True, "signature_verification": ["hex", "bin"],
+        "artifacts": {name: {"bytes": file.stat().st_size, "sha256": file_sha256(file)} for name, file in files.items()},
+        "flash": data["resource_audit"]["flash"], "ram": data["resource_audit"]["ram"],
+        "cache_key": data["cache"]["key"], "hardware": "NOT_RUN",
+    }
+
+
+def check_rejections(path: Path) -> list[str]:
+    """! @brief 성공한 빌드의 복사본만 변경하고 수신 범위와 보호 설정 위반을 거부하는지 확인합니다."""
+    from intelhex import IntelHex
+
+    _, build = load(path, "matter")
+    sdk = tool_environment(ROOT)["ncs_root"]
+    app = build / "app/zephyr"
+    binary = app / "zephyr.signed.bin"
+    data = binary.read_bytes()
+    bundle = (build / "dfu_multi_image.bin").read_bytes()
+    ota = (build / "matter.ota").read_bytes()
+    refused = []
+
+    def reject(name, operation, *args):
+        """! @brief 빌더가 명시적으로 거부한 경우만 집계합니다."""
+        try:
+            operation(*args)
+        except AdapterError:
+            refused.append(name)
+            return
+        raise ValueError("잘못된 입력이 통과했습니다. " + name)
+
+    def flip(value: bytes, offset: int) -> bytes:
+        """! @brief 한 비트만 변경합니다."""
+        copy = bytearray(value)
+        copy[offset] ^= 1
+        return bytes(copy)
+
+    for name, index in (("ota_magic", 0), ("ota_total", 4), ("ota_header_size", 12),
+                        ("ota_digest", len(ota) - len(bundle) - 2), ("ota_payload", -1),
+                        ("ota_number", ota.index(bytes.fromhex("00020403"), 16)),
+                        ("ota_label", ota.index(b"3.4.2+0", 16))):
+        reject(name, matter_build.validate_update, bundle, flip(ota, index), data, sdk)
+    reject("dfu_image", matter_build.validate_update, bundle, ota, flip(data, 4096), sdk)
+    reject("dfu_length", matter_build.validate_update, flip(bundle, 1), ota, data, sdk)
+    reject("factory_as_app", matter_build.app_write_plan, build / "matter_factory_data/zephyr/factory_data.hex", binary)
+    reject("boot_as_app", matter_build.app_write_plan, build / "mcuboot/zephyr/zephyr.hex", binary)
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        raw = root / "test.bin"
+        image = root / "test.hex"
+        for name, index in (("magic", 0), ("origin", 4), ("header", 8),
+                            ("length", 12), ("flags", 16), ("version", 20)):
+            content = flip(data, index)
+            raw.write_bytes(content)
+            lines = IntelHex()
+            lines.frombytes(content, offset=0xd000)
+            lines.write_hex_file(str(image))
+            reject("app_" + name, matter_build.app_write_plan, image, raw)
+        raw.write_bytes(bytes(matter_build.CAPACITY + 1))
+        reject("oversize", matter_build.app_write_plan, app / "zephyr.signed.hex", raw)
+
+        for file in ("app/zephyr/zephyr.dts", "app/build.ninja", "mcuboot/zephyr/zephyr.dts",
+                     "app/zephyr/.config", "zephyr/.config", "mcuboot/zephyr/.config", "domains.yaml"):
+            target = root / file
+            target.parent.mkdir(parents=True, exist_ok=True)
+            content = (build / file).read_text(encoding="utf-8")
+            if file == "domains.yaml":
+                content = content.replace(build.as_posix(), root.as_posix())
+            target.write_text(content, encoding="utf-8", newline="\n")
+        matter_build.validate_configuration(root, sdk)
+        for file, name, old, new in (
+            ("mcuboot/zephyr/.config", "boot_protection", "CONFIG_FPROTECT=y", "# CONFIG_FPROTECT is not set"),
+            ("app/zephyr/.config", "huk_write", "# CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT is not set",
+             "CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT=y"),
+            ("app/zephyr/.config", "key_import", "# CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS is not set",
+             "CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS=y"),
+            ("zephyr/.config", "factory_merge", "# SB_CONFIG_MATTER_FACTORY_DATA_MERGE_WITH_FIRMWARE is not set",
+             "SB_CONFIG_MATTER_FACTORY_DATA_MERGE_WITH_FIRMWARE=y"),
+            ("mcuboot/zephyr/zephyr.dts", "boot_storage", "0x162000 0xa000", "0x163000 0xa000"),
+            ("app/zephyr/zephyr.dts", "app_storage", "0x161000 0x1000", "0x162000 0x1000"),
+            ("app/build.ninja", "early_confirm", "Nu54DeferConfirmation", "Invalid"),
+            ("app/build.ninja", "early_start", "Nu54DeferRequestor", "Invalid"),
+            ("app/build.ninja", "unbounded", "matter_stream.h", "other.h"),
+        ):
+            target = root / file
+            content = target.read_text(encoding="utf-8")
+            expect(old in content, "검사 기준 누락 " + name)
+            target.write_text(content.replace(old, new), encoding="utf-8", newline="\n")
+            reject(name, matter_build.validate_configuration, root, sdk)
+            target.write_text(content, encoding="utf-8", newline="\n")
+    return refused
+
+
+def check_standard(path: Path) -> dict:
+    """! @brief 일반 스케치의 설정과 링크 입력에 Matter 의존성이 없는지 검사합니다."""
+    data, build = load(path, "standard")
+    expect("matter" not in data and "matter" not in data["cache"]["input_manifest"]["ncs"], "일반 캐시 오염")
+    config = matter_build.settings(build / "zephyr/.config")
+    expect(config.get("CONFIG_CHIP") != "y" and config.get("CONFIG_BOOTLOADER_MCUBOOT") != "y",
+           "일반 스케치에 Matter 또는 MCUboot 활성화")
+    graph = (build / "build.ninja").read_text(encoding="utf-8")
+    expect(all(name not in graph for name in ("NUCODE_Matter.cpp", "matter_init.cpp", "matter_stream.h",
+                                              "matter_guard.cpp", "zap-generated/callback-stub.cpp")),
+           "일반 빌드에 Matter 소스 포함")
+    artifacts.reject_matter_flash(build, sysbuild=False)
+    return {"result": "PASS_STANDARD_ISOLATION", "elf_sha256": data["artifacts"]["elf"]["sha256"],
+            "cache_key": data["cache"]["key"]}
+
+
+def main() -> None:
+    """! @brief 경로와 등록 비밀값을 제외한 검증 수치만 출력합니다."""
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--matter", type=Path, required=True)
+    parser.add_argument("--standard", type=Path)
+    parser.add_argument("--test-rejections", action="store_true", help="복사한 빌드의 거부 조건을 검사합니다.")
+    options = parser.parse_args()
+    try:
+        report = check_matter(options.matter.resolve())
+        if options.test_rejections:
+            report["rejected_inputs"] = check_rejections(options.matter.resolve())
+        if options.standard:
+            report["standard"] = check_standard(options.standard.resolve())
+            expect(report["standard"]["cache_key"] != report["cache_key"], "프로필 간 캐시 키 중복")
+    except (ValueError, AdapterError) as error:
+        raise SystemExit(str(error)) from None
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()

@@ -4,6 +4,86 @@
   "historical_snapshot_note": "기존 baseline·scope·current_state·preservation·checks·documents는 295번 M32 전수 감사 당시의 snapshot으로 보존한다. 그 이후 변경은 follow_up_reviews에 별도 기록하며 해당 범위의 최신 hash·상태가 우선한다. 후속 검토의 범위와 실제 실행한 검사는 각 항목에 기록한다.",
   "follow_up_reviews": [
     {
+      "id": "m43-matter-build-windows",
+      "date": "2026-12-13",
+      "reviewed_parent": "45d17c55d1cf66b0bb91166ddca8380d0acc57f1",
+      "scope": "M43-W01 Windows Arduino CLI에서 Matter 전용 프로필과 Standard Blink의 분리, 서명 이미지, 부트로더 쓰기 보호, 수신 범위와 자동 확정 보류를 검증했다.",
+      "checks": {
+        "including_board_submodule": {
+          "markdown_files": 610,
+          "local_references": 6968,
+          "heading_or_anchor_references": 342
+        },
+        "unresolved_local_references": 0,
+        "unresolved_heading_or_anchor_references": 0,
+        "intentional_replacement_characters": "v0.5.0 문제 해결 문서와 완료 TODO의 문자 깨짐 예시를 보존했다.",
+        "device_tests": "NOT_RUN",
+        "host_tests_passed": 246,
+        "rejected_arduino_inputs": 27,
+        "passed_commands": [
+          "tools/ci/run_m12_gate.py docs",
+          "tools/ci/run_m12_gate.py inventory",
+          "tools/ci/run_m12_gate.py contract",
+          "tools/examples/sync_example_guidance.py --check",
+          "tools/coverage/m17_coverage.py render --check",
+          "tools/bluetooth/m31_contract.py --check",
+          "tools/bluetooth/m32_contract.py --check"
+        ]
+      },
+      "documents": [
+        {
+          "path": "00_Docs/00_사전 리서치/06_Matter_지원_사전조사.md",
+          "sha256_utf8_lf": "bb4f07571b69b001c3c94fcd29ae0845df9f034633489cd31f3cd8ca3cea519a",
+          "bytes_utf8_lf": 20892
+        },
+        {
+          "path": "00_Docs/01_아두이노 코어 설계/02_구현_로드맵.md",
+          "sha256_utf8_lf": "5026a598ae7cc448c947f0f8e21503dd3b8ecf684dfea698bf10de3c9c9d9627",
+          "bytes_utf8_lf": 54746
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/05_업로드와_디버그.md",
+          "sha256_utf8_lf": "a2433eab45ad66190e74edc0ee91339c6c64e38380c7506b6fee422d70908b5d",
+          "bytes_utf8_lf": 23533
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/19_M42_Matter_보안과_시험_장비.md",
+          "sha256_utf8_lf": "ec072033e708ac8faa60e40d6ebba6a52615d2d4e347d2eef526011e96a22598",
+          "bytes_utf8_lf": 20703
+        },
+        {
+          "path": "00_Docs/02_빌드 설계/20_M43_Matter_Arduino_빌드.md",
+          "sha256_utf8_lf": "43b6d726093090ff671699c44bb302b76f30aa4815a09d87973096f07146a053",
+          "bytes_utf8_lf": 11682
+        },
+        {
+          "path": "00_Docs/04_검증 기록/evidence/m43-matter-build-windows11.json",
+          "sha256_utf8_lf": "fd5dfea8ac524438ccb58ce0c068b17c93a7a2d183b08ab8bfbeb2d66fcab8d8",
+          "bytes_utf8_lf": 19684
+        },
+        {
+          "path": "00_Docs/04_검증 기록/README.md",
+          "sha256_utf8_lf": "921ace67f7f9167c79bf8a56054cfc4d1f1c2e81f37707a27a32b545d02c9522",
+          "bytes_utf8_lf": 70793
+        },
+        {
+          "path": "00_Docs/HANDOFF.md",
+          "sha256_utf8_lf": "0dbab60c832d002a3fd50be7a0d4effd56aba3edeec56d9274bfa40a1bb520eb",
+          "bytes_utf8_lf": 10932
+        },
+        {
+          "path": "00_Docs/README.md",
+          "sha256_utf8_lf": "5bab563839901b782ed09299ef61e2079ccfa3bc346fe7b7eed1622e3a34f150",
+          "bytes_utf8_lf": 12853
+        },
+        {
+          "path": "00_Docs/TODO_v0.10.0.md",
+          "sha256_utf8_lf": "a3c565ef98c0ce282f3cb472182b926d8d66db2bac041d0dad2734059a114405",
+          "bytes_utf8_lf": 12115
+        }
+      ]
+    },
+    {
       "id": "m42-security-equipment",
       "date": "2026-12-13",
       "reviewed_parent": "61885e05c6d833b69a422f7303f75fcde2887073",

@@ -1,0 +1,16 @@
+{
+  "schema_version": 3,
+  "id": "nucode.matter",
+  "requires": [
+    "matter"
+  ],
+  "capabilities": [],
+  "conf": [],
+  "overlays": [],
+  "resolved_conf": [],
+  "resolved_overlays": [],
+  "conflicts": [],
+  "compatible_profiles": [
+    "matter"
+  ]
+}

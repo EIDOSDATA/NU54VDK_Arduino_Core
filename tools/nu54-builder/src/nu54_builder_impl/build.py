@@ -171,6 +171,9 @@ def configure_command(
                 f"-DCMAKE_CXX_COMPILER_LAUNCHER={ccache.as_posix()}",
             )
         )
+    if profile_id == "matter":
+        from .matter_build import configure
+        return command + configure(paths["app"], tools["ncs_root"], build_platform)
     overlay = paths["app"] / "app.overlay"
     if overlay.is_file():
         command.append(f"-DDTC_OVERLAY_FILE={overlay.as_posix()}")
@@ -214,7 +217,8 @@ def materialize_application(
         if not (template / required).is_file():
             raise AdapterError(f"Zephyr application template이 불완전합니다: {template / required}")
     app_root.mkdir(parents=True, exist_ok=True)
-    atomic_write_bytes_if_changed(app_root / "CMakeLists.txt", (template / "CMakeLists.txt").read_bytes())
+    if getattr(args, "profile", DEFAULT_PROFILE) != "matter":
+        atomic_write_bytes_if_changed(app_root / "CMakeLists.txt", (template / "CMakeLists.txt").read_bytes())
     atomic_write_bytes_if_changed(app_root / "src" / "bootstrap.cpp", (template / "src" / "bootstrap.cpp").read_bytes())
     sources = app_root / "sources.cmake"
     if not sources.exists():
@@ -227,6 +231,10 @@ def materialize_application(
         zephyr_board=args.board,
     )
     features = resolve_library_features(platform_root, profile, selected_library_names)
+    if profile["id"] == "matter":
+        from .matter_build import materialize
+        materialize(app_root, sketch_root, template, profile)
+        return
     base_config = (template / "prj.conf").read_text(encoding="utf-8").rstrip() + "\n"
     signed = profile["id"] in SIGNED_UPDATE_PROFILES
     if signed:
@@ -389,7 +397,10 @@ def prepare(args: argparse.Namespace) -> BuildContext:
     ensure_writable_cache_root(cache_root)
     tools = tool_environment(platform_root)
     sdk_lock = tools["sdk_lock"]
-    input_manifest = cache_input_manifest(session_paths, args, tools)
+    if getattr(args, "profile", DEFAULT_PROFILE) == "matter":
+        input_manifest = cache_input_manifest(session_paths, args, tools, ["NUCODE_Matter"])
+    else:
+        input_manifest = cache_input_manifest(session_paths, args, tools)
     target_manifest = input_manifest.get("target")
     sysbuild = bool(
         isinstance(target_manifest, dict) and target_manifest.get("sysbuild") is True
@@ -743,6 +754,11 @@ def link(args: argparse.Namespace) -> None:
             or context.get("toolchain_root") != tools["toolchain_root"].as_posix()
         ):
             raise AdapterError("[NU54:E_SDK_LOCK] 구성 후 SDK가 변경됐습니다. 스케치를 다시 빌드하십시오.")
+        if "matter" in (context.get("profile"), getattr(args, "profile", None)) and (
+            context.get("profile") != args.profile or context.get("fqbn") != args.fqbn
+            or context.get("sysbuild") is not True or context.get("board") != args.board
+        ):
+            raise AdapterError("[NU54:E_MATTER_BUILD] 스케치 준비 단계와 링크 단계의 대상이 다릅니다.")
         rollback_context: dict[str, Any] | None = None
         if output_manifest.is_file():
             try:
@@ -755,6 +771,11 @@ def link(args: argparse.Namespace) -> None:
         provisional_paths = paths_from_context(session_paths, context)
         records = records_for_objects(provisional_paths, args.objects, context)
         selected_libraries = selected_bundled_libraries(session_paths, records)
+        if context.get("profile") == "matter":
+            from .matter_build import validate_sources
+            validate_sources(session_paths, records)
+            if "NUCODE_Matter" not in selected_libraries:
+                raise AdapterError("[NU54:E_FEATURE_PROFILE] Matter 스케치에 NUCODE_Matter.h를 포함해 주세요.")
         profile = load_configuration_profile(
             session_paths["platform_root"],
             getattr(args, "profile", DEFAULT_PROFILE),
@@ -900,6 +921,10 @@ def link(args: argparse.Namespace) -> None:
                 memory_layout = validate_linked_code_partition(
                     zephyr_output, loaderless=not profile["sysbuild"]
                 )
+                matter_record = None
+                if profile["id"] == "matter":
+                    from .matter_build import inspect
+                    matter_artifacts, matter_record = inspect(paths["zephyr_build"], tools)
                 transport = SIGNED_UPDATE_PROFILES.get(profile["id"])
                 if transport is not None:
                     boot_build, app_build = validate_sysbuild_domains(paths["zephyr_build"])
@@ -952,6 +977,8 @@ def link(args: argparse.Namespace) -> None:
                         "secure.hex": zephyr_output.parent / "tfm" / "bin" / "tfm_s.hex",
                         "nonsecure.hex": zephyr_output / "zephyr.hex",
                     }
+                elif matter_record is not None:
+                    artifacts = matter_artifacts
                 elif profile["sysbuild"]:
                     artifacts = {
                         "elf": zephyr_output / "zephyr.elf",
@@ -1044,14 +1071,16 @@ def link(args: argparse.Namespace) -> None:
                             dt.timezone.utc
                         ).isoformat(),
                     }
-                    # Both cache-hit and clean Arduino builds export through this branch.
-                    try:
-                        prepare_debug_paths(paths["state_root"], session_paths["sketch_root"], args.fqbn,
-                                            tools["toolchain_root"], tools["compiler"])
-                        seed_debug_symbols(paths["state_root"] / "debug-sketch" / "session.elf",
-                                           Path(exported["elf"]["path"]), exported["elf"]["sha256"])
-                    except (AdapterError, OSError) as error:
-                        print(f"[NU54:E_DEBUG_PATH] IDE 디버그 경로를 준비하지 못했습니다: {error}", file=sys.stderr)
+                    if matter_record is not None:
+                        manifest["matter"] = matter_record
+                    else:
+                        try:
+                            prepare_debug_paths(paths["state_root"], session_paths["sketch_root"], args.fqbn,
+                                                tools["toolchain_root"], tools["compiler"])
+                            seed_debug_symbols(paths["state_root"] / "debug-sketch" / "session.elf",
+                                               Path(exported["elf"]["path"]), exported["elf"]["sha256"])
+                        except (AdapterError, OSError) as error:
+                            print(f"[NU54:E_DEBUG_PATH] IDE 디버그 경로를 준비하지 못했습니다: {error}", file=sys.stderr)
                     # Artifact와 context가 모두 완성된 뒤 manifest를 마지막으로 공개합니다.
                     atomic_write_json(output_manifest, manifest)
                     transition_cache_state(

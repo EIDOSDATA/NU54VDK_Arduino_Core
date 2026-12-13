@@ -34,6 +34,7 @@ class M13ProfileContractTests(unittest.TestCase):
         self.assertEqual(
             {MODULE.load_library_feature(ROOT, name)["id"] for name in MODULE.FEATURE_ALLOWLIST},
             {
+                "nucode.matter",
                 "nucode.ble.nus",
                 "nucode.ble.iso",
                 "nucode.ble.audio",

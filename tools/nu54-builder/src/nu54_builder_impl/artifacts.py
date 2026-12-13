@@ -835,6 +835,8 @@ def validate_domain_hex(image: Path) -> None:
 
 ## @brief M8 upload가 사용할 manifest와 native Zephyr artifact를 검증합니다.
 def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
+    if getattr(args, "profile", None) == "matter":
+        raise AdapterError("[NU54:E_FLASH_MATTER] Matter의 장치 배치와 갱신 상태를 확인할 수 없습니다.")
     build_path = canonical_path(args.build_path)
     manifest_path = canonical_path(args.manifest)
     expected_manifest = build_path / f"{args.project_name}.nu54-build.json"
@@ -859,6 +861,8 @@ def validate_flash_manifest(args: argparse.Namespace) -> dict[str, Any]:
     context = manifest.get("context")
     if not isinstance(context, dict):
         raise AdapterError("[NU54:E_FLASH_CONTEXT] manifest에 build context가 없습니다.")
+    if context.get("profile") == "matter" or "matter" in manifest:
+        raise AdapterError("[NU54:E_FLASH_MATTER] Matter 앱은 일반 업로드 경로에서 사용할 수 없습니다.")
     if context.get("schema_version") != SESSION_CONTEXT_SCHEMA_VERSION:
         raise AdapterError("[NU54:E_FLASH_CONTEXT] 지원하지 않는 session context version입니다.")
     if context.get("state") != "built":

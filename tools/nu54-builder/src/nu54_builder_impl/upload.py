@@ -723,6 +723,8 @@ def flash_batch(args: argparse.Namespace, inputs: dict[str, Any], tools: dict[st
 
 ## @brief 검증된 Full Zephyr image를 선택 runner로 일반 upload합니다.
 def flash(args: argparse.Namespace) -> None:
+    if getattr(args, "profile", None) == "matter":
+        raise AdapterError("[NU54:E_FLASH_MATTER] Matter는 빌드 전용입니다. 확인되지 않은 장치에는 쓸 수 없습니다.")
     try:
         timeout_seconds = finite_timeout(getattr(args, "timeout_seconds", 180))
     except ValueError as error:

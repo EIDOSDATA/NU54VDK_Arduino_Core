@@ -1,0 +1,34 @@
+{
+  "schema_version": 3,
+  "capability_mode": "compatibility",
+  "id": "matter",
+  "display_name": "Matter over Thread (build only)",
+  "board": "nucode:zephyr:nu54dk",
+  "zephyr_board": "nrf54l15dk/nrf54l15/cpuapp/nu54dk",
+  "ncs_version": "v3.4.2",
+  "conf": "prj.conf",
+  "overlay": "app.overlay",
+  "sysbuild": true,
+  "sysbuild_files": [
+    "sysbuild.conf",
+    "Kconfig",
+    "Kconfig.sysbuild",
+    "matter.cmake",
+    "matter_guard.h",
+    "matter_guard.cpp",
+    "matter_stream.h"
+  ],
+  "signing_key_env": null,
+  "features": [
+    "gpio",
+    "time",
+    "matter"
+  ],
+  "conflicts": [
+    "bluetooth",
+    "openthread"
+  ],
+  "requires_hil": [
+    "matter_thread"
+  ]
+}

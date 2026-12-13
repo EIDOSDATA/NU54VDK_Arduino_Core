@@ -1,0 +1,41 @@
+/** @brief MCUboot와 앱이 공유하는 내장 비압축 배치입니다. */
+&cpuapp_rram {
+    /delete-node/ partitions;
+    partitions {
+        compatible = "fixed-partitions";
+        #address-cells = <1>;
+        #size-cells = <1>;
+        boot_partition: partition@0 {
+            compatible = "zephyr,mapped-partition";
+            label = "mcuboot";
+            reg = <0x0 0xd000>;
+        };
+        slot0_partition: partition@d000 {
+            compatible = "zephyr,mapped-partition";
+            label = "image-0";
+            reg = <0xd000 0xa9000>;
+        };
+        slot1_partition: partition@b6000 {
+            compatible = "zephyr,mapped-partition";
+            label = "image-1";
+            reg = <0xb6000 0xaa000>;
+        };
+        factory_data_partition: partition@161000 {
+            compatible = "zephyr,mapped-partition";
+            label = "factory-data";
+            reg = <0x161000 0x1000>;
+        };
+        storage_partition: partition@162000 {
+            compatible = "zephyr,mapped-partition";
+            label = "storage";
+            reg = <0x162000 0xa000>;
+        };
+    };
+};
+
+/ { aliases { watchdog0 = &wdt31; }; };
+&wdt31 { status = "okay"; };
+
+/** @brief GPIO의 물리 핀 정보만 가져옵니다. RRAM 배치는 위 정의를 유지합니다. */
+#include <nucode/nu54dk-arduino-connectors.dtsi>
+#include <nucode/nu54dk-arduino-pins.dtsi>

@@ -72,6 +72,7 @@ CAPABILITY_PROBE_SCHEMA_VERSION = 1
 
 
 FEATURE_ALLOWLIST = {
+    "NUCODE_Matter": "nucode.matter",
     "NUCODE_BLE": "nucode.ble.nus",
     "NUCODE_BLE_ISO": "nucode.ble.iso",
     "NUCODE_BLE_Audio": "nucode.ble.audio",

@@ -126,7 +126,15 @@ def load_configuration_profile(
     signing_key_env = document["signing_key_env"]
     if signing_key_env is not None and not isinstance(signing_key_env, str):
         raise AdapterError("[NU54:E_PROFILE_SCHEMA] signing_key_env는 문자열 또는 null이어야 합니다.")
-    if tfm:
+    if profile_id == "matter":
+        if (
+            zephyr_board != DEFAULT_BOARD or not document["sysbuild"] or signing_key_env is not None
+            or document["capability_mode"] != "compatibility"
+            or document["sysbuild_files"] != ['sysbuild.conf', 'Kconfig', 'Kconfig.sysbuild',
+                                               'matter.cmake', 'matter_guard.h', 'matter_guard.cpp', 'matter_stream.h']
+        ):
+            raise AdapterError("[NU54:E_PROFILE_SCHEMA] Matter 개발용 sysbuild 입력이 다릅니다.")
+    elif tfm:
         if (
             not document["sysbuild"]
             or document["sysbuild_files"] != ["sysbuild.conf"]
@@ -253,6 +261,8 @@ def resolve_library_features(
     platform_root: Path, profile: dict[str, Any], library_names: Sequence[str]
 ) -> list[dict[str, Any]]:
     resolved: list[dict[str, Any]] = []
+    if profile["id"] == "matter" and set(library_names) - {"NUCODE_Matter"}:
+        raise AdapterError("[NU54:E_FEATURE_PROFILE] Matter는 전용 라이브러리만 지원합니다.")
     profile_features = set(profile["features"])
     selected = [
         feature

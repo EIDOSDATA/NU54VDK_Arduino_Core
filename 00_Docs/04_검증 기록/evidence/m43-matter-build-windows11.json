@@ -1,0 +1,565 @@
+{
+  "menu": {
+    "options": 19,
+    "default": "standard",
+    "selected": "matter",
+    "display": "Matter over Thread (build only)"
+  },
+  "schema_version": 1,
+  "stage": "M43-W01",
+  "date": "2026-12-13",
+  "result": "PASS_BUILD_ONLY",
+  "scope": "Windows 11에서 로컬 개발 소스의 Arduino CLI 컴파일, 산출물 대조와 호스트 시험",
+  "branch": "Dev-0.10.0",
+  "base_commit": "45d17c55d1cf66b0bb91166ddca8380d0acc57f1",
+  "source": {
+    "origin": "uncommitted work tree at build time, isolated Arduino data directory, source linked locally",
+    "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+    "platform_input_hash": "sha256:0a73d39f3229975eb339f1d59a30db28014dc7bfc76fafa0fc4ccf17d31491a4",
+    "ncs": "v3.4.2",
+    "nrf_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+    "sdk_local_modifications": "pre-existing, same workspace as M42. Clean CI reproduction not evaluated.",
+    "toolchain": "5f5ef0cea0",
+    "platform_version_field": "0.9.0",
+    "files": {
+      "boards.txt": {
+        "sha256": "8ca677a0cb6bb9222bdaaffc1d0529533cb835f4724c9ee5ac38d3e5ea80e44a",
+        "bytes": 6415
+      },
+      "libraries/NUCODE_Matter/library.properties": {
+        "sha256": "1c5e8dc43a2b37584d71a1e4ede5f0ec574b726108d444664db319f14927eabf",
+        "bytes": 352
+      },
+      "libraries/NUCODE_Matter/src/NUCODE_Matter.cpp": {
+        "sha256": "a8fc7231b1bad6ad4ca875e27b4ee7d73f741ffdacb7eaf2b13cb890b03bfd53",
+        "bytes": 418
+      },
+      "libraries/NUCODE_Matter/src/NUCODE_Matter.h": {
+        "sha256": "4043d1e79091d8fdaee5265d8bcde9f381b119997d2d59b3c095d70740b09a46",
+        "bytes": 389
+      },
+      "libraries/NUCODE_Matter/zephyr/feature.yml": {
+        "sha256": "e64e3af14adb3e7d1608098cfa01cd41bff7a49dc330cacafe07babf21c83123",
+        "bytes": 253
+      },
+      "platform.txt": {
+        "sha256": "bb9e8304c4ca77b569c8e14b0d5d347aa919d953e9ae0ed81ab739d0dc290c3f",
+        "bytes": 6845
+      },
+      "tests/host/fixtures/MatterBuild/MatterBuild.ino": {
+        "sha256": "e8c138af6c949ef2d64ca1d7a8318381e8ba06a93d2e8affa65ff671610edc4f",
+        "bytes": 446
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/artifacts.py": {
+        "sha256": "cdadb2accab01674bf10a59fe3a13757fa30de39c5b84acf0f75d9f3210b0ebd",
+        "bytes": 48207
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/build.py": {
+        "sha256": "ef330fb1988d278b41e24620a8549931b636a57a98c531f68251fe735c173323",
+        "bytes": 54389
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/cache.py": {
+        "sha256": "2402b9e42f762360dfcbaa0fd28be36485dbb4df5e3d4ba3e9d8ec1101e8c048",
+        "bytes": 25885
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/cli.py": {
+        "sha256": "64fead172d331fe7ac36f4155cbaac2ba58649c3d3aff66d4644b965b4b6b632",
+        "bytes": 10801
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/common.py": {
+        "sha256": "447695a47c7f3d3827dea9a6179406fa7537f7709ff6997c5896a1195b62e43a",
+        "bytes": 16577
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/configuration.py": {
+        "sha256": "df21299dfef3936d7be73f0670c8c7b1b7d4b2588ec83aab7c9be374e72f0371",
+        "bytes": 15001
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/matter_build.py": {
+        "sha256": "efbcf8d73dd186e24c300e10fb8645f80c8c92975b6acf30b03d85b6d5c7ccf9",
+        "bytes": 16503
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/progress.py": {
+        "sha256": "5c9c297a4f8d74587bfe8f1e46cf2188053c5c59f74a5b1a40ec054c95e03800",
+        "bytes": 8065
+      },
+      "tools/nu54-builder/src/nu54_builder_impl/upload.py": {
+        "sha256": "339380175cb7cdc12e4b78878a4725ae08baa95a14656b517125523e071e5392",
+        "bytes": 38129
+      },
+      "variants/nu54dk/profiles/matter/app.overlay": {
+        "sha256": "7a5f4f231a92de8131858823f84945f3b0a3db34cce80cbdcad4cf9b9e5f4ed5",
+        "bytes": 1392
+      },
+      "variants/nu54dk/profiles/matter/Kconfig": {
+        "sha256": "9083d994acaa1c776203867701aa358d8e46cb1e614a795e84d87642face8962",
+        "bytes": 66
+      },
+      "variants/nu54dk/profiles/matter/Kconfig.sysbuild": {
+        "sha256": "23f3515ad39873f3308690cc42dc13ad1c9ef71b9d50063d8ddee15ff8d76fb9",
+        "bytes": 32
+      },
+      "variants/nu54dk/profiles/matter/matter.cmake": {
+        "sha256": "699821f5e29a025ec3c7ef2f3f8fece812482340e7b1bc10b94f11c6200968a4",
+        "bytes": 1549
+      },
+      "variants/nu54dk/profiles/matter/matter_guard.cpp": {
+        "sha256": "c3cb79b0cba607110b7742fd62f85ecab7260304d644e6c20999c0baef2f64be",
+        "bytes": 548
+      },
+      "variants/nu54dk/profiles/matter/matter_guard.h": {
+        "sha256": "c02e7e24a1f40c2d255d625fc2aa9f9052a382fef17c17d119b56a3e213c8667",
+        "bytes": 2043
+      },
+      "variants/nu54dk/profiles/matter/matter_stream.h": {
+        "sha256": "9555f0442fa627cd07ea796a15bb6ecb9ad0a4f8a6b362c8b3aba969678a287e",
+        "bytes": 4911
+      },
+      "variants/nu54dk/profiles/matter/prj.conf": {
+        "sha256": "c5fa73da01045cda99ffd1b0de584afa7ace1d9dee660cb132132238e5de7814",
+        "bytes": 553
+      },
+      "variants/nu54dk/profiles/matter/profile.json": {
+        "sha256": "eb564d536cf46322b225e9b0a71fc4f8b0ee33c6984731a0be79aff4dd51bc00",
+        "bytes": 683
+      },
+      "variants/nu54dk/profiles/matter/sysbuild.conf": {
+        "sha256": "62d89b54116b1e7e97ca6c1273c3844cacb5e061a0c54d1c2a1ddf8cbd838833",
+        "bytes": 352
+      }
+    },
+    "compiled_sources": {
+      "arduino-generated:sketch/MatterBuild.ino.cpp": "3ca210282432bc3cd1dacf7cb5322a64f87169ce21a7a90c4cb121ddb0039ee3",
+      "platform:libraries/NUCODE_Matter/src/NUCODE_Matter.cpp": "a8fc7231b1bad6ad4ca875e27b4ee7d73f741ffdacb7eaf2b13cb890b03bfd53"
+    }
+  },
+  "host": {
+    "os": "Windows 11 Pro x64",
+    "version": "26H2",
+    "build": "26300.10251",
+    "arduino_cli": "1.6.0 (50a0e80da)",
+    "sdk_python": "3.12.4",
+    "host_c": "MSYS2 UCRT64 GCC 16.2.0"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "cli_exit": 1,
+      "first_error": "Arduino String requires a bounded positive CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE",
+      "fix": "CONFIG_COMMON_LIBC_MALLOC_ARENA_SIZE=49152 for the trial build"
+    },
+    {
+      "attempt": 2,
+      "cli_exit": 1,
+      "first_error": "static assertion failed: NU54DK Arduino Core-owned 31핀 DTS map이 필요합니다.",
+      "fix": "Include the Arduino connector and pin overlays without the generic storage overlay."
+    },
+    {
+      "attempt": 3,
+      "cli_exit": 0,
+      "accepted": false,
+      "reason": "MCUboot used its default prj.conf without CONFIG_FPROTECT.",
+      "key": "8fc18f963a6e5fbc9244837eebf2145e76f0e990280a0bd9e1cae41907547fb6",
+      "images": {
+        "app": {
+          "map": {
+            "flash_origin": 53248,
+            "flash_length": 683888,
+            "rom_end_offset": 8336,
+            "ram_length": 262144
+          },
+          "bin_bytes": 559728,
+          "ram_extent_bytes": 212648,
+          "boot_write_protection": false
+        },
+        "mcuboot": {
+          "map": {
+            "flash_origin": 0,
+            "flash_length": 53248,
+            "rom_end_offset": 0,
+            "ram_length": 262144
+          },
+          "bin_bytes": 50116,
+          "ram_extent_bytes": 20632,
+          "boot_write_protection": false
+        }
+      },
+      "signed_app": {
+        "bytes": 559936,
+        "sha256": "58fd9996478c1d035cf7c2897c4744051aaac85aee293a7dd649f0a5d84daa35"
+      },
+      "fix": "Use template/sysbuild/mcuboot/prj.conf and the internal board fragment. Reject the previous build.",
+      "recheck": "[NU54:E_MATTER_BUILD] MCUboot 보호, 교환 또는 서명 설정이 다릅니다."
+    },
+    {
+      "attempt": 4,
+      "cli_exit": 0,
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=matter",
+      "status": "PASS_BUILD_ONLY",
+      "cache_key": "a14f16ce45b663f1e6eae6762fbb80512517d03181b8d05198aaa1bf80f8e7a1",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "configure_reason": "new-cache",
+      "configure_skipped": false,
+      "build_worker_count": 12,
+      "configure_duration_seconds": 53.366238,
+      "build_duration_seconds": 963.332744
+    },
+    {
+      "attempt": "standard",
+      "cli_exit": 0,
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=standard",
+      "result": "PASS_STANDARD_ISOLATION",
+      "flash": {
+        "data_bytes": 5068,
+        "headroom_bytes": 1409076,
+        "region_bytes": 1490944,
+        "text_bytes": 76800,
+        "used_bytes": 81868,
+        "used_percent": 5.491
+      },
+      "ram": {
+        "bss_bytes": 24375,
+        "data_bytes": 5068,
+        "headroom_bytes": 232701,
+        "region_bytes": 262144,
+        "used_bytes": 29443,
+        "used_percent": 11.2316
+      },
+      "cache_key": "6c01b8e8a8e79081f80a08fce206b20d0cbe8a92290c675fb5cfea615cd3ac5b",
+      "cache_reused": false,
+      "configure_mode": "cmake-only",
+      "configure_reason": "new-cache",
+      "configure_skipped": false,
+      "build_worker_count": 12,
+      "configure_duration_seconds": 22.227888,
+      "build_duration_seconds": 66.040873
+    },
+    {
+      "attempt": "warm",
+      "cli_exit": 0,
+      "fqbn": "nucode:zephyr:nu54dk:feature_set=matter",
+      "cache_key": "a14f16ce45b663f1e6eae6762fbb80512517d03181b8d05198aaa1bf80f8e7a1",
+      "cache_reused": true,
+      "configure_mode": "cmake-only",
+      "configure_reason": "cache-hit",
+      "configure_skipped": true,
+      "build_worker_count": 12,
+      "configure_duration_seconds": 0.0,
+      "build_duration_seconds": 4.197987,
+      "identical_hashes": {
+        "bin": true,
+        "elf": true,
+        "hex": true,
+        "map": true
+      },
+      "cold_artifact_sha256": {
+        "bin": "58fd9996478c1d035cf7c2897c4744051aaac85aee293a7dd649f0a5d84daa35",
+        "elf": "9f6f96bd0c5b1c345836ad3fe954c694da4f8f91c6f2f9aa2b34d921dca888df",
+        "hex": "bf8339562733feeba1b2242b09e60e97039f9443b9d255b89027fa0c6fda0f2a",
+        "map": "056f1e53519e1c0a5577cbab52700530896428bbda59dcede09e866eacaf37a6"
+      }
+    }
+  ],
+  "verification": {
+    "result": "PASS_BUILD_ONLY",
+    "matter": {
+      "app_only": {
+        "domain": "app",
+        "source": "zephyr.signed.hex",
+        "sha256": "bf8339562733feeba1b2242b09e60e97039f9443b9d255b89027fa0c6fda0f2a",
+        "first": 53248,
+        "end_exclusive": 613184,
+        "bytes": 559936,
+        "remaining_aligned_bytes": 120000,
+        "ota_first": 749568,
+        "ota_limit_exclusive": 1429504,
+        "ota_image_id": 0,
+        "upload_enabled": false,
+        "ota_enabled": false
+      },
+      "local_files": {
+        "mcuboot/zephyr/zephyr.hex": {
+          "sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+          "bytes": 93686
+        },
+        "matter_factory_data/zephyr/factory_data.hex": {
+          "sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+          "bytes": 4058
+        },
+        "dfu_multi_image.bin": {
+          "sha256": "ef7756ad4a58e97adbaefc8caf5f8c2f5b23dc0599937cab6c4f5dd28e2ee6de",
+          "bytes": 559959
+        },
+        "matter.ota": {
+          "sha256": "d011805bec696453e3cd44bdc6c96266f4f461500fc27bb0f987b66a69403220",
+          "bytes": 560045
+        },
+        "app/zephyr/include/generated/zephyr/app_version.h": {
+          "sha256": "56861ddce54295137ef435b48a0a3f1d3bd0108a6b2d29ec9eaf1154da714d59",
+          "bytes": 797
+        },
+        "domains.yaml": {
+          "sha256": "04ff6d6f49464a009a475be34404321f7d683ff6c4906048b2ddf788fc387532",
+          "bytes": 536
+        },
+        "app/zephyr/.config": {
+          "sha256": "aa37ebffe03c8dca7613169e28cce6d4ec3b42e5bfb0c99d8a08d911cab818ea",
+          "bytes": 106887
+        },
+        "app/zephyr/zephyr.dts": {
+          "sha256": "06e7c8a20aade029d1dd16c8943918bef3e74dd869d36f5ebbd09c8e09dc6eb7",
+          "bytes": 121279
+        },
+        "zephyr/.config": {
+          "sha256": "b337df7711b0d4d4d27e579f4ae19b3d556b44dba28ba6b6acd2b74e01ab4ad3",
+          "bytes": 6479
+        },
+        "mcuboot/zephyr/.config": {
+          "sha256": "b68bd21d76c30159c2e911f8c5f94df74edc2be4bd820b1aacc0c0d662225a75",
+          "bytes": 65219
+        },
+        "mcuboot/zephyr/zephyr.dts": {
+          "sha256": "5c6a5b46ad2b5f47aaef20256598ad79ca1714085fddb51429ab7b1188aed746",
+          "bytes": 94519
+        }
+      },
+      "credentials": "sdk-development-only",
+      "target_layout": "unknown",
+      "pending_update": "unknown",
+      "confirmation": "blocked"
+    },
+    "sdk_inputs": {
+      "boot": "sha256:bf306f59370fb27214911b87fee0866dbd69f6b74195e804bbfba52bd280fc2c",
+      "common": "sha256:b7c60fbe1d87c8d26282d74704c38644638f43de869a312c5c3ecbd6c713c1c7",
+      "generators": "sha256:c2fe5ca436c452080abb5053762a63f5b886b9e8b3a3468bf5dd7ca09fa9c7cc",
+      "model": "sha256:35092bd615943cc1fb53949899c87534fc64df735a7e36b47f69a84f70dd3146",
+      "revisions": {
+        "matter": "1206d45da3271670e676f2371670a30154d4429e",
+        "mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde"
+      },
+      "template": "sha256:eb815a64a665e3fadf731f5989999674acf03d77c285d5909a789a864e24a953"
+    },
+    "pin_count": 31,
+    "linked_images": {
+      "app": {
+        "map": {
+          "flash_origin": 53248,
+          "flash_length": 683888,
+          "rom_end_offset": 8336,
+          "ram_length": 262144
+        },
+        "bin_bytes": 559728,
+        "ram_extent_bytes": 212648,
+        "boot_write_protection": false
+      },
+      "mcuboot": {
+        "map": {
+          "flash_origin": 0,
+          "flash_length": 53248,
+          "rom_end_offset": 0,
+          "ram_length": 262144
+        },
+        "bin_bytes": 33280,
+        "ram_extent_bytes": 20160,
+        "boot_write_protection": true
+      }
+    },
+    "led1": {
+      "pwm": "PWM20.0",
+      "gpio": "P1.10",
+      "pwm_driver": false
+    },
+    "development_dac_challenge": true,
+    "signature_verification": [
+      "hex",
+      "bin"
+    ],
+    "artifacts": {
+      "elf": {
+        "bytes": 38447812,
+        "sha256": "9f6f96bd0c5b1c345836ad3fe954c694da4f8f91c6f2f9aa2b34d921dca888df"
+      },
+      "map": {
+        "bytes": 3433247,
+        "sha256": "056f1e53519e1c0a5577cbab52700530896428bbda59dcede09e866eacaf37a6"
+      },
+      "hex": {
+        "bytes": 1575003,
+        "sha256": "bf8339562733feeba1b2242b09e60e97039f9443b9d255b89027fa0c6fda0f2a"
+      },
+      "bin": {
+        "bytes": 559936,
+        "sha256": "58fd9996478c1d035cf7c2897c4744051aaac85aee293a7dd649f0a5d84daa35"
+      }
+    },
+    "flash": {
+      "data_bytes": 5332,
+      "headroom_bytes": 124176,
+      "region_bytes": 683888,
+      "text_bytes": 554380,
+      "used_bytes": 559712,
+      "used_percent": 81.8426
+    },
+    "ram": {
+      "bss_bytes": 207332,
+      "data_bytes": 5332,
+      "headroom_bytes": 49480,
+      "region_bytes": 262144,
+      "used_bytes": 212664,
+      "used_percent": 81.1249
+    },
+    "cache_key": "a14f16ce45b663f1e6eae6762fbb80512517d03181b8d05198aaa1bf80f8e7a1",
+    "hardware": "NOT_RUN",
+    "rejected_inputs": [
+      "ota_magic",
+      "ota_total",
+      "ota_header_size",
+      "ota_digest",
+      "ota_payload",
+      "ota_number",
+      "ota_label",
+      "dfu_image",
+      "dfu_length",
+      "factory_as_app",
+      "boot_as_app",
+      "app_magic",
+      "app_origin",
+      "app_header",
+      "app_length",
+      "app_flags",
+      "app_version",
+      "oversize",
+      "boot_protection",
+      "huk_write",
+      "key_import",
+      "factory_merge",
+      "boot_storage",
+      "app_storage",
+      "early_confirm",
+      "early_start",
+      "unbounded"
+    ],
+    "standard": {
+      "result": "PASS_STANDARD_ISOLATION",
+      "elf_sha256": "e9fa346811c9f7af4312432ddfba49c6f271ff38224fabf2fd6592a219f51eea",
+      "cache_key": "6c01b8e8a8e79081f80a08fce206b20d0cbe8a92290c675fb5cfea615cd3ac5b"
+    }
+  },
+  "protection": {
+    "thread_role": "MTD",
+    "mcuboot_fprotect": true,
+    "huk_write_on_crypto_init": false,
+    "legacy_key_migration": false,
+    "reset_after_key_migration_error": false,
+    "development_dac_migration": "KMU_ENCRYPTED",
+    "keys_provisioned": false,
+    "app_export": [
+      "elf",
+      "map",
+      "signed.hex",
+      "signed.bin"
+    ],
+    "trial_confirmation_policy": "5 inputs, 32 combinations, one eligible. No device confirmation called.",
+    "sdk_early_confirmation": "deferred",
+    "automatic_requestor": "deferred",
+    "ota_version": "3.4.2+0 (SDK template)",
+    "ota_exclusive_range": [
+      "0xB7000",
+      "0x15D000"
+    ],
+    "max_bytes": 679936,
+    "blank_page_bytes": 4096,
+    "trailer_reserve_bytes": 12288,
+    "dfu_target_reset": "NCS dfu_target.c with mock storage, retry after refusal passed",
+    "write_permitted": false,
+    "debug_permitted": false
+  },
+  "tests": {
+    "host_passed": 246,
+    "host_skipped": 0,
+    "modules": [
+      "test_m43_matter",
+      "test_m13_profiles",
+      "test_arduino_debug",
+      "test_ozone_handoff",
+      "test_native_debug_paths",
+      "test_m8_debug_safety",
+      "test_debug_server",
+      "test_m9_cache",
+      "test_m42_matter_security",
+      "test_m42_matter_storage",
+      "test_m42_matter_layout",
+      "test_m8_flash",
+      "test_m9_safety",
+      "test_ac03_storage_contract",
+      "test_dk_upload_selection",
+      "test_host_upload_process",
+      "test_host_validation",
+      "test_r06_builder_modules",
+      "test_rc2_build_progress",
+      "test_host_artifact_semantics",
+      "test_host_installed_platform",
+      "test_r06_windows_recipe",
+      "test_r13_manifest_revision",
+      "test_r13_package_modules"
+    ],
+    "earlier_environment_failure": "test_worker_count_respects_cpu_memory_and_override inherited NUCODE_BUILD_JOBS=12 (12 != 4). Removed the override for the test process and reran all 246 tests.",
+    "sdk_router_test": "NU54_TEST_NCS_342 set to installed NCS 3.4.2",
+    "prior_m42_samples_and_m43_configuration_rejected": [
+      "ota_magic",
+      "ota_total",
+      "ota_header_size",
+      "ota_digest",
+      "ota_payload",
+      "ota_version_number",
+      "ota_version_label",
+      "dfu_wrong_app",
+      "dfu_length",
+      "included_factory",
+      "included_mcuboot",
+      "compressed",
+      "boot_magic",
+      "boot_addr",
+      "boot_header",
+      "body_length",
+      "boot_flags",
+      "boot_version",
+      "too_large",
+      "boot_fprotect",
+      "auto_huk",
+      "legacy_import",
+      "factory_merge",
+      "boot_storage",
+      "app_storage",
+      "early_confirm",
+      "early_start",
+      "unbounded"
+    ],
+    "arduino_negative_cases": 27,
+    "recheck_tool": "tools/ci/m43_matter_build_check.py --matter <matter-manifest> --standard <blink-manifest> --test-rejections"
+  },
+  "limitations": [
+    "SDK example keys and credentials only",
+    "No version increment or OTA acceptance on hardware",
+    "No runtime stack/heap high-water measurement",
+    "No installed ZIP or IDE test"
+  ],
+  "warnings": [
+    "SDK default test signing key",
+    "NRF_PLATFORM_LUMOS deprecated",
+    "PRINTK requested off but enabled in app",
+    "OpenThread library assertion setting differs from application"
+  ],
+  "physical_board": {
+    "flash": "NOT_RUN",
+    "provisioning": "NOT_RUN",
+    "ble_commissioning": "NOT_RUN",
+    "thread_control": "NOT_RUN",
+    "ota_swap_revert": "NOT_RUN",
+    "confirmation": "NOT_RUN"
+  },
+  "next": "M43-W02",
+  "release_eligible": false
+}

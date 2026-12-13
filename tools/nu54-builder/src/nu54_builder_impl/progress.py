@@ -21,6 +21,19 @@ from .common import AdapterError, ChildCommandError
 
 NINJA_PROGRESS_PATTERN = re.compile(r"^\[(\d+)/(\d+)\]")
 MAX_BUILD_JOBS = 64
+FACTORY_PARAMETER = re.compile(
+    r"generate_(?:nrfconnect_chip_)?factory_data\.py|nrfconnect_generate_partition\.py|--(?:passcode|spake2[_-]\w+|discriminator|dac[_-]key|enable[_-]key)\b"
+    r"|CONFIG_CHIP_DEVICE_(?:SPAKE2_\w+|DISCRIMINATOR|ENABLE_KEY)\b"
+    r"|(?:manual[_ -]?(?:pairing[_ -]?)?code|qr[_ -]?code|passcode|discriminator|spake2[_-]verifier)\s*[:=]",
+    re.IGNORECASE,
+)
+
+
+## @brief SDK가 실패 시 다시 출력하는 공장 데이터 인수를 로그와 IDE 양쪽에서 숨깁니다.
+def safe_build_line(text: str) -> str:
+    if FACTORY_PARAMETER.search(text):
+        return "[NU54] Matter 공장 데이터 인수를 숨겼습니다."
+    return text
 
 
 @dataclass(frozen=True)
@@ -145,7 +158,7 @@ def run_progress_command(
     reader.start()
     with log_path.open("a", encoding="utf-8", newline="\n") as log:
         log.write("\n=== " + stage + " ===\n")
-        log.write("command=" + shlex.join(normalized) + "\n")
+        log.write("command=" + safe_build_line(shlex.join(normalized)) + "\n")
         log.write(f"workers={worker_count}\n")
         stream_finished = False
         while not stream_finished:
@@ -159,7 +172,7 @@ def run_progress_command(
             if raw is None:
                 stream_finished = True
                 continue
-            text = raw.decode("utf-8", errors="replace").rstrip("\r\n")
+            text = safe_build_line(raw.decode("utf-8", errors="replace").rstrip("\r\n"))
             log.write(text + "\n")
             log.flush()
             tail.append(text)
