@@ -15,6 +15,28 @@ from .common import (
 DEVELOPMENT_DAC = "modules/lib/matter/credentials/development/attestation/Matter-Development-DAC-FFF1-8000-Cert.der"
 DAC_SHA256 = "c8a61ea163c0c5074475d8a6a996a41f402bd84864c8079f25feda74805ee172"
 
+MODELS = (
+    "template", "light_bulb", "contact_sensor", "temperature_sensor", "light_switch",
+    "thermostat", "window_covering", "closure", "manufacturer_specific", "smoke_co_alarm",
+)
+
+
+def selected_model(fqbn: str) -> str:
+    """! @brief Arduino 메뉴가 생략된 기존 스케치는 템플릿을 사용합니다."""
+    options = fqbn.split(":", 3)
+    values = [token.partition("=")[2] for token in options[3].split(",")
+              if token.partition("=")[0] == "matter_model"] if len(options) == 4 else []
+    require(not values or (len(values) == 1 and values[0] in MODELS), "Matter 모델 선택이 중복되거나 잘못됐습니다.")
+    return values[0] if values else "template"
+
+
+def zap_path(model: str) -> str:
+    """! @brief 모델별 SDK 원본 파일명을 허용 목록에 한정합니다."""
+    require(model in MODELS, "지원하지 않는 Matter 모델입니다.")
+    stem = "window-app" if model == "window_covering" else model
+    return f"samples/matter/{model}/src/default_zap/{stem}.zap"
+
+
 PARTITIONS = {
     "boot": (0, 0xD000), "slot0": (0xD000, 0xA9000), "slot1": (0xB6000, 0xAA000),
     "factory_data": (0x161000, 0x1000), "storage": (0x162000, 0xA000),
@@ -37,16 +59,30 @@ def validate_sources(paths: dict[str, Path], records: list[dict]) -> None:
                 raise AdapterError("[NU54:E_FEATURE_PROFILE] Matter는 NUCODE_Matter 라이브러리만 허용합니다.")
 
 
-def materialize(app: Path, sketch: Path, template: Path, profile: dict) -> None:
+def materialize(app: Path, sketch: Path, template: Path, profile: dict, model: str = "template") -> None:
     """! @brief 부팅·저장소·무선 소유권을 교체할 수 있는 스케치 입력을 차단합니다."""
     for name in ("prj.conf", "app.overlay", "sysbuild.conf", "sysbuild", "nucode-build.json"):
         if (sketch / name).exists():
             raise AdapterError(f"[NU54:E_MATTER_OVERRIDE] Matter 빌드에서는 {name}을 사용할 수 없습니다.")
-    for source in [*profile["sysbuild_paths"], profile["conf_path"], profile["overlay_path"]]:
+    zap = zap_path(model)
+    for source in profile["sysbuild_paths"]:
         atomic_write_bytes_if_changed(app / source.name, source.read_bytes())
     cmake = (template / "CMakeLists.txt").read_text(encoding="utf-8")
-    atomic_write_text(app / "CMakeLists.txt", cmake + '\ninclude("${CMAKE_CURRENT_SOURCE_DIR}/matter.cmake")\n')
+    cmake += f'\nset(nu54_model "{model}")\nset(nu54_model_id {MODELS.index(model)})\n'
+    atomic_write_text(app / "CMakeLists.txt", cmake + 'include("${CMAKE_CURRENT_SOURCE_DIR}/matter.cmake")\n')
     overlay = profile["overlay_path"].read_text(encoding="utf-8")
+    conf = profile["conf_path"].read_text(encoding="utf-8")
+    conf += f'\nCONFIG_NCS_SAMPLE_MATTER_ZAP_FILE_PATH="${{ZEPHYR_NRF_MODULE_DIR}}/{zap}"\n'
+    if model == "light_bulb":
+        conf += "CONFIG_PWM=y\n"
+        overlay += ("\n&arduino_p1_10 {\n    nucode,capability-mask = <0>;\n"
+                    "    nucode,policy = <NUCODE_PIN_POLICY_SYSTEM_RESERVED>;\n};\n")
+    if model == "manufacturer_specific":
+        conf += f'CONFIG_CHIP_APP_ZAP_DIR="${{ZEPHYR_NRF_MODULE_DIR}}/{Path(zap).parent.as_posix()}/zap-generated"\n'
+    if model == "light_switch":
+        conf += "CONFIG_CHIP_ENABLE_READ_CLIENT=y\n"
+    atomic_write_bytes_if_changed(app / "prj.conf", conf.encode("utf-8"))
+    atomic_write_bytes_if_changed(app / "app.overlay", overlay.encode("utf-8"))
     layout, delimiter, _ = overlay.partition("/ { aliases")
     require(bool(delimiter), "부트로더와 앱의 배치 분리 지점이 누락됐습니다.")
     atomic_write_text(app / "boot.overlay", layout + "\n/ { chosen { zephyr,code-partition = &boot_partition; }; };\n")
@@ -95,18 +131,13 @@ def require(condition: bool, message: str) -> None:
         raise AdapterError("[NU54:E_MATTER_BUILD] " + message)
 
 
-def sdk_inputs(sdk: Path, lock: dict, git_executable: str | Path = "git") -> dict:
-    """! @brief Matter 프로필에서만 고정 SDK의 모듈, 데이터 모델과 빌드 입력을 추적합니다."""
-    projects = {}
-    for name in ("matter", "mcuboot"):
-        pin = lock["west_projects"][name]
-        revision = exact_git_revision(sdk / pin["path"], git_executable=git_executable)
-        require(revision == pin["revision"], f"{name} 소스가 고정한 NCS 3.4.2와 다릅니다.")
-        projects[name] = revision
+def sdk_input_groups(model: str) -> dict[str, tuple[str, ...]]:
+    """! @brief 공통 SDK 파일과 선택한 모델에만 쓰이는 생성 입력을 구분합니다."""
+    zap = Path("nrf") / zap_path(model)
     groups = {
         "common": ("nrf/samples/matter/common",),
         "template": ("nrf/samples/matter/template", DEVELOPMENT_DAC),
-        "model": ("nrf/samples/matter/template/src/default_zap",),
+        "model": (zap.parent.as_posix(),),
         "generators": ("modules/lib/matter/src/app/chip_data_model.cmake",
                        "modules/lib/matter/config/nrfconnect",
                        "modules/lib/matter/src/app/ota_image_tool.py",
@@ -115,9 +146,34 @@ def sdk_inputs(sdk: Path, lock: dict, git_executable: str | Path = "git") -> dic
         "boot": ("bootloader/mcuboot/scripts/imgtool", "bootloader/mcuboot/root-ed25519.pem",
                  "bootloader/mcuboot/boot/bootutil/src/swap_offset.c"),
     }
+    if model == "light_bulb":
+        groups["persistence"] = tuple(
+            "modules/lib/matter/src/app/persistence/DeferredAttributePersistenceProvider." + ext
+            for ext in ("cpp", "h")
+        )
+    if model == "manufacturer_specific":
+        groups["extension"] = tuple(
+            "nrf/samples/matter/manufacturer_specific/src/basic_information_extension." + ext
+            for ext in ("cpp", "h")
+        )
+    return groups
+
+
+def sdk_inputs(sdk: Path, lock: dict, git_executable: str | Path = "git", *, model: str = "template") -> dict:
+    """! @brief Matter 프로필에서만 고정 SDK의 모듈, 데이터 모델과 빌드 입력을 추적합니다."""
+    projects = {}
+    for name in ("matter", "mcuboot"):
+        pin = lock["west_projects"][name]
+        revision = exact_git_revision(sdk / pin["path"], git_executable=git_executable)
+        require(revision == pin["revision"], f"{name} 소스가 고정한 NCS 3.4.2와 다릅니다.")
+        projects[name] = revision
+    zap = Path("nrf") / zap_path(model)
+    require((sdk / zap).is_file() and (sdk / zap.with_suffix(".matter")).is_file(),
+            "선택한 Matter 모델의 ZAP 또는 IDL이 누락됐습니다.")
+    groups = sdk_input_groups(model)
     for paths in groups.values():
         require(all((sdk / name).exists() for name in paths), "고정 SDK의 Matter 빌드 입력이 누락됐습니다.")
-    return {"revisions": projects, **{key: tree_content_sha256(sdk, value) for key, value in groups.items()}}
+    return {"selected_model": model, "revisions": projects, **{key: tree_content_sha256(sdk, value) for key, value in groups.items()}}
 
 
 def validate_domains(build: Path) -> None:
@@ -145,7 +201,7 @@ def settings(path: Path) -> dict[str, str]:
     return dict(re.findall(r"^((?:SB_)?CONFIG_\w+)=(.*)$", path.read_text(encoding="utf-8"), re.M))
 
 
-def validate_configuration(build: Path, sdk: Path) -> None:
+def validate_configuration(build: Path, sdk: Path, model: str = "template") -> None:
     """! @brief 두 이미지의 저장 영역과 초기화 경로를 기록 옵션이 아닌 최종 산출물로 검사합니다."""
     from .artifacts import generated_mapped_partition
 
@@ -167,7 +223,7 @@ def validate_configuration(build: Path, sdk: Path) -> None:
         "TRUSTED_STORAGE_BACKEND_AEAD_KEY_DERIVE_FROM_HUK", "MCUBOOT_BOOTLOADER_MODE_SWAP_USING_OFFSET",
         "CHIP_CRYPTO_PSA_DAC_PRIV_KEY_KMU", "TRUSTED_STORAGE_STORAGE_BACKEND_SETTINGS",
         "OPENTHREAD_PSA_NVM_BACKEND_ITS", "PSA_INTERNAL_TRUSTED_STORAGE", "CHIP_OTA_REQUESTOR",
-        "OPENTHREAD_MANUAL_START", "CHIP_LAST_FABRIC_REMOVED_NONE",
+        "SERIAL", "NUCODE_ARDUINO_SERIAL", "OPENTHREAD_MANUAL_START", "CHIP_LAST_FABRIC_REMOVED_NONE",
         "CHIP_FACTORY_DATA_NRFCONNECT_BACKEND", "HW_UNIQUE_KEY",
         "NUCODE_ARDUINO_CORE", "NUCODE_ARDUINO_RUNTIME", "OPENTHREAD_MTD", "BT", "SETTINGS_ZMS",
     )
@@ -178,6 +234,7 @@ def validate_configuration(build: Path, sdk: Path) -> None:
         "CHIP_ENABLE_PAIRING_AUTOSTART", "CHIP_FACTORY_RESET_ERASE_SETTINGS",
         "CHIP_LAST_FABRIC_REMOVED_ERASE_AND_REBOOT", "CHIP_LAST_FABRIC_REMOVED_ERASE_ONLY",
         "CHIP_LAST_FABRIC_REMOVED_ERASE_AND_PAIRING_START", "NCS_SAMPLE_MATTER_TEST_EVENT_TRIGGERS",
+        "NUCODE_ARDUINO_PWM", "NUCODE_ARDUINO_SERVO", "UART_CONSOLE", "SHELL",
         "OPENTHREAD_SHELL", "CHIP_LIB_SHELL", "NCS_SAMPLE_MATTER_WATCHDOG",
         "NUCODE_ARDUINO_OPENTHREAD", "DFU_TARGET_STREAM_SAVE_PROGRESS", "OPENTHREAD_FTD",
     )
@@ -201,6 +258,27 @@ def validate_configuration(build: Path, sdk: Path) -> None:
             require(generated_mapped_partition(dts, label + "_partition") == area,
                     f"{label} 영역이 고정 배치와 다릅니다.")
     graph = (app.parent / "build.ninja").read_text(encoding="utf-8")
+    zap = zap_path(model)
+    require(cfg.get("CONFIG_NCS_SAMPLE_MATTER_ZAP_FILE_PATH") == f'"${{ZEPHYR_NRF_MODULE_DIR}}/{zap}"'
+            and (cfg.get("CONFIG_PWM") == "y") == (model == "light_bulb")
+            and set(re.findall(r"-DNUCODE_MATTER_[A-Z_]+(?:=\w+)?", graph)) ==
+                {f"-DNUCODE_MATTER_{model.upper()}=1", f"-DNUCODE_MATTER_MODEL={MODELS.index(model)}"}
+            and f"{model}/src/default_zap/zap-generated/callback-stub.cpp" in graph.replace("\\", "/"),
+            "선택한 Matter 모델과 생성 코드 또는 PWM 설정이 다릅니다.")
+    if model == "manufacturer_specific":
+        require(cfg.get("CONFIG_CHIP_APP_ZAP_DIR") ==
+                f'"${{ZEPHYR_NRF_MODULE_DIR}}/{Path(zap).parent.as_posix()}/zap-generated"'
+                and "basic_information_extension.cpp" in graph, "제조사 확장 클러스터의 생성 입력이 다릅니다.")
+    if model == "light_bulb":
+        text = (app / "zephyr.dts").read_text(encoding="utf-8")
+        pin = re.search(r"arduino_p1_10: pin-p1-10\s*\{([^}]+)", text)
+        default = re.search(r"pwm20_default: pwm20_default\s*\{([^}]+)", text)
+        controller = re.search(r"pwm20: pwm@d2000\s*\{([^}]+)", text)
+        led = re.search(r"pwm_led1: pwm_led_1\s*\{([^}]+)", text)
+        require(pin and "nucode,capability-mask = < 0x0 >;" in pin[1] and "nucode,policy = < 0x5 >;" in pin[1]
+                and "pwm-led0 = &pwm_led1;" in text and led and "pwms = < &pwm20 0x0 0x1312d00 0x0 >;" in led[1]
+                and controller and 'status = "okay";' in controller[1] and "pinctrl-0 = < &pwm20_default >;" in controller[1]
+                and default and "psels = < 0x1600002a >;" in default[1], "조명 LED의 PWM20 전용 배치가 다릅니다.")
     require(all(item in graph for item in ("Nu54DeferConfirmation", "Nu54DeferRequestor", "matter_init.cpp",
                                           "matter_stream.h", "dfu_target_mcuboot.c",
                                           "zap-generated", "cores/arduino/main.cpp"))
@@ -264,7 +342,7 @@ def validate_update(bundle: bytes, ota: bytes, image: bytes, sdk: Path) -> None:
             "Matter OTA 제품 정보, 길이 또는 SHA-256이 다릅니다.")
 
 
-def inspect(build: Path, tools: dict) -> tuple[dict, dict]:
+def inspect(build: Path, tools: dict, model: str = "template") -> tuple[dict, dict]:
     """! @brief 검증한 앱만 외부로 내보내고 부트·공장·갱신 산출물은 로컬 해시로만 추적합니다."""
     from .signed_update import imgtool
     from .artifacts import validate_hex_span
@@ -278,7 +356,7 @@ def inspect(build: Path, tools: dict) -> tuple[dict, dict]:
     bundle = build / "dfu_multi_image.bin"
     ota = build / "matter.ota"
     try:
-        validate_configuration(build, sdk)
+        validate_configuration(build, sdk, model)
         require((build.parent / "app/nu54_attestation.h").read_bytes() == attestation_header(sdk),
                 "기기 증명 검증용 공개키 또는 인증서 지문이 다릅니다.")
         validate_hex_span(boot, 0, PARTITIONS["boot"][1])
@@ -300,5 +378,5 @@ def inspect(build: Path, tools: dict) -> tuple[dict, dict]:
         raise
     except Exception as error:
         raise AdapterError("[NU54:E_MATTER_BUILD] 서명 또는 산출물을 대조하지 못했습니다.") from error
-    return files, {"app_only": plan, "local_files": records, "credentials": "sdk-development-only",
+    return files, {"model": model, "app_only": plan, "local_files": records, "credentials": "sdk-development-only",
                    "target_layout": "unknown", "pending_update": "unknown", "confirmation": "blocked"}

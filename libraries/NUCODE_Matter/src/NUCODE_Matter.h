@@ -8,6 +8,21 @@
 
 namespace nucode::matter
 {
+    /** @brief Tools의 Matter model 메뉴와 일치해야 하는 데이터 모델입니다. */
+    enum class Model : uint8_t
+    {
+        basic,
+        light_bulb,
+        contact_sensor,
+        temperature_sensor,
+        light_switch,
+        thermostat,
+        window_covering,
+        closure,
+        manufacturer_specific,
+        smoke_co_alarm
+    };
+
     /** @brief 서버는 한 번만 시작하며 분리된 스케치는 다시 연결할 수 있습니다. */
     enum class State : uint8_t
     {
@@ -44,8 +59,26 @@ namespace nucode::matter
     {
         refresh,
         open_commissioning,
-        check_image
+        check_image,
+        toggle,
+        contact,
+        temperature,
+        heating_setpoint,
+        cooling_setpoint,
+        position,
+        button,
+        smoke,
+        carbon_monoxide,
+        self_test_complete,
+        stop,
+        level,
+        tilt,
+        advance,
+        obstruction
     };
+
+    /** @brief 센서 값이 없음을 나타냅니다. 0 °C와 구분해 전송합니다. */
+    constexpr int32_t missingTemperature = INT32_MIN;
 
     /** @brief 등록 창, BLE 광고, Thread 연결과 패브릭을 각각 나타냅니다. */
     struct Network
@@ -57,6 +90,29 @@ namespace nucode::matter
         uint8_t fabrics;
     };
 
+    /** @brief endpoint 1에서 마지막으로 읽은 출력과 센서 값입니다. 온도 단위는 0.01 °C입니다. */
+    struct Endpoint
+    {
+        bool identifying;
+        bool on;
+        uint8_t level;
+        bool levelKnown;
+        bool contact;
+        int16_t temperature;
+        bool temperatureKnown;
+        int16_t heating;
+        int16_t cooling;
+        uint16_t position;
+        uint16_t target;
+        uint16_t tilt;
+        uint16_t targetTilt;
+        bool moving;
+        bool blocked;
+        bool testing;
+        uint8_t smoke;
+        uint8_t carbonMonoxide;
+    };
+
     /** @brief 가장 최근에 관측한 상태입니다. 서버 준비와 등록 완료는 서로 독립적입니다. */
     struct Status
     {
@@ -66,6 +122,7 @@ namespace nucode::matter
         Network network;
         uint32_t droppedEvents;
         uint32_t lateCallbacks;
+        Endpoint endpoint;
     };
 
     /** @brief check_image 실행 시점의 읽기 전용 판정입니다. 이미지를 확정하지 않습니다. */
@@ -86,7 +143,8 @@ namespace nucode::matter
         commissioning_complete,
         commissioning_failed,
         command_complete,
-        error
+        error,
+        endpoint_changed
     };
 
     /** @brief 콜백이 반환된 뒤에도 필요하면 이벤트 전체를 복사합니다. */
@@ -113,6 +171,16 @@ namespace nucode
         /** @brief 서버 시작을 최대 15초 기다립니다. 성공은 등록이나 제어 성공을 뜻하지 않습니다. */
         static bool begin();
 
+        /** @brief 선택한 데이터 모델이 스케치와 다르면 컴파일을 중단합니다. */
+        template <matter::Model expected> static bool begin()
+        {
+#if defined(NUCODE_MATTER_MODEL)
+            static_assert(static_cast<uint8_t>(expected) == NUCODE_MATTER_MODEL,
+                          "Tools > Matter model에서 스케치와 같은 모델을 선택해 주세요.");
+#endif
+            return begin();
+        }
+
         /** @brief 명령과 콜백을 해제합니다. BLE와 Thread를 소유한 서버는 계속 실행됩니다. */
         static bool end();
 
@@ -124,6 +192,12 @@ namespace nucode
 
         /** @brief 비동기 요청 번호를 반환합니다. 수락할 수 없으면 0과 lastError()를 확인합니다. */
         static uint32_t request(matter::Command command, uint32_t timeoutMs = 5000);
+
+        /** @brief 기기 입력과 설정값을 복사하여 CHIP 스레드로 전달합니다. */
+        static uint32_t write(matter::Command command, int32_t value, uint32_t timeoutMs = 5000);
+
+        /** @brief 조명 전용 LED를 제어합니다. 켜진 상태의 밝기는 1~254입니다. */
+        static bool lightOutput(bool on, uint8_t level);
 
         /** @brief 큐 유실과 늦은 콜백을 포함하여 현재 상태의 사본을 반환합니다. */
         static matter::Status status();

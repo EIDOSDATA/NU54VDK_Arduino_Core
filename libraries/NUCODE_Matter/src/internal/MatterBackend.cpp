@@ -116,6 +116,10 @@ namespace nucode::matter::internal
         /** @brief 준비 이벤트가 StartServer 반환보다 앞서더라도 초기 상태를 보존합니다. */
         CHIP_ERROR afterInit()
         {
+            if (!initEndpoint())
+            {
+                return CHIP_ERROR_INCORRECT_STATE;
+            }
             static FabricObserver observer;
             ReturnErrorOnFailure(
                 Server::GetInstance().GetFabricTable().AddFabricDelegate(&observer));
@@ -165,7 +169,7 @@ namespace nucode::matter::internal
             {
                 startup = Error::credentials;
             }
-            else if (Nrf::Matter::PrepareServer(init) != CHIP_NO_ERROR)
+            else if (Nrf::Matter::PrepareServer(init) != CHIP_NO_ERROR || !prepareEndpoint())
             {
                 startup = Error::prepare_failed;
             }
@@ -261,10 +265,16 @@ namespace nucode::matter::internal
         return chip::DeviceLayer::PlatformMgr().ScheduleWork(dispatch, request) == CHIP_NO_ERROR;
     }
 
-    Error execute(Command command, int64_t deadline, Network &network, ImageCheck &image)
+    Error execute(Command command, int32_t value, int64_t deadline, Network &network,
+                  ImageCheck &image)
     {
         network = networkState();
         auto &server = chip::Server::GetInstance();
+        if (command != Command::refresh && command != Command::check_image &&
+            command != Command::open_commissioning)
+        {
+            return apply(command, value, deadline);
+        }
         if (command != Command::refresh && !verifyIdentity(&provider))
         {
             return Error::credentials;

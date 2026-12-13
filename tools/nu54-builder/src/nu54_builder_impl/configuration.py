@@ -104,6 +104,10 @@ def load_configuration_profile(
         )
     fqbn_parts = fqbn.split(":") if isinstance(fqbn, str) else []
     fqbn_board = ":".join(fqbn_parts[:3]) if len(fqbn_parts) >= 3 else ""
+    choices = [option.partition("=")[2] for field in fqbn_parts[3:] for option in field.split(",")
+               if option.partition("=")[0] == "feature_set"]
+    if (profile_id == "matter" or "matter" in choices) and choices and choices != [profile_id]:
+        raise AdapterError("[NU54:E_PROFILE_TARGET] Matter 메뉴와 빌드 프로필이 다르거나 중복됐습니다.")
     signed_update = profile_id in SIGNED_UPDATE_PROFILES
     tfm = profile_id == TFM_PROFILE or signed_update
     if (

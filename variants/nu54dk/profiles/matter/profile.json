@@ -22,6 +22,7 @@
   "features": [
     "gpio",
     "time",
+    "serial",
     "matter"
   ],
   "conflicts": [

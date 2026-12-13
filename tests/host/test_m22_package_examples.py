@@ -318,6 +318,16 @@ class M22PackageExamplesTests(unittest.TestCase):
             | {
                 ("NUCODE_Peripheral_Fabric", "FabricCapabilities"),
                 ("NUCODE_Crypto", "VolatileHmac"),
+                ("NUCODE_Matter", "MatterTemplate"),
+                ("NUCODE_Matter", "MatterLightBulb"),
+                ("NUCODE_Matter", "MatterContactSensor"),
+                ("NUCODE_Matter", "MatterTemperatureSensor"),
+                ("NUCODE_Matter", "MatterLightSwitch"),
+                ("NUCODE_Matter", "MatterThermostat"),
+                ("NUCODE_Matter", "MatterWindowCovering"),
+                ("NUCODE_Matter", "MatterClosure"),
+                ("NUCODE_Matter", "MatterManufacturer"),
+                ("NUCODE_Matter", "MatterSmokeCOAlarm"),
             },
         )
 

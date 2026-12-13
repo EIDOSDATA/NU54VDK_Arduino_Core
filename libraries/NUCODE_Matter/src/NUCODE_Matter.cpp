@@ -35,6 +35,7 @@ namespace nucode
             uint32_t id;
             int64_t deadline;
             Command command;
+            int32_t value;
             bool executing;
         };
 
@@ -256,6 +257,26 @@ namespace nucode
 
     uint32_t Matter::request(Command command, uint32_t timeoutMs)
     {
+        if (command != Command::refresh && command != Command::check_image &&
+            command != Command::open_commissioning && command != Command::toggle &&
+            command != Command::self_test_complete && command != Command::stop &&
+            command != Command::advance)
+        {
+            if (backend::caller())
+            {
+                Guard guard;
+                if (owned())
+                {
+                    reject(Error::invalid_argument);
+                }
+            }
+            return 0;
+        }
+        return write(command, 0, timeoutMs);
+    }
+
+    uint32_t Matter::write(Command command, int32_t value, uint32_t timeoutMs)
+    {
         if (!backend::caller())
         {
             return 0;
@@ -272,8 +293,9 @@ namespace nucode
                 reject(Error::not_started);
                 return 0;
             }
-            if (timeoutMs == 0 || (command != Command::refresh && command != Command::check_image &&
-                                   command != Command::open_commissioning))
+            const bool common = command == Command::refresh || command == Command::check_image ||
+                                command == Command::open_commissioning;
+            if (timeoutMs == 0 || (common ? value != 0 : !backend::supports(command, value)))
             {
                 reject(Error::invalid_argument);
                 return 0;
@@ -291,7 +313,7 @@ namespace nucode
                 return 0;
             }
             id = ++sequence;
-            *slot = {id, backend::now() + timeoutMs, command, false};
+            *slot = {id, backend::now() + timeoutMs, command, value, false};
             ++reserved;
         }
         if (!backend::schedule(id))
@@ -306,6 +328,35 @@ namespace nucode
             return 0;
         }
         return id;
+    }
+
+    bool Matter::lightOutput(bool on, uint8_t level)
+    {
+        if (!backend::caller())
+        {
+            return false;
+        }
+        {
+            Guard guard;
+            if (!owned())
+            {
+                return false;
+            }
+            if (on && (level == 0 || level == UINT8_MAX))
+            {
+                return reject(Error::invalid_argument);
+            }
+            if (on && current.state != State::running)
+            {
+                return reject(Error::not_started);
+            }
+        }
+        if (backend::output(on, level))
+        {
+            return true;
+        }
+        Guard guard;
+        return reject(Error::driver_error);
     }
 
     void Matter::poll()
@@ -405,6 +456,21 @@ namespace nucode
             }
         }
 
+        /** @brief 큐가 찬 경우에도 loop()가 가장 최근의 목표 출력을 복구할 수 있습니다. */
+        void publish(Endpoint endpoint)
+        {
+            Guard guard;
+            if (current.state == State::starting || current.state == State::running ||
+                current.state == State::detached)
+            {
+                current.endpoint = endpoint;
+                if (current.state == State::running)
+                {
+                    signal(EventType::endpoint_changed);
+                }
+            }
+        }
+
         /** @brief SDK의 초기화 요청을 관측하면 이전 세션의 작업과 증명을 모두 무효화합니다. */
         void invalidate()
         {
@@ -415,10 +481,37 @@ namespace nucode
             signal(EventType::error, Error::reboot_required);
         }
 
+#if defined(NUCODE_MATTER_LIGHT_SWITCH)
+        /** @brief 연결 대기 중에 기한이 지났거나 스케치가 분리된 명령을 전송하지 않습니다. */
+        bool activeRequest(uint32_t id)
+        {
+            Guard guard;
+            expire();
+            auto *item = findRequest(id);
+            return id && item && item->executing;
+        }
+
+        void finishRequest(uint32_t id, Error result)
+        {
+            Guard guard;
+            expire();
+            auto *item = findRequest(id);
+            if (id && item && item->executing)
+            {
+                complete(*item, result);
+            }
+            else
+            {
+                ++current.lateCallbacks;
+            }
+        }
+#endif
+
         /** @brief CHIP 작업은 요청 번호만 받으며 스케치 버퍼와 사용자 콜백에 접근하지 않습니다. */
         void dispatch(intptr_t request)
         {
             Command command;
+            int32_t value;
             int64_t deadline;
             {
                 Guard guard;
@@ -430,14 +523,22 @@ namespace nucode
                     return;
                 }
                 command = item->command;
+                value = item->value;
                 deadline = item->deadline;
                 item->executing = true;
                 opening = command == Command::open_commissioning;
             }
 
+#if defined(NUCODE_MATTER_LIGHT_SWITCH)
+            if (command == Command::toggle || command == Command::level)
+            {
+                sendBound(request, command, value);
+                return;
+            }
+#endif
             Network network{};
             ImageCheck image{};
-            const Error result = execute(command, deadline, network, image);
+            const Error result = execute(command, value, deadline, network, image);
 
             Guard guard;
             opening = false;
@@ -453,7 +554,8 @@ namespace nucode
             {
                 current.identityVerified = false;
             }
-            else if (result == Error::none && command != Command::refresh)
+            else if (result == Error::none &&
+                     (command == Command::open_commissioning || command == Command::check_image))
             {
                 current.identityVerified = true;
             }

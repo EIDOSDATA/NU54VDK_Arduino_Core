@@ -183,8 +183,10 @@ def cache_input_manifest(
             "selected_features": [{"id": item["id"], "manifest": optional_file_sha256(item["path"]), "conf": [optional_file_sha256(declared_path(item["root"], value, "E_FEATURE_PATH")) for value in item["active_conf"]], "overlays": [optional_file_sha256(declared_path(item["root"], value, "E_FEATURE_PATH")) for value in item["active_overlays"]]} for item in features],
         }
         if profile_id == "matter":
-            from .matter_build import sdk_inputs
-            manifest["ncs"]["matter"] = sdk_inputs(ncs_root, sdk_lock, **revision_arguments)
+            from .matter_build import sdk_inputs, selected_model
+            manifest["ncs"]["matter"] = sdk_inputs(
+                ncs_root, sdk_lock, model=selected_model(args.fqbn), **revision_arguments
+            )
         if profile_id in SIGNED_UPDATE_PROFILES:
             manifest["configuration"]["profile"]["security_counter"] = signed_update_security_counter()
         if profile["capability_mode"] == "resolved":

@@ -75,14 +75,42 @@ def linked_images(build: Path) -> dict:
     return results
 
 
+def check_installation(path: Path, platform: Path, archive: Path, revision: str) -> dict:
+    """! @brief 설치 바이트, 캐시의 리비전과 실제로 컴파일한 스케치를 함께 확인합니다."""
+    from host_native_package_consumer import check_installed
+
+    data = json.loads(path.read_bytes())
+    context = data["context"]
+    adapter = data["cache"]["input_manifest"]["adapter"]
+    model = matter_build.selected_model(data["fqbn"])
+    expect(platform == Path(context["platform_root"]).resolve() == Path(adapter["platform_root"]).resolve(),
+           "설치 폴더와 빌드한 플랫폼 경로가 다릅니다.")
+    expect(adapter["embedded_core_revision"] == revision, "빌드 캐시의 소스 커밋이 다릅니다.")
+    receipt = check_installed(platform, archive, data["product_identity"]["package_version"], revision)
+    root = Path(context["sketch_root"]).resolve()
+    metadata = json.loads((platform / "libraries/example-metadata.json").read_bytes())
+    matches = [platform / entry["path"] for entry in metadata["examples"].values()
+               if entry.get("recommended_profile") == "matter" and entry.get("matter_model") == model]
+    expect(len(matches) == 1 and matches[0].resolve().parent == root, "설치 예제와 선택한 모델이 다릅니다.")
+    expect(matches[0].name + ".nu54-build.json" == path.name, "예제 파일명과 빌드 기록이 다릅니다.")
+    files = {Path(item["source_path"]).resolve() for item in data["source_inputs"]["sources"]}
+    library = platform / "libraries/NUCODE_Matter/src"
+    expected = {source.resolve() for source in library.rglob("*") if source.suffix in {".cpp", ".c"}}
+    expect(bool(expected) and expected <= files, "설치한 Matter 소스가 빌드 입력에서 누락됐습니다.")
+    return {**receipt, "sketch": matches[0].name, "model": model, "archive_sha256": file_sha256(archive),
+            "sketch_sha256": file_sha256(matches[0]), "cache_reused": context["cache_reused"]}
+
+
 def check_matter(path: Path) -> dict:
     """! @brief 개발용 인증서와 산출물, SDK 단일 진입점, 수신 제한의 적용 대상을 확인합니다."""
     data, build = load(path, "matter")
     tools = tool_environment(ROOT)
     sdk = tools["ncs_root"]
     recorded = data["cache"]["input_manifest"]["ncs"]["matter"]
-    expect(recorded == matter_build.sdk_inputs(sdk, tools["sdk_lock"], tools["git"]), "데이터 모델 또는 SDK 변경")
-    files, report = matter_build.inspect(build, tools)
+    model = matter_build.selected_model(data["fqbn"])
+    expect(recorded == matter_build.sdk_inputs(sdk, tools["sdk_lock"], tools["git"], model=model),
+           "데이터 모델 또는 SDK 변경")
+    files, report = matter_build.inspect(build, tools, model)
     expect(report == data["matter"], "빌드 직후의 검증 원장과 다름")
     for key, file in files.items():
         expect(file_sha256(file) == data["artifacts"][key]["sha256"], "내보낸 앱과 캐시 산출물 불일치")
@@ -90,9 +118,11 @@ def check_matter(path: Path) -> dict:
                   sdk / "modules/lib/matter/credentials", 0x8000)
     commands = json.loads((build / "app/compile_commands.json").read_text(encoding="utf-8"))
     sources = [Path(item["file"]).as_posix() for item in commands]
-    for name in ("cores/arduino/main.cpp", "MatterBuild.ino.cpp", "NUCODE_Matter.cpp",
+    sketch = path.name.removesuffix(".nu54-build.json") + ".cpp"
+    for name in ("cores/arduino/main.cpp", sketch, "NUCODE_Matter.cpp",
+                 "NUCODE_Matter/src/internal/MatterEndpoint.cpp", "NUCODE_Matter/src/internal/MatterButton.cpp",
                  "NUCODE_Matter/src/internal/MatterBackend.cpp", "NUCODE_Matter/src/internal/MatterBoot.c",
-                 "samples/matter/common/src/app/matter_init.cpp", "default_zap/zap-generated/callback-stub.cpp"):
+                 "samples/matter/common/src/app/matter_init.cpp", f"{model}/src/default_zap/zap-generated/callback-stub.cpp"):
         expect(sum(source.endswith("/" + name) for source in sources) == 1, "소스 누락 또는 중복 " + name)
     for option, target in (("Nu54DeferConfirmation", "matter_init.cpp"),
                            ("Nu54DeferRequestor", "matter_event_handler.cpp"),
@@ -106,11 +136,15 @@ def check_matter(path: Path) -> dict:
                                             "pinctrl-0 = < &pwm20_default >;", "psels = < 0x1600002a >;",
                                             "arduino_p1_10: pin-p1-10", "gpios = < &gpio1 0xa 0x0 >;")),
            "보드의 LED1과 PWM20 채널 배치 불일치")
-    expect(matter_build.settings(build / "app/zephyr/.config").get("CONFIG_PWM") != "y", "템플릿의 PWM 점유")
+    pwm = matter_build.settings(build / "app/zephyr/.config").get("CONFIG_PWM") == "y"
+    expect(pwm == (model == "light_bulb"), "조명 모델과 PWM 점유 불일치")
+    expect(all(f"NUCODE_MATTER_MODEL={matter_build.MODELS.index(model)}" in item["command"]
+               for item in commands if Path(item["file"]).name in (sketch, "MatterEndpoint.cpp")),
+           "스케치 또는 endpoint의 모델 번호 불일치")
     expect(data["context"]["selected_libraries"] == ["NUCODE_Matter"], "라이브러리 선택 불일치")
     return {
         "result": "PASS_BUILD_ONLY", "matter": report, "sdk_inputs": recorded, "pin_count": len(pins),
-        "linked_images": linked_images(build), "led1": {"pwm": "PWM20.0", "gpio": "P1.10", "pwm_driver": False},
+        "linked_images": linked_images(build), "led1": {"pwm": "PWM20.0", "gpio": "P1.10", "pwm_driver": pwm},
         "development_dac_challenge": True, "signature_verification": ["hex", "bin"],
         "artifacts": {name: {"bytes": file.stat().st_size, "sha256": file_sha256(file)} for name, file in files.items()},
         "flash": data["resource_audit"]["flash"], "ram": data["resource_audit"]["ram"],
@@ -122,7 +156,8 @@ def check_rejections(path: Path) -> list[str]:
     """! @brief 성공한 빌드의 복사본만 변경하고 수신 범위와 보호 설정 위반을 거부하는지 확인합니다."""
     from intelhex import IntelHex
 
-    _, build = load(path, "matter")
+    manifest, build = load(path, "matter")
+    model = matter_build.selected_model(manifest["fqbn"])
     sdk = tool_environment(ROOT)["ncs_root"]
     app = build / "app/zephyr"
     binary = app / "zephyr.signed.bin"
@@ -178,13 +213,31 @@ def check_rejections(path: Path) -> list[str]:
             if file == "domains.yaml":
                 content = content.replace(build.as_posix(), root.as_posix())
             target.write_text(content, encoding="utf-8", newline="\n")
-        matter_build.validate_configuration(root, sdk)
+        matter_build.validate_configuration(root, sdk, model)
+        alternative = "template" if model != "template" else "light_bulb"
+        reject("wrong_model", matter_build.validate_configuration, root, sdk, alternative)
+        graph = root / "app/build.ninja"
+        ninja = graph.read_text(encoding="utf-8")
+        graph.write_text(ninja + f"\nDEFINES = -DNUCODE_MATTER_{alternative.upper()}=1\n", encoding="utf-8")
+        reject("duplicate_model", matter_build.validate_configuration, root, sdk, model)
+        graph.write_text(ninja, encoding="utf-8", newline="\n")
+        if model == "light_bulb":
+            dts = root / "app/zephyr/zephyr.dts"
+            original = dts.read_text(encoding="utf-8")
+            dts.write_text(original.replace("nucode,policy = < 0x5 >;", "nucode,policy = < 0x2 >;"), encoding="utf-8")
+            reject("gpio_conflict", matter_build.validate_configuration, root, sdk, model)
+            prefix, label, rest = original.partition("pwm20_default: pwm20_default")
+            dts.write_text(prefix + label + rest.replace("0x1600002a", "0x1600002b", 1), encoding="utf-8")
+            reject("pwm_pin", matter_build.validate_configuration, root, sdk, model)
+            dts.write_text(original, encoding="utf-8", newline="\n")
         for file, name, old, new in (
             ("mcuboot/zephyr/.config", "boot_protection", "CONFIG_FPROTECT=y", "# CONFIG_FPROTECT is not set"),
             ("app/zephyr/.config", "huk_write", "# CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT is not set",
              "CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT=y"),
             ("app/zephyr/.config", "key_import", "# CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS is not set",
              "CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS=y"),
+            ("app/zephyr/.config", "model_path", matter_build.zap_path(model), matter_build.zap_path(alternative)),
+            ("app/zephyr/.config", "serial", "CONFIG_NUCODE_ARDUINO_SERIAL=y", "CONFIG_NUCODE_ARDUINO_SERIAL=n"),
             ("app/zephyr/.config", "auto_window", "# CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART is not set",
              "CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART=y"),
             ("app/zephyr/.config", "erase_all_settings", "# CONFIG_CHIP_FACTORY_RESET_ERASE_SETTINGS is not set",
@@ -211,7 +264,7 @@ def check_rejections(path: Path) -> list[str]:
             content = target.read_text(encoding="utf-8")
             expect(old in content, "검사 기준 누락 " + name)
             target.write_text(content.replace(old, new), encoding="utf-8", newline="\n")
-            reject(name, matter_build.validate_configuration, root, sdk)
+            reject(name, matter_build.validate_configuration, root, sdk, model)
             target.write_text(content, encoding="utf-8", newline="\n")
     return refused
 
@@ -224,9 +277,9 @@ def check_isolation(path: Path, profile: str) -> dict:
     expect(config.get("CONFIG_CHIP") != "y" and config.get("CONFIG_BOOTLOADER_MCUBOOT") != "y",
            "일반 스케치에 Matter 또는 MCUboot 활성화")
     graph = (build / "build.ninja").read_text(encoding="utf-8")
-    expect(all(name not in graph for name in ("NUCODE_Matter.cpp", "MatterBackend.cpp", "MatterBoot.c", "matter_init.cpp",
-                                              "matter_stream.h",
-                                              "matter_guard.cpp", "zap-generated/callback-stub.cpp")),
+    expect(all(name not in graph for name in (
+        "NUCODE_Matter.cpp", "MatterBackend.cpp", "MatterBoot.c", "MatterEndpoint.cpp", "MatterButton.cpp",
+        "matter_init.cpp", "matter_stream.h", "matter_guard.cpp", "zap-generated/callback-stub.cpp")),
            "일반 빌드에 Matter 소스 포함")
     thread = profile == "openthread_mtd"
     expect((config.get("CONFIG_BT") == "y") == (profile == "ble"), "BLE 소유권 불일치")
@@ -252,9 +305,18 @@ def main() -> None:
     parser.add_argument("--ble", type=Path, help="BLE NUS 회귀 빌드의 매니페스트입니다.")
     parser.add_argument("--openthread-mtd", type=Path, help="Thread CLI 회귀 빌드의 매니페스트입니다.")
     parser.add_argument("--test-rejections", action="store_true", help="복사한 빌드의 거부 조건을 검사합니다.")
+    parser.add_argument("--installed", type=Path, help="Boards Manager로 설치한 플랫폼 폴더입니다.")
+    parser.add_argument("--archive", type=Path, help="설치한 ZIP입니다.")
+    parser.add_argument("--revision", help="패키지를 생성한 소스 커밋입니다.")
     options = parser.parse_args()
+    inputs = (options.installed, options.archive, options.revision)
+    if any(inputs) and not all(inputs):
+        parser.error("설치본 대조에는 --installed, --archive, --revision이 모두 필요합니다.")
     try:
         report = check_matter(options.matter.resolve())
+        if options.installed:
+            report["installation"] = check_installation(
+                options.matter.resolve(), options.installed.resolve(), options.archive.resolve(), options.revision)
         if options.test_rejections:
             report["rejected_inputs"] = check_rejections(options.matter.resolve())
         keys = {report["cache_key"]}

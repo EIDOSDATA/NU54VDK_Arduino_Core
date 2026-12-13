@@ -29,6 +29,7 @@ class MatterRuntimeTests(unittest.TestCase):
         cls.env = dict(os.environ)
         cls.env["PATH"] = str(Path(compiler[0]).parent) + os.pathsep + cls.env["PATH"]
         subprocess.run([*compiler, "-std=c++17", "-Wall", "-Wextra", "-Werror", "-pedantic", "-pthread",
+                        "-DNUCODE_MATTER_LIGHT_SWITCH=1",
                         "-UNDEBUG", "-I", SOURCE, "-I", PROFILE, SOURCE / "NUCODE_Matter.cpp",
                         Path(__file__).with_name("m43_matter_runtime.cpp"), "-o", cls.binary],
                        check=True, env=cls.env, timeout=120)
@@ -53,6 +54,14 @@ class MatterRuntimeTests(unittest.TestCase):
                             "-I", include, "-I", SOURCE, Path(__file__).with_name("m43_matter_boot.c"),
                             "-o", binary], check=True, env=self.env, timeout=120)
             run_executable([binary], check=True, env=self.env, timeout=15)
+
+    def test_endpoint(self):
+        """! @brief 이벤트 포화 때의 상태 조회와 밝기, 결측값을 검증합니다."""
+        self.scenario("endpoint")
+
+    def test_bound(self):
+        """! @brief 연결 중 만료와 분리 이후 도착한 명령 응답을 구별합니다."""
+        self.scenario("bound")
 
     def test_saturation(self):
         """! @brief 명령과 이벤트 포화 시 수락한 결과를 유실하지 않습니다."""

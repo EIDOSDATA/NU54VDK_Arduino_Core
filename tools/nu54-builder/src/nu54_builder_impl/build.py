@@ -232,8 +232,8 @@ def materialize_application(
     )
     features = resolve_library_features(platform_root, profile, selected_library_names)
     if profile["id"] == "matter":
-        from .matter_build import materialize
-        materialize(app_root, sketch_root, template, profile)
+        from .matter_build import materialize, selected_model
+        materialize(app_root, sketch_root, template, profile, selected_model(args.fqbn))
         return
     base_config = (template / "prj.conf").read_text(encoding="utf-8").rstrip() + "\n"
     signed = profile["id"] in SIGNED_UPDATE_PROFILES
@@ -923,8 +923,8 @@ def link(args: argparse.Namespace) -> None:
                 )
                 matter_record = None
                 if profile["id"] == "matter":
-                    from .matter_build import inspect
-                    matter_artifacts, matter_record = inspect(paths["zephyr_build"], tools)
+                    from .matter_build import inspect, selected_model
+                    matter_artifacts, matter_record = inspect(paths["zephyr_build"], tools, selected_model(args.fqbn))
                 transport = SIGNED_UPDATE_PROFILES.get(profile["id"])
                 if transport is not None:
                     boot_build, app_build = validate_sysbuild_domains(paths["zephyr_build"])

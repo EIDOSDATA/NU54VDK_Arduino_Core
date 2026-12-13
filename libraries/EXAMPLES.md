@@ -69,7 +69,7 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 - [NUCODE_BLE_DFU/SecureDfuPeripheral](<NUCODE_BLE_DFU/examples/SecureDfuPeripheral/SecureDfuPeripheral.ino>): 인증된 BLE SMP DFU와 MCUboot image 확인 절차를 실행합니다.
 
-## Functional Recipe — 30개 기능군
+## Functional Recipe — 31개 기능군
 
 한 기능군 안에서도 central/peripheral, advertiser/observer처럼 역할과 상태 전이가 다르면 별도 Sketch로 유지합니다.
 
@@ -161,6 +161,12 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 [NUCODE_NU54DK/WireRuntimePins](<NUCODE_NU54DK/examples/WireRuntimePins/WireRuntimePins.ino>), [Wire/WirePmicId](<Wire/examples/WirePmicId/WirePmicId.ino>)
 
+### `matter_over_thread` (10개)
+
+빌드 전용입니다. 각 스케치 첫머리의 **Matter model**을 선택한 뒤 Verify를 실행하세요. 보드 기록과 디버거는 차단됩니다.
+
+[NUCODE_Matter/MatterClosure](<NUCODE_Matter/examples/MatterClosure/MatterClosure.ino>), [NUCODE_Matter/MatterContactSensor](<NUCODE_Matter/examples/MatterContactSensor/MatterContactSensor.ino>), [NUCODE_Matter/MatterLightBulb](<NUCODE_Matter/examples/MatterLightBulb/MatterLightBulb.ino>), [NUCODE_Matter/MatterLightSwitch](<NUCODE_Matter/examples/MatterLightSwitch/MatterLightSwitch.ino>), [NUCODE_Matter/MatterManufacturer](<NUCODE_Matter/examples/MatterManufacturer/MatterManufacturer.ino>), [NUCODE_Matter/MatterSmokeCOAlarm](<NUCODE_Matter/examples/MatterSmokeCOAlarm/MatterSmokeCOAlarm.ino>), [NUCODE_Matter/MatterTemperatureSensor](<NUCODE_Matter/examples/MatterTemperatureSensor/MatterTemperatureSensor.ino>), [NUCODE_Matter/MatterTemplate](<NUCODE_Matter/examples/MatterTemplate/MatterTemplate.ino>), [NUCODE_Matter/MatterThermostat](<NUCODE_Matter/examples/MatterThermostat/MatterThermostat.ino>), [NUCODE_Matter/MatterWindowCovering](<NUCODE_Matter/examples/MatterWindowCovering/MatterWindowCovering.ino>)
+
 ### `peripheral_fabric` (7개)
 
 [NUCODE_Peripheral_Fabric/AdcContinuousDma](<NUCODE_Peripheral_Fabric/examples/AdcContinuousDma/AdcContinuousDma.ino>), [NUCODE_Peripheral_Fabric/FabricCapabilities](<NUCODE_Peripheral_Fabric/examples/FabricCapabilities/FabricCapabilities.ino>), [NUCODE_Peripheral_Fabric/PwmSequencePlayback](<NUCODE_Peripheral_Fabric/examples/PwmSequencePlayback/PwmSequencePlayback.ino>), [NUCODE_Peripheral_Fabric/ResourceConflictDemo](<NUCODE_Peripheral_Fabric/examples/ResourceConflictDemo/ResourceConflictDemo.ino>), [NUCODE_Peripheral_Fabric/SpiAsyncLoopback](<NUCODE_Peripheral_Fabric/examples/SpiAsyncLoopback/SpiAsyncLoopback.ino>), [NUCODE_Peripheral_Fabric/TwisTargetDoubleBuffer](<NUCODE_Peripheral_Fabric/examples/TwisTargetDoubleBuffer/TwisTargetDoubleBuffer.ino>), [NUCODE_Peripheral_Fabric/UarteAsyncEcho](<NUCODE_Peripheral_Fabric/examples/UarteAsyncEcho/UarteAsyncEcho.ino>)
@@ -193,7 +199,7 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 
 [EEPROM/EEPROMPersistence](<EEPROM/examples/EEPROMPersistence/EEPROMPersistence.ino>), [LittleFS/LittleFSPersistence](<LittleFS/examples/LittleFSPersistence/LittleFSPersistence.ino>), [NUCODE_NU54DK/SettingsStorage](<NUCODE_NU54DK/examples/SettingsStorage/SettingsStorage.ino>)
 
-## Reference — 전체 205개
+## Reference — 전체 215개
 
 권장 profile은 IDE의 Feature set에 대응하는 CLI 값입니다. 보드 수와 역할은 각 예제의 실행 조건입니다.
 전체 표의 runtime 분류는 `procedure_documented_not_physical_pass`입니다. 실제 보드에서 확인한 결과는 버전별 검증 기록에서 찾을 수 있습니다.
@@ -370,6 +376,16 @@ Arduino IDE에서 보드를 선택한 뒤 `File > Examples`에서 라이브러�
 | [NUCODE_BLE_Security/SecureKeyboard](<NUCODE_BLE_Security/examples/SecureKeyboard/SecureKeyboard.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureKeyboard 실행 보드 |
 | [NUCODE_BLE_Security/SecureMouse](<NUCODE_BLE_Security/examples/SecureMouse/SecureMouse.ino>) | `ble_profiles_and_ecosystems` | `ble` | 1대 — SecureMouse 실행 보드 |
 | [NUCODE_Crypto/VolatileHmac](<NUCODE_Crypto/examples/VolatileHmac/VolatileHmac.ino>) | `crypto` | `standard` | 1대 — VolatileHmac 실행 보드 |
+| [NUCODE_Matter/MatterClosure](<NUCODE_Matter/examples/MatterClosure/MatterClosure.ino>) | `matter_over_thread` | `matter` | 1대 — closure 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterContactSensor](<NUCODE_Matter/examples/MatterContactSensor/MatterContactSensor.ino>) | `matter_over_thread` | `matter` | 1대 — contact_sensor 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterLightBulb](<NUCODE_Matter/examples/MatterLightBulb/MatterLightBulb.ino>) | `matter_over_thread` | `matter` | 1대 — light_bulb 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterLightSwitch](<NUCODE_Matter/examples/MatterLightSwitch/MatterLightSwitch.ino>) | `matter_over_thread` | `matter` | 1대 — light_switch 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterManufacturer](<NUCODE_Matter/examples/MatterManufacturer/MatterManufacturer.ino>) | `matter_over_thread` | `matter` | 1대 — manufacturer_specific 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterSmokeCOAlarm](<NUCODE_Matter/examples/MatterSmokeCOAlarm/MatterSmokeCOAlarm.ino>) | `matter_over_thread` | `matter` | 1대 — smoke_co_alarm 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterTemperatureSensor](<NUCODE_Matter/examples/MatterTemperatureSensor/MatterTemperatureSensor.ino>) | `matter_over_thread` | `matter` | 1대 — temperature_sensor 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterTemplate](<NUCODE_Matter/examples/MatterTemplate/MatterTemplate.ino>) | `matter_over_thread` | `matter` | 1대 — template 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterThermostat](<NUCODE_Matter/examples/MatterThermostat/MatterThermostat.ino>) | `matter_over_thread` | `matter` | 1대 — thermostat 대상 Nordic nRF54L15 DK |
+| [NUCODE_Matter/MatterWindowCovering](<NUCODE_Matter/examples/MatterWindowCovering/MatterWindowCovering.ino>) | `matter_over_thread` | `matter` | 1대 — window_covering 대상 Nordic nRF54L15 DK |
 | [NUCODE_NU54DK/AnalogChannels](<NUCODE_NU54DK/examples/AnalogChannels/AnalogChannels.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogChannels 실행 보드 |
 | [NUCODE_NU54DK/AnalogReadA0](<NUCODE_NU54DK/examples/AnalogReadA0/AnalogReadA0.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogReadA0 실행 보드 |
 | [NUCODE_NU54DK/AnalogResolution](<NUCODE_NU54DK/examples/AnalogResolution/AnalogResolution.ino>) | `analog_pwm_tone` | `standard` | 1대 — AnalogResolution 실행 보드 |

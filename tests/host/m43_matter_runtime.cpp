@@ -21,6 +21,9 @@ namespace
     int64_t timeMs;
     int starts;
     int executions;
+    int32_t applied;
+    uint32_t binding;
+    unsigned outputs;
     bool canSchedule = true;
     bool earlyReady;
     Error startup;
@@ -58,6 +61,69 @@ namespace
         threadId = 2;
         internal::dispatch(id);
         threadId = 1;
+    }
+
+    /** @brief 값과 상태가 이벤트 유실이나 스케치 재연결 뒤에도 올바르게 구별됩니다. */
+    void endpointChanges()
+    {
+        startSketch();
+        assert(!Matter::write(Command::refresh, 1));
+        assert(!Matter::write(Command::contact, 2));
+        const auto id = Matter::write(Command::temperature, missingTemperature);
+        assert(id);
+        deliver(id);
+        assert(applied == missingTemperature);
+        Matter::poll();
+        assert(received.size() == 1 && received[0].request == id);
+        Endpoint endpoint{};
+        for (uint8_t level = 1; level <= 10; ++level)
+        {
+            endpoint.level = level;
+            internal::publish(endpoint);
+        }
+        assert(Matter::status().endpoint.level == 10);
+        assert(Matter::status().droppedEvents == 2);
+        Matter::poll();
+        assert(received.at(1).type == EventType::endpoint_changed);
+        assert(received.at(1).status.endpoint.level == 1);
+        assert(!Matter::lightOutput(true, 0) && !Matter::lightOutput(true, UINT8_MAX));
+        assert(!outputs && Matter::lightOutput(true, 254));
+        assert(Matter::end());
+        assert(!Matter::lightOutput(true, 1));
+        assert(Matter::lightOutput(false, 0) && outputs == 2);
+        endpoint.level = 127;
+        internal::publish(endpoint);
+        assert(Matter::begin() && Matter::status().endpoint.level == 127);
+    }
+
+    /** @brief 바인딩 연결 대기 중 만료와 이전 세션의 콜백을 새 요청과 구별합니다. */
+    void boundCommands()
+    {
+        startSketch();
+        auto id = Matter::write(Command::level, 127, 3);
+        assert(id && !internal::activeRequest(id));
+        deliver(id);
+        assert(binding == id && applied == 127 && internal::activeRequest(id));
+        timeMs += 3;
+        assert(!internal::activeRequest(id));
+        internal::finishRequest(id, Error::none);
+        Matter::poll();
+        assert(received.size() == 1 && received.front().error == Error::timeout);
+        auto old = Matter::request(Command::toggle);
+        deliver(old);
+        assert(internal::activeRequest(old) && Matter::end());
+        assert(!internal::activeRequest(old));
+        received.clear();
+        startSketch();
+        auto fresh = Matter::request(Command::toggle);
+        deliver(fresh);
+        internal::finishRequest(old, Error::driver_error);
+        assert(fresh && internal::activeRequest(fresh));
+        internal::finishRequest(fresh, Error::none);
+        internal::finishRequest(fresh, Error::driver_error);
+        Matter::poll();
+        assert(received.size() == 1 && received.front().request == fresh);
+        assert(received.front().error == Error::none && !internal::activeRequest(fresh));
     }
 
     void startupFailure(Error error)
@@ -372,10 +438,32 @@ namespace nucode::matter::internal
         return canSchedule;
     }
 
-    Error execute(Command command, int64_t deadline, Network &network, ImageCheck &image)
+    bool supports(Command command, int32_t)
+    {
+        return command == Command::toggle || command == Command::level ||
+               command == Command::temperature;
+    }
+
+    bool output(bool, uint8_t)
+    {
+        assert(!locked && threadId == 1);
+        ++outputs;
+        return true;
+    }
+
+    void sendBound(uint32_t id, Command, int32_t value)
+    {
+        assert(!locked && threadId == 2);
+        binding = id;
+        applied = value;
+    }
+
+    Error execute(Command command, int32_t value, int64_t deadline, Network &network,
+                  ImageCheck &image)
     {
         assert(!locked && threadId == 2);
         assert(timeMs < deadline);
+        applied = value;
         ++executions;
         if (duringExecution)
         {
@@ -395,7 +483,15 @@ int main(int argc, char **argv)
 {
     assert(argc == 2);
     const char *name = argv[1];
-    if (!std::strcmp(name, "saturation"))
+    if (!std::strcmp(name, "endpoint"))
+    {
+        endpointChanges();
+    }
+    else if (!std::strcmp(name, "bound"))
+    {
+        boundCommands();
+    }
+    else if (!std::strcmp(name, "saturation"))
     {
         saturation();
     }

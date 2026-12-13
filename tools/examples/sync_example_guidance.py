@@ -40,6 +40,7 @@ TRACEABILITY_FIELDS = (
     "runtime_classification",
 )
 ALLOWED_PROFILES = {
+    "matter",
     "standard",
     "ble",
     "adaptive",
@@ -54,6 +55,7 @@ ALLOWED_PROFILES = {
     "external_coexistence",
 }
 PROFILE_LABELS = {
+    "matter": "Matter over Thread (build only)",
     "standard": "Standard peripherals",
     "ble": "BLE NUS",
     "adaptive": "Adaptive capabilities (experimental)",
@@ -143,6 +145,7 @@ def _recipe_group(library: str, sketch: str) -> str:
             return "serial"
         return "board_system_power"
     direct_groups = {
+        "NUCODE_Matter": "matter_over_thread",
         "NUCODE_Crypto": "crypto",
         "NUCODE_Radio_IEEE802154": "radio_802154",
         "NUCODE_Radio_ESB": "radio_esb",
@@ -188,6 +191,11 @@ def _recipe_group(library: str, sketch: str) -> str:
 def _security_guidance(identity: str) -> dict[str, str]:
     """! @brief 예제가 주장하는 보안 범위를 과장하지 않는 분류를 만듭니다. """
 
+    if identity.startswith("NUCODE_Matter/"):
+        return {
+            "classification": "development_credentials_build_only",
+            "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다.",
+        }
     if identity.startswith("NUCODE_Crypto/"):
         return {
             "classification": "volatile_key_demo",
@@ -255,7 +263,9 @@ def _materialized_record(
     common_errors.extend(f"`{message}` 출력은 실패이며 원인을 확인한 뒤 재시작합니다." for message in errors)
     same_library = [candidate for candidate in identities if candidate.startswith(f"{library}/")]
     position = identities.index(identity)
-    ordered_candidates = same_library if len(same_library) > 1 else identities
+    ordered_candidates = same_library if len(same_library) > 1 else [
+        name for name in identities if not name.startswith("NUCODE_Matter/")
+    ]
     candidate_position = ordered_candidates.index(identity)
     next_examples = [
         ordered_candidates[(candidate_position + offset) % len(ordered_candidates)]
@@ -297,6 +307,25 @@ def _materialized_record(
         "build_classification": "clean_installed_compile_required",
         "runtime_classification": "procedure_documented_not_physical_pass",
     })
+    if library == "NUCODE_Matter":
+        model = record["matter_model"]
+        result.update({
+            "requirements": ["NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."],
+            "configuration": [
+                "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+                f"Tools → Matter model에서 {model.replace('_', ' ').title()} (`{model}`)을 선택합니다.",
+            ],
+            "run_steps": ["Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."],
+            "success_output": ["서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."],
+            "common_errors": ["모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+                              "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."],
+            "lifecycle": {"termination": "빌드 산출물 검사에서 종료합니다.",
+                          "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."},
+            "limitations": ["BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+                            "실제 OTA 수신과 자동 확정은 차단됩니다."],
+            "negative_conditions": ["잘못된 프로필 또는 모델", "장치 정보나 키를 확인할 수 없는 상태"],
+            "evidence_id": "M43-EXAMPLE:" + identity.replace("/", ":"),
+        })
     return result
 
 
@@ -507,7 +536,11 @@ def validate_metadata(
                 or any(not isinstance(item, str) or not item.strip() for item in value)
             ):
                 issues.append(f"추적 안내 누락: {identity}: {field}")
-        if record.get("evidence_id") != "M33-EXAMPLE-01:" + identity.replace("/", ":"):
+        matter = identity.startswith("NUCODE_Matter/")
+        if matter != (recommended == "matter") or (matter and not record.get("matter_model")):
+            issues.append(f"Matter 예제 모델 또는 전용 프로필 오류: {identity}")
+        evidence = "M43-EXAMPLE:" if matter else "M33-EXAMPLE-01:"
+        if record.get("evidence_id") != evidence + identity.replace("/", ":"):
             issues.append(f"증거 ID 불일치: {identity}")
         if record.get("build_classification") != "clean_installed_compile_required":
             issues.append(f"build 분류 불일치: {identity}")
@@ -569,7 +602,8 @@ def render_guidance(identity: str, record: dict[str, Any]) -> str:
         " * @par 필수 sidecar",
         f" * {sidecars}",
         " * @par Upload probe",
-        " * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다.",
+        (" * 빌드 전용입니다. 프로브와 장치 기록을 사용하지 않습니다." if recommended == "matter"
+         else " * NU54VDK의 CMSIS-DAP은 한 대일 때 자동 선택합니다. Nordic nRF54L15 DK는 온보드 J-Link를 선택합니다."),
         " * @par 추가 조건",
         f" * {conditions}",
     ]
@@ -590,7 +624,8 @@ def render_guidance(identity: str, record: dict[str, Any]) -> str:
     traceability = record["source_traceability"]
     lines.extend((
         " * @par Traceability",
-        f" * Recipe `{record['recipe_group']}`; 내부 증거 ID는 metadata에서 관리합니다.",
+        (" * Matter over Thread 예제의 내부 증거 ID는 metadata에서 관리합니다." if recommended == "matter"
+         else f" * Recipe `{record['recipe_group']}`; 내부 증거 ID는 metadata에서 관리합니다."),
         f" * 이 프로젝트에서 작성한 예제의 원본 기준은 NCS `{traceability['ncs_revision']}`, Zephyr `{traceability['zephyr_revision']}`입니다.",
         f" * build `{record['build_classification']}`, runtime `{record['runtime_classification']}`",
         " * @par Metadata",
@@ -682,6 +717,9 @@ def render_example_guide(
         rows = sorted(groups[group], key=lambda item: item[0].casefold())
         lines.append(f"### `{group}` ({len(rows)}개)")
         lines.append("")
+        if group == "matter_over_thread":
+            lines.extend(("빌드 전용입니다. 각 스케치 첫머리의 **Matter model**을 선택한 뒤 Verify를 실행하세요. "
+                          "보드 기록과 디버거는 차단됩니다.", ""))
         lines.append(", ".join(
             f"[{identity}](<{Path(record['path']).relative_to('libraries').as_posix()}>)"
             for identity, record in rows

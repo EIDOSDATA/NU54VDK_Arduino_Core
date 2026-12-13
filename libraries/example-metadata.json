@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "example_count": 205,
+  "example_count": 215,
   "board": "NU54VDK (nRF54L15, Zephyr)",
   "upload_probe_policy": {
     "single": "CMSIS-DAP 자동 선택",
@@ -12427,6 +12427,646 @@
         "startup_or_runtime_error_reported"
       ],
       "evidence_id": "M33-EXAMPLE-01:NUCODE_Crypto:VolatileHmac",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterClosure": {
+      "path": "libraries/NUCODE_Matter/examples/MatterClosure/MatterClosure.ino",
+      "recommended_profile": "matter",
+      "matter_model": "closure",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "closure 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "모의 개폐·정지와 장애물 오류, 모터 없음"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "개폐 장치의 이동과 정지, 가상 장애물 오류와 해제를 모의 처리합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Closure (`closure`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterContactSensor",
+        "NUCODE_Matter/MatterLightBulb"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterClosure",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterContactSensor": {
+      "path": "libraries/NUCODE_Matter/examples/MatterContactSensor/MatterContactSensor.ino",
+      "recommended_profile": "matter",
+      "matter_model": "contact_sensor",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "contact_sensor 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "P1.09 버튼으로 접점 모의 입력"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "버튼을 접점 입력으로 사용해 Boolean State와 구독 대상 값을 갱신합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Contact Sensor (`contact_sensor`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterLightBulb",
+        "NUCODE_Matter/MatterLightSwitch"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterContactSensor",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterLightBulb": {
+      "path": "libraries/NUCODE_Matter/examples/MatterLightBulb/MatterLightBulb.ino",
+      "recommended_profile": "matter",
+      "matter_model": "light_bulb",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "light_bulb 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "P1.09 버튼과 PWM20 채널 0의 P1.10 LED"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "버튼으로 endpoint 1의 On/Off를 바꾸고 컨트롤러의 밝기를 PWM LED에 반영합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Light Bulb (`light_bulb`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterLightSwitch",
+        "NUCODE_Matter/MatterManufacturer"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterLightBulb",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterLightSwitch": {
+      "path": "libraries/NUCODE_Matter/examples/MatterLightSwitch/MatterLightSwitch.ino",
+      "recommended_profile": "matter",
+      "matter_model": "light_switch",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "light_switch 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "Binding과 별도 조명 기기가 필요한 제어 예제"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "Binding으로 연결된 조명의 전원과 밝기를 제어합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Light Switch (`light_switch`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterManufacturer",
+        "NUCODE_Matter/MatterSmokeCOAlarm"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterLightSwitch",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterManufacturer": {
+      "path": "libraries/NUCODE_Matter/examples/MatterManufacturer/MatterManufacturer.ino",
+      "recommended_profile": "matter",
+      "matter_model": "manufacturer_specific",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "manufacturer_specific 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "P1.09 버튼과 P1.10 LED의 제조사 확장"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "NordicDevKit의 SetLED 명령과 UserButtonChanged 이벤트를 처리합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Manufacturer Specific (`manufacturer_specific`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterSmokeCOAlarm",
+        "NUCODE_Matter/MatterTemperatureSensor"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterManufacturer",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterSmokeCOAlarm": {
+      "path": "libraries/NUCODE_Matter/examples/MatterSmokeCOAlarm/MatterSmokeCOAlarm.ino",
+      "recommended_profile": "matter",
+      "matter_model": "smoke_co_alarm",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "smoke_co_alarm 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "모의 경보만 사용, 실제 안전 감지 용도로 사용 금지"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "연기·일산화탄소 경보와 자가 시험을 모의 입력으로만 처리합니다. 실제 감지용으로 사용할 수 없습니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Smoke Co Alarm (`smoke_co_alarm`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterTemperatureSensor",
+        "NUCODE_Matter/MatterTemplate"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterSmokeCOAlarm",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterTemperatureSensor": {
+      "path": "libraries/NUCODE_Matter/examples/MatterTemperatureSensor/MatterTemperatureSensor.ino",
+      "recommended_profile": "matter",
+      "matter_model": "temperature_sensor",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "temperature_sensor 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "모의 온도 입력, 범위 -10~30 °C"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "온도 측정값의 경계와 결측을 모의 입력으로 전송합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Temperature Sensor (`temperature_sensor`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterTemplate",
+        "NUCODE_Matter/MatterThermostat"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterTemperatureSensor",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterTemplate": {
+      "path": "libraries/NUCODE_Matter/examples/MatterTemplate/MatterTemplate.ino",
+      "recommended_profile": "matter",
+      "matter_model": "template",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "template 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "시리얼 s로 상태 조회, c로 등록 창 요청"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "template 모델에서 서버 준비, BLE 등록 창, 패브릭과 Thread 연결을 구분합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Template (`template`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterThermostat",
+        "NUCODE_Matter/MatterWindowCovering"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterTemplate",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterThermostat": {
+      "path": "libraries/NUCODE_Matter/examples/MatterThermostat/MatterThermostat.ino",
+      "recommended_profile": "matter",
+      "matter_model": "thermostat",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "thermostat 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "실내 온도 모의 입력, 냉난방 출력 없음"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "모의 온도와 난방·냉방 목표를 입력하고 설정 범위와 최소 간격을 확인합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Thermostat (`thermostat`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterWindowCovering",
+        "NUCODE_Matter/MatterClosure"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterThermostat",
+      "build_classification": "clean_installed_compile_required",
+      "runtime_classification": "procedure_documented_not_physical_pass"
+    },
+    "NUCODE_Matter/MatterWindowCovering": {
+      "path": "libraries/NUCODE_Matter/examples/MatterWindowCovering/MatterWindowCovering.ino",
+      "recommended_profile": "matter",
+      "matter_model": "window_covering",
+      "alternative_profiles": [],
+      "board_count": 1,
+      "roles": [
+        "window_covering 대상 Nordic nRF54L15 DK"
+      ],
+      "serial_baud": 115200,
+      "sidecars": [],
+      "conditions": [
+        "높이와 기울기의 모의 이동, 모터 없음"
+      ],
+      "recipe_group": "matter_over_thread",
+      "purpose": "창 가리개의 높이와 기울기 목표를 입력하고 이동 및 정지를 모의 처리합니다.",
+      "requirements": [
+        "NCS 3.4.2와 Nordic nRF54L15 DK 대상 설정. 빌드에는 보드 연결이 필요 없습니다."
+      ],
+      "configuration": [
+        "Tools → Feature set에서 Matter over Thread (build only)를 선택합니다.",
+        "Tools → Matter model에서 Window Covering (`window_covering`)을 선택합니다."
+      ],
+      "run_steps": [
+        "Verify로 컴파일합니다. 업로드와 디버거는 차단돼 있습니다."
+      ],
+      "success_output": [
+        "서명된 앱과 빌드 매니페스트의 모델 및 메모리 사용량을 확인합니다."
+      ],
+      "common_errors": [
+        "모델이 일치하지 않으면 해당 예제의 Matter model 메뉴를 확인합니다.",
+        "기기 키 확인 오류가 발생하면 공장 데이터를 재주입하지 않습니다."
+      ],
+      "next_examples": [
+        "NUCODE_Matter/MatterClosure",
+        "NUCODE_Matter/MatterContactSensor"
+      ],
+      "source_traceability": {
+        "classification": "local_public_api_example_not_direct_upstream_copy",
+        "upstream_path": null,
+        "ncs_revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+        "zephyr_revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+        "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3"
+      },
+      "lifecycle": {
+        "termination": "빌드 산출물 검사에서 종료합니다.",
+        "restart": "실물 시작과 재부팅 후 상태 복구는 별도 검증 대상입니다."
+      },
+      "security": {
+        "classification": "development_credentials_build_only",
+        "guidance": "개발용 인증서 전용입니다. 등록 코드와 개인 키를 출력하거나 공장 데이터를 다시 쓰지 않습니다."
+      },
+      "limitations": [
+        "BLE 등록, Thread 연결, 출력과 구독의 실물 동작은 미검증입니다.",
+        "실제 OTA 수신과 자동 확정은 차단됩니다."
+      ],
+      "negative_conditions": [
+        "잘못된 프로필 또는 모델",
+        "장치 정보나 키를 확인할 수 없는 상태"
+      ],
+      "evidence_id": "M43-EXAMPLE:NUCODE_Matter:MatterWindowCovering",
       "build_classification": "clean_installed_compile_required",
       "runtime_classification": "procedure_documented_not_physical_pass"
     },

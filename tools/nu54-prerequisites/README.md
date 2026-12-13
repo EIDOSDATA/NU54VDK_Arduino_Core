@@ -4,7 +4,7 @@
 
 Boards Manager 설치본은 [NCS 3.4.2 설치 입력](platform-pins-3.4.2.json)을 사용합니다. 설치 폴더의 `release-manifest.json`에서 `ncs_version`과 `toolchain_bundle_ids`를 확인하세요. Windows x64는 `5f5ef0cea0`, Linux x64는 `197d1ad490`, macOS arm64는 `fa36dcc52a`입니다. 개발 브랜치의 모든 프로필과 새 패키지도 같은 SDK를 사용합니다.
 
-이전 v0.7.0 재현은 [NCS 3.4.2 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/02_빌드%20설계/12_Host별_고정_Nordic_환경_설치.md), [설치 입력](platform-pins-3.4.2.json)
+이전 v0.7.0 재현은 [NCS 3.4.2 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/05_릴리스/v0.7.0/MIGRATION.md)를 따릅니다. macOS의 SDK는 `/opt/nordic/ncs/v3.4.2`, arm64 툴체인은 `/opt/nordic/ncs/toolchains/fa36dcc52a`에 설치됩니다. 다른 OS의 번들 ID와 설치 경로는 고정 환경 표를 확인하세요. [고정 설치 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/5be29b8ad8d5d42e1f56321786c10fc4ff478557/00_Docs/02_빌드%20설계/12_Host별_고정_Nordic_환경_설치.md), [설치 입력](platform-pins-3.4.2.json)
 
 새 공통 설치기는 SDK archive를 안전하게 추출하고 원형 VERSION을 바꾸지 않은 채 명시 version으로 등록한다.
 읽기 전용 `host-doctor.py`는 시스템 의존 패키지와 비식별 serial·선택적 CMSIS-DAP 열거 결과를 기록한다.
@@ -62,7 +62,7 @@ Native 0.6.0 시험 package의 초기 Python·notice와 실제 Boards Manager CI
   검증하지 않은 환경을 `ready`로 승인하지 않는다.
 - 아래 수동 `verify-nordic.ps1` 검증은 실패 시 기존대로 stderr와 실패 종료 code를 반환한다.
 
-이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [릴리스 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/f61d6a718a64b0635ec3d8aa8436d91280408f10/00_Docs/05_릴리스/README.md)에서 확인한다. 지원 종료된 이전 package와
+이 출력 구분은 `v0.4.1`에서 처음 반영했으며 v0.5.0에도 적용했다. 현재 설치 절차는 [릴리스 안내](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/blob/5be29b8ad8d5d42e1f56321786c10fc4ff478557/00_Docs/05_릴리스/README.md)에서 확인한다. 지원 종료된 이전 package와
 사용자 설치본을 교체하지 않으며, 이전 설치에 변경이 자동 적용됐다고 보지 않는다.
 
 ## Windows 소스 설치 수동 검증
