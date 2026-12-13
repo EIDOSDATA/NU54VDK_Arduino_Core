@@ -5,7 +5,7 @@
   "branch": "Dev-0.10.0",
   "base_commit": "3e210063c736d047d8875c415d695bd6af85eba0",
   "release_eligible": false,
-  "result": "PASS_WINDOWS_INSTALLED_CLI_BUILD_ONLY",
+  "result": "PASS_WINDOWS_INSTALLED_CLI_AND_IDE_BUILD_ONLY",
   "host": {
     "os": "Windows 11 Pro x64",
     "cli": "1.6.0 (50a0e80da)",
@@ -1295,7 +1295,72 @@
       "Arduino IDE automatically ran the unrelated arduino:avr@1.8.8 post-install. Driver elevation was not authorized by the assistant. IDE displayed an invalid UTF-8 gRPC diagnostic for AVR, daemon subsequently reported AVR installed. Driver status not verified.",
       "Windows network access prompt for mdns-discovery.exe blocked IDE interaction. No firewall permission granted by the assistant."
     ],
-    "verify": "BLOCKED_BEFORE_SELECTION",
-    "upload": "NOT_RUN"
+    "verify": "PASS_BUILD_ONLY",
+    "upload": "NOT_RUN",
+    "initial_verify": "BLOCKED_BEFORE_SELECTION",
+    "resumed": "After user dismissed Windows prompt. Board only, no serial port. Clicked Verify in the isolated IDE window.",
+    "fqbn": "nucode:zephyr:nu54dk:upload_probe=pyocd,feature_set=matter,matter_model=template,debug_ui=arduino",
+    "model": "template",
+    "installation": {
+      "source_revision": "78e40be2acc114574a70e264e4880f1e359833cb",
+      "version": "0.10.0-rc.3",
+      "verified_archive_files": 1060,
+      "git_checkout_used_as_installation": false,
+      "sketch": "MatterTemplate.ino",
+      "model": "template",
+      "archive_sha256": "88e5693e7fe13eb4b1e25502da810417966753f2f9a2ae22b9ec5e69788272bb",
+      "sketch_sha256": "8a2583724fde3f3a5ae3e595a909fccb101417fc08aa2a01a01a205ffbef4848",
+      "cache_reused": false
+    },
+    "built_at_utc": "2026-12-13T22:54:43.305086+00:00",
+    "build_seconds": 1219.0,
+    "cache_key": "b5f107d28022db806d86686db94d129b8221ba2ad134a95ae2caa5710e0bc54a",
+    "cache_reused": false,
+    "memory_bytes": {
+      "cli_flash": 570736,
+      "static_ram": 221572,
+      "ram_free": 40572,
+      "signed_app": 570952
+    },
+    "artifacts": {
+      "elf": {
+        "bytes": 38304624,
+        "sha256": "445fa3f8be697985cb68a962dc6784fca77d6aec22ed2c23d420211f1c6bd05d"
+      },
+      "map": {
+        "bytes": 3656444,
+        "sha256": "3fe1fa0bb7d0b08ac4ccb7a5a2a15b09bbf304931f0805b28eb24abc9d459e11"
+      },
+      "hex": {
+        "bytes": 1605992,
+        "sha256": "376e62ae6fb62cbc5f6a31f6e3c1dc3641fedab00b8d163e12864ac7cefd7123"
+      },
+      "bin": {
+        "bytes": 570952,
+        "sha256": "beb35c18a2033d99a1687513bc0eef715cae930570d28a69ef9add4e4c0c5256"
+      }
+    },
+    "negative_tests_repeated": 40,
+    "comparison_with_cli": {
+      "identical_sha256": [
+        "hex",
+        "bin",
+        "mcuboot/zephyr/zephyr.hex",
+        "matter_factory_data/zephyr/factory_data.hex",
+        "matter.ota",
+        "dfu_multi_image.bin"
+      ],
+      "different_sha256": [
+        "elf",
+        "map"
+      ],
+      "same_elf_load_sha256": "8c97c6be6bd547de4def06e3513f51c61d507aead0cca44137727e290ea001f5",
+      "same_allocated_sections": 33,
+      "map": "After normalizing build, cache and temporary LTO object paths, only 570 eight-digit hexadecimal suffixes in .debug_info differ."
+    },
+    "warnings": [
+      "Low memory available. Runtime peak not measured.",
+      "IDE reported a 20000 ms language server startup timeout and unsupported compiler python.exe. Code completion not verified."
+    ]
   }
 }

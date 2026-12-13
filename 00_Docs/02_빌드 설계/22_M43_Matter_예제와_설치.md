@@ -117,4 +117,12 @@ Windows 11 Pro x64의 격리된 Arduino CLI 1.6.0에서 [개발 소스 78e40be2]
 
 Windows에서 별도 사용자 설정·데이터 경로로 설치본의 `MatterTemplate.ino`를 열었다. 한글 안내가 표시됐다. IDE 첫 실행이 자동으로 설치한 별도 `arduino:avr@1.8.8`의 드라이버 권한 요청은 승인하지 않았다. 설치 과정에서 gRPC의 잘못된 UTF-8 진단이 나왔고 이후 데몬에는 AVR 패키지가 설치된 것으로 표시됐다. 드라이버 상태는 확인하지 않았다.
 
-Windows 보안이 `mdns-discovery.exe`의 네트워크 접근을 물어 보드 선택 전에 멈췄다. 이 과정에서 방화벽 접근을 승인하지 않았다. 네트워크 검색이 필요 없는 시험이므로 창이 닫힌 뒤 포트 없이 위의 보드와 Matter 프로필, Template 모델을 선택하고 **Verify**로 검사한다. IDE 빌드와 CLI 빌드의 판정을 분리한다.
+Windows 보안이 `mdns-discovery.exe`의 네트워크 접근을 물어 보드 선택 전에 멈췄다. 이 과정에서 방화벽 접근을 승인하지 않았다. 사용자가 창을 닫은 뒤 동일 설치본에서 검증을 이어갔다.
+
+### IDE Verify 재시험 완료
+
+- 포트 없이 `NU54VDK (nRF54L15, Zephyr)`를 선택하고 **Feature set → Matter over Thread (build only)**, **Matter model → Template**을 확인했다. **Verify**로 컴파일과 링크를 마쳤다. 한글 스케치 안내와 빌드 진행 메시지가 표시됐다. 업로드는 실행하지 않았다.
+- IDE는 CLI에서 지정한 두 옵션에 `upload_probe=pyocd`와 `debug_ui=arduino`를 더해 전달했다. 실제 장치와 연결하지 않았다. 캐시 키가 달라 새로 구성했고 빌더의 빌드 단계는 1,219.0초였다. 설치 ZIP과 1,060개 파일, 소스 커밋, 스케치와 생성 모델, 서명과 메모리 검증을 통과했다. 40개 거부 시험은 위의 408개와 중복이므로 별도로 집계한다.
+- IDE 메모리 출력은 FLASH 570,736 B, 정적 RAM 221,572 B, RAM 여유 40,572 B다. 서명 앱은 570,952 B다. RAM 경고가 있었다. CLI와 앱 HEX·BIN, 공장 데이터 HEX, MCUboot HEX, OTA와 DFU 파일의 SHA-256이 각각 같다.
+- ELF와 MAP의 원본 SHA-256은 다르다. [ELF 검사기](../../tools/ci/host_artifact_semantics.py)로 비교한 PT_LOAD 지문, 진입점과 할당 섹션 33개는 일치했다. MAP에서 두 빌드·캐시 경로와 임시 LTO 오브젝트 이름을 정규화한 뒤 남은 차이는 모두 `.debug_info` 안의 8자리 16진 접미사 570건이었다.
+- IDE 로그에 언어 서버 시작 제한시간 20초 초과와 `python.exe` 컴파일러 분석 경고가 남았다. Verify의 빌드 성공과 편집기 자동완성은 별도 항목이다. 자동완성은 검증하지 않았다. 검증 전용 IDE 창은 종료했다.

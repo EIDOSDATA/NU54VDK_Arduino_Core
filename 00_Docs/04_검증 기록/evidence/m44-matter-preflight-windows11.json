@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "stage": "M44-W01/W02 offline preflight",
+  "date": "2026-12-14",
+  "source_ledger": "m43-matter-examples-windows11.json",
+  "source": "78e40be2acc114574a70e264e4880f1e359833cb",
+  "version": "0.10.0-rc.3",
+  "profile": "matter",
+  "model": "light_bulb",
+  "sketch": "MatterLightBulb.ino",
+  "ncs": "v3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "host": "Windows 11 Pro x64",
+  "initial_attempt": "FAIL: numeric parser rejected finite fractional build duration in the M43 evidence.",
+  "correction": "Only measurements are integer-only. Allow finite decimal build metrics.",
+  "retest": {
+    "result": "OFFLINE_MATCH_ONLY",
+    "images": {
+      "archive_sha256": "88e5693e7fe13eb4b1e25502da810417966753f2f9a2ae22b9ec5e69788272bb",
+      "signed_hex_sha256": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+      "signed_bin_sha256": "6b758ab53abbd9e2ddd03ec1b06b9d2971fe2f6cc86b5a3161970bf56ab90649",
+      "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+      "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c"
+    },
+    "checked_observations": [],
+    "hardware": "NOT_RUN",
+    "write_authorized": false
+  },
+  "unit_tests": {
+    "module": "test_m44_matter_observations",
+    "passed": 8,
+    "inputs": "synthetic"
+  },
+  "protection": {
+    "target_layout": "unknown",
+    "pending_update": "unknown",
+    "upload": false,
+    "ota_reception": false,
+    "confirmation": "blocked",
+    "credentials": "sdk-development-only",
+    "factory_data": "digest only, separate from application",
+    "huk_auto_write": false,
+    "operational_key_migration": false
+  },
+  "physical_board": {
+    "writes": "NOT_RUN",
+    "ble": "NOT_RUN",
+    "thread": "NOT_RUN",
+    "actuator_and_subscriptions": "NOT_RUN",
+    "ota_rollback": "NOT_RUN",
+    "ram_high_water": "NOT_RUN",
+    "custom_board": "ON_HOLD"
+  },
+  "limits": "No measurements were submitted. Matching declared hashes alone does not establish origin or device state."
+}

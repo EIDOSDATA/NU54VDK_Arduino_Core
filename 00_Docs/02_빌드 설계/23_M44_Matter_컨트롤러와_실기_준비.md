@@ -32,3 +32,33 @@ WSL 2를 대안으로 사용할 때에는 [USB 장치가 전달 중 Windows와 �
 6. **OTA**는 수신과 자동 확정을 계속 차단한다. 서명 유효성, 시험 부팅·미확정 복귀, 변조 거부, 다운로드·설치 중단 복구, 동시 BLE·Thread 및 최대 RAM은 모두 실기 항목이다. 앱 단독 쓰기 계획과 후보 판정은 실행 권한을 주지 않는다.
 
 현재 두 DK의 쓰기·등록·실기와 NU54VDK 자체 보드 시험은 모두 보류다. 시험 결과는 [M44 완료 조건](../TODO_v0.10.0.md)별로 실패와 재시도를 나누어 추가한다.
+
+## M44-W01·W02 관측 자료 대조
+
+이 단계는 이전에 빌드한 조명 후보와 관측 자료의 형식을 오프라인에서 대조한다. 보드, 포트, 컨트롤러에 접근하지 않는다. 검사기가 반환하는 `OFFLINE_MATCH_ONLY`는 장치 시험 판정이나 쓰기 허가가 아니다. 실제 기기의 배치와 미확정 업데이트 상태는 여전히 불명이다.
+
+[설치본 검사](22_M43_Matter_예제와_설치.md#검증-방식)의 조명 실행에서 출력한 JSON을 저장한다. 원장에 있는 **후보 3 CLI**와 동일한 설치본, 스케치, 빌드 캐시와 이미지가 필요하다. 다른 후보나 IDE 산출물을 섞지 않는다. 아래의 `$check`와 `$observations`는 저장소 밖의 로컬 경로다.
+
+```powershell
+& $python -I -B -X utf8 tools/ci/m44_matter_observations.py --build-check $check
+& $python -I -B -X utf8 tools/ci/m44_matter_observations.py --build-check $check --observations $observations
+```
+
+첫 명령은 M43 원장 한 행에 대해 모델·스케치·서명 검사·주소 범위·조명 PWM·개발용 증명과 보호 설정을 대조한 뒤 지문 5개를 출력한다. `signed_app_sha256`은 서명 HEX 파일의 지문이며 BIN 지문은 `artifact_sha256.bin`이다. 두 번째 명령은 아래 항목이 모두 관측된 뒤에만 쓴다. 자료의 출처, 관측자의 판단, 사용한 장비와 협상한 구독 간격의 근거는 시험별 원장에 따로 보존한다. 입력 JSON 자체만으로 원본 증거의 진위를 판별할 수 없다.
+
+| 입력 | 형식과 확인 항목 |
+| --- | --- |
+| `images` | 첫 명령의 `images` 객체. ZIP·서명 HEX·서명 BIN·공장 데이터 HEX·부트로더 HEX의 SHA-256 다섯 항목 |
+| `registration.trials` | 순번 `n` 1~3. `attested`와 `new_fabric`은 기기 증명 확인과 신규 등록 성공 여부. 각 시도 시작을 0으로 둔 `ble_closed_ms`, `attached_ms`, `discovered_ms`, `commissioned_ms`, `secure_read_ms`를 정수로 기록한다. 최초 보안 읽기 기한은 **시도 시작부터 180초**다. |
+| `registration.bad_code_denied`, `registration.bad_code_control_denied` | 틀린 설정 코드로 각각 가입과 제어를 거부했는지 관측한 두 논리값. 코드 자체는 저장하지 않는다. |
+| `control.endpoint`, `control.max_interval_ms` | W01만 확인할 때는 `control` 전체를 생략한다. W02까지 관측했다면 endpoint 1과 협상한 최대 보고 간격을 넣는다. |
+| `control.toggles` | 꺼진 상태에서 켜기부터 10쌍. `n` 1~20, 명령 성공 `accepted`, 속성 읽기 `read_on`, 실제 출력 `led_on`을 각각 기록한다. |
+| `control.levels` | `n` 1~4, `accepted`, `read_on`, `read_level`, 실제 관측 `observed`. 밝기 1·127·254는 각각 `min`·`mid`·`max`에 대응한다. 끈 뒤에는 `off`로 기록하고 저장된 이전 밝기를 0으로 간주하지 않도록 `read_level`은 `null`로 둔다. |
+| `control.buttons` | 꺼진 상태에서 시작한다. `n` 1~10, 같은 단조 시계의 `press_ms`·`notice_ms`, `led_on`·`notified_on`을 기록한다. 바로 앞 통지를 받은 뒤에만 다음 버튼을 누른다. |
+
+중복 필드, 별도 판정이나 메모, 실수·비유한 숫자, 자료 누락, 순번과 관측의 불일치를 거부한다. [모의 자료와 경계 시험](../../tests/host/test_m44_matter_observations.py)은 형식 예시다. 목록에 장치 식별자, 키, 설정 코드나 데이터셋을 넣지 않는다. 실패 시 즉시 중단해 최초 실패 행과 조건을 별도 보존한다. 수정 뒤 동일 조건으로 한 번 재시험하며 각 시도의 결과를 합쳐 합격 처리하지 않는다.
+
+### 2026-12-14 실행 결과
+
+- 첫 실행에서 정수 시각 검사를 기존 빌드 원장의 소수점 시간에도 적용해 입력을 거부했다. 원장에 한해 유한한 소수값을 허용하고 관측 자료에는 정수 규칙을 유지해 해결했다.
+- [조명 후보 원장](<../04_검증 기록/evidence/m43-matter-examples-windows11.json>)과 설치본 조명 재검사 결과의 지문 5개가 일치했다. [오프라인 재검사 원장](<../04_검증 기록/evidence/m44-matter-preflight-windows11.json>)에 호스트 검사 8건의 통과 결과를 남겼다. 180초 상한·통지 시간 초과·중복·자료 혼입은 모의 입력으로 검사했다. 실물 관측 자료는 한 건도 입력하지 않았다.

@@ -9,6 +9,7 @@
 | 보드·호스트 | 역할과 입력 | 확인한 범위 | 남은 검증 |
 | --- | --- | --- | --- |
 | Nordic nRF54L15 DK 대상 · Windows 11 x64 | NCS 3.4.2 · 5f5ef0cea0 · CLI 1.6.0 · [Matter 열 가지 모델](22_M43_Matter_예제와_설치.md) | 설치된 Arduino 패키지의 빌드·서명·공장 데이터 분리. MTD 7종과 ICD MTD 3종 | 보드 기록, 기기 증명, BLE 등록, Thread 연결·전력·실제 출력과 통지 |
+| 같은 대상 · Windows 11 x64 | Arduino IDE 2.3.11 · MatterTemplate | 한글 안내와 빌드 출력, 포트 미선택 Verify 통과. CLI와 서명 앱 HEX·BIN 일치 | 언어 서버 시간 초과와 컴파일러 분석 경고. 자동완성 미검증 |
 | 같은 대상 · Windows 11 x64 | 일반 프로필 18개와 기존 라이브러리 25개, 예제 205개 | 기존 스케치 205개·메타데이터 일치, Standard·BLE·Thread MTD 대표 빌드 5건과 Matter 분리. 이 중 ThreadCliHil은 저장소 시험 스케치 | 기존 전체 조합의 설치 회귀, HIL과 깨끗한 SDK 재현 |
 | 같은 대상 · Windows 11 x64 | 새 설치와 정식 0.9.0 직접 갱신 | 로컬 후보별 ZIP 재생성, 설치 파일 대조, 시험 스케치 보존, 예제 215개 발견, 문서 경로 재검사 | 빈 호스트의 설치 후 스크립트와 자동 SDK 설치. 기존 SDK 보존을 위해 생략한 범위 |
 | 같은 대상 · Ubuntu 및 macOS | 호스트별 도구 모음 · Arduino 설치와 빌드 | 미실행 | 네이티브 설치·갱신, 빌드, 문자 표시와 회귀 |
@@ -33,3 +34,28 @@
 | 로컬 산출물과 로그 | 공장 데이터·OTA·부트로더와 네 개 앱 파일을 분리한다. 실제 키, 설정 코드, 데이터셋, 컨트롤러 저장소, 개인 경로가 원장이나 배포물에 들어가지 않도록 검토한다. |
 
 후보 3 설치본의 선택한 확장자와 텍스트 개인 키 헤더 검사에서 의심 항목은 0건이었다. 이 검사는 전체 비밀 정보 감사, 제품 인증, 운영 키 관리 검증을 대신하지 않는다. 배포 승인은 별도이며 위 미실행 항목과 실패의 처리 방침이 필요하다.
+
+## Windows 설치본 회귀 실행
+
+[회귀 실행기](../../tools/ci/m45_installed_regression.py)는 Windows 11 x64의 NCS 3.4.2와 `5f5ef0cea0`으로 확인한다. 기존 0.9.0의 스케치 205개는 설치 폴더에서 설정 파일과 함께 권장 프로필로 빌드한다. 대상은 BLE 160개, Standard 23개, Fabric 7개, Secure BLE DFU 5개, BLE Audio I/O·ESB·802.15.4 각 2개, 공존 프로필 4개에 각 1개다.
+
+| 보완 시험 | 예제 | 분모 |
+| --- | --- | ---: |
+| Adaptive | 설치본 RasInitiator | 1 |
+| OpenThread FTD·MTD | Arduino IDE 내장 BareMinimum | 2 |
+| TF-M 최소 구성과 서명 BLE·UART·SPI NOR | 설치본 Blink | 4 |
+
+205개와 보완 7건의 합계는 212건이다. 처음 18건에 기존 프로필을 한 번씩 배치한다. 다른 호환 대안 전부를 실행하는 조합 시험은 포함하지 않는다. [Matter 10종](22_M43_Matter_예제와_설치.md)은 별도다. 프로필을 전환하며 확인한 대표 빌드는 중복으로 합산하지 않는다.
+
+아래 변수에는 동일한 설치 후보의 CLI 설정, 설치된 플랫폼과 nu54-python, ZIP과 SHA-256, 소스 SHA 및 시험 버전을 지정한다. `$bare`는 IDE가 제공하는 BareMinimum 폴더다. `$output`과 `$scratch`는 서로 겹치지 않는 새 디렉터리다. `$scratch`에는 짧고 공백이 없는 로컬 영문 경로를 쓴다. 기존 NCS 설치는 사전에 확인한다.
+
+```powershell
+python -I -B -X utf8 -u tools/ci/m45_installed_regression.py `
+    --platform $platform --archive $archive --sha256 $sha256 `
+    --revision $revision --version $version --cli $cli --config $config `
+    --runtime $runtime --bare $bare --output $output --scratch $scratch
+```
+
+- 한 번에 하나의 CLI 컴파일만 실행한다. 매회 결과를 순번별 `result.json`에 보존한다. 실패한 경우 최초 로그와 시도를 그대로 두고 새 디렉터리에서 `--first N --last N`으로 해당 순번을 다시 확인한다. 시간 초과 후에는 잔여 컴파일 작업을 확인할 때까지 다음 빌드를 시작하지 않는다.
+- 시작·종료 시 설치 ZIP과 플랫폼을 대조한다. 행마다 실제 소스, 설정·헤더 지문, 빌드 대상과 SDK, 이미지 종류, 해시, 메모리 사용량, Matter 분리를 확인한다. 서명 8건은 운영 키 환경 변수를 전달하지 않는다. 회귀용 임시 디렉터리에서 행별 시험 키를 만들고 서명 BIN과 MCUboot에 포함된 공개키를 대조한다. 종료 시 시험 키를 폐기한다.
+- 로그·빌드 디렉터리·캐시와 키는 공유하지 않는다. 기록할 수 있는 항목은 예제 식별자, 프로필, 공개 지문, 시간, 메모리와 판정이다. 빌드 여부와 실제 동작을 구분하고, 결과가 없는 행은 미실행으로 둔다.
