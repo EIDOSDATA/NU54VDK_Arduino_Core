@@ -4,6 +4,8 @@
 
 [W01 · Windows 빌드와 재검사 절차](<../02_빌드 설계/20_M43_Matter_Arduino_빌드.md>)와 [산출물·거부 시험 원장](evidence/m43-matter-build-windows11.json)에 개발 소스의 Matter 스케치와 Standard Blink를 대조한 결과를 기록했다. 두 초기 빌드 실패와 부트로더 보호가 빠진 중간 결과를 따로 보존했다. 보드 업로드, BLE 등록, Thread 제어와 OTA 실기는 `NOT_RUN`이다.
 
+[W02 · 런타임과 메모리 비교](<../02_빌드 설계/21_M43_Matter_런타임.md>)와 [호스트·빌드 원장](evidence/m43-matter-runtime-windows11.json)에 호스트 환경 실패 두 차례와 재시험 292/292, 슬롯 판독 오류, 거부 시험 34/34, Standard·BLE·Thread 회귀와 캐시 해시를 기록했다. 기존 205개 예제는 모두 보였다. 전체 예제 검사는 새 라이브러리에 예제가 없어 실패했다. W03에서 다시 검사한다.
+
 ## 0.10.0 M42 조사와 배치 검증
 
 [Windows 11의 고정 SDK·샘플 구성·빌드 기록](evidence/m42-matter-sdk-survey-windows11.json)과 [사전 조사](<../00_사전 리서치/06_Matter_지원_사전조사.md>)는 Nordic DK 대상이다. Arduino 통합, 실물 등록, 재부팅과 OTA 복구는 [M42~M45 계획](../TODO_v0.10.0.md)에서 추적한다.

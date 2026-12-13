@@ -4,6 +4,8 @@
 
 **사용 범위는 스케치 컴파일과 산출물 검사까지다.** 개발 브랜치의 `Matter over Thread (build only)`는 NCS 3.4.2의 `template` 데이터 모델과 Thread MTD 역할을 사용한다. `Standard peripherals`가 여전히 첫 번째 기본 선택이다. 공개 0.9.0의 패키지나 인덱스는 변경하지 않았다.
 
+W01 수치는 [기준 커밋 2ef2aa59](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/2ef2aa59a58e939cf1b074a9c3e550dbbef620f1)에서 재현한다. 이후의 스케치 API, 부트 판정과 메모리 변화는 [W02 런타임](21_M43_Matter_런타임.md)에서 확인한다.
+
 ## 검증 결과
 
 | Windows 11에서 확인한 항목 | 측정값 |

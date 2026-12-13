@@ -12,6 +12,9 @@ from .common import (
     file_sha256, tree_content_sha256,
 )
 
+DEVELOPMENT_DAC = "modules/lib/matter/credentials/development/attestation/Matter-Development-DAC-FFF1-8000-Cert.der"
+DAC_SHA256 = "c8a61ea163c0c5074475d8a6a996a41f402bd84864c8079f25feda74805ee172"
+
 PARTITIONS = {
     "boot": (0, 0xD000), "slot0": (0xD000, 0xA9000), "slot1": (0xB6000, 0xAA000),
     "factory_data": (0x161000, 0x1000), "storage": (0x162000, 0xA000),
@@ -49,9 +52,27 @@ def materialize(app: Path, sketch: Path, template: Path, profile: dict) -> None:
     atomic_write_text(app / "boot.overlay", layout + "\n/ { chosen { zephyr,code-partition = &boot_partition; }; };\n")
 
 
+def attestation_header(sdk: Path) -> bytes:
+    """! @brief 고정 템플릿의 개발용 DAC에서 인증서 지문과 검증용 공개키만 추출합니다."""
+    der = (sdk / DEVELOPMENT_DAC).read_bytes()
+    digest = hashlib.sha256(der).digest()
+    require(digest.hex() == DAC_SHA256, "고정한 개발용 기기 인증서와 다릅니다.")
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+    public_key = x509.load_der_x509_certificate(der).public_key()
+    point = public_key.public_bytes(Encoding.X962, PublicFormat.UncompressedPoint)
+    require(len(point) == 65 and point[0] == 4, "기기 공개키 형식이 다릅니다.")
+    return "".join(
+        f"static constexpr uint8_t {name}[] = {{{', '.join(map(str, data))}}};\n"
+        for name, data in (("kDacDigest", digest), ("kDacPublicKey", point))
+    ).encode("ascii")
+
+
 def configure(app: Path, sdk: Path, platform: Path) -> list[str]:
     """! @brief sysbuild의 세 이미지에 필요한 모듈과 설정을 명시적으로 선택합니다."""
     sample = sdk / "nrf/samples/matter/template"
+    atomic_write_bytes_if_changed(app / "nu54_attestation.h", attestation_header(sdk))
     boot = sample / "sysbuild/mcuboot/boards/nrf54l15dk_nrf54l15_cpuapp_internal.conf"
     atomic_write_bytes_if_changed(app / "VERSION", (sample / "VERSION").read_bytes())
     header = "src/chip_project_config.h"
@@ -84,7 +105,7 @@ def sdk_inputs(sdk: Path, lock: dict, git_executable: str | Path = "git") -> dic
         projects[name] = revision
     groups = {
         "common": ("nrf/samples/matter/common",),
-        "template": ("nrf/samples/matter/template",),
+        "template": ("nrf/samples/matter/template", DEVELOPMENT_DAC),
         "model": ("nrf/samples/matter/template/src/default_zap",),
         "generators": ("modules/lib/matter/src/app/chip_data_model.cmake",
                        "modules/lib/matter/config/nrfconnect",
@@ -146,15 +167,22 @@ def validate_configuration(build: Path, sdk: Path) -> None:
         "TRUSTED_STORAGE_BACKEND_AEAD_KEY_DERIVE_FROM_HUK", "MCUBOOT_BOOTLOADER_MODE_SWAP_USING_OFFSET",
         "CHIP_CRYPTO_PSA_DAC_PRIV_KEY_KMU", "TRUSTED_STORAGE_STORAGE_BACKEND_SETTINGS",
         "OPENTHREAD_PSA_NVM_BACKEND_ITS", "PSA_INTERNAL_TRUSTED_STORAGE", "CHIP_OTA_REQUESTOR",
+        "OPENTHREAD_MANUAL_START", "CHIP_LAST_FABRIC_REMOVED_NONE",
+        "CHIP_FACTORY_DATA_NRFCONNECT_BACKEND", "HW_UNIQUE_KEY",
         "NUCODE_ARDUINO_CORE", "NUCODE_ARDUINO_RUNTIME", "OPENTHREAD_MTD", "BT", "SETTINGS_ZMS",
     )
     denied = (
         "HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT", "NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS",
         "NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE", "CHIP_DFU_OVER_BT_SMP",
         "CHIP_CRYPTO_PSA_DAC_PRIV_KEY_ITS", "CHIP_STORE_KEYS_IN_KMU", "FPROTECT",
+        "CHIP_ENABLE_PAIRING_AUTOSTART", "CHIP_FACTORY_RESET_ERASE_SETTINGS",
+        "CHIP_LAST_FABRIC_REMOVED_ERASE_AND_REBOOT", "CHIP_LAST_FABRIC_REMOVED_ERASE_ONLY",
+        "CHIP_LAST_FABRIC_REMOVED_ERASE_AND_PAIRING_START", "NCS_SAMPLE_MATTER_TEST_EVENT_TRIGGERS",
+        "OPENTHREAD_SHELL", "CHIP_LIB_SHELL", "NCS_SAMPLE_MATTER_WATCHDOG",
         "NUCODE_ARDUINO_OPENTHREAD", "DFU_TARGET_STREAM_SAVE_PROGRESS", "OPENTHREAD_FTD",
     )
-    require(all(cfg.get("CONFIG_" + key) == "y" for key in required)
+    require(cfg.get("CONFIG_CHIP_CRYPTO_PSA_DAC_PRIV_KEY_KMU_SLOT_ID") == "176"
+            and all(cfg.get("CONFIG_" + key) == "y" for key in required)
             and all(cfg.get("CONFIG_" + key) != "y" for key in denied), "무선 역할 또는 키 보호 설정이 다릅니다.")
     require(all(loader.get("CONFIG_" + name) == "y" for name in (
         "BOOT_SWAP_USING_OFFSET", "BOOT_SIGNATURE_TYPE_ED25519", "FPROTECT", "BOOT_MAX_IMG_SECTORS_AUTO",
@@ -251,6 +279,8 @@ def inspect(build: Path, tools: dict) -> tuple[dict, dict]:
     ota = build / "matter.ota"
     try:
         validate_configuration(build, sdk)
+        require((build.parent / "app/nu54_attestation.h").read_bytes() == attestation_header(sdk),
+                "기기 증명 검증용 공개키 또는 인증서 지문이 다릅니다.")
         validate_hex_span(boot, 0, PARTITIONS["boot"][1])
         validate_hex_span(factory, PARTITIONS["factory_data"][0], PARTITIONS["storage"][0])
         plan = app_write_plan(files["hex"], files["bin"])

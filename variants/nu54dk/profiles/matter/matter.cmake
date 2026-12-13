@@ -5,8 +5,9 @@ include("${matter_common}/cmake/source_common.cmake")
 include("${matter_common}/cmake/data_model.cmake")
 include("${matter_common}/cmake/zap_helpers.cmake")
 ncs_get_zap_parent_dir(model)
-target_include_directories(app PRIVATE "${model}" "${matter_common}/../template")
+target_include_directories(app BEFORE PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" "${model}" "${matter_common}/../template")
 target_sources(app PRIVATE matter_guard.cpp)
+target_link_libraries(app PRIVATE MCUBOOT_BOOTUTIL)
 ncs_configure_data_model()
 
 ## @brief 부팅 도중 이미지 확정과 서버 준비 이벤트의 자동 OTA 시작을 분리합니다.

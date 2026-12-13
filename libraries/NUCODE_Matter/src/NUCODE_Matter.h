@@ -1,16 +1,134 @@
 /**
  * @file NUCODE_Matter.h
- * @brief 개발용 Matter 서버 초기화 경계입니다.
+ * @brief Matter 서버와 Arduino 스케치 사이의 비동기 명령과 이벤트입니다.
  */
 #pragma once
 
+#include <stdint.h>
+
+namespace nucode::matter
+{
+    /** @brief 서버는 한 번만 시작하며 분리된 스케치는 다시 연결할 수 있습니다. */
+    enum class State : uint8_t
+    {
+        idle,
+        starting,
+        running,
+        detached,
+        failed
+    };
+
+    /** @brief 즉시 거부한 원인 또는 비동기 명령의 완료 결과입니다. */
+    enum class Error : uint8_t
+    {
+        none,
+        invalid_context,
+        already_started,
+        not_started,
+        invalid_argument,
+        credentials,
+        prepare_failed,
+        start_failed,
+        reboot_required,
+        queue_full,
+        schedule_failed,
+        timeout,
+        not_ready,
+        driver_error,
+        event_overflow,
+        busy
+    };
+
+    /** @brief CHIP 스레드에 전달할 작업입니다. */
+    enum class Command : uint8_t
+    {
+        refresh,
+        open_commissioning,
+        check_image
+    };
+
+    /** @brief 등록 창, BLE 광고, Thread 연결과 패브릭을 각각 나타냅니다. */
+    struct Network
+    {
+        bool windowOpen;
+        bool advertising;
+        bool provisioned;
+        bool attached;
+        uint8_t fabrics;
+    };
+
+    /** @brief 가장 최근에 관측한 상태입니다. 서버 준비와 등록 완료는 서로 독립적입니다. */
+    struct Status
+    {
+        State state;
+        bool serverReady;
+        bool identityVerified;
+        Network network;
+        uint32_t droppedEvents;
+        uint32_t lateCallbacks;
+    };
+
+    /** @brief check_image 실행 시점의 읽기 전용 판정입니다. 이미지를 확정하지 않습니다. */
+    struct ImageCheck
+    {
+        bool trial;
+        bool storageVerified;
+        bool controlVerified;
+        bool eligible;
+    };
+
+    /** @brief 명령 결과에는 요청 번호가 있고 나머지 이벤트의 요청 번호는 0입니다. */
+    enum class EventType : uint8_t
+    {
+        started,
+        ready,
+        network_changed,
+        commissioning_complete,
+        commissioning_failed,
+        command_complete,
+        error
+    };
+
+    /** @brief 콜백이 반환된 뒤에도 필요하면 이벤트 전체를 복사합니다. */
+    struct Event
+    {
+        EventType type;
+        Error error;
+        Status status;
+        uint32_t request;
+        Command command;
+        ImageCheck image;
+    };
+
+    /** @brief 사용자 함수는 poll()을 실행한 스케치 문맥에서만 호출됩니다. */
+    using EventCallback = void (*)(const Event &event, void *context);
+}
+
 namespace nucode
 {
-    /** @brief Arduino 빌드에서 Matter 초기화 결과만 노출합니다. */
+    /** @brief Nordic 개발용 Matter over Thread 서버의 단일 스케치 연결입니다. */
     class Matter
     {
-    public:
-        /** @brief 서버와 클러스터를 초기화합니다. 성공하면 true를 반환합니다. */
+      public:
+        /** @brief 서버 시작을 최대 15초 기다립니다. 성공은 등록이나 제어 성공을 뜻하지 않습니다. */
         static bool begin();
+
+        /** @brief 명령과 콜백을 해제합니다. BLE와 Thread를 소유한 서버는 계속 실행됩니다. */
+        static bool end();
+
+        /** @brief begin()을 호출한 스레드에 콜백을 등록합니다. nullptr로 해제합니다. */
+        static bool onEvent(matter::EventCallback callback, void *context = nullptr);
+
+        /** @brief 대기 중인 이벤트를 한 번에 최대 8개 전달합니다. 재귀 호출은 거부합니다. */
+        static void poll();
+
+        /** @brief 비동기 요청 번호를 반환합니다. 수락할 수 없으면 0과 lastError()를 확인합니다. */
+        static uint32_t request(matter::Command command, uint32_t timeoutMs = 5000);
+
+        /** @brief 큐 유실과 늦은 콜백을 포함하여 현재 상태의 사본을 반환합니다. */
+        static matter::Status status();
+
+        /** @brief 마지막 동기 호출의 오류를 반환합니다. 비동기 결과는 콜백에서 확인합니다. */
+        static matter::Error lastError();
     };
 }

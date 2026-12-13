@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""! @brief M43-W01의 Arduino CLI 빌드를 다시 읽어 서명과 생성 모델, 이미지 분리를 확인합니다.
+"""! @brief M43의 Arduino CLI 빌드를 다시 읽어 서명과 생성 모델, 이미지 분리를 확인합니다.
 @details 빌드 캐시가 보존된 개발 PC에서 고정 SDK의 Python으로 실행합니다. 장치와 통신하지 않습니다.
 """
 
@@ -91,6 +91,7 @@ def check_matter(path: Path) -> dict:
     commands = json.loads((build / "app/compile_commands.json").read_text(encoding="utf-8"))
     sources = [Path(item["file"]).as_posix() for item in commands]
     for name in ("cores/arduino/main.cpp", "MatterBuild.ino.cpp", "NUCODE_Matter.cpp",
+                 "NUCODE_Matter/src/internal/MatterBackend.cpp", "NUCODE_Matter/src/internal/MatterBoot.c",
                  "samples/matter/common/src/app/matter_init.cpp", "default_zap/zap-generated/callback-stub.cpp"):
         expect(sum(source.endswith("/" + name) for source in sources) == 1, "소스 누락 또는 중복 " + name)
     for option, target in (("Nu54DeferConfirmation", "matter_init.cpp"),
@@ -184,6 +185,20 @@ def check_rejections(path: Path) -> list[str]:
              "CONFIG_HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT=y"),
             ("app/zephyr/.config", "key_import", "# CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS is not set",
              "CONFIG_NCS_SAMPLE_MATTER_OPERATIONAL_KEYS_MIGRATION_TO_ITS=y"),
+            ("app/zephyr/.config", "auto_window", "# CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART is not set",
+             "CONFIG_CHIP_ENABLE_PAIRING_AUTOSTART=y"),
+            ("app/zephyr/.config", "erase_all_settings", "# CONFIG_CHIP_FACTORY_RESET_ERASE_SETTINGS is not set",
+             "CONFIG_CHIP_FACTORY_RESET_ERASE_SETTINGS=y"),
+            ("app/zephyr/.config", "dac_slot", "CONFIG_CHIP_CRYPTO_PSA_DAC_PRIV_KEY_KMU_SLOT_ID=176",
+             "CONFIG_CHIP_CRYPTO_PSA_DAC_PRIV_KEY_KMU_SLOT_ID=177"),
+            ("app/zephyr/.config", "thread_auto_start", "CONFIG_OPENTHREAD_MANUAL_START=y",
+             "# CONFIG_OPENTHREAD_MANUAL_START is not set"),
+            ("app/zephyr/.config", "duplicate_thread", "# CONFIG_NUCODE_ARDUINO_OPENTHREAD is not set",
+             "CONFIG_NUCODE_ARDUINO_OPENTHREAD=y"),
+            ("app/zephyr/.config", "last_fabric_reset", "CONFIG_CHIP_LAST_FABRIC_REMOVED_NONE=y",
+             "CONFIG_CHIP_LAST_FABRIC_REMOVED_ERASE_AND_REBOOT=y"),
+            ("app/zephyr/.config", "test_triggers", "# CONFIG_NCS_SAMPLE_MATTER_TEST_EVENT_TRIGGERS is not set",
+             "CONFIG_NCS_SAMPLE_MATTER_TEST_EVENT_TRIGGERS=y"),
             ("zephyr/.config", "factory_merge", "# SB_CONFIG_MATTER_FACTORY_DATA_MERGE_WITH_FIRMWARE is not set",
              "SB_CONFIG_MATTER_FACTORY_DATA_MERGE_WITH_FIRMWARE=y"),
             ("mcuboot/zephyr/zephyr.dts", "boot_storage", "0x162000 0xa000", "0x163000 0xa000"),
@@ -201,19 +216,31 @@ def check_rejections(path: Path) -> list[str]:
     return refused
 
 
-def check_standard(path: Path) -> dict:
+def check_isolation(path: Path, profile: str) -> dict:
     """! @brief 일반 스케치의 설정과 링크 입력에 Matter 의존성이 없는지 검사합니다."""
-    data, build = load(path, "standard")
+    data, build = load(path, profile)
     expect("matter" not in data and "matter" not in data["cache"]["input_manifest"]["ncs"], "일반 캐시 오염")
     config = matter_build.settings(build / "zephyr/.config")
     expect(config.get("CONFIG_CHIP") != "y" and config.get("CONFIG_BOOTLOADER_MCUBOOT") != "y",
            "일반 스케치에 Matter 또는 MCUboot 활성화")
     graph = (build / "build.ninja").read_text(encoding="utf-8")
-    expect(all(name not in graph for name in ("NUCODE_Matter.cpp", "matter_init.cpp", "matter_stream.h",
+    expect(all(name not in graph for name in ("NUCODE_Matter.cpp", "MatterBackend.cpp", "MatterBoot.c", "matter_init.cpp",
+                                              "matter_stream.h",
                                               "matter_guard.cpp", "zap-generated/callback-stub.cpp")),
            "일반 빌드에 Matter 소스 포함")
+    thread = profile == "openthread_mtd"
+    expect((config.get("CONFIG_BT") == "y") == (profile == "ble"), "BLE 소유권 불일치")
+    expect((config.get("CONFIG_NUCODE_ARDUINO_OPENTHREAD") == "y") == thread and
+           ("openthread_resume.c" in graph) == thread, "기존 Thread 복구 경로 불일치")
+    if thread:
+        expect(config.get("CONFIG_OPENTHREAD_MTD_SED") == config.get("CONFIG_OPENTHREAD_SHELL") == "y",
+               "Thread 자식 역할 또는 셸 누락")
+    if profile == "ble":
+        expect("NUCODE_BLE.cpp" in graph and "NUCODE_BLE" in data["context"]["selected_libraries"],
+               "NUS 라이브러리 누락")
     artifacts.reject_matter_flash(build, sysbuild=False)
-    return {"result": "PASS_STANDARD_ISOLATION", "elf_sha256": data["artifacts"]["elf"]["sha256"],
+    return {"result": f"PASS_{profile.upper()}_ISOLATION", "elf_sha256": data["artifacts"]["elf"]["sha256"],
+            "flash": data["resource_audit"]["flash"], "ram": data["resource_audit"]["ram"],
             "cache_key": data["cache"]["key"]}
 
 
@@ -222,15 +249,22 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--matter", type=Path, required=True)
     parser.add_argument("--standard", type=Path)
+    parser.add_argument("--ble", type=Path, help="BLE NUS 회귀 빌드의 매니페스트입니다.")
+    parser.add_argument("--openthread-mtd", type=Path, help="Thread CLI 회귀 빌드의 매니페스트입니다.")
     parser.add_argument("--test-rejections", action="store_true", help="복사한 빌드의 거부 조건을 검사합니다.")
     options = parser.parse_args()
     try:
         report = check_matter(options.matter.resolve())
         if options.test_rejections:
             report["rejected_inputs"] = check_rejections(options.matter.resolve())
-        if options.standard:
-            report["standard"] = check_standard(options.standard.resolve())
-            expect(report["standard"]["cache_key"] != report["cache_key"], "프로필 간 캐시 키 중복")
+        keys = {report["cache_key"]}
+        for profile in ("standard", "ble", "openthread_mtd"):
+            path = getattr(options, profile)
+            if path:
+                report[profile] = check_isolation(path.resolve(), profile)
+                key = report[profile]["cache_key"]
+                expect(key not in keys, "프로필 간 캐시 키 중복")
+                keys.add(key)
     except (ValueError, AdapterError) as error:
         raise SystemExit(str(error)) from None
     print(json.dumps(report, ensure_ascii=False, indent=2))

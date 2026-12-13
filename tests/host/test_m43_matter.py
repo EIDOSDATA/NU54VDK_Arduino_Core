@@ -58,7 +58,10 @@ class MatterBuildTests(unittest.TestCase):
         """! @brief 표준 프로필과 전용 프로필이 상대 라이브러리를 선택하지 못하도록 합니다."""
         result = configuration.resolve_library_features(ROOT, self.profile, ["NUCODE_Matter"])
         self.assertEqual([item["id"] for item in result], ["nucode.matter"])
-        for name in ("NUCODE_BLE", "NUCODE_BLE_DFU", "NUCODE_BLE_Mesh_Update", "NUCODE_Crypto", "Wire"):
+        for metadata in sorted((ROOT / "libraries").glob("*/library.properties")):
+            name = metadata.parent.name
+            if name == "NUCODE_Matter":
+                continue
             with self.subTest(name=name), self.assertRaisesRegex(AdapterError, "E_FEATURE_PROFILE"):
                 configuration.resolve_library_features(ROOT, self.profile, ["NUCODE_Matter", name])
         for path in PROFILE.parent.glob("*/profile.json"):
@@ -176,6 +179,14 @@ class MatterBuildTests(unittest.TestCase):
         with mock.patch.object(matter_build, "exact_git_revision", return_value="other"):
             with self.assertRaisesRegex(AdapterError, "E_MATTER_BUILD"):
                 matter_build.sdk_inputs(self.root, lock)
+
+    def test_reject_replaced_development_dac(self):
+        """! @brief SDK의 시험 인증서가 교체되면 펌웨어 검증용 헤더 생성을 거부합니다."""
+        cert = self.root / matter_build.DEVELOPMENT_DAC
+        cert.parent.mkdir(parents=True)
+        cert.write_bytes(b"changed")
+        with self.assertRaisesRegex(AdapterError, "E_MATTER_BUILD"):
+            matter_build.attestation_header(self.root)
 
     def test_ota_bounds_and_confirmation(self):
         """! @brief 펌웨어에 적용하는 동일한 검사 코드를 모의 저장 장치와 연결합니다."""
