@@ -1,0 +1,362 @@
+{
+  "schema_version": 1,
+  "milestone": "M42-W05",
+  "date": "2026-12-13",
+  "branch": "Dev-0.10.0",
+  "base_revision": "61885e05c6d833b69a422f7303f75fcde2887073",
+  "host": "Windows 11 Pro build 26300",
+  "scope": "NCS 3.4.2 개발용 자격 증명과 SDK 키 이전 실패 경로, Windows 장비·RCP 빌드 확인. 장치 키 쓰기와 등록은 제외한다.",
+  "sdk_lock_sha256": "2d401ccbf78b77b1c5b00bca704cf7dae061b893acd27baf3f0246009150c4f9",
+  "verify_ci_lock_exit": 0,
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "w03_inputs": "m42-matter-layout-windows11.json",
+  "w04_storage": "m42-matter-storage-windows11.json",
+  "result": "PASS_HOST_ONLY",
+  "ncs": "3.4.2",
+  "toolchain_bundle": "5f5ef0cea0",
+  "sdk_revisions": {
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522",
+    "modules/lib/matter": "1206d45da3271670e676f2371670a30154d4429e",
+    "bootloader/mcuboot": "5d8736c1fd98959f9a607f59fe1a2d82c7e37bde"
+  },
+  "test_paa": "Chip-Test-PAA-FFF1-Cert.der",
+  "cases": {
+    "toff": {
+      "sample": "template",
+      "test_vid": "0xFFF1",
+      "test_pid": "0x8000",
+      "development_dac_pai_and_test_root_signatures": true,
+      "development_dac_challenge_in_host_memory": true,
+      "onboarding_fields_present": true,
+      "dac_migration_target": "KMU_ENCRYPTED",
+      "operational_key_migration_compiled": false,
+      "reset_on_migration_error": false,
+      "huk_write_on_crypto_init": true,
+      "boot_fprotect": true,
+      "application_fprotect": false,
+      "mcuboot_key": "SDK_EXAMPLE_ED25519",
+      "device_provisioning": "BLOCKED",
+      "release_eligible": false
+    },
+    "loff": {
+      "sample": "light_bulb",
+      "test_vid": "0xFFF1",
+      "test_pid": "0x8005",
+      "development_dac_pai_and_test_root_signatures": true,
+      "development_dac_challenge_in_host_memory": true,
+      "onboarding_fields_present": true,
+      "dac_migration_target": "KMU_ENCRYPTED",
+      "operational_key_migration_compiled": false,
+      "reset_on_migration_error": false,
+      "huk_write_on_crypto_init": true,
+      "boot_fprotect": true,
+      "application_fprotect": false,
+      "mcuboot_key": "SDK_EXAMPLE_ED25519",
+      "device_provisioning": "BLOCKED",
+      "release_eligible": false
+    },
+    "tzip": {
+      "sample": "template",
+      "test_vid": "0xFFF1",
+      "test_pid": "0x8000",
+      "development_dac_pai_and_test_root_signatures": true,
+      "development_dac_challenge_in_host_memory": true,
+      "onboarding_fields_present": true,
+      "dac_migration_target": "KMU_ENCRYPTED",
+      "operational_key_migration_compiled": false,
+      "reset_on_migration_error": false,
+      "huk_write_on_crypto_init": true,
+      "boot_fprotect": true,
+      "application_fprotect": false,
+      "mcuboot_key": "SDK_EXAMPLE_ED25519",
+      "device_provisioning": "BLOCKED",
+      "release_eligible": false
+    },
+    "lzip": {
+      "sample": "light_bulb",
+      "test_vid": "0xFFF1",
+      "test_pid": "0x8005",
+      "development_dac_pai_and_test_root_signatures": true,
+      "development_dac_challenge_in_host_memory": true,
+      "onboarding_fields_present": true,
+      "dac_migration_target": "KMU_ENCRYPTED",
+      "operational_key_migration_compiled": false,
+      "reset_on_migration_error": false,
+      "huk_write_on_crypto_init": true,
+      "boot_fprotect": true,
+      "application_fprotect": false,
+      "mcuboot_key": "SDK_EXAMPLE_ED25519",
+      "device_provisioning": "BLOCKED",
+      "release_eligible": false
+    },
+    "text": {
+      "sample": "template",
+      "test_vid": "0xFFF1",
+      "test_pid": "0x8000",
+      "development_dac_pai_and_test_root_signatures": true,
+      "development_dac_challenge_in_host_memory": true,
+      "onboarding_fields_present": true,
+      "dac_migration_target": "KMU_ENCRYPTED",
+      "operational_key_migration_compiled": false,
+      "reset_on_migration_error": false,
+      "huk_write_on_crypto_init": true,
+      "boot_fprotect": true,
+      "application_fprotect": false,
+      "mcuboot_key": "SDK_EXAMPLE_ED25519",
+      "device_provisioning": "BLOCKED",
+      "release_eligible": false
+    },
+    "lext": {
+      "sample": "light_bulb",
+      "test_vid": "0xFFF1",
+      "test_pid": "0x8005",
+      "development_dac_pai_and_test_root_signatures": true,
+      "development_dac_challenge_in_host_memory": true,
+      "onboarding_fields_present": true,
+      "dac_migration_target": "KMU_ENCRYPTED",
+      "operational_key_migration_compiled": false,
+      "reset_on_migration_error": false,
+      "huk_write_on_crypto_init": true,
+      "boot_fprotect": true,
+      "application_fprotect": false,
+      "mcuboot_key": "SDK_EXAMPLE_ED25519",
+      "device_provisioning": "BLOCKED",
+      "release_eligible": false
+    }
+  },
+  "fault_injection": {
+    "sdk_manager_sha256": "e8a7a4c120537a25abf8b4bb6fea9c223ed5fc21dcd6f4eed044c7d534db2f78",
+    "mock_lf_sha256": "15d76cb4899a3522caf5e35e635bacc739160d7bb254fa1a6659f5a6d5d6b7da",
+    "compiler": "g++.exe (Rev4, Built by MSYS2 project) 16.2.0",
+    "psa_method_lf_sha256": "78ab662c4734a6f7ff560e640f4156156f28f971af43d5bd0e89727ba6115a08",
+    "scope": "NCS manager + Matter PSA migration method, mock storage and crypto, fabrics 1/2/3",
+    "faults": [
+      "export_old",
+      "write_new",
+      "remove_old_after_write"
+    ],
+    "mock_retries_without_reset": 3,
+    "mock_keys_retained_per_retry": 3,
+    "failed_fabric": 2,
+    "injected_results": {
+      "explicit_no_reset": {
+        "result": "ERROR_PROPAGATED_MOCK_RETRY_OK",
+        "factory_reset_requests_per_fault": 0,
+        "original_failure_returned": true
+      },
+      "unsafe_control": {
+        "result": "CONTROL_RESET_REQUESTED",
+        "factory_reset_requests_per_fault": 1,
+        "original_failure_returned": false
+      }
+    },
+    "physical_storage": "NOT_RUN"
+  },
+  "rcp": {
+    "target": "nrf54l15dk/nrf54l15/cpuapp",
+    "sample": "nrf/samples/openthread/coprocessor",
+    "zephyr_ot_uart": "uart20",
+    "bps": 1000000,
+    "hardware_flow_control": true,
+    "huk_write_on_crypto_init": false,
+    "shared_arduino_settings": [
+      1523712,
+      1560576
+    ],
+    "segments": [
+      [
+        0,
+        1148
+      ],
+      [
+        1152,
+        99188
+      ],
+      [
+        99200,
+        109154
+      ],
+      [
+        109156,
+        111604
+      ]
+    ],
+    "flash_and_spinel": "NOT_RUN",
+    "files": {
+      "zephyr.elf": {
+        "bytes": 3477288,
+        "sha256": "6d7017ef998f86753d5899ea85404631a29fc2d8dcd8735543ec96bde1a63692"
+      },
+      "zephyr.hex": {
+        "bytes": 313963,
+        "sha256": "b1b60c34a9082f779e21676dfde3a797dc8c346f4fd2d9c9f5aca043ef754926"
+      },
+      "zephyr.bin": {
+        "bytes": 111604,
+        "sha256": "cf4d99edf00025d00849032308095fb84a5a33fed6ee5abd1e5f379cf6403dce"
+      },
+      "zephyr.map": {
+        "bytes": 1347182,
+        "sha256": "3b7f90796f464ce4f17f1e1f6c3a8f26cfdfe92e6b641c1b8a3de871fae83042"
+      },
+      "zephyr.dts": {
+        "bytes": 88826,
+        "sha256": "98db23c598a5e8f1b4cce5a78ee6ae39d4664f2aea520c13c50734524a3c3090"
+      },
+      ".config": {
+        "bytes": 84156,
+        "sha256": "29314953cbf4acb620a786af66c9318f52249172275330e4cd22ebbcca5a146c"
+      }
+    },
+    "west_build_exit": 0,
+    "duration_seconds": 280.2,
+    "linker_flash_bytes": 111604,
+    "linker_ram_bytes": 26024,
+    "warning": "Deprecated symbol NRF_PLATFORM_LUMOS is enabled.",
+    "log_sha256": "b4263d70a8d1798b71e220df8709521739a32af4732827dc7d2843115ca436b3",
+    "programming": "NOT_RUN",
+    "previous_application_replaced": false
+  },
+  "dry_configs": {
+    "toff": {
+      "scope": "cmake_only",
+      "config_sha256": "95e1f4f5bf146602813d3f27c65ffac15a87a84dbaa82c833ad97f4bb1b30109",
+      "huk_write_on_crypto_init": false,
+      "huk_required": true,
+      "operational_key_migration": false,
+      "reset_on_migration_error": false,
+      "dac_migration_still_enabled": true,
+      "link_and_boot": "NOT_RUN",
+      "exit_code": 0,
+      "configure_log_sha256": "d56cfe3dffebfd4864dc41fb69caa692d556d7db279369d460f91bc2d2e7c0e2"
+    },
+    "loff": {
+      "scope": "cmake_only",
+      "config_sha256": "823a49dcd4626c080c746d327a29e30ec2b0d48a2b8035cb79ae633855314f8f",
+      "huk_write_on_crypto_init": false,
+      "huk_required": true,
+      "operational_key_migration": false,
+      "reset_on_migration_error": false,
+      "dac_migration_still_enabled": true,
+      "link_and_boot": "NOT_RUN",
+      "exit_code": 0,
+      "configure_log_sha256": "e6957d563c54169caf78bdbb42a87deebea667696b3bdca091ad81136863411e"
+    }
+  },
+  "sdk_local_diff": "See W03. Migration source checked against Git. Clean CI reproduction not established.",
+  "physical_kmu_or_its": "NOT_RUN",
+  "ota": "NOT_RUN",
+  "commissioning": "NOT_RUN",
+  "m43_entry": "BUILD_AND_HOST_ONLY",
+  "hardware_upload": "HOLD",
+  "credential_check": {
+    "w03_hashed_files_per_case": [
+      "sysbuild .config",
+      "application .config",
+      "MCUboot .config",
+      "application ELF",
+      "application MAP"
+    ],
+    "factory_hex": "in-memory inspection of SDK test fields, not part of W03 artifact hashes",
+    "first_manual_check": {
+      "root": "Chip-Development-PAA-Cert.der",
+      "error": "ValueError: Issuer certificate subject does not match certificate issuer.",
+      "cause": "initial diagnostic selected a different issuer",
+      "retry": "verified the FFF1 test chain and challenge in all six cases"
+    },
+    "test_dac_only": true,
+    "production_provisioning": "NOT_IMPLEMENTED",
+    "attestation_on_dk": "NOT_RUN",
+    "setup_code_pairing": "NOT_RUN"
+  },
+  "migration_policy": {
+    "new_builds": "PSA, no legacy operational key import, no automatic factory reset",
+    "legacy_fault_test": "migration on, reset explicitly off except for host-only counterexample",
+    "dac": "KMU encrypted, require post-migration signature, block reprovisioning",
+    "huk": "block implicit writes and require verified prior provisioning",
+    "device_state_check": "host model only, not integrated into device uploader",
+    "reconnect_both_fabrics": "NOT_RUN",
+    "automatic_reset_executed": false
+  },
+  "equipment": {
+    "windows": {
+      "scope": "Windows read-only host inventory",
+      "in_path": {
+        "chip-tool": false,
+        "chip-ota-provider-app": false,
+        "otbr-agent": false,
+        "ot-ctl": false
+      },
+      "connected_ipv6_physical_interfaces": 1,
+      "ble_pairing": "NOT_RUN",
+      "thread_dataset_access": "NOT_RUN",
+      "rcp_identity": "NOT_RUN",
+      "mdns_discovery": "NOT_RUN",
+      "ipv6_round_trip": "NOT_RUN",
+      "ota_install": "NOT_RUN",
+      "low_energy_supported": true,
+      "central_role_supported": true
+    },
+    "board_enumeration": "read-only nRF Util and Windows USB, no memory access",
+    "boards": [
+      {
+        "board": "PCA10156",
+        "role": "Matter light candidate",
+        "windows_ports": [
+          "COM21",
+          "COM22"
+        ]
+      },
+      {
+        "board": "PCA10156",
+        "role": "RCP candidate",
+        "windows_ports": [
+          "COM19",
+          "COM20"
+        ],
+        "available": "USER_CONFIRMED",
+        "storage_preservation": "PENDING"
+      }
+    ],
+    "host_preference": "Windows 11 first",
+    "ubuntu_alternative": {
+      "bluetooth_present": "USER_CONFIRMED",
+      "ble_central_role": "NOT_RUN",
+      "controller_and_border_router": "NOT_RUN",
+      "readiness_script": "MOCK_TESTED_ONLY"
+    },
+    "power_cycle": "NOT_RUN",
+    "ota_provider": "NOT_RUN",
+    "usb_reconfiguration": false,
+    "flash": "NOT_RUN"
+  },
+  "tests": {
+    "result": "PASS",
+    "host_test_count": 140,
+    "new_host_tests": 10,
+    "modules": [
+      "test_m42_matter_security",
+      "test_m42_matter_storage",
+      "test_m42_matter_layout",
+      "test_m8_flash",
+      "test_m9_safety",
+      "test_ac03_storage_contract",
+      "test_dk_upload_selection",
+      "test_host_upload_process",
+      "test_host_validation",
+      "test_r06_builder_modules"
+    ],
+    "lf_sha256": {
+      "tools/ci/m42_host_readiness.py": "a82d8b0fc7ee391886f789cd0a520f5062b06f6f5f64c6f18c0b9e15ceae4934",
+      "tools/ci/m42_matter_security.py": "244ce95468dfd8a9b60ddec720dd691389f6939fe63e2d7e221f4f4d837e4884",
+      "tests/host/test_m42_matter_security.py": "8471613ccff550f26e1a4d21671be7205ea20095d30cf3d2b7a63fc53660d7e7",
+      "tests/host/m42_migration_fault.cpp": "15d76cb4899a3522caf5e35e635bacc739160d7bb254fa1a6659f5a6d5d6b7da"
+    }
+  },
+  "remaining": [
+    "M43 Windows Arduino integration, image capacity, fail-closed target identification and app-only writes",
+    "OTA offset and post-initialization image confirmation",
+    "M44 physical identity, BLE, Thread, fabric recovery, power cuts and OTA"
+  ]
+}

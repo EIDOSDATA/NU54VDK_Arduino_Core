@@ -61,7 +61,7 @@ nfc_t2t_lib_al.c:(.text.nrfx_nfct_evt_handler+0x6): undefined reference to `nfc_
 | `[0x16C000, 0x174000)` | LittleFS 32 KiB | 전후 내용과 보존 여부를 비교한다. |
 | `[0x174000, 0x17D000)` | Arduino Settings 36 KiB | 전후 내용과 보존 여부를 비교한다. |
 
-[일반 앱의 주소 범위](../../dts/nucode/nu54dk-arduino-storage.dtsi)는 `[0, 0x16C000)`이다. 부트로더부터 Matter 저장소까지 모두 포함한다. 이번 시험에서는 생성된 `domains.yaml`의 순서가 `mcuboot → matter_factory_data → 앱`이었다. 이 순서를 일반 업로드에 그대로 쓰면 공장 데이터가 다시 기록될 수 있다. W04에서는 기존 배치와 실제 쓰기·지우기 범위를 확인할 수 없으면 쓰기 전에 중단해야 한다. W05에서는 시험 키와 기기별 자격 증명을 분리한다.
+[일반 앱의 주소 범위](../../dts/nucode/nu54dk-arduino-storage.dtsi)는 `[0, 0x16C000)`이다. 부트로더부터 Matter 저장소까지 모두 포함한다. 이번 시험에서는 생성된 `domains.yaml`의 순서가 `mcuboot → matter_factory_data → 앱`이었다. 이 순서를 일반 업로드에 그대로 쓰면 공장 데이터가 다시 기록될 수 있다. W04에서 배치와 쓰기·지우기 범위가 불분명할 때의 거부 조건을 정했다. [W05](19_M42_Matter_보안과_시험_장비.md)에서 개발용 시험 키와 기기별 자격 증명의 경계를 정했다.
 
 ## 핀과 주변장치 소유권
 

@@ -10,6 +10,8 @@
 
 [W04 · 사용자 데이터 보호](<../02_빌드 설계/18_M42_Matter_사용자_데이터_보호.md>)와 [영역별 전후 비교](evidence/m42-matter-storage-windows11.json)에서 앱 단독 기록을 모의 시험했다. 여섯 빌드에서 일반 업로드를 거부했으며, 내장 비압축 OTA 수신 주소와 부트로더의 불일치를 확인했다. 장치에 쓰지 않았다.
 
+[W05 · 보안과 장비](<../02_빌드 설계/19_M42_Matter_보안과_시험_장비.md>)와 [Windows 검증 원장](evidence/m42-matter-security-windows11.json)에 개발용 인증서와 키 대응 6건, 운영 키 이전 장애 3종, HUK 자동 생성 제외 설정 2건, RCP 빌드와 Windows 장비 확인 결과를 기록했다. 장치 키 쓰기, BLE 등록과 Thread·OTA 실기는 미실행이다.
+
 ## 0.9.0 정식 공개
 
 [Windows 11 공개 설치·갱신](evidence/m41-v090-public-install-windows11.json)에서 신규, 0.8.0, 0.8.1, RC3의 네 경로를 확인했다. 네 설치본의 Standard Blink HEX와 두 디버거의 한글 오류 바이트가 각각 기존 기록과 일치했다. [지원 종료한 코어 Release와 보존한 파일](evidence/m41-v090-support.json)

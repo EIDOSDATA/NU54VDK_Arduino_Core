@@ -61,7 +61,7 @@
 
 ## 첫 부팅과 초기화
 
-여섯 빌드 모두 DAC 개인 키를 암호화된 KMU로 이전하도록 설정됐다. SDK의 `modules/lib/matter/src/platform/nrfconnect/FactoryDataProvider.cpp`는 키 저장 후 속성을 확인하고 RRAM의 원본 필드를 0으로 덮는다. **최초 기록 직후의 공장 페이지 해시를 영구 기준으로 쓰면 정상 이전도 손상으로 오판한다.** 이 처리는 W05에서 다룰 운영 키의 ITS 이전과 별개다.
+여섯 빌드 모두 DAC 개인 키를 암호화된 KMU로 이전하도록 설정됐다. SDK의 `modules/lib/matter/src/platform/nrfconnect/FactoryDataProvider.cpp`는 키 저장 후 속성을 확인하고 RRAM의 원본 필드를 0으로 덮는다. **최초 기록 직후의 공장 페이지 해시를 영구 기준으로 쓰면 정상 이전도 손상으로 오판한다.** 이 처리는 [W05에서 실패를 주입한 운영 키의 ITS 이전](19_M42_Matter_보안과_시험_장비.md#운영-키-이전과-오류-주입)과 별개다.
 
 마지막 패브릭을 제거하면 초기화 후 재시작하도록 설정됐다. `modules/lib/matter/src/platform/Zephyr/ConfigurationManagerImpl.cpp`는 ZMS를 사용하면 `zms_clear()`를 호출한다. 설정 파티션은 `[0x162000, 0x16C000)`의 10페이지다. 논리적인 초기화를 검증하므로 전체 바이트가 `0xFF`인지로 판정하지 않는다. M44에서는 마지막 패브릭 제거와 명시적인 공장 초기화를 따로 시험한다.
 

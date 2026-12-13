@@ -4,7 +4,7 @@
 
 **권장 시작점은 Nordic nRF54L15 DK에서 BLE로 등록하고 Thread로 동작하는 기기다.** 먼저 공장 데이터, 사용자 저장소, 펌웨어 갱신 공간이 함께 들어가는지 확인한다. 그 다음 `template`을 Arduino 실행 구조에 결합하고 `light_bulb`로 양방향 제어를 검증한다. NU54VDK는 메모리와 빌드 적합성부터 판정하며 실물 시험은 보류한다. 0.9.0에 Matter 메뉴는 없다.
 
-**후속 결과** — [W03에서 Arduino용 보드 정의로 빌드한 여섯 구성](<../02_빌드 설계/17_M42_Matter_메모리_실측.md>)은 아래 W01의 원본 SDK 배치를 조정했다. 기존 사용자 영역 68 KiB를 남긴 뒤 서명 이미지가 들어가는지 확인했다. [W04](<../02_빌드 설계/18_M42_Matter_사용자_데이터_보호.md>)에서 프로필 간 전환을 거부하는 조건을 정했다. 내장 비압축 OTA의 수신 주소 수정과 장치 검증은 남아 있다.
+**후속 결과** — [W03에서 Arduino용 보드 정의로 빌드한 여섯 구성](<../02_빌드 설계/17_M42_Matter_메모리_실측.md>)은 아래 W01의 원본 SDK 배치를 조정했다. 기존 사용자 영역 68 KiB를 남긴 뒤 서명 이미지가 들어가는지 확인했다. [W04](<../02_빌드 설계/18_M42_Matter_사용자_데이터_보호.md>)에서 프로필 간 전환을 거부하는 조건을 정했다. [W05](<../02_빌드 설계/19_M42_Matter_보안과_시험_장비.md>)에서 시험 키와 자동 초기화 설정, Windows 장비를 대조했다. 내장 비압축 OTA의 수신 주소 수정과 장치 검증은 남아 있다.
 
 ## 확인한 기준선
 
@@ -100,7 +100,7 @@ python -m west build -b nrf54l15dk/nrf54l15/cpuapp --sysbuild -d build-ext nrf/s
 
 - `nrf/sysbuild/Kconfig.matter`에서 공장 데이터 병합 옵션은 기본 활성화된다. 이 시험에서 전체 HEX 병합은 꺼져 있었고 `domains.yaml`의 기록 순서는 `mcuboot → matter_factory_data → template`이었다. `merged.hex`가 없어도 여러 이미지를 한 번에 기록하는 경로에서는 공장 정보가 교체될 수 있다. 일반 업로드는 공장 영역에 쓰지 않도록 하고 최초 주입·일반 갱신·공장 초기화의 허용 범위를 각각 검증한다. [Nordic 공장 데이터 안내](https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter/latest/matter/end_product/factory_provisioning.html)
 - 개발용 VID/PID, 기기 증명서(DAC)·중간 인증서(PAI), 설정 코드와 QR을 생산 절차에서 분리한다. 생산용 기기별 개인 키, 펌웨어 서명 키, Thread 데이터셋, QR·설정 코드 원문, 관리자 데이터를 Git·CI 로그·공개 ZIP에 싣지 않는다. [기기 증명 절차](https://nrfconnectdocs.nordicsemi.com/addons/ncs-matter/latest/matter/end_product/attestation.html)
-- **키 이전 실패 시 초기화 주의** — 외장 `release` 시험은 운영 키를 PSA ITS로 옮기는 기능과 `CONFIG_NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE=y`가 켜졌다. [SDK 이전 처리](https://github.com/nrfconnect/sdk-nrf/blob/f0b8ad4c737745efc407b294d99fbc2279ea09a1/samples/matter/common/src/migration/migration_manager.cpp#L34-L51)는 패브릭별 키 이전 실패 시 공장 초기화를 예약하고 성공 코드를 반환한다. 내부 시험은 해당 이전 기능이 꺼져 있다. 일반 갱신에 이 동작을 그대로 가져오지 않는다. 실패를 주입한 뒤 초기화 호출 여부, 패브릭 수, 양쪽 관리자의 재접속과 사용자 데이터까지 검사한다.
+- **키 이전 실패 시 초기화 주의** — W01의 외장 `release` 명령은 운영 키를 PSA ITS로 옮기는 기능을 명시적으로 켰고 기본값에 따라 `CONFIG_NCS_SAMPLE_MATTER_FACTORY_RESET_ON_KEY_MIGRATION_FAILURE=y`가 켜졌다. [SDK 이전 처리](https://github.com/nrfconnect/sdk-nrf/blob/f0b8ad4c737745efc407b294d99fbc2279ea09a1/samples/matter/common/src/migration/migration_manager.cpp#L34-L51)는 패브릭별 키 이전 실패 시 공장 초기화를 예약하고 성공 코드를 반환한다. W01 내부와 W03 여섯 구성은 모두 해당 이전 기능이 꺼져 있다. 일반 갱신에 이 동작을 그대로 가져오지 않는다. 실패를 주입한 뒤 초기화 호출 여부, 패브릭 수, 양쪽 관리자의 재접속과 사용자 데이터까지 검사한다.
 - 일반 재부팅과 서명 업데이트는 패브릭·접근 권한·기존 앱 데이터를 보존해야 한다. 사용자가 요청한 기기 초기화는 해당 네트워크·관리자 상태를 비우고 기기 증명 정보는 유지해야 한다. 앱 저장소와 공장 데이터가 함께 지워지는지 별도 시험한다.
 - `matter.ota`는 전송용 컨테이너다. 슬롯 적합성은 실제 슬롯에 기록되는 서명 이미지와 부트로더가 쓰는 끝 영역으로 판단한다. BLE SMP 전송 시험과 Matter OTA 제공자 → 요청자 시험은 분리한다. [SDK의 업데이트 안내](https://github.com/nrfconnect/sdk-nrf/blob/f0b8ad4c737745efc407b294d99fbc2279ea09a1/doc/nrf/includes/matter/configuration/advanced/dfu.txt)
 
@@ -109,10 +109,10 @@ python -m west build -b nrf54l15dk/nrf54l15/cpuapp --sysbuild -d build-ext nrf/s
 | 준비물 | 역할 | 사전 점검 |
 | --- | --- | --- |
 | Nordic nRF54L15 DK와 USB | Matter 기기 | 시험용 보드·이미지·파티션 일치, LED와 버튼, 이전 데이터 보존 경로 |
-| Ubuntu PC와 BLE 어댑터 | `chip-tool`로 등록·제어·구독 | BLE 권한, IPv6·mDNS, 프로그램 버전과 독립된 관리자 A/B 저장소 |
+| Windows 11 PC와 BLE 어댑터 | 컨트롤러의 등록·제어·구독 경로 확인 | BLE 권한, IPv6·mDNS, 프로그램 버전과 독립된 관리자 A/B 저장소 |
 | Thread Border Router | Thread와 PC의 IP 연결 | 이미 있는 장비를 쓰거나 OTBR 호스트와 별도 802.15.4 RCP를 준비. 시험망의 데이터셋 접근과 양방향 탐색 확인 |
 | OTA 제공자와 전원 제어 | 업데이트·중단 복구 | 시험용 서명본·변조본, 전원 중단 지점과 복구 경로, 재접속 기한 |
 
-[CHIP Tool 지침](https://project-chip.github.io/connectedhomeip-doc/development_controllers/chip-tool/chip_tool_guide.html)과 [OpenThread Border Router 안내](https://openthread.io/guides/border-router)를 기준으로 잡았다. Ubuntu 한 대가 컨트롤러와 OTBR 호스트를 겸할 수 있다. 이 경우에도 RCP와 시험 대상 DK는 분리한다.
+[CHIP Tool 지침](https://project-chip.github.io/connectedhomeip-doc/development_controllers/chip-tool/chip_tool_guide.html)과 [OpenThread Border Router 안내](https://openthread.io/guides/border-router)를 기준으로 잡았다. [Windows에서 먼저 장비와 도구를 확인](<../02_빌드 설계/19_M42_Matter_보안과_시험_장비.md#windows에서-먼저-확인할-것>)한다. 필요하면 Ubuntu 한 대가 컨트롤러와 OTBR 호스트를 겸할 수 있다. 이 경우에도 RCP와 시험 대상 DK는 분리한다.
 
 실기 순서는 BLE 탐색 → 설정 코드 기반 보안 연결(PASE) → 기기 증명·운영 자격 증명 및 Thread 설정 → Thread에서 운영 세션(CASE) → 속성 읽기·쓰기·구독 → 관리자 추가·제거 → 전원 재인가와 업데이트다. 중간 단계마다 성공과 첫 오류를 따로 남긴다. [실기 판정 기준](../TODO_v0.10.0.md#m44--실제-장비-시험)을 적용한다. 시험용 컨트롤러에서 통과해도 상용 생태계 호환과 [CSA 제품 인증](https://csa-iot.org/certification/why-certify/)은 별도 확인이 필요하다.
