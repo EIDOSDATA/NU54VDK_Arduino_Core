@@ -85,6 +85,21 @@ class M13ProfileContractTests(unittest.TestCase):
                 with self.assertRaisesRegex(MODULE.AdapterError, "E_PROFILE_TARGET"):
                     MODULE.load_configuration_profile(ROOT, profile_id)
 
+    def test_external_stage_archive_name(self) -> None:
+        """! @brief Windows에서 설치 경로가 MCUboot 오브젝트 이름에 다시 들어가지 않도록 합니다."""
+        support = ROOT / "variants/nu54dk/signed_update"
+        modules = (support / "external_stage", ROOT / "tests/hil/nu54dk/m36_layout/external_stage")
+        for module in modules:
+            with self.subTest(module=module):
+                cmake = (module / "CMakeLists.txt").read_text(encoding="utf-8").splitlines()
+                self.assertIn("zephyr_library_named(nucode_m36_stage)", cmake)
+                self.assertNotIn("zephyr_library()", cmake)
+                self.assertIn("zephyr_library_link_libraries(MCUBOOT_BOOTUTIL)", cmake)
+                sources = [line for line in cmake if line.startswith("zephyr_library_sources(")]
+                self.assertEqual(len(sources), 1)
+                path = sources[0].removeprefix("zephyr_library_sources(").removesuffix(")")
+                self.assertEqual((module / path).resolve(), support / "external_stage.c")
+
     def test_tfm_signed_update_counter_validation(self) -> None:
         signed_update_security_counter = MODULE.implementation.configuration.signed_update_security_counter
 

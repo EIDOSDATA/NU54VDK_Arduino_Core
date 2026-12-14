@@ -13,6 +13,7 @@
 | 런타임 완료 | [M43-W02 · 스케치 API와 큐](<02_빌드 설계/21_M43_Matter_런타임.md>) · [검증 원장](<04_검증 기록/evidence/m43-matter-runtime-windows11.json>) · Windows 호스트 292/292, 거부 시험 34/34. 서명 앱 562,692 B, 정적 RAM 218,987 B. Standard·BLE·Thread 회귀 빌드 완료. |
 | 예제·설치 | [M43-W03~W05 · 예제와 설치](<02_빌드 설계/22_M43_Matter_예제와_설치.md>) · [후보별 원장](<04_검증 기록/evidence/m43-matter-examples-windows11.json>) · [소스 78e40be2](https://github.com/EIDOSDATA/NU54VDK_Arduino_Core/commit/78e40be2acc114574a70e264e4880f1e359833cb)에서 만든 로컬 후보 3으로 Windows CLI 10/10, 호스트 319/319, 잘못된 입력 거부 408/408. 설치 예제 215개를 발견했고 공개 예제 검사 문제는 0건이다. |
 | 다음 작업 | M43 4/5. W05의 IDE 2.3.11 Verify 통과. 앱 HEX·BIN은 CLI와 일치하며 자동완성은 미검증이다. W03의 실제 조명 출력은 M44-W02에서 확인한다. [오프라인 입력 대조](<04_검증 기록/evidence/m44-matter-preflight-windows11.json>)와 실기 판정을 구분한다. [M44 컨트롤러 준비](<02_빌드 설계/23_M44_Matter_컨트롤러와_실기_준비.md>)와 [M45 지원표 초안](<02_빌드 설계/24_M45_Matter_지원_범위.md>)을 참조한다. 보드 기록·키 변경·자동 확정·OTA 수신과 공개는 계속 보류한다. |
+| 설치 회귀 | [후보 3 회귀](<02_빌드 설계/24_M45_Matter_지원_범위.md>)의 최초 18개 프로필 중 TF-M 외장 SPI NOR가 설치 경로 길이로 실패했다. MCUboot 모듈 이름을 고정하고 작은 경로 재현 시험을 통과했다. 수정 후보로 별도 재시험한다. |
 | 향후 방향 | [0.11.0부터 1.0.0까지의 제안과 채택 조건](ROADMAP_TO_1.0.md) |
 
 **장비** — Windows에서 DK 두 대와 BLE 중앙 역할을 확인했다. 두 번째 DK는 RCP 후보로 사용 가능하다. 기존 앱·설정 보존을 확인하기 전에는 기록하지 않는다. [Windows 우선 점검](<02_빌드 설계/19_M42_Matter_보안과_시험_장비.md#windows에서-먼저-확인할-것>) 후 필요한 경우에만 Ubuntu를 검토한다.
