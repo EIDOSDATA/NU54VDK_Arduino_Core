@@ -121,12 +121,13 @@ def registrations(data: dict) -> None:
                 and all(milliseconds(row[k]) for k in fields)
                 and 0 < row["commissioned_ms"] <= row["secure_read_ms"]
                 and 0 < row["ble_closed_ms"] <= row["secure_read_ms"]
-                and row["attached_ms"] <= row["discovered_ms"] <= row["secure_read_ms"] <= 180000, label)
+                and 0 < row["attached_ms"] <= row["discovered_ms"] <= row["secure_read_ms"] <= 180000, label)
 
 
 def controls(data: dict) -> None:
     """! @brief endpoint 1의 읽기와 실제 출력 및 버튼별 구독 수신 시점을 대조합니다."""
-    require(data.keys() == {"endpoint", "toggles", "levels", "buttons", "max_interval_ms"}
+    require(data.keys() == {"endpoint", "toggles", "levels", "buttons", "max_interval_ms",
+                            "initial_notice_ms", "initial_on"}
             and type(data["endpoint"]) is int and data["endpoint"] == 1, "W02 입력")
     for label, row in samples(data, "toggles", 20):
         expected = row["n"] % 2 == 1
@@ -142,7 +143,8 @@ def controls(data: dict) -> None:
                 else row["read_level"] is None, label)
     limit = data["max_interval_ms"]
     require(milliseconds(limit) and limit > 0, "W02 구독 간격")
-    previous = -1
+    previous = data["initial_notice_ms"]
+    require(milliseconds(previous) and data["initial_on"] is False, "W02 구독 초기 상태")
     for label, row in samples(data, "buttons", 10):
         expected = row["n"] % 2 == 1
         require(row.keys() == {"n", "press_ms", "notice_ms", "led_on", "notified_on"}

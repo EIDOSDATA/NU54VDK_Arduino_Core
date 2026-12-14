@@ -49,11 +49,12 @@ WSL 2를 대안으로 사용할 때에는 [USB 장치가 전달 중 Windows와 �
 | 입력 | 형식과 확인 항목 |
 | --- | --- |
 | `images` | 첫 명령의 `images` 객체. ZIP·서명 HEX·서명 BIN·공장 데이터 HEX·부트로더 HEX의 SHA-256 다섯 항목 |
-| `registration.trials` | 순번 `n` 1~3. `attested`와 `new_fabric`은 기기 증명 확인과 신규 등록 성공 여부. 각 시도 시작을 0으로 둔 `ble_closed_ms`, `attached_ms`, `discovered_ms`, `commissioned_ms`, `secure_read_ms`를 정수로 기록한다. 최초 보안 읽기 기한은 **시도 시작부터 180초**다. |
+| `registration.trials` | 순번 `n` 1~3. `attested`와 `new_fabric`은 기기 증명 확인과 신규 등록 성공 여부. 각 시도 시작을 0으로 둔 `ble_closed_ms`, `attached_ms`, `discovered_ms`, `commissioned_ms`, `secure_read_ms`를 양의 정수로 기록한다. 관측하지 않은 시각을 0으로 채우지 않는다. 최초 보안 읽기 기한은 **시도 시작부터 180초**다. |
 | `registration.bad_code_denied`, `registration.bad_code_control_denied` | 틀린 설정 코드로 각각 가입과 제어를 거부했는지 관측한 두 논리값. 코드 자체는 저장하지 않는다. |
 | `control.endpoint`, `control.max_interval_ms` | W01만 확인할 때는 `control` 전체를 생략한다. W02까지 관측했다면 endpoint 1과 협상한 최대 보고 간격을 넣는다. |
 | `control.toggles` | 꺼진 상태에서 켜기부터 10쌍. `n` 1~20, 명령 성공 `accepted`, 속성 읽기 `read_on`, 실제 출력 `led_on`을 각각 기록한다. |
 | `control.levels` | `n` 1~4, `accepted`, `read_on`, `read_level`, 실제 관측 `observed`. 밝기 1·127·254는 각각 `min`·`mid`·`max`에 대응한다. 끈 뒤에는 `off`로 기록하고 저장된 이전 밝기를 0으로 간주하지 않도록 `read_level`은 `null`로 둔다. |
+| `control.initial_notice_ms`, `control.initial_on` | 구독 직후 받은 최초 보고의 수신 시각과 꺼짐(`false`)을 기록한다. 첫 누름은 이 보고가 도착한 뒤에만 허용한다. 최초 보고는 버튼 통지 10회에 포함하지 않는다. |
 | `control.buttons` | 꺼진 상태에서 시작한다. `n` 1~10, 같은 단조 시계의 `press_ms`·`notice_ms`, `led_on`·`notified_on`을 기록한다. 바로 앞 통지를 받은 뒤에만 다음 버튼을 누른다. |
 
 중복 필드, 별도 판정이나 메모, 실수·비유한 숫자, 자료 누락, 순번과 관측의 불일치를 거부한다. [모의 자료와 경계 시험](../../tests/host/test_m44_matter_observations.py)은 형식 예시다. 목록에 장치 식별자, 키, 설정 코드나 데이터셋을 넣지 않는다. 실패 시 즉시 중단해 최초 실패 행과 조건을 별도 보존한다. 수정 뒤 동일 조건으로 한 번 재시험하며 각 시도의 결과를 합쳐 합격 처리하지 않는다.
@@ -62,3 +63,4 @@ WSL 2를 대안으로 사용할 때에는 [USB 장치가 전달 중 Windows와 �
 
 - 첫 실행에서 정수 시각 검사를 기존 빌드 원장의 소수점 시간에도 적용해 입력을 거부했다. 원장에 한해 유한한 소수값을 허용하고 관측 자료에는 정수 규칙을 유지해 해결했다.
 - [조명 후보 원장](<../04_검증 기록/evidence/m43-matter-examples-windows11.json>)과 설치본 조명 재검사 결과의 지문 5개가 일치했다. [오프라인 재검사 원장](<../04_검증 기록/evidence/m44-matter-preflight-windows11.json>)에 호스트 검사 8건의 통과 결과를 남겼다. 180초 상한·통지 시간 초과·중복·자료 혼입은 모의 입력으로 검사했다. 실물 관측 자료는 한 건도 입력하지 않았다.
+- **추가 경계 시험 · 해결 완료**. 최초 검사기는 Thread 연결 시각 0과 초기 구독 보고가 없는 첫 버튼 입력을 받아들였다. 연결·발견 시각을 양수로 제한하고 꺼짐 보고 수신을 첫 누름보다 앞서도록 고쳤다. 모의 시험을 9건으로 늘려 모두 통과했고 같은 조명 설치본의 지문 5개를 다시 대조했다.

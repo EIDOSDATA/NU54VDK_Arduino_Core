@@ -21,7 +21,7 @@ def simulated(identity):
         "bad_code_denied": True, "bad_code_control_denied": True,
     }
     control = {
-        "endpoint": 1, "max_interval_ms": 500,
+        "endpoint": 1, "max_interval_ms": 500, "initial_notice_ms": 999, "initial_on": False,
         "toggles": [{"n": i, "accepted": True, "read_on": bool(i % 2), "led_on": bool(i % 2)} for i in range(1, 21)],
         "levels": [{"n": i, "accepted": True, "read_on": level is not None, "read_level": level, "observed": observed}
                    for i, (level, observed) in enumerate(((1, "min"), (127, "mid"), (254, "max"), (None, "off")), 1)],
@@ -96,8 +96,8 @@ class MatterObservationsTests(unittest.TestCase):
 
     def test_registration(self):
         """! @brief 보안 읽기 누락, 증명 실패, 시간 순서 역전 및 잘못된 코드 사용을 확인합니다."""
-        for field, value in (("secure_read_ms", 180001), ("attached_ms", 15000), ("ble_closed_ms", False),
-                             ("discovered_ms", -1), ("attested", False), ("n", 2),
+        for field, value in (("secure_read_ms", 180001), ("attached_ms", 15000), ("attached_ms", 0),
+                             ("ble_closed_ms", False), ("discovered_ms", -1), ("attested", False), ("n", 2),
                              ("new_fabric", False), ("commissioned_ms", 0), ("commissioned_ms", 180001)):
             data = simulated(self.identity)
             data["registration"]["trials"][0][field] = value
@@ -107,6 +107,19 @@ class MatterObservationsTests(unittest.TestCase):
         data["registration"]["bad_code_control_denied"] = False
         with self.assertRaises(m44.Invalid):
             m44.validate(data, self.identity)
+
+    def test_initial_subscription(self):
+        """! @brief 첫 누름 전 꺼진 상태의 초기 보고와 이후 통지를 구분합니다."""
+        data = simulated(self.identity)
+        del data["control"]["initial_notice_ms"]
+        with self.assertRaises(m44.Invalid):
+            m44.validate(data, self.identity)
+        for when, on in ((False, False), (999, True), (999, 0), (1000, False), (1001, False)):
+            data["control"].update(initial_notice_ms=when, initial_on=on)
+            with self.subTest(when=when, on=on), self.assertRaises(m44.Invalid):
+                m44.validate(data, self.identity)
+        data["control"].update(initial_notice_ms=999, initial_on=False)
+        m44.validate(data, self.identity)
 
     def test_control(self):
         """! @brief 출력·통지 누락, 누름 경합, 제한시간 초과와 bool·정수 혼동을 거부합니다."""

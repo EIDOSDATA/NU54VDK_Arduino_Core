@@ -28,7 +28,7 @@ from nu54_builder_impl.common import (
     DEFAULT_BOARD, SIGNED_UPDATE_PROFILES, TFM_BOARD, TFM_PROFILE, file_sha256, optional_file_sha256,
     tree_content_sha256,
 )
-from nu54_builder_impl.installed_platform import platform_build_root
+from nu54_builder_impl.installed_platform import platform_build_root, platform_compiled_path
 from nu54_builder_impl.source_graph import source_logical_identity
 
 LOCK = ROOT / "tools/ci/ncs-3.4.2.lock.json"
@@ -119,9 +119,19 @@ def validate_sources(case: Case, data: dict, build: Path, platform: Path) -> Non
             and Path(ctx["app_dir"]).resolve() == cache / "app", "빌드 경로 불일치")
     reject_matter_flash(zephyr, sysbuild=data["sysbuild"])
     application = zephyr / "app" if data["sysbuild"] else zephyr
-    flags = (application / "zephyr/.config").read_text(encoding="utf-8").splitlines()
+    config = application / "zephyr/.config"
+    reported = data["resource_audit"]["inputs"]["config"]
+    require(Path(reported["path"]).resolve() == config and reported["sha256"] == file_sha256(config),
+            "앱 설정 파일 불일치")
+    flags = set(config.read_text(encoding="utf-8").splitlines())
     require("CONFIG_CHIP=y" not in flags and "CONFIG_CHIP_FACTORY_DATA=y" not in flags,
             "일반 앱에 Matter 활성화")
+    if case.profile in ("openthread_ftd", "openthread_mtd"):
+        mtd = case.profile == "openthread_mtd"
+        require({"CONFIG_OPENTHREAD=y", "CONFIG_NUCODE_ARDUINO_OPENTHREAD=y", "CONFIG_OPENTHREAD_SHELL=y"} <= flags
+                and ("CONFIG_OPENTHREAD_FTD=y" in flags) == (not mtd)
+                and ("CONFIG_OPENTHREAD_MTD=y" in flags) == mtd
+                and ("CONFIG_OPENTHREAD_MTD_SED=y" in flags) == mtd, "Thread 역할과 셸 불일치")
     paths = {"build_path": build, "workspace": cache, "sketch_root": case.directory, "platform_root": platform}
     staged = platform_build_root(paths)
     require(Path(ctx["platform_build_root"]).resolve() == staged, "설치본 복사 경로 불일치")
@@ -137,7 +147,8 @@ def validate_sources(case: Case, data: dict, build: Path, platform: Path) -> Non
             require(any(source.is_relative_to(root) for root in roots) and file_sha256(source) == row["sha256"],
                     "컴파일 소스 경로 또는 내용 불일치")
     require(all("compiled_path" in row for row in inputs["sources"]), "컴파일 경로 누락")
-    require(any(Path(row["path"]).resolve() == case.directory for row in inputs["include_roots"]),
+    headers = platform_compiled_path(case.directory, paths).resolve()
+    require(any(Path(row["path"]).resolve() == headers for row in inputs["include_roots"]),
             "스케치 헤더 범위 누락")
     for row in inputs["include_roots"]:
         directory = Path(row["path"]).resolve()
@@ -198,6 +209,7 @@ def validate_build(case: Case, build: Path, platform: Path, revision: str, versi
         require(type(used) is int and 0 < used <= report["region_bytes"]
                 and used + report["headroom_bytes"] == report["region_bytes"], "메모리 실측 불일치")
     return {"bytes": memory, "sha256": hashes, "cache_key": cache["key"], "cache_reused": ctx["cache_reused"],
+            "config_sha256": data["resource_audit"]["inputs"]["config"]["sha256"],
             "input_tree_sha256": tree_fingerprint(case.directory)[1], "sysbuild": sysbuild}
 
 

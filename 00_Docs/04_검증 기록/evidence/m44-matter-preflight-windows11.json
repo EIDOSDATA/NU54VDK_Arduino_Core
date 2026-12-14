@@ -51,5 +51,22 @@
     "ram_high_water": "NOT_RUN",
     "custom_board": "ON_HOLD"
   },
-  "limits": "No measurements were submitted. Matching declared hashes alone does not establish origin or device state."
+  "limits": "No measurements were submitted. Matching declared hashes alone does not establish origin or device state.",
+  "additional_boundary_tests": {
+    "date": "2026-12-14",
+    "inputs": "synthetic",
+    "initial_failures": [
+      "zero attachment timestamp accepted",
+      "missing initial off report accepted"
+    ],
+    "retest": {
+      "module": "test_m44_matter_observations",
+      "passed": 9,
+      "total": 9,
+      "initial_off_before_first_press": true,
+      "positive_registration_times": true,
+      "same_build_digests": 5
+    },
+    "hardware": "NOT_RUN"
+  }
 }

@@ -10,6 +10,7 @@ from unittest import mock
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools/ci"))
 import m45_installed_regression as regression
+from nu54_builder_impl.installed_platform import materialize_installed_platform
 
 
 class InstalledRegressionTests(unittest.TestCase):
@@ -43,6 +44,17 @@ class InstalledRegressionTests(unittest.TestCase):
             "cache": {"cache_dir": str(self.cache)}, "sysbuild": False,
             "source_inputs": {"sources": [self.input], "excluded_sources": [], "include_roots": [self.header]},
         }
+
+        self.write_config("MTD", "MTD_SED")
+
+    def write_config(self, *roles):
+        """! @brief Thread 설정과 실제 파일 지문을 함께 준비합니다."""
+        settings = ["CONFIG_OPENTHREAD=y", "CONFIG_NUCODE_ARDUINO_OPENTHREAD=y", "CONFIG_OPENTHREAD_SHELL=y"]
+        settings.extend(f"CONFIG_OPENTHREAD_{name}=y" for name in roles)
+        self.config.write_text("\n".join(settings) + "\n", encoding="utf-8")
+        self.data["resource_audit"] = {"inputs": {"config": {
+            "path": str(self.config), "sha256": regression.file_sha256(self.config),
+        }}}
 
     def check_sources(self):
         """! @brief 실제 설치본 검증기와 같은 입력 검사를 실행합니다."""
@@ -98,9 +110,60 @@ class InstalledRegressionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "헤더 경로"):
             self.check_sources()
 
+    def test_installed_copy(self):
+        """! @brief 한글과 공백이 있는 설치본의 헤더는 SDK에 전달한 복사본에서 찾습니다."""
+        self.platform = self.root / "한글 설치"
+        self.platform.mkdir()
+        (self.platform / "release-manifest.json").write_bytes(b"{}")
+        directory = self.platform / "libraries/Example/examples/BareMinimum"
+        directory.mkdir(parents=True)
+        (directory / "BareMinimum.ino").write_bytes(b"\n")
+        self.case = regression.Case("Example/BareMinimum", "standard", directory)
+        self.config.write_bytes(b"\n")
+        self.data["resource_audit"]["inputs"]["config"]["sha256"] = regression.file_sha256(self.config)
+        paths = {"platform_root": self.platform, "workspace": self.cache}
+        materialize_installed_platform(paths)
+        copy = self.cache / "platform"
+        self.data["context"]["platform_build_root"] = str(copy)
+        self.header["path"] = str(copy / directory.relative_to(self.platform))
+        self.check_sources()
+        self.header["path"] = str(directory)
+        with self.assertRaisesRegex(ValueError, "스케치 헤더"):
+            self.check_sources()
+
+    def test_thread_roles(self):
+        """! @brief FTD와 MTD의 반전, 중복·누락 및 자식 장치 역할 누락을 거부합니다."""
+        for profile, valid in (("openthread_ftd", ("FTD",)), ("openthread_mtd", ("MTD", "MTD_SED"))):
+            self.case = regression.Case(regression.BARE, profile, self.sketch, True)
+            self.write_config(*valid)
+            self.check_sources()
+            for name in ("CONFIG_OPENTHREAD", "CONFIG_OPENTHREAD_SHELL", "CONFIG_NUCODE_ARDUINO_OPENTHREAD"):
+                self.write_config(*valid)
+                line = (name + "=y").encode()
+                self.config.write_bytes(self.config.read_bytes().replace(line, b""))
+                self.data["resource_audit"]["inputs"]["config"]["sha256"] = regression.file_sha256(self.config)
+                with self.subTest(profile=profile, missing=name), self.assertRaisesRegex(ValueError, "Thread"):
+                    self.check_sources()
+            for roles in ((), ("FTD",), ("MTD",), ("MTD", "MTD_SED"), ("FTD", "MTD", "MTD_SED")):
+                if roles != valid:
+                    self.write_config(*roles)
+                    with self.subTest(profile=profile, roles=roles), self.assertRaisesRegex(ValueError, "Thread"):
+                        self.check_sources()
+
+    def test_stale_config(self):
+        """! @brief 역할이 일치해도 다른 빌드의 설정 파일이나 지문은 거부합니다."""
+        self.config.write_bytes(self.config.read_bytes() + b"\n")
+        with self.assertRaisesRegex(ValueError, "설정 파일"):
+            self.check_sources()
+        self.write_config("MTD", "MTD_SED")
+        self.data["resource_audit"]["inputs"]["config"]["path"] = str(self.source)
+        with self.assertRaisesRegex(ValueError, "설정 파일"):
+            self.check_sources()
+
     def test_matter_enabled(self):
         """! @brief 일반 프로필에서 Matter를 켠 최종 구성을 거부합니다."""
         self.config.write_bytes(b"CONFIG_CHIP=y\n")
+        self.data["resource_audit"]["inputs"]["config"]["sha256"] = regression.file_sha256(self.config)
         with self.assertRaisesRegex(ValueError, "Matter"):
             self.check_sources()
 
