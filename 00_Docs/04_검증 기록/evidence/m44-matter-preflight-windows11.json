@@ -68,5 +68,90 @@
       "same_build_digests": 5
     },
     "hardware": "NOT_RUN"
+  },
+  "candidate_recheck": {
+    "date": "2026-12-15",
+    "rc4_source_ledger": "m45-matter-regression-windows11.json",
+    "rc4": {
+      "result": "OFFLINE_MATCH_ONLY",
+      "images": {
+        "archive_sha256": "f3c942a90ec1e7d05f5a2680d6b6d628207f9a56bab7893eee8872586d530ade",
+        "signed_hex_sha256": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+        "signed_bin_sha256": "6b758ab53abbd9e2ddd03ec1b06b9d2971fe2f6cc86b5a3161970bf56ab90649",
+        "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+        "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c"
+      },
+      "checked_observations": [],
+      "hardware": "NOT_RUN",
+      "write_authorized": false
+    },
+    "rc3_reproduced": true,
+    "mismatched_candidate_denied": [
+      "rc3_with_rc4",
+      "rc4_with_rc3"
+    ],
+    "host_tests_passed": 10,
+    "host_tests_total": 10,
+    "inputs": "synthetic observations and actual installed build checks",
+    "same_simulation_results_for": [
+      "rc3",
+      "rc4"
+    ],
+    "dk_a": {
+      "signed_bin_sha256": "6b758ab53abbd9e2ddd03ec1b06b9d2971fe2f6cc86b5a3161970bf56ab90649",
+      "actual_hex_span": [
+        53248,
+        652664
+      ],
+      "simulated_app_erase_span": [
+        "rram",
+        53248,
+        655360
+      ],
+      "simulated_protected_sha256": {
+        "factory": {
+          "before": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd",
+          "after": "6ca0593fad19e52527016dc168c00b3757c8a062b6195ea52554ae5bcbe20acd"
+        },
+        "matter_zms": {
+          "before": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2",
+          "after": "f144a91e0b597ceae045352d38c177b9c2ff7d669b6f4187d6f5f438446f88e2"
+        },
+        "littlefs": {
+          "before": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91",
+          "after": "eacc6526a7fe96a063fc2392822f99057d6ff6e6f488e6bc9b0857d99eeb2d91"
+        },
+        "arduino_settings": {
+          "before": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08",
+          "after": "5c9eca60a3ba9c6b7da1e421cda6b7040095ee56f6b8dda7eff1281988948d08"
+        }
+      },
+      "rejected_simulations": [
+        "unknown_layout",
+        "standard_to_matter",
+        "unknown_pending",
+        "pending",
+        "unverified_migration",
+        "factory_with_app",
+        "default_domains"
+      ],
+      "generated_factory_matches_post_migration_requirement": false,
+      "layout": "unknown",
+      "pending_update": "unknown",
+      "huk": "unknown",
+      "device_dac_signature": "unknown"
+    },
+    "dk_b": {
+      "source": "m42-matter-security-windows11.json",
+      "rcp_hex_sha256": "b1b60c34a9082f779e21676dfde3a797dc8c346f4fd2d9c9f5aca043ef754926",
+      "first": 0,
+      "settings_overlap": [
+        1523712,
+        1560576
+      ],
+      "current_application": "unknown"
+    },
+    "write_authorized": false,
+    "hardware": "NOT_RUN"
   }
 }

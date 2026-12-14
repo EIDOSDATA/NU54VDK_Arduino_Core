@@ -11,6 +11,7 @@ from pathlib import Path
 import sys
 
 LEDGER = Path(__file__).resolve().parents[2] / "00_Docs/04_검증 기록/evidence/m43-matter-examples-windows11.json"
+LEDGERS = {"rc3": LEDGER, "rc4": LEDGER.with_name("m45-matter-regression-windows11.json")}
 
 
 class Invalid(ValueError):
@@ -56,9 +57,10 @@ def load(path: Path, *, measurements: bool = False) -> dict:
     return result
 
 
-def light_identity(ledger: dict, check: dict) -> dict:
+def light_identity(ledger: dict, check: dict, candidate_name: str = "rc3") -> dict:
     """! @brief 같은 설치 후보의 한 행에서 서명 HEX와 BIN, 부트로더, 공장 데이터 지문을 검증합니다."""
-    candidate = ledger["rc3"]
+    require(candidate_name in LEDGERS, "지원 대상 후보")
+    candidate = ledger[candidate_name]
     rows = [item for item in candidate["successful_builds"]
             if item["model"] == "light_bulb" or item["sketch"] == "MatterLightBulb.ino"]
     require(len(rows) == 1 and rows[0]["model"] == "light_bulb" and rows[0]["sketch"] == "MatterLightBulb.ino",
@@ -166,11 +168,12 @@ def validate(data: dict, identity: dict) -> None:
 def main() -> int:
     """! @brief 외부 파일의 내용이나 예외에 포함된 원문을 내보내지 않습니다."""
     parser = Parser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--candidate", choices=tuple(LEDGERS), default="rc3", help="설치본을 만든 로컬 후보입니다.")
     parser.add_argument("--build-check", required=True, type=Path)
     parser.add_argument("--observations", type=Path)
     args = parser.parse_args()
     try:
-        images = light_identity(load(LEDGER), load(args.build_check))
+        images = light_identity(load(LEDGERS[args.candidate]), load(args.build_check), args.candidate)
         checked = []
         if args.observations:
             data = load(args.observations, measurements=True)

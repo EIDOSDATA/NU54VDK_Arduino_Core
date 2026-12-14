@@ -80,6 +80,25 @@ class MatterObservationsTests(unittest.TestCase):
             with self.subTest(field=field), mock.patch.dict(target, {field: value}), self.assertRaises(m44.Invalid):
                 m44.light_identity(self.ledger, self.check)
 
+    def test_candidate_isolation(self):
+        """! @brief 앱이 같아도 서로 다른 설치 후보의 ZIP과 캐시를 섞어 쓰지 않습니다."""
+        ledger = m44.load(m44.LEDGERS["rc4"])
+        candidate = ledger["rc4"]
+        row = next(r for r in candidate["successful_builds"] if r["model"] == "light_bulb")
+        with self.assertRaises(m44.Invalid):
+            m44.light_identity(ledger, self.check, "rc4")
+        self.check["installation"].update(version=candidate["version"], source_revision=candidate["commit"],
+                                          archive_sha256=candidate["sha256"][candidate["archive"]])
+        self.check["artifacts"] = {k: {"sha256": v} for k, v in row["artifact_sha256"].items()}
+        self.check["artifacts"]["bin"]["bytes"] = row["memory_bytes"]["signed_bytes"]
+        with self.assertRaises(m44.Invalid):
+            m44.light_identity(ledger, self.check, "rc4")
+        self.check["cache_key"] = row["cache_key"]
+        identity = m44.light_identity(ledger, self.check, "rc4")
+        self.assertNotEqual(identity["archive_sha256"], self.identity["archive_sha256"])
+        with self.assertRaises(m44.Invalid):
+            m44.validate(simulated(self.identity), identity)
+
     def test_unique_model(self):
         """! @brief 조명 후보가 둘이면 임의로 하나를 선택하지 않습니다."""
         rows = self.ledger["rc3"]["successful_builds"]
