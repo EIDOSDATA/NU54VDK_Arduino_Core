@@ -1,0 +1,175 @@
+{
+  "schema_version": 1,
+  "milestone": "M44-W01",
+  "date_kst": "2026-12-15",
+  "branch": "Dev-0.10.0",
+  "base_revision": "40fe48d37b4f829e668d5f9a8302aee6aa5e2398",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "host": "Windows 11 Pro x64",
+  "sdk_revisions": {
+    "matter": "1206d45da3271670e676f2371670a30154d4429e",
+    "openthread": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+  },
+  "sdk_local_changes": true,
+  "clean_ci_rebuild": "NOT_RUN",
+  "verified_sdk_source_sha256_lf": {
+    "matter/src/platform/nrfconnect/CHIPDevicePlatformConfig.h": "bc9020c27d1b666111a6e20cee1569fe0169f70b5b023ea666ca40632d4e4292",
+    "matter/src/platform/nrfconnect/FactoryDataProvider.cpp": "be4fb44ec1f6b42d3304f3ae7e88d2d6c1fe5bbf720e873601fd4e49bb904388",
+    "matter/src/app/server/CommissioningWindowManager.h": "3fcf3b533d80033c41ab3671dd3a05919d6441f53bbdc5a6d3f881fbe2df8719",
+    "matter/src/controller/python/matter/ChipDeviceCtrl.py": "dd2a1eb311adcb8114d67a3ebb7d38b72929ab233a5ecdc8a60ece918710f473",
+    "openthread/src/posix/platform/hdlc_interface.cpp": "a5c0be43f3a4fd678379cc278308d775dcd66f3d6ab67e32be8b926423d1fc8a",
+    "zephyr/modules/openthread/openthread.c": "e0f3229a69e7efac7c7fe7465294a3758d784fc909a2eca96eb10fd059a04bde",
+    "nrf/doc/nrf/protocols/thread/tools.rst": "8003a87de7e129fc6bdcb57a34cd922652a68678a7f7accc0e4e70bbe9f74978"
+  },
+  "development_inputs": {
+    "result": "OFFLINE_MATCH_ONLY",
+    "candidate": "rc4",
+    "model": "light_bulb",
+    "source_ledger": "m44-dk-readiness-windows11.json",
+    "paa_der_sha256": "369eef40616645e5bd3e1bc9db70815d6cf93e9a611973ac20c9cd14c8d60c37",
+    "verified": [
+      "factory_hex_bin",
+      "dac_pai_paa",
+      "development_challenge",
+      "certificate_validity",
+      "spake2p_verifier",
+      "manual_code",
+      "qr_text_ble",
+      "embedded_cd_signature_and_product"
+    ],
+    "device_attestation": "NOT_RUN",
+    "pairing": "NOT_RUN",
+    "programming": "BLOCKED"
+  },
+  "negative_inputs": {
+    "rejected": [
+      "changed_spake2_salt",
+      "changed_spake2_verifier",
+      "invalid_spake2_it",
+      "invalid_discriminator",
+      "invalid_vendor_id",
+      "invalid_product_id",
+      "invalid_passcode",
+      "invalid_version",
+      "changed_manual",
+      "changed_qr",
+      "missing_cd",
+      "duplicate_cd",
+      "wrong_cd_signer",
+      "invalid_cd_signature",
+      "outside_cd_products",
+      "outside_cd_vendor"
+    ],
+    "original_rechecked": true
+  },
+  "rc4_boot_review": {
+    "openthread_sys_init": true,
+    "psa_crypto_sys_init": true,
+    "factory_data_merge_enabled": true,
+    "default_window_seconds": 3600,
+    "w01_limit_seconds": 180,
+    "first_boot_approved": false
+  },
+  "historical_uart20_vcom1_match_m40": true,
+  "windows": {
+    "missing_on_path": [
+      "chip-tool",
+      "otbr-agent",
+      "ot-ctl",
+      "chip-ota-provider-app",
+      "docker"
+    ],
+    "wsl2": {
+      "Ubuntu-24.04": "ERROR_PATH_NOT_FOUND mounting virtual disk",
+      "Ubuntu-26.04": "registered disk path absent, not started"
+    },
+    "wsl_repair": false,
+    "usb_forwarded": false
+  },
+  "otbr": {
+    "tag": "nrfconnect/otbr:fbde28a",
+    "digest": "sha256:f2c8d5fb4e30af5240fd0db0a2b371c94dc72a9488cc72f81a767beae5931f2a",
+    "platforms": {
+      "amd64": {
+        "manifest": "sha256:2090ac72522dca734cac2ea5c00674af3ee4867158acd6be515fbb9fff4bfdd9",
+        "config": "sha256:62c4237aa6f4d1c54d05e965fe1b586aad11bf0eb34ddc6328aaf497c6663475",
+        "bytes": 850049451,
+        "verified_layer_sha256": "sha256:a84d5e65bca448da054c5a5daa2586402ad330afd1b14438813b16a2b48d49ea",
+        "verified_layer_bytes": 73860967,
+        "layer_elf": {
+          "usr/sbin/ot-ctl": {
+            "sha256": "0d5ab2b06e1a94c7ce9a081ed7606e412ccdddff2fd73d1e6c4c5674acd2c9fa",
+            "machine": "EM_X86_64",
+            "bytes": 18592
+          },
+          "usr/sbin/otbr-agent": {
+            "sha256": "d0a16de8fdb63ec3de632e3888dd10cd6673ee715328d2a4746a0f8d5ecd4ed8",
+            "machine": "EM_X86_64",
+            "bytes": 9596856,
+            "uart-flow-control": true,
+            "uart-baudrate": true,
+            "spinel+hdlc+uart": true,
+            "uart_flow_control_default": false
+          }
+        }
+      },
+      "arm64": {
+        "manifest": "sha256:128958671cc7c1f85833c4d17d505728c29b62f8ad4a511edf4059e75ca5fdc5",
+        "config": "sha256:e4ca32351f1623bdd9c562b38751cf1a06e269c41902bca892e72c813f0a814c",
+        "bytes": 827769843,
+        "verified_layer_sha256": "sha256:840d56c777dd4aeb52f2c812066c43c02efd02e9a215d7d6c316e0dd4af2927b",
+        "verified_layer_bytes": 73375434,
+        "layer_elf": {
+          "usr/sbin/ot-ctl": {
+            "sha256": "89622e7737ed23ea625f31f6ee4dde6681a509342dcce4727bc6978738d5117d",
+            "machine": "EM_AARCH64",
+            "bytes": 23592
+          },
+          "usr/sbin/otbr-agent": {
+            "sha256": "e0a966ae2b2021b457b65a39c943da2980fc44572cd384a05e41d54010139bd7",
+            "machine": "EM_AARCH64",
+            "bytes": 9732144,
+            "uart-flow-control": true,
+            "uart-baudrate": true,
+            "spinel+hdlc+uart": true,
+            "uart_flow_control_default": false
+          }
+        }
+      }
+    },
+    "checked": "registry manifests, config and setup layer only",
+    "runtime": "NOT_RUN",
+    "image_started": false,
+    "hardware_flow_control_required": true,
+    "baud": 1000000
+  },
+  "host_tests": {
+    "focused": {
+      "passed": 47,
+      "skipped": 0,
+      "log_sha256": "97acecab63528fc13eb11f76d6dace76be9bfd334570b1a55beb4e96549f80bb"
+    },
+    "full": {
+      "passed": 357,
+      "skipped": 0,
+      "log_sha256": "e1d2ea76beb34deca96ef31c5da104dfa05f288b3e4c858ea594f6e22ba30d06"
+    }
+  },
+  "modules": "m45-matter-regression-windows11.json host_tests.final.modules + test_m44_rcp_check + test_m44_onboarding",
+  "ubuntu_pc": "NOT_RUN",
+  "device_access": false,
+  "firmware_write": false,
+  "reset": false,
+  "key_provisioning": false,
+  "actual_ble_thread": "NOT_RUN",
+  "ota_and_confirmation": "BLOCKED",
+  "source_sha256_lf": {
+    "tools/ci/m44_onboarding_check.py": "25f0c94006e28a22bbc94967f4fc915a3e378cdcbd5e2b15c8d951f8268b29d3",
+    "tools/ci/m44_ubuntu_check.py": "889334fe5f580a58c8905ce9239c12548c3c1586797ad470540c5a5147e2902d",
+    "tests/host/test_m44_onboarding.py": "72e8304fc705d65bd4cd9cbe7a0cd4cea01671f96c0b6e55fba5e395868889be"
+  }
+}

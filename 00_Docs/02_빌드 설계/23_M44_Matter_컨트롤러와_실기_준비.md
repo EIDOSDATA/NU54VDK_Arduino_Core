@@ -2,6 +2,8 @@
 
 [실행 계획](../TODO_v0.10.0.md) · [기기 키와 장비](19_M42_Matter_보안과_시험_장비.md) · [Arduino 예제와 설치](22_M43_Matter_예제와_설치.md)
 
+**2026-12-15 후속** · [후보 4의 등록 자료와 Ubuntu 환경 점검](25_M44_W01_등록_사전점검.md). WSL Ubuntu 등록 경로의 가상 디스크가 없다. 보유한 Ubuntu PC의 상태를 DK 연결 없이 점검한다. 아래의 12월 13일 내용은 최초 조사 기록이다.
+
 ## 2026-12-13 Windows에서 확인한 범위
 
 Windows 11의 개발 환경은 NCS 3.4.2와 도구 모음 `5f5ef0cea0`을 사용한다. PowerShell의 `Get-Command`로 확인한 PATH에 `chip-tool`, `otbr-agent`, `ot-ctl`, `chip-ota-provider-app`과 `docker`가 없다. `usbipd`와 `wsl`은 있다. `wsl --list --verbose`에서 Ubuntu 24.04와 26.04는 WSL 2이며 정지 상태였다. 설치·서비스 시작·USB 전달·무선 검색은 수행하지 않았다. PATH 밖의 도구 존재 여부는 미확인이다.
