@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "milestone": "M44-W01..W05 host feasibility only",
+  "date_kst": "2026-12-15",
+  "branch": "Dev-0.10.0",
+  "base_revision": "be36a51f786fa36524249f2ba77bf44c72751192",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "windows": {
+    "build": "26300.10251",
+    "wsl": "3.0.5.0",
+    "usbipd": "5.3.0",
+    "default_distro_changed": false,
+    "wslconfig_changed": false,
+    "windows_driver_replaced": false,
+    "initial_ubuntu_24_04": "ERROR_PATH_NOT_FOUND",
+    "initial_ubuntu_26_04": "path check only"
+  },
+  "linux": {
+    "distro": "NU54-M44-2404",
+    "version": "Ubuntu 24.04.5 LTS amd64",
+    "wsl_version": 2,
+    "image_sha256": "bb415d824822c4b878125729af451a5d18fb13d1cf5cbed9a7393ad64ac6039e",
+    "network": "NAT",
+    "host_ipv6_forwarding_before": 0,
+    "host_ipv6_forwarding_after": 0,
+    "tun_ipv6_udp_5540": true,
+    "mdns_ipv6_veth_query_reply": true,
+    "ip6tables_filter_read": true,
+    "private_namespace_only": true,
+    "physical_thread_route": "NOT_RUN",
+    "cdc_acm": "module available, no DK attach",
+    "post_idle_retest": [
+      "network",
+      "spinel",
+      "matter"
+    ],
+    "direct_root_guard_added_after_retest": true
+  },
+  "bluetooth": {
+    "device": "MediaTek MT7922 0e8d:223c",
+    "bluez": "5.72",
+    "kernel": "6.18.58.1-microsoft-standard-WSL2",
+    "stock_config_sha256": "350bb895c0af6c4dbb90a596385baaa4cfb58dcc0c36c9be166edc9517bac760",
+    "source": "a989171929bed4ea681be8d77333845ce1c1732a",
+    "test_config_sha256": "7f473ecd8fe16cbed7de5e44cf552fa0a4fbdeb429c7a586dcdd63129613cae7",
+    "gcc": "13.3.0",
+    "binutils": "2.42",
+    "requested_change": "CONFIG_BT_HCIBTUSB_MTK=y, selects CONFIG_BT_MTK=m",
+    "firmware_deb": "linux-firmware-mediatek 20240318.git3b128b60-0ubuntu3.1",
+    "firmware_deb_sha256": "473ea1b5d5ad4c276d618d90f24210cce85a9daf8e626fb5bcd130c990f6e257",
+    "runtime_blob_sha256": "a00378589fcd3e0980fb994726a7f8724dbb7174ac4f9e927ca099819a66f1f9",
+    "stock_attempt": {
+      "usb": true,
+      "hci_present": true,
+      "inventory": "root rejected",
+      "kernel": "Opcode 0x0c03 failed: -110",
+      "restored": true
+    },
+    "module_sha256": {
+      "btusb.ko": "8cfc0f2ddd0fa14d6b2fd8aa7f202bfc57306c2313d5b814542049246613a592",
+      "btmtk.ko": "8c39e23a7f2c1d366b5c7d3e980dc1eb317402da9d55cbab35b90daa4d671645"
+    },
+    "matched_symbol_crc_subset": {
+      "btusb": 122,
+      "btmtk": 61,
+      "mismatches": 0
+    },
+    "build_id_stock_before_and_after": "a8a408ea7b622b13dfc912b04ffc7548829f08be",
+    "build_id_btusb_temporary": "2f3405fc69adda2805a5d9958f5018603ed04b05",
+    "build_warning": "drivers/net/hyperv/netvsc.c netvsc_wq unused; no replacement of netvsc",
+    "temporary_attempt": {
+      "only_new_distro_running": true,
+      "setup_us": 165360,
+      "hci": 1,
+      "ble": "POWERED_CENTRAL",
+      "roles": [
+        "central",
+        "peripheral"
+      ],
+      "le_enabled": true,
+      "discovering": false,
+      "kernel_warning": "HCI Enhanced Setup Synchronous Connection command is advertised, but not supported",
+      "scan_and_pair": "NOT_RUN",
+      "gatt": "NOT_RUN"
+    },
+    "restore": {
+      "detach": true,
+      "unshared": true,
+      "forced": false,
+      "usbipd_cleanup_exit": 0,
+      "pnp": "OK / CM_PROB_NONE",
+      "bthserv": "Running",
+      "btmtk_unloaded": true,
+      "stock_btusb_build_id_matched": true,
+      "firmware_path_empty": true,
+      "tmpfs_files_removed": true,
+      "kernel_tainted": 0,
+      "modules_installed": false
+    }
+  },
+  "otbr": {
+    "image": "nrfconnect/otbr:fbde28a",
+    "manifest_amd64": "sha256:2090ac72522dca734cac2ea5c00674af3ee4867158acd6be515fbb9fff4bfdd9",
+    "prior_agent_and_cli": "m44-onboarding-windows11.json",
+    "container_started": false,
+    "libraries": {
+      "libdns_sd.so": {
+        "sha256": "2e6323c1036245ba705f998a748cb497d131fbc4c5522ae09ec1fee887089a2a",
+        "layer": "sha256:f6ee9a72f28622d632e1adf2d9272ec2440c05b0d47a32645e74ae8b82ebe747",
+        "source": "usr/lib/libdns_sd.so.1"
+      },
+      "libprotobuf-lite.so.10": {
+        "sha256": "f53eed83566256c412b6eb98c6f6abe7d6e80dc7eefc6008da018eb4a128bc1b",
+        "layer": "sha256:f6ee9a72f28622d632e1adf2d9272ec2440c05b0d47a32645e74ae8b82ebe747",
+        "source": "usr/lib/x86_64-linux-gnu/libprotobuf-lite.so.10.0.0"
+      },
+      "libreadline.so.7": {
+        "sha256": "f4eee5647a0a9c876fad70e3f59cd3331ea824561417d9caa270a710901c7aae",
+        "layer": "sha256:ca8522d264305b1aa42ceb0a63d1d69418a899913189c618be495a52067f974d",
+        "source": "lib/x86_64-linux-gnu/libreadline.so.7.0"
+      },
+      "libtinfo.so.5": {
+        "sha256": "12cffc7274190ca1693a52ccd8303e719407e707c8557ddfb7eef81f208efaab",
+        "layer": "sha256:7c457f213c7634afb95a0fb2410a74b7b5bc0ba527033362c240c7a11bef4331",
+        "source": "lib/x86_64-linux-gnu/libtinfo.so.5.9"
+      }
+    },
+    "mdnsd": {
+      "layer": "sha256:f6ee9a72f28622d632e1adf2d9272ec2440c05b0d47a32645e74ae8b82ebe747",
+      "sha256": "d14d8cf6903f65bb5732d1a46e5c43260b852792633926dc813b6ce10d9daa3c",
+      "file": "usr/sbin/mdnsd"
+    },
+    "rcp_source": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+    "rcp_sha256": "8cdc9c6ef08dbdedc9adaf880885eb298998351fafa694d85ff77be6bdef3440",
+    "attempts": [
+      "missing shared libraries on Ubuntu 24.04",
+      "private system bus socket failed, ot-ctl timeout",
+      "session bus restored Spinel, mDNS socket conflict, ipset missing",
+      "private D-Bus, mdnsd and ipsets, forkpty leader",
+      "UART PTY disabled -> leader -> disabled"
+    ],
+    "virtual_uart": {
+      "baud": 1000000,
+      "crtscts": true,
+      "rcp_version": "0fe68ff SIMULATION",
+      "physical_flow_control": "NOT_RUN",
+      "ipv6_routes_observed": [
+        2,
+        3
+      ],
+      "last_ipv6_routes": 3
+    },
+    "mdnsd_privilege_note": "Private user namespace maps root to m44 only. No nobody mapping. No production daemon."
+  },
+  "matter": {
+    "sdk_revision": "1206d45da3271670e676f2371670a30154d4429e",
+    "submodules_clean_linux": 13,
+    "gn": "97b68a0bb62b7528bc3491c7949d6804223c2b82",
+    "ninja": "1ab0e2f29818ecfc2b2ded65c463e236bf214972",
+    "zap": "v2025.10.23-nightly.2",
+    "build_attempts": [
+      "local clone ownership rejected",
+      "clean pinned remote clone and Linux submodules",
+      "concurrent CIPD TLS timeout twice",
+      "sequential pinned tools and isolated requirements.build.txt environment"
+    ],
+    "ota_serving": false,
+    "artifact_sha256": {
+      "chip-tool": "dfab0f91bb1ce8e8885d12125cc529347987a3b6c399708ad9aba42b34b66ae5",
+      "matter_core-1.0.0-cp37-abi3-linux_x86_64.whl": "4fb3bcd2c6bcb3fd71f35fa096b0089573b27958c83cd5481603cc2daaabe95b",
+      "matter_clusters-1.0.0-py3-none-any.whl": "afab851461304542887f671fc7f125453fc1ca4411e66fbf8c2d73e83ba85b7d",
+      "chip-lighting-app": "a6d8bf60e27ce05991ece82a02fe73a76e33c3a286ec35c1151aaafcb1580229",
+      "chip-ota-provider-app": "896bab9d3cab9772747cd82d63c46c3a57fa46e0474b89127cdd87edf2545def"
+    },
+    "gn_args": {
+      "chip-tool": "is_debug=false symbol_level=0 chip_enable_ble=true chip_detail_logging=false matter_log_json_payload_hex=false matter_log_json_payload_decode_full=false",
+      "python": "is_debug=false symbol_level=0 chip_enable_ble=true chip_config_network_layer_ble=true chip_detail_logging=false matter_log_json_payload_hex=false matter_log_json_payload_decode_full=false chip_project_config_include_dirs=[\"//config/python\"] chip_crypto=\"boringssl\"",
+      "light": "is_debug=false symbol_level=0 chip_enable_ble=false chip_enable_wifi=false chip_detail_logging=false chip_config_network_layer_ble=false",
+      "ota-provider": "is_debug=false symbol_level=0 chip_enable_ble=false chip_detail_logging=false chip_config_network_layer_ble=false"
+    },
+    "first_failures": {
+      "python": "pw_build and setuptools import failure",
+      "lighting_and_ota": "AppMain.cpp:690 BLEMgrImpl not present while CONFIG_NETWORK_LAYER_BLE=1"
+    },
+    "retry": {
+      "python": "PW_PROJECT_ROOT, PYTHONPATH with pw_build/py, setuptools 76.0.0, wheel 0.45.1; both wheels built, pip check and init OK",
+      "lighting_and_ota": "chip_config_network_layer_ble=false with chip_enable_ble=false; both built"
+    },
+    "ble_thread_control": "CLI help, Python callable, no device connection",
+    "ota_provider": "isolated --help exit 0 only",
+    "simulation": {
+      "result": "SIMULATION_ONLY",
+      "network": "isolated Linux IP, separate from virtual RCP",
+      "paa_der_sha256": "369eef40616645e5bd3e1bc9db70815d6cf93e9a611973ac20c9cd14c8d60c37",
+      "ip_fabrics": 2,
+      "separate_processes_and_stores": true,
+      "initial_off": true,
+      "on_off_readback": 20,
+      "reports_after_commands": 20,
+      "brightness": [
+        1,
+        127,
+        254
+      ],
+      "restricted_command": "UnsupportedAccess",
+      "fabric_counts": [
+        2,
+        1
+      ],
+      "admin_a_reopen": true,
+      "removed_admin_reconnect": "NOT_RUN",
+      "process_restarts": 1,
+      "restart_readback": 2,
+      "restart_new_subscription_reports": 2,
+      "physical_button": "NOT_RUN"
+    }
+  },
+  "physical_tests": {
+    "M44-W01": "NOT_RUN",
+    "M44-W02": "NOT_RUN",
+    "M44-W03": "NOT_RUN",
+    "M44-W04": "NOT_RUN",
+    "M44-W05": "NOT_RUN"
+  },
+  "dk_actions": {
+    "usb_forwarded": false,
+    "serial_opened": false,
+    "reset": false,
+    "erase": false,
+    "flash": false,
+    "keys_changed": false,
+    "ota_received": false,
+    "auto_confirm": false
+  },
+  "release_changes": false,
+  "windows_host_tests": {
+    "suite": "m45-matter-regression-windows11.json host_tests.final.modules plus test_m44_rcp_check and test_m44_onboarding",
+    "passed": 357,
+    "total": 357,
+    "seconds": 35.26,
+    "log_sha256": "700a58c4b130438c4cc4ef764df7f7736bfcf63f37bbc805b28ef5cf05f327c6"
+  },
+  "wsl_negative_cases": [
+    "unknown mode",
+    "direct isolation stage",
+    "direct administrator stage",
+    "direct unprivileged network probe",
+    "direct root without UID mapping"
+  ],
+  "source_sha256_lf": {
+    "tools/ci/m44_ubuntu_check.py": "889334fe5f580a58c8905ce9239c12548c3c1586797ad470540c5a5147e2902d",
+    "tests/hil/nu54dk/m44/wsl_lab.py": "b46f2a80d7459c2199f8f009a302519942a062431e1a338a08949cf8b6d0ba47",
+    "tests/hil/nu54dk/m44/wsl_network.py": "5ea258a2864caf477a938d783e48bfad8e6518d3b9b187401a4fd8e1d62b1316"
+  }
+}
