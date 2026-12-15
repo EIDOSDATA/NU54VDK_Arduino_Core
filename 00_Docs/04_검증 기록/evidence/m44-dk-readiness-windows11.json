@@ -1,0 +1,323 @@
+{
+  "schema_version": 1,
+  "milestone": "M44-W01",
+  "date_kst": "2026-12-15",
+  "branch": "Dev-0.10.0",
+  "base_revision": "baa735408a5061e5146a2ff6c7fc9f8b172253d4",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "host": "Windows 11 Pro x64",
+  "ncs": "3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "sdk_clean_reproduction": "NOT_RUN",
+  "usb": {
+    "checked_utc": "2026-12-15T03:15:12.379543+00:00",
+    "method": "nrfutil device list",
+    "boards": {
+      "A": {
+        "model": "PCA10156",
+        "usb_probe_match_m40": true,
+        "vcom": {
+          "0": "COM21",
+          "1": "COM22"
+        },
+        "m40_prefix_restore_bytes": 720896,
+        "m40_scratch_restored": true,
+        "m41_standard_blink_verified_bytes": 81868
+      },
+      "B": {
+        "model": "PCA10156",
+        "usb_probe_match_m40": true,
+        "vcom": {
+          "0": "COM20",
+          "1": "COM19"
+        },
+        "m40_prefix_restore_bytes": 720896,
+        "m40_scratch_restored": true,
+        "m37_existing_bond_gatt": "HISTORICAL_PASS"
+      }
+    }
+  },
+  "sdk": {
+    "nrf": {
+      "revision": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+      "local_changes": true
+    },
+    "zephyr": {
+      "revision": "9133dab6b066f9d43a04aa6f645473f499d97522",
+      "local_changes": true
+    },
+    "modules/lib/openthread": {
+      "revision": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+      "local_changes": true
+    }
+  },
+  "device_state": {
+    "port_open": false,
+    "swd_session": false,
+    "reset": false,
+    "flash": false,
+    "key_read_or_write": false,
+    "recovery": false,
+    "target_layout": "unknown",
+    "pending_update": "unknown",
+    "current_key_state": "unknown",
+    "hardware_preservation": "NOT_RUN",
+    "write_authorization": "BLOCKED",
+    "commissioning_and_thread": "NOT_RUN",
+    "ota_and_confirmation": "BLOCKED"
+  },
+  "dk_a": {
+    "candidate": "rc4",
+    "light_identity": {
+      "archive_sha256": "f3c942a90ec1e7d05f5a2680d6b6d628207f9a56bab7893eee8872586d530ade",
+      "signed_hex_sha256": "9b9156bb9626b6ae759bb7ee6e305857c32d743e2f63c6324b7be5baf8fbfb15",
+      "signed_bin_sha256": "6b758ab53abbd9e2ddd03ec1b06b9d2971fe2f6cc86b5a3161970bf56ab90649",
+      "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+      "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c"
+    },
+    "configuration": {
+      "app": {
+        "sha256": "f2ffa9db130a981afce4e9ed2a27cf3ab9cd279cedbf29a8706a22f4002f378a",
+        "PSA_CRYPTO_SYS_INIT": true,
+        "CRACEN_LIB_KMU": true,
+        "CRACEN_PROVISION_PROT_RAM_INV_SLOTS_ON_INIT": true,
+        "HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT": false
+      },
+      "mcuboot": {
+        "sha256": "406fe8600df1f1c2472937fdbbceabc1bf22e0ead82e89dbc06447a8f760ffad",
+        "PSA_CRYPTO_SYS_INIT": true,
+        "CRACEN_LIB_KMU": true,
+        "CRACEN_PROVISION_PROT_RAM_INV_SLOTS_ON_INIT": true,
+        "HW_UNIQUE_KEY_WRITE_ON_CRYPTO_INIT": false
+      }
+    },
+    "first_install": "BLOCKED",
+    "existing_huk_check": "REQUIRED",
+    "development_dac_challenge": "REQUIRED_ON_DEVICE",
+    "ble_bond_reuse_required": false,
+    "protected_ram_invalidation_slots": {
+      "slots": [
+        248,
+        249
+      ],
+      "automatic_initialization_possible": true,
+      "device_observed": false
+    }
+  },
+  "dk_b_baseline": {
+    "source": "m42-matter-security-windows11.json",
+    "verified_files": 6,
+    "settings_overlap": [
+      1523712,
+      1560576
+    ],
+    "flash_bytes": 111604,
+    "ram_bytes": 26024,
+    "linked_kmu_provision": true,
+    "new_elf_check": "REJECTED"
+  },
+  "dk_b_rcp": {
+    "build_attempts": [
+      {
+        "code": 1,
+        "seconds": 294.3,
+        "completed_utc": "2026-12-15T03:05:52.386225+00:00",
+        "n": 1,
+        "log_sha256": "23f12b1916b8c8e2d891e627272f492caf8f3650fa5a41d7cf06721d646f1bde",
+        "change": "NVS-selected-after-FLASH-disabled",
+        "error": "nvs.c: settings/settings_nvs.h: No such file or directory"
+      },
+      {
+        "code": 1,
+        "seconds": 131.4,
+        "completed_utc": "2026-12-15T03:08:59.414271+00:00",
+        "n": 2,
+        "log_sha256": "8588939021de7a6bac9f98f0e9ee4d17b962d93ab4b1ae83e500c959a9f1df3d",
+        "change": "NVS-hidden-override-ignored",
+        "error": "nvs.c: settings/settings_nvs.h: No such file or directory"
+      },
+      {
+        "code": 1,
+        "seconds": 122.9,
+        "completed_utc": "2026-12-15T03:11:11.948362+00:00",
+        "n": 3,
+        "log_sha256": "85aa5ed267fba34531a065ffe342bbfd3ba5d045f4f6bbf934c165c5219accae",
+        "change": "sysbuild-used-sample-Kconfig",
+        "error": "nvs.c: settings/settings_nvs.h: No such file or directory"
+      },
+      {
+        "code": 0,
+        "seconds": 191.3,
+        "completed_utc": "2026-12-15T03:14:24.139390+00:00",
+        "n": 4,
+        "log_sha256": "a04080f9fe8d8e853b90a36ce6147dec92ba2ac9c9ae1a07d1a4f9b68d0513c2",
+        "change": "standalone-Kconfig-UART_CONSOLE-warning",
+        "flash_bytes": 106120,
+        "ram_bytes": 25728,
+        "bin_sha256": "21fd68807bcc523d50a210c9fe6c22852d3770f1d2ed94201492737d77537f2d",
+        "hex_sha256": "26be047f2ca8eb5162516c424fd8cb583e1fb99dd285887539825a9cd0352c47"
+      },
+      {
+        "code": 0,
+        "seconds": 204.8,
+        "completed_utc": "2026-12-15T03:18:02.745543+00:00",
+        "n": 5,
+        "log_sha256": "4fb6152b6e4ff28d9e79e91d835f308f8d71d935dca329b45dfa9e25d06a68a3",
+        "change": "explicit-UART_CONSOLE-off",
+        "flash_bytes": 106120,
+        "ram_bytes": 25728,
+        "bin_sha256": "1bc0207341d5bcaba82163eecc815f320e2179bb055c78b2db627f8a3c7ce572",
+        "hex_sha256": "d55a0370281b5246a9f92df007c7929f86cb718f4a16d44cd2fe876af29665e2"
+      }
+    ],
+    "selected_attempt": 5,
+    "memory_delta_bytes": {
+      "flash": -5484,
+      "ram": -296
+    },
+    "sdk_warning": "Deprecated symbol NRF_PLATFORM_LUMOS is enabled",
+    "comparison_4_5": {
+      "same": [
+        ".config",
+        "zephyr.dts",
+        "zephyr.map"
+      ],
+      "binary_equal": false,
+      "different_offsets": [
+        103129,
+        103131,
+        103132
+      ],
+      "field": "otGetVersionString build time",
+      "binary_equal_excluding_time": true
+    },
+    "candidate": {
+      "segments": [
+        [
+          0,
+          1148
+        ],
+        [
+          1152,
+          93852
+        ],
+        [
+          93856,
+          103670
+        ],
+        [
+          103672,
+          105848
+        ],
+        [
+          105852,
+          106120
+        ]
+      ],
+      "page_envelope": [
+        0,
+        106496
+      ],
+      "simulated_preservation": {
+        "factory": true,
+        "matter_zms": true,
+        "littlefs": true,
+        "arduino_settings": true
+      },
+      "replaces_prior_application": true,
+      "programming": "BLOCKED",
+      "spinel": "NOT_RUN",
+      "result": "OFFLINE_MATCH_ONLY",
+      "target": "nrf54l15dk/nrf54l15/cpuapp",
+      "ncs": "3.4.2",
+      "toolchain": "5f5ef0cea0",
+      "uart": "uart20",
+      "bps": 1000000,
+      "hardware_flow_control": true,
+      "files": {
+        ".config": {
+          "bytes": 80853,
+          "sha256": "aec9e1263fa07d640d5ca4766e9ba66fb172febf10a38787def647975de6ecec"
+        },
+        "zephyr.dts": {
+          "bytes": 87722,
+          "sha256": "3cabda9c928987f71528d807217ba984e6f2ecd5d669b8033fb1afbf6a70e93a"
+        },
+        "zephyr.elf": {
+          "bytes": 3363216,
+          "sha256": "7a83dec2232d638102bcd2cda2e306c0a05cc1ed24feb1d579361724d65a98d2"
+        },
+        "zephyr.map": {
+          "bytes": 1273079,
+          "sha256": "2af474eccd3e9142899a6f2fa7fb86893eb0f565c440c2d44f039a007c07ae29"
+        },
+        "zephyr.hex": {
+          "bytes": 298570,
+          "sha256": "d55a0370281b5246a9f92df007c7929f86cb718f4a16d44cd2fe876af29665e2"
+        },
+        "zephyr.bin": {
+          "bytes": 106120,
+          "sha256": "1bc0207341d5bcaba82163eecc815f320e2179bb055c78b2db627f8a3c7ce572"
+        }
+      }
+    },
+    "artifact_rejection_recheck": {
+      "copied_attempt": 5,
+      "original_accepted": true,
+      "restored_input_matches": true,
+      "rejected": [
+        "CRACEN_PROVISION_PROT_RAM_INV_SLOTS_ON_INIT enabled",
+        "DTS missing hw-flow-control",
+        "BIN first byte changed",
+        "HEX extra byte at 0x161000",
+        "M42-W05 ELF substitution",
+        "wrong toolchain path"
+      ]
+    }
+  },
+  "host_checks": {
+    "focused": {
+      "tests": 36,
+      "skipped": 0,
+      "result": "PASS",
+      "log_sha256": "71ca837274a572bf7e930382d051cd0c1122ffdf55b48b58b95f487db83dbee9"
+    },
+    "full_modules": "m45-matter-regression-windows11.json host_tests.final.modules + test_m44_rcp_check",
+    "attempts": [
+      {
+        "python": "host",
+        "log_sha256": "f9e93c6bbf86a64a4e6dec37cc370bb27bfd99be5dd3bec3c87adbb22202d805",
+        "ran": 346,
+        "result": "FAIL",
+        "failures_including_subtests": 11,
+        "errors": 4,
+        "cause": "PyYAML missing in isolated host Python"
+      },
+      {
+        "python": "NCS 3.4.2",
+        "log_sha256": "3acaba130ecd89ac322a6da063db3b8047b1618d9ec5997c4592ee729af36796",
+        "ran": 346,
+        "result": "FAIL",
+        "failures_including_subtests": 2,
+        "errors": 1,
+        "cause": "SDK Python debugger subprocess missing _socket, worker lease PID missing"
+      },
+      {
+        "python": "host venv 3.12.10",
+        "log_sha256": "fc2514739bb01c65310da756f504683f427819bc7bf3d7cddd6bff1b8c330d09",
+        "ran": 346,
+        "result": "PASS",
+        "passed": 346,
+        "skipped": 0,
+        "pyyaml": "6.0.3"
+      }
+    ]
+  },
+  "source_sha256_lf": {
+    "tests/hil/nu54dk/m44/Kconfig": "38cc84b0f11da2545a351e39c1a5e715d68d68658392c1817f8c13d36d01979a",
+    "tests/hil/nu54dk/m44/rcp_ram.conf": "c5d9977619c1b8ead73e701c28b22888054f79a358e3abb5e7e8c038bfeb2106",
+    "tests/hil/nu54dk/m44/rcp_ram.overlay": "5cb8f89f17902516fbc5ff8d8ec36eb468d5a8bc684f1df0a4740c8742c66304",
+    "tools/ci/m44_rcp_check.py": "1c497493a2e51bdd62577359431e03b7a76cc388241ec75fd682ea6ef776be21",
+    "tests/host/test_m44_rcp_check.py": "04915fb42628386c5a2c06cde9c1f1cc5f832351c64995fde02f758a248335d2"
+  }
+}

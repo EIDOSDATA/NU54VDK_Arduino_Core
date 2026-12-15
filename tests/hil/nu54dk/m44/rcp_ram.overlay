@@ -1,0 +1,3 @@
+/** @brief 사용하지 않는 보조 슬롯과 설정 파티션을 RCP의 장치 트리에서 제외합니다. */
+/delete-node/ &slot1_partition;
+/delete-node/ &storage_partition;

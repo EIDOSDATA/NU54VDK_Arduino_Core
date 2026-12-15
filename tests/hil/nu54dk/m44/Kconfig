@@ -1,0 +1,5 @@
+## @brief FLASH를 끈 RCP에서 NCS 3.4.2의 OpenThread 기본값보다 먼저 NVS를 제외합니다.
+config NVS
+    default n if !FLASH
+
+source "$(ZEPHYR_NRF_MODULE_DIR)/samples/openthread/coprocessor/Kconfig"
