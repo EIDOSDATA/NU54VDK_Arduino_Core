@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""! @brief WSL2의 일반 사용자로 가상 Thread RCP 또는 Linux 조명 모델을 시험합니다.
-@details 시험용 바이너리를 준비한 디렉터리에서 실행합니다. spinel과 matter 모드 모두 외부망과 실제 직렬 장치를 쓰지 않습니다.
+"""! @brief WSL2의 일반 사용자로 가상 Thread 경로와 Linux 조명 모델을 별도로 시험합니다.
+@details 시험용 바이너리를 준비한 디렉터리에서 실행합니다. 모든 모드에서 외부망과 실제 직렬 장치를 쓰지 않습니다.
 """
 from __future__ import annotations
 
 import asyncio
 import hashlib
+import ipaddress
 import json
 import logging
 import os
@@ -49,7 +50,7 @@ def prepare(mode):
     for address, link in (("fe80::a/64", "eth0"), ("fd52::1/64", "eth0"), ("fd52::2/64", "peer0")):
         run("ip", "-6", "addr", "add", address, "dev", link, "nodad")
     run("ip", "addr", "add", "192.0.2.1/24", "dev", "eth0")
-    if mode == "spinel":
+    if mode in ("spinel", "thread", "routed"):
         Path("/proc/sys/net/ipv6/conf/all/forwarding").write_text("1\n", encoding="ascii")
     for path in ("/run/dbus", "/var/lib/thread", "/var/lib/dbus"):
         Path(path).mkdir()
@@ -65,8 +66,8 @@ def prepare(mode):
     return daemon
 
 
-def spinel():
-    """! @brief PTY에 설정된 전송 속도와 흐름 제어를 읽고 가상 망의 생성·종료를 확인합니다."""
+def spinel(mode):
+    """! @brief 가상 망의 생성·종료를 확인하고 필요하면 별도 자식을 가입시킵니다."""
     import termios
     import tty
 
@@ -79,22 +80,27 @@ def spinel():
     tty.setraw(slave)
     port = os.ttyname(slave)
     require(port.startswith("/dev/pts/"), "가상 직렬 포트")
-    rcp = start("./otbuild/examples/apps/ncp/ot-rcp", "1", channel=master)
+    rcp = subprocess.Popen([Path.cwd() / "otbuild/examples/apps/ncp/ot-rcp", "1"], cwd="/tmp",
+                           stdin=master, stdout=master, stderr=subprocess.DEVNULL)
     url = f"spinel+hdlc+uart://{port}?uart-baudrate=1000000&uart-flow-control"
     agent = start("./otbr/otbr-agent", "-s", "-I", "wpan0", "-B", "eth0", "--auto-attach=0", url)
     time.sleep(2)
 
-    def ctl(*args):
-        """! @brief 비공개 파이프에서 명령 완료를 확인합니다. 데이터셋은 읽지 않습니다."""
+    def query(*args):
+        """! @brief 임시 OTBR의 응답을 비공개 파이프로 받아 완료 여부를 검사합니다."""
         require(all(proc.poll() is None for proc in (rcp, agent, mdns)), "가상 RCP·OTBR·mDNS")
         lines = run("./otbr/ot-ctl", *args, capture=True).splitlines()
         require(lines and lines[-1].strip() == b"Done", "OTBR 제어")
-        return lines[0].strip()
+        return [line.strip() for line in lines[:-1] if line.strip()]
+
+    def ctl(*args):
+        """! @brief 값이 없는 설정 명령도 처리합니다."""
+        return next(iter(query(*args)), b"")
 
     require(ctl("state") == b"disabled", "초기 상태")
     require(ctl("rcp", "version").startswith(b"OPENTHREAD/0fe68ff; SIMULATION;"), "가상 RCP 버전")
-    mode = termios.tcgetattr(slave)
-    require(mode[4:6] == [termios.B1000000] * 2 and mode[2] & termios.CRTSCTS, "직렬 설정")
+    serial = termios.tcgetattr(slave)
+    require(serial[4:6] == [termios.B1000000] * 2 and serial[2] & termios.CRTSCTS, "직렬 설정")
     ctl("dataset", "init", "new")
     ctl("dataset", "commit", "active")
     ctl("ifconfig", "up")
@@ -105,6 +111,11 @@ def spinel():
         time.sleep(1)
     routes = len(run("ip", "-6", "route", "show", "dev", "wpan0", capture=True).splitlines())
     require(routes > 0, "wpan0 경로")
+    details = {}
+    if mode != "spinel":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from wsl_thread import verify
+        details = verify(query, trial if mode == "routed" else None)
     ctl("thread", "stop")
     ctl("ifconfig", "down")
     require(ctl("state") == b"disabled", "종료 상태")
@@ -113,7 +124,7 @@ def spinel():
     os.close(slave)
     os.close(master)
     return {"rcp": "0fe68ff SIMULATION", "pty_baud": 1000000, "pty_crtscts": True,
-            "roles": ["disabled", "leader", "disabled"], "ipv6_routes": routes}
+            "roles": ["disabled", "leader", "disabled"], "ipv6_routes": routes, **details}
 
 
 def controller():
@@ -143,6 +154,32 @@ def controller():
         stack.Shutdown()
 
 
+async def read_case(ctrl, node, cluster, attribute):
+    """! @brief 등록용 PASE를 제외한 운영 세션을 선택하고 같은 프록시로 속성을 읽습니다."""
+    from matter.clusters import Attribute
+
+    loop = asyncio.get_running_loop()
+    future = loop.create_future()
+    device = await ctrl.GetConnectedDevice(node, allowPASE=False, timeoutMs=10000)
+    require(device.isActiveSession, "CASE 세션")
+    path = Attribute.AttributePath.from_attribute(1, attribute)
+    request = Attribute.AsyncReadTransaction(future, loop, ctrl, False)
+    Attribute.Read(request, device=device.deviceProxy, attributes=[path]).raise_on_error()
+    await asyncio.wait_for(future, 10)
+    value = request.GetReadResponse().attributes[1][cluster][attribute]
+    require(device.isActiveSession and type(value) is bool, "CASE 읽기")
+    peers = Path("/tmp/wpan1.addresses")
+    if os.environ.get("NU54_WSL_ROUTED") == "1":
+        verify_peer(ctrl.GetAddressAndPort(node), peers.read_text(encoding="ascii").splitlines())
+    return value
+
+
+def verify_peer(peer, addresses):
+    """! @brief 가상 조명에 실제 할당한 주소와 운영 세션의 목적지를 대조합니다."""
+    require(peer is not None and peer[1] == 5540 and str(ipaddress.IPv6Address(peer[0])) in addresses,
+            "CASE 대상 주소 또는 포트")
+
+
 async def exercise(ctrl, admin, phase):
     """! @brief 관리자별 등록·읽기와 가상 조명의 명령 및 구독을 점검합니다."""
     import matter.clusters as clusters
@@ -156,10 +193,7 @@ async def exercise(ctrl, admin, phase):
 
     async def read():
         """! @brief 조명 상태를 보안 세션에서 다시 읽습니다."""
-        data = await ctrl.ReadAttribute(node, [(1, attr)])
-        value = data[1][onoff][attr]
-        require(type(value) is bool, "OnOff 읽기")
-        return value
+        return await read_case(ctrl, node, onoff, attr)
 
     async def fabrics(expected):
         """! @brief 관리자를 추가하거나 제거한 후 실제 패브릭 개수를 읽습니다."""
@@ -218,10 +252,15 @@ async def exercise(ctrl, admin, phase):
         except asyncio.TimeoutError:
             return 0
         raise RuntimeError("등록 실패 후 명령 성공")
+    started = time.monotonic_ns()
     commissioned = await ctrl.CommissionOnNetwork(node, code, discovery.FilterType.LONG_DISCRIMINATOR,
                                                  discriminator, discoveryTimeoutMsec=10000)
     require(commissioned == node, "IP 등록")
     await read()
+    duration = (time.monotonic_ns() - started + 999_999) // 1_000_000
+    require(0 < duration <= 180000, "등록부터 CASE 읽기까지 소요 시간")
+    with Path("/tmp/ip-" + phase + ".ms").open("x", encoding="ascii") as elapsed:
+        elapsed.write(str(duration))
     if phase == "B":
         await fabrics(2)
         await ctrl.SendCommand(node, 1, onoff.Commands.Off())
@@ -297,8 +336,10 @@ def worker():
         raise SystemExit(1) from None
 
 
-def trial():
+def trial(light=None):
     """! @brief Linux 조명만 기동하고 등록용 값은 비공개 파이프로만 전달합니다."""
+    worker_env = dict(os.environ, NU54_WSL_ROUTED="1" if light else "0")
+    light = light or ["./matter/out/linux-x64-light/chip-lighting-app"]
     Path("/tmp/nu54-private").touch(exist_ok=False)
     paa = Path("matter/credentials/development/paa-root-certs/Chip-Test-PAA-FFF1-Cert.der").read_bytes()
     require(hashlib.sha256(paa).hexdigest() == "369eef40616645e5bd3e1bc9db70815d6cf93e9a611973ac20c9cd14c8d60c37",
@@ -332,15 +373,15 @@ def trial():
                 require(app.poll() is None, "재시작 직전 상태")
                 app.terminate()
                 app.wait(timeout=5)
-                app = start("./matter/out/linux-x64-light/chip-lighting-app")
+                app = start(*light)
             else:
                 reader, writer = os.pipe()
                 threading.Thread(target=observe, args=(os.fdopen(reader, "rb"),), daemon=True).start()
-                app = subprocess.Popen(["/usr/bin/stdbuf", "-oL", "./matter/out/linux-x64-light/chip-lighting-app"],
+                app = subprocess.Popen(["/usr/bin/stdbuf", "-oL", *light],
                                        stdin=subprocess.DEVNULL, stdout=writer, stderr=subprocess.STDOUT)
             time.sleep(3)
         require(app.poll() is None, "가상 조명 기동")
-        child = subprocess.run([sys.executable, "-I", "-B", __file__, phase], input=payload, timeout=90,
+        child = subprocess.run([sys.executable, "-I", "-B", __file__, phase], input=payload, timeout=90, env=worker_env,
                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
         if child.returncode != 0:
             if re.fullmatch(rb"ERROR-\d+-[A-Za-z0-9_]+", child.stdout):
@@ -358,11 +399,21 @@ def trial():
         payload = child.stdout if phase == "A" else b""
     app.terminate()
     app.wait(timeout=5)
-    return {"ip_fabrics": 2, "readback": 20, "reports": 20, "levels": 3, "admin_a_reopen": True,
+    durations = [int(Path("/tmp/ip-" + label + ".ms").read_text(encoding="ascii")) for label in ("A", "B")]
+    return {"ip_to_case_ms": durations, "ip_fabrics": 2, "readback": 20, "reports": 20, "levels": 3, "admin_a_reopen": True,
             "restart_readback": 2, "restart_reports": 2, "restricted": "UnsupportedAccess",
             "fabric_counts": [1, 2, 1], "ip_pase_error_observed": True, "peer_mac_mismatch": True,
             "negative_toggle": "TIMEOUT", "negative_server_fabric_or_toggle_observed": False,
             "positive_server_fabric_and_toggle_observed": True}
+
+
+def check_mode(mode, results):
+    """! @brief 다른 모드의 성공 출력을 요청한 시험 결과로 받지 않습니다."""
+    require((mode in ("matter", "routed")) == ("ip_to_case_ms" in results)
+            and (mode in ("thread", "routed")) == ("child_roles" in results)
+            and (mode == "thread") == ("backbone_mdns" in results)
+            and (mode == "routed") == (results.get("case_peer_on_wpan1") is True)
+            and (mode != "matter") == ("rcp" in results), "가상 시험 모드 불일치")
 
 
 def main():
@@ -373,12 +424,13 @@ def main():
         worker()
         return
     mode = sys.argv[-1]
-    require(mode in ("spinel", "matter"), "spinel 또는 matter 인자를 지정하세요.")
+    require(mode in ("spinel", "thread", "routed", "matter"), "spinel, thread, routed 또는 matter 인자를 지정하세요.")
     if sys.argv[1:] == ["--isolated", mode]:
         daemon = prepare(mode)
-        results = spinel() if mode == "spinel" else trial()
+        results = trial() if mode == "matter" else spinel(mode)
         require(daemon.poll() is None, "D-Bus 종료 감지")
-        print(json.dumps({"result": "SIMULATION_ONLY", "hardware": "NOT_RUN", **results}))
+        check_mode(mode, results)
+        print(json.dumps({"mode": mode, "result": "SIMULATION_ONLY", "hardware": "NOT_RUN", **results}))
         return
     require(os.geteuid() != 0 and len(sys.argv) == 2, "일반 사용자로 실행하세요.")
     args = ["/usr/bin/unshare", "--user", "--map-root-user", "--net", "--mount", "--pid", "--fork",

@@ -31,6 +31,18 @@ def simulated(identity):
     return {"images": identity, "registration": registration, "control": control}
 
 
+def detailed(identity):
+    """! @brief 실물 시험과 무관한 W01 경계값 시험 자료입니다."""
+    data = simulated(identity)
+    data["registration"]["evidence"] = {
+        "trials": [{"n": n, "initially_uncommissioned": True, "ble_started_ms": 10, "operational_dns_sd": True,
+                    "thread_route_matched": True, "case_ms": 14000, "endpoint": 1, "read_on": False,
+                    "events_complete": True} for n in range(1, 4)],
+        "bad_code": {"same_target": True, "valid_format": True, "pase_key_mismatch": True, "no_new_fabric": True,
+                     "thread_not_joined": True, "control_result": "NO_AUTHENTICATED_SESSION", "output_unchanged": True}}
+    return data
+
+
 class MatterObservationsTests(unittest.TestCase):
     """! @brief 빌드 지문과 관측 항목의 불일치를 개별적으로 주입합니다."""
 
@@ -61,6 +73,45 @@ class MatterObservationsTests(unittest.TestCase):
         }
         self.check["artifacts"]["bin"]["bytes"] = end - first
         self.identity = m44.light_identity(self.ledger, self.check)
+
+    def test_detailed_compatibility(self):
+        """! @brief 이전 자료는 유지하고 추가 근거 요청 시에만 누락을 거부합니다."""
+        data = simulated(self.identity)
+        m44.validate(data, self.identity)
+        with self.assertRaises(m44.Invalid):
+            m44.validate(data, self.identity, require_evidence=True)
+        data = detailed(self.identity)
+        m44.validate(data, self.identity, require_evidence=True)
+        data["registration"]["evidence"]["bad_code"]["control_result"] = "ACCESS_DENIED"
+        m44.validate(data, self.identity)
+        data["registration"]["evidence"]["extra"] = "ignored"
+        with self.assertRaises(m44.Invalid):
+            m44.validate(data, self.identity)
+
+    def test_detailed_route(self):
+        """! @brief 미등록 상태·광고 구간·운영 주소와 CASE 및 읽기 형식을 확인합니다."""
+        for key, value in (("n", 1), ("initially_uncommissioned", False), ("ble_started_ms", 0),
+                           ("ble_started_ms", 8001), ("ble_started_ms", True), ("operational_dns_sd", 1),
+                           ("thread_route_matched", False), ("case_ms", 12999), ("case_ms", 180001),
+                           ("endpoint", True), ("endpoint", 2), ("read_on", 0), ("events_complete", False)):
+            data = detailed(self.identity)
+            data["registration"]["evidence"]["trials"][1][key] = value
+            with self.subTest(key=key, value=value), self.assertRaises(m44.Invalid):
+                m44.validate(data, self.identity)
+
+    def test_bad_code_evidence(self):
+        """! @brief 미발견·시간 초과와 실제 PASE 거부·접근 거부를 구별합니다."""
+        data = detailed(self.identity)
+        bad = data["registration"]["evidence"]["bad_code"]
+        for key in bad:
+            with self.subTest(key=key), mock.patch.dict(bad, {key: False}), self.assertRaises(m44.Invalid):
+                m44.validate(data, self.identity)
+        for result in ("TIMEOUT", "NOT_FOUND", "UNKNOWN", "SUCCESS"):
+            with mock.patch.dict(bad, control_result=result), self.assertRaises(m44.Invalid):
+                m44.validate(data, self.identity)
+        bad["pin"] = "unaccepted"
+        with self.assertRaises(m44.Invalid):
+            m44.validate(data, self.identity)
 
     def test_mixed_builds(self):
         """! @brief 이전 후보·다른 모델·다른 서명 형식과 허용 플래그 조작을 거부합니다."""

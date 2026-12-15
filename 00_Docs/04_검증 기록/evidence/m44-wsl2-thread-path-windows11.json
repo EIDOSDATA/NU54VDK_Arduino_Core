@@ -1,0 +1,431 @@
+{
+  "schema_version": 1,
+  "milestone": "M44-W01",
+  "date_kst": "2026-12-15",
+  "branch": "Dev-0.10.0",
+  "base_revision": "980236ba378fc44f5c327241f9fbb7efa565d40a",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "sdk_revisions": {
+    "matter": "1206d45da3271670e676f2371670a30154d4429e",
+    "openthread": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+  },
+  "windows_sdk_local_changes": true,
+  "clean_ci_rebuild": "NOT_RUN",
+  "host": "Windows 11 Pro x64",
+  "wsl2": "NU54-M44-2404",
+  "linux": "Ubuntu 24.04.5 LTS amd64",
+  "prior_history": {
+    "M37_B_relayout_and_confirmation": "HISTORICAL_ONLY",
+    "M39_and_M40_both_probes_bound": true,
+    "M39_restored_bytes_each": 393216,
+    "M40_restored_bytes_each": 720896,
+    "range_digest_comparable": false,
+    "current_layout": "UNKNOWN",
+    "pending_update": "UNKNOWN",
+    "key_state": "UNKNOWN",
+    "programming": "BLOCKED"
+  },
+  "binaries_sha256": {
+    "ot-cli-ftd": "4b5fece285aaf313830596881052fd740a5bf13c540d05f8e46afd18260692af",
+    "ot-cli": "99d1610737d11156d19ddd23134c9d25b6ac5b88cc5a6c490c5377c1b8b965c8",
+    "ot-rcp": "8cdc9c6ef08dbdedc9adaf880885eb298998351fafa694d85ff77be6bdef3440",
+    "otbr-agent": "d0a16de8fdb63ec3de632e3888dd10cd6673ee715328d2a4746a0f8d5ecd4ed8",
+    "mdnsd": "d14d8cf6903f65bb5732d1a46e5c43260b852792633926dc813b6ce10d9daa3c",
+    "chip-lighting-app": "a6d8bf60e27ce05991ece82a02fe73a76e33c3a286ec35c1151aaafcb1580229",
+    "python3-dnspython_2.6.1-1ubuntu1.1_all.deb": "3d45080895ef383bf22c5f2a844c553ba01f52e67628bd595567bc2035540e30"
+  },
+  "commissioning_model": "Simulation-only prejoined Thread with IP commissioning. No BLE or DK trial.",
+  "attempts": [
+    {
+      "step": "simulation build",
+      "outcome": "FAILED",
+      "reason": "SRP client needs ECDSA",
+      "retry": "OT_ECDSA=ON"
+    },
+    {
+      "step": "early path",
+      "outcome": "INCOMPLETE",
+      "reason": "1 of 2 IPv6 echo replies despite command success",
+      "retry": "wait for SRP and discovery readiness, require target, sequence and reply counts"
+    },
+    {
+      "step": "independent modes before integration",
+      "result": "SIMULATION_ONLY",
+      "modes": [
+        "thread",
+        "thread",
+        "thread",
+        "matter",
+        "matter",
+        "matter",
+        "spinel"
+      ],
+      "wall_seconds": [
+        28,
+        33,
+        29,
+        18,
+        17,
+        17,
+        10
+      ]
+    },
+    {
+      "step": "POSIX child",
+      "outcome": "FAILED",
+      "reason": "unsupported auto-attach argument, exit 2",
+      "retry": "omitted OTBR-only option"
+    },
+    {
+      "step": "POSIX CLI",
+      "outcome": "FAILED",
+      "reason": "prompt before Done caused ifconfig timeout",
+      "retry": "remove prompt before matching"
+    },
+    {
+      "step": "direct IP on virtual Thread",
+      "outcome": "SIMULATION_ONLY",
+      "readback": 2,
+      "reports": 2
+    },
+    {
+      "step": "automatic discovery on virtual Thread",
+      "outcome": "SIMULATION_ONLY",
+      "first_ip_to_case_ms": [
+        493,
+        552
+      ],
+      "with_peer_check_ms": [
+        515,
+        542
+      ]
+    },
+    {
+      "step": "mode dispatch",
+      "outcome": "EXCLUDED",
+      "reason": "serial flags shadowed mode. First routed request selected thread only. Mixed revisions excluded.",
+      "first_requested": "routed",
+      "first_observed": "thread",
+      "retry": "rename serial variable and verify per-mode markers"
+    }
+  ],
+  "final_runs": [
+    {
+      "requested": "routed",
+      "wall_seconds": 40,
+      "output": {
+        "mode": "routed",
+        "result": "SIMULATION_ONLY",
+        "hardware": "NOT_RUN",
+        "rcp": "0fe68ff SIMULATION",
+        "pty_baud": 1000000,
+        "pty_crtscts": true,
+        "roles": [
+          "disabled",
+          "leader",
+          "disabled"
+        ],
+        "ipv6_routes": 2,
+        "child_roles": [
+          "child",
+          "disabled"
+        ],
+        "same_partition": true,
+        "omr_route": "wpan0",
+        "icmp6_to_child": 2,
+        "ip_to_case_ms": [
+          472,
+          540
+        ],
+        "ip_fabrics": 2,
+        "readback": 20,
+        "reports": 20,
+        "levels": 3,
+        "admin_a_reopen": true,
+        "restart_readback": 2,
+        "restart_reports": 2,
+        "restricted": "UnsupportedAccess",
+        "fabric_counts": [
+          1,
+          2,
+          1
+        ],
+        "ip_pase_error_observed": true,
+        "peer_mac_mismatch": true,
+        "negative_toggle": "TIMEOUT",
+        "negative_server_fabric_or_toggle_observed": false,
+        "positive_server_fabric_and_toggle_observed": true,
+        "child_interfaces": [
+          "lo",
+          "wpan1"
+        ],
+        "received_packets": 363,
+        "sent_packets": 256,
+        "case_peer_on_wpan1": true,
+        "automatic_discovery": true,
+        "ble_commissioning": "NOT_RUN"
+      }
+    },
+    {
+      "requested": "routed",
+      "wall_seconds": 41,
+      "output": {
+        "mode": "routed",
+        "result": "SIMULATION_ONLY",
+        "hardware": "NOT_RUN",
+        "rcp": "0fe68ff SIMULATION",
+        "pty_baud": 1000000,
+        "pty_crtscts": true,
+        "roles": [
+          "disabled",
+          "leader",
+          "disabled"
+        ],
+        "ipv6_routes": 2,
+        "child_roles": [
+          "child",
+          "disabled"
+        ],
+        "same_partition": true,
+        "omr_route": "wpan0",
+        "icmp6_to_child": 2,
+        "ip_to_case_ms": [
+          515,
+          575
+        ],
+        "ip_fabrics": 2,
+        "readback": 20,
+        "reports": 20,
+        "levels": 3,
+        "admin_a_reopen": true,
+        "restart_readback": 2,
+        "restart_reports": 2,
+        "restricted": "UnsupportedAccess",
+        "fabric_counts": [
+          1,
+          2,
+          1
+        ],
+        "ip_pase_error_observed": true,
+        "peer_mac_mismatch": true,
+        "negative_toggle": "TIMEOUT",
+        "negative_server_fabric_or_toggle_observed": false,
+        "positive_server_fabric_and_toggle_observed": true,
+        "child_interfaces": [
+          "lo",
+          "wpan1"
+        ],
+        "received_packets": 361,
+        "sent_packets": 255,
+        "case_peer_on_wpan1": true,
+        "automatic_discovery": true,
+        "ble_commissioning": "NOT_RUN"
+      }
+    },
+    {
+      "requested": "routed",
+      "wall_seconds": 40,
+      "output": {
+        "mode": "routed",
+        "result": "SIMULATION_ONLY",
+        "hardware": "NOT_RUN",
+        "rcp": "0fe68ff SIMULATION",
+        "pty_baud": 1000000,
+        "pty_crtscts": true,
+        "roles": [
+          "disabled",
+          "leader",
+          "disabled"
+        ],
+        "ipv6_routes": 2,
+        "child_roles": [
+          "child",
+          "disabled"
+        ],
+        "same_partition": true,
+        "omr_route": "wpan0",
+        "icmp6_to_child": 2,
+        "ip_to_case_ms": [
+          501,
+          533
+        ],
+        "ip_fabrics": 2,
+        "readback": 20,
+        "reports": 20,
+        "levels": 3,
+        "admin_a_reopen": true,
+        "restart_readback": 2,
+        "restart_reports": 2,
+        "restricted": "UnsupportedAccess",
+        "fabric_counts": [
+          1,
+          2,
+          1
+        ],
+        "ip_pase_error_observed": true,
+        "peer_mac_mismatch": true,
+        "negative_toggle": "TIMEOUT",
+        "negative_server_fabric_or_toggle_observed": false,
+        "positive_server_fabric_and_toggle_observed": true,
+        "child_interfaces": [
+          "lo",
+          "wpan1"
+        ],
+        "received_packets": 361,
+        "sent_packets": 254,
+        "case_peer_on_wpan1": true,
+        "automatic_discovery": true,
+        "ble_commissioning": "NOT_RUN"
+      }
+    },
+    {
+      "requested": "thread",
+      "wall_seconds": 24,
+      "output": {
+        "mode": "thread",
+        "result": "SIMULATION_ONLY",
+        "hardware": "NOT_RUN",
+        "rcp": "0fe68ff SIMULATION",
+        "pty_baud": 1000000,
+        "pty_crtscts": true,
+        "roles": [
+          "disabled",
+          "leader",
+          "disabled"
+        ],
+        "ipv6_routes": 2,
+        "child_roles": [
+          "child",
+          "disabled"
+        ],
+        "same_partition": true,
+        "omr_route": "wpan0",
+        "icmp6_to_child": 2,
+        "icmp6_from_child": 2,
+        "udp_5540_roundtrip": true,
+        "srp": "Registered",
+        "thread_dns_sd": true,
+        "backbone_mdns": [
+          "PTR",
+          "SRV",
+          "AAAA"
+        ],
+        "matter_commissioning": "NOT_RUN"
+      }
+    },
+    {
+      "requested": "matter",
+      "wall_seconds": 17,
+      "output": {
+        "mode": "matter",
+        "result": "SIMULATION_ONLY",
+        "hardware": "NOT_RUN",
+        "ip_to_case_ms": [
+          238,
+          244
+        ],
+        "ip_fabrics": 2,
+        "readback": 20,
+        "reports": 20,
+        "levels": 3,
+        "admin_a_reopen": true,
+        "restart_readback": 2,
+        "restart_reports": 2,
+        "restricted": "UnsupportedAccess",
+        "fabric_counts": [
+          1,
+          2,
+          1
+        ],
+        "ip_pase_error_observed": true,
+        "peer_mac_mismatch": true,
+        "negative_toggle": "TIMEOUT",
+        "negative_server_fabric_or_toggle_observed": false,
+        "positive_server_fabric_and_toggle_observed": true
+      }
+    },
+    {
+      "requested": "spinel",
+      "wall_seconds": 10,
+      "output": {
+        "mode": "spinel",
+        "result": "SIMULATION_ONLY",
+        "hardware": "NOT_RUN",
+        "rcp": "0fe68ff SIMULATION",
+        "pty_baud": 1000000,
+        "pty_crtscts": true,
+        "roles": [
+          "disabled",
+          "leader",
+          "disabled"
+        ],
+        "ipv6_routes": 2
+      }
+    }
+  ],
+  "mdns_compressed_wire_cases": {
+    "valid": 1,
+    "expired_ignored": 1,
+    "malformed_or_mismatched_rejected": 6
+  },
+  "direct_entry_rejected": [
+    "--isolated routed",
+    "--isolated thread",
+    "A",
+    "negative",
+    "incorrect"
+  ],
+  "windows_host_tests": {
+    "suite": "m45-matter-regression-windows11.json host_tests.final.modules + test_m44_rcp_check + test_m44_onboarding + test_m44_preservation_check + test_m44_boot_check + test_m44_wsl_lab",
+    "intermediate": {
+      "passed": 390,
+      "total": 390,
+      "skipped": 0,
+      "seconds": 37.693,
+      "log_sha256": "03e18693f6941bc063ab5cd571ecc3cca684692c77510b46d47d1a6dab8f2d75"
+    },
+    "final": {
+      "passed": 393,
+      "total": 393,
+      "skipped": 0,
+      "seconds": 28.479,
+      "log_sha256": "1004fe0759672b6a0fe3499fa228954cc9ceef5be44fb3fb5ec86293af75815d"
+    },
+    "focused": 25
+  },
+  "observation_checker": {
+    "candidate": "rc4",
+    "input": "synthetic",
+    "result": "OFFLINE_MATCH_ONLY",
+    "valid": 1,
+    "rejected": 8,
+    "hardware": "NOT_RUN",
+    "write_authorized": false
+  },
+  "postcheck": {
+    "wpan0": false,
+    "m44tun": false,
+    "ipv6_forwarding": 0,
+    "lab_processes_running": false
+  },
+  "hardware": "NOT_RUN",
+  "physical_ble_thread_trials": 0,
+  "device_access": false,
+  "write_authorized": false,
+  "firmware_write": false,
+  "reset": false,
+  "device_storage_or_keys_read": false,
+  "ota_and_auto_confirmation": "BLOCKED",
+  "release_changes": false,
+  "source_sha256_lf": {
+    "tools/ci/m44_matter_observations.py": "68488a50be6095666d3284b5c139ed3a359291796f5b137c4824902ecca878cd",
+    "tests/hil/nu54dk/m44/wsl_lab.py": "650afaba7381d10f986b5b3cfec1dd584cf8dc6155ba65376a924d38d154ca34",
+    "tests/hil/nu54dk/m44/wsl_thread.py": "43305a736e855bff957451797c1e9ec195838fcee7accd22a553eeb3c720647a",
+    "tests/host/test_m44_matter_observations.py": "9682f5119c3982fd1d0be7472021a7fed44173e886e03bed020120dc472fb18c",
+    "tests/host/test_m44_wsl_lab.py": "9311e743112de4ebdacc43885f4ce89315ba752cff0195bdcebca339d7d2470c"
+  }
+}

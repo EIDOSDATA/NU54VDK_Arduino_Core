@@ -113,9 +113,35 @@ def milliseconds(value) -> bool:
     return type(value) is int and value >= 0
 
 
-def registrations(data: dict) -> None:
+def registration_evidence(data: dict) -> None:
+    """! @brief 가입 전 상태와 BLE 광고·운영 주소·CASE 읽기 및 오코드 거부 근거를 대조합니다."""
+    evidence = data["evidence"]
+    require(type(evidence) is dict and evidence.keys() == {"trials", "bad_code"}, "W01 추가 근거")
+    denied = evidence["bad_code"]
+    require(type(denied) is dict and denied.keys() == {
+                "same_target", "valid_format", "pase_key_mismatch", "no_new_fabric",
+                "thread_not_joined", "control_result", "output_unchanged"}
+            and all(denied[key] is True for key in denied if key != "control_result")
+            and denied["control_result"] in ("NO_AUTHENTICATED_SESSION", "ACCESS_DENIED"),
+            "W01 오코드 근거")
+    for label, proof in samples(evidence, "trials", 3):
+        row = data["trials"][proof["n"] - 1]
+        require(proof.keys() == {"n", "initially_uncommissioned", "ble_started_ms", "operational_dns_sd",
+                                 "thread_route_matched", "case_ms", "endpoint", "read_on", "events_complete"}
+                and proof["initially_uncommissioned"] is True and proof["events_complete"] is True
+                and proof["operational_dns_sd"] is True and proof["thread_route_matched"] is True
+                and type(proof["endpoint"]) is int and proof["endpoint"] == 1
+                and type(proof["read_on"]) is bool, "W01 경로 " + label)
+        require(milliseconds(proof["ble_started_ms"]) and milliseconds(proof["case_ms"])
+                and 0 < proof["ble_started_ms"] <= row["ble_closed_ms"]
+                and proof["ble_started_ms"] <= row["attached_ms"]
+                and row["discovered_ms"] <= proof["case_ms"] <= row["secure_read_ms"], "W01 순서 " + label)
+
+
+def registrations(data: dict, *, require_evidence=False) -> None:
     """! @brief BLE 등록, Thread 재발견 후 보안 읽기, 잘못된 코드 거부를 분리합니다."""
-    require(data.keys() == {"trials", "bad_code_denied", "bad_code_control_denied"}
+    keys = {"trials", "bad_code_denied", "bad_code_control_denied"}
+    require(data.keys() in (keys, keys | {"evidence"})
             and data["bad_code_denied"] is True and data["bad_code_control_denied"] is True, "W01 오코드 거부")
     fields = ("ble_closed_ms", "attached_ms", "discovered_ms", "commissioned_ms", "secure_read_ms")
     for label, row in samples(data, "trials", 3):
@@ -124,6 +150,9 @@ def registrations(data: dict) -> None:
                 and 0 < row["commissioned_ms"] <= row["secure_read_ms"]
                 and 0 < row["ble_closed_ms"] <= row["secure_read_ms"]
                 and 0 < row["attached_ms"] <= row["discovered_ms"] <= row["secure_read_ms"] <= 180000, label)
+    if require_evidence or "evidence" in data:
+        require("evidence" in data, "W01 추가 근거 누락")
+        registration_evidence(data)
 
 
 def controls(data: dict) -> None:
@@ -156,11 +185,11 @@ def controls(data: dict) -> None:
         previous = row["notice_ms"]
 
 
-def validate(data: dict, identity: dict) -> None:
+def validate(data: dict, identity: dict, *, require_evidence=False) -> None:
     """! @brief 한 번의 관측 묶음만 받으며 미등록 필드와 다른 이미지 조합을 거부합니다."""
     require(data.keys() in ({"images", "registration"}, {"images", "registration", "control"})
             and data["images"] == identity, "관측 입력과 설치본")
-    registrations(data["registration"])
+    registrations(data["registration"], require_evidence=require_evidence)
     if "control" in data:
         controls(data["control"])
 
@@ -171,13 +200,16 @@ def main() -> int:
     parser.add_argument("--candidate", choices=tuple(LEDGERS), default="rc3", help="설치본을 만든 로컬 후보입니다.")
     parser.add_argument("--build-check", required=True, type=Path)
     parser.add_argument("--observations", type=Path)
+    parser.add_argument("--require-w01-evidence", action="store_true", help="광고·경로·오류 시험의 추가 근거를 요구합니다.")
     args = parser.parse_args()
+    if args.require_w01_evidence and not args.observations:
+        parser.error("관측 자료 누락")
     try:
         images = light_identity(load(LEDGERS[args.candidate]), load(args.build_check), args.candidate)
         checked = []
         if args.observations:
             data = load(args.observations, measurements=True)
-            validate(data, images)
+            validate(data, images, require_evidence=args.require_w01_evidence)
             checked = ["W01", "W02"] if "control" in data else ["W01"]
     except Invalid as error:
         print(f"대조 실패 · {error}", file=sys.stderr)
@@ -185,8 +217,11 @@ def main() -> int:
     except (OSError, ValueError, TypeError, AttributeError, KeyError, RecursionError):
         print("입력 형식과 필수 항목을 확인하세요.", file=sys.stderr)
         return 1
-    print(json.dumps({"result": "OFFLINE_MATCH_ONLY", "images": images, "checked_observations": checked,
-                      "hardware": "NOT_RUN", "write_authorized": False}, indent=2))
+    summary = {"result": "OFFLINE_MATCH_ONLY", "images": images, "checked_observations": checked,
+               "hardware": "NOT_RUN", "write_authorized": False}
+    if args.observations and "evidence" in data["registration"]:
+        summary["checked_w01_evidence"] = True
+    print(json.dumps(summary, indent=2))
     return 0
 
 
