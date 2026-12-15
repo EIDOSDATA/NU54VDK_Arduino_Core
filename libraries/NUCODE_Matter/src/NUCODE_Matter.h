@@ -89,6 +89,8 @@ namespace nucode::matter
         bool provisioned;
         bool attached;
         uint8_t fabrics;
+        /** @brief 광고 요청 상태입니다. 실제 스택의 광고 상태와 다를 수 있습니다. */
+        bool advertisingEnabled = false;
     };
 
     /** @brief endpoint 1에서 마지막으로 읽은 출력과 센서 값입니다. 온도 단위는 0.01 °C입니다. */
@@ -124,6 +126,8 @@ namespace nucode::matter
         uint32_t droppedEvents;
         uint32_t lateCallbacks;
         Endpoint endpoint;
+        /** @brief 큐에 넣지 못한 경우도 포함한 SDK 광고 전환 관측 누계입니다. */
+        uint32_t advertisingChanges = 0;
     };
 
     /** @brief check_image 실행 시점의 읽기 전용 판정입니다. 이미지를 확정하지 않습니다. */
@@ -148,6 +152,14 @@ namespace nucode::matter
         endpoint_changed
     };
 
+    /** @brief SDK가 통지한 논리적 광고 전환입니다. 무선 송출 여부와 구별합니다. */
+    enum class AdvertisingChange : uint8_t
+    {
+        none,
+        started,
+        stopped
+    };
+
     /** @brief 콜백이 반환된 뒤에도 필요하면 이벤트 전체를 복사합니다. */
     struct Event
     {
@@ -157,6 +169,10 @@ namespace nucode::matter
         uint32_t request;
         Command command;
         ImageCheck image;
+        /** @brief 광고 전환을 알리는 network_changed 이외에는 none입니다. */
+        AdvertisingChange advertisingChange = AdvertisingChange::none;
+        /** @brief 큐에 넣은 기기 가동 시간의 하위 32비트입니다. 단위는 밀리초입니다. */
+        uint32_t queuedAtMs = 0;
     };
 
     /** @brief 사용자 함수는 poll()을 실행한 스케치 문맥에서만 호출됩니다. */

@@ -1,0 +1,486 @@
+{
+  "schema_version": 1,
+  "date_kst": "2026-12-15",
+  "branch": "Dev-0.10.0",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "sdk_revisions": {
+    "matter": "1206d45da3271670e676f2371670a30154d4429e",
+    "openthread": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+  },
+  "windows_sdk_local_changes": true,
+  "clean_ci_rebuild": "NOT_RUN",
+  "host": "Windows 11 Pro x64",
+  "milestone": "M44-W01",
+  "scope": "BLE advertising instrumentation and preservation checks",
+  "base_revision": "b4e58732d0d723f1f200326f8933a7626307b50f",
+  "target": "Nordic nRF54L15 DK",
+  "arduino_cli": "1.6.0",
+  "source_sha256_lf": {
+    "libraries/NUCODE_Matter/src/NUCODE_Matter.cpp": "08274aecd9547a3b1d5aff8ffef974a5a11cd7b4258ee3b181251255289f7268",
+    "libraries/NUCODE_Matter/src/NUCODE_Matter.h": "4c16e7a166fc2a8859da40eb996d3a1728b0044d5dec1e302dcfba26c50fcd83",
+    "libraries/NUCODE_Matter/src/internal/MatterBackend.cpp": "5c0fad12683d3c0857a850330ae65d50de1a87f2c9372e7d71b4ba1e44be0feb",
+    "libraries/NUCODE_Matter/src/internal/MatterBackend.h": "ef8409c593887ad2f932ff645ce2ba0b3febcca1faa57f7d5cf17c4703ac3c48",
+    "tests/hil/nu54dk/m44/MatterAdvertising/MatterAdvertising.ino": "c84a18b2ecc2988a5533366edea3737419fef8c88f2d798eccc4bcb5b0cceb80",
+    "tests/hil/nu54dk/m44/advertising_trace.py": "677bcee899749c5df6876ab23966e6665889087e223dad4b623f9a3741e895bc",
+    "tests/host/m43_matter_runtime.cpp": "42e5f614043f56956bc733c4ee16a79f55ed54db4eb94476ecd42bcb0477bd5a",
+    "tests/host/test_m43_matter_runtime.py": "9eb625ed6c2a977452a7dc4c2a371041b07c31431a7806c7fdec22a19ef1b001",
+    "tests/host/test_m44_advertising_check.py": "93c024dfb06ada816e7f3294372f75a603334fbe75faddc7a0ad17cbc07fb95e",
+    "tests/host/test_m44_matter_observations.py": "0c543b0190fc5ee370eea9d7fbc7a394dd4c4607c18b33e73c814ede09bee36a",
+    "tests/host/test_m44_preservation_check.py": "cdb6930a682c84f7162db45c2804033ccbc44a8f685f427b8250761d8ef8c0bc",
+    "tools/ci/m44_advertising_check.py": "c4b23923687cca15002350d465ca472b726f4e98b830fadf5a85dc79769ab6f5",
+    "tools/ci/m44_matter_observations.py": "ac4cab5aae149c9a344867572989b16513cd8529ad9d94b80d54771d0780ba29",
+    "tools/ci/m44_preservation_check.py": "fea96bac0f9cce535b25336cc918b6c4f187082453feaad231ad0f47a11b3d66"
+  },
+  "preservation": {
+    "result": "OFFLINE_ONLY",
+    "history": {
+      "m40_restored_prefix_bytes_each": 720896,
+      "m41_a_verified_bytes": 81868,
+      "m41_a_page_bytes": 81920,
+      "m37_b_existing_bond": "HISTORICAL_ONLY",
+      "usable_current_backup": "UNVERIFIED",
+      "B_blink_same_hex_before_recovery": [
+        "M36 standard",
+        "M37 RC1"
+      ],
+      "B_historical_confirmed": "RC1 tfm_dfu_ble",
+      "B_current_installation": "UNKNOWN",
+      "m39_restored_prefix_bytes_each": 393216,
+      "m39_m40_same_range": false,
+      "existing_bond_and_eeprom": "HISTORICAL_ONLY",
+      "current_pending": "UNKNOWN",
+      "trailer_check": {
+        "matter_reserved_if_m36": {
+          "primary": {
+            "primary_nonsecure": [
+              733184,
+              741376
+            ],
+            "primary_tlv_budget": [
+              741376,
+              745472
+            ]
+          },
+          "secondary": {
+            "staging_littlefs_copy": [
+              1429504,
+              1441792
+            ]
+          }
+        },
+        "m40_prefix_covers_either_trailer": false,
+        "read_without_layout": "BLOCKED",
+        "migration_state": "UNKNOWN"
+      }
+    },
+    "A": {
+      "page_envelope": [
+        53248,
+        655360
+      ],
+      "page_count": 147,
+      "hex_record_bytes": 599416,
+      "page_bytes_outside_records": 2696,
+      "matter_tail_overlap": {},
+      "if_m35": {
+        "ps": [
+          524288,
+          540672
+        ],
+        "its": [
+          540672,
+          557056
+        ],
+        "otp": [
+          557056,
+          565248
+        ]
+      },
+      "if_m36": {
+        "ps": [
+          65536,
+          81920
+        ],
+        "its": [
+          81920,
+          98304
+        ],
+        "otp": [
+          98304,
+          106496
+        ]
+      },
+      "if_m36_boot": {
+        "mcuboot": [
+          53248,
+          63488
+        ]
+      },
+      "current_layout": "UNKNOWN",
+      "pending_update": "UNKNOWN",
+      "key_state": "UNKNOWN",
+      "preservation": "NOT_PROVEN",
+      "programming": "BLOCKED",
+      "if_factory_or_zms_initialized_on_m36": {
+        "factory": {
+          "settings_copy": [
+            1445888,
+            1449984
+          ]
+        },
+        "matter_zms": {
+          "settings_copy": [
+            1449984,
+            1482752
+          ],
+          "manifest_and_metadata": [
+            1482752,
+            1490944
+          ]
+        }
+      },
+      "m41_overlap": {
+        "blink_pages": [
+          53248,
+          81920
+        ]
+      },
+      "app": {
+        "auto_huk": false,
+        "ikg_first_slot": 183,
+        "automatic_invalidation_slot_setup": true,
+        "diagnostic_boot": "BLOCKED"
+      },
+      "mcuboot": {
+        "auto_huk": false,
+        "ikg_first_slot": 183,
+        "automatic_invalidation_slot_setup": true,
+        "diagnostic_boot": "BLOCKED"
+      }
+    },
+    "B": {
+      "page_envelope": [
+        0,
+        106496
+      ],
+      "page_count": 26,
+      "hex_record_bytes": 106106,
+      "page_bytes_outside_records": 390,
+      "matter_tail_overlap": {},
+      "if_m35": {},
+      "if_m36": {
+        "ps": [
+          65536,
+          81920
+        ],
+        "its": [
+          81920,
+          98304
+        ],
+        "otp": [
+          98304,
+          106496
+        ]
+      },
+      "if_m36_boot": {
+        "mcuboot": [
+          0,
+          63488
+        ]
+      },
+      "current_layout": "UNKNOWN",
+      "pending_update": "UNKNOWN",
+      "key_state": "UNKNOWN",
+      "preservation": "NOT_PROVEN",
+      "programming": "BLOCKED"
+    },
+    "device_access": false,
+    "write_authorized": false,
+    "key_provisioning": "BLOCKED",
+    "blink_models": {
+      "padding": "0xff",
+      "history_only": {
+        "local_blink": {
+          "M39": {
+            "bytes": 393216,
+            "matched": {
+              "A": false,
+              "B": false
+            }
+          },
+          "M40": {
+            "bytes": 720896,
+            "matched": {
+              "A": false,
+              "B": false
+            }
+          }
+        },
+        "m41_blink": {
+          "M39": {
+            "bytes": 393216,
+            "matched": {
+              "A": false,
+              "B": false
+            }
+          },
+          "M40": {
+            "bytes": 720896,
+            "matched": {
+              "A": false,
+              "B": false
+            }
+          }
+        }
+      },
+      "current_tail": "UNKNOWN"
+    },
+    "model_interpretation": "Historical hash comparisons only. No position or content inferred."
+  },
+  "historical_scope": {
+    "current_backup": "UNVERIFIED",
+    "B_history_only_confirmed_bytes": 284135,
+    "B_trial_and_confirmed_digest_equal": false,
+    "B_historical_bond_and_eeprom_checkpoints": 7,
+    "current_A_and_B_data_and_keys": "NOT_PROVEN",
+    "status_reads_if_layout_unknown": "BLOCKED"
+  },
+  "hardware": "NOT_RUN",
+  "physical_ble_thread_trials": 0,
+  "device_access": false,
+  "write_authorized": false,
+  "firmware_write": false,
+  "reset": false,
+  "device_storage_or_keys_read": false,
+  "ota_and_auto_confirmation": false,
+  "release_changes": false,
+  "key_provisioning": false,
+  "usb_transfer": false,
+  "wsl2_access": false,
+  "example_audit": {
+    "library_count": 26,
+    "example_count": 215,
+    "issues": 0
+  },
+  "diagnostic_build": {
+    "sketch": "MatterAdvertising.ino",
+    "model": "light_bulb",
+    "fqbn": "nucode:zephyr:nu54dk:feature_set=matter,matter_model=light_bulb",
+    "result": "PASS_BUILD_ONLY",
+    "cache_key": "6f968d759812d71a2ac545067939fd6ac929f4645dd16a59b7ec120b6552632f",
+    "sketch_sha256_lf": "c84a18b2ecc2988a5533366edea3737419fef8c88f2d798eccc4bcb5b0cceb80",
+    "artifact_sha256": {
+      "elf": "d138f0a414ed9ab50b59f83bf943e5b34531ec26aed108df9cba2ab3ce60a288",
+      "map": "8f86b34de7ea1074d2232ebabb8de09905f614fd08d565b9a32e726ec9121ebf",
+      "hex": "fd0062cb61fd877b97037085afca0a088058ec57812be116b9df98a874eec925",
+      "bin": "9e5201ec34a52c3440594a64252c5da43ebb4d434f1c5ba6978b4d435b28dbb3"
+    },
+    "factory_hex_sha256": "0a51597574b24b8e72d1856fd2ee7dc8a58b22988f2292f91821fc2039db4175",
+    "mcuboot_hex_sha256": "e47a33a7121453bec919114ff2c311b96da1e137e7de00986794b2f588c88d2c",
+    "config_sha256": {
+      "app": "4b9b03dd5d3e6e1e1cd61e0afd7b7cb0dea5322540670e4aae11fb71b361f19f",
+      "mcuboot": "b68bd21d76c30159c2e911f8c5f94df74edc2be4bd820b1aacc0c0d662225a75"
+    },
+    "memory_bytes": {
+      "signed_bytes": 594496,
+      "signed_headroom": 85440,
+      "static_ram": 222571,
+      "ram_headroom": 39573,
+      "mcuboot": 33280,
+      "event_queue_8": 576
+    },
+    "written_range_if_eligible": [
+      53248,
+      647744
+    ],
+    "development_dac_challenge": true,
+    "signature_verification": [
+      "hex",
+      "bin"
+    ],
+    "rejected_inputs": [
+      "ota_magic",
+      "ota_total",
+      "ota_header_size",
+      "ota_digest",
+      "ota_payload",
+      "ota_number",
+      "ota_label",
+      "dfu_image",
+      "dfu_length",
+      "factory_as_app",
+      "boot_as_app",
+      "app_magic",
+      "app_origin",
+      "app_header",
+      "app_length",
+      "app_flags",
+      "app_version",
+      "oversize",
+      "wrong_model",
+      "duplicate_model",
+      "gpio_conflict",
+      "pwm_pin",
+      "boot_protection",
+      "huk_write",
+      "key_import",
+      "model_path",
+      "serial",
+      "auto_window",
+      "erase_all_settings",
+      "dac_slot",
+      "thread_auto_start",
+      "missing_mtd",
+      "conflicting_ftd",
+      "duplicate_thread",
+      "last_fabric_reset",
+      "test_triggers",
+      "factory_merge",
+      "boot_storage",
+      "app_storage",
+      "early_confirm",
+      "early_start",
+      "unbounded"
+    ],
+    "security": {
+      "app": {
+        "auto_huk": false,
+        "ikg_first_slot": 183,
+        "automatic_invalidation_slot_setup": true,
+        "diagnostic_boot": "BLOCKED",
+        "sdk_dac_migration_compiled": true,
+        "operational_key_migration": false,
+        "precheck_requires_cleared_dac_field": true
+      },
+      "mcuboot": {
+        "auto_huk": false,
+        "ikg_first_slot": 183,
+        "automatic_invalidation_slot_setup": true,
+        "diagnostic_boot": "BLOCKED"
+      }
+    },
+    "exposure": {
+      "page_envelope": [
+        53248,
+        651264
+      ],
+      "page_count": 146,
+      "hex_record_bytes": 594496,
+      "page_bytes_outside_records": 3520,
+      "matter_tail_overlap": {},
+      "if_m35": {
+        "ps": [
+          524288,
+          540672
+        ],
+        "its": [
+          540672,
+          557056
+        ],
+        "otp": [
+          557056,
+          565248
+        ]
+      },
+      "if_m36": {
+        "ps": [
+          65536,
+          81920
+        ],
+        "its": [
+          81920,
+          98304
+        ],
+        "otp": [
+          98304,
+          106496
+        ]
+      },
+      "if_m36_boot": {
+        "mcuboot": [
+          53248,
+          63488
+        ]
+      },
+      "current_layout": "UNKNOWN",
+      "pending_update": "UNKNOWN",
+      "key_state": "UNKNOWN",
+      "preservation": "NOT_PROVEN",
+      "programming": "BLOCKED"
+    }
+  },
+  "rc4_light_reference": {
+    "memory_bytes": {
+      "signed_bytes": 599416,
+      "signed_headroom": 80512,
+      "static_ram": 226613,
+      "ram_headroom": 35531,
+      "mcuboot": 33280,
+      "event_queue_8": 480
+    },
+    "same_sketch": false,
+    "evidence_transfer": false
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "scope": "initial instrumentation before serial command guards",
+      "builder": "PASS_BUILD_ONLY",
+      "wrapper": "FAILED_AFTER_BUILD",
+      "cause": "Invalid regex matching a literal opening bracket in the PowerShell log summary. Builder completed with artifacts and memory report.",
+      "sketch_sha256_lf": "1fce8e663ce0de76a5767b74e5c20c479c552bd860ff0015987aedeba87a4687",
+      "signed_hex_sha256": "e8764e0e3aa729f717324cc6345ba8218b32217fb1bf8ded60ba8ae9643a176b",
+      "signed_bytes": 594304,
+      "static_ram": 222562,
+      "build_seconds": 1390.148402,
+      "log_sha256": "34e0c22a261a4bd393ce7784f3b41d3c9cf72be4464bd9c3cfac92761c08f136"
+    },
+    {
+      "attempt": 2,
+      "scope": "single outstanding request, require fresh uncommissioned refresh before opening",
+      "builder": "PASS_BUILD_ONLY",
+      "wrapper": "PASS",
+      "cache": "HIT",
+      "log_summary": "escaped bracket",
+      "sketch_sha256_lf": "c84a18b2ecc2988a5533366edea3737419fef8c88f2d798eccc4bcb5b0cceb80",
+      "signed_hex_sha256": "fd0062cb61fd877b97037085afca0a088058ec57812be116b9df98a874eec925",
+      "build_seconds": 72.848201,
+      "log_sha256": "f5d614b66b6057d5770139cff5edce1540d1ee3a7fa1390662af82e34458e220"
+    }
+  ],
+  "build_notes": [
+    "Arduino CLI low memory warning; runtime peaks unmeasured.",
+    "NRF_PLATFORM_LUMOS deprecation in SDK configuration."
+  ],
+  "observation_checks": {
+    "source": "SYNTHETIC_ONLY",
+    "sdk_sequence": "start-stop-start-stop",
+    "single_clock_stamped": true,
+    "offline_cli": "OFFLINE_MATCH_ONLY",
+    "last_stop_received_ms": 60,
+    "restarts": 1,
+    "invalid_event_inputs_rejected": 4,
+    "rc4_installation_report_rejected": true,
+    "physical_rf_stop": "NOT_MEASURED",
+    "automatic_hardware_pass": false
+  },
+  "windows_host_tests": {
+    "suite": "m45-matter-regression-windows11.json host_tests.final.modules + test_m44_rcp_check + test_m44_onboarding + test_m44_preservation_check + test_m44_boot_check + test_m44_wsl_lab + test_m44_advertising_check",
+    "focused": {
+      "total": 68,
+      "passed": 68,
+      "skipped": 0
+    },
+    "final": {
+      "total": 421,
+      "passed": 421,
+      "skipped": 0,
+      "seconds": 35.585,
+      "log_sha256": "ed043f8762828dda91fab373aa4da75c9de1642110134c13bda8ff4311965cec"
+    }
+  }
+}

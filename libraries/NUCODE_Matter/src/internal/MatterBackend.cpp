@@ -95,7 +95,8 @@ namespace nucode::matter::internal
             auto &link = ConnectivityMgr();
             return {server.GetCommissioningWindowManager().IsCommissioningWindowOpen(),
                     link.IsBLEAdvertising(), link.IsThreadProvisioned(), link.IsThreadAttached(),
-                    static_cast<uint8_t>(server.GetFabricTable().FabricCount())};
+                    static_cast<uint8_t>(server.GetFabricTable().FabricCount()),
+                    link.IsBLEAdvertisingEnabled()};
         }
 
         /** @brief 패브릭 삭제가 망 분리 이벤트를 일으키지 않아도 관리자의 수를 갱신합니다. */
@@ -137,6 +138,21 @@ namespace nucode::matter::internal
                 notify(EventType::ready, networkState());
                 break;
             case DeviceEventType::kCHIPoBLEAdvertisingChange:
+            {
+                /** @brief 대기 중 재광고가 가능하므로 현재 상태에서 전환 방향을 추정하지 않습니다. */
+                const auto result = event->CHIPoBLEAdvertisingChange.Result;
+                AdvertisingChange change = AdvertisingChange::none;
+                if (result == kActivity_Started)
+                {
+                    change = AdvertisingChange::started;
+                }
+                else if (result == kActivity_Stopped)
+                {
+                    change = AdvertisingChange::stopped;
+                }
+                notify(EventType::network_changed, networkState(), change);
+                break;
+            }
             case DeviceEventType::kCHIPoBLEConnectionEstablished:
             case DeviceEventType::kCHIPoBLEConnectionClosed:
             case DeviceEventType::kThreadConnectivityChange:

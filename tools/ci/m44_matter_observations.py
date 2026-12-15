@@ -135,7 +135,8 @@ def registration_evidence(data: dict) -> None:
         require(milliseconds(proof["ble_started_ms"]) and milliseconds(proof["case_ms"])
                 and 0 < proof["ble_started_ms"] <= row["ble_closed_ms"]
                 and proof["ble_started_ms"] <= row["attached_ms"]
-                and row["discovered_ms"] <= proof["case_ms"] <= row["secure_read_ms"], "W01 순서 " + label)
+                and row["discovered_ms"] <= proof["case_ms"] <= row["commissioned_ms"] <= row["secure_read_ms"],
+                "W01 순서 " + label)
 
 
 def registrations(data: dict, *, require_evidence=False) -> None:

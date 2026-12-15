@@ -7,6 +7,7 @@
 #include <cassert>
 #include <cstring>
 #include <mutex>
+#include <string>
 #include <thread>
 #include <vector>
 
@@ -34,6 +35,76 @@ namespace
     std::vector<uint32_t> scheduled;
     void (*duringExecution)();
 
+    /** @brief 계측 스케치에서 수신한 명령 한 글자와 직렬 출력 전체를 대조합니다. */
+    struct TestSerial
+    {
+        int input = -1;
+        std::string output;
+
+        void begin(unsigned baud)
+        {
+            assert(baud == 115200);
+        }
+
+        int available() const
+        {
+            return input >= 0;
+        }
+
+        int read()
+        {
+            assert(available());
+            const int value = input;
+            input = -1;
+            return value;
+        }
+
+        void print(char value)
+        {
+            output += value;
+        }
+
+        void print(const char *value)
+        {
+            output += value;
+        }
+
+        template <typename T> void print(T value)
+        {
+            output += std::to_string(value);
+        }
+
+        template <typename T> void println(T value)
+        {
+            assert(threadId == 1 && !locked);
+            print(value);
+            output += '\n';
+        }
+
+        void expect(const char *text)
+        {
+            assert(!available() && output == text);
+            output.clear();
+        }
+    } Serial;
+
+    /** @brief 기기와 같은 32비트 가동 시간을 돌려줍니다. */
+    uint32_t millis()
+    {
+        return static_cast<uint32_t>(timeMs);
+    }
+
+    /** @brief 실제 대기 없이 스케치가 소비한 시간을 모의 시계에 반영합니다. */
+    void delay(unsigned ms)
+    {
+        timeMs += ms;
+    }
+}
+
+#include "../hil/nu54dk/m44/MatterAdvertising/MatterAdvertising.ino"
+
+namespace
+{
     /** @brief 사용자 함수의 문맥과 잠금 해제를 실제 재진입으로 검사합니다. */
     void collect(const Event &event, void *context)
     {
@@ -61,6 +132,180 @@ namespace
         threadId = 2;
         internal::dispatch(id);
         threadId = 1;
+    }
+
+    /** @brief 뒤늦게 받은 광고 방향과 현재 광고·요청 상태 및 일반 망 변화를 구분합니다. */
+    void advertising()
+    {
+        startSketch();
+        timeMs = UINT32_MAX - 1;
+        observation = {};
+        observation.advertisingEnabled = true;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::started);
+        ++timeMs;
+        observation.advertisingEnabled = false;
+        observation.advertising = true;
+        internal::notify(EventType::network_changed, observation);
+        ++timeMs;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::stopped);
+        ++timeMs;
+        observation.advertising = false;
+        observation.attached = true;
+        internal::notify(EventType::network_changed, observation);
+        timeMs += 500;
+        assert(received.empty() && Matter::status().advertisingChanges == 2);
+        Matter::poll();
+        assert(received.size() == 4);
+        for (const auto &event : received)
+        {
+            assert(event.type == EventType::network_changed && !event.request);
+        }
+        const auto &first = received[0];
+        assert(first.queuedAtMs == UINT32_MAX - 1 && first.status.advertisingChanges == 1);
+        assert(first.advertisingChange == AdvertisingChange::started);
+        assert(first.status.network.advertisingEnabled && !first.status.network.advertising);
+        assert(received[1].queuedAtMs == UINT32_MAX && received[1].status.advertisingChanges == 1);
+        assert(received[1].advertisingChange == AdvertisingChange::none);
+        const auto &last = received[2];
+        assert(last.queuedAtMs == 0 && last.status.advertisingChanges == 2);
+        assert(last.advertisingChange == AdvertisingChange::stopped);
+        assert(!last.status.network.advertisingEnabled && last.status.network.advertising);
+        assert(received[3].queuedAtMs == 1 && received[3].status.advertisingChanges == 2);
+        assert(received[3].advertisingChange == AdvertisingChange::none);
+        assert(received[3].status.network.attached && !received[3].status.network.advertising);
+    }
+
+    /** @brief 큐가 가득 차 잃은 광고 전환도 누계에 포함하고 오류는 한 번만 전달합니다. */
+    void advertisingOverflow()
+    {
+        startSketch();
+        for (int i = 0; i < 8; ++i)
+        {
+            internal::notify(EventType::network_changed, observation);
+        }
+        observation.advertising = true;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::started);
+        observation.advertising = false;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::stopped);
+        assert(Matter::status().droppedEvents == 2 && Matter::status().advertisingChanges == 2);
+        Matter::poll();
+        assert(received.size() == 8);
+        for (const auto &event : received)
+        {
+            assert(event.advertisingChange == AdvertisingChange::none);
+            assert(!event.status.advertisingChanges && !event.status.droppedEvents);
+        }
+        timeMs = 91;
+        Matter::poll();
+        Matter::poll();
+        assert(received.size() == 9);
+        const auto &overflow = received.back();
+        assert(overflow.error == Error::event_overflow && overflow.queuedAtMs == 91);
+        assert(overflow.advertisingChange == AdvertisingChange::none);
+        assert(overflow.status.advertisingChanges == 2 && overflow.status.droppedEvents == 2);
+    }
+
+    /** @brief 분리 중에도 전환을 세며 이전 콜백을 재연결 뒤에 재생하지 않습니다. */
+    void advertisingDetach()
+    {
+        startSketch();
+        observation.advertising = true;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::started);
+        assert(Matter::end());
+        observation.advertising = false;
+        observation.advertisingEnabled = true;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::stopped);
+        assert(Matter::status().state == State::detached && Matter::status().advertisingChanges == 2);
+        timeMs = 93;
+        assert(Matter::begin() && Matter::onEvent(collect, &received));
+        Matter::poll();
+        assert(starts == 1 && received.size() == 1);
+        const auto &event = received.front();
+        assert(event.type == EventType::started && event.queuedAtMs == 93);
+        assert(event.advertisingChange == AdvertisingChange::none);
+        assert(event.status.advertisingChanges == 2 && event.status.droppedEvents == 0);
+        assert(event.status.network.advertisingEnabled && !event.status.network.advertising);
+    }
+
+    /** @brief 미조회, 처리 중인 이중 명령, 만료된 조회로는 등록 창을 열지 않습니다. */
+    void advertisingGuards()
+    {
+        observation = {};
+        timeMs = 5;
+        setup();
+        internal::notify(EventType::ready, observation);
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 1 5 state 0 0100000 0 0 0 0 0\n"
+                      "ADV1 2 5 state 0 1100000 0 0 0 0 0\nADV1 rejected\n");
+        assert(scheduled.empty());
+        Serial.input = 'r';
+        loop();
+        Serial.input = 'r';
+        loop();
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 rejected\nADV1 rejected\n");
+        assert(scheduled.size() == 1);
+        deliver(scheduled.front());
+        timeMs += 5001;
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 3 25 refresh 1 1100000 0 0 0 0 0\nADV1 rejected\n");
+        assert(scheduled.size() == 1 && executions == 1);
+    }
+
+    /** @brief 실제 계측 스케치의 명령 거부, 요청 번호, 시각과 상태 비트를 대조합니다. */
+    void advertisingSketch()
+    {
+        observation = {};
+        timeMs = 10;
+        setup();
+        assert(Serial.output.empty() && scheduled.empty());
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 1 10 state 0 0100000 0 0 0 0 0\nADV1 rejected\n");
+        assert(scheduled.empty());
+        internal::notify(EventType::ready, observation);
+        Serial.input = 'r';
+        loop();
+        Serial.expect("ADV1 2 15 state 0 1100000 0 0 0 0 0\n");
+        assert(scheduled.size() == 1);
+        deliver(scheduled[0]);
+        assert(Serial.output.empty());
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 3 20 refresh 1 1100000 0 0 0 0 0\n");
+        assert(scheduled.size() == 2);
+        observation.advertisingEnabled = true;
+        observation.windowOpen = true;
+        deliver(scheduled[1]);
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 4 25 open 2 1111000 0 0 0 0 0\nADV1 rejected\n");
+        assert(scheduled.size() == 2);
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::started);
+        ++timeMs;
+        observation.advertisingEnabled = false;
+        observation.advertising = true;
+        internal::notify(EventType::network_changed, observation, AdvertisingChange::stopped);
+        ++timeMs;
+        observation = {false, false, true, true, 1};
+        internal::notify(EventType::commissioning_complete, observation);
+        timeMs += 250;
+        assert(Serial.output.empty());
+        Serial.input = 'c';
+        loop();
+        Serial.expect("ADV1 5 30 start 0 1111000 0 1 0 0 0\n"
+                      "ADV1 6 31 stop 0 1110100 0 2 0 0 0\n"
+                      "ADV1 7 32 complete 0 1100011 1 2 0 0 0\nADV1 rejected\n");
+        assert(scheduled.size() == 2 && executions == 2);
+        Serial.input = 'r';
+        loop();
+        assert(scheduled.size() == 3);
+        deliver(scheduled.back());
+        loop();
+        Serial.expect("ADV1 8 292 refresh 3 1100011 1 2 0 0 0\n");
     }
 
     /** @brief 값과 상태가 이벤트 유실이나 스케치 재연결 뒤에도 올바르게 구별됩니다. */
@@ -484,7 +729,27 @@ int main(int argc, char **argv)
 {
     assert(argc == 2);
     const char *name = argv[1];
-    if (!std::strcmp(name, "endpoint"))
+    if (!std::strcmp(name, "advertising"))
+    {
+        advertising();
+    }
+    else if (!std::strcmp(name, "advertising_overflow"))
+    {
+        advertisingOverflow();
+    }
+    else if (!std::strcmp(name, "advertising_detach"))
+    {
+        advertisingDetach();
+    }
+    else if (!std::strcmp(name, "advertising_guards"))
+    {
+        advertisingGuards();
+    }
+    else if (!std::strcmp(name, "advertising_sketch"))
+    {
+        advertisingSketch();
+    }
+    else if (!std::strcmp(name, "endpoint"))
     {
         endpointChanges();
     }

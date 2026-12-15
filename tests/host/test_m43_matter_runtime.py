@@ -55,6 +55,26 @@ class MatterRuntimeTests(unittest.TestCase):
                             "-o", binary], check=True, env=self.env, timeout=120)
             run_executable([binary], check=True, env=self.env, timeout=15)
 
+    def test_advertising(self):
+        """! @brief 광고 방향과 망 상태가 달라도 지연된 콜백의 시각과 순서를 보존합니다."""
+        self.scenario("advertising")
+
+    def test_advertising_overflow(self):
+        """! @brief 큐에 들어가지 못한 광고 전환도 누계와 유실 수에 반영합니다."""
+        self.scenario("advertising_overflow")
+
+    def test_advertising_detach(self):
+        """! @brief 분리 중의 전환은 누계만 유지하고 다시 연결할 때 재생하지 않습니다."""
+        self.scenario("advertising_detach")
+
+    def test_advertising_guards(self):
+        """! @brief 새 조회 없이 등록하거나 중복 명령을 예약하지 않습니다."""
+        self.scenario("advertising_guards")
+
+    def test_advertising_sketch(self):
+        """! @brief 실제 계측 스케치의 상태 조회와 등록 창 요청 및 출력 전체를 검증합니다."""
+        self.scenario("advertising_sketch")
+
     def test_endpoint(self):
         """! @brief 이벤트 포화 때의 상태 조회와 밝기, 결측값을 검증합니다."""
         self.scenario("endpoint")

@@ -86,14 +86,17 @@ namespace nucode
                 return;
             }
             event.status = current;
+            event.queuedAtMs = static_cast<uint32_t>(backend::now());
             events[(head + count) % eventCapacity] = event;
             ++count;
         }
 
-        void signal(EventType type, Error error = Error::none)
+        void signal(EventType type, Error error = Error::none,
+                    AdvertisingChange change = AdvertisingChange::none)
         {
             Event event{};
             event.type = type;
+            event.advertisingChange = change;
             event.error = error;
             enqueue(event);
         }
@@ -400,6 +403,7 @@ namespace nucode
                     overflow = false;
                     event.type = EventType::error;
                     event.error = Error::event_overflow;
+                    event.queuedAtMs = static_cast<uint32_t>(backend::now());
                     event.status = current;
                 }
                 else
@@ -441,7 +445,7 @@ namespace nucode
     namespace matter::internal
     {
         /** @brief SDK는 부팅 동안 하나만 유지합니다. 분리 중의 망 상태도 최신 값으로 보관합니다. */
-        void notify(EventType type, Network network)
+        void notify(EventType type, Network network, AdvertisingChange change)
         {
             Guard guard;
             if (current.state == State::failed || current.state == State::idle)
@@ -449,13 +453,17 @@ namespace nucode
                 return;
             }
             current.network = network;
+            if (change != AdvertisingChange::none)
+            {
+                ++current.advertisingChanges;
+            }
             if (type == EventType::ready)
             {
                 current.serverReady = true;
             }
             if (current.state == State::running)
             {
-                signal(type);
+                signal(type, Error::none, change);
             }
         }
 

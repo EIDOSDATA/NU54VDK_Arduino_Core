@@ -19,7 +19,7 @@
 | `Matter::onEvent(callback, context)` | `begin()` 후 콜백을 연결한다. 실패한 시작의 오류도 받을 수 있다. `nullptr`로 해제한다. 컨텍스트는 스케치가 관리하고 이벤트 참조는 호출 중에만 유효하다. |
 | `Matter::request(command, timeoutMs)` | 번호가 0이면 즉시 거부된 이유를 `lastError()`로 확인한다. 수락 시 1 이상인 요청 번호가 돌아온다. 기본 기한은 5초이며 0은 거부한다. |
 | `Matter::poll()` | `loop()`에서 자주 호출한다. 한 번에 최대 8건을 처리한다. 콜백이 없으면 소비만 한다. 콜백 중에도 상태 조회와 새 요청이 가능하다. 재귀 호출과 콜백 안의 `end()`는 `busy`로 거부한다. |
-| `Matter::status()` | 마지막에 관측한 망과 수명주기, 누락 횟수와 늦은 완료 횟수를 복사한다. 등록 창, 실제 BLE 광고, 데이터셋 유무, Thread 연결, 패브릭 수는 각각 독립적이다. |
+| `Matter::status()` | 마지막에 관측한 망과 수명주기, 누락 횟수와 늦은 완료 횟수를 복사한다. 등록 창, SDK의 BLE 광고 상태, 데이터셋 유무, Thread 연결, 패브릭 수는 각각 독립적이다. |
 | `Matter::end()` | 스케치의 대기 명령·이벤트·콜백을 버린다. 등록 창을 여는 도중에는 거부한다. 정상 분리 후 같은 스레드의 `begin()`은 서버를 유지하며 새 세션을 시작한다. |
 
 ### 실행 순서와 재시작
@@ -28,6 +28,10 @@
 2. [백엔드](../../libraries/NUCODE_Matter/src/internal/MatterBackend.cpp)의 일회성 시작 스레드는 6,144 B 스택을 사용한다. 미리 준비한 HUK와 이미 이전된 개발용 DAC를 확인하고 `PrepareServer()`와 `StartServer()`를 실행한다. SDK의 실제 서버 초기화와 이벤트 처리는 CHIP 스레드에서 이루어진다.
 3. `started`는 시작 함수 성공, `ready`는 SDK의 DNS-SD 준비 이벤트를 뜻한다. 이벤트가 먼저 도착하면 `started` 다음에 `ready`를 전달한다. 분리 중에도 서버의 최신 망 상태만 보존한다. 등록 완료·등록 중단과 Thread 연결 여부를 따로 전달한다.
 4. 시작 실패나 기한 초과 이후에는 `failed`를 유지한다. SDK가 늦게 깨어나더라도 스케치 상태를 성공으로 바꾸지 않는다. 부분 초기화된 서버의 작업을 강제 종료하거나 두 번째 스택을 만들지 않는다. 원인을 해결하고 장치를 재부팅해야 한다. 라이브러리가 재부팅을 실행하지 않는다.
+
+### M44-W01 이후의 광고 통지
+
+[광고 계측](29_M44_W01_BLE_광고_종료_계측.md)에서 `Network::advertisingEnabled`는 광고 요청, `Network::advertising`은 SDK가 보고한 광고 상태다. `network_changed` 중 광고 전환만 `Event::advertisingChange`에 `started` 또는 `stopped`를 담는다. `Status::advertisingChanges`는 코어에 도착한 전환 누계이고 `Event::queuedAtMs`는 큐에 넣은 기기 가동 밀리초의 하위 32비트다. 기존 콜백 수와 큐 용량은 유지했다. 후보 4에는 없는 필드이므로 라이브러리와 스케치를 함께 재빌드한다.
 
 ### 두 큐와 시간 초과
 

@@ -92,7 +92,8 @@ class MatterObservationsTests(unittest.TestCase):
         """! @brief 미등록 상태·광고 구간·운영 주소와 CASE 및 읽기 형식을 확인합니다."""
         for key, value in (("n", 1), ("initially_uncommissioned", False), ("ble_started_ms", 0),
                            ("ble_started_ms", 8001), ("ble_started_ms", True), ("operational_dns_sd", 1),
-                           ("thread_route_matched", False), ("case_ms", 12999), ("case_ms", 180001),
+                           ("thread_route_matched", False), ("case_ms", 12999), ("case_ms", 14001),
+                           ("case_ms", 180001),
                            ("endpoint", True), ("endpoint", 2), ("read_on", 0), ("events_complete", False)):
             data = detailed(self.identity)
             data["registration"]["evidence"]["trials"][1][key] = value

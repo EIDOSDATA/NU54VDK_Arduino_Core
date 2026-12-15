@@ -22,7 +22,8 @@ namespace nucode::matter::internal
 
     /** @brief CHIP 쪽에서는 복사한 값과 재사용하지 않는 요청 번호만 전달합니다. */
     void dispatch(intptr_t request);
-    void notify(EventType type, Network network);
+    void notify(EventType type, Network network,
+                AdvertisingChange change = AdvertisingChange::none);
     void invalidate();
     void publish(Endpoint endpoint);
     bool output(bool on, uint8_t level);

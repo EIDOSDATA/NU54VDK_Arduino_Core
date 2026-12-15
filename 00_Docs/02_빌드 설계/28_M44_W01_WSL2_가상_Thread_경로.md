@@ -105,13 +105,13 @@ python -I -B tools/ci/m44_matter_observations.py --candidate rc4 --build-check $
 | 경로 | 요구하는 관측값 |
 | --- | --- |
 | `evidence.trials` | 기존 정상 3회의 순번과 일치하는 `n` 1~3. 시작 전 미등록 상태 `initially_uncommissioned`, 이벤트 누락이 없다는 `events_complete`가 모두 참 |
-| `evidence.trials[]`의 시간 | 창 요청 직전부터 한 단조 시계로 측정한 양의 정수 밀리초. `ble_started_ms`는 광고 종료와 Thread 가입 시각 이하, `case_ms`는 운영 주소 재발견 이후 첫 보안 읽기 시각 이내. 전체 180초 이내 |
+| `evidence.trials[]`의 시간 | 창 요청 직전부터 한 단조 시계로 측정한 양의 정수 밀리초. `ble_started_ms`는 광고 종료와 Thread 가입 시각 이하, `case_ms`는 운영 주소 재발견 이후 등록에 사용한 초기 CASE 시각. `discovered_ms ≤ case_ms ≤ commissioned_ms ≤ secure_read_ms` 순서로 첫 보안 읽기까지 180초 이내 |
 | `evidence.trials[]`의 연결 | 운영 DNS-SD 조회 `operational_dns_sd`, 같은 노드의 Thread 경로 일치 `thread_route_matched`가 모두 참. `endpoint`는 정수 1, `read_on`은 실제 OnOff 읽기 결과인 논리값 |
 | `evidence.bad_code` | 같은 시험 기기 `same_target`, 형식상 유효한 다른 코드 `valid_format`, PASE 키 확인 실패 `pase_key_mismatch`, 패브릭 미생성 `no_new_fabric`, Thread 미가입 `thread_not_joined`, 출력 불변 `output_unchanged`이 모두 참 |
 | `evidence.bad_code.control_result` | 인증 세션 미성립을 확인한 `NO_AUTHENTICATED_SESSION` 또는 명시적 접근 거부 `ACCESS_DENIED`. 시간 초과·미발견은 거부 근거에서 제외 |
 
 ### 실제 장비에서 남은 제약
 
-- 후보 4의 [조명 스케치](../../libraries/NUCODE_Matter/examples/MatterLightBulb/MatterLightBulb.ino)는 `thread`와 `fabric`을 출력한다. 기존 [상태 API](../../libraries/NUCODE_Matter/src/NUCODE_Matter.h)에 광고·가입·이벤트 누락 값이 있어도 해당 두 출력만으로 광고 종료나 누락 여부는 알 수 없다. 스캔 중단과 BLE 연결 해제도 광고 종료의 증거가 아니다. 시험용 계측을 추가해 빌드할 경우 그 이미지의 별도 지문과 관측 이력이 필요하다.
+- 후보 4의 [조명 스케치](../../libraries/NUCODE_Matter/examples/MatterLightBulb/MatterLightBulb.ino)는 `thread`와 `fabric`을 출력한다. 기존 [상태 API](../../libraries/NUCODE_Matter/src/NUCODE_Matter.h)에 광고·가입·이벤트 누락 값이 있어도 해당 두 출력만으로 광고 종료나 누락 여부는 알 수 없다. 스캔 중단과 BLE 연결 해제도 광고 종료의 증거가 아니다. [전용 계측 스케치와 수집기](29_M44_W01_BLE_광고_종료_계측.md)의 결과는 해당 이미지와 회차에만 적용한다. `commissioned_ms`는 컨트롤러가 확인한 등록 완료 시각이다. 기기의 `complete` 통지 수신 시각과 구분한다.
 - 모의 시험에서의 Thread 가입은 등록보다 앞서며, 오코드 Toggle의 결과는 시간 초과다. 따라서 이 결과로 위 실물 입력을 만들 수 없다. 기기 증명, 실제 BLE 광고, Thread 재발견, 저장소와 키 보존 조건은 기기별로 검증한다.
 - B는 M37에서 TF-M 시험 이미지 확정과 이전 완료 이력이 있다. [M39](<../04_검증 기록/evidence/m39-ncs342-radio-two-dk.json>)의 두 기기 복원 범위는 각각 384 KiB, [M40](<../04_검증 기록/evidence/m40-ncs342-thread-two-dk.json>)은 각각 704 KiB다. 동일 프로브라도 길이가 다른 두 지문은 비교할 수 없다. [과거의 확정](<../04_검증 기록/evidence/m37-nrf54l15dk-signing-rotation-recovery-runtime.json>)을 현 상태에 적용하지 않는다. 추가 기기 접근·초기화·기록·키 준비는 실행하지 않았다.
