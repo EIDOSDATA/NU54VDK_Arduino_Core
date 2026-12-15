@@ -82,6 +82,8 @@ WSL 2를 대안으로 사용할 때에는 [USB 장치가 전달 중 Windows와 �
 
 [두 DK 점검 원장](<../04_검증 기록/evidence/m44-dk-readiness-windows11.json>) · [검사 도구](../../tools/ci/m44_rcp_check.py) · [호스트 시험](../../tests/host/test_m44_rcp_check.py)
 
+[후속 기기별 보존 검사](27_M44_W01_기기별_보존_조건.md)에서 승인받은 첫 52 KiB의 코드를 추가로 대조했다. 아래 내용은 그 전의 USB 조사 기록이다.
+
 **두 DK 모두 기록 보류 상태다.** Windows에서 USB만 열거하고 [M40](<../04_검증 기록/evidence/m40-ncs342-thread-two-dk.json>)의 프로브 지문을 대조했다. 아래 COM 번호는 이번 연결의 VCOM0, VCOM1 순서다. 포트 열기, SWD 연결, 리셋, 키 읽기와 펌웨어 기록은 하지 않았다.
 
 | 역할 | 이번 확인 | 이력으로 확인한 범위 |

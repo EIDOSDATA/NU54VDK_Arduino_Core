@@ -1,0 +1,468 @@
+{
+  "schema_version": 1,
+  "milestone": "M44-W01",
+  "date_kst": "2026-12-15",
+  "branch": "Dev-0.10.0",
+  "base_revision": "d126978ec651ceb32b452b34a93868a0e6e0d215",
+  "board_revision": "fe65f2f0880bd05b32e562d9bf1ee59142b4f4d3",
+  "ncs": "3.4.2",
+  "toolchain": "5f5ef0cea0",
+  "sdk_revisions": {
+    "matter": "1206d45da3271670e676f2371670a30154d4429e",
+    "openthread": "0fe68ff23527e8bb9a9821ca96a255fccfbb44a7",
+    "nrf": "f0b8ad4c737745efc407b294d99fbc2279ea09a1",
+    "zephyr": "9133dab6b066f9d43a04aa6f645473f499d97522"
+  },
+  "windows_sdk_local_changes": true,
+  "clean_ci_rebuild": "NOT_RUN",
+  "host": "Windows 11 Pro x64",
+  "target": "nrf54l15dk/nrf54l15/cpuapp",
+  "usb": {
+    "identity_source": "m40-ncs342-thread-two-dk.json",
+    "pnp_parent_and_probe_digest_match": true,
+    "A": {
+      "MI_00": "COM21",
+      "MI_02": "COM22"
+    },
+    "B": {
+      "MI_00": "COM20",
+      "MI_02": "COM19"
+    },
+    "jlinks": 2,
+    "serial_ports_opened": 0,
+    "dk_usbip_shared_or_attached": 0,
+    "windows_bluetooth_after": "OK_NOT_SHARED"
+  },
+  "code_comparison": {
+    "approved_read_range_end_exclusive": [
+      0,
+      53248
+    ],
+    "method": "J-Link SWD attach, AP0, 1 MHz, 52 x 1 KiB per completed read",
+    "backend": {
+      "pyocd": "0.42.0",
+      "pylink_square": "1.7.0",
+      "segger": "V924a",
+      "dll_signature": "Valid",
+      "automatic_firmware_update": "DISABLED_BEFORE_OPEN",
+      "session_init_board": false
+    },
+    "debug_effects": "DP power requests and AP control/address registers; sleep may be disturbed. No independent CPU trace.",
+    "raw_memory_saved": false,
+    "device_memory_hash_published": false,
+    "excluded_blink_gap_end_exclusive": [
+      1148,
+      1152
+    ],
+    "references": {
+      "m41_blink": "m41-v090-ozone-launcher-fix-windows11.json",
+      "m41_first_segment": "m41-v090-ozone-fixed-runtime.json",
+      "rc4_mcuboot_and_rcp_5": "m44-dk-readiness-windows11.json",
+      "local_blink": {
+        "role": "A",
+        "receipt_last_modified_kst": "2026-12-13T04:31:08+09:00",
+        "built_utc": "2026-12-12T19:30:34.933980+00:00",
+        "package_version": "0.9.0",
+        "feature_set": "standard",
+        "receipt_verified_against_retained_elf": true,
+        "manifest_files_checked": [
+          "hex",
+          "elf",
+          "bin",
+          "map"
+        ],
+        "artifact_hex_sha256": "0b2da5612356a64d334818ba39c1ec1eec8fc41a0d087512fdb89fb2c542ffbf"
+      },
+      "B_local_upload_receipt": "NOT_FOUND"
+    },
+    "attempt_history": [
+      {
+        "id": "A1",
+        "result": "FAILED",
+        "events": [
+          "TransferFaultError",
+          "pylink destructor OSError during exit"
+        ],
+        "retry": "SDK AHB-AP block reader and retained library handles through garbage collection"
+      },
+      {
+        "id": "A2",
+        "result": "NO_PREFIX_MATCH_AMONG_FIRST_THREE_REFERENCES"
+      },
+      {
+        "id": "B1",
+        "result": "M41_BLINK_PREFIX_MATCH"
+      },
+      {
+        "id": "A3",
+        "result": "M41_FIRST_SEGMENT_ONLY",
+        "probe_verified_before_after": true
+      },
+      {
+        "id": "B2",
+        "result": "M41_BLINK_PREFIX_MATCH",
+        "probe_verified_before_after": true
+      },
+      {
+        "id": "A4",
+        "result": "LOCAL_BLINK_PREFIX_MATCH",
+        "probe_verified_before_after": true
+      }
+    ],
+    "latest_by_role": {
+      "A": {
+        "role": "A",
+        "result": "PREFIX_COMPARISON_ONLY",
+        "bytes": 53248,
+        "matches": {
+          "m41_blink": {
+            "compared_bytes": 53244,
+            "matched": false
+          },
+          "rc4_mcuboot": {
+            "compared_bytes": 33280,
+            "matched": false
+          },
+          "rcp_5": {
+            "compared_bytes": 53244,
+            "matched": false
+          },
+          "local_blink": {
+            "compared_bytes": 53244,
+            "matched": true
+          },
+          "m41_first_segment": {
+            "compared_bytes": 1148,
+            "matched": true
+          }
+        },
+        "write_authorized": false,
+        "session_closed": true,
+        "probe_verified_before_after": true,
+        "current_layout": "UNKNOWN",
+        "pending_update": "UNKNOWN",
+        "key_state": "UNKNOWN"
+      },
+      "B": {
+        "role": "B",
+        "result": "PREFIX_COMPARISON_ONLY",
+        "bytes": 53248,
+        "matches": {
+          "m41_blink": {
+            "compared_bytes": 53244,
+            "matched": true
+          },
+          "rc4_mcuboot": {
+            "compared_bytes": 33280,
+            "matched": false
+          },
+          "rcp_5": {
+            "compared_bytes": 53244,
+            "matched": false
+          },
+          "m41_first_segment": {
+            "compared_bytes": 1148,
+            "matched": true
+          }
+        },
+        "write_authorized": false,
+        "session_closed": true,
+        "probe_verified_before_after": true,
+        "current_layout": "UNKNOWN",
+        "pending_update": "UNKNOWN",
+        "key_state": "UNKNOWN"
+      }
+    },
+    "reader_sha256_lf_at_measurement": {
+      "A4": "b57c97da7eec05deed33cddfd54df538d0eb332ce8fd8ab8d99d6016018e4900",
+      "B2": "222fd62c03fcc79e649938bd776deb594b3a80a3a719bb4441b6cae87a5014d2"
+    },
+    "later_reader_changes": {
+      "read_hex_from_checked_bytes": true,
+      "preexisting_dp_requests_guard": true,
+      "cleanup_on_partial_failure": true,
+      "physical_rerun": "NOT_RUN",
+      "reference_files_only": "PASS",
+      "pyocd_connect_sequence_mock_cases": 8
+    }
+  },
+  "local_model": {
+    "method": "Local Blink HEX with synthetic RRAM tail. Apply candidate bytes and page padding in host memory only.",
+    "first_selection": "Ambiguous M41 HEX in three caches. Select 0.9.0 package for simulation; no B receipt inferred.",
+    "reference_package": "0.9.0",
+    "A": "Standard Blink 100 ms, signed light app only",
+    "B": "Standard Blink 250 ms with M41 HEX hash, RCP attempt 5",
+    "code_partition_end_exclusive": 1490944,
+    "model_only": {
+      "A": {
+        "hex_record_bytes": 81868,
+        "blink_delay_ms": [
+          100,
+          100
+        ],
+        "old_blink_page_count": 20,
+        "changed_old_blink_pages": 7,
+        "first_52_kib_unchanged": true,
+        "synthetic_protected_ranges_unchanged": 4
+      },
+      "B": {
+        "hex_record_bytes": 81868,
+        "blink_delay_ms": [
+          250,
+          250
+        ],
+        "old_blink_page_count": 20,
+        "changed_old_blink_pages": 20,
+        "first_52_kib_unchanged": false,
+        "synthetic_protected_ranges_unchanged": 4
+      },
+      "different_bytes_first_52_kib": 2,
+      "different_bytes_full_local_images": 2
+    }
+  },
+  "offline_preservation": {
+    "result": "OFFLINE_ONLY",
+    "history": {
+      "m40_restored_prefix_bytes_each": 720896,
+      "m41_a_verified_bytes": 81868,
+      "m41_a_page_bytes": 81920,
+      "m37_b_existing_bond": "HISTORICAL_ONLY",
+      "usable_current_backup": "UNVERIFIED"
+    },
+    "A": {
+      "page_envelope": [
+        53248,
+        655360
+      ],
+      "page_count": 147,
+      "hex_record_bytes": 599416,
+      "page_bytes_outside_records": 2696,
+      "matter_tail_overlap": {},
+      "if_m35": {
+        "ps": [
+          524288,
+          540672
+        ],
+        "its": [
+          540672,
+          557056
+        ],
+        "otp": [
+          557056,
+          565248
+        ]
+      },
+      "if_m36": {
+        "ps": [
+          65536,
+          81920
+        ],
+        "its": [
+          81920,
+          98304
+        ],
+        "otp": [
+          98304,
+          106496
+        ]
+      },
+      "if_m36_boot": {
+        "mcuboot": [
+          53248,
+          63488
+        ]
+      },
+      "current_layout": "UNKNOWN",
+      "pending_update": "UNKNOWN",
+      "key_state": "UNKNOWN",
+      "preservation": "NOT_PROVEN",
+      "programming": "BLOCKED",
+      "if_factory_or_zms_initialized_on_m36": {
+        "factory": {
+          "settings_copy": [
+            1445888,
+            1449984
+          ]
+        },
+        "matter_zms": {
+          "settings_copy": [
+            1449984,
+            1482752
+          ],
+          "manifest_and_metadata": [
+            1482752,
+            1490944
+          ]
+        }
+      },
+      "m41_overlap": {
+        "blink_pages": [
+          53248,
+          81920
+        ]
+      },
+      "app": {
+        "auto_huk": false,
+        "ikg_first_slot": 183,
+        "automatic_invalidation_slot_setup": true,
+        "diagnostic_boot": "BLOCKED"
+      },
+      "mcuboot": {
+        "auto_huk": false,
+        "ikg_first_slot": 183,
+        "automatic_invalidation_slot_setup": true,
+        "diagnostic_boot": "BLOCKED"
+      }
+    },
+    "B": {
+      "page_envelope": [
+        0,
+        106496
+      ],
+      "page_count": 26,
+      "hex_record_bytes": 106106,
+      "page_bytes_outside_records": 390,
+      "matter_tail_overlap": {},
+      "if_m35": {},
+      "if_m36": {
+        "ps": [
+          65536,
+          81920
+        ],
+        "its": [
+          81920,
+          98304
+        ],
+        "otp": [
+          98304,
+          106496
+        ]
+      },
+      "if_m36_boot": {
+        "mcuboot": [
+          0,
+          63488
+        ]
+      },
+      "current_layout": "UNKNOWN",
+      "pending_update": "UNKNOWN",
+      "key_state": "UNKNOWN",
+      "preservation": "NOT_PROVEN",
+      "programming": "BLOCKED"
+    },
+    "device_access": false,
+    "write_authorized": false,
+    "key_provisioning": "BLOCKED"
+  },
+  "wsl2": {
+    "distribution": "NU54-M44-2404",
+    "version": "Ubuntu 24.04.5 LTS amd64",
+    "sdk_matter_revision": "1206d45da3271670e676f2371670a30154d4429e",
+    "lighting_app_sha256": "a6d8bf60e27ce05991ece82a02fe73a76e33c3a286ec35c1151aaafcb1580229",
+    "result": "SIMULATION_ONLY",
+    "network": "isolated IP, Linux lighting app, separate storage per administrator",
+    "negative_initial": "ERROR-24-RuntimeError; assumed low-level error 0xAC did not match controller result 0x03.",
+    "negative_retry": "Require 0x03, peer MAC mismatch and server PASE protocol error 2 together.",
+    "first_retry_wall_seconds": [
+      17,
+      14,
+      16
+    ],
+    "added_toggle_trial_seconds": 18,
+    "before_pipe_barrier_wall_seconds": [
+      17,
+      19,
+      18
+    ],
+    "final_wall_seconds": [
+      18,
+      17,
+      17
+    ],
+    "final_runs": 3,
+    "each_final_run": {
+      "peer_mac_mismatch": true,
+      "ip_pase_error_observed": true,
+      "negative_toggle": "TIMEOUT",
+      "interaction_timeout_ms": 3000,
+      "negative_server_fabric_or_toggle_observed": false,
+      "pipe_barrier_before_positive": true,
+      "positive_server_fabric_and_toggle_observed": true,
+      "fabric_counts": [
+        1,
+        2,
+        1
+      ],
+      "readback": 20,
+      "reports": 20,
+      "levels": [
+        1,
+        127,
+        254
+      ],
+      "restricted": "UnsupportedAccess",
+      "admin_a_reopen": true,
+      "restart_readback": 2,
+      "restart_reports": 2
+    },
+    "postcheck": {
+      "wpan0": false,
+      "m44tun": false,
+      "host_ipv6_forwarding": 0,
+      "lighting_app_running": false
+    },
+    "counts_as_hardware_trial": false
+  },
+  "windows_host_tests": {
+    "suite": "m45-matter-regression-windows11.json host_tests.final.modules + test_m44_rcp_check + test_m44_onboarding + test_m44_preservation_check + test_m44_boot_check",
+    "first": {
+      "passed": 375,
+      "total": 375,
+      "skipped": 0,
+      "seconds": 30.033,
+      "log_sha256": "97f8e92e16a5e8098ba62604cab5a2c43ef79466251252cb4b5d188a673c114f"
+    },
+    "after_debug_cleanup": {
+      "passed": 377,
+      "total": 377,
+      "skipped": 0,
+      "seconds": 28.114,
+      "log_sha256": "f9dc48efd8087cf811434237c0510d93465f5050f77b0d578a4745439b1e6abe"
+    },
+    "final": {
+      "passed": 378,
+      "total": 378,
+      "skipped": 0,
+      "seconds": 27.802,
+      "log_sha256": "cda42d9e87484e4cc749073577d165960a69d267503c29c93f33d9862662f574"
+    },
+    "focused_final": 21
+  },
+  "safety": {
+    "target_flash": false,
+    "cpu_halt_or_reset_requested": false,
+    "recover_mass_erase_or_unlock": false,
+    "device_storage_or_keys_read": false,
+    "key_provisioning_or_migration": false,
+    "dk_usb_transfer": false,
+    "factory_reset": false,
+    "ota_and_auto_confirmation": "BLOCKED",
+    "release_changes": false
+  },
+  "physical_tests": {
+    "preservation": "NOT_PROVEN",
+    "ble_commissioning": "NOT_RUN",
+    "thread_join_and_case": "NOT_RUN",
+    "wrong_code_rejection": "NOT_RUN",
+    "W01_successful_trials": 0,
+    "W01_required_trials": 3,
+    "M44_completed_rows": 0
+  },
+  "source_sha256_lf": {
+    "tools/ci/m44_preservation_check.py": "01232769dfe6c354ea2e4e154802ed7a4a2d8cec3721d57e6082745e11b9e8d5",
+    "tests/hil/nu54dk/m44/boot_check.py": "e78895cf43e41fb179c98b8bc89d260a7e94fc6005beaa3badf36e93200c346c",
+    "tests/hil/nu54dk/m44/wsl_lab.py": "db5d016004d125dac4faf910e5fb5845029bcb5deb429ea6d787465d2c1d21ff",
+    "tests/host/test_m44_preservation_check.py": "9f3b7c4bb965f130aa131cfc526c4c3bacd06146333a2a0428e25a4377046e1c",
+    "tests/host/test_m44_boot_check.py": "ad97dcd7c58fa9503ceeec87ea099c8b87de51b1ccbf3d1e994d32ca9e02f602"
+  }
+}

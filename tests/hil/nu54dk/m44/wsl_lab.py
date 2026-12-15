@@ -14,6 +14,7 @@ import re
 import socket
 import subprocess
 import sys
+import threading
 import time
 
 
@@ -124,7 +125,7 @@ def controller():
     logging.disable(logging.CRITICAL)
     native.Init()
     phase = sys.argv[-1]
-    index = 2 if phase == "B" else 1
+    index = {"negative": 3, "B": 2}.get(phase, 1)
     stack = ChipStack(PersistentStorageJSON(f"/tmp/ctrl{index}.json"))
     manager = CertificateAuthority.CertificateAuthorityManager(stack, stack.GetStorageManager())
     manager.LoadAuthoritiesFromStorage()
@@ -146,6 +147,7 @@ async def exercise(ctrl, admin, phase):
     """! @brief 관리자별 등록·읽기와 가상 조명의 명령 및 구독을 점검합니다."""
     import matter.clusters as clusters
     from matter import discovery
+    from matter.exceptions import ChipStackError
     from matter.interaction_model import InteractionModelError, Status
 
     node = 1234
@@ -176,13 +178,46 @@ async def exercise(ctrl, admin, phase):
     if phase == "restart":
         await subscribe_and_toggle(ctrl, node, read, 1)
         return 0
-    if phase == "A":
+    if phase in ("A", "negative"):
         header = Path("matter/src/include/platform/CHIPDeviceConfig.h").read_text()
         code = int(re.search(r"(?m)^#define CHIP_DEVICE_CONFIG_USE_TEST_SETUP_PIN_CODE\s+(\d+)", header)[1])
         discriminator = 0xf00
     else:
         code = int(sys.stdin.buffer.readline())
         discriminator = 1200
+    if phase == "negative":
+        from matter import logging as native_log
+
+        wrong = code + 1
+        require(1 <= wrong <= 99999998 and len(set(f"{wrong:08d}")) > 1 and
+                wrong not in (12_345_678, 87_654_321), "오류 시험 입력 형식")
+
+        failed = threading.Event()
+
+        class PaseLog(logging.Handler):
+            """! @brief 원문을 보관하지 않고 키 확인 실패 여부만 구분합니다."""
+            def emit(self, record):
+                """! @brief PASE의 MAC 대조 실패만 관측합니다."""
+                if "Failed to verify peer's MAC" in record.getMessage():
+                    failed.set()
+
+        logger = logging.getLogger("matter.native")
+        logger.propagate = False
+        logger.addHandler(PaseLog())
+        logging.disable(logging.WARNING)
+        native_log.RedirectToPythonLogging()
+        try:
+            await ctrl.CommissionOnNetwork(node, wrong, discovery.FilterType.LONG_DISCRIMINATOR,
+                                          discriminator, discoveryTimeoutMsec=10000)
+        except ChipStackError as error:
+            require(error.code == 0x03 and failed.is_set(), "PASE 키 확인 실패 미관측")
+        else:
+            raise RuntimeError("오류 코드로 등록 성공")
+        try:
+            await ctrl.SendCommand(node, 1, onoff.Commands.Toggle(), interactionTimeoutMs=3000)
+        except asyncio.TimeoutError:
+            return 0
+        raise RuntimeError("등록 실패 후 명령 성공")
     commissioned = await ctrl.CommissionOnNetwork(node, code, discovery.FilterType.LONG_DISCRIMINATOR,
                                                  discriminator, discoveryTimeoutMsec=10000)
     require(commissioned == node, "IP 등록")
@@ -193,6 +228,7 @@ async def exercise(ctrl, admin, phase):
         require(await read() is False, "B 제어")
         await ctrl.UnpairDevice(node)
         return 0
+    await fabrics(1)
     await subscribe_and_toggle(ctrl, node, read, 10)
     level = clusters.LevelControl
     for value in (1, 127, 254):
@@ -271,13 +307,37 @@ def trial():
     Path("/tmp/paa/test.der").write_bytes(paa)
     payload = b""
     app = None
-    for phase in ("A", "B", "resume", "restart"):
-        if phase in ("A", "restart"):
+    drained = threading.Event()
+    boundary = b"M44-END-NEGATIVE\n"
+    rejected = threading.Event()
+    added = threading.Event()
+    toggled = threading.Event()
+
+    def observe(stream):
+        """! @brief 서버의 PASE 실패, 패브릭 추가 및 조명 변경 표식만 대조합니다."""
+        with stream:
+            for line in stream:
+                if line == boundary:
+                    drained.set()
+                elif b"Received error (protocol code 2) during PASE process" in line:
+                    rejected.set()
+                elif b"Added new fabric at index:" in line:
+                    added.set()
+                elif b"Toggle ep1 on/off from state " in line:
+                    toggled.set()
+
+    for phase in ("negative", "A", "B", "resume", "restart"):
+        if phase in ("negative", "restart"):
             if app is not None:
                 require(app.poll() is None, "재시작 직전 상태")
                 app.terminate()
                 app.wait(timeout=5)
-            app = start("./matter/out/linux-x64-light/chip-lighting-app")
+                app = start("./matter/out/linux-x64-light/chip-lighting-app")
+            else:
+                reader, writer = os.pipe()
+                threading.Thread(target=observe, args=(os.fdopen(reader, "rb"),), daemon=True).start()
+                app = subprocess.Popen(["/usr/bin/stdbuf", "-oL", "./matter/out/linux-x64-light/chip-lighting-app"],
+                                       stdin=subprocess.DEVNULL, stdout=writer, stderr=subprocess.STDOUT)
             time.sleep(3)
         require(app.poll() is None, "가상 조명 기동")
         child = subprocess.run([sys.executable, "-I", "-B", __file__, phase], input=payload, timeout=90,
@@ -287,19 +347,29 @@ def trial():
                 raise RuntimeError(phase + " " + child.stdout.decode())
             raise RuntimeError(phase)
         require(re.fullmatch(rb"\d+\n", child.stdout) and (int(child.stdout) > 0) == (phase == "A"), phase)
+        if phase == "negative":
+            #! @brief 같은 파이프에 경계를 넣고 앞서 출력된 로그의 처리가 끝날 때까지 기다립니다.
+            with os.fdopen(writer, "wb", buffering=0) as pipe:
+                require(pipe.write(b"\n" + boundary) == len(boundary) + 1, "서버 로그 경계")
+            require(drained.wait(3) and rejected.is_set(), "서버 PASE 거부 미관측")
+            require(not added.is_set() and not toggled.is_set(), "실패 후 패브릭 또는 조명 변경")
+        elif phase == "A":
+            require(added.wait(3) and toggled.wait(3), "정상 등록 또는 조명 변경 표식 누락")
         payload = child.stdout if phase == "A" else b""
     app.terminate()
     app.wait(timeout=5)
     return {"ip_fabrics": 2, "readback": 20, "reports": 20, "levels": 3, "admin_a_reopen": True,
             "restart_readback": 2, "restart_reports": 2, "restricted": "UnsupportedAccess",
-            "fabric_counts": [2, 1]}
+            "fabric_counts": [1, 2, 1], "ip_pase_error_observed": True, "peer_mac_mismatch": True,
+            "negative_toggle": "TIMEOUT", "negative_server_fabric_or_toggle_observed": False,
+            "positive_server_fabric_and_toggle_observed": True}
 
 
 def main():
     """! @brief 사용자·네트워크·마운트·프로세스 공간을 분리한 뒤에만 가상 시험을 실행합니다."""
     require(sys.platform == "linux" and "microsoft" in os.uname().release.lower(), "WSL2")
     os.umask(0o077)
-    if len(sys.argv) == 2 and sys.argv[1] in ("A", "B", "resume", "restart"):
+    if len(sys.argv) == 2 and sys.argv[1] in ("negative", "A", "B", "resume", "restart"):
         worker()
         return
     mode = sys.argv[-1]
